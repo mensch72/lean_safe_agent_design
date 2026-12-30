@@ -323,8 +323,10 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    the criteria for one promise `waitHier_promise_not_pays`, `waitHier_promise_pays_eventually`,
    also for a general unit of volume `p₀`; the value of an asset at the edge
    `waitHier_metricVL_sub_le`, `waitHier_metricVL_sub_ge`, `waitHier_asset_value_tendsto_zero`;
-   the level `L`: `waitHier_metricL_lt_of_metricVL_lt`). Axiom B itself on the metric (release at
-   once against release after `K` stays) is not stated; the sums behind it are.
+   the level `L`: `waitHier_metricL_lt_of_metricVL_lt`). Axiom B on the metric for `g ≤ a < 1` is
+   `waitHier_axiomB_bound`: a release of `ε R^K` after `K` stays lowers `V_L` at the start by at
+   most what a release at once lowers it. The converse case `a < g` and the statement that a
+   release after `K` stays is worth `R^K w(K)` times one at once are only in the sums.
 2. **[Lean, the factor condition]** Stays of all laws (`TwoRatesLaws.lean`): Jensen's inequality
    `disc_rpow_le`, and `disc_rpow_lt_disc_all_iff`: `(disc ω_H d)^ζ < disc ω_r d` for every stay
    that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`, with the counterexamples
