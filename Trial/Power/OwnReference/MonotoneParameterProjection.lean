@@ -103,4 +103,79 @@ theorem fst_connectedComponentIn_of_isCompact_of_monotone_of_endpoint_signs
     · exact ⟨(a, c), mem_connectedComponentIn haS, rfl⟩
     · exact ⟨(b, d), hsub_comp hbS', rfl⟩
 
+/-- If `1/2` is the unique fixed point, the residual `stockOwnNext - id` is
+nonpositive everywhere above `1/2` in the physical fibre. -/
+theorem stockOwnNext_sub_self_le_zero_of_unique_half
+    {γh ζ γr η β x : ℝ} (hγh : 0 < γh) (hγr : 0 ≤ γr)
+    (hunique : ∀ y : ℝ, stockOwnFixedPoint γh ζ γr η β y ↔ y = 1 / 2)
+    (hx : x ∈ Set.Icc (1 / 2 : ℝ) 1) :
+    stockOwnNext γh ζ γr η β x - x ≤ 0 := by
+  have hhalf : stockOwnFixedPoint γh ζ γr η β (1 / 2) := (hunique _).2 rfl
+  by_cases hxhalf : x = 1 / 2
+  · subst x
+    rw [stockOwnFixedPoint] at hhalf
+    linarith
+  · have hlt : (1 / 2 : ℝ) < x := lt_of_le_of_ne hx.1 (Ne.symm hxhalf)
+    by_contra! hn
+    have hxunit : x ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith [hx.1], hx.2⟩
+    have hcont₀ : ContinuousOn (fun z => stockOwnNext γh ζ γr η β z - z)
+        (Set.Icc 0 1) :=
+      (continuousOn_stockOwnNext_unit (γh := γh) (ζ := ζ) (γr := γr) (η := η)
+        hγh.le hγr β).sub continuousOn_id
+    have hcont : ContinuousOn (fun z => stockOwnNext γh ζ γr η β z - z)
+        (Set.Icc x 1) :=
+      hcont₀.mono (fun z hz => ⟨hxunit.1.trans hz.1, hz.2⟩)
+    have hg1 : stockOwnNext γh ζ γr η β 1 - 1 < 0 := by
+      have h := stockOwnNext_lt_one (γh := γh) (ζ := ζ) (γr := γr) (η := η)
+        (β := β) 1
+      linarith
+    have hmem : (0 : ℝ) ∈ Set.Icc (stockOwnNext γh ζ γr η β 1 - 1)
+        (stockOwnNext γh ζ γr η β x - x) := ⟨hg1.le, hn.le⟩
+    obtain ⟨z, hz, hgz⟩ := intermediate_value_Icc' hx.2 hcont hmem
+    have hfix : stockOwnFixedPoint γh ζ γr η β z := by
+      rw [stockOwnFixedPoint]
+      dsimp only at hgz
+      linarith
+    have hzhalf : z = 1 / 2 := (hunique z).1 hfix
+    linarith [hz.1]
+
+/-- The residual `stockOwnNext - id` is nonnegative below the least fixed
+point, including at the least fixed point itself. -/
+theorem zero_le_stockOwnNext_sub_self_of_le_least
+    {γh ζ γr η β x : ℝ} (hγh : 0 < γh) (hθ : 0 < η / ζ)
+    (hγr : 0 ≤ γr) (hβ : 0 ≤ β)
+    (hx : x ∈ Set.Icc (1 / 2 : ℝ) (stockOwnLeast γh ζ γr η β)) :
+    0 ≤ stockOwnNext γh ζ γr η β x - x := by
+  have hleastmem := stockOwnLeast_mem hγh hθ hγr hβ
+  have hxunit : x ∈ Set.Icc (0 : ℝ) 1 :=
+    ⟨by linarith [hx.1], hx.2.trans hleastmem.2⟩
+  by_cases hxe : x = stockOwnLeast γh ζ γr η β
+  · subst x
+    have hfix := stockOwnLeast_fixedPoint hγh hθ hγr hβ
+    rw [stockOwnFixedPoint] at hfix
+    linarith
+  · have hlt : x < stockOwnLeast γh ζ γr η β := lt_of_le_of_ne hx.2 hxe
+    have hg_half : 0 ≤ stockOwnNext γh ζ γr η β (1 / 2) - 1 / 2 := by
+      have h := stockOwnNext_ge_half (γh := γh) (ζ := ζ) (γr := γr) (η := η)
+        hβ (stockHoldAfter_gt_stockUseAfter hγh hθ hγr).le (1 / 2 : ℝ)
+      linarith
+    by_contra! hn
+    have hcont₀ : ContinuousOn (fun z => stockOwnNext γh ζ γr η β z - z)
+        (Set.Icc 0 1) :=
+      (continuousOn_stockOwnNext_unit (γh := γh) (ζ := ζ) (γr := γr) (η := η)
+        hγh.le hγr β).sub continuousOn_id
+    have hcont : ContinuousOn (fun z => stockOwnNext γh ζ γr η β z - z)
+        (Set.Icc (1 / 2 : ℝ) x) :=
+      hcont₀.mono (fun z hz => ⟨by linarith [hz.1], hz.2.trans hxunit.2⟩)
+    have hmem : (0 : ℝ) ∈ Set.Icc (stockOwnNext γh ζ γr η β x - x)
+        (stockOwnNext γh ζ γr η β (1 / 2) - 1 / 2) := ⟨hn.le, hg_half⟩
+    obtain ⟨z, hz, hgz⟩ := intermediate_value_Icc' hx.1 hcont hmem
+    have hfix : stockOwnFixedPoint γh ζ γr η β z := by
+      rw [stockOwnFixedPoint]
+      dsimp only at hgz
+      linarith
+    have hle := stockOwnLeast_le_of_fixedPoint hγh hθ hγr hβ hfix
+    change stockOwnLeast γh ζ γr η β ≤ z at hle
+    linarith [hz.2]
+
 end SafeAgents.StockChain.OwnFixedPoint.MonotoneParameterProjection

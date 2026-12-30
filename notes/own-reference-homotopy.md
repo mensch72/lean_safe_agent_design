@@ -992,6 +992,28 @@ choice at nonnegative scales and `−4` at negative ones, with the same two limi
 point `(0, −8)` is isolated (`connectedComponentIn_jumpGraph`), every branch escapes the
 isolation as the scale grows and converges to `−4`.
 
+**The "one is enough" aggregation has a connected own-reference branch** [Lean].
+`AnyAggregationBranch.lean` (namespace `…Constrained.SwitchOwn.Aggregations`): `anyCapability` is
+the maximum of the two affine start capabilities; its endpoint values at `0` and `1` determine it
+on `[0,1]`: it is `x` in the increasing orientation (`anyCapability_eq_id_of_false_true`), `1 − x`
+in the decreasing orientation (`anyCapability_eq_one_sub_of_true_false`) and constant when the
+endpoints agree (`anyCapability_eq_zero_of_false_false`), with `anyCapability_zero`,
+`anyCapability_one`. The exponent gap `delta` is antitone in the appropriate half interval in the
+two asymmetric orientations (`any_delta_antitoneOn_of_false_true`,
+`any_delta_antitoneOn_of_true_false`), while in the symmetric orientation the exponent gap is
+identically zero (`any_delta_eq_zero_of_eq`). Hence the upper or the lower bounded fixed-point
+graph has the connected component through `(0, 1/2)` with strength projection exactly `[0, ∞)`:
+`any_connectedBranch` (`any_fst_connectedComponentIn_graph_of_false_true`,
+`…_lowerGraph_of_true_false`, `…_graph_of_eq`, `…_lowerGraph_of_eq`). Together with the three
+affine aggregations this completes the `first`/`second`/`together`/`any` package.
+
+**Endpoint signs from uniqueness** [Lean]. `MonotoneParameterProjection.lean` now also contains
+`stockOwnNext_sub_self_le_zero_of_unique_half` (if `1/2` is the unique fixed point then
+`stockOwnNext γh ζ γr η β x ≤ x` on `[1/2, 1]`) and `zero_le_stockOwnNext_sub_self_of_le_least`
+(on `[1/2, stockOwnLeast γh ζ γr η β]` the residual is nonnegative, including at the least fixed
+point). These are the sign hypotheses of the monotone-parameter projection lemma in the
+degenerate and the least-fixed-point bands.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
