@@ -454,6 +454,7 @@ import Trial.Power.OwnReference.StockOwn
 import Trial.Power.OwnReference.StockOwnBetaGeneralProjection
 import Trial.Power.OwnReference.StockOwnBetaSlice
 import Trial.Power.OwnReference.StockOwnBetaStatics
+import Trial.Power.OwnReference.StockOwnBoundarySelectionLimits
 import Trial.Power.OwnReference.StockOwnBranchContinuity
 import Trial.Power.OwnReference.StockOwnComparativeStatics
 import Trial.Power.OwnReference.StockOwnCompletedClosure
@@ -484,6 +485,8 @@ import Trial.Power.OwnReference.StockOwnGammaRSmallStrength
 import Trial.Power.OwnReference.StockOwnGammahBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammahGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGammahGeneralProjection
+import Trial.Power.OwnReference.StockOwnGammahInfinity
+import Trial.Power.OwnReference.StockOwnGammahSelectionRegularity
 import Trial.Power.OwnReference.StockOwnGammahSlice
 import Trial.Power.OwnReference.StockOwnGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGeneralBetaProjection
@@ -499,6 +502,7 @@ import Trial.Power.OwnReference.StockOwnJumps
 import Trial.Power.OwnReference.StockOwnLimit
 import Trial.Power.OwnReference.StockOwnLocalFoldCalculus
 import Trial.Power.OwnReference.StockOwnMultiplicity
+import Trial.Power.OwnReference.StockOwnMultiplicityTransitions
 import Trial.Power.OwnReference.StockOwnNoDiscount
 import Trial.Power.OwnReference.StockOwnOrder
 import Trial.Power.OwnReference.StockOwnParameterEndpoints
@@ -509,10 +513,12 @@ import Trial.Power.OwnReference.StockOwnSaddleNode
 import Trial.Power.OwnReference.StockOwnScaling
 import Trial.Power.OwnReference.StockOwnScalingComponents
 import Trial.Power.OwnReference.StockOwnSharpThreshold
+import Trial.Power.OwnReference.StockOwnSimpleBranch
 import Trial.Power.OwnReference.StockOwnSmallBeta
 import Trial.Power.OwnReference.StockOwnSmallStrengthHomotopy
 import Trial.Power.OwnReference.StockOwnSoftComparison
 import Trial.Power.OwnReference.StockOwnSoftThreshold
+import Trial.Power.OwnReference.StockOwnStrictParameterStatics
 import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnTotalCardinality

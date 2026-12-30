@@ -1270,6 +1270,54 @@ uniqueness hypothesis. At a unique endpoint fixed point the component through th
 onto `[a,b]` (`fst_connectedComponentIn_stockOwnSζIcc_of_unique_left`,
 `fst_connectedComponentIn_stockOwnSζIcc_of_unique_right`).
 
+**Selection regularity in `γh`, strict comparative statics, simple branches, boundary limits and multiplicity transitions** [Lean].
+`StockOwnGammahSelectionRegularity.lean` (namespace `…OwnFixedPoint.GammahSelectionRegularity`):
+the same regularity package as for `ζ`, now in `γh`: at a unique fixed point the least selection is
+right-continuous and the greatest left-continuous (`continuousAt_stockOwnLeast_gammah_of_unique`,
+`continuousAt_stockOwnGreatest_gammah_of_unique`), discontinuity forces two fixed points, and
+fibre-wise uniqueness on `γh > 0` gives a continuous selection
+(`exists_continuousOn_stockOwnFixedPointSelection_gammah`).
+
+`StockOwnStrictParameterStatics.lean` (namespace `…OwnFixedPoint.StrictParameterStatics`): when
+the clipped reference gap strictly increases between two parameter values, the least and greatest
+fixed points strictly increase (`stockOwnLeast_lt_of_gammah_lt_of_refGap_lt`,
+`stockOwnGreatest_lt_of_eta_lt_of_refGap_lt`, `…_of_zeta_lt_…`, `…_of_gammar_lt_…`, and the
+general `stockOwnLeast_lt_of_next_le_of_next_lt`); the dependence on `γh`, `η` is increasing and on
+`ζ`, `γr` decreasing.
+
+`StockOwnSimpleBranch.lean` (namespace `…OwnFixedPoint.SimpleBranch`): at a simple fixed point
+(nonzero `x`-derivative, `stockOwnMiddlePhiDeriv ≠ 0 ↔ stockOwnFoldQuad ≠ 0`) the fixed point
+continues locally to a unique differentiable branch in `β` in each strict clipping regime
+(`exists_local_stockOwnFixedPoint_branch_beta_of_low`, `…_of_between`, `…_of_high`).
+
+`StockOwnBoundarySelectionLimits.lean` (namespace `…OwnFixedPoint.BoundarySelectionLimits`): if the
+own reference at `1` is at most the use continuation power, then `stockOwnNext` is identically
+`1/2` on the unit fibre, and as `β → ∞` every fixed-point selection tends to `1/2`
+(`tendsto_beta_atTop_half_of_fixedPoint_selection_of_ref_one_le`,
+`tendsto_stockOwnExtremes_beta_atTop_half_of_ref_one_le`); the same in the large-`γr` limit
+(`tendsto_stockOwnNext_gammar_atTop_half`, `tendsto_stockOwnExtremes_gammar_atTop_half`).
+
+`StockOwnGammahInfinity.lean` (namespace `…OwnFixedPoint.GammahInfinity`): as `γh → ∞` the start
+count tends to `∞` and the first negative power `(1 + γh^ζ)^(−η/ζ)` tends to `0`, with explicit
+limiting losses `stockGammahInfHoldTailLoss = γr`, `stockGammahInfHoldLoss = γr + γr²`,
+`stockGammahInfUseLoss = γr + γr²` (for `γr > 0`), limiting own reference and limiting map
+`stockGammahInfNext` and fixed-point predicate `stockGammahInfFixedPoint`
+(`tendsto_stockHoldLoss_gammah_atTop`, `tendsto_stockUseLoss_gammah_atTop`,
+`tendsto_stockOwnLoss_gammah_atTop`, `tendsto_stockOwnNext_gammah_atTop`,
+`tendsto_stockOwnRef_gammah_atTop`).
+
+`StockOwnMultiplicityTransitions.lean` (namespace `…OwnFixedPoint.MultiplicityTransitions`): three
+ordered middle fixed points force two ordered roots of the fold quadratic
+(`exists_two_ordered_stockOwnFoldQuad_roots_of_three_ordered_middleFixedPoint`), hence a positive
+discriminant (`stockOwnFoldDiscriminant_pos_of_three_ordered_middleFixedPoint`) and a strength
+strictly above the threshold
+(`stockOwnFoldStrengthThreshold_lt_of_three_ordered_middleFixedPoint`); three ordered fixed points
+are exactly three (`encard_stockOwnFixedPoints_eq_three_of_ordered`), and there is no fold strictly
+between the middle ones (`not_exists_stockOwnFold_between_of_three_ordered`). The saddle-node
+example has a genuine fold yet exactly two fixed points
+(`stockOwnFold_saddle_and_encard_fixedPoints_eq_two`), so a fold alone does not give three fixed
+points.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
