@@ -477,6 +477,7 @@ import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength
 import Trial.Power.OwnReference.StockOwnGammahBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammahGeneralBetaCompactness
+import Trial.Power.OwnReference.StockOwnGammahGeneralProjection
 import Trial.Power.OwnReference.StockOwnGammahSlice
 import Trial.Power.OwnReference.StockOwnGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGeneralBetaProjection
@@ -509,6 +510,7 @@ import Trial.Power.OwnReference.StockOwnSoftThreshold
 import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnZeroStrengthLimit
+import Trial.Power.OwnReference.StockOwnZetaZeroBoundary
 import Trial.Power.OwnReference.StockOwnZetaSlice
 import Trial.Power.OwnReference.SwitchAggregations
 import Trial.Power.OwnReference.SwitchAnyAudit

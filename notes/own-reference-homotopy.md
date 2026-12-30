@@ -1113,6 +1113,27 @@ arbitrary strength `β ≥ 0` and for `γh, ζ > 0`, `γr ≥ 0`,
 compact zero-based components preconnected (`isPreconnected_iUnion_connectedComponentIn_stockOwnSηIcc_zero`)
 and already projecting onto `[0, ∞)`.
 
+**The general-strength `γh` slice projection** [Lean]. `StockOwnGammahGeneralProjection.lean`
+(namespace `…OwnFixedPoint.GeneralGammahStrengthProjection`): at `γh = 0` the first negative power
+is `1` (`stockStartCount_rpow_neg_div_zero_gammah`), the own reference lies at or below the use
+continuation power so the clipped reference gap vanishes and the map is constant `1/2`
+(`stockOwnNext_zero_gammah`, `stockOwnFixedPoint_zero_gammah_iff`); the map stays above `1/2` for
+all `γh ≥ 0` (`stockOwnNext_ge_half_of_gammah_nonneg`). At arbitrary strength `β ≥ 0` and for
+`ζ, η > 0`, `γr ≥ 0`, `T ≥ 0`, the component through `(0, 1/2)` of the compact `γh` slice over
+`[0,T]` projects onto `[0,T]`:
+`fst_connectedComponentIn_stockOwnSγhIcc_zero_of_general`, `Prod.fst '' connectedComponentIn
+(stockOwnSγhIcc β ζ γr η 0 T) (0, 1/2) = Icc 0 T`. Proof: monotone-parameter projection with
+band `[1/2, stockOwnLeast T ζ γr η β]` and monotonicity `stockOwnNext_le_of_gammah_le_nonneg`.
+
+**The `ζ → 0⁺` boundary** [Lean]. `StockOwnZetaZeroBoundary.lean` (namespace
+`…OwnFixedPoint.ZetaZeroBoundary`): for `γh > 0`, `η > 0` as `ζ → 0⁺` the start count tends to
+`2`, the negative powers tend to `0`, the hold loss tends to `0` and the use loss to `γr + γr²`
+(`tendsto_stockHoldLoss_zero_right`, `tendsto_stockUseLoss_zero_right`,
+`tendsto_stockOwnLoss_zero_right`); at the literal parameter `ζ = 0` division by zero makes both
+exponents zero, so both losses equal `1 + γr + γr²` and are not continuous at `0`
+(`not_continuousAt_stockHoldLoss_zero`, `not_continuousAt_stockUseLoss_zero`). The `ζ` slice must
+therefore be treated on `ζ > 0` and cannot be anchored at `ζ = 0`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
