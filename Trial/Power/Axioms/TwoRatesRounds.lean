@@ -42,7 +42,8 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
   plan (`roundCandV_step`, `roundCandV_totalUse`) and no plan has a smaller loss, by the tangent
   inequality `rpow_neg_tangent` and the weights `roundCandV_lambda`. **`roundCandV_use_pos`**:
   every date uses something; **`roundCandV_stock_tail`**: the stock left from date `1` is
-  `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))`.
+  `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))`; **`roundCandV_share_tendsto`**: the share of
+  the best plan at date `1` tends to `(1 − k)/(1 − a k)` as the horizon grows.
 -/
 
 namespace SafeAgents
@@ -1435,6 +1436,30 @@ theorem roundCandV_stock_tail {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a 
     (s := 0) (by omega) (fun t _ ht => roundCandV_use_pos ha0 ha1 hg0 hg1 hθ hR hcond ht)
   have hK2 : K - (0 + 1) - 1 = K - 2 := by omega
   simpa only [Nat.zero_add, hK2, roundK] using h
+
+
+/-- **The share of the best plan in the no-ban regime as the horizon grows**: for fixed
+parameters with `a + g a^(θ + 1) < 1` and `R > 0`, in the best plan `roundCandV (M + 2) a g θ R`
+the count at date `1` divided by the stock used from date `1` on tends to `(1 − k)/(1 − a k)` as
+`M → ∞`. -/
+theorem roundCandV_share_tendsto {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R) (hcond : a + g * a ^ (θ + 1) < 1) :
+    Tendsto (fun M : ℕ => roundCandV (M + 2) a g θ R 1 /
+      (∑ t ∈ Finset.range (M + 2 - 1),
+        (roundCandV (M + 2) a g θ R (1 + t) -
+          a * roundCandV (M + 2) a g θ R (1 + t + 1))))
+      atTop (nhds ((1 - roundK g θ) / (1 - a * roundK g θ))) := by
+  have hk0 : 0 < roundK g θ := roundK_pos hg0
+  have hk1 : roundK g θ < 1 := roundK_lt_one hg0 hg1 hθ
+  have hak : a * roundK g θ < 1 := by nlinarith
+  have hlim := roundShare_tendsto (a := a) (k := roundK g θ) hak hk0.le hk1
+  refine hlim.congr fun M => ?_
+  have hK2 : 2 ≤ M + 2 := by omega
+  rw [roundCandV_stock_tail ha0 ha1 hg0 hg1 hθ hR hcond hK2]
+  have h1 : roundCandV (M + 2) a g θ R 1 ≠ 0 :=
+    (roundCandV_pos ha0 ha1 hg0 hR (by omega)).ne'
+  rw [show M + 2 - 2 = M by omega]
+  field_simp [h1]
 
 end TwoRates
 

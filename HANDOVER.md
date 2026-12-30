@@ -61,7 +61,8 @@ exchange bracket under shifting use between neighbouring dates (`roundExchange_n
 `roundGeom_of_exchange_gamma`), and the optimal plan when there is no ban at the start
 (`roundCandV_best`, `exists_bestRoundPlan_of_noBan`: `V_0 = C`, `V_t = c0 C k^(t−1)` with
 `c0 = (g/(1 − a))^(1/(θ+1))`, every date uses something `roundCandV_use_pos`, and the stock
-left from date 1 is `roundCandV_stock_tail`). An independent audit of these
+left from date 1 is `roundCandV_stock_tail`, and its share tends to `(1 − k)/(1 − a k)` as the
+horizon grows `roundCandV_share_tendsto`). An independent audit of these
 statements and of the Axiom B failure lemmas found no mismatch in the formal statements (examples
 in `.ultramath/` only; edge cases checked: `t + 1 < K` in `roundTotalUse_shiftUse`, `ω_r = 0`,
 `K = 0`, non-vacuity on small plans); two docstring wordings were corrected. No axiom is stated on

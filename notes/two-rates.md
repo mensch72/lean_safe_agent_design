@@ -362,8 +362,9 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    plan `roundCandV` (`V_0 = C`, `V_t = c0 C k^(t−1)` with `c0 = (g/(1 − a))^(1/(θ+1))`) is in
    Lean a plan and is optimal (`roundCandV_best`, `exists_bestRoundPlan_of_noBan`); every date
    uses something (`roundCandV_use_pos`), and the stock left from date `1` is
-   `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))` (`roundCandV_stock_tail`). The case of a ban at
-   the start, and a sequence of best plans whose share tends to the share, are not in Lean.
+   `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))` (`roundCandV_stock_tail`), and its share tends
+   to `(1 − k)/(1 − a k)` as the horizon grows (`roundCandV_share_tendsto`). The case of a ban at
+   the start is not in Lean.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). In `TwoRatesChoiceWait.lean` the wait with `m` choices at every stay
