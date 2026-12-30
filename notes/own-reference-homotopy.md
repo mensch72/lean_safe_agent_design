@@ -1055,12 +1055,22 @@ slices.
 is the hypothesis needed to include the boundary fibre `γh = 0` in the general-strength `γh`
 slice argument.
 
-**The degenerate value `η = 0`** [Lean]. `EtaZero.lean` (namespace `…OwnFixedPoint.EtaZero`): at
-`η = 0` the constants are `S = 1`, `c = 1`, the two continuation powers coincide
-(`stockHoldAfter_zero_eta`), the own-reference map is constant `1/2`
-(`stockOwnNext_zero_eta`), and `1/2` is the unique fixed point at `η = 0`
-(`stockOwnFixedPoint_zero_eta_iff`). Together with the continuity in `η` this is the anchor of the
-general-strength `η` slice, like `β = 0` for the strength slice.
+**The general-strength `η` slice projection** [Lean]. `StockOwnEtaGeneralProjection.lean`
+(namespace `…OwnFixedPoint.GeneralEtaStrengthProjection`): at `η = 0` the two continuation losses
+coincide (`stockHoldTailLoss_zero_eta`, `stockHoldLoss_zero_eta`), hence so do the continuation
+powers (`stockHoldAfter_zero_eta`), the own-reference map is constant `1/2`
+(`stockOwnNext_zero_eta`) and `1/2` is the unique fixed point at `η = 0`
+(`stockOwnFixedPoint_zero_eta_iff`); the map stays above `1/2` for every `η ≥ 0`
+(`stockOwnNext_ge_half_of_eta_nonneg`). The packaged map `etaIccMapNonneg` on `η ∈ [a,b]` with
+`a ≥ 0`, its continuity, its fixed points and the compactness of `stockOwnSηIcc β γh ζ γr a b`
+for `0 ≤ a` are proved (`isCompact_stockOwnSηIcc_nonneg`). Then, at arbitrary strength
+`β ≥ 0` and for all `γh, ζ > 0`, `γr ≥ 0`, `T ≥ 0`, the component through `(0, 1/2)` of the
+compact `η` slice over `[0,T]` projects onto the whole interval:
+`fst_connectedComponentIn_stockOwnSηIcc_zero_of_general`, `Prod.fst '' connectedComponentIn
+(stockOwnSηIcc β γh ζ γr 0 T) (0, 1/2) = Icc 0 T`. The proof applies the monotone-parameter
+projection lemma with parameter `η`, band `[1/2, stockOwnLeast γh ζ γr T β]`, residual `≤ 0` at
+`η = 0` and `≥ 0` at `η = T`; the monotonicity in `η` for `η₁ > 0` is
+`stockOwnNext_le_of_eta_le`, for `η₁ = 0` it is `stockOwnNext_zero_eta`.
 **Limits at zero strength** [Lean]. `StockOwnZeroStrengthLimit.lean` (namespace
 `…OwnFixedPoint.ZeroStrengthLimit`): every fixed point at nonnegative strength lies between `1/2`
 and the explicit logistic envelope `stockOwnZeroStrengthEnvelope γh ζ γr η β =
@@ -1087,8 +1097,9 @@ but no closed form is known. The small-strength
 thresholds are sufficient, not known to be sharp; the improved `improvedLossRatio` constant of
 `StockOwnImprovedThreshold.lean` strictly improves the uniform `γr` bound when `S < c`, and
 `StockOwnExactThreshold.lean` gives the exact optimal uniform ratio in that regime. The
-general-strength projections are proved in `StockOwnGeneralBetaProjection.lean` (in `γr`) and
-`StockOwnBetaGeneralProjection.lean` (in `β`); `StockOwnGeneralMultiplicity.lean` excludes four
+general-strength projections are proved in `StockOwnGeneralBetaProjection.lean` (in `γr`),
+`StockOwnBetaGeneralProjection.lean` (in `β`) and `StockOwnEtaGeneralProjection.lean` (in `η`);
+the `ζ` and `γh` slices at arbitrary strength remain open. `StockOwnGeneralMultiplicity.lean` excludes four
 ordered middle-regime fixed points at any positive strength and `StockOwnTotalMultiplicity.lean`
 allows at most one fixed point in each strict outer regime, but no bound on the total number of
 fixed points at general strength is proved (fixed points with the own reference exactly at one of

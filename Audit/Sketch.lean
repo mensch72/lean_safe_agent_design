@@ -426,7 +426,6 @@ import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AnyAggregationBranch
 import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.CompactExhaustion
-import Trial.Power.OwnReference.EtaZero
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.MonotoneParameterProjection
@@ -463,6 +462,7 @@ import Trial.Power.OwnReference.StockOwnContinuation
 import Trial.Power.OwnReference.StockOwnContinuity
 import Trial.Power.OwnReference.StockOwnContraction
 import Trial.Power.OwnReference.StockOwnCrossing
+import Trial.Power.OwnReference.StockOwnEtaGeneralProjection
 import Trial.Power.OwnReference.StockOwnEtaMultiplicity
 import Trial.Power.OwnReference.StockOwnEtaSlice
 import Trial.Power.OwnReference.StockOwnEtaZetaGeneralBetaCompactness
