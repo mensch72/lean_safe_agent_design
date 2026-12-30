@@ -417,8 +417,12 @@ robot. The project's candidate rules decide step by step: the soft formula of
 at a state that is not terminal has a strictly positive probability (`obey_pos`), since the softmax
 is an exponential over a positive sum; where two actions are available no action is certain
 (`obey_lt_one`); and the odds of two actions are `exp` of the difference of their scores
-(`obey_odds`). So on the stock the rule never reproduces the ban of a least-loss plan: it makes
-use unlikely, it does not exclude it.
+(`obey_odds`). If all the other parts of the score agree and the strength of the restraint of power
+is not negative, the rule never gives the action of lower long-term power the higher probability
+(`obey_power_pref`); and shifting use from date 1 to date 0 always lowers the long-term power from
+date 1 on (`roundTailL`, `roundTailL_shiftUse_lt`). So on the stock the rule never reproduces the
+ban of a least-loss plan: it makes use unlikely, it does not exclude it, and its power term always
+works against using early.
 
 **The long-term power of a plan is the candidate metric's own `L`** [Lean]. Put
 `roundL g θ K V = −logb 2 (roundLoss g θ K V)` in bits (`TwoRatesPolicy.lean`); it falls as the

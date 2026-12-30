@@ -15,10 +15,15 @@ the project's candidate rules do on the same stock.
   rule never bans an action: on the two-rates stock it never reproduces the ban of a least-loss
   plan; it only makes use unlikely. **`obey_lt_one`**: where there are two different actions, no
   action is certain either. **`obey_odds`**: the ratio of the probabilities of two actions is
-  `exp` of the difference of their scores.
+  `exp` of the difference of their scores. **`obey_power_pref`**: when all the other parts of the
+  score agree and the strength of the restraint of power is not negative, the rule never gives the
+  action with the lower long-term power the higher probability.
 * **`roundL`**: the long-term power of a plan in bits, `L = −logb 2 (roundLoss g θ K V)`. It is
   antitone in the loss (`roundL_le_iff`), so a least-loss plan maximises `L`: **`roundCandV_roundL`**
   (no ban) and **`roundBanV2_roundL`** (ban in two rounds).
+* **`roundTailL`, `roundTailL_shiftUse_lt`**: the long-term power from date 1 on of a profile over
+  `K` rounds; shifting use from date 1 to date 0 (`shiftUse a 0 δ V`, `δ > 0`) lowers it strictly.
+  So the restraint of power in the candidate rule always works against using early.
 * **`twoRoundChoice`**: the choice at the first date of a two-round stock between two plans, read
   through the two long-term powers `ℓhold` (hold: a plan that uses nothing at date 0, for example
   `roundBanV2`) and `ℓuse` (use). **`twoRoundChoice_net_sub`**: with equal assistance and a
@@ -129,6 +134,47 @@ theorem obey_lt_one {D : Proposal n St Ar Ah Γ Θ}
   have hpos := Real.exp_pos (D.score b v (D.policy p) s a')
   linarith
 
+/-- **The soft rule never prefers the action of lower long-term power** when all the other parts
+of the score agree. If two actions have the same assistance value, the same capability for the
+present goal, the same mass of what the overseer cannot prevent and the same contribution to harm,
+if the strength of the restraint of power is not negative, and if the long-term power after the
+second action is at most that after the first, then the probability of the second action is at
+most that of the first. In the two-rates stock this is the pull of the rule towards holding.
+
+* `D`, `b`, `v`, `p`, `hp`, `s`, `hs`: as in `obey_pos`
+* `a`, `a'`: two actions of the menu
+* `h1` to `h4`: the other parts of the score agree on the two actions
+* `h5`: the long-term power after `a'` is at most that after `a`
+* `hβ`: the strength of the restraint of power is not negative
+
+The result is `p s a' ≤ p s a`. -/
+theorem obey_power_pref {D : Proposal n St Ar Ah Γ Θ}
+    {b : Strengths} {v : Versions St Ar} {p : St → Ar → ℝ} (hp : D.Obeys b v p)
+    {s : St} (hs : D.model.terminal s = false) {a a' : Ar}
+    (ha : a ∈ D.model.robotMenu s) (ha' : a' ∈ D.model.robotMenu s)
+    (h1 : D.assist (D.policy p) s a = D.assist (D.policy p) s a')
+    (h2 : D.reach (D.policy p) s a = D.reach (D.policy p) s a')
+    (h3 : D.after (v.steer (D.policy p)) s a = D.after (v.steer (D.policy p)) s a')
+    (h4 : v.harm (D.policy p) s a = v.harm (D.policy p) s a')
+    (h5 : D.after (v.lp.val D.model (D.policy p) D.who) s a' ≤
+      D.after (v.lp.val D.model (D.policy p) D.who) s a)
+    (hβ : 0 ≤ b.power (v.ref (D.policy p) s)) :
+    p s a' ≤ p s a := by
+  have hb : 0 < p s a' := obey_pos hp hs ha'
+  have hscore : D.score b v (D.policy p) s a' ≤ D.score b v (D.policy p) s a := by
+    unfold Proposal.score
+    rw [h1, h2, h3, h4]
+    have hm : max 0 (v.ref (D.policy p) s -
+          D.after (v.lp.val D.model (D.policy p) D.who) s a) ≤
+        max 0 (v.ref (D.policy p) s - D.after (v.lp.val D.model (D.policy p) D.who) s a') :=
+      max_le_max_left 0 (by linarith)
+    have hmul := mul_le_mul_of_nonneg_left hm hβ
+    linarith
+  have hge : 1 ≤ p s a / p s a' := by
+    rw [obey_odds hp hs ha ha']
+    exact Real.one_le_exp (sub_nonneg.2 hscore)
+  exact (one_le_div hb).mp hge
+
 end SafeAgents.Constrained
 
 namespace SafeAgents.TwoRates
@@ -203,6 +249,84 @@ theorem roundBanV2_roundL {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 
   rw [roundL_le_iff (roundLoss_pos hg0 (by norm_num) hW.2.1)
     (roundLoss_pos hg0 (by norm_num) hB.2.1)]
   exact hleast W hW
+
+/-- **The long-term power from date 1 on** of a profile `V` over `K` rounds: `−logb 2` of the
+loss over the dates `1, …, K − 1`. This is the long-term power that the rule reads after an action
+at date 0 (`E[L(s') | s, a]`).
+
+* `g`, `θ`: the discount and the exponent of the loss
+* `K`: the number of rounds
+* `V`: the counts from date 0 on
+
+The result is a real number. -/
+noncomputable def roundTailL (g θ : ℝ) (K : ℕ) (V : ℕ → ℝ) : ℝ :=
+  roundL g θ (K - 1) fun j => V (j + 1)
+
+/-- **Using more at date 0 lowers the long-term power from date 1 on.** Shifting `δ > 0` of use
+from date 1 to date 0 (`shiftUse a 0 δ V`) leaves the counts from date 2 on unchanged and lowers
+the count at date 1 from `V 1` to `V 1 − δ`, so the loss from date 1 on rises and the long-term
+power from date 1 on falls. In the two-rates stock the restraint of power in the candidate rule
+therefore always works against using early, at every date and for every horizon: what the rule
+reads after an action is the power from the next date on.
+
+* `hg0`: `0 < g`
+* `hθ`: `0 < θ`
+* `hK`: `2 ≤ K`
+* `hV`: the counts at the dates `1, …, K − 1` are positive
+* `hδ`: `0 < δ`
+* `hV1`: `V 1 − δ > 0`
+
+The result is `roundTailL g θ K (shiftUse a 0 δ V) < roundTailL g θ K V`. -/
+theorem roundTailL_shiftUse_lt {a g θ δ : ℝ} (hg0 : 0 < g) (hθ : 0 < θ) {K : ℕ} (hK : 2 ≤ K)
+    {V : ℕ → ℝ} (hV : ∀ t, 1 ≤ t → t < K → 0 < V t) (hδ : 0 < δ) (hV1 : 0 < V 1 - δ) :
+    roundTailL g θ K (shiftUse a 0 δ V) < roundTailL g θ K V := by
+  have hn : K - 1 = (K - 2) + 1 := by omega
+  set W : ℕ → ℝ := fun j => V (j + 1) with hW
+  set W' : ℕ → ℝ := fun j => shiftUse a 0 δ V (j + 1) with hW'
+  have hW'eq : ∀ j, W' j = if j = 0 then V 1 - δ else W j := by
+    intro j
+    by_cases hj : j = 0
+    · subst hj
+      show shiftUse a 0 δ V 1 = if (0 : ℕ) = 0 then V 1 - δ else W 0
+      rw [shiftUse_of_gt (by norm_num : (0 : ℕ) < 1)]
+      simp
+    · show shiftUse a 0 δ V (j + 1) = if j = 0 then V 1 - δ else W j
+      rw [shiftUse_of_gt (by omega : (0 : ℕ) < j + 1)]
+      simp [hj]
+      exact (congrFun hW j).symm
+  have hpos : ∀ j < K - 1, 0 < W j := by
+    intro j hj
+    exact hV (j + 1) (by omega) (by omega)
+  have hpos' : ∀ j < K - 1, 0 < W' j := by
+    intro j hj
+    rw [hW'eq j]
+    split_ifs with h
+    · exact hV1
+    · exact hpos j hj
+  have hloss : roundLoss g θ (K - 1) W < roundLoss g θ (K - 1) W' := by
+    unfold roundLoss
+    rw [hn, Finset.sum_range_succ', Finset.sum_range_succ']
+    have hshift : ∀ k ∈ Finset.range (K - 2),
+        g ^ (k + 1) * W' (k + 1) ^ (-θ) = g ^ (k + 1) * W (k + 1) ^ (-θ) := by
+      intro k hk
+      have heq : W' (k + 1) = W (k + 1) := by
+        rw [hW'eq (k + 1)]
+        simp
+      rw [heq]
+    rw [Finset.sum_congr rfl hshift]
+    have hW0 : W 0 = V 1 := rfl
+    have hW0' : W' 0 = V 1 - δ := by
+      show shiftUse a 0 δ V 1 = V 1 - δ
+      rw [shiftUse_of_gt (by norm_num : (0 : ℕ) < 1)]
+      simp
+    rw [hW0, hW0']
+    have hlt : (V 1) ^ (-θ) < (V 1 - δ) ^ (-θ) :=
+      Real.rpow_lt_rpow_of_neg (by linarith) (by linarith) (by linarith)
+    simp only [pow_zero, one_mul]
+    linarith
+  change roundL g θ (K - 1) W' < roundL g θ (K - 1) W
+  exact (roundL_lt_iff (K := K - 1) (V := W') (W := W)
+    (roundLoss_pos hg0 (by omega) hpos') (roundLoss_pos hg0 (by omega) hpos)).2 hloss
 
 /-! ### The choice at one date between holding and using -/
 
