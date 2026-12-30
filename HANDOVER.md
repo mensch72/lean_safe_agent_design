@@ -25,7 +25,7 @@ during the wait (`choices_course_A_iff`); and the mere wait in the metric of the
 (`Trial/Power/Axioms/TwoRatesWait.lean`: `waitHier_metricV`, `waitHier_metricVL`,
 `waitHier_metricVL_sub`, and for one promise `waitHier_promise_not_pays` (`a < g`) and
 `waitHier_promise_pays_eventually` (`g ≤ a < 1`), also in terms of the rates, and the witness
-`waitHier_axiomA_witness` for Axiom A; `waitHier_metricL_lt_of_metricVL_lt`: lower `V_L` is
+`waitHier_axiomA_witness` and `waitHier_axiomA_witness_L` for Axiom A; `waitHier_metricL_lt_of_metricVL_lt`: lower `V_L` is
 higher `L`). Waits of all laws are begun in
 `Trial/Power/Axioms/TwoRatesLaws.lean` (`disc_rpow_le`: Jensen's inequality
 `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`; `disc_lt_disc`: the discount falls strictly with

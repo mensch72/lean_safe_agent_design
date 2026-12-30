@@ -35,6 +35,8 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   criteria written with the rates, the second with `ω_H > 0`.
 * **`waitHier_axiomA_witness`**: if `ω_r < ζ ω_H`, some promise never pays, however long the wait
   before it is.
+* **`waitHier_axiomA_witness_L`**: and in terms of the long-term power `L`, this promise never
+  makes `L` larger than without it.
 * **`waitHier_metricL_lt_of_metricVL_lt`**, **`waitHier_metricL_le_of_metricVL_le`**: a promise that
   lowers `V_L` at the start of the wait raises the long-term power `L` there (for positive
   continuation powerlessness); not lowering it does not raise `L`.
@@ -701,6 +703,45 @@ theorem waitHier_metricL_le_of_metricVL_le {K : ℕ} {d : ℝ} (hd : 0 < d) (m :
   have hlog := Real.logb_le_logb_of_le one_lt_two hpos_y hle
   have hη' : 0 < 1 / m.η := one_div_pos.2 hη
   nlinarith
+
+
+/-- **Axiom A on a mere wait in terms of the long-term power `L`**: if `ω_r < ζ ω_H`, there is a
+promise whose long-term power `L` at the start of the wait is never larger than without it,
+however long the wait before it is. -/
+theorem waitHier_axiomA_witness_L {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    (hrate : m.ωr < m.ζ * m.ωH) :
+    ∃ (Vx0 Vy0 Lx Ly : ℝ), 1 ≤ Vx0 ∧ Vx0 < Vy0 ∧ 0 < Lx ∧ 0 < Ly ∧
+      ∀ K : ℕ, (waitHier K d).metricL m (fun _ _ => Vy0) (fun _ => Ly) [⟨(), 0⟩] ≤
+        (waitHier K d).metricL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] := by
+  set B : ℝ := (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * 1 *
+      (expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - expFactor m.ωH d ^ m.ζ)) with hB
+  have hg1 : expFactor m.ωr d < 1 := expFactor_lt_one hr hd
+  have hag : expFactor m.ωH d ^ m.ζ < expFactor m.ωr d :=
+    (expFactor_rpow_lt_expFactor_iff hd).2 hrate
+  have hBpos : 0 < B := by
+    rw [hB]
+    have h1 : 0 < 1 / m.ωr := one_div_pos.2 hr
+    have h2 : 0 < 1 - expFactor m.ωr d := by linarith
+    have h3 : 0 < m.η / m.ζ := div_pos hη hζ
+    have h4 : 0 < expFactor m.ωH d ^ m.ζ := Real.rpow_pos_of_pos (Real.exp_pos _) _
+    have h5 : 0 < expFactor m.ωr d - expFactor m.ωH d ^ m.ζ := by linarith
+    have h6 : 0 < expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - expFactor m.ωH d ^ m.ζ) :=
+      div_pos h4 h5
+    positivity
+  refine ⟨1, 2, 1, 1 + B, le_rfl, one_lt_two, one_pos, by linarith, fun K => ?_⟩
+  have hloss : (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * (2 - 1) *
+      (expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - expFactor m.ωH d ^ m.ζ)) ≤
+        (1 + B) - 1 := by
+    rw [hB]; norm_num
+  have hnot := waitHier_promise_not_pays_rates hd m hζ hξ hη hr hp hrate
+    (Vx0 := 1) (Vy0 := 2) (Lx := 1) (Ly := 1 + B) le_rfl (by norm_num) (by norm_num)
+    hloss K
+  exact waitHier_metricL_le_of_metricVL_le hd m hζ hξ hη hr hp
+    (fun _ _ => 2) (fun _ _ => 1)
+    (fun _ _ => show (1 : ℝ) ≤ 2 by norm_num) (fun _ _ => le_rfl)
+    (fun _ => 1 + B) (fun _ => 1)
+    (by linarith : 0 < (1 + B)) one_pos hnot
 
 end TwoRates
 
