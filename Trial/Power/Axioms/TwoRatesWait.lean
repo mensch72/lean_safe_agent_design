@@ -57,6 +57,9 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitWeight_sub_pow_le`**: for `0 < a < g`, `waitWeight a g K − g^K ≤ a/(g − a) g^K`.
 * **`waitHier_asset_value_tendsto_zero_lt`**: for `a < g` and `R g < 1`, the value of an asset of
   amount `ε R^K` released at the edge tends to 0.
+* **`waitModel_wayTerm_gen`**, **`waitHier_count_gen`**, **`waitHier_metricV_gen`**: for a general
+  unit of volume `p₀ > 0` the count of the mere wait is
+  `waitCount (p₀^(ζ−1) * expFactor ωH d ^ ζ) V0 (K − x)`.
 -/
 
 namespace SafeAgents
@@ -1085,6 +1088,83 @@ theorem waitHier_asset_value_tendsto_zero_lt {d : ℝ} (hd : 0 < d) (m : MetricP
             apply mul_le_mul_of_nonneg_left hw
             positivity
       _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (a / (g - a)) * (R ^ K * g ^ K) := by ring
+
+
+/-! ### General unit of volume `p₀` -/
+
+/-- the term of the single waypoint of the mere wait for a general unit of volume `p₀`:
+`p₀^(ζ−1) * expFactor ωH d ^ ζ`. -/
+theorem waitModel_wayTerm_gen (K : ℕ) (d : ℝ) (ζ ωH p₀ : ℝ) (hp : 0 < p₀) (x : ℕ) :
+    (waitModel K d).wayTerm (termReal ζ) p₀ (expFactor ωH) () x ((none : Option Unit), x + 1) =
+      p₀ ^ (ζ - 1) * expFactor ωH d ^ ζ := by
+  have hw : (waitModel K d).wayW () ((none : Option Unit), x + 1) = 1 := by
+    simp [WayModel.wayW, waitModel]
+  have hq : (waitModel K d).aimQ (expFactor ωH) () x ((none : Option Unit), x + 1) =
+      expFactor ωH d := by
+    show Meas.expect (Meas.pure d) (expFactor ωH) = expFactor ωH d
+    exact Meas.expect_pure _ _
+  rw [WayModel.wayTerm, hw, hq, termReal]
+  have hbase : (1 / p₀ : ℝ) ^ (1 - ζ) = p₀ ^ (ζ - 1) := by
+    rw [one_div, Real.rpow_def_of_pos (inv_pos.2 hp), Real.rpow_def_of_pos hp]
+    rw [show Real.log p₀⁻¹ * (1 - ζ) = Real.log p₀ * (ζ - 1) by rw [Real.log_inv]; ring]
+  rw [hbase]
+
+/-- the count of the mere wait for a general unit of volume at the edge. -/
+theorem waitHier_count_edge_gen (K : ℕ) (d : ℝ) (ζ ωH p₀ : ℝ)
+    (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) :
+    (waitHier K d).count (termReal ζ) p₀ (expFactor ωH) Vbar () [⟨(), K⟩] = Vbar () [⟨(), K⟩] := by
+  refine (waitHier K d).count_edge (termReal ζ) p₀ (expFactor ωH) Vbar () ?_ ?_
+  · exact Hierarchy.single_hand_one (waitModel K d) (fun _ => 1) ⟨(), K⟩
+  · show (waitModel K d).terminal K = true
+    exact waitModel_terminal K d K (le_refl K)
+
+/-- the step of the count of the mere wait for a general unit of volume. -/
+theorem waitHier_count_step_gen (K : ℕ) (d : ℝ) (ζ ωH p₀ : ℝ) (hp : 0 < p₀)
+    (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) (x : ℕ) (hx : x < K) :
+    (waitHier K d).count (termReal ζ) p₀ (expFactor ωH) Vbar () [⟨(), x⟩] =
+      1 + (p₀ ^ (ζ - 1) * expFactor ωH d ^ ζ) *
+        (waitHier K d).count (termReal ζ) p₀ (expFactor ωH) Vbar () [⟨(), x + 1⟩] := by
+  have hh : (waitHier K d).hand [⟨(), x⟩] = none :=
+    Hierarchy.single_hand_one (waitModel K d) (fun _ => 1) ⟨(), x⟩
+  have ht : ((waitHier K d).model ()).terminal x = false := waitModel_terminal_ne K d x (by omega)
+  rw [(waitHier K d).count_move (waitHier_lawful K d).hand (waitHier_lawful K d).way
+    (termReal ζ) p₀ (expFactor ωH) Vbar () hh ht]
+  simp only [waitHier, Hierarchy.single]
+  rw [waitModel_ways K d x (by omega), Finset.sum_singleton, waitModel_wayTerm_gen K d ζ ωH p₀ hp x]
+
+/-- **The count of a mere wait for a general unit of volume**: `V x = waitCount a V0 (K − x)` with
+`a = p₀^(ζ−1) * expFactor ωH d ^ ζ`. -/
+theorem waitHier_count_gen_aux (K : ℕ) (d : ℝ) (ζ ωH p₀ : ℝ) (hp : 0 < p₀)
+    (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) :
+    ∀ j x : ℕ, x + j = K →
+      (waitHier K d).count (termReal ζ) p₀ (expFactor ωH) Vbar () [⟨(), x⟩] =
+        waitCount (p₀ ^ (ζ - 1) * expFactor ωH d ^ ζ) (Vbar () [⟨(), K⟩]) j := by
+  intro j
+  induction j with
+  | zero =>
+    intro x hx
+    have hxK : x = K := by omega
+    rw [hxK]
+    simpa [waitCount] using waitHier_count_edge_gen K d ζ ωH p₀ Vbar
+  | succ j ih =>
+    intro x hx
+    have hlt : x < K := by omega
+    rw [waitHier_count_step_gen K d ζ ωH p₀ hp Vbar x hlt]
+    rw [ih (x + 1) (by omega), waitCount_succ]
+
+theorem waitHier_count_gen (K : ℕ) (d : ℝ) (ζ ωH p₀ : ℝ) (hp : 0 < p₀)
+    (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) (x : ℕ) (hx : x ≤ K) :
+    (waitHier K d).count (termReal ζ) p₀ (expFactor ωH) Vbar () [⟨(), x⟩] =
+      waitCount (p₀ ^ (ζ - 1) * expFactor ωH d ^ ζ) (Vbar () [⟨(), K⟩]) (K - x) :=
+  waitHier_count_gen_aux K d ζ ωH p₀ hp Vbar (K - x) x (by omega)
+
+/-- **The count `V` of the metric on a mere wait with a general unit of volume**. -/
+theorem waitHier_metricV_gen (K : ℕ) (d : ℝ) (m : MetricPar) (hp : 0 < m.p₀)
+    (Vbar : Unit → Sit Unit (fun _ => ℕ) → ℝ) (x : ℕ) (hx : x ≤ K) :
+    (waitHier K d).metricV m Vbar () [⟨(), x⟩] =
+      waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar () [⟨(), K⟩]) (K - x) := by
+  unfold Hierarchy.metricV
+  exact waitHier_count_gen K d m.ζ m.ωH m.p₀ hp Vbar x hx
 
 end TwoRates
 
