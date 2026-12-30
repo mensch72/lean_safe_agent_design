@@ -20,7 +20,9 @@ their closed forms, the loss-sum bounds behind Axioms A and B, the bounded/unbou
 dichotomy (`promiseSum_bounded_iff`, `waitB_iff`), the equality case at `a = g`
 (`promiseSum_at_eq_bounds`, `geomSum_max_eq_iff`), the bound on the growth of assets
 (`waitB_restricted_iff`, `waitB_restricted_exp_iff`) and the first case of choices during the
-wait (`choices_course_A_iff`). No axiom is stated on a model yet.** The session that wrote
+wait (`choices_course_A_iff`); and the mere wait in the metric of the main theorem
+(`Trial/Power/Axioms/TwoRatesWait.lean`: `waitHier_metricV`, `waitHier_metricVL` and
+`waitHier_metricVL_sub`). No axiom is stated on a model yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
 at the moment, so fetch and merge before each batch.
 
