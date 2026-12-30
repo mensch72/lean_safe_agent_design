@@ -166,6 +166,18 @@ and the counterexample `not_isConnected_closure_monotoneStepGraph`;
 `TwoRatesStockOwnSaddleNode.lean`: `saddle_least_critical`, `saddle_not_fixed_of_beta_gt`,
 `saddle_least_gt_three_quarters`, `saddle_least_jump_bound`,
 `not_continuousAt_stockOwnLeast_saddle`;
+`TwoRatesStockOwnJumps.lean`: one-sided jump limits are fixed points
+(`stockOwnFixedPoint_rightLim_stockOwnLeast`, `stockOwnFixedPoint_leftLim_stockOwnGreatest`),
+jump implies two fixed points (`exists_two_fixedPoints_of_not_continuousAt_stockOwnLeast`),
+countable discontinuities (`countable_not_continuousWithinAt_stockOwnLeast`);
+`TwoRatesStockOwnFilledGraph.lean`: `saddle_completedGraph_membership`,
+`saddle_completedGraph_not_subset_stockOwnS`; `TwoRatesStockOwnCrossing.lean`:
+`stockOwnNext_sign_between_consecutive_fixedPoints`,
+`stockOwnNext_alternates_between_three_intermediate_fixedPoints`;
+`TwoRatesStockOwnParameterEndpoints.lean`: `stockOwnRef_one_le_useAfter_of_power_bound`,
+`stockOwnFixedPoint_iff_half_of_power_bound`, `stockOwnFixedPoint_iff_half_of_small_gammah`,
+`stockOwnFixedPoint_iff_half_of_large_zeta`, `tendsto_stockOwnExtremes_small_gammah`,
+`tendsto_stockOwnExtremes_small_eta`, `tendsto_stockOwnExtremes_large_zeta`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

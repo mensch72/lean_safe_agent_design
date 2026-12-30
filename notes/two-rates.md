@@ -711,6 +711,52 @@ point at or below `3/4` (`saddle_not_fixed_of_beta_gt`) and the least fixed poin
 (`saddle_least_gt_three_quarters`); the jump exceeds `1/68` (`saddle_least_jump_bound`) and
 the least branch is not continuous at `β₀` (`not_continuousAt_stockOwnLeast_saddle`).
 
+**Jumps of the extreme branches** [Lean]. `TwoRatesStockOwnJumps.lean` (namespace
+`…OwnFixedPoint.Jumps`): the right limit of `stockOwnLeast` at `b ≥ 0` and the left limit of
+`stockOwnGreatest` at `b > 0` are fixed points at `b`
+(`stockOwnFixedPoint_rightLim_stockOwnLeast`, `stockOwnFixedPoint_leftLim_stockOwnGreatest`);
+the other sides do not jump (`leftLim_stockOwnLeast`, `rightLim_stockOwnGreatest`); a strict
+jump (equivalently failure of one-sided continuity, or any discontinuity at `b > 0`) gives two
+distinct fixed points at `b` (`exists_two_fixedPoints_of_stockOwnLeast_lt_rightLim`,
+`exists_two_fixedPoints_of_not_continuousAt_stockOwnLeast`, …); the discontinuity sets are
+countable (`countable_not_continuousWithinAt_stockOwnLeast`, … from Mathlib's
+`MonotoneOn.countable_not_continuousWithinAt`); the explicit saddle-node yields two fixed
+points (`saddle_two_fixedPoints_of_least_discontinuity`).
+
+**Filled graph not inside the fixed-point set** [Lean]. `TwoRatesStockOwnFilledGraph.lean`
+(namespace `…M9FilledGraph`): with one-sided limits defined by sSup/sInf, at the saddle node
+`(β₀, 3/4)` belongs to the completed graph of `stockOwnLeast` (`saddle_completedGraph_membership`)
+while `3/4` is not a fixed point at `β₀` (`saddle_not_fixed_three_quarters`); hence filling the
+vertical jump does not stay in the fixed-point set (`saddle_completedGraph_not_subset_stockOwnS`).
+
+**Crossing structure of `φ`** [Lean]. `TwoRatesStockOwnCrossing.lean` (namespace
+`…CrossingAnalysis`): `stockOwnPhi x < 0 ↔ stockOwnNext x < x` and `> 0 ↔ x < stockOwnNext x`
+(`stockOwnPhi_neg_iff_lt_stockOwnNext`, `stockOwnPhi_pos_iff_stockOwnNext_lt`); a continuous
+function without zeros on an open interval has constant sign
+(`sign_eq_neg_or_pos_of_continuousOn_of_ne_zero_on_Ioo`), so `stockOwnNext x − x` has constant
+sign between consecutive fixed points (`stockOwnNext_sign_between_consecutive_fixedPoints`)
+and alternates across the three fixed points of the explicit example
+(`stockOwnNext_alternates_between_three_intermediate_fixedPoints`).
+
+**Endpoints in `γh`, `ζ`, `η`** [Lean]. `TwoRatesStockOwnParameterEndpoints.lean` (namespace
+`…ParameterEndpoints`): the exact gap `H − (1 + γr) = γr² 2^(−η/ζ) − (1 + γr)(1 − (1 + γh^ζ)^(−η/ζ))`
+(`stockHoldLoss_sub_useTailLoss_eq`) gives the power bound
+`(1 + γr)(η/ζ) γh^ζ ≤ γr² 2^(−η/ζ)` for `r(1) ≤ ℓu`
+(`stockUseTailLoss_le_stockHoldLoss_of_power_bound`,
+`stockOwnRef_one_le_useAfter_of_power_bound`), hence `1/2` is the only fixed point for every
+real `β` under that bound (`stockOwnFixedPoint_iff_half_of_power_bound`), and both extremes
+are `1/2` (`stockOwnExtremes_eq_half_of_power_bound`). Corollaries: `θ ≤ 1` with
+`(1 + γr) θ γh^ζ ≤ γr²/2` (`stockOwnFixedPoint_iff_half_of_small_theta`); small `γh`, below
+`stockOwnSmallGammaHThreshold ζ γr η = (γr² 2^(−η/ζ)/((1 + γr)(η/ζ)))^(1/ζ)`
+(`stockOwnFixedPoint_iff_half_of_small_gammah`, `exists_small_gammah_unique_half`); large `ζ`
+for `0 < γh ≤ 1` with `2(1 + γr) η ≤ γr² ζ` (`stockOwnFixedPoint_iff_half_of_large_zeta`);
+small `η` (`stockOwnFixedPoint_iff_half_of_small_eta`, `exists_small_eta_unique_half');
+e.g. `γh = 1/4`, `ζ = 1`, `γr = 1`, `η = 1` has unique fixed point `1/2`
+(`stockOwnFixedPoint_iff_half_of_quarter_example`). Limits: both extreme branches tend to
+`1/2` as `γh → 0⁺` (`tendsto_stockOwnExtremes_small_gammah`), as `η → 0⁺`
+(`tendsto_stockOwnExtremes_small_eta`), and as `ζ → ∞` for `0 < γh ≤ 1`
+(`tendsto_stockOwnExtremes_large_zeta`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

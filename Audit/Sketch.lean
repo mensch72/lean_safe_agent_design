@@ -434,6 +434,10 @@ import Trial.Power.Axioms.TwoRatesStockOwnComparativeStatics
 import Trial.Power.Axioms.TwoRatesStockOwnContinuation
 import Trial.Power.Axioms.TwoRatesStockOwnGammaR
 import Trial.Power.Axioms.TwoRatesStockOwnSaddleNode
+import Trial.Power.Axioms.TwoRatesStockOwnJumps
+import Trial.Power.Axioms.TwoRatesStockOwnFilledGraph
+import Trial.Power.Axioms.TwoRatesStockOwnCrossing
+import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints
 import Trial.Power.Axioms.TwoRatesStockOwnIntermediate
 import Trial.Power.Axioms.TwoRatesStockOwnIntermediateExample
 import Trial.Power.Axioms.TwoRatesCandFeasibility
