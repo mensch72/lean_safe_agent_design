@@ -78,6 +78,8 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   asset at the edge, for a general unit of volume `p₀ > 0`.
 * **`waitHier_axiomA_witness_gen`**, **`waitHier_axiomA_witness_L_gen`**: the witness of Axiom A,
   and its form in terms of `L`, for a general unit of volume `p₀ > 0`.
+* **`waitB_rate_below`**: when `ω_r < ζ ω_H`, no growth rate `r < ω_r` breaks Axiom B:
+  at `R = e^(r d)` the product `R^K w(K)` tends to 0.
 -/
 
 namespace SafeAgents
@@ -1762,6 +1764,48 @@ theorem waitHier_axiomA_witness_L_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
     (fun _ => 1 + B) (fun _ => 1)
     (by linarith : 0 < (1 + B)) one_pos hnot
 
+
+
+/-- **Below `ω_r` no growth rate breaks Axiom B** when `ω_r < ζ ω_H`: for `r < ω_r` the asset
+`R = e^(r d)` has `R^K w(K) → 0`, so a release after many stays is worth less than a release at
+once. -/
+theorem waitB_rate_below {ζ ωH ωr d r : ℝ} (hd : 0 < d) (hωrH : ωr < ζ * ωH) (hr : r < ωr) :
+    ∃ K0 : ℕ, ∀ K ≥ K0, (Real.exp (r * d)) ^ K *
+      waitWeight (Real.exp (-(ζ * ωH * d))) (Real.exp (-(ωr * d))) K ≤ 1 := by
+  set a : ℝ := Real.exp (-(ζ * ωH * d)) with ha_def
+  set g : ℝ := Real.exp (-(ωr * d)) with hg_def
+  set R : ℝ := Real.exp (r * d) with hR_def
+  have ha0 : 0 < a := Real.exp_pos _
+  have hg0 : 0 < g := Real.exp_pos _
+  have hR0 : 0 < R := Real.exp_pos _
+  have hRg_lt : R * g < 1 := by
+    rw [← Real.exp_add, Real.exp_lt_one_iff]
+    nlinarith
+  have hag : a < g := by
+    rw [ha_def, hg_def]
+    exact (exp_wait_lt hd).2 hωrH
+  have hga : 0 < g - a := by linarith
+  have hbound : ∀ K : ℕ, waitWeight a g K ≤ g ^ K * (g / (g - a)) := by
+    intro K
+    have h := waitWeight_sub_pow_le ha0 hag K
+    have heq : 1 + a / (g - a) = g / (g - a) := by field_simp; ring
+    calc waitWeight a g K ≤ g ^ K + a / (g - a) * g ^ K := by linarith
+      _ = g ^ K * (1 + a / (g - a)) := by ring
+      _ = g ^ K * (g / (g - a)) := by rw [heq]
+  have hlim : Tendsto (fun K : ℕ => (R * g) ^ K * (g / (g - a))) atTop (nhds 0) := by
+    have h1 := tendsto_pow_atTop_nhds_zero_of_lt_one (mul_nonneg hR0.le hg0.le) hRg_lt
+    simpa using h1.mul_const (g / (g - a))
+  have hev : ∀ᶠ K : ℕ in atTop, (R * g) ^ K * (g / (g - a)) < 1 :=
+    hlim.eventually (Iio_mem_nhds zero_lt_one)
+  rw [Filter.eventually_atTop] at hev
+  obtain ⟨K0, hK0⟩ := hev
+  refine ⟨K0, fun K hK => ?_⟩
+  have h1 : R ^ K * waitWeight a g K ≤ R ^ K * (g ^ K * (g / (g - a))) :=
+    mul_le_mul_of_nonneg_left (hbound K) (pow_nonneg hR0.le K)
+  have h2 : R ^ K * (g ^ K * (g / (g - a))) = (R * g) ^ K * (g / (g - a)) := by
+    rw [← mul_assoc, ← mul_pow]
+  rw [h2] at h1
+  linarith [hK0 K hK]
 
 
 end TwoRates

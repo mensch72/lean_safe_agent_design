@@ -1045,6 +1045,7 @@ theorem waitB_rate_breaks {ζ ωH ωr d r : ℝ} (hd : 0 < d) (hωr : ωr ≤ r)
         _ = R ^ K * g ^ K := by rw [mul_pow]
         _ ≤ R ^ K * waitWeight a g K := mul_le_mul_of_nonneg_left hw (pow_nonneg hR0.le K)
 
+
 end TwoRates
 
 end SafeAgents
