@@ -505,6 +505,7 @@ import Trial.Power.OwnReference.StockOwnSmallStrengthHomotopy
 import Trial.Power.OwnReference.StockOwnSoftComparison
 import Trial.Power.OwnReference.StockOwnSoftThreshold
 import Trial.Power.OwnReference.StockOwnTotalMultiplicity
+import Trial.Power.OwnReference.StockOwnZeroStrengthLimit
 import Trial.Power.OwnReference.StockOwnZetaSlice
 import Trial.Power.OwnReference.SwitchAggregations
 import Trial.Power.OwnReference.SwitchAnyAudit

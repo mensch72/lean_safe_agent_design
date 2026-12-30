@@ -1061,6 +1061,15 @@ slice argument.
 (`stockOwnNext_zero_eta`), and `1/2` is the unique fixed point at `η = 0`
 (`stockOwnFixedPoint_zero_eta_iff`). Together with the continuity in `η` this is the anchor of the
 general-strength `η` slice, like `β = 0` for the strength slice.
+**Limits at zero strength** [Lean]. `StockOwnZeroStrengthLimit.lean` (namespace
+`…OwnFixedPoint.ZeroStrengthLimit`): every fixed point at nonnegative strength lies between `1/2`
+and the explicit logistic envelope `stockOwnZeroStrengthEnvelope γh ζ γr η β =
+stockLogistic (β (ℓ_hold − ℓ_use))` (`stockOwnFixedPoint_mem_zeroStrengthEnvelope`,
+`dist_stockOwnFixedPoint_zero_le_envelope`); the envelope tends to `1/2` as `β → 0⁺`
+(`tendsto_stockOwnZeroStrengthEnvelope_zero_right`), so every fixed-point selection on positive
+strengths tends to `1/2` from the right with a uniform distance bound
+(`tendsto_zero_of_fixedPoint_selection_of_pos`), in particular the least and the greatest fixed
+points (`tendsto_stockOwnLeast_zero_right`, `tendsto_stockOwnGreatest_zero_right`).
 
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
