@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # Two rates: the sums of a mere wait
@@ -15,6 +17,12 @@ less in `V_L`.
   `R^K * waitWeight a g K` tends to 0.
 * **`waitWeight_R_gt_one`**: for `0 < a < g` and `K ≥ 1`, at `R = 1/g`
   the product is greater than 1.
+* `geomTail r K = ∑_{j=1}^K r^j`: bounded by `r/(1-r)` when `r < 1`, grows without bound
+  when `1 ≤ r`.
+* `waitCount a V0 K` solves `V_j = 1 + a V_{j-1}` with `V_0 = V0`; its closed form is
+  `geomSum a K + a^K V0`, and two counts differ by `a^K (V0' − V0)`.
+* **`rpow_neg_sub_bounds`**: for `1 ≤ x ≤ y ≤ M` and `0 < θ`,
+  `θ M^(−(θ+1)) (y−x) ≤ x^(−θ) − y^(−θ) ≤ θ (y−x)`.
 -/
 
 namespace SafeAgents
@@ -218,6 +226,150 @@ theorem waitWeight_inv_gt_one {a g : ℝ} (ha : 0 < a) (hg : a < g) {K : ℕ} (h
   have htwo : geomSum (a / g) 2 = 1 + a / g := by
     simp [geomSum, Finset.sum_range_succ]
   exact (htwo ▸ (show 1 < 1 + a / g by linarith)).trans_le hmono
+
+/-- the tail `∑_{j=1}^K r^j = r + r^2 + … + r^K`. -/
+noncomputable def geomTail (r : ℝ) (K : ℕ) : ℝ :=
+  ∑ j ∈ Finset.range K, r ^ (j + 1)
+
+theorem geomTail_zero (r : ℝ) : geomTail r 0 = 0 := by
+  simp [geomTail]
+
+theorem geomTail_eq_geomSum (r : ℝ) (K : ℕ) :
+    geomTail r K = r * geomSum r K := by
+  rw [geomTail, geomSum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [pow_succ']
+
+theorem geomTail_eq_geomSum_sub (r : ℝ) (K : ℕ) :
+    geomTail r K = geomSum r (K + 1) - 1 := by
+  rw [geomTail_eq_geomSum, geomSum_succ_eq]
+  ring
+
+theorem geomTail_ge_nat {r : ℝ} (hr : 1 ≤ r) (K : ℕ) :
+    (K : ℝ) ≤ geomTail r K := by
+  induction K with
+  | zero => simp [geomTail_zero]
+  | succ K ih =>
+    rw [geomTail, show K + 1 = K + 1 by rfl, Finset.sum_range_succ]
+    have hlast : 1 ≤ r ^ (K + 1) := one_le_pow₀ hr
+    push_cast
+    have ih' : (K : ℝ) ≤ ∑ j ∈ Finset.range K, r ^ (j + 1) := by
+      simpa [geomTail] using ih
+    linarith
+
+theorem geomTail_tendsto_atTop {r : ℝ} (hr : 1 ≤ r) :
+    Tendsto (fun K : ℕ => geomTail r K) atTop atTop := by
+  refine tendsto_atTop_mono (fun K => geomTail_ge_nat hr K) ?_
+  exact tendsto_natCast_atTop_atTop (R := ℝ)
+
+theorem geomTail_le_of_lt_one {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (K : ℕ) :
+    geomTail r K ≤ r / (1 - r) := by
+  rw [geomTail_eq_geomSum]
+  have h := mul_le_mul_of_nonneg_left (geomSum_le_inv hr0 hr1 K) hr0
+  calc r * geomSum r K ≤ r * (1 / (1 - r)) := h
+    _ = r / (1 - r) := by ring
+
+theorem geomTail_a_div_g_le {a g : ℝ} (ha : 0 < a) (hg : a < g) (K : ℕ) :
+    geomTail (a / g) K ≤ a / (g - a) := by
+  have hgpos : 0 < g := ha.trans hg
+  have hr0 : 0 ≤ a / g := div_pos ha hgpos |>.le
+  have hr1 : a / g < 1 := (div_lt_one hgpos).2 hg
+  refine (geomTail_le_of_lt_one hr0 hr1 K).trans_eq ?_
+  field_simp [hgpos.ne']
+
+/-- the count `j` stays before the end of a mere wait, with value `V0` at the end:
+`V 0 = V0`, `V (j+1) = 1 + a * V j`. -/
+noncomputable def waitCount (a V0 : ℝ) : ℕ → ℝ
+  | 0 => V0
+  | K + 1 => 1 + a * waitCount a V0 K
+
+theorem waitCount_succ (a V0 : ℝ) (K : ℕ) :
+    waitCount a V0 (K + 1) = 1 + a * waitCount a V0 K := rfl
+
+theorem waitCount_closed (a V0 : ℝ) (K : ℕ) :
+    waitCount a V0 K = geomSum a K + a ^ K * V0 := by
+  induction K with
+  | zero => simp [waitCount, geomSum]
+  | succ K ih =>
+    rw [waitCount_succ, ih, geomSum_succ_eq, pow_succ]
+    ring
+
+theorem waitCount_sub (a x y : ℝ) (K : ℕ) :
+    waitCount a y K - waitCount a x K = a ^ K * (y - x) := by
+  induction K with
+  | zero => simp [waitCount]
+  | succ K ih =>
+    have hpow : a ^ (K + 1) = a * a ^ K := by rw [pow_succ']
+    rw [waitCount_succ, waitCount_succ, hpow]
+    calc 1 + a * waitCount a y K - (1 + a * waitCount a x K)
+        = a * (waitCount a y K - waitCount a x K) := by ring
+      _ = a * (a ^ K * (y - x)) := by rw [ih]
+      _ = a * a ^ K * (y - x) := by ring
+
+theorem one_le_waitCount {a V0 : ℝ} (ha : 0 ≤ a) (hV0 : 1 ≤ V0) (K : ℕ) :
+    1 ≤ waitCount a V0 K := by
+  induction K with
+  | zero => simpa [waitCount] using hV0
+  | succ K ih =>
+    rw [waitCount_succ]
+    have := mul_nonneg ha (zero_le_one.trans ih)
+    linarith
+
+theorem waitCount_mono {a V0 V1 : ℝ} (ha : 0 ≤ a) (h : V0 ≤ V1) (K : ℕ) :
+    waitCount a V0 K ≤ waitCount a V1 K := by
+  induction K with
+  | zero => simpa [waitCount] using h
+  | succ K ih =>
+    rw [waitCount_succ, waitCount_succ]
+    have h' := mul_le_mul_of_nonneg_left ih ha
+    linarith
+
+theorem rpow_neg_sub_bounds {θ x y M : ℝ} (hθ : 0 < θ) (hx : 1 ≤ x) (hxy : x ≤ y)
+    (hyM : y ≤ M) :
+    θ * M ^ (-(θ + 1)) * (y - x) ≤ x ^ (-θ) - y ^ (-θ) ∧
+      x ^ (-θ) - y ^ (-θ) ≤ θ * (y - x) := by
+  have hxpos : 0 < x := lt_of_lt_of_le zero_lt_one hx
+  rcases hxy.eq_or_lt with rfl | hlt
+  · simp
+  · have hMpos : 0 < M := hxpos.trans_le (hxy.trans hyM)
+    let f : ℝ → ℝ := fun t => t ^ (-θ)
+    have hcont : ContinuousOn f (Set.Icc x y) := by
+      apply ContinuousOn.rpow_const continuousOn_id
+      intro t ht
+      exact Or.inl (ne_of_gt (hxpos.trans_le ht.1))
+    have hderiv : ∀ t ∈ Set.Ioo x y,
+        HasDerivAt f (-θ * t ^ (-(θ + 1))) t := by
+      intro t ht
+      have htpos : 0 < t := hxpos.trans ht.1
+      have h := (Real.hasDerivAt_rpow_const (x := t) (p := -θ) (Or.inl htpos.ne'))
+      refine h.congr_deriv ?_
+      have hp : -θ - 1 = -(θ + 1) := by ring
+      rw [hp]
+    obtain ⟨c, hc, hcderiv⟩ := exists_hasDerivAt_eq_slope f
+      (fun t => -θ * t ^ (-(θ + 1))) hlt hcont hderiv
+    have hcpos : 0 < c := hxpos.trans hc.1
+    have hc1 : 1 ≤ c := hx.trans hc.1.le
+    have hcM : c ≤ M := hc.2.le.trans hyM
+    have hle1 : c ^ (-(θ + 1)) ≤ 1 := by
+      have h := Real.rpow_le_rpow_of_nonpos zero_lt_one hc1 (by linarith : -(θ + 1) ≤ 0)
+      rwa [Real.one_rpow] at h
+    have hgeM : M ^ (-(θ + 1)) ≤ c ^ (-(θ + 1)) :=
+      Real.rpow_le_rpow_of_nonpos hcpos hcM (by linarith : -(θ + 1) ≤ 0)
+    have hxypos : 0 < y - x := sub_pos.2 hlt
+    have hslope : x ^ (-θ) - y ^ (-θ) = θ * c ^ (-(θ + 1)) * (y - x) := by
+      have h := hcderiv
+      rw [eq_div_iff hxypos.ne'] at h
+      dsimp [f] at h
+      linarith
+    constructor
+    · rw [hslope]
+      refine mul_le_mul_of_nonneg_right ?_ hxypos.le
+      exact mul_le_mul_of_nonneg_left hgeM hθ.le
+    · rw [hslope, mul_assoc]
+      have h1 : θ * c ^ (-(θ + 1)) ≤ θ := by
+        nlinarith [mul_le_mul_of_nonneg_left hle1 hθ.le]
+      have h2 := mul_le_mul_of_nonneg_right h1 hxypos.le
+      simpa only [mul_assoc] using h2
 
 end TwoRates
 
