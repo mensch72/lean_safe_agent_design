@@ -27,7 +27,9 @@ during the wait (`choices_course_A_iff`); and the mere wait in the metric of the
 `waitHier_promise_pays_eventually` (`g ≤ a < 1`), also in terms of the rates, and the witness
 `waitHier_axiomA_witness` for Axiom A). Waits of all laws are begun in
 `Trial/Power/Axioms/TwoRatesLaws.lean` (`disc_rpow_le`: Jensen's inequality
-`(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`). No axiom is stated on a model yet.** The session that wrote
+`(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`; `disc_lt_disc`: the discount falls strictly with
+the rate on a stay that is not sure zero; `disc_rpow_lt_disc`: `a < g` for every law if
+`ω_r < ζ ω_H`). No axiom is stated on a model yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
 at the moment, so fetch and merge before each batch.
 

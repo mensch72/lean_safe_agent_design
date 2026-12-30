@@ -9,8 +9,12 @@ import Mathlib.Analysis.Convex.Integral
 
 * **`expFactor_pow_eq`**: `e^(−ω t) ^ ζ = e^(−ζ ω t)`.
 * **`disc_rpow_le`**: for `ζ ≥ 1` and `ω_H ≥ 0`, Jensen's inequality gives
-  `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d`, the first half of "Axiom A holds for stays of all laws if
-  `ζ ω_H > ω_r` and `ζ ≥ 1`".
+  `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d`.
+* **`disc_le_disc`**, **`disc_lt_disc`**: the discount falls with the rate, and strictly so on a
+  stay that is not sure zero.
+* **`disc_rpow_lt_disc`**: for `ζ ≥ 1`, `ω_H ≥ 0`, `ω_r ≥ 0` and `ω_r < ζ ω_H`,
+  `(disc ω_H d)^ζ < disc ω_r d` for every stay that is not sure zero — the factor `a < g` of
+  "Axiom A holds for stays of all laws if `ζ ω_H > ω_r` and `ζ ≥ 1`".
 -/
 
 namespace SafeAgents
@@ -48,6 +52,60 @@ theorem disc_rpow_le {ζ ωH : ℝ} (hζ : 1 ≤ ζ) (hω : 0 ≤ ωH) (d : Rand
   show (∫ t, expFactor ωH t ∂d.law) ^ ζ ≤ ∫ t, expFactor (ζ * ωH) t ∂d.law
   rw [← hint]
   simpa using hJ
+
+
+/-- **The discount falls with the rate**: for `0 ≤ ω ≤ ω'`, `disc ω' d ≤ disc ω d`. -/
+theorem disc_le_disc {ω ω' : ℝ} (hω : 0 ≤ ω) (hlt : ω ≤ ω') (d : RandTime) :
+    RandTime.disc ω' d ≤ RandTime.disc ω d := by
+  have hle : ∀ᵐ t ∂d.law, expFactor ω' t ≤ expFactor ω t := by
+    filter_upwards [d.isTimeLaw.ae_nonneg] with t ht
+    exact Real.exp_le_exp.2 (by nlinarith)
+  exact integral_mono_ae (d.isTimeLaw.integrable (hω.trans hlt))
+    (d.isTimeLaw.integrable hω) hle
+
+/-- **The discount falls strictly with the rate** on a stay that is not sure zero: for
+`0 ≤ ω < ω'` and `0 < d`, `disc ω' d < disc ω d`. -/
+theorem disc_lt_disc {ω ω' : ℝ} (hω : 0 ≤ ω) (hlt : ω < ω') {d : RandTime} (hd : 0 < d) :
+    RandTime.disc ω' d < RandTime.disc ω d := by
+  have hω' : 0 ≤ ω' := hω.trans hlt.le
+  refine lt_of_le_of_ne (disc_le_disc hω hlt.le d) ?_
+  intro heq
+  have hi' := d.isTimeLaw.integrable hω'
+  have hi := d.isTimeLaw.integrable hω
+  have hdiff : ∫ t, (expFactor ω t - expFactor ω' t) ∂d.law = 0 := by
+    rw [integral_sub hi hi']
+    have e : ∫ t, expFactor ω' t ∂d.law = ∫ t, expFactor ω t ∂d.law := heq
+    rw [e, sub_self]
+  have hnn : ∀ᵐ t ∂d.law, 0 ≤ expFactor ω t - expFactor ω' t := by
+    filter_upwards [d.isTimeLaw.ae_nonneg] with t ht
+    exact sub_nonneg.2 (Real.exp_le_exp.2 (by nlinarith))
+  have h2 := (integral_eq_zero_iff_of_nonneg_ae hnn (hi.sub hi')).1 hdiff
+  have h3 : ∀ᵐ t ∂d.law, t = 0 := by
+    filter_upwards [h2] with t ht
+    have e : Real.exp (-(ω * t)) = Real.exp (-(ω' * t)) := by
+      have : expFactor ω t - expFactor ω' t = 0 := ht
+      have e2 : expFactor ω t = expFactor ω' t := sub_eq_zero.1 this
+      exact e2
+    have e3 : -(ω * t) = -(ω' * t) := Real.exp_eq_exp.1 e
+    have hne : ω' - ω ≠ 0 := sub_ne_zero.2 hlt.ne'
+    have : -(ω * t) + ω' * t = 0 := by linarith
+    have h4 : (ω' - ω) * t = 0 := by ring_nf; linarith
+    exact (mul_eq_zero.1 h4).resolve_left hne
+  have h0 : d = 0 := by
+    refine RandTime.ext ?_
+    have e4 : d.law.map (fun t => t) = d.law.map (fun _ => (0 : ℝ)) := Measure.map_congr h3
+    rw [show (fun t : ℝ => t) = id from rfl, Measure.map_id, Measure.map_const, d.mass,
+      one_smul] at e4
+    rw [RandTime.law_zero, e4]
+  exact hd.ne' h0
+
+/-- **Axiom A for waits of all laws, the factor**: for `ζ ≥ 1`, `ω_H ≥ 0`, `ω_r ≥ 0` and
+`ω_r < ζ ω_H`, every stay that is not sure zero has `(disc ω_H d)^ζ < disc ω_r d`, that is
+`a < g` for every law. -/
+theorem disc_rpow_lt_disc {ζ ωH ωr : ℝ} (hζ : 1 ≤ ζ) (hωH : 0 ≤ ωH) (hωr : 0 ≤ ωr)
+    (hrate : ωr < ζ * ωH) {d : RandTime} (hd : 0 < d) :
+    RandTime.disc ωH d ^ ζ < RandTime.disc ωr d :=
+  (disc_rpow_le hζ hωH d).trans_lt (disc_lt_disc hωr hrate hd)
 
 end TwoRates
 
