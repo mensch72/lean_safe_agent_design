@@ -44,6 +44,9 @@ less in `V_L`.
 * **`bits_held_iff`**: Axiom C(β) in numbers: `(1/ζ) log₂ (1 + (ζ + η) ω_H / ω_r) ≤ β` exactly
   if `ω_H / ω_r ≤ (2^(ζβ) − 1)/(ζ + η)`.
 * **`range_nonempty_iff`**: A and C(β) leave a range exactly if `β > (1/ζ) log₂ (2 + η/ζ)`.
+* **`bits_held_margin`**, **`bits_held_margin_doubling`**: with `ζ ω_H = ω_r + 1/τ` the bits
+  held are `(1/ζ) log₂ (1 + (1 + η/ζ)(1 + 1/(ω_r τ)))`, and each doubling of the horizon costs
+  less than `1/ζ` bits.
 -/
 
 namespace SafeAgents
@@ -944,6 +947,50 @@ theorem range_nonempty_iff {ζ η β : ℝ} (hζ : 0 < ζ) (hη : 0 < η) :
       rw [div_mul_eq_mul_div, one_lt_div hζη]
       nlinarith
     exact ⟨(2 ^ (ζ * β) - 1) / (ζ + η), h2, le_rfl⟩
+
+
+/-- **A margin in A is cheap in C**: if a promise counts for the time `τ` at most,
+`ζ ω_H = ω_r + 1/τ`, the bits held back are `(1/ζ) log₂ (1 + (1 + η/ζ)(1 + 1/(ω_r τ)))`. -/
+theorem bits_held_margin {ζ η ωH ωr τ : ℝ} (hζ : 0 < ζ) (hη : 0 < η) (hωr : 0 < ωr)
+    (hτ : 0 < τ) (hmargin : ζ * ωH = ωr + 1 / τ) :
+    (1 / ζ) * Real.logb 2 (1 + (ζ + η) * ωH / ωr) =
+      (1 / ζ) * Real.logb 2 (1 + (1 + η / ζ) * (1 + 1 / (ωr * τ))) := by
+  congr 1
+  have h : (ζ + η) * ωH / ωr = (1 + η / ζ) * (1 + 1 / (ωr * τ)) := by
+    have hmargin' : ζ * ωH * τ = ωr * τ + 1 := by
+      rw [hmargin]; field_simp
+    field_simp [hζ.ne', hωr.ne', hτ.ne']
+    nlinarith [hmargin']
+  rw [h]
+
+/-- **Each doubling of the horizon costs less than `1/ζ` bits**: replacing `ω_r` by `ω_r/2` in
+the bits of the margin formula raises them by less than `1/ζ`. -/
+theorem bits_held_margin_doubling {ζ η ωr τ : ℝ} (hζ : 0 < ζ) (hη : 0 < η) (hωr : 0 < ωr)
+    (hτ : 0 < τ) :
+    (1 / ζ) * Real.logb 2 (1 + (1 + η / ζ) * (1 + 1 / (ωr / 2 * τ))) <
+      (1 / ζ) * Real.logb 2 (1 + (1 + η / ζ) * (1 + 1 / (ωr * τ))) + 1 / ζ := by
+  have hA : 0 < 1 + η / ζ := by positivity
+  set u : ℝ := 1 + (1 + η / ζ) * (1 + 1 / (ωr * τ)) with hu
+  set v : ℝ := 1 + (1 + η / ζ) * (1 + 1 / (ωr / 2 * τ)) with hv
+  have hu0 : 0 < u := by rw [hu]; positivity
+  have hv0 : 0 < v := by rw [hv]; positivity
+  have hvu : v < 2 * u := by
+    rw [hu, hv]
+    have e1 : 1 / (ωr / 2 * τ) = 2 * (1 / (ωr * τ)) := by
+      field_simp
+    rw [e1]
+    have hpos : 0 < 1 / (ωr * τ) := by positivity
+    nlinarith [hA, hpos]
+  have hlog : Real.logb 2 v < Real.logb 2 u + 1 := by
+    have h1 : Real.logb 2 v < Real.logb 2 (2 * u) := Real.logb_lt_logb one_lt_two hv0 hvu
+    have h2 : Real.logb 2 (2 * u) = Real.logb 2 2 + Real.logb 2 u :=
+      Real.logb_mul (by norm_num : (2 : ℝ) ≠ 0) hu0.ne'
+    rw [h2] at h1
+    rw [Real.logb_self_eq_one one_lt_two] at h1
+    linarith
+  calc (1 / ζ) * Real.logb 2 v
+      < (1 / ζ) * (Real.logb 2 u + 1) := mul_lt_mul_of_pos_left hlog (one_div_pos.2 hζ)
+    _ = (1 / ζ) * Real.logb 2 u + 1 / ζ := by ring
 
 end TwoRates
 
