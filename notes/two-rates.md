@@ -404,8 +404,9 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    `discSum_range_roundLoss`); the two-round choice between holding and using (`roundTwoV`,
    `roundChoice`, `roundSoftPolicy`, `roundChoice_law_use_expanded`, `twoRoundChoice_net_sub`,
    `twoRoundChoice_odds`, `twoRoundChoice_ban_le`, `twoRoundChoice_use_le`), with worked numbers.
-   Not done: a full `Proposal` instance on a stock chain, the own-reference fixed point (`selfRule`)
-   on the stock, and the policy for general `K`.
+   Done since: a full `Proposal` instance on the stock chain (`TwoRatesStockChain.lean`) and the
+   own-reference fixed point on the stock (`TwoRatesStockOwn.lean` and the files beside it,
+   Section 11 below). Not done: the policy for general `K`.
 
 ## 11. What the candidate rules do on the stock
 
@@ -415,7 +416,7 @@ robot. The project's candidate rules decide step by step: the soft formula of
 (`Par.rule`, `notes/constrained-rules.md`). What they do on the two-rates stock is computed in
 `Trial/Power/Axioms/TwoRatesPolicy.lean`, `TwoRatesChoice.lean` and `TwoRatesMetric.lean`. The
 paper draft in the private sandbox has the two rates as Section 15 (`drafts/paper-power`,
-`parts/10z-two-rates.tex`, claims N1--N9; sandbox commits `ea7a5fa0a`, `55968de37`, `a94ad893f`, `5bb5e5910`).
+`parts/10z-two-rates.tex`, claims N1--N9; sandbox commits `ea7a5fa0a`, `55968de37`, `a94ad893f`, `5bb5e5910`, `137079935`, `60484616e`).
 
 **The rule never bans an action** [Lean]. Under `Proposal.Obeys` every action of the robot's menu
 at a state that is not terminal has a strictly positive probability (`obey_pos`), since the softmax
