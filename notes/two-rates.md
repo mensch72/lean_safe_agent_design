@@ -626,6 +626,25 @@ convergent sequence of fixed points all different from `1/2` with `x₀ > 1/2` h
 `1` (`stockOwnFixedPoint_cluster_eq_root_or_one_of_ne_half`); explicit example `γh = ζ = η = 1`,
 `γr = 3/2` (`explicit_reference_root_example`).
 
+**Comparative statics and endpoints in the strength** [Lean]. `TwoRatesStockOwnBetaStatics.lean`
+(namespace `…OwnFixedPoint.BetaStatics`): at `β = 0` the map is constantly `1/2`
+(`stockOwnNext_zero_beta`, `stockOwnFixedPoint_zero_beta_iff`) and both extreme fixed points
+equal `1/2` (`stockOwnLeast_zero`, `stockOwnGreatest_zero`), continuously as `β → 0⁺`
+(`continuousWithinAt_stockOwnLeast_zero`, `continuousWithinAt_stockOwnGreatest_zero`). `1/2` is
+the least fixed point for all `β ≥ 0` exactly when `r(1/2) ≤ ℓ_use`
+(`stockOwnLeast_eq_half_of_ref_half_le`, `stockOwnLeast_eq_half_iff` for `β > 0`); if
+`r(1/2) > ℓ_use` every fixed point is strictly above `1/2` for positive strength
+(`stockOwnFixedPoint_gt_half_of_ref_half_gt`) and both extreme fixed points are strictly
+increasing in `β` (`stockOwnLeast_strictMonoOn_beta_of_ref_half_gt`,
+`stockOwnGreatest_strictMonoOn_beta_of_ref_half_gt`); in that case both tend to `1` as
+`β → ∞` (`tendsto_stockOwnLeast_atTop_one_of_ref_half_gt`,
+`tendsto_stockOwnGreatest_atTop_one_of_ref_half_gt`). Whenever `ℓ_use < r(1)` the greatest
+fixed point tends to `1` (`stockOwnGreatest_tendsto_one_of_ref_one_gt`), in particular in the
+boundary case `r(1/2) = ℓ_use` (`stockOwnGreatest_tendsto_one_of_ref_half_eq`); and when
+`r(1/2) ≤ ℓ_use < r(1)` or `r(1/2) = ℓ_use` there are at least two distinct fixed points for
+all sufficiently large `β` (`exists_two_stockOwnFixedPoint_of_ref_half_le_of_ref_one_gt`,
+`exists_two_stockOwnFixedPoint_of_ref_half_eq`), so multiplicity really occurs.
+
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;

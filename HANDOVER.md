@@ -149,6 +149,14 @@ small strength (`stockOwnFixedPoint_unique_of_small_beta`, `existsUnique_stockOw
 `exists_stockOwnRef_eq_useAfter_half_one`, `stockOwnRef_eq_useAfter_unique_on_unit`,
 `stockOwnFixedPoint_eq_half_or_root_lt`, `stockOwnFixedPoint_cluster_eq_root`,
 `stockOwnFixedPoint_cluster_eq_root_or_one_of_ne_half`, `explicit_reference_root_example`;
+`TwoRatesStockOwnBetaStatics.lean`: at `β = 0` the map is `1/2` (`stockOwnNext_zero_beta`),
+`stockOwnLeast_eq_half_of_ref_half_le`/`_iff`, strict monotonicity in `β` when `r(1/2) > ℓ_use`
+(`stockOwnLeast_strictMonoOn_beta_of_ref_half_gt`, `stockOwnGreatest_strictMonoOn_beta_of_ref_half_gt`),
+the limits `tendsto_stockOwnLeast_atTop_one_of_ref_half_gt`,
+`tendsto_stockOwnGreatest_atTop_one_of_ref_half_gt`, `stockOwnGreatest_tendsto_one_of_ref_one_gt`,
+`stockOwnGreatest_tendsto_one_of_ref_half_eq`, and at least two fixed points for large `β`
+(`exists_two_stockOwnFixedPoint_of_ref_half_le_of_ref_one_gt`,
+`exists_two_stockOwnFixedPoint_of_ref_half_eq`);
 `TwoRatesStockOwnConstants.lean`:
 closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
 and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation
