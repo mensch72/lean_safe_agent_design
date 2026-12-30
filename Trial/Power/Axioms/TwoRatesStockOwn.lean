@@ -583,6 +583,46 @@ theorem exists_stockOwnFixedPoint (hγh : 0 < γh) (hζ : 0 < ζ) (hθ : 0 < η 
   exact ⟨p .s0 .hold, hfix, stockOwnFixedPoint_ge_half hγh hθ hγr hβ hfix,
     (stockOwnFixedPoint_bounds hfix).2⟩
 
+/-- **`1/2` is a fixed point of the own-reference rule** when the own reference of the mixture
+`x = 1/2` is at most the long-term power after `use` (so that both shortfalls vanish and the two
+actions have equal score): `stockOwnRef γh ζ γr η (1/2) ≤ stockUseAfter γr` and
+`stockUseAfter γr ≤ stockHoldAfter γh ζ γr η`. -/
+theorem stockOwnFixedPoint_half (hℓ : stockUseAfter γr ≤ stockHoldAfter γh ζ γr η) {β : ℝ}
+    (h : stockOwnRef γh ζ γr η (1 / 2) ≤ stockUseAfter γr) :
+    stockOwnFixedPoint γh ζ γr η β (1 / 2) := by
+  unfold stockOwnFixedPoint stockOwnNext stockPowerScore
+  have h1 : stockOwnRef γh ζ γr η (1 / 2) - stockUseAfter γr ≤ 0 := by linarith
+  have h2 : stockOwnRef γh ζ γr η (1 / 2) - stockHoldAfter γh ζ γr η ≤ 0 := by linarith
+  rw [max_eq_left h1, max_eq_left h2]
+  norm_num
+
+/-- **The soft-maximum reference value is a fixed point of the own-reference rule** when the own
+reference of that mixture is at least the long-term power after `hold`: with both shortfalls
+active the rule is the soft-maximum reference rule, so
+`p = 1 / (1 + exp (−β (ℓ_hold − ℓ_use)))` satisfies `p = stockOwnNext … p`. -/
+theorem stockOwnFixedPoint_soft (hℓ : stockUseAfter γr ≤ stockHoldAfter γh ζ γr η) {β : ℝ}
+    (h : stockHoldAfter γh ζ γr η ≤
+      stockOwnRef γh ζ γr η
+        (1 / (1 + Real.exp (-(β * (stockHoldAfter γh ζ γr η - stockUseAfter γr)))))) :
+    stockOwnFixedPoint γh ζ γr η β
+      (1 / (1 + Real.exp (-(β * (stockHoldAfter γh ζ γr η - stockUseAfter γr))))) := by
+  unfold stockOwnFixedPoint stockOwnNext stockPowerScore
+  set p := 1 / (1 + Real.exp (-(β * (stockHoldAfter γh ζ γr η - stockUseAfter γr)))) with hp
+  have h1 : 0 ≤ stockOwnRef γh ζ γr η p - stockUseAfter γr := by linarith
+  have h2 : 0 ≤ stockOwnRef γh ζ γr η p - stockHoldAfter γh ζ γr η := by linarith
+  rw [max_eq_right h1, max_eq_right h2]
+  have hB : Real.exp (-β * (stockOwnRef γh ζ γr η p - stockUseAfter γr)) =
+      Real.exp (-β * (stockOwnRef γh ζ γr η p - stockHoldAfter γh ζ γr η)) *
+        Real.exp (-(β * (stockHoldAfter γh ζ γr η - stockUseAfter γr))) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  rw [hB, hp]
+  have hA : 0 < Real.exp (-β * (stockOwnRef γh ζ γr η p - stockHoldAfter γh ζ γr η)) :=
+    Real.exp_pos _
+  rw [div_eq_div_iff (by positivity) (by positivity)]
+  ring
+
 /-- **An upper bound for the own-reference probability of holding**: every solution `x` of the
 own-reference equation satisfies
 `x ≤ 1 / (1 + exp (−β (ℓ_hold − ℓ_use)))`, where `ℓ_hold`, `ℓ_use` are the long-term powers

@@ -525,7 +525,15 @@ long-term power after `hold` is greater than after `use` (`stockHoldAfter_gt_sto
 whatever the reference is. Such an `x` exists (`exists_stockOwnFixedPoint`: a fixed point of
 `stockOwnNext` lies in `[1/2, 1)`). Every solution also lies below the logistic bound
 `1/(1 + exp(−β (ℓ_hold − ℓ_use)))` (`stockOwnFixedPoint_le`), so the fixed points lie in
-`[1/2, 1/(1 + exp(−β (ℓ_hold − ℓ_use)))]` (`stockOwnFixedPoint_range`).
+`[1/2, 1/(1 + exp(−β (ℓ_hold − ℓ_use)))]` (`stockOwnFixedPoint_range`). Two special fixed points
+are explicit: `1/2` is one when the own reference of the mixture `1/2` is at most `ℓ_use`
+(`stockOwnFixedPoint_half`), and the soft-maximum value `1/(1 + exp(−β (ℓ_hold − ℓ_use)))` is one
+when the own reference of that mixture is at least `ℓ_hold` (`stockOwnFixedPoint_soft`). So the
+own-reference equation can have several solutions [numerically, `tools/rates/rule_own_stock.py`]:
+at `γh = 0.7, ζ = 2, γr = 0.8, θ = 1, β = 100` the computation finds three (1/2 exactly,
+about 0.537, and one within `10⁻³²` of 1). For smaller `β` it finds one fixed point, strictly
+between `1/2` and the soft-maximum value: with `γh = 1/2, ζ = 1, γr = 1/2, θ = 1` it is `0.565`
+for `β = 1` (soft-maximum value `0.671`) and `0.860` for `β = 5` (`0.972`).
 
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
