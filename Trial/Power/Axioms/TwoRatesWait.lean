@@ -62,6 +62,8 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   `waitCount (p₀^(ζ−1) * expFactor ωH d ^ ζ) V0 (K − x)`.
 * **`waitHier_metricVL_eq_lowCount_gen`**, **`waitHier_metricVL_gen`**: and the powerlessness
   count `V_L` has the same closed form with that `a`.
+* **`waitHier_metricVL_sub_gen`**, **`waitHier_metricVL_sub_const_gen`**: the difference of `V_L`
+  for two continuations, for a general unit of volume `p₀ > 0`.
 -/
 
 namespace SafeAgents
@@ -1215,6 +1217,65 @@ theorem waitHier_metricVL_gen (K : ℕ) (d : ℝ) (m : MetricPar)
     have := Finset.mem_range.mp ht
     omega
   rw [waitHier_metricV_gen K d m hp Vbar (x + t) hxt]
+
+
+theorem waitHier_metricVL_sub_gen (K : ℕ) (d : ℝ) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hp : 0 < m.p₀)
+    (Vbar₁ Vbar₂ : Unit → Sit Unit (fun _ => ℕ) → ℝ)
+    (hV₁ : ∀ h s, 1 ≤ Vbar₁ h s) (hV₂ : ∀ h s, 1 ≤ Vbar₂ h s)
+    (VLbar₁ VLbar₂ : Sit Unit (fun _ => ℕ) → ℝ) :
+    (waitHier K d).metricVL m Vbar₁ VLbar₁ [⟨(), 0⟩] -
+        (waitHier K d).metricVL m Vbar₂ VLbar₂ [⟨(), 0⟩] =
+      (expFactor m.ωr d) ^ K *
+        (promiseSum (1 / m.ωr) (expFactor m.ωr d) (m.η / m.ζ)
+          (waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₁ () [⟨(), K⟩]))
+          (waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₂ () [⟨(), K⟩])) K +
+        (VLbar₁ [⟨(), K⟩] - VLbar₂ [⟨(), K⟩])) := by
+  have h1 := waitHier_metricVL_gen K d m hζ hξ hη hp Vbar₁ hV₁ VLbar₁ 0 (Nat.zero_le K)
+  have h2 := waitHier_metricVL_gen K d m hζ hξ hη hp Vbar₂ hV₂ VLbar₂ 0 (Nat.zero_le K)
+  simp only [Nat.sub_zero, zero_add] at h1 h2
+  rw [h1, h2]
+  have hg0 : expFactor m.ωr d ≠ 0 := by simp [expFactor]
+  have hS : (∑ t ∈ Finset.range K,
+        (expFactor m.ωr d) ^ t *
+          waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₁ () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ))) -
+      (∑ t ∈ Finset.range K,
+        (expFactor m.ωr d) ^ t *
+          waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₂ () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ))) =
+      (expFactor m.ωr d) ^ K *
+        (∑ t ∈ Finset.range K, ((expFactor m.ωr d)⁻¹) ^ (t + 1) *
+          (waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₁ () [⟨(), K⟩]) (t + 1) ^ (-(m.η / m.ζ)) -
+            waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₂ () [⟨(), K⟩]) (t + 1) ^ (-(m.η / m.ζ)))) := by
+    rw [← Finset.sum_sub_distrib]
+    have e : ∀ t ∈ Finset.range K,
+        (expFactor m.ωr d) ^ t *
+          waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₁ () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ)) -
+        (expFactor m.ωr d) ^ t *
+          waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₂ () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ)) =
+        (expFactor m.ωr d) ^ t *
+          (waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₁ () [⟨(), K⟩]) (K - t) ^ (-(m.η / m.ζ)) -
+            waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₂ () [⟨(), K⟩]) (K - t) ^
+              (-(m.η / m.ζ))) := by
+      intro t _; ring
+    rw [Finset.sum_congr rfl e]
+    exact sum_range_mul_pow_inv hg0 K (fun j =>
+      waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₁ () [⟨(), K⟩]) j ^ (-(m.η / m.ζ)) -
+        waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) (Vbar₂ () [⟨(), K⟩]) j ^ (-(m.η / m.ζ)))
+  unfold stayExp promiseSum lossAt
+  linear_combination ((1 - expFactor m.ωr d) / m.ωr) * hS
+
+theorem waitHier_metricVL_sub_const_gen (K : ℕ) (d : ℝ) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hp : 0 < m.p₀)
+    {Vx0 Vy0 Lx Ly : ℝ} (hVx : 1 ≤ Vx0) (hVy : 1 ≤ Vy0) :
+    (waitHier K d).metricVL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => Vy0) (fun _ => Ly) [⟨(), 0⟩] =
+      (expFactor m.ωr d) ^ K *
+        (promiseSum (1 / m.ωr) (expFactor m.ωr d) (m.η / m.ζ)
+          (waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) Vx0)
+          (waitCount (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) Vy0) K + (Lx - Ly)) := by
+  have h := waitHier_metricVL_sub_gen K d m hζ hξ hη hp (fun _ _ => Vx0) (fun _ _ => Vy0)
+    (fun _ _ => hVx) (fun _ _ => hVy) (fun _ => Lx) (fun _ => Ly)
+  simpa using h
 
 end TwoRates
 
