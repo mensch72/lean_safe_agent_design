@@ -52,7 +52,10 @@ with `m` choices at every stay is in `Trial/Power/Axioms/TwoRatesChoiceWait.lean
 courses of events give `waitCount (m a)` (`choiceWaitHier_count`), goals as states give
 `waitCount a` (`stateWaitHier_count`). The account of Section 9 is in
 `Trial/Power/Axioms/TwoRatesAccount.lean`: on a mere wait it is bounded exactly if `a < g`
-(`account_bounded_iff`). Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
+(`account_bounded_iff`); along a finite play and on a finite hierarchy of height at most `N` the
+account is at most `horizonBound M R N = M ∑_{i<N+1} R^i` (`FinitePlay.account_le_horizonBound`,
+`FinitePlay.account_le_horizonBound_of_height_le`), and `M/(1 − R)` if `R < 1`
+(`FinitePlay.account_le_inv`) in `Trial/Power/Axioms/TwoRatesAccountFinite.lean`. Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
 exchange bracket under shifting use between neighbouring dates (`roundExchange_nonneg`,
 `roundExchange_nonpos`), the ban at the first date (`roundBan_first`:
 `1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`), the geometric counts

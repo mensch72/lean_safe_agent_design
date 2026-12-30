@@ -391,7 +391,8 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    `stateWait_state_A_iff`.
 5. **[Lean, on a mere wait]** The rule of Section 9: `TwoRatesAccount.lean` (`account_closed`,
    `account_bounded_iff`, `account_mere_wait_bounded_iff`: the account stays bounded exactly if
-   `a < g`). On finite hierarchies: not.
+   `a < g`). Along a finite play and on finite hierarchies the account is bounded by
+   `TwoRatesAccountFinite.lean` (Section 11).
 6. **[Lean]** The changes of Section 4: other options that grow at a rate `β`
    (`waitB_growth_exp_iff`), a bound `r̄` on the growth of the asset
    (`waitB_restricted_exp_iff`), and the ranges in which A and B then hold together
@@ -521,6 +522,17 @@ the probabilities are the Boltzmann form `exp(C ℓ)/(exp(C ℓ₁) + exp(C ℓ�
 `C = B(r) + (1 − w(r)) β_P` (`roundPlanChoice_softPolicy_true`/`_false`); and at `K = 2` the
 `roundChoice` probabilities coincide with `roundPlanChoice` (`roundChoice_law_use_eq_roundPlanChoice`
 and the `hold` and soft-policy versions).
+
+**The account along a finite play** [Lean]. `TwoRatesAccountFinite.lean` (namespace
+`SafeAgents.TwoRates.FiniteHeightAccount`): for an endpoint-indexed `FinitePlay` with increments
+`u ≤ M` and edge factors `ρ ≤ R`, the account `m₀ = u s`, `m' = u v + ρ t v · m` is at most
+`horizonBound M R n = M ∑_{i<N+1} R^i` in the length `n` (`FinitePlay.account_le_horizonBound`);
+a strict height function (`HeightStrict`) rules out cycles and bounds the length
+(`FinitePlay.length_le_height`, `FinitePlay.length_eq_zero_of_cycle`), so a hierarchy of height
+at most `N` has every play's account at most `horizonBound M R N`
+(`FinitePlay.account_le_horizonBound_of_height_le`); if `0 ≤ R < 1` the bound `M/(1 − R)` is
+independent of the length (`FinitePlay.account_le_inv`). A branching diamond with `u = 1`,
+`ρ = 2` attains the bound `7`.
 
 **Worked numbers** [numerically]: `tools/rates/rule_on_stock.py`, `θ = 1`, `R = 1`, and the
 strengths `β = β_A = β_L = β_P = band = floor = scale = 1`, `crit = 0` of `workedPar`, at the
