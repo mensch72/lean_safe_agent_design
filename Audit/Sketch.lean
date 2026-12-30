@@ -477,6 +477,7 @@ import Trial.Power.OwnReference.StockOwnFilledGraph
 import Trial.Power.OwnReference.StockOwnFoldCalculus
 import Trial.Power.OwnReference.StockOwnFoldQuadratic
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
+import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength
@@ -518,6 +519,7 @@ import Trial.Power.OwnReference.StockOwnTotalCardinality
 import Trial.Power.OwnReference.StockOwnZeroStrengthLimit
 import Trial.Power.OwnReference.StockOwnZetaSelectionRegularity
 import Trial.Power.OwnReference.StockOwnZetaZeroBoundary
+import Trial.Power.OwnReference.StockOwnZetaInfinity
 import Trial.Power.OwnReference.StockOwnZetaSlice
 import Trial.Power.OwnReference.SwitchAggregations
 import Trial.Power.OwnReference.SwitchAnyAudit

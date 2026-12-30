@@ -1220,6 +1220,29 @@ Fibre-wise uniqueness on `ζ ∈ (0, ∞)` therefore yields a continuous fixed-p
 whole open half-line (`continuousOn_stockOwnLeast_zeta_of_forall_unique`,
 `exists_continuousOn_stockOwnFixedPointSelection_zeta`).
 
+**The `ζ → ∞` boundary** [Lean]. `StockOwnZetaInfinity.lean` (namespace
+`…OwnFixedPoint.ZetaInfinity`): as `ζ → ∞` the second negative power
+`2^(−η/ζ)` tends to `1` (`tendsto_two_rpow_neg_eta_div_atTop`) and the first
+`(1 + γh^ζ)^(−η/ζ)` tends to `(max 1 γh)^(−η)`
+(`tendsto_stockStartCount_rpow_neg_eta_div_atTop`): for `γh < 1` the power `γh^ζ` tends to `0`
+so the base tends to `1` and the limit is `1`; for `γh = 1` it is `2^(−η)`; for `γh > 1` the
+limit is `γh^(−η)` (`tendsto_stockStartCount_rpow_neg_eta_div_atTop_of_one_le`). The helper
+`tendsto_rpow_of_base_tendsto_of_exponent_tendsto_zero` covers the `0^0`-type case by rewriting
+the real power as an exponential.
+
+**A fold-existence criterion** [Lean]. `StockOwnFoldExistence.lean` (namespace
+`…OwnFixedPoint.FoldCharacterisation`): the two roots
+`stockOwnFoldLowerRoot`, `stockOwnFoldUpperRoot` of the fold quadratic
+(`stockOwnFoldQuad_eq_zero_iff_eq_roots`); when the discriminant is nonnegative and the quadratic
+is nondegenerate, a middle fold exists exactly when one of the two roots is a middle fixed point
+(`exists_stockOwnMiddleFold_iff_middleFixedPoint_roots`) — nonnegativity of the discriminant alone
+is not sufficient; at the zero-discriminant threshold a middle fold exists exactly when the
+vertex `(β + log 2)/(2β)` is a middle fixed point
+(`exists_stockOwnMiddleFold_iff_middleFixedPoint_vertex_of_eq_strengthThreshold`). Below the
+threshold there is no middle fold (`not_exists_stockOwnMiddleFold_of_lt_strengthThreshold`), and
+between `log 2` and the threshold the discriminant is strictly negative
+(`stockOwnFoldDiscriminant_neg_of_log_two_lt_of_lt_strengthThreshold`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
