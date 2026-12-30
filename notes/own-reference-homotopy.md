@@ -1355,6 +1355,15 @@ selection tends to `1/2` (when `β = 0`) or to `1` (when `γr = 0`)
 (`tendsto_eta_atTop_half_of_fixedPoint_selection_zero_beta`,
 `tendsto_eta_atTop_one_of_fixedPoint_selection_zero_discount`).
 
+**Right continuity at `γr = 0`** [Lean]. `StockOwnGammaRZeroBoundary.lean` (namespace
+`…OwnFixedPoint.GammaRZeroBoundary`): at `γr = 0` the fixed point is unique and explicit, so the
+one-sided continuity results give that the least and greatest fixed points tend to the
+zero-discount value as `γr → 0⁺` (`tendsto_stockOwnLeast_gammar_zero_right`,
+`tendsto_stockOwnGreatest_gammar_zero_right`, `tendsto_stockOwnExtremes_gammar_zero_right`), and
+since every fixed point lies between them, every fixed-point selection has the same limit
+(`tendsto_gammar_zero_right_of_fixedPoint_selection`) without any continuity or measurability
+assumption.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

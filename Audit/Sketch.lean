@@ -485,6 +485,7 @@ import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength
+import Trial.Power.OwnReference.StockOwnGammaRZeroBoundary
 import Trial.Power.OwnReference.StockOwnGammahBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammahGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGammahGeneralProjection
