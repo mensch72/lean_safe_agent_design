@@ -43,6 +43,7 @@ less in `V_L`.
   `R^K w(K) > 1` for all `K ≥ 1`, so Axiom B fails.
 * **`bits_held_iff`**: Axiom C(β) in numbers: `(1/ζ) log₂ (1 + (ζ + η) ω_H / ω_r) ≤ β` exactly
   if `ω_H / ω_r ≤ (2^(ζβ) − 1)/(ζ + η)`.
+* **`range_nonempty_iff`**: A and C(β) leave a range exactly if `β > (1/ζ) log₂ (2 + η/ζ)`.
 -/
 
 namespace SafeAgents
@@ -896,6 +897,53 @@ theorem bits_held_iff {ζ η ωH ωr β : ℝ} (hζ : 0 < ζ) (hη : 0 < η) (h�
     rw [e1, le_div_iff₀ hζη]
     rw [mul_comm (ζ + η) (ωH / ωr)]
   exact hXiff
+
+
+/-- **When A and C(β) leave a range** (Section 7 of the note): there is a ratio
+`x = ω_H/ω_r` with `1/ζ < x ≤ (2^(ζβ) − 1)/(ζ + η)` exactly if
+`β > (1/ζ) log₂ (2 + η/ζ)`. -/
+theorem range_nonempty_iff {ζ η β : ℝ} (hζ : 0 < ζ) (hη : 0 < η) :
+    (∃ x : ℝ, 1 / ζ < x ∧ x ≤ (2 ^ (ζ * β) - 1) / (ζ + η)) ↔
+      (1 / ζ) * Real.logb 2 (2 + η / ζ) < β := by
+  have hζη : 0 < ζ + η := by linarith
+  have hpos : 0 < 2 + η / ζ := by positivity
+  have hlog : (1 / ζ) * Real.logb 2 (2 + η / ζ) < β ↔
+      Real.logb 2 (2 + η / ζ) < ζ * β := by
+    constructor
+    · intro h
+      calc Real.logb 2 (2 + η / ζ)
+          = ζ * ((1 / ζ) * Real.logb 2 (2 + η / ζ)) := by field_simp
+        _ < ζ * β := mul_lt_mul_of_pos_left h hζ
+    · intro h
+      calc (1 / ζ) * Real.logb 2 (2 + η / ζ) < (1 / ζ) * (ζ * β) :=
+            mul_lt_mul_of_pos_left h (one_div_pos.2 hζ)
+        _ = β := by field_simp
+  rw [hlog, Real.logb_lt_iff_lt_rpow one_lt_two hpos]
+  constructor
+  · rintro ⟨x, h1, h2⟩
+    have h3 : 1 / ζ < (2 ^ (ζ * β) - 1) / (ζ + η) := lt_of_lt_of_le h1 h2
+    rw [div_lt_iff₀ hζ] at h3
+    have h4 : ζ + η < ζ * (2 ^ (ζ * β) - 1) := by
+      have h5 : (1 : ℝ) * (ζ + η) <
+          ((2 ^ (ζ * β) - 1) / (ζ + η) * ζ) * (ζ + η) :=
+        mul_lt_mul_of_pos_right h3 hζη
+      have h6 : ((2 ^ (ζ * β) - 1) / (ζ + η) * ζ) * (ζ + η) = ζ * (2 ^ (ζ * β) - 1) := by
+        field_simp
+      linarith
+    have h5 : ζ * (2 + η / ζ) < ζ * 2 ^ (ζ * β) := by
+      have h6 : ζ * (2 + η / ζ) = 2 * ζ + η := by field_simp
+      have h7 : ζ * (2 ^ (ζ * β) - 1) = ζ * 2 ^ (ζ * β) - ζ := by ring
+      nlinarith
+    exact lt_of_mul_lt_mul_left h5 hζ.le
+  · intro h
+    have h1 : 2 + η / ζ < 2 ^ (ζ * β) := h
+    have h2 : 1 / ζ < (2 ^ (ζ * β) - 1) / (ζ + η) := by
+      rw [div_lt_iff₀ hζ]
+      have h3 : ζ * (2 + η / ζ) < ζ * 2 ^ (ζ * β) := mul_lt_mul_of_pos_left h1 hζ
+      have h4 : ζ * (2 + η / ζ) = 2 * ζ + η := by field_simp
+      rw [div_mul_eq_mul_div, one_lt_div hζη]
+      nlinarith
+    exact ⟨(2 ^ (ζ * β) - 1) / (ζ + η), h2, le_rfl⟩
 
 end TwoRates
 
