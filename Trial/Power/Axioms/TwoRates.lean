@@ -47,6 +47,8 @@ less in `V_L`.
 * **`bits_held_margin`**, **`bits_held_margin_doubling`**: with `ζ ω_H = ω_r + 1/τ` the bits
   held are `(1/ζ) log₂ (1 + (1 + η/ζ)(1 + 1/(ω_r τ)))`, and each doubling of the horizon costs
   less than `1/ζ` bits.
+* **`waitB_rate_breaks`**: the growth rates that break Axiom B fill the interval
+  `ω_r ≤ r < ζ ω_H`: at `R = e^(r d)` one has `a R < 1` and `R^K w(K) > 1` for every `K ≥ 1`.
 -/
 
 namespace SafeAgents
@@ -991,6 +993,57 @@ theorem bits_held_margin_doubling {ζ η ωr τ : ℝ} (hζ : 0 < ζ) (hη : 0 <
   calc (1 / ζ) * Real.logb 2 v
       < (1 / ζ) * (Real.logb 2 u + 1) := mul_lt_mul_of_pos_left hlog (one_div_pos.2 hζ)
     _ = (1 / ζ) * Real.logb 2 u + 1 / ζ := by ring
+
+
+/-- **The growth rates that break Axiom B fill the interval `ω_r ≤ r < ζ ω_H`** (Section 4 of
+the note): at `R = e^(r d)` with `ω_r ≤ r < ζ ω_H` one has `a R < 1`, and `R^K w(K) > 1` for
+all `K ≥ 1`, so a release after `K` stays beats a release at once for every `K ≥ 1`. -/
+theorem waitB_rate_breaks {ζ ωH ωr d r : ℝ} (hd : 0 < d) (hωr : ωr ≤ r) (hr : r < ζ * ωH) :
+    Real.exp (-(ζ * ωH * d)) * Real.exp (r * d) < 1 ∧
+      ∀ K0 : ℕ, ∃ K ≥ K0, 1 <
+        (Real.exp (r * d)) ^ K *
+          waitWeight (Real.exp (-(ζ * ωH * d))) (Real.exp (-(ωr * d))) K := by
+  set a : ℝ := Real.exp (-(ζ * ωH * d)) with ha_def
+  set g : ℝ := Real.exp (-(ωr * d)) with hg_def
+  set R : ℝ := Real.exp (r * d) with hR_def
+  have ha0 : 0 < a := Real.exp_pos _
+  have hg0 : 0 < g := Real.exp_pos _
+  have hR0 : 0 < R := Real.exp_pos _
+  constructor
+  · rw [← Real.exp_add]
+    rw [Real.exp_lt_one_iff]
+    nlinarith
+  · intro K0
+    refine ⟨max K0 1, le_max_left _ _, ?_⟩
+    set K : ℕ := max K0 1 with hK_def
+    have hK1 : 1 ≤ K := le_max_right _ _
+    have hw : g ^ K ≤ waitWeight a g K := by
+      rw [waitWeight]
+      have hmem : K ∈ Finset.range (K + 1) := Finset.mem_range.mpr (Nat.lt_succ_self K)
+      have h := Finset.single_le_sum (f := fun t => g ^ t * a ^ (K - t))
+        (fun t _ => mul_nonneg (pow_nonneg hg0.le _) (pow_nonneg ha0.le _)) hmem
+      simpa using h
+    have hRg : 1 ≤ R * g := by
+      rw [← Real.exp_add]
+      rw [Real.one_le_exp_iff]
+      nlinarith
+    rcases eq_or_lt_of_le hRg with heq | hgt
+    · have hRg1 : R * g = 1 := heq.symm
+      have hstrict : g ^ K < waitWeight a g K := by
+        have hsplit : waitWeight a g K =
+            (∑ t ∈ Finset.range K, g ^ t * a ^ (K - t)) + g ^ K := by
+          rw [waitWeight, Finset.sum_range_succ]
+          simp
+        have hpos : 0 < ∑ t ∈ Finset.range K, g ^ t * a ^ (K - t) := by
+          refine Finset.sum_pos (fun t _ => mul_pos (pow_pos hg0 _) (pow_pos ha0 _)) ?_
+          exact ⟨0, Finset.mem_range.mpr (by omega)⟩
+        linarith
+      calc (1 : ℝ) = R ^ K * g ^ K := by rw [← mul_pow, hRg1, one_pow]
+        _ < R ^ K * waitWeight a g K := mul_lt_mul_of_pos_left hstrict (pow_pos hR0 K)
+    · have h1 : 1 < (R * g) ^ K := one_lt_pow₀ hgt (by omega)
+      calc (1 : ℝ) < (R * g) ^ K := h1
+        _ = R ^ K * g ^ K := by rw [mul_pow]
+        _ ≤ R ^ K * waitWeight a g K := mul_le_mul_of_nonneg_left hw (pow_nonneg hR0.le K)
 
 end TwoRates
 
