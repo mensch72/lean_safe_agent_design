@@ -52,9 +52,14 @@ hold together exactly at `a = g`, i.e. `ζ ω_H = ω_r` (`waitAprime_and_waitB_e
 (`account_bounded_iff`). Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
 exchange bracket under shifting use between neighbouring dates (`roundExchange_nonneg`,
 `roundExchange_nonpos`), the ban at the first date (`roundBan_first`:
-`1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`) and the geometric counts
-`V_(t+1) = k V_t` with `k = g^(1/(θ+1))` (`roundGeom_of_exchange`). No axiom is stated on a model
-yet.** The session that wrote
+`1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`), the geometric counts
+`V_(t+1) = k V_t` with `k = g^(1/(θ+1))` (`roundGeom_of_exchange`, `roundGeom_tail`,
+`roundStock_tail_geom`, `roundFirstRatio`), also in the discount factors (`roundBan_first_gamma`,
+`roundGeom_of_exchange_gamma`). An independent audit of these
+statements and of the Axiom B failure lemmas found no mismatch in the formal statements (examples
+in `.ultramath/` only; edge cases checked: `t + 1 < K` in `roundTotalUse_shiftUse`, `ω_r = 0`,
+`K = 0`, non-vacuity on small plans); two docstring wordings were corrected. No axiom is stated on
+a model yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
 at the moment, so fetch and merge before each batch.
 

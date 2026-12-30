@@ -226,7 +226,8 @@ noncomputable def roundBracket (a g θ : ℝ) (t : ℕ) (V : ℕ → ℝ) : ℝ 
     (1 - a) * ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * V j ^ (-(θ + 1))
 
 /-- **The change of the loss under a shift is at least `θ δ B_t`** (`δ > 0`): shifting `δ` use
-from date `t + 1` to date `t` lowers the loss by at least `δ` times the gain in the bracket. -/
+from date `t + 1` to date `t` raises the loss by at least `θ δ B_t` (so if `B_t ≥ 0`, the shift
+does not lower the loss). -/
 theorem roundLoss_shiftUse_ge {K t : ℕ} {a g θ δ : ℝ} {V : ℕ → ℝ}
     (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (ht : t + 1 < K)
     (hδ0 : 0 < δ) (hδV : δ < V (t + 1))
@@ -388,8 +389,9 @@ theorem roundLoss_shiftUse_le {K t : ℕ} {a g θ δ : ℝ} {V : ℕ → ℝ}
   linarith
 
 
-/-- **The counts of a plan fall at most by the factor `a` per date**: for `j ≤ t < K`,
-`a^(t − j) V_t ≤ V_j`. -/
+/-- **A lower bound for an earlier count of a plan**: for `j ≤ t < K`,
+`a^(t − j) V_t ≤ V_j`. (With `a < 1` this does not say that the counts fall with `t`: a choice
+can raise them.) -/
 theorem pow_mul_le_of_roundPlan {K : ℕ} {a R : ℝ} {V : ℕ → ℝ} (hV : RoundPlan K a R V)
     (ha0 : 0 ≤ a) {j t : ℕ} (hjt : j ≤ t) (ht : t < K) :
     a ^ (t - j) * V t ≤ V j := by
