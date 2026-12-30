@@ -161,7 +161,7 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
 * *A delay costs a fixed number of bits*, `ζ ω_H / ln 2` per unit of time, however many there are.
   For `ζ = 2` and `ω_H` = 1 % a year, 1000 bits in 100 years count as 997 bits today.
 * *The wait grows in proportion to the number of bits, for all rates.* If people use what they may
-  use, the best plan allows nothing at first and then everything on one date, after the time
+  use, the least-loss plan allows nothing at first and then everything on one date, after the time
   `(θ b ln 2 + ln(1 + ω_r/(η ω_H))) / (ω_r + η ω_H)`. For `η = ζ = 2` and two rates of 1 % a year
   these are 245, 2324 and 23118 years for 10, 100 and 1000 bits. So no rates meet Axiom B. Use in
   portions does not help here: a part that is used earlier raises the power at no moment and lowers
@@ -172,7 +172,7 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
 * *Growth.* If the resource grows at the rate `r_x`, waiting raises even the power now as soon as
   the resource has more than `ζ ω_H/(r_x ln 2)` bits (1.4 bits if both rates are 2 % a year), until
   the bits level off.
-* *What the rates still decide* is `ρ = η ω_H/ω_r`. At the start the best plan holds back the share
+* *What the rates still decide* is `ρ = η ω_H/ω_r`. At the start the least-loss plan holds back the share
   `ρ/(1 + ρ)` of the bits. And a promise that is made early enough pays at the price of all later
   power as soon as it has about `ρ` times as many bits as the other options. So "at most the share
   `β` is held back" and "no promise of up to `q` times the other power is worth all later power"
@@ -216,7 +216,7 @@ Now take a *stock*: `R` options that are gone when they are used. A plan uses `n
 unit of time, with `∫ n ≤ R`. So `V(t) = ∫_t^∞ e^(−ζω_H(s−t)) n(s) ds`, and the loss is
 `∫ e^(−ω_r t) V(t)^(−θ) dt`. (The stock is large, so the 1 in the count is left out.)
 
-**Theorem C [by hand; the plan checked by computation].** In the best plan nothing may be used
+**Theorem C [by hand; the plan checked by computation].** In the least-loss plan nothing may be used
 before the time
 
     T₀ = ln(1 + η/ζ + ω_r/(ζω_H)) / (ω_r + ηω_H).
@@ -228,15 +228,17 @@ From then on the part `ζω_r/(ζ+η)` of what is left is used per unit of time,
 bits less power than if they could use everything that is left at once.
 
 *Why.* Let `A = ζω_H`, and let `M(t) = ∫_0^t e^(−A(t−s)) e^(−ω_r s) θ V(s)^(−θ−1) ds` be what one
-more option at the time `t` is worth. The problem is convex, so a plan is best if `M ≤ λ` for some
+more option at the time `t` is worth. The problem is convex, so a plan has least loss if `M ≤ λ` for some
 `λ`, with equality where something is used. `M′ = −A M + e^(−ω_r t) θ V^(−θ−1)`. So where `M = λ`,
 `V` falls at the rate `b = ω_r/(1+θ)`, `n = (A + b) V`, and `(A + b) V/b` is left. Before `T₀`
 nothing is used, `V` grows at the rate `A`, and `M` rises until it reaches `λ` at `T₀`.
 
+**The least-loss plan is a comparison object of the metric, not a rule for the robot.** `V_L` is a candidate power metric. To test what the metric itself rewards, one looks at the plan of a fixed stock that makes the metric’s loss `∫ e^(−ω_r t) V(t)^(−θ) dt` as small as possible. This is a counterfactual variational benchmark (like a maximal element of a preference relation), not a policy that any rule prescribes; the robot’s rules decide step by step (`notes/proposed-rule.md`, Section 9 below). The same distinction holds for the rounds version below.
+
 **Axiom C(β).** After the start at most `β` bits are held back. It holds exactly if
 `ω_H/ω_r ≤ (2^(ζβ) − 1)/(ζ + η)`.
 
-In rounds let `k = γ_r^(ζ/(ζ+η))`. If from some date on something is used at every date, `V` is the
+In rounds let `k = γ_r^(ζ/(ζ+η))`. If from some date on something is used at every date in the least-loss plan, `V` is the
 share `(1 − k)/(1 − γ_h^ζ k)` of what is left. Nothing is used at the first date exactly if
 `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1` **[by hand; computed for one case]**.
 
@@ -303,7 +305,7 @@ from `s` to `s′` has the weight `w` in the count, the probability `p` in the f
 where `u(s′)` is what one more option at `s′` is worth through the power at `s′` itself. An action
 that opens options at `s′` gets the credit `m(s′)` for each of them, and not only `u(s′)`.
 
-* To first order the robot then does step by step what the best binding plan does. So nothing has to
+* To first order the robot then does step by step what the least-loss binding plan does. So nothing has to
   be decided at the start. This is the idea of recursive contracts (Marcet and Marimon 2019).
 * On a mere wait the account stays bounded exactly if Axiom A holds.
 * If the account starts as if people had always been able to count on what they have now, there is
@@ -360,23 +362,23 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    The share factor `((1 − a k) geomSum k M + k^M)⁻¹` tends to `(1 − k)/(1 − a k)`
    (`roundShare_tendsto`). When there is no ban at the start (`a + g a^(θ+1) < 1`) the explicit
    plan `roundCandV` (`V_0 = C`, `V_t = c0 C k^(t−1)` with `c0 = (g/(1 − a))^(1/(θ+1))`) is in
-   Lean a plan and is optimal (`roundCandV_best`, `exists_bestRoundPlan_of_noBan`); every date
-   uses something (`roundCandV_use_pos`), and the stock left from date `1` is
+   Lean a plan with least loss (`roundCandV_leastLoss`, `exists_leastLossRoundPlan_of_noBan`); every date
+   uses something (`roundCandV_use_pos`), the stock left from date `1` is
    `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))` (`roundCandV_stock_tail`), and its share tends
    to `(1 − k)/(1 − a k)` as the horizon grows (`roundCandV_share_tendsto`). In two rounds the
-   ban criterion is complete: the plan with `V_0 = a R`, `V_1 = R` is best exactly if
-   `1 ≤ a + g a^(θ+1)` (`roundBanV2_best_iff`); in one round `roundCandV_best_one`. The best
-   plan in the ban regime for general `K` is not yet in Lean; what is in Lean is the dual
-   certificate for its search (`TwoRatesBanned.lean`: `roundMarginal`,
-   `roundOptimal_of_roundMarginal_le`, `roundOptimal_of_initialBan_brackets`) and the crossing
-   sequence `roundBanD` that determines the initial ban (`roundBanD_succ`,
-   `exists_roundBanD_crossing`). In `TwoRatesBanPlan.lean` the candidate `roundBanCandV` (an
-   initial ban of `s` dates, then the geometric tail) is a plan using the whole stock
-   (`roundBanCandV_plan`, `roundBanCandV_totalUse`) whenever `a * roundBanRho a g θ s ≤ 1`, which
-   is the peak condition `roundPeakH a b (s + 1) ≤ roundPeakH a b s` (`roundBan_step_iff`). Through
-   the ban prefix the cumulative marginal value is
-   `(a^s C)^(−θ−1) * roundBanH a g θ t` (`roundMarginal_roundBanCandV_of_ban`); the remaining
-   bracket check and optimality of this candidate are the next step.
+   ban criterion is complete: the plan with `V_0 = a R`, `V_1 = R` has least loss exactly if
+   `1 ≤ a + g a^(θ+1)` (`roundBanV2_leastLoss_iff`); in one round `roundCandV_leastLoss_one`. The
+   ban regime for general `K` is complete too (`TwoRatesBanPlan.lean`,
+   `TwoRatesBanned.lean`): the dual certificate (`roundMarginal`,
+   `roundLeastLoss_of_roundMarginal_le`, `roundLeastLoss_of_initialBan_brackets`) and the crossing
+   sequence `roundBanD` (`roundBanD_succ`, `exists_roundBanD_crossing`) show that with the first
+   active date `s` chosen from the first negative crossing (truncated at `K − 1`) the candidate
+   `roundBanCandV` — an initial ban of `s` dates, then the geometric tail — is a plan
+   (`roundBanCandV_plan`, `roundBanCandV_totalUse`) whenever `a * roundBanRho a g θ s ≤ 1`, i.e. the
+   peak condition `roundPeakH a b (s + 1) ≤ roundPeakH a b s` (`roundBan_step_iff`), and has least
+   loss (`roundBanCandV_leastLoss`, `exists_leastLossRoundPlan_ban`); its exchange brackets are
+   nonnegative on the ban prefix (`roundBracket_roundBanCandV_prefix`) and vanish on the active
+   tail (`roundBracket_roundBanCandV_tail`).
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). In `TwoRatesChoiceWait.lean` the wait with `m` choices at every stay

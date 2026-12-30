@@ -4,7 +4,8 @@ import Trial.Power.Axioms.TwoRatesBanned
 # The initial-ban regime for Theorem C in rounds
 
 `notes/two-rates.md`, Section 6. A finite-horizon KKT certificate and an explicit candidate
-whose first positive-use date is selected by a one-dimensional peak condition:
+whose first positive-use date is selected by a one-dimensional peak condition. This is the
+fixed-stock least-loss problem used to test the metric, not a policy for the robot:
 
 * `roundPeakH`, `roundBanRho`, `roundPeakD`, `roundBanCandV`: the convolution `H_s`, the first
   tail ratio `ρ_s`, the stock normalisation `D K s` and the candidate with ban length `s`
@@ -136,8 +137,8 @@ theorem roundBan_tangent {K : ℕ} {g θ : ℝ} {V W : ℕ → ℝ}
     _ ≤ ∑ t ∈ Finset.range K, g ^ t * (W t ^ (-θ) - V t ^ (-θ)) := hsum
     _ = roundLoss g θ K W - roundLoss g θ K V := hdiff.symm
 
-/-- A stacked-weight complementary-slackness certificate for global optimality. -/
-theorem roundBan_best_of_stack {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+/-- A stacked-weight complementary-slackness certificate that `V` has least loss among plans. -/
+theorem roundBan_leastLoss_of_stack {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V) (hθ : 0 < θ) (_ha0 : 0 < a) (hg0 : 0 < g)
     {c : ℝ} (hc : 0 ≤ c)
     (hSle : ∀ t < K, roundBanStack a g θ t V ≤ c)
@@ -682,6 +683,198 @@ theorem roundBracket_roundBanCandV_prefix {K : ℕ} {a g θ R : ℝ}
     Real.rpow_pos_of_pos (mul_pos (pow_pos ha0 s) hCpos) _
   rw [h1, h0, ← mul_sub, roundBanH_succ_sub ha0 t]
   exact mul_nonneg hfac.le (mul_nonneg (pow_nonneg ha0.le t) hD)
+
+
+theorem roundPeakB_pow {a g θ : ℝ} (ha0 : 0 < a) (s : ℕ) :
+    (roundPeakB a g θ) ^ s = g ^ s * a ^ ((θ + 1) * (s : ℝ)) := by
+  unfold roundPeakB
+  rw [mul_pow]
+  congr 1
+  rw [← Real.rpow_mul_natCast ha0.le]
+
+/-- **The marginal value at the first active date**: for `s + 1 < K`, the candidate satisfies
+`g^(s+1) V_(s+1)^(−θ−1) = (1 − a) P_s`, so its exchange bracket at `s` vanishes. -/
+theorem roundBanCandV_weight_at_succ {K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R)
+    {s : ℕ} (hsK : s < K) (hs1 : s + 1 < K) :
+    g ^ (s + 1) * (roundBanCandV K a g θ R s (s + 1)) ^ (-(θ + 1)) =
+      (1 - a) * roundMarginal a g θ (roundBanCandV K a g θ R s) s := by
+  set C : ℝ := R / roundPeakD K a g θ s with hC
+  set ρ : ℝ := roundBanRho a g θ s with hρ
+  have hCpos : 0 < C := by rw [hC]; exact div_pos hR (roundPeakD_pos ha0 ha1 hg0 s)
+  have hρpos : 0 < ρ := by rw [hρ]; exact roundBanRho_pos ha0 ha1 hg0 s
+  have hq : 0 < θ + 1 := by linarith
+  have hV1 : roundBanCandV K a g θ R s (s + 1) = ρ * C := by
+    rw [roundBanCandV_of_tail a g θ R s hs1 (by omega)]
+    simp
+    rw [← hρ, ← hC]
+  have hP : roundMarginal a g θ (roundBanCandV K a g θ R s) s =
+      (a ^ s * C) ^ (-(θ + 1)) * roundBanH a g θ s := by
+    have h := roundMarginal_roundBanCandV_of_ban ha0 ha1 hg0 hθ hR hsK s le_rfl
+    simpa [hC, hρ] using h
+  have hH : roundBanH a g θ s = roundPeakH a (roundPeakB a g θ) s :=
+    (roundPeakH_eq_roundBanH ha0 s).symm
+  rw [hV1, hP, hH]
+  have hρq := roundBanRho_pow (a := a) (g := g) (θ := θ) ha0 ha1 hg0 hθ s
+  rw [← hρ] at hρq
+  have hρqpos : 0 < ρ ^ (θ + 1) := Real.rpow_pos_of_pos hρpos _
+  rw [Real.rpow_neg (mul_pos hρpos hCpos).le, Real.rpow_neg (mul_pos (pow_pos ha0 s) hCpos).le,
+    Real.mul_rpow hρpos.le hCpos.le, Real.mul_rpow (pow_pos ha0 s).le hCpos.le]
+  have hbpow := roundPeakB_pow (a := a) (g := g) (θ := θ) ha0 s
+  have hHpos : 0 < roundPeakH a (roundPeakB a g θ) s :=
+    roundPeakH_pos ha0 (roundPeakB_pos (θ := θ) ha0 hg0) s
+  have hHpos' : 0 < roundBanH a g θ s := by rwa [hH]
+  have hsq : (a ^ s) ^ (θ + 1) = a ^ ((θ + 1) * (s : ℝ)) := by
+    rw [← Real.rpow_natCast_mul ha0.le s (θ + 1)]
+    congr 1; ring
+  rw [hsq]
+  rw [hρq, hbpow]
+  have hρne : ρ ^ (θ + 1) ≠ 0 := hρqpos.ne'
+  have hCne : C ^ (θ + 1) ≠ 0 := (Real.rpow_pos_of_pos hCpos _).ne'
+  have hne : g * (roundPeakB a g θ) ^ s ≠ 0 := by
+    have := roundPeakB_pos (a := a) (g := g) (θ := θ) ha0 hg0
+    positivity
+  have hne2 : (1 - a) * roundPeakH a (roundPeakB a g θ) s ≠ 0 := by
+    have := sub_pos.mpr ha1
+    positivity
+  field_simp [hCne, hne, hne2, hHpos'.ne', (sub_pos.mpr ha1).ne', hg0.ne']
+  ring
+
+
+/-- **The tail weights of the candidate**: for `s + 1 ≤ u < K`,
+`g^u V_u^(−θ−1)` is `g^(s+1) V_(s+1)^(−θ−1)`. -/
+theorem roundBanCandV_tail_weight {K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R)
+    {s u : ℕ} (hs1 : s + 1 < K) (hsu : s + 1 ≤ u) (huK : u < K) :
+    g ^ u * (roundBanCandV K a g θ R s u) ^ (-(θ + 1)) =
+      g ^ (s + 1) * (roundBanCandV K a g θ R s (s + 1)) ^ (-(θ + 1)) := by
+  set C : ℝ := R / roundPeakD K a g θ s with hC
+  set ρ : ℝ := roundBanRho a g θ s with hρ
+  have hCpos : 0 < C := by rw [hC]; exact div_pos hR (roundPeakD_pos ha0 ha1 hg0 s)
+  have hρpos : 0 < ρ := by rw [hρ]; exact roundBanRho_pos ha0 ha1 hg0 s
+  set t : ℕ := u - s - 1 with ht
+  have hu_eq : u = s + 1 + t := by omega
+  have hkpos : 0 < roundK g θ := roundK_pos hg0
+  have hVu : roundBanCandV K a g θ R s u = ρ * C * roundK g θ ^ t := by
+    rw [roundBanCandV_of_tail a g θ R s huK (by omega)]
+  have hVs : roundBanCandV K a g θ R s (s + 1) = ρ * C := by
+    rw [roundBanCandV_of_tail a g θ R s hs1 (by omega)]
+    rw [show s + 1 - s - 1 = 0 by omega]
+    simp only [pow_zero, mul_one]
+    rw [← hρ, ← hC]
+  rw [hVu, hVs]
+  have hprodpos : 0 < ρ * C := mul_pos hρpos hCpos
+  have hkpow : (roundK g θ ^ t) ^ (-(θ + 1)) = (g⁻¹) ^ t := by
+    rw [← Real.rpow_natCast_mul hkpos.le t (-(θ + 1))]
+    rw [show ((t : ℕ) : ℝ) * (-(θ + 1)) = (-(θ + 1)) * ((t : ℕ) : ℝ) by ring]
+    rw [← rpow_pow_nat hkpos.le t, roundK_inv_pow hg0 hθ]
+  rw [hu_eq, pow_add, Real.mul_rpow hprodpos.le (pow_pos hkpos t).le, hkpow]
+  have hgt : g ^ t * (g⁻¹) ^ t = 1 := by
+    rw [inv_pow, mul_inv_cancel₀ (pow_ne_zero _ hg0.ne')]
+  calc g ^ (s + 1) * g ^ t * ((ρ * C) ^ (-(θ + 1)) * (g⁻¹) ^ t)
+      = (ρ * C) ^ (-(θ + 1)) * (g ^ (s + 1) * (g ^ t * (g⁻¹) ^ t)) := by ring
+    _ = (ρ * C) ^ (-(θ + 1)) * (g ^ (s + 1) * 1) := by rw [hgt]
+    _ = g ^ (s + 1) * (ρ * C) ^ (-(θ + 1)) := by ring
+
+/-- **The cumulative marginal value is constant on the active tail**:
+for `s ≤ t < K`, `roundMarginal` at `t` equals `roundMarginal` at `s`. -/
+theorem roundMarginal_roundBanCandV_tail {K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R)
+    {s : ℕ} (hsK : s < K) :
+    ∀ t, s ≤ t → t < K →
+      roundMarginal a g θ (roundBanCandV K a g θ R s) t =
+        roundMarginal a g θ (roundBanCandV K a g θ R s) s := by
+  intro t hst
+  induction t, hst using Nat.le_induction with
+  | base => intro _; rfl
+  | succ t hst ih =>
+      intro htK
+      have htk : t < K := by omega
+      have hP := ih htk
+      rw [roundMarginal_succ, hP]
+      by_cases hts : t = s
+      · subst hts
+        have hw := roundBanCandV_weight_at_succ ha0 ha1 hg0 hθ hR hsK htK
+        rw [hw]
+        ring
+      · have hts' : s + 1 ≤ t + 1 := by omega
+        have hs1K : s + 1 < K := by omega
+        have hw1 := roundBanCandV_tail_weight ha0 ha1 hg0 hθ hR hs1K hts' htK
+        have hws := roundBanCandV_weight_at_succ ha0 ha1 hg0 hθ hR hsK hs1K
+        rw [hw1, hws]
+        ring
+
+/-- **The exchange brackets of the candidate vanish on its active tail**:
+for `s ≤ t` and `t + 1 < K`, `roundBracket a g θ t (roundBanCandV K a g θ R s) = 0`. -/
+theorem roundBracket_roundBanCandV_tail {K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R)
+    {s : ℕ} (hsK : s < K) {t : ℕ} (hst : s ≤ t) (ht1 : t + 1 < K) :
+    roundBracket a g θ t (roundBanCandV K a g θ R s) = 0 := by
+  rw [roundBracket_eq_roundMarginal_sub]
+  have h0 := roundMarginal_roundBanCandV_tail ha0 ha1 hg0 hθ hR hsK t hst (by omega)
+  have h1 := roundMarginal_roundBanCandV_tail ha0 ha1 hg0 hθ hR hsK (t + 1) (by omega) ht1
+  rw [h0, h1, sub_self]
+
+/-- **The candidate plan is least-loss in the ban regime**: if `s < K` is a first-active date with
+`roundBanD a g θ t ≥ 0` for `t < s` and `a * roundBanRho a g θ s ≤ 1` when `s + 1 < K`, then
+`roundBanCandV K a g θ R s` is a plan and no plan has a smaller loss. -/
+theorem roundBanCandV_leastLoss {K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    {s : ℕ} (hsK : s < K)
+    (hρ : s + 1 < K → a * roundBanRho a g θ s ≤ 1)
+    (hDpre : ∀ t < s, 0 ≤ roundBanD a g θ t) :
+    RoundPlan K a R (roundBanCandV K a g θ R s) ∧
+      ∀ W : ℕ → ℝ, RoundPlan K a R W →
+        roundLoss g θ K (roundBanCandV K a g θ R s) ≤ roundLoss g θ K W := by
+  have hplan := roundBanCandV_plan ha0 ha1 hg0 hg1 hθ hR hsK hρ
+  have hfull := roundBanCandV_totalUse (θ := θ) ha0 ha1 hg0 hR hsK
+  refine ⟨hplan, ?_⟩
+  refine roundLeastLoss_of_initialBan_brackets hplan ha0 hg0 hθ hfull hsK ?_ ?_ ?_
+  · intro t ht
+    rw [roundUse]
+    have h1 := roundBanCandV_of_ban (K := K) a g θ R s (by omega) (by omega : t ≤ s)
+    have h2 := roundBanCandV_of_ban (K := K) a g θ R s (by omega) (by omega : t + 1 ≤ s)
+    rw [h1, h2]
+    have hpow : a ^ (s - t) = a * a ^ (s - (t + 1)) := by
+      rw [show s - t = (s - (t + 1)) + 1 by omega, pow_succ']
+    rw [hpow]
+    ring
+  · intro t ht
+    exact roundBracket_roundBanCandV_prefix ha0 ha1 hg0 hθ hR hsK ht (hDpre t ht)
+  · intro t hst ht1
+    exact roundBracket_roundBanCandV_tail ha0 ha1 hg0 hθ hR hsK hst ht1
+
+
+/-- **A least-loss plan in the ban regime exists for every `K ≥ 1`**: choosing the first active date
+`s` as the first negative crossing `roundBanD` truncated at `K − 1`, the candidate
+`roundBanCandV K a g θ R s` is a plan and no plan has a smaller loss. -/
+theorem exists_leastLossRoundPlan_ban {K : ℕ} {a g θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (hK : 1 ≤ K) :
+    ∃ V : ℕ → ℝ, RoundPlan K a R V ∧
+      ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W := by
+  obtain ⟨s0, hsneg, hsmin⟩ := exists_roundBanD_crossing ha0 ha1 hg0 hg1 hθ
+  set s : ℕ := min s0 (K - 1) with hs
+  have hsK : s < K := by omega
+  have hDpre : ∀ t < s, 0 ≤ roundBanD a g θ t := by
+    intro t ht
+    exact hsmin t (by omega)
+  have hρ : s + 1 < K → a * roundBanRho a g θ s ≤ 1 := by
+    intro hs1
+    have hseq : s = s0 := by omega
+    rw [hseq]
+    rw [roundBan_step_iff ha0 ha1 hg0 hθ s0]
+    have hsub := roundPeakH_succ_sub (g := g) (θ := θ) ha0 s0
+    have hpow : 0 < a ^ s0 := pow_pos ha0 s0
+    -- H(s0+1) − H(s0) = a^s0 * D(s0) < 0
+    have hdiff : roundPeakH a (roundPeakB a g θ) (s0 + 1) -
+        roundPeakH a (roundPeakB a g θ) s0 < 0 := by
+      rw [hsub]
+      exact mul_neg_of_pos_of_neg hpow hsneg
+    linarith
+  have hleast := roundBanCandV_leastLoss (K := K) (a := a) (g := g) (θ := θ) (R := R)
+    ha0 ha1 hg0 hg1 hθ hR hsK hρ hDpre
+  exact ⟨roundBanCandV K a g θ R s, hleast⟩
 
 end TwoRates
 

@@ -3,17 +3,18 @@ import Trial.Power.Axioms.TwoRatesRounds
 /-!
 # The banned-start regime for Theorem C in rounds
 
-`notes/two-rates.md`, Section 6. A dual optimality certificate in terms of the cumulative
+`notes/two-rates.md`, Section 6. A dual least-loss certificate in terms of the cumulative
 marginal values `roundMarginal`, and the discrete crossing `roundBanD` that determines the
-initial ban:
+initial ban. The least-loss plan is the variational comparison object of `TwoRatesRounds.lean`
+(what the metric itself rewards), not a rule for the robot:
 * `roundMarginal`: the discounted marginal value of one more unit used at date `s`, without the
   factor `θ`; its increments are the exchange brackets (`roundBracket_eq_roundMarginal_sub`).
 * `roundWeightedUse_eq_weightedCounts`: summation by parts, relating the weighted uses to the
   weighted counts.
-* `roundOptimal_of_roundMarginal_le`, `roundOptimal_of_initialBan_brackets`: if all cumulative
+* `roundLeastLoss_of_roundMarginal_le`, `roundLeastLoss_of_initialBan_brackets`: if all cumulative
   marginal values are at most `lam`, with equality at every date where `V` uses stock, and `V`
-  uses the whole budget, then `V` is optimal; in particular a plan with an initial zero-use
-  prefix, nonnegative brackets on the prefix and zero brackets on its active tail is best.
+  uses the whole budget, then `V` is least-loss; in particular a plan with an initial zero-use
+  prefix, nonnegative brackets on the prefix and zero brackets on its active tail is least-loss.
 * `roundBanB`: the base `g a^θ`; `roundBanD`: a multiple of the exchange-bracket increment after
   a banned prefix, with `roundBanD s + 1 = b * roundBanD s − (1 − a)` and
   `roundBanD 0 = a + g a^(θ+1) − 1`; `exists_roundBanD_crossing`: in the ban regime there is a
@@ -102,8 +103,8 @@ theorem roundWeightedUse_eq_weightedCounts {K : ℕ} (a g θ : ℝ) (V W : ℕ �
 
 /-- **A convex dual certificate.**  If all cumulative marginal values are at most
 `lam`, with equality at every date where `V` uses stock, and `V` uses the whole
-budget, then `V` is optimal. -/
-theorem roundOptimal_of_roundMarginal_le {K : ℕ} {a R g θ lam : ℝ} {V : ℕ → ℝ}
+budget, then `V` is least-loss. -/
+theorem roundLeastLoss_of_roundMarginal_le {K : ℕ} {a R g θ lam : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V) (hθ : 0 < θ) (hg0 : 0 < g)
     (hlam : 0 ≤ lam) (hfull : roundTotalUse a K V = R)
     (hle : ∀ s < K, roundMarginal a g θ V s ≤ lam)
@@ -302,7 +303,7 @@ theorem roundMarginal_le_of_bracket_nonneg {a g θ : ℝ} {V : ℕ → ℝ} {s t
 
 /-- A plan with an initial zero-use prefix, nonnegative brackets on that prefix,
 and zero brackets on its active tail satisfies the dual certificate. -/
-theorem roundOptimal_of_initialBan_brackets {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+theorem roundLeastLoss_of_initialBan_brackets {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V) (ha0 : 0 < a) (hg0 : 0 < g) (hθ : 0 < θ)
     (hfull : roundTotalUse a K V = R) {s : ℕ} (hsK : s < K)
     (husezero : ∀ t < s, roundUse a V t = 0)
@@ -329,7 +330,7 @@ theorem roundOptimal_of_initialBan_brackets {K : ℕ} {a R g θ : ℝ} {V : ℕ 
         have hi := ih (by omega)
         dsimp [lam]
         linarith
-  apply roundOptimal_of_roundMarginal_le hV hθ hg0 hlam hfull
+  apply roundLeastLoss_of_roundMarginal_le hV hθ hg0 hlam hfull
   · intro t htK
     by_cases hts : s ≤ t
     · rw [htail_eq t hts htK]

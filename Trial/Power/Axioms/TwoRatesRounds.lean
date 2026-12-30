@@ -8,6 +8,12 @@ rounds; we describe a plan by its counts `V_t` at the dates `t = 0, …, K`, wit
 `V_t = n_t + a V_(t+1)`, `V_K = 0`, where `n_t = V_t − a V_(t+1)` is what is used at date `t`.
 So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at most the stock `R`.
 
+**The least-loss plan is a comparison object of the metric, not a rule for the robot.**
+`RoundPlan` encodes the possible time profiles of a stock and `roundLoss` the loss the candidate
+metric assigns to a profile. A plan with least loss is the counterfactual benchmark of Theorem C
+(what the metric itself rewards); no definition or theorem here prescribes a robot policy. The
+project's rules decide step by step and do not optimize.
+
 * **`roundLoss`**: the loss of a plan, `∑_{t < K} g^t V_t^(−θ)`.
 * **`RoundPlan`**: `V_t > 0` for `t < K`, `V_K = 0`, `a V_(t+1) ≤ V_t`, and total use at most `R`.
 * **`shiftUse`**: shifting use by `δ` from date `t + 1` to date `t` (negative `δ`: the other way).
@@ -22,31 +28,31 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
 * **`roundExchange_nonneg`**, **`roundExchange_nonpos`**: in a plan that no other plan beats, if
   something is used at date `t + 1`, then `B_t ≥ 0`; if something is used at date `t`, then
   `B_t ≤ 0`. So `B_t = 0` where something is used at both dates.
-* **`roundBan_first`**: in a best plan that uses nothing at the first date (`V_0 = a V_1`) but
+* **`roundBan_first`**: in a least-loss plan that uses nothing at the first date (`V_0 = a V_1`) but
   something at the second, `1 ≤ a + g a^(θ + 1)`, that is `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1`.
-* **`roundGeom_of_exchange`**: if a best plan uses something at the three dates `t − 1`, `t`,
+* **`roundGeom_of_exchange`**: if a least-loss plan uses something at the three dates `t − 1`, `t`,
   `t + 1`, then `V_(t+1) = k V_t` with `k = g^(1/(θ + 1))`. **`roundFirstRatio`**: at the first
   date, if something is used there and at date `1`, `V_1 = (g/(1 − a))^(1/(θ + 1)) V_0`.
-* **`roundGeom_tail`**: if a best plan uses something at every date `s, …, K − 1`, then
+* **`roundGeom_tail`**: if a least-loss plan uses something at every date `s, …, K − 1`, then
   `V_j = k^(j − (s + 1)) V_(s + 1)` for `s + 1 ≤ j < K`, and **`roundStock_tail_geom`** gives the
   use from date `s + 1` on. **`roundShare_tendsto`**: the factor `((1 − a k) geomSum k M + k^M)⁻¹`
   tends to the share `(1 − k)/(1 − a k)` as `M → ∞`.
 * **`roundBan_first_gamma`**, **`roundGeom_of_exchange_gamma`**: the ban and the geometric counts
   in the discount factors of the note, `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1` and
   `V_(t+1) = γ_r^(ζ/(ζ + η)) V_t` (with `gammaH_pow_exponent`, `gammaR_pow_exponent`).
-* **`roundK`**, **`roundC0`**, **`roundD`**, **`roundCandV`**: the explicit candidate best plan
+* **`roundK`**, **`roundC0`**, **`roundD`**, **`roundCandV`**: the explicit candidate least-loss plan
   when there is no ban at the start (`a + g a^(θ + 1) < 1`): `V_0 = C`,
   `V_t = c0 C k^(t − 1)` for `1 ≤ t < K`, with `k = g^(1/(θ+1))`,
   `c0 = (g/(1 − a))^(1/(θ+1))` and `C = R/(1 + (1 − a) c0 geomSum k (K − 1))`.
-* **`roundCandV_best`**, **`exists_bestRoundPlan_of_noBan`**: in that case the candidate is a
+* **`roundCandV_leastLoss`**, **`exists_leastLossRoundPlan_of_noBan`**: in that case the candidate is a
   plan (`roundCandV_step`, `roundCandV_totalUse`) and no plan has a smaller loss, by the tangent
   inequality `rpow_neg_tangent` and the weights `roundCandV_lambda`. **`roundCandV_use_pos`**:
   every date uses something; **`roundCandV_stock_tail`**: the stock left from date `1` is
   `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))`; **`roundCandV_share_tendsto`**: the share of
-  the best plan at date `1` tends to `(1 − k)/(1 − a k)` as the horizon grows;
-  **`roundCandV_best_one`**: in one round the candidate is best without any ban condition.
-* **`roundBanV2`**, **`roundBanV2_best_iff`**: in two rounds the plan `V_0 = a R`, `V_1 = R` that
-  uses nothing at the first date is best exactly if `1 ≤ a + g a^(θ + 1)` (that is
+  the least-loss plan at date `1` tends to `(1 − k)/(1 − a k)` as the horizon grows;
+  **`roundCandV_leastLoss_one`**: in one round the candidate is least-loss without any ban condition.
+* **`roundBanV2`**, **`roundBanV2_leastLoss_iff`**: in two rounds the plan `V_0 = a R`, `V_1 = R` that
+  uses nothing at the first date is least-loss exactly if `1 ≤ a + g a^(θ + 1)` (that is
   `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`).
 -/
 
@@ -620,7 +626,7 @@ something is used at date `t + 1`, then `B_t ≥ 0`: moving a little use from `t
 not lower the loss. -/
 theorem roundExchange_nonneg {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
     (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {t : ℕ} (ht : t + 1 < K)
     (huse : 0 < V (t + 1) - a * V (t + 2)) :
     0 ≤ roundBracket a g θ t V := by
@@ -637,7 +643,7 @@ theorem roundExchange_nonneg {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     have hδV : δ < V (t + 1) := by linarith
     have hW : RoundPlan K a R (shiftUse a t δ V) :=
       roundPlan_shiftUse_pos hV ha0 ha1 ht hδpos hδn
-    have hopt : roundLoss g θ K V ≤ roundLoss g θ K (shiftUse a t δ V) := hbest _ hW
+    have hleast : roundLoss g θ K V ≤ roundLoss g θ K (shiftUse a t δ V) := hleast _ hW
     have hle := roundLoss_shiftUse_le (K := K) (t := t) (a := a) (g := g) (θ := θ)
       (δ := δ) (V := V) hθ ha0 ha1 hg0 ht hδpos hδV hVpos
     have hθδ : 0 < θ * δ := mul_pos hθ hδpos
@@ -652,7 +658,7 @@ something is used at date `t`, then `B_t ≤ 0`: moving a little use from `t` to
 lower the loss either. -/
 theorem roundExchange_nonpos {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
     (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {t : ℕ} (ht : t + 1 < K)
     (huse : 0 < V t - a * V (t + 1)) :
     roundBracket a g θ t V ≤ 0 := by
@@ -664,7 +670,7 @@ theorem roundExchange_nonpos {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     have hεpos : 0 < ε := hε0
     have hW : RoundPlan K a R (shiftUse a t (-ε) V) :=
       roundPlan_shiftUse_neg hV ha0 ha1 ht hεpos hεn
-    have hopt : roundLoss g θ K V ≤ roundLoss g θ K (shiftUse a t (-ε) V) := hbest _ hW
+    have hleast : roundLoss g θ K V ≤ roundLoss g θ K (shiftUse a t (-ε) V) := hleast _ hW
     have hWpos : ∀ j ≤ t + 1, 0 < shiftUse a t (-ε) V j := fun j hj => hW.2.1 j (by omega)
     have hle := roundLoss_shiftUse_neg_le (K := K) (t := t) (a := a) (g := g) (θ := θ)
       (ε := ε) (V := V) hθ ha0 ha1 hg0 ht hεpos hVpos hWpos
@@ -680,16 +686,16 @@ theorem roundExchange_nonpos {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
   exact le_of_tendsto hlim' hev
 
 
-/-- **The ban at the first date**: in a best plan that uses nothing at date `0` (`V_0 = a V_1`)
+/-- **The ban at the first date**: in a least-loss plan that uses nothing at date `0` (`V_0 = a V_1`)
 but something at date `1`, the factor condition of Theorem C in rounds holds:
 `1 ≤ a + g a^(θ+1)`, that is `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`. -/
 theorem roundBan_first {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
     (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hK : 2 ≤ K)
     (hban : V 0 = a * V 1) (huse : 0 < V 1 - a * V 2) :
     1 ≤ a + g * a ^ (θ + 1) := by
-  have hbr := roundExchange_nonneg hV hbest hθ ha0 ha1 hg0 (t := 0) (by omega) huse
+  have hbr := roundExchange_nonneg hV hleast hθ ha0 ha1 hg0 (t := 0) (by omega) huse
   have hV0 : 0 < V 0 := hV.2.1 0 (by omega)
   have hV1 : 0 < V 1 := hV.2.1 1 (by omega)
   rw [roundBracket] at hbr
@@ -710,12 +716,12 @@ theorem roundBan_first {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
   rw [h3] at h2
   linarith
 
-/-- **The counts fall at the rate `k = g^(1/(θ+1))`**: in a best plan that uses something at the
+/-- **The counts fall at the rate `k = g^(1/(θ+1))`**: in a least-loss plan that uses something at the
 three dates `t − 1`, `t`, `t + 1`, the counts satisfy `V_(t+1) = k V_t`, that is
 `V_(t+1) = γ_r^(ζ/(ζ+η)) V_t`. -/
 theorem roundGeom_of_exchange {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
     (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {t : ℕ}
     (ht1 : 1 ≤ t) (htK : t + 1 < K)
     (huse_prev : 0 < V (t - 1) - a * V t)
@@ -727,12 +733,12 @@ theorem roundGeom_of_exchange {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
   have huse' : 0 < V (t - 1 + 1) - a * V (t - 1 + 2) := by
     rw [htm1, show t - 1 + 2 = t + 1 by omega]; exact huse
   have hB : roundBracket a g θ t V = 0 :=
-    le_antisymm (roundExchange_nonpos hV hbest hθ ha0 ha1 hg0 htK huse)
-      (roundExchange_nonneg hV hbest hθ ha0 ha1 hg0 htK huse_next)
+    le_antisymm (roundExchange_nonpos hV hleast hθ ha0 ha1 hg0 htK huse)
+      (roundExchange_nonneg hV hleast hθ ha0 ha1 hg0 htK huse_next)
   have hBprev : roundBracket a g θ (t - 1) V = 0 :=
     le_antisymm
-      (roundExchange_nonpos hV hbest hθ ha0 ha1 hg0 (by omega) huse_prev')
-      (roundExchange_nonneg hV hbest hθ ha0 ha1 hg0 (by omega) huse')
+      (roundExchange_nonpos hV hleast hθ ha0 ha1 hg0 (by omega) huse_prev')
+      (roundExchange_nonneg hV hleast hθ ha0 ha1 hg0 (by omega) huse')
   -- the sum at `t` is `a` times the sum at `t − 1` plus the term `j = t`
   set St : ℝ := ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * V j ^ (-(θ + 1)) with hSt
   set Sp : ℝ := ∑ j ∈ Finset.range t, g ^ j * a ^ (t - 1 - j) * V j ^ (-(θ + 1)) with hSp
@@ -798,13 +804,13 @@ theorem gammaR_pow_exponent {ζ η ωr : ℝ} (hζ : 0 < ζ) (hη : 0 < η) :
   field_simp [hζ.ne', hζη]
   ring
 
-/-- **The ban at the first date in the discount factors of the note**: in a best plan with
+/-- **The ban at the first date in the discount factors of the note**: in a least-loss plan with
 `a = γ_h^ζ`, `g = γ_r` and `θ = η/ζ` that uses nothing at date `0` (`V_0 = γ_h^ζ V_1`) but
 something at date `1`, `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1`. -/
 theorem roundBan_first_gamma {K : ℕ} {ζ η ωH ωr R : ℝ} {V : ℕ → ℝ}
     (hζ : 0 < ζ) (hη : 0 < η) (hωH : 0 < ωH)
     (hV : RoundPlan K (gammaH ωH ^ ζ) R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K (gammaH ωH ^ ζ) R W →
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K (gammaH ωH ^ ζ) R W →
       roundLoss (gammaR ωr) (η / ζ) K V ≤ roundLoss (gammaR ωr) (η / ζ) K W)
     (hK : 2 ≤ K) (hban : V 0 = gammaH ωH ^ ζ * V 1)
     (huse : 0 < V 1 - gammaH ωH ^ ζ * V 2) :
@@ -814,19 +820,19 @@ theorem roundBan_first_gamma {K : ℕ} {ζ η ωH ωr R : ℝ} {V : ℕ → ℝ}
     rw [gammaH, Real.exp_lt_one_iff]; linarith
   have hγR0 : 0 < gammaR ωr := Real.exp_pos _
   have ha1 : gammaH ωH ^ ζ < 1 := Real.rpow_lt_one hγH0.le hγH1 hζ
-  have h := roundBan_first hV hbest (div_pos hη hζ)
+  have h := roundBan_first hV hleast (div_pos hη hζ)
     (Real.rpow_pos_of_pos hγH0 _) ha1 hγR0 hK hban huse
   have hexp : gammaR ωr * (gammaH ωH ^ ζ) ^ (η / ζ + 1) =
       gammaR ωr * gammaH ωH ^ (ζ + η) := by
     rw [gammaH_pow_exponent hζ]
   rwa [hexp] at h
 
-/-- **The counts fall at the rate `k = γ_r^(ζ/(ζ + η))`**: in a best plan that uses something at
+/-- **The counts fall at the rate `k = γ_r^(ζ/(ζ + η))`**: in a least-loss plan that uses something at
 the three dates `t − 1`, `t`, `t + 1`, `V_(t+1) = γ_r^(ζ/(ζ + η)) V_t`. -/
 theorem roundGeom_of_exchange_gamma {K : ℕ} {ζ η ωH ωr R : ℝ} {V : ℕ → ℝ}
     (hζ : 0 < ζ) (hη : 0 < η) (hωH : 0 < ωH)
     (hV : RoundPlan K (gammaH ωH ^ ζ) R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K (gammaH ωH ^ ζ) R W →
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K (gammaH ωH ^ ζ) R W →
       roundLoss (gammaR ωr) (η / ζ) K V ≤ roundLoss (gammaR ωr) (η / ζ) K W)
     {t : ℕ} (ht1 : 1 ≤ t) (htK : t + 1 < K)
     (huse_prev : 0 < V (t - 1) - gammaH ωH ^ ζ * V t)
@@ -838,17 +844,17 @@ theorem roundGeom_of_exchange_gamma {K : ℕ} {ζ η ωH ωr R : ℝ} {V : ℕ �
     rw [gammaH, Real.exp_lt_one_iff]; linarith
   have hγR0 : 0 < gammaR ωr := Real.exp_pos _
   have ha1 : gammaH ωH ^ ζ < 1 := Real.rpow_lt_one hγH0.le hγH1 hζ
-  have h := roundGeom_of_exchange hV hbest (div_pos hη hζ)
+  have h := roundGeom_of_exchange hV hleast (div_pos hη hζ)
     (Real.rpow_pos_of_pos hγH0 _) ha1 hγR0 ht1 htK huse_prev huse huse_next
   rwa [gammaR_pow_exponent hζ hη] at h
 
 
 /-- **If from some date on something is used at every date, the counts fall geometrically**:
-in a best plan that uses something at every date `s, s + 1, …, K − 1`, for every `j` with
+in a least-loss plan that uses something at every date `s, s + 1, …, K − 1`, for every `j` with
 `s + 1 ≤ j < K`, `V_j = k^(j − (s + 1)) V_(s + 1)` with `k = g^(1/(θ + 1))`. -/
 theorem roundGeom_tail {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
     (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {s : ℕ}
     (huse : ∀ t, s ≤ t → t < K → 0 < V t - a * V (t + 1)) :
     ∀ j, s + 1 ≤ j → j < K →
@@ -859,7 +865,7 @@ theorem roundGeom_tail {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
   | succ j hsj ih =>
       have hprev := huse (j - 1) (by omega) (by omega)
       rw [Nat.sub_add_cancel (by omega : 1 ≤ j)] at hprev
-      have hstep := roundGeom_of_exchange hV hbest hθ ha0 ha1 hg0 (t := j)
+      have hstep := roundGeom_of_exchange hV hleast hθ ha0 ha1 hg0 (t := j)
         (by omega) hjK hprev (huse j (by omega) (by omega)) (huse (j + 1) (by omega) hjK)
       calc V (j + 1) = g ^ (1 / (θ + 1)) * V j := hstep
         _ = g ^ (1 / (θ + 1)) * ((g ^ (1 / (θ + 1))) ^ (j - (s + 1)) * V (s + 1)) := by
@@ -869,13 +875,13 @@ theorem roundGeom_tail {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
               congr 2
               omega
 
-/-- **The stock left after the ban in the geometric regime**: if a best plan uses something at
+/-- **The stock left after the ban in the geometric regime**: if a least-loss plan uses something at
 every date `s, …, K − 1`, with `s + 1 < K` and `k = g^(1/(θ + 1))`, the use from date `s + 1`
 to date `K − 1` is
 `V_(s + 1) ((1 − a k) geomSum k (K − s − 2) + k^(K − s − 2))`. -/
 theorem roundStock_tail_geom {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
     (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {s : ℕ} (hs : s + 1 < K)
     (huse : ∀ t, s ≤ t → t < K → 0 < V t - a * V (t + 1)) :
     ∑ t ∈ Finset.range (K - (s + 1)), (V (s + 1 + t) - a * V (s + 1 + t + 1)) =
@@ -884,7 +890,7 @@ theorem roundStock_tail_geom {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
   set k : ℝ := g ^ (1 / (θ + 1)) with hk
   set M : ℕ := K - (s + 1) with hM
   have hM1 : 1 ≤ M := by omega
-  have hgeom := roundGeom_tail hV hbest hθ ha0 ha1 hg0 huse
+  have hgeom := roundGeom_tail hV hleast hθ ha0 ha1 hg0 huse
   -- split off the last date `K − 1`
   have hsplit : (∑ t ∈ Finset.range M, (V (s + 1 + t) - a * V (s + 1 + t + 1))) =
       (∑ t ∈ Finset.range (M - 1), (V (s + 1 + t) - a * V (s + 1 + t + 1))) +
@@ -923,18 +929,18 @@ theorem roundStock_tail_geom {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
 
 
 
-/-- **The ratio at the first date when something is used there and at date `1`**: in a best plan
+/-- **The ratio at the first date when something is used there and at date `1`**: in a least-loss plan
 with `0 < V_0 − a V_1` and `0 < V_1 − a V_2`, `V_1 = (g/(1 − a))^(1/(θ + 1)) V_0`. -/
 theorem roundFirstRatio {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     (hV : RoundPlan K a R V)
-    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hleast : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
     (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hK : 2 ≤ K)
     (huse0 : 0 < V 0 - a * V 1) (huse1 : 0 < V 1 - a * V 2) :
     V 1 = (g / (1 - a)) ^ (1 / (θ + 1)) * V 0 := by
   have hB : roundBracket a g θ 0 V = 0 :=
     le_antisymm
-      (roundExchange_nonpos hV hbest hθ ha0 ha1 hg0 (t := 0) (by omega) huse0)
-      (roundExchange_nonneg hV hbest hθ ha0 ha1 hg0 (t := 0) (by omega) huse1)
+      (roundExchange_nonpos hV hleast hθ ha0 ha1 hg0 (t := 0) (by omega) huse0)
+      (roundExchange_nonneg hV hleast hθ ha0 ha1 hg0 (t := 0) (by omega) huse1)
   rw [roundBracket] at hB
   simp only [Nat.zero_add, Finset.range_one, Finset.sum_singleton, Nat.sub_zero, pow_zero,
     one_mul, pow_one] at hB
@@ -990,21 +996,21 @@ theorem roundShare_tendsto {a k : ℝ} (hak1 : a * k < 1)
   simpa [hval, div_eq_mul_inv] using hinv
 
 
-/-! ### The best plan when there is no ban at the start -/
+/-! ### The least-loss plan when there is no ban at the start -/
 
 /-- The geometric factor of Theorem C in rounds, `k = g^(1/(θ + 1))`. -/
 noncomputable def roundK (g θ : ℝ) : ℝ := g ^ (1 / (θ + 1))
 
-/-- The ratio `c0 = (g/(1 − a))^(1/(θ + 1))` of the first two counts of the best plan when
+/-- The ratio `c0 = (g/(1 − a))^(1/(θ + 1))` of the first two counts of the least-loss plan when
 nothing is held back at the first date. -/
 noncomputable def roundC0 (a g θ : ℝ) : ℝ := (g / (1 - a)) ^ (1 / (θ + 1))
 
-/-- The factor by which `R = C` is divided for the candidate best plan:
+/-- The factor by which `R = C` is divided for the candidate least-loss plan:
 `1 + (1 − a) c0 geomSum k (K − 1)`. -/
 noncomputable def roundD (K : ℕ) (a g θ : ℝ) : ℝ :=
   1 + (1 - a) * roundC0 a g θ * geomSum (roundK g θ) (K - 1)
 
-/-- **The candidate best plan of Theorem C in rounds when there is no ban at the start**:
+/-- **The candidate least-loss plan of Theorem C in rounds when there is no ban at the start**:
 `V_0 = C`, `V_t = c0 C k^(t − 1)` for `1 ≤ t < K`, `V_t = 0` for `K ≤ t`, where
 `C = R / roundD K a g θ`. -/
 noncomputable def roundCandV (K : ℕ) (a g θ R : ℝ) : ℕ → ℝ :=
@@ -1262,10 +1268,10 @@ theorem roundCandV_lambda {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
   field_simp [hg0.ne']
 
 
-/-- **The candidate plan is best when there is no ban at the start**: if
+/-- **The candidate plan is least-loss when there is no ban at the start**: if
 `a + g a^(θ + 1) < 1` and `R > 0`, then `roundCandV K a g θ R` is a plan and no plan has a
 smaller loss. -/
-theorem roundCandV_best {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+theorem roundCandV_leastLoss {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
     (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R) (hcond : a + g * a ^ (θ + 1) < 1) :
     RoundPlan K a R (roundCandV K a g θ R) ∧
       ∀ W : ℕ → ℝ, RoundPlan K a R W →
@@ -1351,13 +1357,13 @@ theorem roundCandV_best {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (
     exact mul_nonneg hθ.le (mul_nonneg hV0pow.le hSnonneg)
   linarith
 
-/-- **Existence of a best plan when there is no ban at the start**. -/
-theorem exists_bestRoundPlan_of_noBan {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+/-- **Existence of a least-loss plan when there is no ban at the start**. -/
+theorem exists_leastLossRoundPlan_of_noBan {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
     (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
     (hcond : a + g * a ^ (θ + 1) < 1) :
     ∃ V : ℕ → ℝ, RoundPlan K a R V ∧
       ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W :=
-  ⟨roundCandV K a g θ R, roundCandV_best ha0 ha1 hg0 hg1 hθ hR hcond⟩
+  ⟨roundCandV K a g θ R, roundCandV_leastLoss ha0 ha1 hg0 hg1 hθ hR hcond⟩
 
 
 /-- **Every date uses something in the candidate plan when there is no ban**:
@@ -1422,7 +1428,7 @@ theorem roundCandV_use_pos {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1
       rw [hKt1, roundCandV_eq_zero, mul_zero, sub_zero]
       exact roundCandV_pos ha0 ha1 hg0 hR ht
 
-/-- **The stock left from date `1` in the candidate best plan**: when `K ≥ 2` and there is no
+/-- **The stock left from date `1` in the candidate least-loss plan**: when `K ≥ 2` and there is no
 ban, the use from date `1` to date `K − 1` is
 `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))`, so `V_1` is that share of the stock left. -/
 theorem roundCandV_stock_tail {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
@@ -1432,18 +1438,18 @@ theorem roundCandV_stock_tail {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a 
       roundCandV K a g θ R 1 *
         ((1 - a * roundK g θ) * geomSum (roundK g θ) (K - 2) +
           roundK g θ ^ (K - 2)) := by
-  have hbest := roundCandV_best (K := K) (a := a) (g := g) (θ := θ) (R := R)
+  have hleast := roundCandV_leastLoss (K := K) (a := a) (g := g) (θ := θ) (R := R)
     ha0 ha1 hg0 hg1 hθ hR hcond
   have h := roundStock_tail_geom (K := K) (a := a) (R := R) (g := g) (θ := θ)
     (V := roundCandV K a g θ R)
-    hbest.1 hbest.2 hθ ha0 ha1 hg0
+    hleast.1 hleast.2 hθ ha0 ha1 hg0
     (s := 0) (by omega) (fun t _ ht => roundCandV_use_pos ha0 ha1 hg0 hg1 hθ hR hcond ht)
   have hK2 : K - (0 + 1) - 1 = K - 2 := by omega
   simpa only [Nat.zero_add, hK2, roundK] using h
 
 
-/-- **The share of the best plan in the no-ban regime as the horizon grows**: for fixed
-parameters with `a + g a^(θ + 1) < 1` and `R > 0`, in the best plan `roundCandV (M + 2) a g θ R`
+/-- **The share of the least-loss plan in the no-ban regime as the horizon grows**: for fixed
+parameters with `a + g a^(θ + 1) < 1` and `R > 0`, in the least-loss plan `roundCandV (M + 2) a g θ R`
 the count at date `1` divided by the stock used from date `1` on tends to `(1 − k)/(1 − a k)` as
 `M → ∞`. -/
 theorem roundCandV_share_tendsto {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
@@ -1466,9 +1472,9 @@ theorem roundCandV_share_tendsto {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (h
   field_simp [h1]
 
 
-/-- **One round**: for `K = 1` the candidate plan is best (there is no ban condition in one
+/-- **One round**: for `K = 1` the candidate plan is least-loss (there is no ban condition in one
 round): `V_0 = R`, `V_1 = 0`. -/
-theorem roundCandV_best_one {a g θ R : ℝ} (hθ : 0 < θ) (hR : 0 < R) :
+theorem roundCandV_leastLoss_one {a g θ R : ℝ} (hθ : 0 < θ) (hR : 0 < R) :
     RoundPlan 1 a R (roundCandV 1 a g θ R) ∧
       ∀ W : ℕ → ℝ, RoundPlan 1 a R W →
         roundLoss g θ 1 (roundCandV 1 a g θ R) ≤ roundLoss g θ 1 W := by
@@ -1532,15 +1538,15 @@ theorem roundBanV2_plan {a R : ℝ} (ha0 : 0 < a) (hR : 0 < R) :
     simp [Finset.sum_range_succ, roundBanV2]
 
 /-- **The ban criterion in two rounds**: the plan that uses nothing at date `0` and all at date
-`1` is best exactly if `1 ≤ a + g a^(θ + 1)` (that is `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`). -/
-theorem roundBanV2_best_iff {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+`1` is least-loss exactly if `1 ≤ a + g a^(θ + 1)` (that is `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`). -/
+theorem roundBanV2_leastLoss_iff {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
     (hθ : 0 < θ) (hR : 0 < R) :
     (∀ W : ℕ → ℝ, RoundPlan 2 a R W →
       roundLoss g θ 2 (roundBanV2 a R) ≤ roundLoss g θ 2 W) ↔
       1 ≤ a + g * a ^ (θ + 1) := by
   constructor
-  · intro hbest
-    exact roundBan_first (roundBanV2_plan ha0 hR) hbest hθ ha0 ha1 hg0 (by norm_num)
+  · intro hleast
+    exact roundBan_first (roundBanV2_plan ha0 hR) hleast hθ ha0 ha1 hg0 (by norm_num)
       (by simp [roundBanV2]) (by simp [roundBanV2, hR])
   · intro hcond W hW
     set V := roundBanV2 a R with hV

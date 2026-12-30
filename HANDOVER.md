@@ -58,17 +58,19 @@ exchange bracket under shifting use between neighbouring dates (`roundExchange_n
 `1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`), the geometric counts
 `V_(t+1) = k V_t` with `k = g^(1/(θ+1))` (`roundGeom_of_exchange`, `roundGeom_tail`,
 `roundStock_tail_geom`, `roundFirstRatio`), also in the discount factors (`roundBan_first_gamma`,
-`roundGeom_of_exchange_gamma`), and the optimal plan when there is no ban at the start
-(`roundCandV_best`, `exists_bestRoundPlan_of_noBan`: `V_0 = C`, `V_t = c0 C k^(t−1)` with
+`roundGeom_of_exchange_gamma`), and the least-loss plan when there is no ban at the start
+(`roundCandV_leastLoss`, `exists_leastLossRoundPlan_of_noBan`: `V_0 = C`, `V_t = c0 C k^(t−1)` with
 `c0 = (g/(1 − a))^(1/(θ+1))`, every date uses something `roundCandV_use_pos`, and the stock
 left from date 1 is `roundCandV_stock_tail`, and its share tends to `(1 − k)/(1 − a k)` as the
-horizon grows `roundCandV_share_tendsto`; the two-round ban criterion `roundBanV2_best_iff` and
-the one-round case `roundCandV_best_one`). The ban regime has its dual certificate and crossing
-sequence in `Trial/Power/Axioms/TwoRatesBanned.lean` (`roundMarginal`,
-`roundOptimal_of_roundMarginal_le`, `roundOptimal_of_initialBan_brackets`, `roundBanD`,
-`exists_roundBanD_crossing`), and the candidate plan with an initial ban in
+horizon grows `roundCandV_share_tendsto`; the two-round ban criterion `roundBanV2_leastLoss_iff` and
+the one-round case `roundCandV_leastLoss_one`). The ban regime is complete: its dual certificate
+and crossing sequence are in `Trial/Power/Axioms/TwoRatesBanned.lean` (`roundMarginal`,
+`roundLeastLoss_of_roundMarginal_le`, `roundLeastLoss_of_initialBan_brackets`, `roundBanD`,
+`exists_roundBanD_crossing`), and the candidate plan with an initial ban is in
 `Trial/Power/Axioms/TwoRatesBanPlan.lean` (`roundBanCandV`, `roundBanCandV_plan`,
-`roundBanCandV_totalUse`, `roundBan_step_iff`). An independent audit of these
+`roundBanCandV_totalUse`, `roundBan_step_iff`, `roundBanCandV_leastLoss`,
+`exists_leastLossRoundPlan_ban`). These least-loss plans are the variational comparison objects of
+the metric, not robot policies; the robot's rules decide step by step and never optimize. An independent audit of these
 statements and of the Axiom B failure lemmas found no mismatch in the formal statements (examples
 in `.ultramath/` only; edge cases checked: `t + 1 < K` in `roundTotalUse_shiftUse`, `ω_r = 0`,
 `K = 0`, non-vacuity on small plans); two docstring wordings were corrected. No axiom is stated on
@@ -103,7 +105,7 @@ at the moment, so fetch and merge before each batch.
   other power are not worth all later power. So hoarding needs a limit in the rule, on what people
   can do within a fixed time (last part of Section 4 of the note).
 - **Axiom C(β), at most `β` bits are held back** (against hoarding, with a number). For a stock
-  whose options are gone when they are used, the best plan leaves people
+  whose options are gone when they are used, the least-loss plan leaves people
   `(1/ζ) log₂(1 + (ζ+η) ω_H/ω_r)` bits below what free use would give. So C(β) holds exactly if
   `ω_H/ω_r ≤ (2^(ζβ) − 1)/(ζ+η)`.
 - **Together** A and C(β) leave `1/ζ < ω_H/ω_r ≤ (2^(ζβ) − 1)/(ζ+η)`. For `ζ = η = 2` and one bit
@@ -117,7 +119,7 @@ at the moment, so fetch and merge before each batch.
   the robot's horizon `1/ω_r` costs less than `1/ζ` bits. So one can take `ω_r` from how far the
   robot should look ahead (with B for slow assets: less than `1/r̄`) and `τ` from how long a promise
   may count (say, a generation), and `ω_H` follows.
-- **What no rates repair.** The best plan begins with a ban on all use (7 to 39 years in the
+- **What no rates repair.** The least-loss plan begins with a ban on all use (7 to 39 years in the
   examples of the note, with `1/ω_r = 100` years), because at the start nobody has counted on
   anything yet. This needs a change of the rule: an account of what people have counted on (Section
   9 of the note; on a mere wait it stays bounded exactly if A holds), or one more limit, on the loss
