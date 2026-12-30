@@ -1014,6 +1014,27 @@ affine aggregations this completes the `first`/`second`/`together`/`any` package
 point). These are the sign hypotheses of the monotone-parameter projection lemma in the
 degenerate and the least-fixed-point bands.
 
+**The small-strength criteria are not sharp** [Lean]. `StockOwnIntermediateSharpness.lean` (namespace
+`…OwnFixedPoint.IntermediateSharpness`): in the explicit three-fixed-point example `γh = 3`, `ζ = 1`,
+`γr = 9/5`, `η = 3` the full losses are rational (`stockHoldLoss = 359/800`,
+`stockUseLoss = 8089/1600`, gap `7371/1600`, ratio `7371/718`). At `β = 2 log 2` the ratio form is
+`β (U − H)/H = (7371/359) log 2 > 4 log 2`, so the universal small-strength criterion
+`β (U − H) ≤ 4 log 2 · H` fails (`smallBeta_criterion_fails_intermediate_example`); the softened
+criterion with soft probability `16384/16505` fails as well
+(`smallBetaSoft_criterion_fails_intermediate_example`); and the fixed point is not unique
+(`not_existsUnique_stockOwnFixedPoint_intermediate_example`). Combined:
+`intermediate_example_beyond_smallBeta_criteria`. So neither sufficient criterion is sharp.
+
+**At most one fixed point in each strict outer regime** [Lean]. `StockOwnTotalMultiplicity.lean`
+(namespace `…OwnFixedPoint.TotalMultiplicity`): `stockGeneralLowFixedPoint` (fixed point with
+`stockOwnRef < stockUseAfter`) and `stockGeneralHighFixedPoint` (fixed point with
+`stockHoldAfter < stockOwnRef`). In either strict outer regime the `x`-derivative of `stockOwnPhi`
+is `1/(1−x) + 1/x > 0` (`hasDerivAt_stockOwnPhi_x_of_ref_lt_use`,
+`hasDerivAt_stockOwnPhi_x_of_hold_lt_ref`), so two ordered fixed points in the same strict outer
+regime are impossible (`false_of_two_ordered_stockGeneralLowFixedPoint`,
+`false_of_two_ordered_stockGeneralHighFixedPoint`). Together with `StockOwnGeneralMultiplicity`:
+at most one low, at most one high and at most three middle fixed points.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
@@ -1022,8 +1043,10 @@ thresholds are sufficient, not known to be sharp; the improved `improvedLossRati
 `StockOwnExactThreshold.lean` gives the exact optimal uniform ratio in that regime. The
 general-strength projections are proved in `StockOwnGeneralBetaProjection.lean` (in `γr`) and
 `StockOwnBetaGeneralProjection.lean` (in `β`); `StockOwnGeneralMultiplicity.lean` excludes four
-ordered middle-regime fixed points at any positive strength, but no bound on the total number of
-fixed points at general strength is proved. For the
+ordered middle-regime fixed points at any positive strength and `StockOwnTotalMultiplicity.lean`
+allows at most one fixed point in each strict outer regime, but no bound on the total number of
+fixed points at general strength is proved (fixed points with the own reference exactly at one of
+the two continuation powers are not counted). For the
 constrained family `Par` the own-reference graph can be disconnected (the `jumpPar` example), and
 general own-reference branches beyond the explicit `highPoint`/`lowPoint` cases are not
 classified. For the steerability own reference the homotopy is complete for one overseer and for

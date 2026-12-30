@@ -480,6 +480,7 @@ import Trial.Power.OwnReference.StockOwnGeneralMultiplicity
 import Trial.Power.OwnReference.StockOwnImprovedThreshold
 import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
+import Trial.Power.OwnReference.StockOwnIntermediateSharpness
 import Trial.Power.OwnReference.StockOwnJointContinuity
 import Trial.Power.OwnReference.StockOwnJointSlice
 import Trial.Power.OwnReference.StockOwnJumps
@@ -500,6 +501,7 @@ import Trial.Power.OwnReference.StockOwnSmallBeta
 import Trial.Power.OwnReference.StockOwnSmallStrengthHomotopy
 import Trial.Power.OwnReference.StockOwnSoftComparison
 import Trial.Power.OwnReference.StockOwnSoftThreshold
+import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnZetaSlice
 import Trial.Power.OwnReference.SwitchAggregations
 import Trial.Power.OwnReference.SwitchAnyAudit
