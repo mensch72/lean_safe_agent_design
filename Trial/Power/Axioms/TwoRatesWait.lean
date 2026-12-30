@@ -33,6 +33,8 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   `ω_r < ζ ω_H` and `g ≤ a` is `ζ ω_H ≤ ω_r`.
 * **`waitHier_promise_not_pays_rates`**, **`waitHier_promise_pays_eventually_rates`**: the same two
   criteria written with the rates, the second with `ω_H > 0`.
+* **`waitHier_axiomA_witness`**: if `ω_r < ζ ω_H`, some promise never pays, however long the wait
+  before it is.
 -/
 
 namespace SafeAgents
@@ -591,6 +593,23 @@ theorem waitHier_promise_pays_eventually_rates {d : ℝ} (hd : 0 < d) (m : Metri
   waitHier_promise_pays_eventually hd m hζ hξ hη hr hp
     ((expFactor_le_expFactor_rpow_iff hd).2 hrate)
     (expFactor_rpow_lt_one (mul_pos (mul_pos hζ hH) hd)) hVx hVy hVxy c
+
+
+/-- **Axiom A on a mere wait, the promise**: if `ω_r < ζ ω_H`, there is a promise that never pays,
+however long the wait before it is: the continuation counts `1` and `2` and the later loss
+`Ly − Lx` the bound of the wait sum. -/
+theorem waitHier_axiomA_witness {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    (hrate : m.ωr < m.ζ * m.ωH) :
+    ∃ (Vx0 Vy0 Lx Ly : ℝ), 1 ≤ Vx0 ∧ Vx0 < Vy0 ∧
+      ∀ K : ℕ, (waitHier K d).metricVL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] ≤
+        (waitHier K d).metricVL m (fun _ _ => Vy0) (fun _ => Ly) [⟨(), 0⟩] := by
+  refine ⟨1, 2, 0, (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * 1 *
+      (expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - expFactor m.ωH d ^ m.ζ)),
+    le_rfl, one_lt_two, fun K => ?_⟩
+  refine waitHier_promise_not_pays_rates hd m hζ hξ hη hr hp hrate le_rfl (by norm_num)
+    (by norm_num) ?_ K
+  norm_num
 
 end TwoRates
 

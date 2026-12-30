@@ -24,8 +24,8 @@ dichotomy (`promiseSum_bounded_iff`, `waitB_iff`), the equality case at `a = g`
 during the wait (`choices_course_A_iff`); and the mere wait in the metric of the main theorem
 (`Trial/Power/Axioms/TwoRatesWait.lean`: `waitHier_metricV`, `waitHier_metricVL`,
 `waitHier_metricVL_sub`, and for one promise `waitHier_promise_not_pays` (`a < g`) and
-`waitHier_promise_pays_eventually` (`g ≤ a < 1`), also in terms of the rates). No axiom is
-stated on a model yet.** The session that wrote
+`waitHier_promise_pays_eventually` (`g ≤ a < 1`), also in terms of the rates, and the witness
+`waitHier_axiomA_witness` for Axiom A). No axiom is stated on a model yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
 at the moment, so fetch and merge before each batch.
 
