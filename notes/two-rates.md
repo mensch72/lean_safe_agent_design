@@ -1,7 +1,7 @@
 # Two rates: how fast the future fades for a person, and for the robot
 
-*30 December 2026. A proposal, written down after a question of the user. The sums and the loss-sum bounds behind Axioms A and B are in Lean
-(`Trial/Power/Axioms/TwoRates.lean`); the axioms are not yet.
+*30 December 2026. A proposal, written down after a question of the user. The sums, the loss-sum bounds, the `a < g` / `g ≤ a` sum criteria and the equality case are in Lean
+(`Trial/Power/Axioms/TwoRates.lean`); the axioms are not yet stated on a model.
 **[by hand]** marks what is derived here, **[computed]** the numbers of `tools/rates/two_rates.py`.
 The axioms are versions side by side; none is chosen (rulings 46 and 119).*
 

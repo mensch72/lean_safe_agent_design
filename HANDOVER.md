@@ -16,8 +16,9 @@ relationship between the two gammas narrowly?"
 
 Details, proofs by hand and numbers: `notes/two-rates.md`, `tools/rates/two_rates.py`. **Lean
 begun in `Trial/Power/Axioms/TwoRates.lean`: the sums of a mere wait (`geomSum`, `waitWeight`),
-their closed forms, the loss-sum bounds behind Axioms A and B, and the bounded/unbounded
-dichotomy (`promiseSum_le_of_lt`, `promiseSum_tendsto_atTop_of_ge`). No axiom is stated yet.** The session that wrote
+their closed forms, the loss-sum bounds behind Axioms A and B, the bounded/unbounded
+dichotomy (`promiseSum_bounded_iff`, `waitB_iff`) and the equality case at `a = g`
+(`promiseSum_at_eq_bounds`, `geomSum_max_eq_iff`). No axiom is stated on a model yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
 at the moment, so fetch and merge before each batch.
 

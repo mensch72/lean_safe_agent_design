@@ -616,6 +616,73 @@ theorem promiseSum_bounded_iff {κ g θ M Δ a : ℝ} (hκ : 0 < κ) (hg0 : 0 < 
     exact promiseSum_le_of_lt hκ.le ha hlt hg1 hθ hΔ.le
       (fun j hj _ => hx1 j hj) (fun j hj _ => hsub j hj) (fun j hj _ => hyM j hj)
 
+theorem geomSum_strict_of_one_lt {r : ℝ} (hr : 1 < r) {K : ℕ} (hK : 1 ≤ K) :
+    (K : ℝ) + 1 < geomSum r (K + 1) := by
+  induction K, hK using Nat.le_induction with
+  | base =>
+    have h2 : geomSum r 2 = 1 + r := by
+      simp [geomSum, Finset.sum_range_succ]
+    rw [h2]
+    push_cast
+    linarith
+  | succ K hK ih =>
+    rw [geomSum_succ]
+    have hpow : 1 < r ^ (K + 1) := one_lt_pow₀ hr (by omega)
+    push_cast at ih ⊢
+    linarith
+
+/-- **The greater of the two excesses is at least `K + 1`**, and equality holds only at
+`r = 1`. -/
+theorem geomSum_max_eq_iff {r : ℝ} (hr : 0 < r) {K : ℕ} (hK : 1 ≤ K) :
+    max (geomSum r (K + 1)) (geomSum r⁻¹ (K + 1)) = (K : ℝ) + 1 ↔ r = 1 := by
+  constructor
+  · intro hmax
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have hrinv : 1 < r⁻¹ := (one_lt_inv₀ hr).2 hlt
+      have hgt' := geomSum_strict_of_one_lt hrinv hK
+      have hle : geomSum r⁻¹ (K + 1) ≤ (K : ℝ) + 1 := hmax ▸ le_max_right _ _
+      linarith
+    · have hgt' := geomSum_strict_of_one_lt hgt hK
+      have hle : geomSum r (K + 1) ≤ (K : ℝ) + 1 := hmax ▸ le_max_left _ _
+      linarith
+  · intro h
+    subst h
+    simp [geomSum]
+
+theorem geomSum_max_ge {r : ℝ} (hr : 0 < r) {K : ℕ} (hK : 1 ≤ K) :
+    (K : ℝ) + 1 ≤ max (geomSum r (K + 1)) (geomSum r⁻¹ (K + 1)) := by
+  rcases lt_trichotomy r 1 with hlt | heq | hgt
+  · have hrinv : 1 < r⁻¹ := (one_lt_inv₀ hr).2 hlt
+    exact (geomSum_strict_of_one_lt hrinv hK).le.trans (le_max_right _ _)
+  · subst heq
+    simp [geomSum]
+  · exact (geomSum_strict_of_one_lt hgt hK).le.trans (le_max_left _ _)
+
+/-- **At `a = g` the loss sum grows in proportion to the wait**: its bounds are linear in
+`K`. -/
+theorem promiseSum_at_eq_bounds {κ g θ M Δ : ℝ} (hκ : 0 ≤ κ) (hg0 : 0 < g) (hg1 : g < 1)
+    (hθ : 0 < θ) (hΔ : 0 ≤ Δ) {Vx Vy : ℕ → ℝ} {K : ℕ}
+    (hx1 : ∀ j, 1 ≤ j → j ≤ K → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → j ≤ K → Vy j - Vx j = g ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → j ≤ K → Vy j ≤ M) :
+    κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ * (K : ℝ) ≤ promiseSum κ g θ Vx Vy K ∧
+      promiseSum κ g θ Vx Vy K ≤ κ * (1 - g) * θ * Δ * (K : ℝ) := by
+  have hb := promiseSum_bounds hκ hg0 hg1 hθ hΔ hg0.le hx1 hsub hyM
+  have hratio : g / g = 1 := div_self hg0.ne'
+  rw [hratio, geomTail_one] at hb
+  exact hb
+
+theorem waitA_gamma_iff {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    Real.exp (-(ζ * ωH * d)) < Real.exp (-(ωr * d)) ↔ gammaH ωH ^ ζ < gammaR ωr := by
+  rw [exp_wait_lt hd, gammaH_rpow_lt_gammaR_iff]
+
+theorem waitB_sum_gamma_iff {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    (∀ R : ℝ, 0 < R → Real.exp (-(ζ * ωH * d)) * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight (Real.exp (-(ζ * ωH * d))) (Real.exp (-(ωr * d))) K ≤ 1) ↔
+      gammaR ωr ≤ gammaH ωH ^ ζ := by
+  rw [waitB_exp_iff hd, ← gammaR_le_gammaH_rpow_iff]
+
 end TwoRates
 
 end SafeAgents
