@@ -1,0 +1,243 @@
+# Two rates: how fast the future fades for a person, and for the robot
+
+*30 December 2026. A proposal, written down after a question of the user. Nothing in it is in Lean.
+**[by hand]** marks what is derived here, **[computed]** the numbers of `tools/rates/two_rates.py`.
+The axioms are versions side by side; none is chosen (rulings 46 and 119).*
+
+## 1. The question
+
+The metric of the main theorem has two rates. A person's power counts what lies ahead at the rate
+`ω_H` (`γ_h = e^(−ω_H)`), and `V_L` counts later moments at the rate `ω_r` (`γ_r = e^(−ω_r)`). So a
+later option counts twice: in the power of every moment before it, and at its own moment. This makes
+two risks.
+
+* *Everything is decided at the start.* The robot binds itself early, because a promise raises power
+  at every moment until it is due. Later power pays for it.
+* *Nothing may be used.* The robot holds a resource back, because what lies ahead counts as power
+  and what has been used does not. Present power pays for it.
+
+What there is so far:
+
+* No axiom ties the two rates. The main theorem leaves `ω_H ≥ 0` and `ω_r > 0` free.
+* The note on dynamic consistency (`literature/dynamic-consistency/`) finds on small trees that the
+  pull towards binding stays bounded if `γ_h^ζ < γ_r`. `power-axiomatics.md` has the user's argument
+  of 3 December for the same inequality, "to be made precise". Section 3 does this.
+* `bindingGainsNothing` (`Trial/Power/PolicyModelBinding.lean`): if power is computed under a policy
+  model that reads no metric, binding gains nothing, whatever the rates are. Under the robot's real
+  policy it can gain (`not_bindingGainsNothingActual`).
+
+## 2. The test situation
+
+In a *mere wait* nobody has a choice for `K` stays of the length `d`. Per stay let
+
+* `a = e^(−ζ ω_H d)`, the factor by which what lies ahead counts less in `V_h`;
+* `g = e^(−ω_r d)`, the factor by which later moments count less in `V_L`.
+
+So `V = 1 + a V′` and `V_L = κ (1 − g) 2^(−ηP) + g V_L′`. For one person of weight 1 the loss of a
+moment is `2^(−ηP) = c(V) = V^(−θ)` with `θ = η/ζ`. For several persons it is a smooth function of
+all counts that falls in each of them, and Theorems A and B stay the same.
+
+Something that adds `x` to the count after `K` stays adds `a^(K−t) x` to the count of the moment
+`t`, and this moment has the weight `g^t`. So `g^t a^(K−t)` is the *say* of the moment `t`. If
+`a > g`, the first moment has the greatest say, if `a < g` the last one. If `a = g`, all have the
+same say.
+
+## 3. Axiom A: not every promise pays
+
+A *promise* is a pair of behaviours `x`, `y` of the robot in a model, such that people have more
+power at the start of the model under `y`. The robot can bind itself to `y` before a mere wait of
+`K` stays. The promise *pays* if `V_L` at the start of the wait is smaller under `y`.
+
+**Axiom A.** Some promise never pays, however long the wait before it is.
+
+**Theorem A [by hand].** Axiom A holds exactly if `ζ ω_H > ω_r`, that is `γ_h^ζ < γ_r`. Otherwise
+every promise pays if it is made early enough, also one that costs all power from then on.
+
+*Why.* Let `V_j` be the count `j` stays before the end of the wait, so `V_j = 1 + a V_(j−1)`. The
+wait adds `S(K) = κ (1 − g) Σ_(j=1..K) g^(−j) (c(V_j^x) − c(V_j^y))` to the case for `y`, and
+against it stands the later loss, which is at most `κ`. The counts differ by `a^j Δ` with
+`Δ = V_0^y − V_0^x`, and all of them lie between 1 and some `M`. So each bracket lies between
+`θ M^(−θ−1) a^j Δ` and `θ a^j Δ`. If `a < g`, then `S(K) ≤ κ θ Δ (1 − g) a/(g − a)`, and there are
+promises with a small `Δ` and a greater later loss. If `a ≥ g`, then `S(K)` has no bound.
+
+* If `a = g`, `S(K)` grows in proportion to the wait. Call this weaker demand **A′**: it holds
+  exactly if `ζ ω_H ≥ ω_r`. If `a > g`, `S(K)` grows exponentially.
+* With short stays and `ρ = ζ ω_H − ω_r > 0`, a promise counts at most as much as having the thing
+  for the time `1/ρ`.
+* **[computed]** One option more, `η = ζ`, stays of length 1, `ω_r = 0.3`. The later loss that is
+  accepted, where 1 is all power for ever:
+
+  | `ζ ω_H` | `K = 10` | 40 | 160 | 640 |
+  |---|---|---|---|---|
+  | 0.4 | 0.24 | 0.33 | 0.34 | 0.34 |
+  | 0.3 | 0.28 | 0.80 | 2.9 | 11 |
+  | 0.2 | 0.32 | 5.0 | 8·10⁵ | 6·10²⁶ |
+
+* *Random stays.* Then `a = (E e^(−ω_H D))^ζ` and `g = E e^(−ω_r D)`. Axiom A holds for stays of all
+  laws exactly if `ζ ω_H > ω_r` and `ζ ≥ 1` **[by hand]**. For `ζ ≥ 1` this is Jensen's inequality.
+  For `ζ < 1` take a stay that is very short with the probability `p` and else very long: `a` is
+  near `p^ζ`, and `g` near `p < p^ζ`. So Axiom A is also a reason for `ζ ≥ 1`.
+* *One hazard.* If both rates only express the chance per unit of time that everything ends, then
+  `ω_H = ω_r`, and Axiom A says `ζ > 1`.
+* *Choices during the wait.* Let a person have `m` choices in each stay, and let the promise hold
+  whatever they choose. If goals are courses of events, `m a` takes the place of `a`, so for
+  `m a < 1` Axiom A asks `ζ ω_H > ω_r + ln(m)/d`. If goals are states, as in the EMPO paper, `a`
+  stays. For `m a > 1` the bound exists exactly if `(m a)^θ g > 1` **[by hand; computed]**.
+
+## 4. Axiom B: no waiting without end
+
+An *asset* can be released once. After `K` stays it adds `ε R^K` to the count of the state in which
+it is released, and then it is gone. So it grows by the factor `R` per stay. If `a R < 1`, waiting
+lowers the person's power: at every moment before the release they would have more power if it were
+released at that moment.
+
+**Axiom B.** For each `R` with `a R < 1` there is a `K₀` such that for no `ε ≤ 1` a release after
+more than `K₀` stays is better for `V_L` than the release at once.
+
+**Theorem B [by hand].** Axiom B holds exactly if `ζ ω_H ≤ ω_r`, that is `γ_h^ζ ≥ γ_r`.
+
+*Why.* For small `ε`, a release after `K` stays is worth `R^K w(K)` times a release at once, with
+`w(K) = Σ_(t=0..K) g^t a^(K−t)`. If `g ≤ a`, then `g R ≤ a R < 1`, and `R^K w(K)` tends to 0. If
+`g > a`, take `R = 1/g`. Then `a R < 1`, but `R^K w(K) = Σ_(j=0..K) (a/g)^j > 1` for all `K ≥ 1`.
+
+* The assets that are held back without end grow at a rate `r` with `ω_r ≤ r < ζ ω_H`.
+* If `r` is below both rates, the best release for a small `ε` and short stays is after the time
+  `ln((ζ ω_H − r)/(ω_r − r)) / (ζ ω_H − ω_r)`.
+* **[computed]** `ζ ω_H = 0.2`, `ω_r = 0.1`. For `r = 0.15` the best release is after 38, 52, 67,
+  82, 98 stays if `ε` is `10⁻¹, …, 10⁻⁵`. For `r = 0.05` it is after 10 stays for all of them.
+
+## 5. Exactly one of the two holds
+
+Axiom A asks `ζ ω_H > ω_r` and Axiom B `ζ ω_H ≤ ω_r`. So every choice of the rates has exactly one
+of the two faults.
+
+* A′ and B hold together exactly if **`ζ ω_H = ω_r`, that is `γ_r = γ_h^ζ`**. Then all moments have
+  the same say.
+* This choice also makes the greater one of the two excesses least, for a wait of any length: for
+  `K ≥ 1` the greater one of `Σ_(j=0..K) (a/g)^j` and `Σ_(j=0..K) (g/a)^j` is at least `K + 1`, with
+  equality only for `a = g`. The first says how much more a thing counts at the start than through
+  its own moment alone, the second how much more it counts in `V_L` than in the person's power now.
+* One fault can be exchanged for the other. With `ρ = ζ ω_H − ω_r > 0` a promise counts for the time
+  `1/ρ` at most, and the growth rates that break B fill an interval of the length `ρ`.
+
+## 6. Axiom C: at most `β` bits are held back
+
+Now take a *stock*: `R` options that are gone when they are used. A plan uses `n(t) ≥ 0` of them per
+unit of time, with `∫ n ≤ R`. So `V(t) = ∫_t^∞ e^(−ζω_H(s−t)) n(s) ds`, and the loss is
+`∫ e^(−ω_r t) V(t)^(−θ) dt`. (The stock is large, so the 1 in the count is left out.)
+
+**Theorem C [by hand; the plan checked by computation].** In the best plan nothing may be used
+before the time
+
+    T₀ = ln(1 + η/ζ + ω_r/(ζω_H)) / (ω_r + ηω_H).
+
+From then on the part `ζω_r/(ζ+η)` of what is left is used per unit of time, and people have
+
+    (1/ζ) log₂(1 + (ζ+η) ω_H/ω_r)
+
+bits less power than if they could use everything that is left at once.
+
+*Why.* Let `A = ζω_H`, and let `M(t) = ∫_0^t e^(−A(t−s)) e^(−ω_r s) θ V(s)^(−θ−1) ds` be what one
+more option at the time `t` is worth. The problem is convex, so a plan is best if `M ≤ λ` for some
+`λ`, with equality where something is used. `M′ = −A M + e^(−ω_r t) θ V^(−θ−1)`. So where `M = λ`,
+`V` falls at the rate `b = ω_r/(1+θ)`, `n = (A + b) V`, and `(A + b) V/b` is left. Before `T₀`
+nothing is used, `V` grows at the rate `A`, and `M` rises until it reaches `λ` at `T₀`.
+
+**Axiom C(β).** After the start at most `β` bits are held back. It holds exactly if
+`ω_H/ω_r ≤ (2^(ζβ) − 1)/(ζ + η)`.
+
+In rounds let `k = γ_r^(ζ/(ζ+η))`. If from some date on something is used at every date, `V` is the
+share `(1 − k)/(1 − γ_h^ζ k)` of what is left. Nothing is used at the first date exactly if
+`γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1` **[by hand; computed for one case]**.
+
+## 7. A narrow range
+
+Axioms A and C(β) together say
+
+    1/ζ < ω_H/ω_r ≤ (2^(ζβ) − 1)/(ζ+η),   or   γ_h^ζ < γ_r ≤ γ_h^((ζ+η)/(2^(ζβ) − 1)).
+
+This is possible exactly if `β > (1/ζ) log₂(2 + η/ζ)`. For `ζ = η = 2`:
+
+| `ω_H/ω_r` | Axiom A | bits held back | |
+|---|---|---|---|
+| 1/2 | just fails | 0.79 | A′ and B hold |
+| 3/4 | holds | 1 | |
+| 1 | holds | 1.16 | one rate for all |
+| 2 | holds | 1.58 | |
+| 10 | holds | 2.68 | |
+
+So "not every promise pays" and "at most one bit is held back" leave `1/2 < ω_H/ω_r ≤ 3/4`, that is
+`γ_h² < γ_r ≤ γ_h^(4/3)`.
+
+*A margin in A is cheap in C.* Let a promise count for the time `τ` at most, so `ζω_H = ω_r + 1/τ`.
+Then `(1/ζ) log₂(1 + (1 + η/ζ)(1 + 1/(ω_r τ)))` bits are held back. Each doubling of the robot's
+horizon `1/ω_r` costs less than `1/ζ` bits.
+
+## 8. What no choice of the rates does
+
+* *Some gain from binding stays.* For every finite `ω_H` a promise pays if its later loss is small
+  enough. Only its growth with the wait can be excluded.
+* *The ban at the start stays.* `T₀ > 0` for all rates. For `ζ = η = 2` and `1/ω_r = 100` years
+  **[computed]**:
+
+  | `1/ω_H` in years | 133 | 100 | 46 | 20 |
+  |---|---|---|---|---|
+  | ban in years | 39 | 30 | 15 | 7 |
+  | a promise counts for at most … years | 200 | 100 | 30 | 11 |
+  | bits held back afterwards | 1 | 1.16 | 1.64 | 2.2 |
+
+  At the start nobody has counted on anything yet, so a release has no merit from the past. A robot
+  that makes a new plan at each moment never opens the stock. Our rules decide step by step and
+  foresee their own later choices. If `a + g > 1`, so for all short stays, such a robot puts off the
+  release of a small asset by one stay whenever it expects to release it then **[by hand]**. How
+  long the asset then stays closed is open. For a single person's pleasures this is known: people
+  put them off, because looking forward to them is worth something (Loewenstein 1987).
+* *Options that are hardly ever used.* An option that is used with the probability `p` counts in
+  full before, and its later loss counts with the weight `p` only. So the loss in the case of use
+  can be `1/p` times as great.
+* *The limits of the rule within limits do not stand in for A.* A promise that pays raises `L`, so
+  it touches no limit on the loss of `L`.
+* *A fixed policy model does not help either.* If power is computed as if the robot always released
+  everything, A costs nothing (`bindingGainsNothing`). But then the metric does not see that
+  something is withheld. The stock is never opened, and people have their power on paper.
+
+## 9. A rule that keeps its promises step by step (an idea, not checked)
+
+The wish to bind and the ban at the start have the same reason: when the robot decides, it does not
+look at what people have counted on before. So let it carry an account `m` along the play. If a step
+from `s` to `s′` has the weight `w` in the count, the probability `p` in the forecast and the time
+`D`, then
+
+    m(s′) = u(s′) + m(s) · w/(e^(−ω_r D) p),
+
+where `u(s′)` is what one more option at `s′` is worth through the power at `s′` itself. An action
+that opens options at `s′` gets the credit `m(s′)` for each of them, and not only `u(s′)`.
+
+* To first order the robot then does step by step what the best binding plan does. So nothing has to
+  be decided at the start. This is the idea of recursive contracts (Marcet and Marimon 2019).
+* On a mere wait the account stays bounded exactly if Axiom A holds.
+* If the account starts as if people had always been able to count on what they have now, there is
+  no ban at the start: the stock is used at the rate of Theorem C from the first moment **[by
+  hand]**.
+
+A simpler way is one more limit in the rule within limits, on the loss of the *present* power `P`.
+
+## 10. What could be done in Lean
+
+1. The sums: `S(K)` and `R^K w(K)`, bounded or not. Then Theorems A and B for the metric of the main
+   theorem, with `K` idle stays in front of a model; also A′ and the equality `γ_r = γ_h^ζ`.
+2. Stays of all laws: Axiom A exactly if `ζ ω_H > ω_r` and `ζ ≥ 1`.
+3. Theorem C in rounds: exchange a little use between two neighbouring dates. The condition for a
+   use at the first date follows in the same way.
+4. Choices during the wait, and the difference between goals that are states and courses of events.
+5. The rule of Section 9 on finite hierarchies: does binding still gain anything?
+
+## References
+
+* Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
+  Optimal Plans', *Journal of Political Economy*, 85(3), pp. 473–491.
+  https://doi.org/10.1086/260580
+* Loewenstein, G. (1987) 'Anticipation and the Valuation of Delayed Consumption', *The Economic
+  Journal*, 97(387), pp. 666–684. https://doi.org/10.2307/2232929
+* Marcet, A. and Marimon, R. (2019) 'Recursive Contracts', *Econometrica*, 87(5), pp. 1589–1631.
+  https://doi.org/10.3982/ECTA9902

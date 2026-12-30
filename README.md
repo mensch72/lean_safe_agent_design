@@ -138,6 +138,7 @@ GameTheory brings the package `fixed-point-theorems` (MIT licence), from which
 | `tools/map/` | the topics and the script that writes `MAP.md` |
 | `tools/browser/` | declaration dump and a static browser page generated from the compiled library |
 | `tools/closure/` | the reading list of a theorem: every definition on which its meaning depends, as one page |
+| `tools/rates/` | the numbers of `notes/two-rates.md` |
 
 ## Working rules
 

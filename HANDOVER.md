@@ -4,6 +4,58 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
+## For the session at work: axioms that tie the two rates (30 December 2026, 08:44 UTC)
+
+The user asked today for this proposal and wants the session that is working now to see it: "do we
+have axioms that relate to the commitment question discussed in the github pages note on keeping
+promises, leading to some inequality between gamma_h and gamma_r? maybe about the robot not having
+an incentive to decide everything upfront and thus sacrificing future power for present power? and
+some other axiom about the opposite risk where the robot does not allow the usage of any resources
+now to preserve them for future power? maybe by a suitable combination of axioms we can pin down the
+relationship between the two gammas narrowly?"
+
+Details, proofs by hand and numbers: `notes/two-rates.md`, `tools/rates/two_rates.py`. **Nothing of
+it is in Lean, and nobody works on it yet. Whoever takes it writes so here.** The session that wrote
+this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
+at the moment, so fetch and merge before each batch.
+
+- **What there is.** No axiom ties `ω_H` and `ω_r` (`γ_h = e^(−ω_H)`, `γ_r = e^(−ω_r)`); the main
+  theorem leaves both free. There is only the user's argument of 3 December
+  (`notes/power-axiomatics.md`: for `γ_h^ζ > γ_r` the robot would commit to everything at the
+  start), the numbers of the published note, and `bindingGainsNothing` for power under a fixed
+  policy model.
+- **Axiom A, not every promise pays** (against deciding everything at the start). There is a promise
+  that the robot would not make, however early it could make it. This holds exactly if `ζω_H > ω_r`,
+  that is **`γ_h^ζ < γ_r`**. Otherwise every promise pays if it is made early enough, also at the
+  price of all later power.
+- **Axiom B, no waiting without end** (against hoarding). If waiting lowers a person's power now,
+  the robot holds a small asset back for a bounded time only. This holds exactly if
+  **`γ_h^ζ ≥ γ_r`**. So exactly one of A and B holds. In the weaker form "the price of a promise
+  grows at most in proportion to the wait", A goes together with B exactly at `γ_r = γ_h^ζ`.
+- **Axiom C(β), at most `β` bits are held back** (against hoarding, with a number). For a stock
+  whose options are gone when they are used, the best plan leaves people
+  `(1/ζ) log₂(1 + (ζ+η) ω_H/ω_r)` bits below what free use would give. So C(β) holds exactly if
+  `ω_H/ω_r ≤ (2^(ζβ) − 1)/(ζ+η)`.
+- **Together** A and C(β) leave `1/ζ < ω_H/ω_r ≤ (2^(ζβ) − 1)/(ζ+η)`. For `ζ = η = 2` and one bit
+  this is **`γ_h² < γ_r ≤ γ_h^(4/3)`**. Equal rates meet A exactly if `ζ > 1`, and for `ζ = η = 2`
+  they hold back 1.16 bits.
+- **From the side of safety** (a view, not a choice; rulings 46 and 119). A comes first. If it
+  fails, the price of a promise has no bound, and the first moment decides everything, when the
+  robot's model is worst and nobody could correct it yet. What is left of hoarding under A has a
+  limit: the bits of C, and small assets that wait until they have grown. And a margin in A is
+  cheap: let a promise count for the time `τ` at most, so `ζω_H = ω_r + 1/τ`; then each doubling of
+  the robot's horizon `1/ω_r` costs less than `1/ζ` bits. So one can take `ω_r` from how far the
+  robot should look ahead and `τ` from how long a promise may count (say, a generation), and `ω_H`
+  follows.
+- **What no rates repair.** The best plan begins with a ban on all use (7 to 39 years in the
+  examples of the note, with `1/ω_r = 100` years), because at the start nobody has counted on
+  anything yet. This needs a change of the rule: an account of what people have counted on (Section
+  9 of the note; on a mere wait it stays bounded exactly if A holds), or one more limit, on the loss
+  of present power `P`.
+- **Next steps** (Section 10 of the note): (1) A and B for the metric of the main theorem, the sums
+  first; (2) A for waits of all laws (exactly if `ζω_H > ω_r` and `ζ ≥ 1`); (3) C in rounds; (4) the
+  account as a rule. Then a passage in the paper draft, beside the table of the free numbers.
+
 ## Resume here (29 December 2026, 09:05 UTC)
 
 - **State.** `main` is at merge batch 156 of wave 12 (GATE-OK, standard axioms only). The Stages 3
