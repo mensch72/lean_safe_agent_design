@@ -178,6 +178,7 @@ lemma dist_fixedPoint_le_abs_stockOwnPhi_div
   have hres := dist_stockOwnNext_le_abs_stockOwnPhi_quarter
     (γh := γh) (ζ := ζ) (γr := γr) (η := η) (β := β) hx.1 hx.2
   have hden : 0 ≤ 1 - stockOwnContractionConstant γh ζ γr η β := by linarith
+  have hpos : 0 < 1 - stockOwnContractionConstant γh ζ γr η β := sub_pos.mpr hK
   calc
     dist x p ≤ dist x (stockOwnNext γh ζ γr η β x) /
         (1 - stockOwnContractionConstant γh ζ γr η β) := hbase
@@ -186,9 +187,7 @@ lemma dist_fixedPoint_le_abs_stockOwnPhi_div
       div_le_div_of_nonneg_right hres hden
     _ = |stockOwnPhi γh ζ γr η β x| /
         (4 * (1 - stockOwnContractionConstant γh ζ γr η β)) := by
-      have hpos : (0 : ℝ) < 1 - stockOwnContractionConstant γh ζ γr η β := by linarith
-      have h1 : (4 : ℝ) * (1 - stockOwnContractionConstant γh ζ γr η β) ≠ 0 := by positivity
-      field_simp [h1]
+      field_simp [hpos.ne']
 
 /-- A geometric arbitrary-start error bound driven by the initial logarithmic
 residual.  This sharpens the corresponding one-step-residual estimate by the
@@ -210,6 +209,7 @@ lemma dist_stockOwnIterFrom_fixedPoint_le_pow_mul_abs_stockOwnPhi_div
   have hres := dist_stockOwnNext_le_abs_stockOwnPhi_quarter
     (γh := γh) (ζ := ζ) (γr := γr) (η := η) (β := β) hx₀.1 hx₀.2
   have hden : 0 ≤ 1 - stockOwnContractionConstant γh ζ γr η β := by linarith
+  have hpos : 0 < 1 - stockOwnContractionConstant γh ζ γr η β := sub_pos.mpr hK
   have hK0 : 0 ≤ stockOwnContractionConstant γh ζ γr η β :=
     stockOwnContractionConstant_nonneg hγh hθ hγr hβ
   calc
@@ -224,8 +224,6 @@ lemma dist_stockOwnIterFrom_fixedPoint_le_pow_mul_abs_stockOwnPhi_div
     _ = stockOwnContractionConstant γh ζ γr η β ^ n *
         (|stockOwnPhi γh ζ γr η β x₀| /
           (4 * (1 - stockOwnContractionConstant γh ζ γr η β))) := by
-      have hpos : (0 : ℝ) < 1 - stockOwnContractionConstant γh ζ γr η β := by linarith
-      have h1 : (4 : ℝ) * (1 - stockOwnContractionConstant γh ζ γr η β) ≠ 0 := by positivity
-      field_simp [h1]
+      field_simp [hpos.ne']
 
 end SafeAgents.StockChain.OwnFixedPoint.Contraction
