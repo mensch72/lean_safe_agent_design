@@ -683,6 +683,64 @@ theorem waitB_sum_gamma_iff {ζ ωH ωr d : ℝ} (hd : 0 < d) :
       gammaR ωr ≤ gammaH ωH ^ ζ := by
   rw [waitB_exp_iff hd, ← gammaR_le_gammaH_rpow_iff]
 
+theorem waitWeight_comm (a g : ℝ) (K : ℕ) :
+    waitWeight a g K = waitWeight g a K := by
+  rw [waitWeight, waitWeight,
+    ← Finset.sum_range_reflect (fun t => g ^ t * a ^ (K - t)) (K + 1)]
+  refine Finset.sum_congr rfl fun t ht => ?_
+  have htle : t ≤ K := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
+  have h1 : K + 1 - 1 - t = K - t := by omega
+  have h2 : K - (K - t) = t := by omega
+  rw [h1, h2]
+  ring
+
+theorem waitWeight_R_tendsto_zero_of_mul_lt_one {a g R : ℝ} (ha : 0 ≤ a) (hg : 0 ≤ g)
+    (hag : a ≤ g) (hR : 0 ≤ R) (hgR : g * R < 1) :
+    Tendsto (fun K : ℕ => R ^ K * waitWeight a g K) atTop (nhds 0) := by
+  simpa [waitWeight_comm a g] using
+    (waitWeight_R_tendsto_zero (a := g) (g := a) (R := R) hg ha hag hR hgR)
+
+/-- **Axiom B when only assets with growth `R ≤ Rmax` are asked**: the sum condition holds
+exactly if `g ≤ a`, or if the bound `Rmax` stays below `1/g`. -/
+theorem waitB_restricted_iff {a g Rmax : ℝ} (ha : 0 < a) (hg : 0 < g) :
+    (∀ R : ℝ, 0 < R → R ≤ Rmax → a * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight a g K ≤ 1) ↔ g ≤ a ∨ Rmax < 1 / g := by
+  constructor
+  · intro h
+    by_cases hga : g ≤ a
+    · exact Or.inl hga
+    · right
+      by_contra hRnot
+      have hlt : a < g := lt_of_not_ge hga
+      have hle : 1 / g ≤ Rmax := le_of_not_gt hRnot
+      have hRpos : 0 < 1 / g := one_div_pos.2 hg
+      have haR : a * (1 / g) < 1 := by
+        rw [mul_one_div, div_lt_one hg]
+        exact hlt
+      obtain ⟨K0, hK0⟩ := h (1 / g) hRpos hle haR
+      have hgt := waitWeight_inv_gt_one ha hlt (K := max K0 1) (le_max_right _ _)
+      have hle1 := hK0 (max K0 1) (le_max_left _ _)
+      linarith
+  · intro hcase R hRpos hRle haR
+    have hlim : Tendsto (fun K : ℕ => R ^ K * waitWeight a g K) atTop (nhds 0) := by
+      rcases le_or_gt g a with hga | hlt
+      · exact waitWeight_R_tendsto_zero ha.le hg.le hga hRpos.le haR
+      · have hag : a ≤ g := hlt.le
+        rcases hcase with hcase | hRmax
+        · exact absurd hcase (not_le.2 hlt)
+        · have hgRlt : g * R < 1 := by
+            have h1 : g * R ≤ g * Rmax := mul_le_mul_of_nonneg_left hRle hg.le
+            have h2 : g * Rmax < 1 := by
+              have := mul_lt_mul_of_pos_left hRmax hg
+              rwa [mul_one_div_cancel hg.ne'] at this
+            linarith
+          exact waitWeight_R_tendsto_zero_of_mul_lt_one ha.le hg.le hag hRpos.le hgRlt
+    have hev : ∀ᶠ K : ℕ in atTop, R ^ K * waitWeight a g K < 1 :=
+      hlim.eventually (Iio_mem_nhds zero_lt_one)
+    rw [Filter.eventually_atTop] at hev
+    obtain ⟨K0, hK0⟩ := hev
+    exact ⟨K0, fun K hK => (hK0 K hK).le⟩
+
 end TwoRates
 
 end SafeAgents
