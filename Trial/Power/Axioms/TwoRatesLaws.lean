@@ -15,6 +15,8 @@ import Mathlib.Analysis.Convex.Integral
 * **`disc_rpow_lt_disc`**: for `ζ ≥ 1`, `ω_H ≥ 0`, `ω_r ≥ 0` and `ω_r < ζ ω_H`,
   `(disc ω_H d)^ζ < disc ω_r d` for every stay that is not sure zero — the factor `a < g` of
   "Axiom A holds for stays of all laws if `ζ ω_H > ω_r` and `ζ ≥ 1`".
+* **`not_disc_rpow_lt_disc_sure`**: if `ζ ω_H ≤ ω_r`, every sure stay of positive length has
+  `¬ (disc ω_H d)^ζ < disc ω_r d`.
 -/
 
 namespace SafeAgents
@@ -106,6 +108,16 @@ theorem disc_rpow_lt_disc {ζ ωH ωr : ℝ} (hζ : 1 ≤ ζ) (hωH : 0 ≤ ωH)
     (hrate : ωr < ζ * ωH) {d : RandTime} (hd : 0 < d) :
     RandTime.disc ωH d ^ ζ < RandTime.disc ωr d :=
   (disc_rpow_le hζ hωH d).trans_lt (disc_lt_disc hωr hrate hd)
+
+
+/-- **The converse on sure stays**: if `ζ ω_H ≤ ω_r` (`ζ > 0`), a sure stay of positive length has
+`¬ (disc ω_H d)^ζ < disc ω_r d`, so Axiom A fails for this law. -/
+theorem not_disc_rpow_lt_disc_sure {ζ ωH ωr : ℝ} (hrate : ζ * ωH ≤ ωr) {t : ℝ} (ht : 0 < t) :
+    ¬ RandTime.disc ωH (RandTime.sure t) ^ ζ < RandTime.disc ωr (RandTime.sure t) := by
+  rw [RandTime.disc_sure ωH ht.le, RandTime.disc_sure ωr ht.le, expFactor_pow_eq]
+  intro h
+  rw [expFactor, expFactor, Real.exp_lt_exp] at h
+  nlinarith
 
 end TwoRates
 
