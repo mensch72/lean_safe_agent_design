@@ -338,4 +338,141 @@ theorem stockOwnGreatest_mono_beta (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 
     (ciInf_le (stockOwnIterOne_bddBelow hγh hθ hγr hβ₁) n)
     (stockOwnIterOne_mono_beta hγh hθ hγr hβ₁ hβ n))
 
+
+/-! ## Orbits from an arbitrary starting point in `[1/2, 1]` -/
+
+/-- The own-reference map iterated from an arbitrary starting value `x₀`. -/
+noncomputable def stockOwnIterFrom (γh ζ γr η β x₀ : ℝ) : ℕ → ℝ
+  | 0 => x₀
+  | n + 1 => stockOwnNext γh ζ γr η β (stockOwnIterFrom γh ζ γr η β x₀ n)
+
+@[simp] theorem stockOwnIterFrom_zero (γh ζ γr η β x₀ : ℝ) :
+    stockOwnIterFrom γh ζ γr η β x₀ 0 = x₀ := rfl
+
+@[simp] theorem stockOwnIterFrom_succ (γh ζ γr η β x₀ : ℝ) (n : ℕ) :
+    stockOwnIterFrom γh ζ γr η β x₀ (n + 1) =
+      stockOwnNext γh ζ γr η β (stockOwnIterFrom γh ζ γr η β x₀ n) := rfl
+
+/-- Every orbit from `[1/2, 1]` stays in `[1/2, 1]`. -/
+theorem stockOwnIterFrom_mem (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β x₀ : ℝ} (hβ : 0 ≤ β) (hx0 : 1 / 2 ≤ x₀) (hx1 : x₀ ≤ 1) (n : ℕ) :
+    1 / 2 ≤ stockOwnIterFrom γh ζ γr η β x₀ n ∧ stockOwnIterFrom γh ζ γr η β x₀ n ≤ 1 := by
+  induction n with
+  | zero => exact ⟨hx0, hx1⟩
+  | succ n ih =>
+      rw [stockOwnIterFrom_succ]
+      exact ⟨stockOwnNext_ge_half hβ (stockHoldAfter_gt_stockUseAfter hγh hθ hγr).le _,
+        (stockOwnNext_lt_one _).le⟩
+
+/-- An orbit that starts weakly below its image is nondecreasing. -/
+theorem stockOwnIterFrom_monotone (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β x₀ : ℝ} (hβ : 0 ≤ β) (hx0 : 1 / 2 ≤ x₀) (hx1 : x₀ ≤ 1)
+    (hle : x₀ ≤ stockOwnNext γh ζ γr η β x₀) :
+    Monotone (stockOwnIterFrom γh ζ γr η β x₀) := by
+  apply monotone_nat_of_le_succ
+  intro n
+  induction n with
+  | zero => exact hle
+  | succ n ih =>
+      rw [stockOwnIterFrom_succ]
+      exact stockOwnNext_monotoneOn_unit hγh hθ hγr hβ
+        ⟨by linarith [(stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 n).1],
+          (stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 n).2⟩
+        ⟨by linarith [(stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 (n + 1)).1],
+          (stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 (n + 1)).2⟩
+        ih
+
+/-- An orbit that starts weakly above its image is nonincreasing. -/
+theorem stockOwnIterFrom_antitone (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β x₀ : ℝ} (hβ : 0 ≤ β) (hx0 : 1 / 2 ≤ x₀) (hx1 : x₀ ≤ 1)
+    (hle : stockOwnNext γh ζ γr η β x₀ ≤ x₀) :
+    Antitone (stockOwnIterFrom γh ζ γr η β x₀) := by
+  apply antitone_nat_of_succ_le
+  intro n
+  induction n with
+  | zero => exact hle
+  | succ n ih =>
+      rw [stockOwnIterFrom_succ]
+      rw [show stockOwnIterFrom γh ζ γr η β x₀ (n + 1) =
+        stockOwnNext γh ζ γr η β (stockOwnIterFrom γh ζ γr η β x₀ n) from rfl]
+      exact stockOwnNext_monotoneOn_unit hγh hθ hγr hβ
+        ⟨by linarith [(stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 (n + 1)).1],
+          (stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 (n + 1)).2⟩
+        ⟨by linarith [(stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 n).1],
+          (stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 n).2⟩
+        ih
+
+/-- **A nondecreasing orbit from `[1/2, 1]` converges to a fixed point** between the least and
+the greatest fixed point. -/
+theorem stockOwnIterFrom_tendsto_of_le (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β x₀ : ℝ} (hβ : 0 ≤ β) (hx0 : 1 / 2 ≤ x₀) (hx1 : x₀ ≤ 1)
+    (hle : x₀ ≤ stockOwnNext γh ζ γr η β x₀) :
+    ∃ L : ℝ, stockOwnFixedPoint γh ζ γr η β L ∧
+      Tendsto (stockOwnIterFrom γh ζ γr η β x₀) atTop (𝓝 L) ∧
+      stockOwnLeast γh ζ γr η β ≤ L ∧ L ≤ stockOwnGreatest γh ζ γr η β := by
+  set u := stockOwnIterFrom γh ζ γr η β x₀ with hu
+  have hmono : Monotone u := stockOwnIterFrom_monotone hγh hθ hγr hβ hx0 hx1 hle
+  have hbdd : BddAbove (Set.range u) :=
+    ⟨1, by rintro _ ⟨n, rfl⟩; exact (stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 n).2⟩
+  have ht : Tendsto u atTop (𝓝 (⨆ n, u n)) := tendsto_atTop_ciSup hmono hbdd
+  have hLhalf : (1 : ℝ) / 2 ≤ ⨆ n, u n := by
+    have h0 : u 0 ≤ ⨆ n, u n := le_ciSup hbdd 0
+    rw [hu, stockOwnIterFrom_zero] at h0
+    linarith
+  have hLone : (⨆ n, u n) ≤ 1 :=
+    ciSup_le (fun n => (stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 n).2)
+  have hcont : ContinuousAt (stockOwnNext γh ζ γr η β) (⨆ n, u n) :=
+    continuousAt_stockOwnNext (stockOwnLoss_pos_of_mem_Icc hγh.le hγr ⟨by linarith, hLone⟩).ne'
+  have h1 : Tendsto (fun n => stockOwnNext γh ζ γr η β (u n)) atTop
+      (𝓝 (stockOwnNext γh ζ γr η β (⨆ n, u n))) := hcont.tendsto.comp ht
+  have h2 : Tendsto (fun n => stockOwnNext γh ζ γr η β (u n)) atTop (𝓝 (⨆ n, u n)) := by
+    have h3 := ht.comp (tendsto_add_atTop_nat 1)
+    exact h3.congr (fun n => stockOwnIterFrom_succ γh ζ γr η β x₀ n)
+  have hfix : stockOwnFixedPoint γh ζ γr η β (⨆ n, u n) :=
+    (tendsto_nhds_unique h1 h2).symm
+  exact ⟨⨆ n, u n, hfix, ht, stockOwnLeast_le_of_fixedPoint hγh hθ hγr hβ hfix,
+    le_stockOwnGreatest_of_fixedPoint hγh hθ hγr hβ hfix⟩
+
+/-- **A nonincreasing orbit from `[1/2, 1]` converges to a fixed point** between the least and
+the greatest fixed point. -/
+theorem stockOwnIterFrom_tendsto_of_ge (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β x₀ : ℝ} (hβ : 0 ≤ β) (hx0 : 1 / 2 ≤ x₀) (hx1 : x₀ ≤ 1)
+    (hle : stockOwnNext γh ζ γr η β x₀ ≤ x₀) :
+    ∃ L : ℝ, stockOwnFixedPoint γh ζ γr η β L ∧
+      Tendsto (stockOwnIterFrom γh ζ γr η β x₀) atTop (𝓝 L) ∧
+      stockOwnLeast γh ζ γr η β ≤ L ∧ L ≤ stockOwnGreatest γh ζ γr η β := by
+  set u := stockOwnIterFrom γh ζ γr η β x₀ with hu
+  have hanti : Antitone u := stockOwnIterFrom_antitone hγh hθ hγr hβ hx0 hx1 hle
+  have hbdd : BddBelow (Set.range u) :=
+    ⟨1 / 2, by rintro _ ⟨n, rfl⟩; exact (stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 n).1⟩
+  have ht : Tendsto u atTop (𝓝 (⨅ n, u n)) := tendsto_atTop_ciInf hanti hbdd
+  have hLhalf : (1 : ℝ) / 2 ≤ ⨅ n, u n :=
+    le_ciInf (fun n => (stockOwnIterFrom_mem hγh hθ hγr hβ hx0 hx1 n).1)
+  have hLone : (⨅ n, u n) ≤ 1 := by
+    have h0 : (⨅ n, u n) ≤ u 0 := ciInf_le hbdd 0
+    rw [hu, stockOwnIterFrom_zero] at h0
+    linarith
+  have hcont : ContinuousAt (stockOwnNext γh ζ γr η β) (⨅ n, u n) :=
+    continuousAt_stockOwnNext (stockOwnLoss_pos_of_mem_Icc hγh.le hγr ⟨by linarith, hLone⟩).ne'
+  have h1 : Tendsto (fun n => stockOwnNext γh ζ γr η β (u n)) atTop
+      (𝓝 (stockOwnNext γh ζ γr η β (⨅ n, u n))) := hcont.tendsto.comp ht
+  have h2 : Tendsto (fun n => stockOwnNext γh ζ γr η β (u n)) atTop (𝓝 (⨅ n, u n)) := by
+    have h3 := ht.comp (tendsto_add_atTop_nat 1)
+    exact h3.congr (fun n => stockOwnIterFrom_succ γh ζ γr η β x₀ n)
+  have hfix : stockOwnFixedPoint γh ζ γr η β (⨅ n, u n) :=
+    (tendsto_nhds_unique h1 h2).symm
+  exact ⟨⨅ n, u n, hfix, ht, stockOwnLeast_le_of_fixedPoint hγh hθ hγr hβ hfix,
+    le_stockOwnGreatest_of_fixedPoint hγh hθ hγr hβ hfix⟩
+
+/-- **Every orbit of the own-reference map started in `[1/2, 1]` converges to a fixed point**
+between the least and the greatest fixed point. -/
+theorem exists_stockOwnIterFrom_tendsto (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β x₀ : ℝ} (hβ : 0 ≤ β) (hx0 : 1 / 2 ≤ x₀) (hx1 : x₀ ≤ 1) :
+    ∃ L : ℝ, stockOwnFixedPoint γh ζ γr η β L ∧
+      Tendsto (stockOwnIterFrom γh ζ γr η β x₀) atTop (𝓝 L) ∧
+      stockOwnLeast γh ζ γr η β ≤ L ∧ L ≤ stockOwnGreatest γh ζ γr η β := by
+  rcases le_total x₀ (stockOwnNext γh ζ γr η β x₀) with h | h
+  · exact stockOwnIterFrom_tendsto_of_le hγh hθ hγr hβ hx0 hx1 h
+  · exact stockOwnIterFrom_tendsto_of_ge hγh hθ hγr hβ hx0 hx1 h
+
 end SafeAgents.StockChain.OwnFixedPoint.Order

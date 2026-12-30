@@ -566,7 +566,10 @@ from `1` (`stockOwnIterOne_tendsto`); every fixed point lies between them
 (`stockOwnLeast_le_of_fixedPoint`, `le_stockOwnGreatest_of_fixedPoint`), and the fixed point is
 unique exactly when the two extreme ones coincide (`stockOwnFixedPoint_unique_iff`). Both
 extreme fixed points are nondecreasing in the strength `β` (`stockOwnLeast_mono_beta`,
-`stockOwnGreatest_mono_beta`), because the map is pointwise nondecreasing in `β`.
+`stockOwnGreatest_mono_beta`), because the map is pointwise nondecreasing in `β`. Every orbit
+started in `[1/2, 1]` converges to a fixed point between the least and the greatest
+(`stockOwnIterFrom`, `exists_stockOwnIterFrom_tendsto`: nondecreasing when `x₀ ≤ f x₀`,
+nonincreasing when `f x₀ ≤ x₀`).
 
 **Comparison with the soft-maximum benchmark** [Lean]. `TwoRatesStockOwnSoftComparison.lean`
 writes the map as `stockLogistic (β * gap (r x))` with the clipped shortfall

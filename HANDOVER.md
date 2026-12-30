@@ -127,7 +127,9 @@ monotonicity of the own reference on `[0,1]`, continuity of `stockOwnNext` in `x
 fixed points (`stockOwnLeast`, `stockOwnGreatest`, `exists_least_stockOwnFixedPoint`,
 `exists_greatest_stockOwnFixedPoint`), as limits of the iteration from `1/2` and from `1`
 (`stockOwnIterHalf_tendsto`, `stockOwnIterOne_tendsto`), `stockOwnFixedPoint_unique_iff`,
-monotonicity in `β` (`stockOwnLeast_mono_beta`, `stockOwnGreatest_mono_beta`);
+monotonicity in `β` (`stockOwnLeast_mono_beta`, `stockOwnGreatest_mono_beta`), and
+convergence of every orbit from `[1/2, 1]` to a fixed point (`stockOwnIterFrom`,
+`exists_stockOwnIterFrom_tendsto`);
 `TwoRatesStockOwnSoftComparison.lean`: clipped shortfall `stockRefGap`, soft benchmark
 `stockSoftBenchmark`, `stockOwnNext_eq_stockLogistic_gap`, the exact endpoint tests
 `stockOwnFixedPoint_half_iff` and `stockOwnFixedPoint_soft_iff`, `stockOwnFixedPoint_strict_interior`,
