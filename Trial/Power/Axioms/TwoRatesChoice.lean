@@ -26,7 +26,11 @@ feasible, so this file does not misrepresent it as a robot action.
 * `roundLoss_roundTwoV_lt`: in the ban regime with `1 < a + g a^(θ+1)` the holding plan has
   strictly smaller loss than any plan with use at date 0; `roundSoftPolicy_ban_lt`: hence at the
   soft-maximum reference the rule gives `use` strictly smaller probability than `hold`;
-  `twoRoundChoice_ban_lt`: the strict preference at any reference at least both powers.
+  `twoRoundChoice_ban_lt`: the strict preference at any reference at least both powers;
+  `roundCandV_two_loss_lt` (via the strictly convex mixture `rpow_mix_lt`): without a ban
+  (`a + g a^(θ+1) < 1`) the least-loss plan `roundCandV` has strictly smaller loss than holding;
+  `roundSoftPolicy_noBan_lt`: hence at the soft-maximum reference the rule gives `hold` strictly
+  smaller probability than `use`.
 * `roundChoice_net_sub`: with a reference at least both powers, the net score difference of
   `hold` and `use` is `w(r) β_A (qH − qU) + (B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)`: the exchange
   rate between assistance and long-term power.
@@ -257,6 +261,23 @@ theorem roundCandV_two_eq_roundTwoV {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
   rw [hzero]
   simp [roundTwoV, h0, h1]
 
+/-- **A strictly convex mixture**: for `θ > 0`, `0 < a < 1` and `0 < t < 1`,
+`(a + (1 − a) t)^(θ + 1) < a + (1 − a) t^(θ + 1)` (strict convexity of `x ↦ x^(θ+1)`). -/
+theorem rpow_mix_lt {a t θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (ht0 : 0 < t) (ht1 : t < 1)
+    (hθ : 0 < θ) :
+    (a + (1 - a) * t) ^ (θ + 1) < a + (1 - a) * t ^ (θ + 1) := by
+  have hconv : StrictConvexOn ℝ (Set.Ici (0 : ℝ)) (fun x : ℝ => x ^ (θ + 1)) :=
+    strictConvexOn_rpow (by linarith)
+  have h := hconv.map_sum_lt
+    (t := Finset.univ) (w := fun b : Bool => if b then a else 1 - a)
+    (p := fun b : Bool => if b then (1 : ℝ) else t)
+    (by intro i _; cases i <;> simp [ha0, sub_pos.2 ha1])
+    (by simp [Fintype.univ_bool])
+    (by intro i _; cases i <;> simp [Set.mem_Ici, ht0.le])
+    (by refine ⟨true, Finset.mem_univ _, false, Finset.mem_univ _, ?_⟩
+        exact fun h => ht1.ne h.symm)
+  simpa [Fintype.univ_bool, smul_eq_mul] using h
+
 /-- **In the ban regime the holding plan has strictly smaller loss than any plan with use at date
 0**: for `1 < a + g a^(θ+1)` and `0 < x < R`,
 `roundLoss … (roundTwoV a R 0) < roundLoss … (roundTwoV a R x)`. -/
@@ -296,6 +317,118 @@ theorem roundLoss_roundTwoV_lt {a g θ R x : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (h
     field_simp
     ring
   linarith
+
+/-- **Without a ban the least-loss plan of two rounds has strictly smaller loss than holding**:
+for `a + g a^(θ+1) < 1`,
+`roundLoss g θ 2 (roundCandV 2 a g θ R) < roundLoss g θ 2 (roundBanV2 a R)`. -/
+theorem roundCandV_two_loss_lt {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R) (hcond : a + g * a ^ (θ + 1) < 1) :
+    roundLoss g θ 2 (roundCandV 2 a g θ R) < roundLoss g θ 2 (roundBanV2 a R) := by
+  set V := roundCandV 2 a g θ R with hV
+  set C := V 0 with hCdef
+  set c0 := roundC0 a g θ with hc0def
+  set D := roundD 2 a g θ with hDdef
+  set x0 := V 0 - a * V 1 with hx0def
+  have hDpos : 0 < D := roundD_pos ha0 ha1 hg0
+  have hc0pos : 0 < c0 := roundC0_pos ha1 hg0
+  have hCpos : 0 < C := by
+    rw [hCdef, hV, roundCandV_zero_date a g θ R (by norm_num)]
+    exact div_pos hR hDpos
+  have hC : C = R / D := by
+    rw [hCdef, hV]; exact roundCandV_zero_date a g θ R (by norm_num)
+  have hV1 : V 1 = c0 * C := by
+    have h1 : V 1 = roundC0 a g θ * (R / roundD 2 a g θ) := by
+      rw [hV, roundCandV_of_pos a g θ R (by norm_num) (by norm_num)]; simp
+    rw [h1, ← hc0def, ← hDdef, ← hC]
+  have hD : D = 1 + (1 - a) * c0 := by
+    rw [hDdef, hc0def]
+    unfold roundD geomSum
+    simp
+  have hRCD : R = C * D := by
+    rw [hC]; field_simp
+  have htot : R = V 0 + (1 - a) * V 1 := by
+    have h := roundCandV_totalUse (K := 2) (a := a) (g := g) (θ := θ) (R := R) ha0 ha1 hg0 hR
+      (by norm_num)
+    rw [← hV] at h
+    rw [← h, roundTotalUse_eq (roundCandV_eq_zero 2 a g θ R)]
+    rw [show 2 - 1 = 1 by norm_num, Finset.sum_range_one]
+  have hRx : R - x0 = V 1 := by rw [hx0def]; linarith
+  have hV0x : x0 + a * (R - x0) = V 0 := by rw [hRx, hx0def]; ring
+  -- the loss of the candidate plan
+  have hLV : roundLoss g θ 2 V = C ^ (-θ) + g * (c0 * C) ^ (-θ) := by
+    have e : V = roundTwoV a R x0 := by
+      rw [hV, hx0def]
+      exact roundCandV_two_eq_roundTwoV (θ := θ) ha0 ha1 hg0 hR
+    rw [e, roundLoss_roundTwoV, hV0x, hRx, hV1, hCdef]
+  -- the loss of the ban plan
+  have hLB : roundLoss g θ 2 (roundBanV2 a R) = (a * R) ^ (-θ) + g * R ^ (-θ) := by
+    rw [← roundTwoV_hold, roundLoss_roundTwoV]
+    simp
+  rw [hLV, hLB]
+  -- algebra: reduce to `D^(θ+1) < a^(−θ) + g`
+  have hc0pow : c0 ^ (-θ) = c0 * (1 - a) / g := by
+    have h2 : c0 ^ (-(θ + 1)) = (1 - a) / g := roundC0_inv_pow ha1 hg0 hθ
+    have hsplit : c0 ^ (-θ) = c0 * c0 ^ (-(θ + 1)) := by
+      rw [show (-θ : ℝ) = 1 + (-(θ + 1)) by ring, Real.rpow_add hc0pos, Real.rpow_one]
+    rw [hsplit, h2]; ring
+  have hlhs : C ^ (-θ) + g * (c0 * C) ^ (-θ) = C ^ (-θ) * D := by
+    rw [Real.mul_rpow hc0pos.le hCpos.le, hc0pow]
+    have h1 : g * (c0 * (1 - a) / g * C ^ (-θ)) = (1 - a) * c0 * C ^ (-θ) := by
+      field_simp
+    rw [h1]
+    rw [show C ^ (-θ) + (1 - a) * c0 * C ^ (-θ) = C ^ (-θ) * (1 + (1 - a) * c0) by ring,
+      ← hD]
+  have hrhs : (a * R) ^ (-θ) + g * R ^ (-θ) = C ^ (-θ) * D ^ (-θ) * (a ^ (-θ) + g) := by
+    rw [hRCD]
+    have h1 : (a * (C * D)) ^ (-θ) = a ^ (-θ) * (C ^ (-θ) * D ^ (-θ)) := by
+      rw [Real.mul_rpow ha0.le (by positivity : 0 ≤ C * D),
+        Real.mul_rpow hCpos.le hDpos.le]
+    have h2 : (C * D) ^ (-θ) = C ^ (-θ) * D ^ (-θ) := Real.mul_rpow hCpos.le hDpos.le
+    rw [h1, h2]
+    ring
+  rw [hlhs, hrhs]
+  -- convexity: `D^(θ+1) < a^(−θ) + g`
+  have hDpow : D ^ (θ + 1) < a ^ (-θ) + g := by
+    set t := a * c0 with htdef
+    have ht0 : 0 < t := mul_pos ha0 hc0pos
+    have htp : t ^ (θ + 1) = a ^ (θ + 1) * g / (1 - a) := by
+      rw [htdef, Real.mul_rpow ha0.le hc0pos.le, roundC0_pow ha1 hg0 hθ]
+      ring
+    have ht1 : t < 1 := by
+      have hlt : t ^ (θ + 1) < 1 := by
+        rw [htp, div_lt_one (sub_pos.2 ha1)]
+        linarith
+      rcases (Real.rpow_lt_one_iff_of_pos ht0).1 hlt with ⟨_, hcon⟩ | ⟨h, _⟩
+      · linarith
+      · exact h
+    have hmix := rpow_mix_lt ha0 ha1 ht0 ht1 hθ
+    have hleft : (a + (1 - a) * t) ^ (θ + 1) = a ^ (θ + 1) * D ^ (θ + 1) := by
+      have had : a + (1 - a) * t = a * D := by rw [hD, htdef]; ring
+      rw [had, Real.mul_rpow ha0.le hDpos.le]
+    have hright : a + (1 - a) * t ^ (θ + 1) = a ^ (θ + 1) * (a ^ (-θ) + g) := by
+      rw [htp]
+      have hdiv : (1 - a) * (a ^ (θ + 1) * g / (1 - a)) = a ^ (θ + 1) * g := by
+        field_simp
+      rw [hdiv]
+      have hamul : a ^ (θ + 1) * a ^ (-θ) = a := by
+        rw [← Real.rpow_add ha0]
+        have : θ + 1 + -θ = 1 := by ring
+        rw [this, Real.rpow_one]
+      rw [mul_add, hamul]
+    rw [hleft, hright] at hmix
+    exact lt_of_mul_lt_mul_left hmix (Real.rpow_pos_of_pos ha0 (θ + 1)).le
+  -- finish
+  have hDpowpos : 0 < D ^ (θ + 1) := Real.rpow_pos_of_pos hDpos _
+  have hpos : 0 < C ^ (-θ) * D ^ (-θ) := mul_pos (Real.rpow_pos_of_pos hCpos _)
+    (Real.rpow_pos_of_pos hDpos _)
+  have hmul : C ^ (-θ) * D < C ^ (-θ) * D ^ (-θ) * (a ^ (-θ) + g) := by
+    have hcast : C ^ (-θ) * D ^ (-θ) * D ^ (θ + 1) = C ^ (-θ) * D := by
+      rw [mul_assoc, ← Real.rpow_add hDpos]
+      have : -(θ) + (θ + 1) = 1 := by ring
+      rw [this, Real.rpow_one]
+    rw [← hcast]
+    exact mul_lt_mul_of_pos_left hDpow hpos
+  exact hmul
 
 /-- **The exchange rate between assistance and long-term power** at the two-round choice point:
 for a reference at least both powers, the net score difference of `hold` against `use` is
@@ -391,6 +524,55 @@ theorem twoRoundChoice_ban_lt {P : Par} (hP : P.Ok) {a g θ R x r : ℝ} (ha0 : 
         (roundL g θ 2 (roundTwoV a R x))) r false := by
     rw [hsub]
     exact mul_pos hcoef (sub_pos.2 hlt)
+  linarith
+
+/-- **Strict preference for using without a ban** at the soft-maximum reference: for
+`a + g a^(θ+1) < 1`, `use` (the least-loss plan `roundCandV` as a `roundTwoV`) has strictly
+greater probability than `hold` at date 0, whenever the rule family `Par` has the signs of
+`Par.Ok`. -/
+theorem roundSoftPolicy_noBan_lt {P : Par} (hP : P.Ok) {a g θ R q : ℝ} (ha0 : 0 < a)
+    (ha1 : a < 1) (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (hcond : a + g * a ^ (θ + 1) < 1) :
+    roundSoftPolicy P (roundChoice a g θ R
+        (roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1) q q) .hold <
+      roundSoftPolicy P (roundChoice a g θ R
+        (roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1) q q) .use := by
+  set x := roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1 with hx
+  set c := roundChoice a g θ R x q q with hc
+  have hnd : c.menu.Nodup := by simp [c, roundChoice]
+  have hh : .hold ∈ c.menu := by simp [c, roundChoice]
+  have hu : .use ∈ c.menu := by simp [c, roundChoice]
+  have hq : c.assist .hold = c.assist .use := rfl
+  set r := softMax P.beta c.menu c.after with hr
+  have hle_h : c.after .hold ≤ r := le_softMax hP.beta_pos c.after hh
+  have hle_u : c.after .use ≤ r := le_softMax hP.beta_pos c.after hu
+  show P.law c r .hold < P.law c r .use
+  rw [law_lt_iff hP.beta_pos hnd r hh hu]
+  have hlt : c.after .hold < c.after .use := by
+    have hloss := roundCandV_two_loss_lt ha0 ha1 hg0 hg1 hθ hR hcond
+    have hVeq : roundCandV 2 a g θ R = roundTwoV a R x := by
+      rw [hx]; exact roundCandV_two_eq_roundTwoV (θ := θ) ha0 ha1 hg0 hR
+    have hplanV := (roundCandV_leastLoss (K := 2) ha0 ha1 hg0 hg1 hθ hR hcond).1
+    have hplanB := roundBanV2_plan (a := a) (R := R) ha0 hR
+    have hposV : 0 < roundLoss g θ 2 (roundCandV 2 a g θ R) :=
+      roundLoss_pos hg0 (by norm_num) hplanV.2.1
+    have hposB : 0 < roundLoss g θ 2 (roundBanV2 a R) :=
+      roundLoss_pos hg0 (by norm_num) hplanB.2.1
+    have hL : roundL g θ 2 (roundBanV2 a R) < roundL g θ 2 (roundCandV 2 a g θ R) :=
+      (roundL_lt_iff (V := roundBanV2 a R) (W := roundCandV 2 a g θ R) hposB hposV).2 hloss
+    show roundL g θ 2 (roundTwoV a R 0) < roundL g θ 2 (roundTwoV a R x)
+    rw [roundTwoV_hold, ← hVeq]
+    exact hL
+  have hsub := net_sub_of_assist_eq (P := P) (c := c) (r := r) (x := .hold) (y := .use)
+    hq hle_h hle_u
+  have hcoef : 0 < P.penalty r + (1 - P.weight r) * P.betaP := by
+    have h1 : 0 < P.penalty r := par_penalty_pos hP r
+    have h2 : 0 ≤ 1 - P.weight r := by linarith [(par_weight_bounds P r).2]
+    have h3 : 0 ≤ P.betaP := hP.betaP_pos.le
+    nlinarith
+  have hneg : P.net c r .hold - P.net c r .use < 0 := by
+    rw [hsub]
+    exact mul_neg_of_pos_of_neg hcoef (sub_neg.2 hlt)
   linarith
 
 /-- **At the soft-maximum reference the odds of two actions with equal assistance** are `exp` of
