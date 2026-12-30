@@ -1258,6 +1258,18 @@ point at `b` is `≤ c` by `stockOwnLeast_le_of_zeta_le`); on `[d, c]` the resid
 (`stockOwnNext_le_of_zeta_le`), the zero-set lemma makes the band connected, and the endpoint
 criterion `fst_connectedComponentIn_stockOwnSζIcc_of_endpoints` finishes.
 
+**The unbounded `ζ` slice over `[a, ∞)`** [Lean]. `StockOwnZetaExhaustion.lean` (namespace
+`…OwnFixedPoint.GeneralZetaExhaustion`): the raw positive slice `stockOwnSζPositive` over
+`ζ > 0` and the half-line slice `stockOwnSζIci β γh η γr a` over `ζ ≥ a` are set up
+(`stockOwnSζIcc β γh ζ γr η a b ⊆ stockOwnSζIci`); compact exhaustion of the general-strength
+compact projections gives, for all `γh, η > 0`, `γr ≥ 0`, `β ≥ 0` and `a > 0`,
+`Prod.fst '' connectedComponentIn (stockOwnSζIci β γh η γr a) (a, stockOwnLeast γh a γr η β) =
+Set.Ici a` (`fst_connectedComponentIn_stockOwnSζIci_least_left_of_general`,
+`exists_stockOwnSζIci_component_projection_of_general`), at arbitrary strength and with no
+uniqueness hypothesis. At a unique endpoint fixed point the component through that point projects
+onto `[a,b]` (`fst_connectedComponentIn_stockOwnSζIcc_of_unique_left`,
+`fst_connectedComponentIn_stockOwnSζIcc_of_unique_right`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
