@@ -49,6 +49,8 @@ less in `V_L`.
   less than `1/ζ` bits.
 * **`waitB_rate_breaks`**: the growth rates that break Axiom B fill the interval
   `ω_r ≤ r < ζ ω_H`: at `R = e^(r d)` one has `a R < 1` and `R^K w(K) > 1` for every `K ≥ 1`.
+* **`theoremC_T0_pos`**, **`bits_held_pos`**: for positive rates the ban `T₀` and the bits held
+  back in Theorem C are positive.
 -/
 
 namespace SafeAgents
@@ -1045,6 +1047,28 @@ theorem waitB_rate_breaks {ζ ωH ωr d r : ℝ} (hd : 0 < d) (hωr : ωr ≤ r)
         _ = R ^ K * g ^ K := by rw [mul_pow]
         _ ≤ R ^ K * waitWeight a g K := mul_le_mul_of_nonneg_left hw (pow_nonneg hR0.le K)
 
+
+
+/-- **The ban at the start of the best plan, `T₀` of Theorem C, is positive** for all positive
+rates: `T₀ = ln(1 + η/ζ + ω_r/(ζω_H)) / (ω_r + ηω_H) > 0`. -/
+theorem theoremC_T0_pos {ζ η ωH ωr : ℝ} (hζ : 0 < ζ) (hη : 0 < η) (hωH : 0 < ωH)
+    (hωr : 0 < ωr) :
+    0 < Real.log (1 + η / ζ + ωr / (ζ * ωH)) / (ωr + η * ωH) := by
+  apply div_pos _ (by positivity)
+  apply Real.log_pos
+  have h1 : 0 < η / ζ := by positivity
+  have h2 : 0 < ωr / (ζ * ωH) := by positivity
+  linarith
+
+/-- **The bits held back in the best plan of Theorem C are positive** for all positive rates:
+`(1/ζ) log₂ (1 + (ζ + η) ω_H / ω_r) > 0`. -/
+theorem bits_held_pos {ζ η ωH ωr : ℝ} (hζ : 0 < ζ) (hη : 0 < η) (hωH : 0 < ωH)
+    (hωr : 0 < ωr) :
+    0 < (1 / ζ) * Real.logb 2 (1 + (ζ + η) * ωH / ωr) := by
+  apply mul_pos (one_div_pos.2 hζ)
+  apply Real.logb_pos one_lt_two
+  have h1 : 0 < (ζ + η) * ωH / ωr := by positivity
+  linarith
 
 end TwoRates
 
