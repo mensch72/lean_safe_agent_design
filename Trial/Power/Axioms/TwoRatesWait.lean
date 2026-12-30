@@ -54,6 +54,9 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   and `g < 1`.
 * **`waitHier_asset_value_tendsto_zero_fixed`**: for `a < 1` and fixed `δ ≥ 0`, the value of an
   asset released at the edge tends to 0 with `K`.
+* **`waitWeight_sub_pow_le`**: for `0 < a < g`, `waitWeight a g K − g^K ≤ a/(g − a) g^K`.
+* **`waitHier_asset_value_tendsto_zero_lt`**: for `a < g` and `R g < 1`, the value of an asset of
+  amount `ε R^K` released at the edge tends to 0.
 -/
 
 namespace SafeAgents
@@ -1030,6 +1033,58 @@ theorem waitHier_asset_value_tendsto_zero_fixed {d : ℝ} (hd : 0 < d) (m : Metr
             have h1 : waitWeight a g K - g ^ K ≤ waitWeight a g K := by
               linarith [pow_nonneg hg0.le K]
             exact mul_le_mul_of_nonneg_left h1 (by positivity)
+
+
+/-- for `0 < a < g`, `waitWeight a g K − g^K ≤ a/(g − a) g^K`. -/
+theorem waitWeight_sub_pow_le {a g : ℝ} (ha : 0 < a) (hag : a < g) (K : ℕ) :
+    waitWeight a g K - g ^ K ≤ a / (g - a) * g ^ K := by
+  have hg : g ≠ 0 := (ha.trans hag).ne'
+  have hgeom := geomTail_a_div_g_le ha hag K
+  calc waitWeight a g K - g ^ K
+      = g ^ K * geomTail (a / g) K := by rw [g_pow_geomTail_eq hg K]
+    _ ≤ g ^ K * (a / (g - a)) :=
+        mul_le_mul_of_nonneg_left hgeom (pow_nonneg (ha.trans hag).le K)
+    _ = a / (g - a) * g ^ K := by ring
+
+/-- **An asset below the critical growth rate is worth nothing when `a < g`**: for `a < g` and
+`R g < 1`, the value of an asset of amount `ε R^K` released at the edge tends to 0 with `K`. -/
+theorem waitHier_asset_value_tendsto_zero_lt {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    {V0 ε Lx : ℝ} (hV0 : 1 ≤ V0) (hε : 0 ≤ ε) {R : ℝ} (hR : 0 < R)
+    (hag : expFactor m.ωH d ^ m.ζ < expFactor m.ωr d)
+    (hRg : R * expFactor m.ωr d < 1) :
+    Tendsto (fun K : ℕ =>
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩])
+      atTop (nhds 0) := by
+  set a := expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  have ha0 : 0 < a := Real.rpow_pos_of_pos (Real.exp_pos _) _
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have ha1 : a < 1 := hag.trans hg1
+  have hlim : Tendsto (fun K : ℕ => R ^ K * g ^ K) atTop (nhds 0) := by
+    have h := tendsto_pow_atTop_nhds_zero_of_lt_one (mul_nonneg hR.le hg0.le) hRg
+    simpa [mul_pow] using h
+  have hlim2 : Tendsto (fun K : ℕ =>
+      (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (a / (g - a)) * (R ^ K * g ^ K)) atTop (nhds 0) := by
+    simpa using hlim.const_mul ((1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (a / (g - a)))
+  refine squeeze_zero (fun K => ?_) (fun K => ?_) hlim2
+  · exact waitHier_metricVL_sub_nonneg hd m hζ hξ hη hr hp hV0 (by positivity)
+  · have h := waitHier_metricVL_sub_le (K := K) hd m hζ hξ hη hr hp (V0 := V0)
+      (δ := ε * R ^ K) (Lx := Lx) hV0 (by positivity : (0 : ℝ) ≤ ε * R ^ K) ha1
+    have hw := waitWeight_sub_pow_le ha0 hag K
+    calc (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+          (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩]
+        ≤ (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * (ε * R ^ K) *
+            (waitWeight (expFactor m.ωH d ^ m.ζ) (expFactor m.ωr d) K -
+              (expFactor m.ωr d) ^ K) := h
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * (ε * R ^ K) * (waitWeight a g K - g ^ K) := by
+            rw [← hg_def, ← ha_def]
+      _ ≤ (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * (ε * R ^ K) * (a / (g - a) * g ^ K) := by
+            apply mul_le_mul_of_nonneg_left hw
+            positivity
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (a / (g - a)) * (R ^ K * g ^ K) := by ring
 
 end TwoRates
 
