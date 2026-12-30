@@ -1205,6 +1205,21 @@ or above the explicit square-root threshold
 (`stockOwnFoldQuad_eq_zero_iff_eq_vertex_of_eq_strengthThreshold`,
 `stockOwnMiddleFold_eq_of_eq_strengthThreshold`).
 
+**Regularity of the extreme selections in `ζ`** [Lean]. `StockOwnZetaSelectionRegularity.lean`
+(namespace `…OwnFixedPoint.ZetaSelectionRegularity`): the least and greatest own-reference fixed
+points are antitone in `ζ`; at a parameter with a unique fixed point the least fixed point is
+left-continuous and the greatest right-continuous in `ζ`, hence both are continuous there
+(`continuousWithinAt_stockOwnLeast_zeta_left_of_unique`,
+`continuousWithinAt_stockOwnGreatest_zeta_right_of_unique`,
+`continuousAt_stockOwnLeast_zeta_of_unique`, `continuousAt_stockOwnGreatest_zeta_of_unique`,
+and the within versions at unique points). A failure of continuity at a parameter forces two
+distinct fixed points there (`exists_two_fixedPoints_of_not_continuousAt_stockOwnLeast_zeta`,
+`…_stockOwnGreatest_zeta`), and in general `stockOwnLeast < stockOwnGreatest` exactly when there
+are two fixed points (`stockOwnLeast_lt_stockOwnGreatest_iff_exists_two_fixedPoints`).
+Fibre-wise uniqueness on `ζ ∈ (0, ∞)` therefore yields a continuous fixed-point selection on the
+whole open half-line (`continuousOn_stockOwnLeast_zeta_of_forall_unique`,
+`exists_continuousOn_stockOwnFixedPointSelection_zeta`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
