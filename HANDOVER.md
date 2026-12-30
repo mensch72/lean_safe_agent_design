@@ -49,7 +49,12 @@ with `A = m a > 1` the loss sum is bounded exactly if `A^θ g > 1`
 (`promiseSum_linear_iff`, also in terms of the rates: `promiseSum_linear_exp_iff`), and A′ and B
 hold together exactly at `a = g`, i.e. `ζ ω_H = ω_r` (`waitAprime_and_waitB_exp_iff`). The account of Section 9 is in
 `Trial/Power/Axioms/TwoRatesAccount.lean`: on a mere wait it is bounded exactly if `a < g`
-(`account_bounded_iff`). No axiom is stated on a model yet.** The session that wrote
+(`account_bounded_iff`). Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
+exchange bracket under shifting use between neighbouring dates (`roundExchange_nonneg`,
+`roundExchange_nonpos`), the ban at the first date (`roundBan_first`:
+`1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`) and the geometric counts
+`V_(t+1) = k V_t` with `k = g^(1/(θ+1))` (`roundGeom_of_exchange`). No axiom is stated on a model
+yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
 at the moment, so fetch and merge before each batch.
 

@@ -1,0 +1,761 @@
+import Trial.Power.Axioms.TwoRatesChoices
+
+/-!
+# Two rates: Theorem C in rounds — the exchange condition
+
+`notes/two-rates.md`, Section 6 (the rounds version of Theorem C). A stock is used over `K`
+rounds; we describe a plan by its counts `V_t` at the dates `t = 0, …, K`, with
+`V_t = n_t + a V_(t+1)`, `V_K = 0`, where `n_t = V_t − a V_(t+1)` is what is used at date `t`.
+So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at most the stock `R`.
+
+* **`roundLoss`**: the loss of a plan, `∑_{t < K} g^t V_t^(−θ)`.
+* **`RoundPlan`**: `V_t > 0` for `t < K`, `V_K = 0`, `a V_(t+1) ≤ V_t`, and total use at most `R`.
+* **`shiftUse`**: shifting use by `δ` from date `t + 1` to date `t` (negative `δ`: the other way).
+* **`roundTotalUse_shiftUse`**: shifting use between two neighbouring dates leaves the total use
+  unchanged. **`roundPlan_shiftUse_pos`**, **`roundPlan_shiftUse_neg`**: a small shift in either
+  direction keeps a plan a plan. **`pow_mul_le_of_roundPlan`**: in a plan, `a^(t − j) V_t ≤ V_j`.
+* **`roundBracket`**: the exchange bracket `B_t = g^(t+1) V_(t+1)^(−θ−1) −
+  (1 − a) ∑_{j ≤ t} g^j a^(t−j) V_j^(−θ−1)`.
+* **`roundLoss_shiftUse_ge`**, **`roundLoss_shiftUse_le`** (`δ > 0`),
+  **`roundLoss_shiftUse_neg_le`** (`δ = −ε < 0`): the loss changes between `θ δ B_t` at the old and
+  at the shifted counts. **`tendsto_roundBracket_shiftUse`**: `B_t` is continuous in `δ` at `0`.
+* **`roundExchange_nonneg`**, **`roundExchange_nonpos`**: in a plan that no other plan beats, if
+  something is used at date `t + 1`, then `B_t ≥ 0`; if something is used at date `t`, then
+  `B_t ≤ 0`. So `B_t = 0` where something is used at both dates.
+* **`roundBan_first`**: in a best plan that uses nothing at the first date (`V_0 = a V_1`) but
+  something at the second, `1 ≤ a + g a^(θ + 1)`, that is `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1`.
+* **`roundGeom_of_exchange`**: if a best plan uses something at the three dates `t − 1`, `t`,
+  `t + 1`, then `V_(t+1) = k V_t` with `k = g^(1/(θ + 1))`, that is `k = γ_r^(ζ/(ζ + η))`.
+-/
+
+namespace SafeAgents
+
+namespace TwoRates
+
+open Finset Filter
+
+/-- **The loss of a plan `V` over `K` rounds**: `∑_{t < K} g^t V_t^(−θ)`. -/
+noncomputable def roundLoss (g θ : ℝ) (K : ℕ) (V : ℕ → ℝ) : ℝ :=
+  ∑ t ∈ Finset.range K, g ^ t * V t ^ (-θ)
+
+/-- **A plan for a stock over `K` rounds**: `V_t > 0` for `t < K`, `V_K = 0`,
+`a V_(t+1) ≤ V_t` for `t < K` (nothing used is negative) and total use at most `R`. -/
+def RoundPlan (K : ℕ) (a R : ℝ) (V : ℕ → ℝ) : Prop :=
+  V K = 0 ∧ (∀ t < K, 0 < V t) ∧ (∀ t < K, a * V (t + 1) ≤ V t) ∧
+    (∑ t ∈ Finset.range K, (V t - a * V (t + 1))) ≤ R
+
+/-- **Shifting use by `δ` from date `t + 1` to date `t`**: the counts of the plan that uses `δ`
+more at date `t` and `δ` less at date `t + 1` (a negative `δ` shifts the other way). -/
+noncomputable def shiftUse (a : ℝ) (t : ℕ) (δ : ℝ) (V : ℕ → ℝ) : ℕ → ℝ :=
+  fun j => if j ≤ t then V j + δ * a ^ (t - j) * (1 - a)
+           else if j = t + 1 then V (t + 1) - δ else V j
+
+theorem shiftUse_of_le {a : ℝ} {t : ℕ} {δ : ℝ} {V : ℕ → ℝ} {j : ℕ} (hj : j ≤ t) :
+    shiftUse a t δ V j = V j + δ * a ^ (t - j) * (1 - a) := by
+  simp [shiftUse, hj]
+
+theorem shiftUse_of_gt {a : ℝ} {t : ℕ} {δ : ℝ} {V : ℕ → ℝ} {j : ℕ} (hj : t < j) :
+    shiftUse a t δ V j = if j = t + 1 then V (t + 1) - δ else V j := by
+  simp [shiftUse, Nat.not_le.mpr hj]
+
+/-- **The total use of a plan**, `∑_{t < K} (V_t − a V_(t+1))`. -/
+noncomputable def roundTotalUse (a : ℝ) (K : ℕ) (V : ℕ → ℝ) : ℝ :=
+  ∑ t ∈ Finset.range K, (V t - a * V (t + 1))
+
+/-- **Shifting use between two neighbouring dates does not change the total use**. -/
+theorem roundTotalUse_shiftUse {a : ℝ} {t : ℕ} {δ : ℝ} {V : ℕ → ℝ} {K : ℕ}
+    (ht : t + 1 < K) :
+    roundTotalUse a K (shiftUse a t δ V) = roundTotalUse a K V := by
+  unfold roundTotalUse
+  have hdiff : ∀ j ∈ Finset.range K,
+      (shiftUse a t δ V j - a * shiftUse a t δ V (j + 1)) - (V j - a * V (j + 1)) =
+        (if j = t then δ else 0) + (if j = t + 1 then -δ else 0) := by
+    intro j hj
+    have hjK : j < K := Finset.mem_range.mp hj
+    by_cases h1 : j < t
+    · have hdle : j ≤ t := by omega
+      have hdle1 : j + 1 ≤ t := by omega
+      have h1' : j ≠ t := by omega
+      have h2' : j ≠ t + 1 := by omega
+      rw [shiftUse_of_le hdle, shiftUse_of_le hdle1]
+      rw [show t - j = (t - (j + 1)) + 1 by omega, pow_succ']
+      simp only [h1', h2', ite_false, add_zero]
+      ring
+    · by_cases h2 : j = t
+      · subst h2
+        rw [shiftUse_of_le (le_refl j), shiftUse_of_gt (by omega : j < j + 1)]
+        simp
+        ring
+      · by_cases h3 : j = t + 1
+        · subst h3
+          rw [shiftUse_of_gt (by omega : t < t + 1), shiftUse_of_gt (by omega : t < t + 2)]
+          simp
+        · have hgt : t < j := by omega
+          have h4 : j + 1 ≠ t + 1 := by omega
+          rw [shiftUse_of_gt hgt, shiftUse_of_gt (by omega : t < j + 1)]
+          simp [h2, h3]
+  have hsum : (∑ j ∈ Finset.range K,
+      ((if j = t then δ else 0) + (if j = t + 1 then -δ else 0))) = 0 := by
+    rw [Finset.sum_add_distrib]
+    have h1 : t ∈ Finset.range K := Finset.mem_range.2 (by omega)
+    have h2 : t + 1 ∈ Finset.range K := Finset.mem_range.2 ht
+    rw [Finset.sum_ite_eq_of_mem' _ _ (fun _ => δ) h1,
+      Finset.sum_ite_eq_of_mem' _ _ (fun _ => -δ) h2]
+    ring
+  have hstep : (∑ j ∈ Finset.range K,
+      ((shiftUse a t δ V j - a * shiftUse a t δ V (j + 1)) - (V j - a * V (j + 1)))) = 0 := by
+    rw [Finset.sum_congr rfl hdiff]
+    exact hsum
+  have hstep' : (∑ j ∈ Finset.range K, (shiftUse a t δ V j - a * shiftUse a t δ V (j + 1))) -
+      ∑ j ∈ Finset.range K, (V j - a * V (j + 1)) = 0 := by
+    rw [← Finset.sum_sub_distrib]
+    exact hstep
+  exact sub_eq_zero.mp hstep'
+
+/-- **A small shift keeps a plan a plan**: if `0 < δ` is below what is used at date `t + 1`,
+shifting `δ` from date `t + 1` to date `t` keeps every constraint of a plan. -/
+theorem roundPlan_shiftUse_pos {K : ℕ} {a R : ℝ} {V : ℕ → ℝ} (hV : RoundPlan K a R V)
+    (ha0 : 0 < a) (ha1 : a < 1) {t : ℕ} (ht : t + 1 < K) {δ : ℝ} (hδ0 : 0 < δ)
+    (hδ : δ < V (t + 1) - a * V (t + 2)) :
+    RoundPlan K a R (shiftUse a t δ V) := by
+  have hKt : t < K := by omega
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · -- terminal
+    rw [shiftUse_of_gt (by omega : t < K), ite_eq_right (by omega : K ≠ t + 1), hV.1]
+  · -- positivity
+    intro j hj
+    by_cases hjt : j ≤ t
+    · rw [shiftUse_of_le hjt]
+      have h1 : 0 < V j := hV.2.1 j hj
+      have h2 : 0 < δ * a ^ (t - j) * (1 - a) := by
+        have haa : 0 < a ^ (t - j) := pow_pos ha0 (t - j)
+        have hab : 0 < 1 - a := by linarith
+        positivity
+      linarith
+    · by_cases hje : j = t + 1
+      · subst hje
+        rw [shiftUse_of_gt (by omega : t < t + 1), ite_eq_left rfl]
+        have hnonneg : 0 ≤ V (t + 2) := by
+          rcases lt_or_eq_of_le (show t + 2 ≤ K by omega) with h | h
+          · exact (hV.2.1 _ h).le
+          · rw [h, hV.1]
+        have hprod : 0 ≤ a * V (t + 2) := mul_nonneg ha0.le hnonneg
+        linarith
+      · rw [shiftUse_of_gt (by omega : t < j), ite_eq_right hje]
+        exact hV.2.1 j hj
+  · -- step
+    intro j hj
+    by_cases hjt : j < t
+    · have hjd : j ≤ t := by omega
+      have hjd1 : j + 1 ≤ t := by omega
+      rw [shiftUse_of_le hjd, shiftUse_of_le hjd1]
+      rw [show t - j = (t - (j + 1)) + 1 by omega, pow_succ']
+      have h := hV.2.2.1 j hj
+      have hexpand : a * (V (j + 1) + δ * a ^ (t - (j + 1)) * (1 - a)) =
+          a * V (j + 1) + δ * (a * a ^ (t - (j + 1))) * (1 - a) := by ring
+      rw [hexpand]
+      linarith
+    · by_cases h2 : j = t
+      · subst h2
+        rw [shiftUse_of_le (le_refl j), shiftUse_of_gt (by omega : j < j + 1), ite_eq_left rfl]
+        simp only [Nat.sub_self, pow_zero, mul_one]
+        have h := hV.2.2.1 j hj
+        linarith
+      · by_cases h3 : j = t + 1
+        · subst h3
+          have hgt2 : t < t + 2 := by omega
+          rw [shiftUse_of_gt (by omega : t < t + 1), shiftUse_of_gt hgt2,
+            ite_eq_left rfl, ite_eq_right (by omega : t + 2 ≠ t + 1)]
+          linarith
+        · have hgt : t < j := by omega
+          have hgt1 : t < j + 1 := by omega
+          rw [shiftUse_of_gt hgt, shiftUse_of_gt hgt1, ite_eq_right h3,
+            ite_eq_right (by omega : j + 1 ≠ t + 1)]
+          exact hV.2.2.1 j hj
+  · -- budget
+    change roundTotalUse a K (shiftUse a t δ V) ≤ R
+    rw [roundTotalUse_shiftUse ht]
+    exact hV.2.2.2
+
+
+/-! ### Pointwise bounds for the change of `t^(−θ)` -/
+
+/-- For `x > 0` and `c > 0`, `(x + c)^(−θ) − x^(−θ) ≥ −θ x^(−θ−1) c`. -/
+theorem rpow_add_neg_sub_ge {θ x c : ℝ} (hθ : 0 < θ) (hx : 0 < x) (hc : 0 < c) :
+    -θ * x ^ (-(θ + 1)) * c ≤ (x + c) ^ (-θ) - x ^ (-θ) := by
+  have h := (rpow_neg_sub_bounds_pt (θ := θ) (x := x) (y := x + c) hθ hx (by linarith)).2
+  rw [add_sub_cancel_left] at h
+  linarith
+
+/-- For `x > 0` and `c > 0`, `(x + c)^(−θ) − x^(−θ) ≤ −θ (x + c)^(−θ−1) c`. -/
+theorem rpow_add_neg_sub_le {θ x c : ℝ} (hθ : 0 < θ) (hx : 0 < x) (hc : 0 < c) :
+    (x + c) ^ (-θ) - x ^ (-θ) ≤ -θ * (x + c) ^ (-(θ + 1)) * c := by
+  have h := (rpow_neg_sub_bounds_pt (θ := θ) (x := x) (y := x + c) hθ hx (by linarith)).1
+  rw [add_sub_cancel_left] at h
+  linarith
+
+/-- For `0 < δ < x`, `(x − δ)^(−θ) − x^(−θ) ≥ θ x^(−θ−1) δ`. -/
+theorem rpow_sub_neg_sub_ge {θ x δ : ℝ} (hθ : 0 < θ) (hδ : 0 < δ) (hδx : δ < x) :
+    θ * x ^ (-(θ + 1)) * δ ≤ (x - δ) ^ (-θ) - x ^ (-θ) := by
+  have hx : 0 < x := by linarith
+  have h := (rpow_neg_sub_bounds_pt (θ := θ) (x := x - δ) (y := x) hθ
+    (by linarith) (by linarith)).1
+  rwa [show x - (x - δ) = δ by ring] at h
+
+/-- For `0 < δ < x`, `(x − δ)^(−θ) − x^(−θ) ≤ θ (x − δ)^(−θ−1) δ`. -/
+theorem rpow_sub_neg_sub_le {θ x δ : ℝ} (hθ : 0 < θ) (hδ : 0 < δ) (hδx : δ < x) :
+    (x - δ) ^ (-θ) - x ^ (-θ) ≤ θ * (x - δ) ^ (-(θ + 1)) * δ := by
+  have hx : 0 < x := by linarith
+  have h := (rpow_neg_sub_bounds_pt (θ := θ) (x := x - δ) (y := x) hθ
+    (by linarith) (by linarith)).2
+  rwa [show x - (x - δ) = δ by ring] at h
+
+/-! ### The exchange bracket and the change of the loss -/
+
+/-- **The exchange bracket at date `t`**:
+`B_t = g^(t+1) V_(t+1)^(−θ−1) − (1 − a) ∑_{j ≤ t} g^j a^(t−j) V_j^(−θ−1)`. -/
+noncomputable def roundBracket (a g θ : ℝ) (t : ℕ) (V : ℕ → ℝ) : ℝ :=
+  g ^ (t + 1) * V (t + 1) ^ (-(θ + 1)) -
+    (1 - a) * ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * V j ^ (-(θ + 1))
+
+/-- **The change of the loss under a shift is at least `θ δ B_t`** (`δ > 0`): shifting `δ` use
+from date `t + 1` to date `t` lowers the loss by at least `δ` times the gain in the bracket. -/
+theorem roundLoss_shiftUse_ge {K t : ℕ} {a g θ δ : ℝ} {V : ℕ → ℝ}
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (ht : t + 1 < K)
+    (hδ0 : 0 < δ) (hδV : δ < V (t + 1))
+    (hVpos : ∀ j ≤ t + 1, 0 < V j) :
+    θ * δ * roundBracket a g θ t V ≤
+      roundLoss g θ K (shiftUse a t δ V) - roundLoss g θ K V := by
+  set W := shiftUse a t δ V with hW
+  set f : ℕ → ℝ := fun j => g ^ j * (W j ^ (-θ) - V j ^ (-θ)) with hf
+  have hdiff : roundLoss g θ K W - roundLoss g θ K V = ∑ j ∈ Finset.range K, f j := by
+    unfold roundLoss
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [hf]
+    ring
+  rw [hdiff]
+  -- split the range at `t + 2`
+  have hK : K = (t + 2) + (K - (t + 2)) := by omega
+  rw [hK, Finset.sum_range_add]
+  have htail : ∑ j ∈ Finset.range (K - (t + 2)), f (t + 2 + j) = 0 := by
+    refine Finset.sum_eq_zero fun j _ => ?_
+    have hgt : t < t + 2 + j := by omega
+    have hne : t + 2 + j ≠ t + 1 := by omega
+    simp only [hf, hW, shiftUse_of_gt hgt, ite_eq_right hne, sub_self, mul_zero]
+  rw [htail, add_zero]
+  rw [Finset.sum_range_succ (f := f) (n := t + 1)]
+  -- lower bound for the terms `j ≤ t`
+  have hlow : -(1 - a) * θ * δ *
+      (∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * V j ^ (-(θ + 1))) ≤
+      ∑ j ∈ Finset.range (t + 1), f j := by
+    have hterm : ∀ j ∈ Finset.range (t + 1),
+        -(1 - a) * θ * δ * (g ^ j * a ^ (t - j) * V j ^ (-(θ + 1))) ≤ f j := by
+      intro j hj
+      have hjt : j ≤ t := by
+        have := Finset.mem_range.mp hj; omega
+      have hc : 0 < δ * a ^ (t - j) * (1 - a) := by
+        have haa : 0 < a ^ (t - j) := pow_pos ha0 (t - j)
+        have h1a : 0 < 1 - a := by linarith
+        positivity
+      have hWj : W j = V j + δ * a ^ (t - j) * (1 - a) := shiftUse_of_le hjt
+      have hpos : 0 < V j := hVpos j (by omega)
+      have hb := rpow_add_neg_sub_ge (θ := θ) (x := V j) (c := δ * a ^ (t - j) * (1 - a))
+        hθ hpos hc
+      have hmul := mul_le_mul_of_nonneg_left hb (pow_nonneg hg0.le j)
+      calc -(1 - a) * θ * δ * (g ^ j * a ^ (t - j) * V j ^ (-(θ + 1)))
+          = g ^ j * (-θ * V j ^ (-(θ + 1)) * (δ * a ^ (t - j) * (1 - a))) := by ring
+        _ ≤ g ^ j * (W j ^ (-θ) - V j ^ (-θ)) := by
+              rw [hWj]; exact hmul
+        _ = f j := rfl
+    calc -(1 - a) * θ * δ *
+          (∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * V j ^ (-(θ + 1)))
+        = ∑ j ∈ Finset.range (t + 1),
+            (-(1 - a) * θ * δ * (g ^ j * a ^ (t - j) * V j ^ (-(θ + 1)))) := by
+          rw [Finset.mul_sum]
+      _ ≤ ∑ j ∈ Finset.range (t + 1), f j := Finset.sum_le_sum hterm
+  -- the term `t + 1`
+  have hup : θ * δ * (g ^ (t + 1) * V (t + 1) ^ (-(θ + 1))) ≤ f (t + 1) := by
+    have hgt : t < t + 1 := by omega
+    have hWt : W (t + 1) = V (t + 1) - δ := by
+      rw [hW, shiftUse_of_gt hgt, ite_eq_left rfl]
+    have hpos : 0 < V (t + 1) := hVpos (t + 1) le_rfl
+    have hb := rpow_sub_neg_sub_ge (θ := θ) (x := V (t + 1)) (δ := δ) hθ hδ0 hδV
+    have hmul := mul_le_mul_of_nonneg_left hb (pow_nonneg hg0.le (t + 1))
+    calc θ * δ * (g ^ (t + 1) * V (t + 1) ^ (-(θ + 1)))
+        = g ^ (t + 1) * (θ * V (t + 1) ^ (-(θ + 1)) * δ) := by ring
+      _ ≤ g ^ (t + 1) * (W (t + 1) ^ (-θ) - V (t + 1) ^ (-θ)) := by
+            rw [hWt]; exact hmul
+      _ = f (t + 1) := rfl
+  have hsum_low := hlow
+  have hsum_tail := hup
+  unfold roundBracket
+  -- combine
+  have hcombine : θ * δ * (g ^ (t + 1) * V (t + 1) ^ (-(θ + 1)) -
+      (1 - a) * ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * V j ^ (-(θ + 1))) =
+      θ * δ * (g ^ (t + 1) * V (t + 1) ^ (-(θ + 1))) +
+      (-(1 - a) * θ * δ *
+        ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * V j ^ (-(θ + 1))) := by ring
+  rw [hcombine]
+  linarith
+
+/-- **The change of the loss under a shift is at most `θ δ B_t` at the shifted counts**
+(`δ > 0`). -/
+theorem roundLoss_shiftUse_le {K t : ℕ} {a g θ δ : ℝ} {V : ℕ → ℝ}
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (ht : t + 1 < K)
+    (hδ0 : 0 < δ) (hδV : δ < V (t + 1))
+    (hVpos : ∀ j ≤ t + 1, 0 < V j) :
+    roundLoss g θ K (shiftUse a t δ V) - roundLoss g θ K V ≤
+      θ * δ * roundBracket a g θ t (shiftUse a t δ V) := by
+  set W := shiftUse a t δ V with hW
+  set f : ℕ → ℝ := fun j => g ^ j * (W j ^ (-θ) - V j ^ (-θ)) with hf
+  have hdiff : roundLoss g θ K W - roundLoss g θ K V = ∑ j ∈ Finset.range K, f j := by
+    unfold roundLoss
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [hf]
+    ring
+  rw [hdiff]
+  have hK : K = (t + 2) + (K - (t + 2)) := by omega
+  rw [hK, Finset.sum_range_add]
+  have htail : ∑ j ∈ Finset.range (K - (t + 2)), f (t + 2 + j) = 0 := by
+    refine Finset.sum_eq_zero fun j _ => ?_
+    have hgt : t < t + 2 + j := by omega
+    have hne : t + 2 + j ≠ t + 1 := by omega
+    simp only [hf, hW, shiftUse_of_gt hgt, ite_eq_right hne, sub_self, mul_zero]
+  rw [htail, add_zero]
+  rw [Finset.sum_range_succ (f := f) (n := t + 1)]
+  -- upper bound for the terms `j ≤ t`
+  have hup : ∑ j ∈ Finset.range (t + 1), f j ≤
+      -(1 - a) * θ * δ *
+        (∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by
+    have hterm : ∀ j ∈ Finset.range (t + 1),
+        f j ≤ -(1 - a) * θ * δ * (g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by
+      intro j hj
+      have hjt : j ≤ t := by
+        have := Finset.mem_range.mp hj; omega
+      have hc : 0 < δ * a ^ (t - j) * (1 - a) := by
+        have haa : 0 < a ^ (t - j) := pow_pos ha0 (t - j)
+        have h1a : 0 < 1 - a := by linarith
+        positivity
+      have hWj : W j = V j + δ * a ^ (t - j) * (1 - a) := shiftUse_of_le hjt
+      have hpos : 0 < V j := hVpos j (by omega)
+      have hb := rpow_add_neg_sub_le (θ := θ) (x := V j) (c := δ * a ^ (t - j) * (1 - a))
+        hθ hpos hc
+      have hmul := mul_le_mul_of_nonneg_left hb (pow_nonneg hg0.le j)
+      calc f j = g ^ j * (W j ^ (-θ) - V j ^ (-θ)) := rfl
+        _ ≤ g ^ j * (-θ * (V j + δ * a ^ (t - j) * (1 - a)) ^ (-(θ + 1)) *
+              (δ * a ^ (t - j) * (1 - a))) := by
+            rw [hWj]; exact hmul
+        _ = -(1 - a) * θ * δ * (g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by
+            rw [hWj]; ring
+    calc ∑ j ∈ Finset.range (t + 1), f j
+        ≤ ∑ j ∈ Finset.range (t + 1),
+            (-(1 - a) * θ * δ * (g ^ j * a ^ (t - j) * W j ^ (-(θ + 1)))) :=
+          Finset.sum_le_sum hterm
+      _ = -(1 - a) * θ * δ *
+            (∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by
+          rw [Finset.mul_sum]
+  -- the term `t + 1`
+  have hlow : f (t + 1) ≤ θ * δ * (g ^ (t + 1) * W (t + 1) ^ (-(θ + 1))) := by
+    have hgt : t < t + 1 := by omega
+    have hWt : W (t + 1) = V (t + 1) - δ := by
+      rw [hW, shiftUse_of_gt hgt, ite_eq_left rfl]
+    have hpos : 0 < V (t + 1) := hVpos (t + 1) le_rfl
+    have hposW : 0 < W (t + 1) := by rw [hWt]; linarith
+    have hb := rpow_sub_neg_sub_le (θ := θ) (x := V (t + 1)) (δ := δ) hθ hδ0 hδV
+    have hmul := mul_le_mul_of_nonneg_left hb (pow_nonneg hg0.le (t + 1))
+    calc f (t + 1) = g ^ (t + 1) * (W (t + 1) ^ (-θ) - V (t + 1) ^ (-θ)) := rfl
+      _ ≤ g ^ (t + 1) * (θ * (V (t + 1) - δ) ^ (-(θ + 1)) * δ) := by
+            rw [hWt] at hposW ⊢
+            exact hmul
+      _ = θ * δ * (g ^ (t + 1) * W (t + 1) ^ (-(θ + 1))) := by
+            rw [hWt]; ring
+  unfold roundBracket
+  have hcombine : θ * δ * (g ^ (t + 1) * W (t + 1) ^ (-(θ + 1)) -
+      (1 - a) * ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) =
+      θ * δ * (g ^ (t + 1) * W (t + 1) ^ (-(θ + 1))) +
+      (-(1 - a) * θ * δ *
+        ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by ring
+  rw [hcombine]
+  linarith
+
+
+/-- **The counts of a plan fall at most by the factor `a` per date**: for `j ≤ t < K`,
+`a^(t − j) V_t ≤ V_j`. -/
+theorem pow_mul_le_of_roundPlan {K : ℕ} {a R : ℝ} {V : ℕ → ℝ} (hV : RoundPlan K a R V)
+    (ha0 : 0 ≤ a) {j t : ℕ} (hjt : j ≤ t) (ht : t < K) :
+    a ^ (t - j) * V t ≤ V j := by
+  induction t, hjt using Nat.le_induction with
+  | base => simp
+  | succ t hjt ih =>
+      have hstep : a * V (t + 1) ≤ V t := hV.2.2.1 t (by omega)
+      have hpow : a ^ (t + 1 - j) * V (t + 1) = a ^ (t - j) * (a * V (t + 1)) := by
+        rw [show t + 1 - j = (t - j) + 1 by omega, pow_succ']
+        ring
+      rw [hpow]
+      calc a ^ (t - j) * (a * V (t + 1)) ≤ a ^ (t - j) * V t :=
+            mul_le_mul_of_nonneg_left hstep (pow_nonneg ha0 _)
+        _ ≤ V j := ih (by omega)
+
+/-- **A small backward shift keeps a plan a plan**: if `0 < ε` is below what is used at date `t`,
+shifting `ε` from date `t` to date `t + 1` keeps every constraint of a plan. -/
+theorem roundPlan_shiftUse_neg {K : ℕ} {a R : ℝ} {V : ℕ → ℝ} (hV : RoundPlan K a R V)
+    (ha0 : 0 < a) (ha1 : a < 1) {t : ℕ} (ht : t + 1 < K) {ε : ℝ} (hε0 : 0 < ε)
+    (hε : ε < V t - a * V (t + 1)) :
+    RoundPlan K a R (shiftUse a t (-ε) V) := by
+  have hKt : t < K := by omega
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [shiftUse_of_gt (by omega : t < K), ite_eq_right (by omega : K ≠ t + 1), hV.1]
+  · intro j hj
+    by_cases hjt : j ≤ t
+    · rw [shiftUse_of_le hjt]
+      have hchain := pow_mul_le_of_roundPlan hV ha0.le hjt hKt
+      have hapos : 0 < a ^ (t - j) := pow_pos ha0 (t - j)
+      have h1a : 0 < 1 - a := by linarith
+      have hVt1 : 0 ≤ V (t + 1) := (hV.2.1 (t + 1) (by omega)).le
+      -- ε a^(t−j)(1−a) < a^(t−j) V t ≤ V j
+      have hlt : ε * a ^ (t - j) * (1 - a) < a ^ (t - j) * V t := by
+        have h1 : (1 - a) < 1 := by linarith
+        have h2 : ε * (1 - a) < V t := by
+          have h3 : 0 ≤ a * V (t + 1) := mul_nonneg ha0.le hVt1
+          nlinarith
+        calc ε * a ^ (t - j) * (1 - a) = (ε * (1 - a)) * a ^ (t - j) := by ring
+          _ < V t * a ^ (t - j) := mul_lt_mul_of_pos_right h2 hapos
+          _ = a ^ (t - j) * V t := by ring
+      linarith [hchain]
+    · by_cases hje : j = t + 1
+      · subst hje
+        rw [shiftUse_of_gt (by omega : t < t + 1), ite_eq_left rfl]
+        have := hV.2.1 (t + 1) hj
+        linarith
+      · rw [shiftUse_of_gt (by omega : t < j), ite_eq_right hje]
+        exact hV.2.1 j hj
+  · intro j hj
+    by_cases hjt : j < t
+    · have hjd : j ≤ t := by omega
+      have hjd1 : j + 1 ≤ t := by omega
+      rw [shiftUse_of_le hjd, shiftUse_of_le hjd1]
+      rw [show t - j = (t - (j + 1)) + 1 by omega, pow_succ']
+      have h := hV.2.2.1 j hj
+      have hexpand : a * (V (j + 1) + -ε * a ^ (t - (j + 1)) * (1 - a)) =
+          a * V (j + 1) + -ε * (a * a ^ (t - (j + 1))) * (1 - a) := by ring
+      rw [hexpand]
+      linarith
+    · by_cases h2 : j = t
+      · subst h2
+        rw [shiftUse_of_le (le_refl j), shiftUse_of_gt (by omega : j < j + 1), ite_eq_left rfl]
+        simp only [Nat.sub_self, pow_zero, mul_one]
+        have h := hV.2.2.1 j hj
+        linarith
+      · by_cases h3 : j = t + 1
+        · subst h3
+          have hgt2 : t < t + 2 := by omega
+          rw [shiftUse_of_gt (by omega : t < t + 1), shiftUse_of_gt hgt2,
+            ite_eq_left rfl, ite_eq_right (by omega : t + 2 ≠ t + 1)]
+          have h := hV.2.2.1 (t + 1) hj
+          linarith
+        · have hgt : t < j := by omega
+          have hgt1 : t < j + 1 := by omega
+          rw [shiftUse_of_gt hgt, shiftUse_of_gt hgt1, ite_eq_right h3,
+            ite_eq_right (by omega : j + 1 ≠ t + 1)]
+          exact hV.2.2.1 j hj
+  · change roundTotalUse a K (shiftUse a t (-ε) V) ≤ R
+    rw [roundTotalUse_shiftUse ht]
+    exact hV.2.2.2
+
+/-- **The change of the loss under a backward shift is at most `−θ ε B_t` at the shifted
+counts** (`ε > 0`). -/
+theorem roundLoss_shiftUse_neg_le {K t : ℕ} {a g θ ε : ℝ} {V : ℕ → ℝ}
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (ht : t + 1 < K)
+    (hε0 : 0 < ε) (hVpos : ∀ j ≤ t + 1, 0 < V j)
+    (hWpos : ∀ j ≤ t + 1, 0 < shiftUse a t (-ε) V j) :
+    roundLoss g θ K (shiftUse a t (-ε) V) - roundLoss g θ K V ≤
+      -θ * ε * roundBracket a g θ t (shiftUse a t (-ε) V) := by
+  set W := shiftUse a t (-ε) V with hW
+  set f : ℕ → ℝ := fun j => g ^ j * (W j ^ (-θ) - V j ^ (-θ)) with hf
+  have hdiff : roundLoss g θ K W - roundLoss g θ K V = ∑ j ∈ Finset.range K, f j := by
+    unfold roundLoss
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [hf]
+    ring
+  rw [hdiff]
+  have hK : K = (t + 2) + (K - (t + 2)) := by omega
+  rw [hK, Finset.sum_range_add]
+  have htail : ∑ j ∈ Finset.range (K - (t + 2)), f (t + 2 + j) = 0 := by
+    refine Finset.sum_eq_zero fun j _ => ?_
+    have hgt : t < t + 2 + j := by omega
+    have hne : t + 2 + j ≠ t + 1 := by omega
+    simp only [hf, hW, shiftUse_of_gt hgt, ite_eq_right hne, sub_self, mul_zero]
+  rw [htail, add_zero]
+  rw [Finset.sum_range_succ (f := f) (n := t + 1)]
+  -- upper bound for the terms `j ≤ t`
+  have hup : ∑ j ∈ Finset.range (t + 1), f j ≤
+      (1 - a) * θ * ε *
+        (∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by
+    have hterm : ∀ j ∈ Finset.range (t + 1),
+        f j ≤ (1 - a) * θ * ε * (g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by
+      intro j hj
+      have hjt : j ≤ t := by
+        have := Finset.mem_range.mp hj; omega
+      have hpowpos : 0 < a ^ (t - j) := pow_pos ha0 (t - j)
+      have h1a : 0 < 1 - a := by linarith
+      have hc : 0 < ε * a ^ (t - j) * (1 - a) := by positivity
+      have hWj : W j = V j - ε * a ^ (t - j) * (1 - a) := by
+        rw [hW, shiftUse_of_le hjt]; ring
+      have hpos : 0 < V j := hVpos j (by omega)
+      have hposW : 0 < W j := hWpos j (by omega)
+      have hδx : ε * a ^ (t - j) * (1 - a) < V j := by
+        rw [hWj] at hposW; linarith
+      have hb := rpow_sub_neg_sub_le (θ := θ) (x := V j)
+        (δ := ε * a ^ (t - j) * (1 - a)) hθ hc hδx
+      have hmul := mul_le_mul_of_nonneg_left hb (pow_nonneg hg0.le j)
+      calc f j = g ^ j * (W j ^ (-θ) - V j ^ (-θ)) := rfl
+        _ ≤ g ^ j * (θ * (V j - ε * a ^ (t - j) * (1 - a)) ^ (-(θ + 1)) *
+              (ε * a ^ (t - j) * (1 - a))) := by
+            rw [hWj]; exact hmul
+        _ = (1 - a) * θ * ε * (g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by
+            rw [hWj]; ring
+    calc ∑ j ∈ Finset.range (t + 1), f j
+        ≤ ∑ j ∈ Finset.range (t + 1),
+            ((1 - a) * θ * ε * (g ^ j * a ^ (t - j) * W j ^ (-(θ + 1)))) :=
+          Finset.sum_le_sum hterm
+      _ = (1 - a) * θ * ε *
+            (∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) := by
+          rw [Finset.mul_sum]
+  -- the term `t + 1`
+  have hterm_last : f (t + 1) ≤ -θ * ε * (g ^ (t + 1) * W (t + 1) ^ (-(θ + 1))) := by
+    have hgt : t < t + 1 := by omega
+    have hWt : W (t + 1) = V (t + 1) + ε := by
+      rw [hW, shiftUse_of_gt hgt, ite_eq_left rfl]; ring
+    have hpos : 0 < V (t + 1) := hVpos (t + 1) le_rfl
+    have hb := rpow_add_neg_sub_le (θ := θ) (x := V (t + 1)) (c := ε) hθ hpos hε0
+    have hmul := mul_le_mul_of_nonneg_left hb (pow_nonneg hg0.le (t + 1))
+    calc f (t + 1) = g ^ (t + 1) * (W (t + 1) ^ (-θ) - V (t + 1) ^ (-θ)) := rfl
+      _ ≤ g ^ (t + 1) * (-θ * (V (t + 1) + ε) ^ (-(θ + 1)) * ε) := by
+            rw [hWt]; exact hmul
+      _ = -θ * ε * (g ^ (t + 1) * W (t + 1) ^ (-(θ + 1))) := by
+            rw [hWt]; ring
+  unfold roundBracket
+  have hcombine : -θ * ε * (g ^ (t + 1) * W (t + 1) ^ (-(θ + 1)) -
+      (1 - a) * ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * W j ^ (-(θ + 1))) =
+      -θ * ε * (g ^ (t + 1) * W (t + 1) ^ (-(θ + 1))) +
+      (1 - a) * θ * ε *
+        ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * W j ^ (-(θ + 1)) := by ring
+  rw [hcombine]
+  linarith
+
+/-- **The exchange bracket is continuous in the shifted amount at `0`**. -/
+theorem tendsto_roundBracket_shiftUse {a g θ : ℝ} {t : ℕ} {V : ℕ → ℝ}
+    (hVpos : ∀ j ≤ t + 1, 0 < V j) :
+    Tendsto (fun δ : ℝ => roundBracket a g θ t (shiftUse a t δ V)) (nhds 0)
+      (nhds (roundBracket a g θ t V)) := by
+  have hterm : ∀ j ≤ t + 1, Tendsto (fun δ : ℝ => (shiftUse a t δ V j) ^ (-(θ + 1)))
+      (nhds 0) (nhds (V j ^ (-(θ + 1)))) := by
+    intro j hj
+    by_cases hjt : j ≤ t
+    · have hca : ContinuousAt (fun δ : ℝ => V j + δ * a ^ (t - j) * (1 - a)) 0 := by
+        have h1 : Continuous (fun δ : ℝ => V j + δ * a ^ (t - j) * (1 - a)) := by
+          refine continuous_const.add ?_
+          exact (continuous_id.mul continuous_const).mul continuous_const
+        exact h1.continuousAt
+      have hlin : Tendsto (fun δ : ℝ => V j + δ * a ^ (t - j) * (1 - a)) (nhds 0) (nhds (V j)) := by
+        simpa using hca.tendsto
+      have hcomp := (Real.continuousAt_rpow_const (V j) (-(θ + 1))
+        (Or.inl (ne_of_gt (hVpos j hj)))).tendsto.comp hlin
+      simpa [Function.comp_def, shiftUse_of_le hjt] using hcomp
+    · have hje : j = t + 1 := by omega
+      subst hje
+      have hca : ContinuousAt (fun δ : ℝ => V (t + 1) - δ) 0 :=
+        (continuous_const.sub continuous_id).continuousAt
+      have hlin : Tendsto (fun δ : ℝ => V (t + 1) - δ) (nhds 0) (nhds (V (t + 1))) := by
+        simpa using hca.tendsto
+      have hcomp := (Real.continuousAt_rpow_const (V (t + 1)) (-(θ + 1))
+        (Or.inl (ne_of_gt (hVpos (t + 1) hj)))).tendsto.comp hlin
+      have hsh : ∀ δ : ℝ, shiftUse a t δ V (t + 1) = V (t + 1) - δ := by
+        intro δ
+        rw [shiftUse_of_gt (by omega : t < t + 1), ite_eq_left rfl]
+      simpa [Function.comp_def, hsh] using hcomp
+  have hsum : Tendsto (fun δ : ℝ => ∑ j ∈ Finset.range (t + 1),
+        g ^ j * a ^ (t - j) * (shiftUse a t δ V j) ^ (-(θ + 1)))
+      (nhds 0) (nhds (∑ j ∈ Finset.range (t + 1),
+        g ^ j * a ^ (t - j) * V j ^ (-(θ + 1)))) := by
+    refine tendsto_finsetSum (Finset.range (t + 1)) ?_
+    intro j hj
+    have hjt : j ≤ t := by have := Finset.mem_range.mp hj; omega
+    exact (hterm j (by omega)).const_mul (g ^ j * a ^ (t - j))
+  have hfirst : Tendsto (fun δ : ℝ => g ^ (t + 1) * (shiftUse a t δ V (t + 1)) ^ (-(θ + 1)))
+      (nhds 0) (nhds (g ^ (t + 1) * V (t + 1) ^ (-(θ + 1)))) :=
+    (hterm (t + 1) le_rfl).const_mul (g ^ (t + 1))
+  have hsub := hfirst.sub (hsum.const_mul (1 - a))
+  simpa only [roundBracket] using hsub
+
+/-- **The exchange condition, use at the later date**: in a plan that no other plan beats, if
+something is used at date `t + 1`, then `B_t ≥ 0`: moving a little use from `t + 1` to `t` does
+not lower the loss. -/
+theorem roundExchange_nonneg {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+    (hV : RoundPlan K a R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {t : ℕ} (ht : t + 1 < K)
+    (huse : 0 < V (t + 1) - a * V (t + 2)) :
+    0 ≤ roundBracket a g θ t V := by
+  have hVpos : ∀ j ≤ t + 1, 0 < V j := fun j hj => hV.2.1 j (by omega)
+  have hnonneg2 : 0 ≤ a * V (t + 2) := by
+    rcases lt_or_eq_of_le (show t + 2 ≤ K by omega) with h | h
+    · exact mul_nonneg ha0.le (hV.2.1 _ h).le
+    · rw [h, hV.1, mul_zero]
+  have hev : ∀ᶠ δ : ℝ in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+      0 ≤ roundBracket a g θ t (shiftUse a t δ V) := by
+    have hIio : ∀ᶠ δ : ℝ in nhds (0 : ℝ), δ < V (t + 1) - a * V (t + 2) := Iio_mem_nhds huse
+    filter_upwards [self_mem_nhdsWithin, hIio.filter_mono nhdsWithin_le_nhds] with δ hδ0 hδn
+    have hδpos : 0 < δ := hδ0
+    have hδV : δ < V (t + 1) := by linarith
+    have hW : RoundPlan K a R (shiftUse a t δ V) :=
+      roundPlan_shiftUse_pos hV ha0 ha1 ht hδpos hδn
+    have hopt : roundLoss g θ K V ≤ roundLoss g θ K (shiftUse a t δ V) := hbest _ hW
+    have hle := roundLoss_shiftUse_le (K := K) (t := t) (a := a) (g := g) (θ := θ)
+      (δ := δ) (V := V) hθ ha0 ha1 hg0 ht hδpos hδV hVpos
+    have hθδ : 0 < θ * δ := mul_pos hθ hδpos
+    have : 0 ≤ θ * δ * roundBracket a g θ t (shiftUse a t δ V) := by linarith
+    exact nonneg_of_mul_nonneg_right this hθδ
+  have hlim := (tendsto_roundBracket_shiftUse (a := a) (g := g) (θ := θ) (t := t)
+    (V := V) hVpos).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+  exact ge_of_tendsto hlim hev
+
+/-- **The exchange condition, use at the earlier date**: in a plan that no other plan beats, if
+something is used at date `t`, then `B_t ≤ 0`: moving a little use from `t` to `t + 1` does not
+lower the loss either. -/
+theorem roundExchange_nonpos {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+    (hV : RoundPlan K a R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {t : ℕ} (ht : t + 1 < K)
+    (huse : 0 < V t - a * V (t + 1)) :
+    roundBracket a g θ t V ≤ 0 := by
+  have hVpos : ∀ j ≤ t + 1, 0 < V j := fun j hj => hV.2.1 j (by omega)
+  have hev : ∀ᶠ ε : ℝ in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+      roundBracket a g θ t (shiftUse a t (-ε) V) ≤ 0 := by
+    have hIio : ∀ᶠ ε : ℝ in nhds (0 : ℝ), ε < V t - a * V (t + 1) := Iio_mem_nhds huse
+    filter_upwards [self_mem_nhdsWithin, hIio.filter_mono nhdsWithin_le_nhds] with ε hε0 hεn
+    have hεpos : 0 < ε := hε0
+    have hW : RoundPlan K a R (shiftUse a t (-ε) V) :=
+      roundPlan_shiftUse_neg hV ha0 ha1 ht hεpos hεn
+    have hopt : roundLoss g θ K V ≤ roundLoss g θ K (shiftUse a t (-ε) V) := hbest _ hW
+    have hWpos : ∀ j ≤ t + 1, 0 < shiftUse a t (-ε) V j := fun j hj => hW.2.1 j (by omega)
+    have hle := roundLoss_shiftUse_neg_le (K := K) (t := t) (a := a) (g := g) (θ := θ)
+      (ε := ε) (V := V) hθ ha0 ha1 hg0 ht hεpos hVpos hWpos
+    have hθε : 0 < θ * ε := mul_pos hθ hεpos
+    have h2 : -θ * ε * roundBracket a g θ t (shiftUse a t (-ε) V) ≥ 0 := by linarith
+    have h3 : θ * ε * roundBracket a g θ t (shiftUse a t (-ε) V) ≤ 0 := by linarith
+    exact nonpos_of_mul_nonpos_right h3 hθε
+  have hlim := (tendsto_roundBracket_shiftUse (a := a) (g := g) (θ := θ) (t := t)
+    (V := V) hVpos)
+  have hneg : Tendsto (fun ε : ℝ => -ε) (nhds (0 : ℝ)) (nhds 0) := by
+    simpa using (continuous_neg.tendsto (0 : ℝ))
+  have hlim' := (hlim.comp hneg).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+  exact le_of_tendsto hlim' hev
+
+
+/-- **The ban at the first date**: in a best plan that uses nothing at date `0` (`V_0 = a V_1`)
+but something at date `1`, the factor condition of Theorem C in rounds holds:
+`1 ≤ a + g a^(θ+1)`, that is `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`. -/
+theorem roundBan_first {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+    (hV : RoundPlan K a R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hK : 2 ≤ K)
+    (hban : V 0 = a * V 1) (huse : 0 < V 1 - a * V 2) :
+    1 ≤ a + g * a ^ (θ + 1) := by
+  have hbr := roundExchange_nonneg hV hbest hθ ha0 ha1 hg0 (t := 0) (by omega) huse
+  have hV0 : 0 < V 0 := hV.2.1 0 (by omega)
+  have hV1 : 0 < V 1 := hV.2.1 1 (by omega)
+  rw [roundBracket] at hbr
+  simp only [Nat.zero_add, Finset.range_one, Finset.sum_singleton, Nat.sub_zero, pow_zero,
+    one_mul, pow_one] at hbr
+  rw [hban, Real.mul_rpow ha0.le hV1.le] at hbr
+  -- hbr : 0 ≤ g * V 1^(−q) − (1−a) * (a^(−q) * V 1^(−q))
+  have hpowpos : 0 < V 1 ^ (-(θ + 1)) := Real.rpow_pos_of_pos hV1 _
+  have hle : (1 - a) * a ^ (-(θ + 1)) ≤ g := by
+    have h1 : ((1 - a) * a ^ (-(θ + 1))) * V 1 ^ (-(θ + 1)) ≤ g * V 1 ^ (-(θ + 1)) := by
+      nlinarith [hbr]
+    exact le_of_mul_le_mul_right h1 hpowpos
+  have hapow : 0 < a ^ (θ + 1) := Real.rpow_pos_of_pos ha0 _
+  have h2 := mul_le_mul_of_nonneg_right hle hapow.le
+  have h3 : (1 - a) * a ^ (-(θ + 1)) * a ^ (θ + 1) = 1 - a := by
+    rw [mul_assoc, ← Real.rpow_add ha0, show -(θ + 1) + (θ + 1) = 0 by ring, Real.rpow_zero,
+      mul_one]
+  rw [h3] at h2
+  linarith
+
+/-- **The counts fall at the rate `k = g^(1/(θ+1))`**: in a best plan that uses something at the
+three dates `t − 1`, `t`, `t + 1`, the counts satisfy `V_(t+1) = k V_t`, that is
+`V_(t+1) = γ_r^(ζ/(ζ+η)) V_t`. -/
+theorem roundGeom_of_exchange {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+    (hV : RoundPlan K a R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {t : ℕ}
+    (ht1 : 1 ≤ t) (htK : t + 1 < K)
+    (huse_prev : 0 < V (t - 1) - a * V t)
+    (huse : 0 < V t - a * V (t + 1))
+    (huse_next : 0 < V (t + 1) - a * V (t + 2)) :
+    V (t + 1) = g ^ (1 / (θ + 1)) * V t := by
+  have htm1 : t - 1 + 1 = t := Nat.sub_add_cancel ht1
+  have huse_prev' : 0 < V (t - 1) - a * V (t - 1 + 1) := by rwa [htm1]
+  have huse' : 0 < V (t - 1 + 1) - a * V (t - 1 + 2) := by
+    rw [htm1, show t - 1 + 2 = t + 1 by omega]; exact huse
+  have hB : roundBracket a g θ t V = 0 :=
+    le_antisymm (roundExchange_nonpos hV hbest hθ ha0 ha1 hg0 htK huse)
+      (roundExchange_nonneg hV hbest hθ ha0 ha1 hg0 htK huse_next)
+  have hBprev : roundBracket a g θ (t - 1) V = 0 :=
+    le_antisymm
+      (roundExchange_nonpos hV hbest hθ ha0 ha1 hg0 (by omega) huse_prev')
+      (roundExchange_nonneg hV hbest hθ ha0 ha1 hg0 (by omega) huse')
+  -- the sum at `t` is `a` times the sum at `t − 1` plus the term `j = t`
+  set St : ℝ := ∑ j ∈ Finset.range (t + 1), g ^ j * a ^ (t - j) * V j ^ (-(θ + 1)) with hSt
+  set Sp : ℝ := ∑ j ∈ Finset.range t, g ^ j * a ^ (t - 1 - j) * V j ^ (-(θ + 1)) with hSp
+  have hdecomp : St = a * Sp + g ^ t * V t ^ (-(θ + 1)) := by
+    rw [hSt, Finset.sum_range_succ, hSp]
+    congr 1
+    · rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j hj => ?_
+      have hjt : j < t := Finset.mem_range.mp hj
+      rw [show t - j = (t - 1 - j) + 1 by omega, pow_succ']
+      ring
+    · simp
+  rw [roundBracket] at hB
+  rw [roundBracket] at hBprev
+  rw [htm1] at hBprev
+  rw [← hSt] at hB
+  rw [← hSp] at hBprev
+  have hEq : g ^ (t + 1) * V (t + 1) ^ (-(θ + 1)) = g ^ t * V t ^ (-(θ + 1)) := by
+    have h1 : (1 - a) * St = g ^ (t + 1) * V (t + 1) ^ (-(θ + 1)) := by linarith
+    have h2 : (1 - a) * Sp = g ^ t * V t ^ (-(θ + 1)) := by linarith
+    rw [h1.symm, hdecomp, mul_add]
+    have h3 : (1 - a) * (a * Sp) = a * ((1 - a) * Sp) := by ring
+    rw [h3, h2]
+    ring
+  -- divide by `g^t`
+  have hgk : 0 < g ^ t := pow_pos hg0 t
+  have h1 : g * V (t + 1) ^ (-(θ + 1)) = V t ^ (-(θ + 1)) := by
+    rw [pow_succ] at hEq
+    have h' : g ^ t * (g * V (t + 1) ^ (-(θ + 1))) = g ^ t * V t ^ (-(θ + 1)) := by
+      rw [← mul_assoc]; exact hEq
+    exact mul_left_cancel₀ hgk.ne' h'
+  have hEq2 : V (t + 1) ^ (-(θ + 1)) = g⁻¹ * V t ^ (-(θ + 1)) := by
+    have h2 := congrArg (fun z => g⁻¹ * z) h1
+    simpa [← mul_assoc, inv_mul_cancel₀ hg0.ne'] using h2
+  set k : ℝ := g ^ (1 / (θ + 1)) with hk
+  have hk0 : 0 < k := Real.rpow_pos_of_pos hg0 _
+  have hkpow : k ^ (-(θ + 1)) = g⁻¹ := by
+    rw [hk, ← Real.rpow_mul hg0.le]
+    have hExp : 1 / (θ + 1) * -(θ + 1) = -1 := by field_simp
+    rw [hExp, Real.rpow_neg_one]
+  have hVt : 0 < V t := hV.2.1 t (by omega)
+  have hVt1 : 0 < V (t + 1) := hV.2.1 (t + 1) (by omega)
+  have hmul : (k * V t) ^ (-(θ + 1)) = V (t + 1) ^ (-(θ + 1)) := by
+    rw [Real.mul_rpow hk0.le hVt.le, hkpow, hEq2]
+  exact ((Real.rpow_left_inj hVt1.le (mul_nonneg hk0.le hVt.le)
+    (by linarith : -(θ + 1) ≠ 0)).1 hmul.symm)
+
+end TwoRates
+
+end SafeAgents

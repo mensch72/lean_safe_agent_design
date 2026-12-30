@@ -5,7 +5,8 @@
 `Trial/Power/Axioms/TwoRatesWait.lean` (`V` and `V_L` of a wait, the difference of `V_L` as
 `g^K` times the `promiseSum`, and the two criteria for one promise: never pays if `a < g` and
 the later loss is above the bound, pays from some `K₀` on if `g ≤ a < 1`; Axiom B on the mere
-wait holds for `g ≤ a < 1` and fails for `a < g`). The axioms are not
+wait holds for `g ≤ a < 1` and fails for `a < g`), and Theorem C in rounds in
+`Trial/Power/Axioms/TwoRatesRounds.lean` (the exchange condition). The axioms are not
 yet stated on a model; waits of all laws are begun in `Trial/Power/Axioms/TwoRatesLaws.lean`
 (Jensen's inequality `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`; `a < g` for every law if
 `ω_r < ζ ω_H`; and a sure or two-point stay with `a ≥ g` if `ζ ω_H ≤ ω_r` or `ζ < 1`; so the
@@ -339,12 +340,19 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`, with the counterexamples
    `not_disc_rpow_lt_disc_sure` and `exists_twoPoint_not_lt`.
 3. **[Lean, in part]** Theorem C in rounds: exchange a little use between two neighbouring dates.
-   The condition for a use at the first date follows in the same way. In Lean are the arithmetic
-   thresholds of Axiom C(β) and of Section 7 (`bits_held_iff`, `range_nonempty_iff`,
-   `bits_held_margin`, `bits_held_margin_doubling`, `theoremC_T0_pos`, `bits_held_pos` in
-   `TwoRates.lean`) and the share of the count under constant use (`rounds_share`,
-   `rounds_share_gamma`: `(1 − k)/(1 − γ_h^ζ k)` with `k = γ_r^(ζ/(ζ+η))`); the exchange argument
-   itself is not in Lean.
+   In Lean are the arithmetic thresholds of Axiom C(β) and of Section 7 (`bits_held_iff`,
+   `range_nonempty_iff`, `bits_held_margin`, `bits_held_margin_doubling`, `theoremC_T0_pos`,
+   `bits_held_pos` in `TwoRates.lean`) and the share of the count under constant use
+   (`rounds_share`, `rounds_share_gamma`: `(1 − k)/(1 − γ_h^ζ k)` with `k = γ_r^(ζ/(ζ+η))`).
+   The exchange argument on a finite stock is in `TwoRatesRounds.lean`: `roundLoss` and
+   `RoundPlan`, the shift `shiftUse` between neighbouring dates (`roundPlan_shiftUse_pos`,
+   `roundPlan_shiftUse_neg`), the exchange bracket `roundBracket` and the change of the loss under
+   a shift (`roundLoss_shiftUse_le`, `roundLoss_shiftUse_neg_le`); in a plan that no other plan
+   beats, `B_t ≥ 0` if something is used at date `t + 1` and `B_t ≤ 0` if something is used at
+   `t` (`roundExchange_nonneg`, `roundExchange_nonpos`). So nothing is used at the first date only
+   if `a + g a^(θ+1) ≥ 1` (`roundBan_first`), and where something is used at three successive
+   dates the counts fall by the factor `k = g^(1/(θ+1))` (`roundGeom_of_exchange`). That an
+   optimal plan exists, and the share as a limit, are not in Lean.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). Goals that are states are not treated separately.
