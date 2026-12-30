@@ -205,7 +205,11 @@ saddle-node instance;
 `tendsto_leastTotal_atTop_of_half_pos`, `least_antitone_floor`, `least_mono_kappa`,
 `continuousWithinAt_leastTotal_left`; `SwitchOwnDynamics.lean`: `iterHalf_tendsto`,
 `iterOne_tendsto`, `iterFrom_tendsto_of_le`, `iterFrom_tendsto_of_ge`; `ParHomotopy.lean`:
-`law_eq_boltz`, `law_odds`, `weight_monotone`, `weight_strictMonoOn`;
+`law_eq_boltz`, `law_odds`, `weight_monotone`, `weight_strictMonoOn`; `ParMonotonicity.lean`:
+`net_sub_of_after_eq`, `law_monotone_of_after_eq_of_assist_max`,
+`law_strictMonoOn_of_after_eq_of_assist_max`, `counter_law_not_monotone`; `RoundChoiceLimits.lean`:
+`roundChoice_law_use_of_low`, `roundChoice_law_use_tendsto_atBot`,
+`roundChoice_law_use_tendsto_atTop`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

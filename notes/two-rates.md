@@ -879,6 +879,26 @@ net scores (`law_eq_boltz`), with `law_eq_one_div`, odds `exp (net a − net b)`
 and the assistance weight `P.weight` is nondecreasing in the reference for positive band and
 strictly increasing on `[crit, crit + band]` (`weight_monotone`, `weight_strictMonoOn`).
 
+**The constrained family `Par`: monotonicity in the reference and two-round limits** [Lean].
+`ParMonotonicity.lean` (namespace `SafeAgents.Constrained.ParMonotonicity`): on a finite nodup
+menu with equal continuation powers the shortfall and power terms cancel in a net-score
+difference (`net_sub_of_after_eq`), the odds are nondecreasing in `r` when the numerator action
+has at least as much assistance (`law_odds_monotone_of_after_eq`), so a maximal-assistance
+action has nondecreasing probability in `r` (`law_monotone_of_after_eq_of_assist_max`), strictly
+increasing on `[crit, crit + band]` if some action has strictly less assistance
+(`law_strictMonoOn_of_after_eq_of_assist_max`); a two-action probability is a sigmoid of its net
+difference (`law_pair_sigmoid`). Monotonicity in `r` is false in general: the checked
+`counterPar` (`counterPar_ok`) with `counterChoice` has net advantage `49/50` at `r = 2` and
+`97/100` at `r = 3` (`counter_net_sub_two`, `counter_net_sub_three`), so
+`counter_law_decreases`, `counter_law_not_monotone`. `RoundChoiceLimits.lean` (namespace
+`SafeAgents.TwoRates.RoundChoiceLimits`): for the two-round stock choice with `P.Ok`, the use
+probability is `1/(1 + exp (net hold − net use))` (`roundChoice_law_use_eq_one_div`); for
+`r ≤ crit` and `r` at most both powers it equals the pure-long-term-power law
+`exp(β_P ℓ_U)/(exp(β_P ℓ_H) + exp(β_P ℓ_U))` (`roundChoice_law_use_of_low`), which is its limit
+as `r → −∞` (`roundChoice_law_use_tendsto_atBot`); as `r → +∞` it tends to the pure-assistance
+Boltzmann probability `exp(β_A q_U)/(exp(β_A q_H) + exp(β_A q_U))`
+(`roundChoice_law_use_tendsto_atTop`, via `roundChoice_net_sub`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
