@@ -1,6 +1,7 @@
 import Trial.Power.Axioms.TwoRatesBanPlan
 import SafeAgents.Rules.ConstrainedFacts
 import SafeAgents.Rules.Proposal
+import SafeAgents.Rules.ProposalRefs
 
 /-!
 # Two rates: what the candidate rules do on the stock
@@ -17,7 +18,9 @@ the project's candidate rules do on the same stock.
   action is certain either. **`obey_odds`**: the ratio of the probabilities of two actions is
   `exp` of the difference of their scores. **`obey_power_pref`**: when all the other parts of the
   score agree and the strength of the restraint of power is not negative, the rule never gives the
-  action with the lower long-term power the higher probability.
+  action with the lower long-term power the higher probability. **`refOf_softMax_le`**: the
+  soft-maximum reference `Proposal.refOf L (softMax β · ·)` is at least the long-term power after
+  every action, so the shortfall in the score is active.
 * **`roundL`**: the long-term power of a plan in bits, `L = −logb 2 (roundLoss g θ K V)`. It is
   antitone in the loss (`roundL_le_iff`), so a least-loss plan maximises `L`: **`exists_roundL_max`** (every `K`-round
   stock), **`roundCandV_roundL`** (no ban) and **`roundBanV2_roundL`** (ban in two rounds).
@@ -174,6 +177,20 @@ theorem obey_power_pref {D : Proposal n St Ar Ah Γ Θ}
     rw [obey_odds hp hs ha ha']
     exact Real.one_le_exp (sub_nonneg.2 hscore)
   exact (one_le_div hb).mp hge
+
+/-- **The soft-maximum reference is at least the long-term power after every action**: for the
+reference `Proposal.refOf L (softMax β · ·)` with `β > 0`, each `D.after (L.val …) s a` of a menu
+action is at most `ref π s` (`le_softMax`), so the shortfall in the score of an action is active
+and the score reads `D.after (L.val …) s a` linearly. -/
+theorem refOf_softMax_le {D : Proposal n St Ar Ah Γ Θ} [DecidableEq St] {L : RoundLPObject ℝ}
+    {β : ℝ} (hβ : 0 < β) {π : St → FinDist ℝ Ar} {s : St} {a : Ar}
+    (ha : a ∈ D.model.robotMenu s) :
+    D.after (L.val D.model π D.who) s a ≤
+      D.refOf L (fun c => softMax β c.menu c.after) π s := by
+  unfold Proposal.refOf
+  have h := le_softMax (β := β) hβ
+    (fun b => (roundPoint D.model L D.who π (fun _ => 0) 0 s).after b) ha
+  exact h
 
 end SafeAgents.Constrained
 

@@ -76,13 +76,14 @@ What the candidate rules themselves do on the stock is in
 menu action a positive probability and so never bans; `obey_odds`, `obey_lt_one`,
 `obey_power_pref`: with the other parts of the score equal the rule never prefers the lower
 long-term power; `roundL` = `−logb 2 (roundLoss)`, the long-term power of a plan in bits,
-`roundL_le_iff`, `roundCandV_roundL`, `roundBanV2_roundL`; `roundTailL`,
+`roundL_le_iff`, `exists_roundL_max`, `roundCandV_roundL`, `roundBanV2_roundL`; `roundTailL`,
 `roundTailL_shiftUse_lt`: shifting use to date 0 lowers the power from date 1 on; the two-round
 choice point `twoRoundChoice` with `twoRoundChoice_net_sub`, `twoRoundChoice_odds`,
 `twoRoundChoice_ban_le`, `twoRoundChoice_use_le`),
 `Trial/Power/Axioms/TwoRatesChoice.lean` (`roundTwoV a R x`: a two-round plan using `x` at date 0,
 feasible, closed-form loss `roundLoss_roundTwoV`; `roundChoice`, `roundSoftPolicy`,
 `roundChoice_law_use_expanded`, the strictly mixed probabilities, `roundCandV_two_eq_roundTwoV`,
+`roundChoice_net_sub` (the exchange rate between assistance and long-term power),
 `roundSoftPolicy_odds` at the soft-maximum reference, `roundSoftPolicy_ban_le`,
 `roundSoftPolicy_noBan_le`; worked numbers `workedPar`, `worked_ban_contrast`,
 `worked_noBan_contrast`) and `Trial/Power/Axioms/TwoRatesMetric.lean`
