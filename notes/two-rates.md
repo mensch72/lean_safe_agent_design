@@ -325,16 +325,20 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    `waitHier_metricVL_sub_le`, `waitHier_metricVL_sub_ge`, `waitHier_asset_value_tendsto_zero`;
    the level `L`: `waitHier_metricL_lt_of_metricVL_lt`). Axiom B on the metric for `g ≤ a < 1` is
    `waitHier_axiomB_bound`: a release of `ε R^K` after `K` stays lowers `V_L` at the start by at
-   most what a release at once lowers it. The converse case `a < g` and the statement that a
-   release after `K` stays is worth `R^K w(K)` times one at once are only in the sums.
+   most what a release at once lowers it (`waitHier_axiomB_strict`: strictly worse for large `K`
+   when `ε > 0`). The converse case `a < g` and the statement that a release after `K` stays is
+   worth `R^K w(K)` times one at once are only in the sums.
 2. **[Lean, the factor condition]** Stays of all laws (`TwoRatesLaws.lean`): Jensen's inequality
    `disc_rpow_le`, and `disc_rpow_lt_disc_all_iff`: `(disc ω_H d)^ζ < disc ω_r d` for every stay
    that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`, with the counterexamples
    `not_disc_rpow_lt_disc_sure` and `exists_twoPoint_not_lt`.
-3. **[Lean, the numbers only]** Theorem C in rounds: exchange a little use between two neighbouring
-   dates. The condition for a use at the first date follows in the same way. Not in Lean; the
-   arithmetic thresholds of Axiom C(β) and of Section 7 are: `bits_held_iff`, `range_nonempty_iff`,
-   `bits_held_margin`, `bits_held_margin_doubling` in `TwoRates.lean`.
+3. **[Lean, in part]** Theorem C in rounds: exchange a little use between two neighbouring dates.
+   The condition for a use at the first date follows in the same way. In Lean are the arithmetic
+   thresholds of Axiom C(β) and of Section 7 (`bits_held_iff`, `range_nonempty_iff`,
+   `bits_held_margin`, `bits_held_margin_doubling`, `theoremC_T0_pos`, `bits_held_pos` in
+   `TwoRates.lean`) and the share of the count under constant use (`rounds_share`,
+   `rounds_share_gamma`: `(1 − k)/(1 − γ_h^ζ k)` with `k = γ_r^(ζ/(ζ+η))`); the exchange argument
+   itself is not in Lean.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). Goals that are states are not treated separately.
