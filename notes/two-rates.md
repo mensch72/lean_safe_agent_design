@@ -535,12 +535,26 @@ about 0.537, and one within `10⁻³²` of 1). For smaller `β` it finds one fix
 between `1/2` and the soft-maximum value: with `γh = 1/2, ζ = 1, γr = 1/2, θ = 1` it is `0.565`
 for `β = 1` (soft-maximum value `0.671`) and `0.860` for `β = 5` (`0.972`).
 
+When there is no robot discounting (`γr = 0`) the equation is solved in closed form
+(`Trial/Power/Axioms/TwoRatesStockOwnNoDiscount.lean`): the two full-trajectory losses coincide
+(`stockOwnLoss_zero_discount`), the own reference is `ℓ_hold` (`stockOwnRef_zero_discount`,
+`stockUseAfter_zero`), so the map is constant in `x` and equal to `1/(1 + exp(−β ℓ_hold))`
+(`stockOwnNext_zero_discount`, `stockLogistic`), the fixed point is unique
+(`stockOwnFixedPoint_zero_discount_unique`) and explicit; compared with the soft-maximum value
+`1/(1 + exp(−ℓ_hold))` it lies below for `β < 1` and above for `β > 1`
+(`stockOwnFixedPoint_zero_discount_lt_soft`, `soft_lt_stockOwnFixedPoint_zero_discount`), the
+two rules give the same hold probability at `β = 1`
+(`stock_obeys_own_hold_eq_soft_zero_discount`), so neither rule dominates the other globally
+(`own_soft_ordering_depends_on_beta`), and the fixed point tends to `1` as `β → ∞`
+(`stockOwnNext_zero_discount_tendsto_one`). The own reference itself is strictly below the
+soft-maximum reference for the same policy (`stock_refOwn_lt_softMax_zero_discount`).
+
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;
 `roundChoice` is the one-state family at the soft-maximum reference, with `present` a dummy. The
-own-reference equation is explicit (`stockOwnFixedPoint`) but its solution is not given in closed
-form, and the policy for general `K` is not computed.
+own-reference equation is explicit (`stockOwnFixedPoint`); its solution is in closed form only
+when `γr = 0` and is otherwise not known, and the policy for general `K` is not computed.
 
 ## References
 

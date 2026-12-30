@@ -110,6 +110,15 @@ point at `s0` is the scalar equation `x = stockOwnNext γh ζ γr η β x`, whos
 `stockOwnFixedPoint_ge_half`, `stockHoldAfter_gt_stockUseAfter`, `exists_stockOwnFixedPoint`,
 `stockOwnFixedPoint_le`, `stockOwnFixedPoint_range`, `stockOwnFixedPoint_half`,
 `stockOwnFixedPoint_soft`; numbers in `tools/rates/rule_own_stock.py`);
+`TwoRatesStockOwnNoDiscount.lean` solves the no-discount case `γr = 0` in closed form
+(`stockOwnNext_zero_discount`: the map is constant in `x` and equal to
+`stockLogistic (β * stockHoldAfter …)`, `stockOwnFixedPoint_zero_discount_unique`,
+below the soft-maximum value for `β < 1` and above for `β > 1`
+(`stockOwnFixedPoint_zero_discount_lt_soft`, `soft_lt_stockOwnFixedPoint_zero_discount`), equal
+at `β = 1` (`stock_obeys_own_hold_eq_soft_zero_discount`), so no global order
+(`own_soft_ordering_depends_on_beta`), tending to `1` as `β → ∞`
+(`stockOwnNext_zero_discount_tendsto_one`), and the own reference is strictly below the
+soft-maximum reference (`stock_refOwn_lt_softMax_zero_discount`));
 `TwoRatesStockOwnConstants.lean`:
 closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
 and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation
