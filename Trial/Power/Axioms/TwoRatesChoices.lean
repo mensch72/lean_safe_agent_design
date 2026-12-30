@@ -16,6 +16,8 @@ grows without bound, and the loss sum is bounded exactly when `(m a)^θ g > 1`.
   sum of the loss when `A = m a > 1` lie between the two multiples of `geomTail (A^(−θ)/g) K`.
 * **`promiseSum_waitCount_bounded_iff`**: when `A = m a > 1`, the loss sum is bounded exactly if
   `(m a)^θ g > 1`.
+* **`promiseSum_linear_iff`**: the weaker demand A′ of Section 3, that the loss sum grows at most
+  linearly in `K` (bounded by `C (K + 1)`), holds exactly if `a ≤ g`.
 -/
 
 namespace SafeAgents
@@ -359,6 +361,111 @@ theorem promiseSum_waitCount_bounded_iff {κ g θ A Vx0 Vy0 : ℝ}
         ≤ κ * (1 - g) * θ * Vx0 ^ (-(θ + 1)) * (Vy0 - Vx0) * geomTail r K := hb'
       _ ≤ κ * (1 - g) * θ * Vx0 ^ (-(θ + 1)) * (Vy0 - Vx0) * (r / (1 - r)) :=
             mul_le_mul_of_nonneg_left (geomTail_le_of_lt_one hrpos.le hr1 K) hfac
+
+
+/-- for `r ≥ 1` and `K ≥ 1` the geometric tail is at least `r^K`. -/
+theorem pow_le_geomTail {r : ℝ} (hr : 1 ≤ r) {K : ℕ} (hK : 1 ≤ K) :
+    r ^ K ≤ geomTail r K := by
+  have hr0 : 0 ≤ r := zero_le_one.trans hr
+  have hmem : K - 1 ∈ Finset.range K := by
+    rw [Finset.mem_range]; omega
+  have h := Finset.single_le_sum (f := fun j : ℕ => r ^ (j + 1))
+    (fun j _ => pow_nonneg hr0 (j + 1)) hmem
+  simpa [geomTail, Nat.sub_add_cancel hK] using h
+
+/-- **The weaker demand A′ of Section 3: the loss sum grows at most linearly** — bounded by
+`C (K + 1)` for all `K` — exactly if `a ≤ g`. -/
+theorem promiseSum_linear_iff {κ g θ M Δ a : ℝ} (hκ : 0 < κ) (hg0 : 0 < g) (hg1 : g < 1)
+    (hθ : 0 < θ) (hM : 1 ≤ M) (hΔ : 0 < Δ) (ha : 0 < a) {Vx Vy : ℕ → ℝ}
+    (hx1 : ∀ j, 1 ≤ j → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → Vy j - Vx j = a ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → Vy j ≤ M) :
+    (∃ C : ℝ, ∀ K : ℕ, promiseSum κ g θ Vx Vy K ≤ C * (K + 1)) ↔ a ≤ g := by
+  constructor
+  · intro ⟨C, hC⟩
+    by_contra hle
+    have hga : g < a := lt_of_not_ge hle
+    have hr1 : 1 < a / g := (one_lt_div hg0).2 hga
+    have hr0 : 0 < a / g := div_pos ha hg0
+    have hclo : 0 < κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ := by
+      have h1 : 0 < 1 - g := by linarith
+      have h2 : 0 < M ^ (-(θ + 1)) := Real.rpow_pos_of_pos (by linarith) _
+      positivity
+    have hkey : ∀ K : ℕ, 1 ≤ K →
+        κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ * (a / g) ^ K ≤
+          promiseSum κ g θ Vx Vy K := by
+      intro K hK
+      have hb := (promiseSum_bounds hκ.le hg0 hg1 hθ hΔ.le ha.le
+        (fun j hj _ => hx1 j hj) (fun j hj _ => hsub j hj) (fun j hj _ => hyM j hj)
+        (K := K)).1
+      have hg := pow_le_geomTail hr1.le hK
+      calc κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ * (a / g) ^ K
+          ≤ κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ * geomTail (a / g) K :=
+            mul_le_mul_of_nonneg_left hg hclo.le
+        _ ≤ promiseSum κ g θ Vx Vy K := by
+              simpa [mul_assoc] using hb
+    have htend : Tendsto (fun K : ℕ => (2 * C) * ((K : ℝ) / (a / g) ^ K)) atTop (nhds 0) := by
+      have h := tendsto_pow_const_div_const_pow_of_one_lt 1 hr1
+      have h2 : Tendsto (fun K : ℕ => (2 * C) * ((K : ℝ) ^ 1 / (a / g) ^ K)) atTop
+          (nhds ((2 * C) * 0)) := h.const_mul (2 * C)
+      simpa using h2
+    have hev : ∀ᶠ K : ℕ in atTop, (2 * C) * ((K : ℝ) / (a / g) ^ K) <
+        κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ :=
+      htend.eventually (Iio_mem_nhds hclo)
+    rw [Filter.eventually_atTop] at hev
+    obtain ⟨K0, hK0⟩ := hev
+    set K := max K0 1 with hKdef
+    have hK1 : 1 ≤ K := le_max_right _ _
+    have hK0' : K0 ≤ K := le_max_left _ _
+    have hbound := hC K
+    have hlow := hkey K hK1
+    have hpos : 0 < (a / g) ^ K := pow_pos hr0 K
+    have hstep : κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ ≤
+        C * (K + 1) / (a / g) ^ K := by
+      rw [le_div_iff₀ hpos]
+      linarith
+    have hC' : 0 ≤ C := by
+      by_contra hneg
+      push Not at hneg
+      have h1 : C * ((K : ℝ) + 1) < 0 := by
+        have hKpos : (0 : ℝ) < (K : ℝ) + 1 := by positivity
+        nlinarith
+      have h2 : 0 < κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ * (a / g) ^ K := mul_pos hclo hpos
+      linarith
+    have h2K : C * ((K : ℝ) + 1) / (a / g) ^ K ≤ (2 * C) * ((K : ℝ) / (a / g) ^ K) := by
+      have hKle : (K : ℝ) + 1 ≤ 2 * (K : ℝ) := by
+        have : (1 : ℝ) ≤ K := by exact_mod_cast hK1
+        linarith
+      have h1 : C * ((K : ℝ) + 1) ≤ C * (2 * (K : ℝ)) :=
+        mul_le_mul_of_nonneg_left hKle hC'
+      calc C * ((K : ℝ) + 1) / (a / g) ^ K
+          ≤ (C * (2 * (K : ℝ))) / (a / g) ^ K := div_le_div_of_nonneg_right h1 hpos.le
+        _ = (2 * C) * ((K : ℝ) / (a / g) ^ K) := by ring
+    have hlt := hK0 K hK0'
+    linarith
+  · intro hle
+    rcases lt_or_eq_of_le hle with hlt | heq
+    · refine ⟨κ * (1 - g) * θ * Δ * (a / (g - a)), fun K => ?_⟩
+      have h1 := promiseSum_le_of_lt hκ.le ha hlt hg1 hθ hΔ.le
+        (fun j hj _ => hx1 j hj) (fun j hj _ => hsub j hj) (fun j hj _ => hyM j hj) (K := K)
+      have h2 : (1 : ℝ) ≤ (K : ℝ) + 1 := by linarith [Nat.cast_nonneg (α := ℝ) K]
+      have hc : 0 ≤ κ * (1 - g) * θ * Δ * (a / (g - a)) := by
+        have hpos : 0 < g - a := by linarith
+        have h1 : 0 < 1 - g := by linarith
+        positivity
+      calc promiseSum κ g θ Vx Vy K
+          ≤ κ * (1 - g) * θ * Δ * (a / (g - a)) := h1
+        _ ≤ κ * (1 - g) * θ * Δ * (a / (g - a)) * ((K : ℝ) + 1) := by
+              nlinarith
+    · subst a
+      refine ⟨κ * (1 - g) * θ * Δ, fun K => ?_⟩
+      have hb := (promiseSum_at_eq_bounds hκ.le hg0 hg1 hθ hΔ.le
+        (fun j hj _ => hx1 j hj) (fun j hj _ => hsub j hj) (fun j hj _ => hyM j hj) (K := K)).2
+      have hK : (0 : ℝ) ≤ (K : ℝ) := Nat.cast_nonneg K
+      have hc : 0 ≤ κ * (1 - g) * θ * Δ := by
+        have h1 : 0 < 1 - g := by linarith
+        positivity
+      nlinarith
 
 end TwoRates
 
