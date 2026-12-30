@@ -280,4 +280,62 @@ theorem stockOwnFixedPoint_unique_iff (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr
         _ = stockOwnLeast γh ζ γr η β := heq.symm
         _ ≤ x := stockOwnLeast_le_of_fixedPoint hγh hθ hγr hβ hx
 
+
+/-! ## Comparative statics in the strength `β` -/
+
+/-- The iteration from `1/2` is monotone in the strength `β ≥ 0`. -/
+theorem stockOwnIterHalf_mono_beta (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β₁ β₂ : ℝ} (hβ₁ : 0 ≤ β₁) (hβ : β₁ ≤ β₂) (n : ℕ) :
+    stockOwnIterHalf γh ζ γr η β₁ n ≤ stockOwnIterHalf γh ζ γr η β₂ n := by
+  have hβ₂ : 0 ≤ β₂ := le_trans hβ₁ hβ
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [stockOwnIterHalf_succ, stockOwnIterHalf_succ]
+      calc stockOwnNext γh ζ γr η β₁ (stockOwnIterHalf γh ζ γr η β₁ n)
+          ≤ stockOwnNext γh ζ γr η β₂ (stockOwnIterHalf γh ζ γr η β₁ n) :=
+            stockOwnNext_monotone_beta_stock hγh hθ hγr _ hβ
+        _ ≤ stockOwnNext γh ζ γr η β₂ (stockOwnIterHalf γh ζ γr η β₂ n) := by
+            apply stockOwnNext_monotoneOn_unit hγh hθ hγr hβ₂
+            · exact ⟨by linarith [(stockOwnIterHalf_mem hγh hθ hγr hβ₁ n).1],
+                (stockOwnIterHalf_mem hγh hθ hγr hβ₁ n).2.le⟩
+            · exact ⟨by linarith [(stockOwnIterHalf_mem hγh hθ hγr hβ₂ n).1],
+                (stockOwnIterHalf_mem hγh hθ hγr hβ₂ n).2.le⟩
+            · exact ih
+
+/-- The iteration from `1` is monotone in the strength `β ≥ 0`. -/
+theorem stockOwnIterOne_mono_beta (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β₁ β₂ : ℝ} (hβ₁ : 0 ≤ β₁) (hβ : β₁ ≤ β₂) (n : ℕ) :
+    stockOwnIterOne γh ζ γr η β₁ n ≤ stockOwnIterOne γh ζ γr η β₂ n := by
+  have hβ₂ : 0 ≤ β₂ := le_trans hβ₁ hβ
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [stockOwnIterOne_succ, stockOwnIterOne_succ]
+      calc stockOwnNext γh ζ γr η β₁ (stockOwnIterOne γh ζ γr η β₁ n)
+          ≤ stockOwnNext γh ζ γr η β₂ (stockOwnIterOne γh ζ γr η β₁ n) :=
+            stockOwnNext_monotone_beta_stock hγh hθ hγr _ hβ
+        _ ≤ stockOwnNext γh ζ γr η β₂ (stockOwnIterOne γh ζ γr η β₂ n) := by
+            apply stockOwnNext_monotoneOn_unit hγh hθ hγr hβ₂
+            · exact ⟨by linarith [(stockOwnIterOne_mem hγh hθ hγr hβ₁ n).1],
+                (stockOwnIterOne_mem hγh hθ hγr hβ₁ n).2⟩
+            · exact ⟨by linarith [(stockOwnIterOne_mem hγh hθ hγr hβ₂ n).1],
+                (stockOwnIterOne_mem hγh hθ hγr hβ₂ n).2⟩
+            · exact ih
+
+/-- **The least own-reference fixed point is nondecreasing in the strength.** -/
+theorem stockOwnLeast_mono_beta (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β₁ β₂ : ℝ} (hβ₁ : 0 ≤ β₁) (hβ : β₁ ≤ β₂) :
+    stockOwnLeast γh ζ γr η β₁ ≤ stockOwnLeast γh ζ γr η β₂ :=
+  ciSup_le (fun n => le_trans (stockOwnIterHalf_mono_beta hγh hθ hγr hβ₁ hβ n)
+    (le_ciSup (stockOwnIterHalf_bddAbove hγh hθ hγr (le_trans hβ₁ hβ)) n))
+
+/-- **The greatest own-reference fixed point is nondecreasing in the strength.** -/
+theorem stockOwnGreatest_mono_beta (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β₁ β₂ : ℝ} (hβ₁ : 0 ≤ β₁) (hβ : β₁ ≤ β₂) :
+    stockOwnGreatest γh ζ γr η β₁ ≤ stockOwnGreatest γh ζ γr η β₂ :=
+  le_ciInf (fun n => le_trans
+    (ciInf_le (stockOwnIterOne_bddBelow hγh hθ hγr hβ₁) n)
+    (stockOwnIterOne_mono_beta hγh hθ hγr hβ₁ hβ n))
+
 end SafeAgents.StockChain.OwnFixedPoint.Order
