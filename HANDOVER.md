@@ -47,7 +47,10 @@ non-zero laws holds exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`). Choices during 
 with `A = m a > 1` the loss sum is bounded exactly if `A^θ g > 1`
 (`promiseSum_waitCount_bounded_iff`), and the weaker demand A′
 (`promiseSum_linear_iff`, also in terms of the rates: `promiseSum_linear_exp_iff`), and A′ and B
-hold together exactly at `a = g`, i.e. `ζ ω_H = ω_r` (`waitAprime_and_waitB_exp_iff`). The account of Section 9 is in
+hold together exactly at `a = g`, i.e. `ζ ω_H = ω_r` (`waitAprime_and_waitB_exp_iff`). The wait
+with `m` choices at every stay is in `Trial/Power/Axioms/TwoRatesChoiceWait.lean`: goals as
+courses of events give `waitCount (m a)` (`choiceWaitHier_count`), goals as states give
+`waitCount a` (`stateWaitHier_count`). The account of Section 9 is in
 `Trial/Power/Axioms/TwoRatesAccount.lean`: on a mere wait it is bounded exactly if `a < g`
 (`account_bounded_iff`). Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
 exchange bracket under shifting use between neighbouring dates (`roundExchange_nonneg`,
