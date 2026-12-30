@@ -357,7 +357,9 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    `V_1 = (g/(1 − a))^(1/(θ+1)) V_0` (`roundFirstRatio`). The ban and the geometric counts are
    also in the discount factors of the note (`roundBan_first_gamma`,
    `roundGeom_of_exchange_gamma`: `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`, `V_(t+1) = γ_r^(ζ/(ζ+η)) V_t`).
-   That an optimal plan exists, and the share as a limit, are not in Lean.
+   The share factor `((1 − a k) geomSum k M + k^M)⁻¹` tends to `(1 − k)/(1 − a k)`
+   (`roundShare_tendsto`). That an optimal plan exists, and a sequence of best plans whose share
+   tends to this, are not in Lean.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). Goals that are states are not treated separately.

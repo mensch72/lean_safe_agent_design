@@ -14,7 +14,8 @@ their hitting times `0`, `1`, `2`. Their capabilities are `1`, `γ`, `γ^2` on b
 capabilities (`chain_n2Count_eq_capabilitySum`), and the two powers agree:
 `RevealingGoals.indPower ζ (chainGame.capability chainSat γ) = paperIP γ ζ`
 (`chain_indPower_eq_paperIP`), with the numeric case `γ = 1/2`, `ζ = 2` giving `log₂ (21/16)`
-(`chain_comparison_half_two`).
+(`chain_comparison_half_two`); `chain_paperIP_eq_logb_n2Count` says that `paperIP` is `log₂` of
+the path count.
 -/
 
 open Finset
@@ -272,6 +273,13 @@ theorem chain_paperIP_value (γ ζ : ℝ) :
   rw [chain_paperC γ 0, chain_paperC γ 1, chain_paperC γ 2]
   norm_num [Fin.val_zero, Fin.val_one, Fin.val_two]
   ring_nf
+
+/-- **`paperIP` is the logarithm of the path count on the chain**: `paperIP γ ζ` is
+`log₂` of `n2Count γ ζ`. -/
+theorem chain_paperIP_eq_logb_n2Count (γ ζ : ℝ) (hγ : 0 ≤ γ) :
+    (paperIP γ ζ).val chainModel (unitPolicy (K := ℝ)) 0 0 =
+      Real.logb 2 ((n2Count γ ζ).val chainModel (unitPolicy (K := ℝ)) 0 0) := by
+  rw [chain_paperIP_value, chain_n2Count γ ζ hγ]
 
 /-- **A comparison of the two counts on one play**: on the deterministic chain `0 → 1 → 2` the
 `RevealingGoals` power `indPower ζ (chainGame.capability chainSat γ)` equals the published note's

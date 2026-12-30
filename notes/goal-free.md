@@ -1331,8 +1331,9 @@ strictly increasing function of the measure, and the fifth one also with the uni
   `1 + γ^ζ + (γ^2)^ζ` (`chain_n2Count`), the three singleton goals have capabilities
   `1`, `γ`, `γ^2` on both sides (`chainGame_capability`, `chain_paperC`), and `n2Count γ ζ` is
   the sum of the `ζ`-th powers of the capabilities (`chain_n2Count_eq_capabilitySum`); the two
-  individual powers agree (`chain_indPower_eq_paperIP`). A comparison on general plays is open, as
-  is a comparison with `HumanModel.trajCount`.
+  individual powers agree (`chain_indPower_eq_paperIP`), and `paperIP` is `log₂` of the path count
+  (`chain_paperIP_eq_logb_n2Count`). A comparison on general plays is open, as is a comparison
+  with `HumanModel.trajCount`.
 * Any number of outcomes (Section 15): the axioms on groups and on long-term power there, where the
   power of a person may be `∞`; the axioms for several rounds with infinitely many waypoints (the
   metric itself, as a limit on ever finer grids, is in `notes/weighted-metric.md`, Section 7.5);

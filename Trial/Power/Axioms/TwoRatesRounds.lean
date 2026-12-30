@@ -29,7 +29,8 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
   date, if something is used there and at date `1`, `V_1 = (g/(1 − a))^(1/(θ + 1)) V_0`.
 * **`roundGeom_tail`**: if a best plan uses something at every date `s, …, K − 1`, then
   `V_j = k^(j − (s + 1)) V_(s + 1)` for `s + 1 ≤ j < K`, and **`roundStock_tail_geom`** gives the
-  use from date `s + 1` on.
+  use from date `s + 1` on. **`roundShare_tendsto`**: the factor `((1 − a k) geomSum k M + k^M)⁻¹`
+  tends to the share `(1 − k)/(1 − a k)` as `M → ∞`.
 * **`roundBan_first_gamma`**, **`roundGeom_of_exchange_gamma`**: the ban and the geometric counts
   in the discount factors of the note, `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1` and
   `V_(t+1) = γ_r^(ζ/(ζ + η)) V_t` (with `gammaH_pow_exponent`, `gammaR_pow_exponent`).
@@ -945,6 +946,34 @@ theorem roundFirstRatio {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
     rw [Real.mul_rpow hc0.le hV0.le, hcpow, hEq2]
   exact ((Real.rpow_left_inj hV1.le (mul_nonneg hc0.le hV0.le)
     (by linarith : -(θ + 1) ≠ 0)).1 hmul.symm)
+
+
+/-- **The share of Theorem C in rounds as a limit**: for `0 ≤ k < 1` and `a k < 1`, the factor
+`((1 − a k) geomSum k M + k^M)⁻¹` tends to `(1 − k)/(1 − a k)`. By `roundStock_tail_geom` this
+factor is the share of what is left that the count `V_(s+1)` is, when something is used at every
+date from `s` on and the horizon is `K = s + 1 + M`. -/
+theorem roundShare_tendsto {a k : ℝ} (hak1 : a * k < 1)
+    (hk0 : 0 ≤ k) (hk1 : k < 1) :
+    Tendsto (fun M : ℕ => ((1 - a * k) * geomSum k M + k ^ M)⁻¹) atTop
+      (nhds ((1 - k) / (1 - a * k))) := by
+  have h1 : Tendsto (fun M : ℕ => geomSum k M) atTop (nhds (1 / (1 - k))) :=
+    geomSum_tendsto_inv hk0 hk1
+  have h2 : Tendsto (fun M : ℕ => k ^ M) atTop (nhds 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one hk0 hk1
+  have hden : Tendsto (fun M : ℕ => (1 - a * k) * geomSum k M + k ^ M) atTop
+      (nhds ((1 - a * k) * (1 / (1 - k)) + 0)) :=
+    (h1.const_mul (1 - a * k)).add h2
+  have hne : (1 - a * k) * (1 / (1 - k)) + 0 ≠ 0 := by
+    have h1k : 0 < 1 - k := by linarith
+    have h1ak : 0 < 1 - a * k := by linarith
+    positivity
+  have hinv := hden.inv₀ hne
+  have hval : ((1 - a * k) * (1 / (1 - k)) + 0)⁻¹ = (1 - k) * (1 - a * k)⁻¹ := by
+    have h1k : (1 - k) ≠ 0 := by linarith
+    have h1ak : (1 - a * k) ≠ 0 := by linarith
+    field_simp
+    ring
+  simpa [hval, div_eq_mul_inv] using hinv
 
 end TwoRates
 
