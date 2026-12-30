@@ -18,6 +18,8 @@ grows without bound, and the loss sum is bounded exactly when `(m a)^θ g > 1`.
   `(m a)^θ g > 1`.
 * **`promiseSum_linear_iff`**: the weaker demand A′ of Section 3, that the loss sum grows at most
   linearly in `K` (bounded by `C (K + 1)`), holds exactly if `a ≤ g`.
+* **`promiseSum_linear_exp_iff`**: with `a = e^(−ζ ω_H d)` and `g = e^(−ω_r d)`, this is
+  `ω_r ≤ ζ ω_H`.
 -/
 
 namespace SafeAgents
@@ -466,6 +468,30 @@ theorem promiseSum_linear_iff {κ g θ M Δ a : ℝ} (hκ : 0 < κ) (hg0 : 0 < g
         have h1 : 0 < 1 - g := by linarith
         positivity
       nlinarith
+
+
+/-- **The weaker demand A′ in terms of the rates**: with the factors `a = e^(−ζ ω_H d)` and
+`g = e^(−ω_r d)`, the loss sum grows at most linearly exactly if `ω_r ≤ ζ ω_H`. -/
+theorem promiseSum_linear_exp_iff {ζ ωH ωr d κ θ M Δ : ℝ} (hd : 0 < d) (hωr : 0 < ωr)
+    (hκ : 0 < κ) (hθ : 0 < θ) (hM : 1 ≤ M) (hΔ : 0 < Δ)
+    {Vx Vy : ℕ → ℝ}
+    (hx1 : ∀ j, 1 ≤ j → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → Vy j - Vx j = (Real.exp (-(ζ * ωH * d))) ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → Vy j ≤ M) :
+    (∃ C : ℝ, ∀ K : ℕ, promiseSum κ (Real.exp (-(ωr * d))) θ Vx Vy K ≤ C * (K + 1)) ↔
+      ωr ≤ ζ * ωH := by
+  have ha0 : 0 < Real.exp (-(ζ * ωH * d)) := Real.exp_pos _
+  have hg0 : 0 < Real.exp (-(ωr * d)) := Real.exp_pos _
+  have hg1 : Real.exp (-(ωr * d)) < 1 := by
+    rw [Real.exp_lt_one_iff]; nlinarith
+  have h := promiseSum_linear_iff (g := Real.exp (-(ωr * d))) hκ hg0 hg1 hθ hM hΔ ha0 hx1 hsub hyM
+  rw [h]
+  constructor
+  · intro hle
+    have := (Real.exp_le_exp (x := -(ζ * ωH * d)) (y := -(ωr * d))).1 hle
+    nlinarith
+  · intro hle
+    exact (Real.exp_le_exp (x := -(ζ * ωH * d)) (y := -(ωr * d))).2 (by nlinarith)
 
 end TwoRates
 

@@ -24,6 +24,7 @@ import Mathlib.Analysis.Convex.Integral
   `(disc ω_H d)^ζ ≥ disc ω_r d`, so Axiom A fails for stays of all laws.
 * **`disc_rpow_lt_disc_all_iff`**: for `ζ > 0` and positive rates, `(disc ω_H d)^ζ < disc ω_r d`
   for every stay that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`.
+* **`disc_rpow_lt_disc_all_iff_equal_rates`**: if `ω_H = ω_r`, this is `1 < ζ`.
 -/
 
 namespace SafeAgents
@@ -277,6 +278,22 @@ theorem disc_rpow_lt_disc_all_iff {ζ ωH ωr : ℝ} (hζ0 : 0 < ζ) (hωH : 0 <
       exact hnot (h _ (RandTime.sure_pos one_pos))
   · rintro ⟨hζ1, hrate⟩ d hd
     exact disc_rpow_lt_disc hζ1 hωH.le hωr.le hrate hd
+
+
+/-- **Equal rates: Axiom A for stays of all laws says `ζ > 1`** (the "one hazard" of Section 3).
+If both rates only say how likely everything ends, `ω_H = ω_r`, and the factor condition for
+stays of all laws holds exactly if `1 < ζ`. -/
+theorem disc_rpow_lt_disc_all_iff_equal_rates {ζ ωr : ℝ} (hζ0 : 0 < ζ) (hωr : 0 < ωr) :
+    (∀ d : RandTime, 0 < d → RandTime.disc ωr d ^ ζ < RandTime.disc ωr d) ↔ 1 < ζ := by
+  have h := disc_rpow_lt_disc_all_iff (ωH := ωr) hζ0 hωr hωr
+  rw [h]
+  constructor
+  · rintro ⟨h1, h2⟩
+    nlinarith
+  · intro h
+    constructor
+    · linarith
+    · nlinarith
 
 end TwoRates
 
