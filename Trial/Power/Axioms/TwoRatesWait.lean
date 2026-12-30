@@ -47,6 +47,9 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitHier_metricVL_sub_le`**, **`waitHier_metricVL_sub_ge`**: the value of an asset released at
   the edge (raising the continuation count by `δ ≥ 0`) is at most
   `(1/ω_r)(1 − g) θ δ (waitWeight a g K − g^K)` and at least a fixed multiple of it.
+* **`waitHier_metricVL_sub_nonneg`**: the value of an asset at the edge is not negative.
+* **`waitHier_asset_value_tendsto_zero`**: if `g ≤ a < 1` and `a R < 1`, the value of an asset of
+  amount `ε R^K` released at the edge tends to 0 with `K`.
 -/
 
 namespace SafeAgents
@@ -790,7 +793,7 @@ wait by at most `(1/ω_r)(1 − g) θ δ (waitWeight a g K − g^K)`. -/
 theorem waitHier_metricVL_sub_le {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar)
     (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
     {V0 δ Lx : ℝ} (hV0 : 1 ≤ V0) (hδ : 0 ≤ δ)
-    (hag : expFactor m.ωH d ^ m.ζ < expFactor m.ωr d) :
+    (ha1 : expFactor m.ωH d ^ m.ζ < 1) :
     (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
       (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩] ≤
         (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * δ *
@@ -809,7 +812,7 @@ theorem waitHier_metricVL_sub_le {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar
       (M := 1 / (1 - a) + (V0 + δ)) (Δ := δ) (a := a) hκ0 hg0 hg1 hθ0 hδ ha0.le
       (fun j hj _ => one_le_waitCount ha0.le hV0 j)
       (by intro j _ _; have := waitCount_sub a V0 (V0 + δ) j; simpa using this)
-      (fun j _ _ => waitCount_le_of_lt_one ha0.le (hag.trans hg1) (by linarith) j)
+      (fun j _ _ => waitCount_le_of_lt_one ha0.le ha1 (by linarith) j)
       (K := K)).2
   have hsub' : (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
       (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩] =
@@ -835,7 +838,7 @@ wait by at least `(1/ω_r)(1 − g) θ M^(−θ−1) δ (waitWeight a g K − g^
 theorem waitHier_metricVL_sub_ge {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar)
     (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
     {V0 δ Lx : ℝ} (hV0 : 1 ≤ V0) (hδ : 0 ≤ δ)
-    (hag : expFactor m.ωH d ^ m.ζ < expFactor m.ωr d) :
+    (ha1 : expFactor m.ωH d ^ m.ζ < 1) :
     (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) *
         (1 / (1 - expFactor m.ωH d ^ m.ζ) + (V0 + δ)) ^ (-(m.η / m.ζ + 1)) * δ *
         (waitWeight (expFactor m.ωH d ^ m.ζ) (expFactor m.ωr d) K -
@@ -855,7 +858,7 @@ theorem waitHier_metricVL_sub_ge {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar
       (M := 1 / (1 - a) + (V0 + δ)) (Δ := δ) (a := a) hκ0 hg0 hg1 hθ0 hδ ha0.le
       (fun j hj _ => one_le_waitCount ha0.le hV0 j)
       (by intro j _ _; have := waitCount_sub a V0 (V0 + δ) j; simpa using this)
-      (fun j _ _ => waitCount_le_of_lt_one ha0.le (hag.trans hg1) (by linarith) j)
+      (fun j _ _ => waitCount_le_of_lt_one ha0.le ha1 (by linarith) j)
       (K := K)).1
   have hsub' : (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
       (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩] =
@@ -874,6 +877,85 @@ theorem waitHier_metricVL_sub_ge {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar
     _ ≤ g ^ K * promiseSum (1 / m.ωr) g (m.η / m.ζ) (waitCount a V0)
           (waitCount a (V0 + δ)) K :=
           mul_le_mul_of_nonneg_left hbound (pow_nonneg hg0.le K)
+
+
+/-- the value of an asset released at the edge is not negative. -/
+theorem waitHier_metricVL_sub_nonneg {K : ℕ} {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    {V0 δ Lx : ℝ} (hV0 : 1 ≤ V0) (hδ : 0 ≤ δ) :
+    0 ≤ (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+      (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩] := by
+  set a := expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  have ha0 : 0 ≤ a := (Real.rpow_pos_of_pos (Real.exp_pos _) _).le
+  have hg0 : 0 < g := Real.exp_pos _
+  have hθ : 0 < m.η / m.ζ := div_pos hη hζ
+  have hκ : 0 ≤ 1 / m.ωr := (one_div_pos.2 hr).le
+  have hsub := waitHier_metricVL_sub_const K d m hζ hξ hη hp
+    (Vx0 := V0) (Vy0 := V0 + δ) (Lx := Lx) (Ly := Lx) hV0 (by linarith)
+  have hsub' : (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+      (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩] =
+        g ^ K * promiseSum (1 / m.ωr) g (m.η / m.ζ) (waitCount a V0)
+          (waitCount a (V0 + δ)) K := by
+    rw [hsub]
+    simp only [sub_self, add_zero]
+    rw [← hg_def, ← ha_def]
+  rw [hsub', promiseSum]
+  refine mul_nonneg (pow_nonneg hg0.le K) ?_
+  refine mul_nonneg (mul_nonneg hκ (sub_nonneg.2 (expFactor_lt_one hr hd).le)) ?_
+  refine Finset.sum_nonneg fun t _ => ?_
+  refine mul_nonneg (pow_nonneg (inv_nonneg.2 hg0.le) _) ?_
+  dsimp [lossAt]
+  have hle : waitCount a V0 (t + 1) ≤ waitCount a (V0 + δ) (t + 1) :=
+    waitCount_mono ha0 (by linarith) (t + 1)
+  have hpos : 0 < waitCount a V0 (t + 1) :=
+    lt_of_lt_of_le zero_lt_one (one_le_waitCount ha0 hV0 (t + 1))
+  have hrp := Real.rpow_le_rpow_of_nonpos hpos hle (by linarith : -(m.η / m.ζ) ≤ 0)
+  linarith
+
+/-- **An asset released after many stays is worth nothing (`g ≤ a < 1`)**: when `g ≤ a < 1` and
+`a R < 1`, the lowering of `V_L` at the start of the wait by an asset of amount `ε R^K` at the
+edge tends to 0 with `K`. -/
+theorem waitHier_asset_value_tendsto_zero {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    {V0 ε Lx : ℝ} (hV0 : 1 ≤ V0) (hε : 0 ≤ ε) {R : ℝ} (hR : 0 < R)
+    (hga : expFactor m.ωr d ≤ expFactor m.ωH d ^ m.ζ)
+    (ha1 : expFactor m.ωH d ^ m.ζ < 1)
+    (haR : expFactor m.ωH d ^ m.ζ * R < 1) :
+    Tendsto (fun K : ℕ =>
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩])
+      atTop (nhds 0) := by
+  set a := expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  have ha0 : 0 ≤ a := (Real.rpow_pos_of_pos (Real.exp_pos _) _).le
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have hupper : ∀ K : ℕ,
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩] ≤
+      (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (R ^ K * waitWeight a g K) := by
+    intro K
+    have h := waitHier_metricVL_sub_le (K := K) hd m hζ hξ hη hr hp (V0 := V0)
+      (δ := ε * R ^ K) (Lx := Lx) hV0 (by positivity : (0 : ℝ) ≤ ε * R ^ K) ha1
+    calc (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+          (waitHier K d).metricVL m (fun _ _ => V0 + ε * R ^ K) (fun _ => Lx) [⟨(), 0⟩]
+        ≤ (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * (ε * R ^ K) *
+            (waitWeight (expFactor m.ωH d ^ m.ζ) (expFactor m.ωr d) K -
+              (expFactor m.ωr d) ^ K) := h
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * (ε * R ^ K) *
+            (waitWeight a g K - g ^ K) := by rw [← hg_def, ← ha_def]
+      _ ≤ (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * (ε * R ^ K) * waitWeight a g K := by
+            have h1 : waitWeight a g K - g ^ K ≤ waitWeight a g K := by
+              linarith [pow_nonneg hg0.le K]
+            exact mul_le_mul_of_nonneg_left h1 (by positivity)
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (R ^ K * waitWeight a g K) := by ring
+  have hlim : Tendsto (fun K : ℕ =>
+      (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε * (R ^ K * waitWeight a g K)) atTop (nhds 0) := by
+    have hw := waitWeight_R_tendsto_zero ha0 hg0.le hga hR.le haR
+    simpa using hw.const_mul ((1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε)
+  refine squeeze_zero (fun K => ?_) (fun K => hupper K) hlim
+  exact waitHier_metricVL_sub_nonneg hd m hζ hξ hη hr hp hV0 (by positivity)
 
 end TwoRates
 
