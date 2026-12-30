@@ -1,8 +1,10 @@
 import SafeAgents.Rules.ProposalExists
 import SafeAgents.Rules.ProposalRefs
+import SafeAgents.Rules.ReferenceWholeCont
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Rules.ProposalEval
+import Trial.Rules.ProposalPick
 
 /-!
 # A concrete two-round stock chain for the proposed soft rule
@@ -26,6 +28,10 @@ inductive StockState where
   | doneHold
   | doneUse
   deriving DecidableEq
+
+/-- The states of the stock chain form a finite type: the five constructors. -/
+instance : Fintype StockState :=
+  ⟨{StockState.s0, .s1hold, .s1use, .doneHold, .doneUse}, by intro x; cases x <;> simp⟩
 
 /-- The robot actions: a choice at date zero and a single later action. -/
 inductive StockAction where
@@ -661,6 +667,48 @@ theorem stock_obeys_s0_use_lt_hold {p : StockState → StockAction → ℝ}
   have hD : 0 < Real.exp (-Real.logb 2 Lh) + Real.exp (-Real.logb 2 Lu) := by positivity
   rw [div_lt_div_iff_of_pos_right hD]
   exact hexp
+
+/-! ### The own reference (`r(s) = L(s)`) -/
+
+/-- The versions of the proposed rule with the own reference `r(s) = L(s)` (the user's formula),
+no steer measure and no harm reading. -/
+noncomputable def stockVersionsOwn (γh ζ γr η : ℝ) : Versions StockState StockAction where
+  lp := stockLP γh ζ γr η
+  ref := stockData.refOwn (stockLP γh ζ γr η)
+  steer := fun _ _ => 0
+  cap := fun _ _ => 0
+  harm := fun _ _ _ => 0
+
+/-- The own-reference versions with the project's measures for steerability and harm:
+`unprevented κ ε` and `harmLeast`. -/
+noncomputable def stockVersionsOwnMeasure (γh ζ γr η : ℝ) (κ : ℕ) (ε : ℝ) :
+    Versions StockState StockAction where
+  lp := stockLP γh ζ γr η
+  ref := stockData.refOwn (stockLP γh ζ γr η)
+  steer := stockData.unprevented κ ε
+  cap := stockData.unprevented κ ε
+  harm := stockData.harmLeast
+
+/-- **With the own reference the stock chain has a behaviour that follows the rule** (the
+user's formula `r(s) = L(s)`), by `obeys_own_exists`. -/
+theorem stock_obeys_own_exists {b : Strengths} (hb : Continuous b.power)
+    (hγh : 0 ≤ γh) (hζ : 0 < ζ) (hγr : 0 ≤ γr) :
+    ∃ p, stockData.Obeys b (stockVersionsOwn γh ζ γr η) p := by
+  refine obeys_own_exists stockData_ok hb ?_ rfl (refLevel_later stockData (fun _ => 0))
+  exact ⟨paperLP_fits hγh hζ (1 / ζ) hγr η, by intros; rfl, by intros; rfl⟩
+
+/-- **With the own reference and the project's measures, exactly one picked behaviour follows
+the rule in the stock chain** (`own_picked_exactly_one`): one picks, for instance, the greatest
+long-term power first (`Pick.powerFirst`). -/
+theorem stock_own_picked_exactly_one {b : Strengths} (hb : Continuous b.power)
+    (hγh : 0 ≤ γh) (hζ : 0 < ζ) (hγr : 0 ≤ γr) {κ : ℕ} {ε : ℝ} (hε : 0 < ε)
+    {k : Pick} (hk : k.Ok) :
+    ∃ p, stockData.Picked b (stockVersionsOwnMeasure γh ζ γr η κ ε) k p ∧
+      ∀ p', stockData.Picked b (stockVersionsOwnMeasure γh ζ γr η κ ε) k p' →
+        ∀ s, stockData.model.terminal s = false → p' s = p s := by
+  refine own_picked_exactly_one (D := stockData) (v := stockVersionsOwnMeasure γh ζ γr η κ ε)
+    (k := k) (κ := κ) (ε := ε) stockData_ok hb (paperLP_cont hγh hζ (1 / ζ) hγr η)
+    (paperLP_fits hγh hζ (1 / ζ) hγr η) rfl hε rfl rfl (Or.inl rfl) hk
 
 end Evaluation
 

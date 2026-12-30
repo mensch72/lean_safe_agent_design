@@ -490,7 +490,11 @@ rule at a two-action state (`obeys_power_apply`: `p s x = exp(β ℓ x) / (exp(�
 the reference cancels; `obeys_power_strict_pref`), and `Trial/Rules/ProposalZero.lean` the
 vanishing of the overseer and harm terms where there are no cells and no harmful states
 (`unprevented_eq_zero_of_cells_nil`, `leastHarm_eq_zero_of_harmful_false`,
-`score_eq_power_of_zero_terms`, `standardVersions`).
+`score_eq_power_of_zero_terms`, `standardVersions`). With the own reference `r(s) = L(s)` (the
+user's formula) the stock chain has a behaviour that follows the rule (`stock_obeys_own_exists`),
+and with the project's measures for steerability and harm and a `Pick` exactly one picked
+behaviour follows it (`stock_own_picked_exactly_one`; `stockVersionsOwn`,
+`stockVersionsOwnMeasure`).
 
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the

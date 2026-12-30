@@ -95,7 +95,9 @@ five-state stock chain is `Trial/Power/Axioms/TwoRatesStockChain.lean` (`stockMo
 soft-maximum reference, `stock_obeys_exactly_one`, `stock_count_s0` = `1 + γh^ζ`,
 `stock_count_s1use` = `1`, `stock_lp_s1hold`, `stock_lp_s1use`, `stock_obeys_s0_hold`,
 `stock_obeys_s0_use`, `stock_loss_s1hold_lt_s1use`, `stock_obeys_s0_use_lt_hold`: the rule
-strictly prefers holding at the start), with the general evaluation
+strictly prefers holding at the start; `stockVersionsOwn`, `stock_obeys_own_exists`,
+`stockVersionsOwnMeasure`, `stock_own_picked_exactly_one`: the own reference `r(s) = L(s)` has a
+behaviour, and exactly one picked one), with the general evaluation
 lemmas `Trial/Rules/ProposalEval.lean` (`obeys_power_apply`, `obeys_power_strict_pref`,
 `afterPower_le_refOf_softMax`, `refOf_softMax_later`) and `Trial/Rules/ProposalZero.lean`
 (`unprevented_eq_zero_of_cells_nil`, `leastHarm_eq_zero_of_harmful_false`,
