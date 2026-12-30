@@ -25,9 +25,13 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
 * **`roundBan_first`**: in a best plan that uses nothing at the first date (`V_0 = a V_1`) but
   something at the second, `1 ≤ a + g a^(θ + 1)`, that is `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1`.
 * **`roundGeom_of_exchange`**: if a best plan uses something at the three dates `t − 1`, `t`,
-  `t + 1`, then `V_(t+1) = k V_t` with `k = g^(1/(θ + 1))`.
-* **`roundBan_first_gamma`**, **`roundGeom_of_exchange_gamma`**: the same two results in the
-  discount factors of the note, `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1` and
+  `t + 1`, then `V_(t+1) = k V_t` with `k = g^(1/(θ + 1))`. **`roundFirstRatio`**: at the first
+  date, if something is used there and at date `1`, `V_1 = (g/(1 − a))^(1/(θ + 1)) V_0`.
+* **`roundGeom_tail`**: if a best plan uses something at every date `s, …, K − 1`, then
+  `V_j = k^(j − (s + 1)) V_(s + 1)` for `s + 1 ≤ j < K`, and **`roundStock_tail_geom`** gives the
+  use from date `s + 1` on.
+* **`roundBan_first_gamma`**, **`roundGeom_of_exchange_gamma`**: the ban and the geometric counts
+  in the discount factors of the note, `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1` and
   `V_(t+1) = γ_r^(ζ/(ζ + η)) V_t` (with `gammaH_pow_exponent`, `gammaR_pow_exponent`).
 -/
 
@@ -820,6 +824,125 @@ theorem roundGeom_of_exchange_gamma {K : ℕ} {ζ η ωH ωr R : ℝ} {V : ℕ �
   have h := roundGeom_of_exchange hV hbest (div_pos hη hζ)
     (Real.rpow_pos_of_pos hγH0 _) ha1 hγR0 ht1 htK huse_prev huse huse_next
   rwa [gammaR_pow_exponent hζ hη] at h
+
+
+/-- **If from some date on something is used at every date, the counts fall geometrically**:
+in a best plan that uses something at every date `s, s + 1, …, K − 1`, for every `j` with
+`s + 1 ≤ j < K`, `V_j = k^(j − (s + 1)) V_(s + 1)` with `k = g^(1/(θ + 1))`. -/
+theorem roundGeom_tail {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+    (hV : RoundPlan K a R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {s : ℕ}
+    (huse : ∀ t, s ≤ t → t < K → 0 < V t - a * V (t + 1)) :
+    ∀ j, s + 1 ≤ j → j < K →
+      V j = (g ^ (1 / (θ + 1))) ^ (j - (s + 1)) * V (s + 1) := by
+  intro j hj1 hjK
+  induction j, hj1 using Nat.le_induction with
+  | base => simp
+  | succ j hsj ih =>
+      have hprev := huse (j - 1) (by omega) (by omega)
+      rw [Nat.sub_add_cancel (by omega : 1 ≤ j)] at hprev
+      have hstep := roundGeom_of_exchange hV hbest hθ ha0 ha1 hg0 (t := j)
+        (by omega) hjK hprev (huse j (by omega) (by omega)) (huse (j + 1) (by omega) hjK)
+      calc V (j + 1) = g ^ (1 / (θ + 1)) * V j := hstep
+        _ = g ^ (1 / (θ + 1)) * ((g ^ (1 / (θ + 1))) ^ (j - (s + 1)) * V (s + 1)) := by
+              rw [ih (by omega)]
+        _ = (g ^ (1 / (θ + 1))) ^ (j + 1 - (s + 1)) * V (s + 1) := by
+              rw [← mul_assoc, ← pow_succ']
+              congr 2
+              omega
+
+/-- **The stock left after the ban in the geometric regime**: if a best plan uses something at
+every date `s, …, K − 1`, with `s + 1 < K` and `k = g^(1/(θ + 1))`, the use from date `s + 1`
+to date `K − 1` is
+`V_(s + 1) ((1 − a k) geomSum k (K − s − 2) + k^(K − s − 2))`. -/
+theorem roundStock_tail_geom {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+    (hV : RoundPlan K a R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) {s : ℕ} (hs : s + 1 < K)
+    (huse : ∀ t, s ≤ t → t < K → 0 < V t - a * V (t + 1)) :
+    ∑ t ∈ Finset.range (K - (s + 1)), (V (s + 1 + t) - a * V (s + 1 + t + 1)) =
+      V (s + 1) * ((1 - a * g ^ (1 / (θ + 1))) * geomSum (g ^ (1 / (θ + 1))) (K - (s + 1) - 1) +
+        (g ^ (1 / (θ + 1))) ^ (K - (s + 1) - 1)) := by
+  set k : ℝ := g ^ (1 / (θ + 1)) with hk
+  set M : ℕ := K - (s + 1) with hM
+  have hM1 : 1 ≤ M := by omega
+  have hgeom := roundGeom_tail hV hbest hθ ha0 ha1 hg0 huse
+  -- split off the last date `K − 1`
+  have hsplit : (∑ t ∈ Finset.range M, (V (s + 1 + t) - a * V (s + 1 + t + 1))) =
+      (∑ t ∈ Finset.range (M - 1), (V (s + 1 + t) - a * V (s + 1 + t + 1))) +
+        (V (s + 1 + (M - 1)) - a * V (s + 1 + (M - 1) + 1)) := by
+    conv_lhs => rw [show M = (M - 1) + 1 by omega]
+    rw [Finset.sum_range_succ]
+  rw [hsplit]
+  have hlast : s + 1 + (M - 1) + 1 = K := by omega
+  have hlastV : V (s + 1 + (M - 1)) = k ^ (M - 1) * V (s + 1) := by
+    have h := hgeom (s + 1 + (M - 1)) (by omega) (by omega)
+    rw [show s + 1 + (M - 1) - (s + 1) = M - 1 by omega] at h
+    rw [← hk] at h
+    exact h
+  have hlastterm : V (s + 1 + (M - 1)) - a * V (s + 1 + (M - 1) + 1) =
+      k ^ (M - 1) * V (s + 1) := by
+    rw [hlast, hV.1, mul_zero, sub_zero, hlastV]
+  have hfirst : (∑ t ∈ Finset.range (M - 1), (V (s + 1 + t) - a * V (s + 1 + t + 1))) =
+      (1 - a * k) * V (s + 1) * geomSum k (M - 1) := by
+    have hterm : ∀ t ∈ Finset.range (M - 1),
+        V (s + 1 + t) - a * V (s + 1 + t + 1) = (1 - a * k) * V (s + 1) * k ^ t := by
+      intro t ht
+      have htm : t < M - 1 := Finset.mem_range.mp ht
+      have h1 := hgeom (s + 1 + t) (by omega) (by omega)
+      have h2 := hgeom (s + 1 + t + 1) (by omega) (by omega)
+      have he1 : s + 1 + t - (s + 1) = t := by omega
+      have he2 : s + 1 + t + 1 - (s + 1) = t + 1 := by omega
+      rw [he1] at h1
+      rw [he2] at h2
+      rw [← hk] at h1 h2
+      rw [h1, h2, pow_succ']
+      ring
+    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← geomSum]
+  rw [hfirst, hlastterm]
+  rw [hk, hM]
+  ring
+
+
+
+/-- **The ratio at the first date when something is used there and at date `1`**: in a best plan
+with `0 < V_0 − a V_1` and `0 < V_1 − a V_2`, `V_1 = (g/(1 − a))^(1/(θ + 1)) V_0`. -/
+theorem roundFirstRatio {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+    (hV : RoundPlan K a R V)
+    (hbest : ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W)
+    (hθ : 0 < θ) (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hK : 2 ≤ K)
+    (huse0 : 0 < V 0 - a * V 1) (huse1 : 0 < V 1 - a * V 2) :
+    V 1 = (g / (1 - a)) ^ (1 / (θ + 1)) * V 0 := by
+  have hB : roundBracket a g θ 0 V = 0 :=
+    le_antisymm
+      (roundExchange_nonpos hV hbest hθ ha0 ha1 hg0 (t := 0) (by omega) huse0)
+      (roundExchange_nonneg hV hbest hθ ha0 ha1 hg0 (t := 0) (by omega) huse1)
+  rw [roundBracket] at hB
+  simp only [Nat.zero_add, Finset.range_one, Finset.sum_singleton, Nat.sub_zero, pow_zero,
+    one_mul, pow_one] at hB
+  have hV0 : 0 < V 0 := hV.2.1 0 (by omega)
+  have hV1 : 0 < V 1 := hV.2.1 1 (by omega)
+  have h1a : 0 < 1 - a := by linarith
+  have hEq : (g * V 1 ^ (-(θ + 1))) = (1 - a) * V 0 ^ (-(θ + 1)) := sub_eq_zero.mp hB
+  have hEq2 : V 1 ^ (-(θ + 1)) = (1 - a) / g * V 0 ^ (-(θ + 1)) := by
+    have h3 := congrArg (fun z => g⁻¹ * z) hEq
+    have h4 : g⁻¹ * (g * V 1 ^ (-(θ + 1))) = V 1 ^ (-(θ + 1)) := by
+      rw [← mul_assoc, inv_mul_cancel₀ hg0.ne', one_mul]
+    have h5 : g⁻¹ * ((1 - a) * V 0 ^ (-(θ + 1))) = (1 - a) / g * V 0 ^ (-(θ + 1)) := by
+      rw [div_eq_mul_inv]; ring
+    rw [h4, h5] at h3
+    exact h3
+  set c : ℝ := (g / (1 - a)) ^ (1 / (θ + 1)) with hc
+  have hc0 : 0 < c := Real.rpow_pos_of_pos (div_pos hg0 h1a) _
+  have hcpow : c ^ (-(θ + 1)) = (1 - a) / g := by
+    rw [hc, ← Real.rpow_mul (div_pos hg0 h1a).le]
+    have hExp : 1 / (θ + 1) * -(θ + 1) = -1 := by field_simp
+    rw [hExp, Real.rpow_neg_one, inv_div]
+  have hmul : (c * V 0) ^ (-(θ + 1)) = V 1 ^ (-(θ + 1)) := by
+    rw [Real.mul_rpow hc0.le hV0.le, hcpow, hEq2]
+  exact ((Real.rpow_left_inj hV1.le (mul_nonneg hc0.le hV0.le)
+    (by linarith : -(θ + 1) ≠ 0)).1 hmul.symm)
 
 end TwoRates
 
