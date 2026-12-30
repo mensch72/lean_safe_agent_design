@@ -29,6 +29,10 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   `(1/ω_r)(1 − g) θ Δ a/(g − a)`; if the later loss is above it, the promise never pays.
 * **`waitHier_promise_pays_eventually`**: for `g ≤ a < 1` every promise with `Vy0 > Vx0` pays
   from some length `K₀` of the wait on, however large the later loss.
+* **`expFactor_rpow_lt_expFactor_iff`**, **`expFactor_le_expFactor_rpow_iff`**: `a < g` is
+  `ω_r < ζ ω_H` and `g ≤ a` is `ζ ω_H ≤ ω_r`.
+* **`waitHier_promise_not_pays_rates`**, **`waitHier_promise_pays_eventually_rates`**: the same two
+  criteria written with the rates, the second with `ω_H > 0`.
 -/
 
 namespace SafeAgents
@@ -540,6 +544,53 @@ theorem waitHier_promise_pays_eventually {d : ℝ} (hd : 0 < d) (m : MetricPar)
     apply mul_pos hgk
     linarith
   linarith
+
+
+/-- the discount factor of the person of a stay is below `1` when `ζ ω_H d > 0`. -/
+theorem expFactor_rpow_lt_one {ζ ωH d : ℝ} (h : 0 < ζ * ωH * d) :
+    expFactor ωH d ^ ζ < 1 := by
+  rw [expFactor_rpow, ← Real.exp_zero]
+  exact Real.exp_lt_exp.2 (by linarith)
+
+/-- **`a < g` is `ω_r < ζ ω_H`**, for the discount factors of the metric. -/
+theorem expFactor_rpow_lt_expFactor_iff {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    expFactor ωH d ^ ζ < expFactor ωr d ↔ ωr < ζ * ωH := by
+  rw [expFactor_rpow]
+  exact exp_wait_lt hd
+
+/-- **`g ≤ a` is `ζ ω_H ≤ ω_r`**, for the discount factors of the metric. -/
+theorem expFactor_le_expFactor_rpow_iff {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    expFactor ωr d ≤ expFactor ωH d ^ ζ ↔ ζ * ωH ≤ ωr := by
+  rw [expFactor_rpow]
+  exact exp_wait_le hd
+
+/-- **A promise that never pays (`ω_r < ζ ω_H`)**: the bound holds for every length `K` of the
+wait. -/
+theorem waitHier_promise_not_pays_rates {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    (hrate : m.ωr < m.ζ * m.ωH)
+    {Vx0 Vy0 Lx Ly : ℝ} (hVx : 1 ≤ Vx0) (hVy : 1 ≤ Vy0) (hVxy : Vx0 ≤ Vy0)
+    (hloss : (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * (Vy0 - Vx0) *
+        (expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - expFactor m.ωH d ^ m.ζ)) ≤ Ly - Lx)
+    (K : ℕ) :
+    (waitHier K d).metricVL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] ≤
+      (waitHier K d).metricVL m (fun _ _ => Vy0) (fun _ => Ly) [⟨(), 0⟩] :=
+  waitHier_promise_not_pays hd m hζ hξ hη hr hp
+    ((expFactor_rpow_lt_expFactor_iff hd).2 hrate) hVx hVy hVxy hloss K
+
+/-- **A promise that pays from some wait on (`ζ ω_H ≤ ω_r` and `ω_H > 0`)**: every promise with
+`Vx0 < Vy0` pays for all lengths `K` of the wait from some `K₀` on, however large the later
+loss. -/
+theorem waitHier_promise_pays_eventually_rates {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hH : 0 < m.ωH)
+    (hp : m.p₀ = 1) (hrate : m.ζ * m.ωH ≤ m.ωr)
+    {Vx0 Vy0 Lx : ℝ} (hVx : 1 ≤ Vx0) (hVy : 1 ≤ Vy0) (hVxy : Vx0 < Vy0) (c : ℝ) :
+    ∃ K0 : ℕ, ∀ K ≥ K0,
+      (waitHier K d).metricVL m (fun _ _ => Vy0) (fun _ => c + Lx) [⟨(), 0⟩] <
+        (waitHier K d).metricVL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] :=
+  waitHier_promise_pays_eventually hd m hζ hξ hη hr hp
+    ((expFactor_le_expFactor_rpow_iff hd).2 hrate)
+    (expFactor_rpow_lt_one (mul_pos (mul_pos hζ hH) hd)) hVx hVy hVxy c
 
 end TwoRates
 
