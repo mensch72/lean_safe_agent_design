@@ -14,8 +14,9 @@ some other axiom about the opposite risk where the robot does not allow the usag
 now to preserve them for future power? maybe by a suitable combination of axioms we can pin down the
 relationship between the two gammas narrowly?"
 
-Details, proofs by hand and numbers: `notes/two-rates.md`, `tools/rates/two_rates.py`. **Nothing of
-it is in Lean, and nobody works on it yet. Whoever takes it writes so here.** The session that wrote
+Details, proofs by hand and numbers: `notes/two-rates.md`, `tools/rates/two_rates.py`. **Lean
+begun in `Trial/Power/Axioms/TwoRates.lean`: the sums of a mere wait (`geomSum`, `waitWeight`),
+their closed forms and the asymptotic bounds behind Axioms A and B. No axiom is stated yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
 at the moment, so fetch and merge before each batch.
 

@@ -401,6 +401,7 @@ import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.SumForm
+import Trial.Power.Axioms.TwoRates
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead
 import Trial.Power.BirthsAny

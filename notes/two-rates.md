@@ -1,6 +1,7 @@
 # Two rates: how fast the future fades for a person, and for the robot
 
-*30 December 2026. A proposal, written down after a question of the user. Nothing in it is in Lean.
+*30 December 2026. A proposal, written down after a question of the user. The sums are in Lean
+(`Trial/Power/Axioms/TwoRates.lean`); the axioms are not yet.
 **[by hand]** marks what is derived here, **[computed]** the numbers of `tools/rates/two_rates.py`.
 The axioms are versions side by side; none is chosen (rulings 46 and 119).*
 
