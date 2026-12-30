@@ -40,7 +40,9 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
   `c0 = (g/(1 − a))^(1/(θ+1))` and `C = R/(1 + (1 − a) c0 geomSum k (K − 1))`.
 * **`roundCandV_best`**, **`exists_bestRoundPlan_of_noBan`**: in that case the candidate is a
   plan (`roundCandV_step`, `roundCandV_totalUse`) and no plan has a smaller loss, by the tangent
-  inequality `rpow_neg_tangent` and the weights `roundCandV_lambda`.
+  inequality `rpow_neg_tangent` and the weights `roundCandV_lambda`. **`roundCandV_use_pos`**:
+  every date uses something; **`roundCandV_stock_tail`**: the stock left from date `1` is
+  `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))`.
 -/
 
 namespace SafeAgents
@@ -1351,6 +1353,88 @@ theorem exists_bestRoundPlan_of_noBan {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (
     ∃ V : ℕ → ℝ, RoundPlan K a R V ∧
       ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W :=
   ⟨roundCandV K a g θ R, roundCandV_best ha0 ha1 hg0 hg1 hθ hR hcond⟩
+
+
+/-- **Every date uses something in the candidate plan when there is no ban**:
+`0 < V_t − a V_(t+1)` for `t < K`. -/
+theorem roundCandV_use_pos {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R) (hcond : a + g * a ^ (θ + 1) < 1)
+    {t : ℕ} (ht : t < K) :
+    0 < roundCandV K a g θ R t - a * roundCandV K a g θ R (t + 1) := by
+  have hD : 0 < roundD K a g θ := roundD_pos ha0 ha1 hg0
+  have hC : 0 < R / roundD K a g θ := div_pos hR hD
+  have hc0 : 0 < roundC0 a g θ := roundC0_pos (a := a) (g := g) (θ := θ) ha1 hg0
+  have hk0 : 0 < roundK g θ := roundK_pos hg0
+  have hk1 : roundK g θ < 1 := roundK_lt_one hg0 hg1 hθ
+  have hac0_le : a * roundC0 a g θ ≤ 1 := roundCandV_step_zero ha0 ha1 hg0 hθ hcond
+  have hcond' : a ^ (θ + 1) * g < 1 - a := by
+    have := hcond
+    rw [mul_comm g (a ^ (θ + 1))] at this
+    linarith
+  have hpowlt : (a * roundC0 a g θ) ^ (θ + 1) < 1 := by
+    rw [Real.mul_rpow ha0.le hc0.le, roundC0_pow ha1 hg0 hθ, mul_div_assoc',
+      div_lt_one (sub_pos.2 ha1)]
+    exact hcond'
+  have hac0_lt : a * roundC0 a g θ < 1 := by
+    rcases lt_or_eq_of_le hac0_le with h | h
+    · exact h
+    · exfalso
+      rw [h, Real.one_rpow] at hpowlt
+      linarith
+  by_cases ht0 : t = 0
+  · subst ht0
+    by_cases hK1 : K = 1
+    · subst hK1
+      rw [roundCandV_eq_zero, mul_zero, sub_zero]
+      rw [roundCandV_zero_date a g θ R (by omega)]
+      exact hC
+    · have h1 : 1 < K := by omega
+      have hV1 : roundCandV K a g θ R 1 =
+          roundC0 a g θ * (R / roundD K a g θ) := by
+        rw [roundCandV_of_pos a g θ R h1 (by norm_num)]
+        simp
+      rw [roundCandV_zero_date a g θ R (by omega), hV1]
+      have hfac : 0 < (R / roundD K a g θ) * (1 - a * roundC0 a g θ) :=
+        mul_pos hC (by linarith)
+      nlinarith [hfac]
+  · have ht1 : 1 ≤ t := by omega
+    by_cases hnext : t + 1 < K
+    · have hVt := roundCandV_of_pos a g θ R ht ht0
+      have hVt1 := roundCandV_of_pos a g θ R hnext (by omega)
+      rw [hVt, hVt1]
+      have hpow : roundK g θ ^ (t + 1 - 1) = roundK g θ ^ (t - 1) * roundK g θ := by
+        rw [show t + 1 - 1 = t by omega]
+        have := pow_succ (roundK g θ) (t - 1)
+        rwa [show t - 1 + 1 = t by omega] at this
+      rw [hpow]
+      have hak : a * roundK g θ < 1 := by nlinarith
+      have hpos : 0 < roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1) := by
+        positivity
+      have hfac : 0 < roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1) *
+          (1 - a * roundK g θ) := mul_pos hpos (by linarith)
+      nlinarith [hfac]
+    · have hKt1 : t + 1 = K := by omega
+      rw [hKt1, roundCandV_eq_zero, mul_zero, sub_zero]
+      exact roundCandV_pos ha0 ha1 hg0 hR ht
+
+/-- **The stock left from date `1` in the candidate best plan**: when `K ≥ 2` and there is no
+ban, the use from date `1` to date `K − 1` is
+`V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))`, so `V_1` is that share of the stock left. -/
+theorem roundCandV_stock_tail {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R) (hcond : a + g * a ^ (θ + 1) < 1) (hK : 2 ≤ K) :
+    (∑ t ∈ Finset.range (K - 1),
+        (roundCandV K a g θ R (1 + t) - a * roundCandV K a g θ R (1 + t + 1))) =
+      roundCandV K a g θ R 1 *
+        ((1 - a * roundK g θ) * geomSum (roundK g θ) (K - 2) +
+          roundK g θ ^ (K - 2)) := by
+  have hbest := roundCandV_best (K := K) (a := a) (g := g) (θ := θ) (R := R)
+    ha0 ha1 hg0 hg1 hθ hR hcond
+  have h := roundStock_tail_geom (K := K) (a := a) (R := R) (g := g) (θ := θ)
+    (V := roundCandV K a g θ R)
+    hbest.1 hbest.2 hθ ha0 ha1 hg0
+    (s := 0) (by omega) (fun t _ ht => roundCandV_use_pos ha0 ha1 hg0 hg1 hθ hR hcond ht)
+  have hK2 : K - (0 + 1) - 1 = K - 2 := by omega
+  simpa only [Nat.zero_add, hK2, roundK] using h
 
 end TwoRates
 
