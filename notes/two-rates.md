@@ -366,7 +366,8 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    is a hierarchy of one model: with goals as courses of events (the `m` choices are `m`
    waypoints of the next state) its count is `waitCount (m a)` (`choiceWaitHier_count`); with
    goals as states (the landing state is the only waypoint) it is `waitCount a`
-   (`stateWaitHier_count`).
+   (`stateWaitHier_count`). The two criteria are `choiceWait_course_A_iff` and
+   `stateWait_state_A_iff`.
 5. **[Lean, on a mere wait]** The rule of Section 9: `TwoRatesAccount.lean` (`account_closed`,
    `account_bounded_iff`, `account_mere_wait_bounded_iff`: the account stays bounded exactly if
    `a < g`). On finite hierarchies: not.

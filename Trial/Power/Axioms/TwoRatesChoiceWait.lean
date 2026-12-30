@@ -16,6 +16,9 @@ choice), and the factor `a` stays.
 * **`stateWaitModel`**, **`stateWaitHier`**: the same `m` choices but with the landing state as
   the only waypoint; its count is `stateWaitHier_count`:
   `V x = waitCount (expFactor ωH d ^ ζ) V0 (K − x)`.
+* **`choiceWait_course_A_iff`**, **`stateWait_state_A_iff`**: with `m` choices the condition
+  `m a < g` is `ω_r + ln m / d < ζ ω_H` (goals as courses); with goals as states it is
+  `ω_r < ζ ω_H`.
 -/
 
 namespace SafeAgents
@@ -339,6 +342,23 @@ theorem stateWaitHier_count_at (K : ℕ) (d : ℝ) (m : ℕ) (ζ ωH : ℝ)
     (stateWaitHier K d m).count (termReal ζ) 1 (expFactor ωH) Vbar () [⟨(), x⟩] =
       waitCount (expFactor ωH d ^ ζ) (Vbar () [⟨(), K⟩]) (K - x) :=
   stateWaitHier_count K d m ζ ωH Vbar (K - x) x (by omega)
+
+
+/-- **Axiom A with `m` choices at every stay, goals as courses of events**: the factor of
+`choiceWaitHier` is `m a = m * expFactor ωH d ^ ζ`, and `m a < g` is
+`ω_r + ln m / d < ζ ω_H` (`choices_course_A_iff`). -/
+theorem choiceWait_course_A_iff {m : ℕ} (hm : 0 < m) {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    (m : ℝ) * expFactor ωH d ^ ζ < expFactor ωr d ↔
+      ωr + Real.log (m : ℝ) / d < ζ * ωH := by
+  rw [expFactor_rpow]
+  exact choices_course_A_iff (by exact_mod_cast hm) hd
+
+/-- **Axiom A with `m` choices at every stay, goals as states**: the factor of `stateWaitHier` is
+`a = expFactor ωH d ^ ζ`, and `a < g` is `ω_r < ζ ω_H`. -/
+theorem stateWait_state_A_iff {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    expFactor ωH d ^ ζ < expFactor ωr d ↔ ωr < ζ * ωH := by
+  rw [expFactor_rpow]
+  exact exp_wait_lt hd
 
 end TwoRates
 
