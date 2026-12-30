@@ -407,6 +407,7 @@ import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesAccountAcyclic
 import Trial.Power.Axioms.TwoRatesAccountFinite
 import Trial.Power.Axioms.TwoRatesBanComparison
+import Trial.Power.Axioms.TwoRatesBanOptimality
 import Trial.Power.Axioms.TwoRatesBanPlan
 import Trial.Power.Axioms.TwoRatesBanned
 import Trial.Power.Axioms.TwoRatesCandFeasibility
@@ -423,6 +424,8 @@ import Trial.Power.Axioms.TwoRatesHoldFirstFeasibility
 import Trial.Power.Axioms.TwoRatesHorizonTail
 import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
+import Trial.Power.Axioms.TwoRatesOptimalBan
+import Trial.Power.Axioms.TwoRatesOptimalStatics
 import Trial.Power.Axioms.TwoRatesPlayAccount
 import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Power.Axioms.TwoRatesRoundClosedForms
@@ -451,6 +454,7 @@ import Trial.Power.OwnReference.ParHomotopy
 import Trial.Power.OwnReference.ParJumpLimits
 import Trial.Power.OwnReference.ParLimits
 import Trial.Power.OwnReference.ParMonotonicity
+import Trial.Power.OwnReference.ParNegativeLimits
 import Trial.Power.OwnReference.ParOwnBranch
 import Trial.Power.OwnReference.ParScaledOwnBranch
 import Trial.Power.OwnReference.ParThresholdOwnBranch
@@ -537,6 +541,7 @@ import Trial.Power.OwnReference.StockOwnOrder
 import Trial.Power.OwnReference.StockOwnParameterEndpoints
 import Trial.Power.OwnReference.StockOwnParameterInfrastructure
 import Trial.Power.OwnReference.StockOwnRegularity
+import Trial.Power.OwnReference.StockOwnRemainingDynamics
 import Trial.Power.OwnReference.StockOwnRoot
 import Trial.Power.OwnReference.StockOwnSaddleNode
 import Trial.Power.OwnReference.StockOwnScaling

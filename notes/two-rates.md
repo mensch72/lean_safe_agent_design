@@ -694,6 +694,34 @@ contribution `(a^s R)^(−θ)` while its active tail vanishes (`roundBan_tail_fa
 `tendsto_roundBan_tail_factor_zero`, `tendsto_roundLoss_roundBanCandV_zero`,
 `tendsto_roundL_roundBanCandV_zero`).
 
+Ban-plan optimality: for the explicit initial-ban candidate `roundBanCandV`, feasibility is
+equivalent to the first active crossing term being nonpositive (`TwoRatesBanOptimality.lean`:
+`roundBanCandV_plan_iff`), and the candidate is least-loss exactly when all crossing terms on
+its ban prefix are nonnegative and the first active one is nonpositive
+(`roundBanCandV_leastLoss_iff`), equivalently its prefix exchange brackets are nonnegative, its
+tail brackets vanish and its first active use is nonnegative
+(`roundBanCandV_leastLoss_iff_brackets`); a negative prefix crossing makes the candidate
+feasible but strictly suboptimal (`exists_roundPlan_lt_roundBanCandV_of_roundBanD_neg`). The
+canonical optimal ban length `roundOptimalBan` is the first negative crossing capped at `K − 1`
+(`roundOptimalBan_spec`), its candidate is a least-loss plan
+(`roundBanCandV_optimalBan_leastLoss`) and every least-loss plan agrees with it through the
+terminal date (`roundPlan_eq_roundBanCandV_optimalBan_of_leastLoss`); the no-ban candidate is
+least-loss at the non-strict threshold `a + g a^(θ+1) ≤ 1`
+(`roundCandV_leastLoss_of_threshold_le`, uniqueness `roundCandV_unique_of_leastLoss_of_threshold_le`);
+in the strict no-ban regime the canonical ban is zero (`roundOptimalBan_eq_zero_of_threshold_lt`)
+and a strict ban with at least two rounds gives a positive ban
+(`roundOptimalBan_pos_of_strict_ban`). Complementary slackness: every least-loss plan uses the
+whole stock (`roundTotalUse_eq_of_leastLoss` in `TwoRatesOptimalBan.lean`), and
+`roundLoss_optimalBan_lt_iff` says the canonical optimum is strictly better than a feasible plan
+exactly when they differ somewhere in the horizon. Optimal-value statics
+(`TwoRatesOptimalStatics.lean`): truncating a profile shows that a longer horizon has strictly
+smaller least-loss optimal loss and strictly greater optimal long-term power
+(`roundLeastLoss_loss_lt_of_horizon_lt`, `roundLeastLoss_roundL_lt_of_horizon_lt`); increasing
+the discount increases every plan's loss and the least-loss value strictly when there are at
+least two rounds (`roundLeastLoss_loss_lt_of_discount_lt`,
+`roundLeastLoss_roundL_lt_of_discount_lt`), and the one-round optimal values are explicit
+(`roundLeastLoss_loss_eq_one`, `roundLeastLoss_roundL_eq_one`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

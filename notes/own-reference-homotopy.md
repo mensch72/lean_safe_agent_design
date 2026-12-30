@@ -1551,6 +1551,29 @@ since `stockOwnLoss` is affine with nonzero slope `H − U` and hence injective,
 probability as well (`stockMiddleFixedPoint_three_vieta`), via the general Vieta lemma
 `monicCubic_vieta_of_three_distinct_roots`.
 
+`StockOwnRemainingDynamics.lean` (namespace `…OwnFixedPoint.RemainingDynamics`): basins outside
+the three-middle-fixed-point regime. From any start in `[1/2,1]` the orbit is monotone below the
+least fixed point or above the greatest (`stockOwnIterFrom_monotone_of_mem_Icc_least`,
+`stockOwnIterFrom_antitone_of_mem_Icc_greatest`) and converges to them
+(`stockOwnIterFrom_tendsto_least_of_mem_Icc`, `stockOwnIterFrom_tendsto_greatest_of_mem_Icc`);
+when the fixed point is unique every real start converges to it
+(`stockOwnIterFrom_tendsto_of_unique_of_arbitrary`, with zero-strength and zero-discount
+corollaries `stockOwnIterFrom_zero_beta_tendsto_half_of_arbitrary`,
+`stockOwnIterFrom_zero_discount_tendsto_logistic_of_arbitrary`). With exactly two fixed points
+the extremes are explicit, the displacement sign on the open gap is trichotomic in both possible
+regimes, and the basins are characterised exactly (`stockOwnExtremes_eq_of_two_fixedPoints`,
+`stockOwnNext_sub_self_eq_neg_or_pos_of_two_fixedPoints`,
+`stockOwnIterFrom_tendsto_iff_of_two_fixedPoints_of_neg`, `…_of_pos`,
+`stockOwnIterFrom_basins_of_two_fixedPoints`).
+
+`ParNegativeLimits.lean` (namespaces `…Constrained.ParHomotopy`, `…CandidatePolicyHomotopy`):
+negative-infinite-strength limits of the finite Boltzmann laws. Affine scores `t * α + d`
+converge actionwise as `t → −∞` to the residual-score Boltzmann law on the minimisers of `α`
+(`tendsto_boltz_affine_atBot`, strict form `tendsto_boltz_affine_atBot_of_strict`), giving
+`β_A → −∞` for `r > crit` and `β_P → −∞` for `r < crit + band`
+(`tendsto_law_betaA_atBot`, `tendsto_law_betaP_atBot` and their `_of_strict` forms) and the
+whole-policy limit of the softmax policy (`tendsto_softmaxPolicy_atBot_of_strict`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
