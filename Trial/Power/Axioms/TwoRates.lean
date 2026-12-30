@@ -456,6 +456,56 @@ theorem promiseSum_bounds {κ g θ M Δ a : ℝ} (hκ : 0 ≤ κ) (hg0 : 0 < g) 
           mul_le_mul_of_nonneg_left hsum_hi hfac0
       _ = κ * (1 - g) * θ * Δ * geomTail (a / g) K := by ring
 
+theorem geomTail_one (K : ℕ) : geomTail 1 K = (K : ℝ) := by
+  simp [geomTail]
+
+/-- **A promise with `a < g` counts for a bounded amount, however long the wait**: the loss sum
+is at most `κ (1 − g) θ Δ a/(g − a)`. -/
+theorem promiseSum_le_of_lt {κ g θ M Δ a : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (hag : a < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hΔ : 0 ≤ Δ) {Vx Vy : ℕ → ℝ} {K : ℕ}
+    (hx1 : ∀ j, 1 ≤ j → j ≤ K → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → j ≤ K → Vy j - Vx j = a ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → j ≤ K → Vy j ≤ M) :
+    promiseSum κ g θ Vx Vy K ≤ κ * (1 - g) * θ * Δ * (a / (g - a)) := by
+  have hg0 : 0 < g := ha.trans hag
+  have hb := (promiseSum_bounds hκ hg0 hg1 hθ hΔ ha.le hx1 hsub hyM).2
+  have hfac : 0 ≤ κ * (1 - g) * θ * Δ :=
+    mul_nonneg (mul_nonneg (mul_nonneg hκ (sub_nonneg.2 hg1.le)) hθ.le) hΔ
+  calc promiseSum κ g θ Vx Vy K
+      ≤ κ * (1 - g) * θ * Δ * geomTail (a / g) K := hb
+    _ ≤ κ * (1 - g) * θ * Δ * (a / (g - a)) :=
+        mul_le_mul_of_nonneg_left (geomTail_a_div_g_le ha hag K) hfac
+
+/-- **A promise with `g ≤ a` counts for more than any bound, however long the wait**: its loss
+sum tends to infinity with `K`. -/
+theorem promiseSum_tendsto_atTop_of_ge {κ g θ M Δ a : ℝ} (hκ : 0 < κ) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hM : 1 ≤ M) (hΔ : 0 < Δ) (hga : g ≤ a) (ha : 0 < a)
+    {Vx Vy : ℕ → ℝ} (hx1 : ∀ j, 1 ≤ j → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → Vy j - Vx j = a ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → Vy j ≤ M) :
+    Tendsto (fun K : ℕ => promiseSum κ g θ Vx Vy K) atTop atTop := by
+  have hMpos : 0 < M := zero_lt_one.trans_le hM
+  have hfac : 0 < κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ := by
+    have h1 : 0 < 1 - g := sub_pos.2 hg1
+    have hpow : 0 < M ^ (-(θ + 1)) := Real.rpow_pos_of_pos hMpos _
+    positivity
+  have hr1 : 1 ≤ a / g := (le_div_iff₀ hg0).2 (by linarith)
+  have hpoint : ∀ K : ℕ,
+      (κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ) * (K : ℝ) ≤
+        promiseSum κ g θ Vx Vy K := by
+    intro K
+    have hb := (promiseSum_bounds hκ.le hg0 hg1 hθ hΔ.le ha.le
+      (fun j hj _ => hx1 j hj) (fun j hj _ => hsub j hj) (fun j hj _ => hyM j hj)
+      (K := K)).1
+    have hgeom : (K : ℝ) ≤ geomTail (a / g) K := geomTail_ge_nat hr1 K
+    calc (κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ) * (K : ℝ)
+        ≤ (κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ) * geomTail (a / g) K :=
+          mul_le_mul_of_nonneg_left hgeom hfac.le
+      _ ≤ promiseSum κ g θ Vx Vy K := hb
+  refine tendsto_atTop_mono hpoint ?_
+  exact Filter.Tendsto.const_mul_atTop hfac
+    (tendsto_natCast_atTop_atTop (R := ℝ))
+
 end TwoRates
 
 end SafeAgents
