@@ -23,6 +23,9 @@ feasible, so this file does not misrepresent it as a robot action.
 
 * `roundCandV_two_eq_roundTwoV`: in the no-ban regime the least-loss plan of two rounds is a
   `roundTwoV`, with date-0 use `V 0 − a V 1`.
+* `roundLoss_roundTwoV_lt`: in the ban regime with `1 < a + g a^(θ+1)` the holding plan has
+  strictly smaller loss than any plan with use at date 0; `roundSoftPolicy_ban_lt`: hence at the
+  soft-maximum reference the rule gives `use` strictly smaller probability than `hold`.
 * `roundChoice_net_sub`: with a reference at least both powers, the net score difference of
   `hold` and `use` is `w(r) β_A (qH − qU) + (B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)`: the exchange
   rate between assistance and long-term power.
@@ -253,6 +256,46 @@ theorem roundCandV_two_eq_roundTwoV {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
   rw [hzero]
   simp [roundTwoV, h0, h1]
 
+/-- **In the ban regime the holding plan has strictly smaller loss than any plan with use at date
+0**: for `1 < a + g a^(θ+1)` and `0 < x < R`,
+`roundLoss … (roundTwoV a R 0) < roundLoss … (roundTwoV a R x)`. -/
+theorem roundLoss_roundTwoV_lt {a g θ R x : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hθ : 0 < θ) (hR : 0 < R) (hx0 : 0 < x) (hxR : x < R)
+    (hban : 1 < a + g * a ^ (θ + 1)) :
+    roundLoss g θ 2 (roundTwoV a R 0) < roundLoss g θ 2 (roundTwoV a R x) := by
+  rw [roundLoss_roundTwoV, roundLoss_roundTwoV]
+  have h0a : 0 + a * (R - 0) = a * R := by ring
+  have h0b : R - 0 = R := by ring
+  rw [h0a, h0b]
+  have hxeq : x + a * (R - x) = a * R + (1 - a) * x := by ring
+  rw [hxeq]
+  set c : ℝ := (1 - a) * x with hcdef
+  have hc0 : 0 < c := mul_pos (by linarith) hx0
+  have hapow : 0 < a ^ (θ + 1) := Real.rpow_pos_of_pos ha0 _
+  have hb1 := rpow_add_neg_sub_ge (θ := θ) (x := a * R) (c := c) hθ (mul_pos ha0 hR) hc0
+  have hb2 := rpow_sub_neg_sub_ge (θ := θ) (x := R) (δ := x) hθ hx0 hxR
+  have hmul : g * (θ * R ^ (-(θ + 1)) * x) ≤ g * ((R - x) ^ (-θ) - R ^ (-θ)) :=
+    mul_le_mul_of_nonneg_left hb2 hg0.le
+  have hbr : 0 < g - (1 - a) * a ^ (-(θ + 1)) := by
+    have hlt : 1 - a < g * a ^ (θ + 1) := by linarith
+    have h3 : (1 - a) * a ^ (-(θ + 1)) < g * a ^ (θ + 1) * a ^ (-(θ + 1)) :=
+      mul_lt_mul_of_pos_right hlt (Real.rpow_pos_of_pos ha0 _)
+    have he : a ^ (θ + 1) * a ^ (-(θ + 1)) = 1 := by
+      rw [← Real.rpow_add ha0]
+      simp
+    rw [mul_assoc, he, mul_one] at h3
+    exact sub_pos.2 h3
+  have hL : 0 < θ * R ^ (-(θ + 1)) * x * (g - (1 - a) * a ^ (-(θ + 1))) := by positivity
+  have hsum : -θ * (a * R) ^ (-(θ + 1)) * c + g * (θ * R ^ (-(θ + 1)) * x) =
+      θ * R ^ (-(θ + 1)) * x * (g - (1 - a) * a ^ (-(θ + 1))) := by
+    rw [hcdef, Real.mul_rpow ha0.le hR.le]
+    have hA : a ^ (-(θ + 1)) = (a ^ (θ + 1))⁻¹ := Real.rpow_neg ha0.le (θ + 1)
+    have hRn : R ^ (-(θ + 1)) = (R ^ (θ + 1))⁻¹ := Real.rpow_neg hR.le (θ + 1)
+    rw [hA, hRn]
+    field_simp
+    ring
+  linarith
+
 /-- **The exchange rate between assistance and long-term power** at the two-round choice point:
 for a reference at least both powers, the net score difference of `hold` against `use` is
 `w(r) β_A (qH − qU) + (B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)`, with `qH`, `qU` the assistance
@@ -269,6 +312,44 @@ theorem roundChoice_net_sub {P : Par} {a g θ R x qH qU r : ℝ}
   have h := net_sub_eq (P := P) (c := roundChoice a g θ R x qH qU) (r := r)
     (x := .hold) (y := .use) hh hu
   simpa [roundChoice] using h
+
+/-- **Strict preference for holding in the ban regime** at the soft-maximum reference: for
+`1 < a + g a^(θ+1)` and `0 < x < R`, `use` has strictly smaller probability than `hold` whenever
+the rule family `Par` has the signs of `Par.Ok`. -/
+theorem roundSoftPolicy_ban_lt {P : Par} (hP : P.Ok) {a g θ R x q : ℝ} (ha0 : 0 < a)
+    (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R) (hx0 : 0 < x)
+    (hxR : x < R) (hban : 1 < a + g * a ^ (θ + 1)) :
+    roundSoftPolicy P (roundChoice a g θ R x q q) .use <
+      roundSoftPolicy P (roundChoice a g θ R x q q) .hold := by
+  set c := roundChoice a g θ R x q q with hc
+  have hnd : c.menu.Nodup := by simp [c, roundChoice]
+  have hh : .hold ∈ c.menu := by simp [c, roundChoice]
+  have hu : .use ∈ c.menu := by simp [c, roundChoice]
+  have hq : c.assist .hold = c.assist .use := rfl
+  set r := softMax P.beta c.menu c.after with hr
+  have hle_h : c.after .hold ≤ r := le_softMax hP.beta_pos c.after hh
+  have hle_u : c.after .use ≤ r := le_softMax hP.beta_pos c.after hu
+  show P.law c r .use < P.law c r .hold
+  rw [law_lt_iff hP.beta_pos hnd r hu hh]
+  have hlt : c.after .use < c.after .hold := by
+    have hloss := roundLoss_roundTwoV_lt ha0 ha1 hg0 hθ hR hx0 hxR hban
+    have hpos0 : 0 < roundLoss g θ 2 (roundTwoV a R 0) :=
+      roundLoss_roundTwoV_pos ha0 hg0 le_rfl hR
+    have hposx : 0 < roundLoss g θ 2 (roundTwoV a R x) :=
+      roundLoss_roundTwoV_pos ha0 hg0 hx0.le hxR
+    have := (roundL_lt_iff (V := roundTwoV a R x) (W := roundTwoV a R 0) hposx hpos0).2 hloss
+    simpa [c, roundChoice] using this
+  have hsub := net_sub_of_assist_eq (P := P) (c := c) (r := r) (x := .hold) (y := .use)
+    hq hle_h hle_u
+  have hcoef : 0 < P.penalty r + (1 - P.weight r) * P.betaP := by
+    have h1 : 0 < P.penalty r := par_penalty_pos hP r
+    have h2 : 0 ≤ 1 - P.weight r := by linarith [(par_weight_bounds P r).2]
+    have h3 : 0 ≤ P.betaP := hP.betaP_pos.le
+    nlinarith
+  have hpos : 0 < P.net c r .hold - P.net c r .use := by
+    rw [hsub]
+    exact mul_pos hcoef (sub_pos.2 hlt)
+  linarith
 
 /-- **At the soft-maximum reference the odds of two actions with equal assistance** are `exp` of
 the coefficient `B(r) + (1 − w(r)) β_P` times the difference of their long-term powers. The
