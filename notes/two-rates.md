@@ -506,7 +506,12 @@ with constant power strength `β` exactly iff `x` solves `stockOwnFixedPoint γh
 `x = stockOwnNext γh ζ γr η β x` (`stock_obeys_own_iff_fixedPoint`, `stock_score_hold`,
 `stock_score_use`). The two-trajectory losses in closed form and their strict order are in
 `TwoRatesStockOwnConstants.lean` (`stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`,
-`stockOwnStartUseLoss`, `stockOwn_holdLoss_lt_useLoss`).
+`stockOwnStartUseLoss`, `stockOwn_holdLoss_lt_useLoss`). Every solution of the own-reference
+equation lies strictly between `0` and `1` (`stockOwnFixedPoint_bounds`), and when `γh > 0`,
+`η/ζ > 0`, `γr ≥ 0` and `β ≥ 0` it has `x ≥ 1/2` (`stockOwnFixedPoint_ge_half`), because the
+long-term power after `hold` is greater than after `use` (`stockHoldAfter_gt_stockUseAfter`,
+`stockHoldTailLoss_lt_useTailLoss`): the power term of the rule favours holding at the start
+whatever the reference is.
 
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the

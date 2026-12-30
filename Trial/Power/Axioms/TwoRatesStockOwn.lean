@@ -1,4 +1,5 @@
 import Trial.Power.Axioms.TwoRatesStockChain
+import Trial.Power.Axioms.TwoRatesStockOwnConstants
 
 namespace SafeAgents.StockChain.OwnFixedPoint
 
@@ -484,5 +485,86 @@ theorem stock_obeys_own_iff_fixedPoint {p : StockState → StockAction → ℝ}
     | doneUse =>
         rw [show stockData.model.terminal .doneUse = true from rfl] at hs
         cases hs
+
+theorem stockHoldTailLoss_pos {γh ζ η : ℝ} (hγh : 0 ≤ γh) (hγr : 0 ≤ γr) :
+    0 < stockHoldTailLoss γh ζ γr η := by
+  unfold stockHoldTailLoss
+  have hstart : 0 < stockStartCount γh ζ := by
+    unfold stockStartCount
+    have := Real.rpow_nonneg hγh ζ
+    linarith
+  exact add_pos_of_pos_of_nonneg (Real.rpow_pos_of_pos hstart _)
+    (mul_nonneg hγr (Real.rpow_nonneg zero_le_two _))
+
+theorem stockUseTailLoss_pos (hγr : 0 ≤ γr) : 0 < stockUseTailLoss γr := by
+  unfold stockUseTailLoss
+  linarith
+
+/-- The two-date loss after `hold` is strictly below the one after `use`. -/
+theorem stockHoldTailLoss_lt_useTailLoss (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr) :
+    stockHoldTailLoss γh ζ γr η < stockUseTailLoss γr := by
+  have h := SafeAgents.StockChain.stockOwn_holdLoss_lt_useLoss (γh := γh) (ζ := ζ)
+    (γr := γr) (η := η) hγh hθ hγr
+  simpa [stockHoldTailLoss, stockUseTailLoss, stockOwnHoldLoss, stockOwnUseLoss,
+    stockStartCount] using h
+
+/-- **The long-term power after `hold` is greater than after `use`** at the start of the stock
+chain. -/
+theorem stockHoldAfter_gt_stockUseAfter (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr) :
+    stockUseAfter γr < stockHoldAfter γh ζ γr η := by
+  unfold stockHoldAfter stockUseAfter
+  have hH : 0 < stockHoldTailLoss γh ζ γr η := stockHoldTailLoss_pos hγh.le hγr
+  have hU : 0 < stockUseTailLoss γr := stockUseTailLoss_pos hγr
+  rw [neg_lt_neg_iff, Real.logb_lt_logb_iff (by norm_num) hH hU]
+  exact stockHoldTailLoss_lt_useTailLoss hγh hθ hγr
+
+/-- **The own-reference map gives holding at least the probability `1/2`** when `β ≥ 0` and the
+long-term power after `hold` is at least that after `use`. -/
+theorem stockOwnNext_ge_half {γh ζ γr η : ℝ} {β : ℝ} (hβ : 0 ≤ β)
+    (hℓ : stockUseAfter γr ≤ stockHoldAfter γh ζ γr η) (x : ℝ) :
+    1 / 2 ≤ stockOwnNext γh ζ γr η β x := by
+  unfold stockOwnNext
+  have hsh : stockPowerScore β (stockOwnRef γh ζ γr η x) (stockUseAfter γr) ≤
+      stockPowerScore β (stockOwnRef γh ζ γr η x) (stockHoldAfter γh ζ γr η) := by
+    unfold stockPowerScore
+    have hr : max 0 (stockOwnRef γh ζ γr η x - stockHoldAfter γh ζ γr η) ≤
+        max 0 (stockOwnRef γh ζ γr η x - stockUseAfter γr) :=
+      max_le_max_left 0 (by linarith)
+    nlinarith [mul_le_mul_of_nonneg_left hr hβ]
+  have hexp : Real.exp (stockPowerScore β (stockOwnRef γh ζ γr η x) (stockUseAfter γr)) ≤
+      Real.exp (stockPowerScore β (stockOwnRef γh ζ γr η x) (stockHoldAfter γh ζ γr η)) :=
+    Real.exp_le_exp.2 hsh
+  have hpos1 : 0 < Real.exp (stockPowerScore β (stockOwnRef γh ζ γr η x)
+      (stockHoldAfter γh ζ γr η)) := Real.exp_pos _
+  have hpos2 : 0 < Real.exp (stockPowerScore β (stockOwnRef γh ζ γr η x)
+      (stockUseAfter γr)) := Real.exp_pos _
+  rw [le_div_iff₀ (by positivity : 0 < Real.exp (stockPowerScore β (stockOwnRef γh ζ γr η x)
+      (stockHoldAfter γh ζ γr η)) + Real.exp (stockPowerScore β (stockOwnRef γh ζ γr η x)
+        (stockUseAfter γr)))]
+  linarith
+
+/-- **Every solution of the own-reference equation gives holding at least probability `1/2`**
+in the stock chain, for `γh > 0`, `η/ζ > 0`, `γr ≥ 0` and a non-negative strength `β`: the
+long-term power after `hold` is greater than after `use` (`stockHoldAfter_gt_stockUseAfter`). -/
+theorem stockOwnFixedPoint_ge_half (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β x : ℝ} (hβ : 0 ≤ β) (hx : stockOwnFixedPoint γh ζ γr η β x) : 1 / 2 ≤ x := by
+  rw [stockOwnFixedPoint] at hx
+  rw [hx]
+  exact stockOwnNext_ge_half hβ (stockHoldAfter_gt_stockUseAfter hγh hθ hγr).le x
+
+/-- **Every solution of the own-reference equation lies strictly between `0` and `1`.** -/
+theorem stockOwnFixedPoint_bounds {γh ζ γr η β x : ℝ}
+    (hx : stockOwnFixedPoint γh ζ γr η β x) : 0 < x ∧ x < 1 := by
+  rw [stockOwnFixedPoint] at hx
+  rw [hx]
+  unfold stockOwnNext
+  have h1 : 0 < Real.exp (stockPowerScore β (stockOwnRef γh ζ γr η x)
+      (stockHoldAfter γh ζ γr η)) := Real.exp_pos _
+  have h2 : 0 < Real.exp (stockPowerScore β (stockOwnRef γh ζ γr η x)
+      (stockUseAfter γr)) := Real.exp_pos _
+  constructor
+  · exact div_pos h1 (by positivity)
+  · rw [div_lt_one (by positivity)]
+    linarith
 
 end SafeAgents.StockChain.OwnFixedPoint

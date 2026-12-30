@@ -103,7 +103,9 @@ strictly prefers holding at the start; `stockVersionsOwn`, `stock_obeys_own_exis
 `stockVersionsOwnMeasure`, `stock_own_picked_exactly_one`: the own reference `r(s) = L(s)` has a
 behaviour, and exactly one picked one; `TwoRatesStockOwn.lean`: `stock_refOwn_s0`,
 `stockOwnFixedPoint`, `stockOwnNext`, `stock_obeys_own_iff_fixedPoint`: the own-reference fixed
-point at `s0` is the scalar equation `x = stockOwnNext γh ζ γr η β x`; `TwoRatesStockOwnConstants.lean`:
+point at `s0` is the scalar equation `x = stockOwnNext γh ζ γr η β x`, whose solutions lie in
+`(0,1)` and, for `β ≥ 0`, give `x ≥ 1/2` (`stockOwnFixedPoint_bounds`,
+`stockOwnFixedPoint_ge_half`, `stockHoldAfter_gt_stockUseAfter`); `TwoRatesStockOwnConstants.lean`:
 closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
 and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation
 lemmas `Trial/Rules/ProposalEval.lean` (`obeys_power_apply`, `obeys_power_strict_pref`,
