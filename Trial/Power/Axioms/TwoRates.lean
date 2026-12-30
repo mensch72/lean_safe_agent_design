@@ -506,6 +506,59 @@ theorem promiseSum_tendsto_atTop_of_ge {κ g θ M Δ a : ℝ} (hκ : 0 < κ) (hg
   exact Filter.Tendsto.const_mul_atTop hfac
     (tendsto_natCast_atTop_atTop (R := ℝ))
 
+theorem exp_wait_lt {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    Real.exp (-(ζ * ωH * d)) < Real.exp (-(ωr * d)) ↔ ωr < ζ * ωH := by
+  rw [Real.exp_lt_exp]
+  constructor
+  · intro h
+    nlinarith
+  · intro h
+    nlinarith
+
+theorem exp_wait_le {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    Real.exp (-(ωr * d)) ≤ Real.exp (-(ζ * ωH * d)) ↔ ζ * ωH ≤ ωr := by
+  rw [Real.exp_le_exp]
+  constructor
+  · intro h
+    nlinarith
+  · intro h
+    nlinarith
+
+theorem exp_wait_eq {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    Real.exp (-(ζ * ωH * d)) = Real.exp (-(ωr * d)) ↔ ζ * ωH = ωr := by
+  rw [Real.exp_eq_exp]
+  constructor
+  · intro h
+    nlinarith
+  · intro h
+    nlinarith
+
+/-- the discount factor of a person for one unit of time, `γ_h = e^(−ω_H)`. -/
+noncomputable def gammaH (ωH : ℝ) : ℝ := Real.exp (-ωH)
+
+/-- the discount factor of the robot for one unit of time, `γ_r = e^(−ω_r)`. -/
+noncomputable def gammaR (ωr : ℝ) : ℝ := Real.exp (-ωr)
+
+theorem gammaH_rpow (ωH ζ : ℝ) : gammaH ωH ^ ζ = Real.exp (-(ζ * ωH)) := by
+  rw [gammaH, Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]
+  congr 1
+  ring
+
+theorem gammaH_rpow_lt_gammaR_iff {ζ ωH ωr : ℝ} :
+    gammaH ωH ^ ζ < gammaR ωr ↔ ωr < ζ * ωH := by
+  rw [gammaH_rpow, gammaR, Real.exp_lt_exp]
+  constructor <;> intro h <;> linarith
+
+theorem gammaR_le_gammaH_rpow_iff {ζ ωH ωr : ℝ} :
+    gammaR ωr ≤ gammaH ωH ^ ζ ↔ ζ * ωH ≤ ωr := by
+  rw [gammaH_rpow, gammaR, Real.exp_le_exp]
+  constructor <;> intro h <;> linarith
+
+theorem gammaH_rpow_eq_gammaR_iff {ζ ωH ωr : ℝ} :
+    gammaH ωH ^ ζ = gammaR ωr ↔ ζ * ωH = ωr := by
+  rw [gammaH_rpow, gammaR, Real.exp_eq_exp]
+  constructor <;> intro h <;> linarith
+
 end TwoRates
 
 end SafeAgents
