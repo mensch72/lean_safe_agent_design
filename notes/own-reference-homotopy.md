@@ -1396,8 +1396,15 @@ the relative loss gap `(U − H)/H` (`stockOwnFoldStrengthThreshold_le_of_lossRa
 in `γr` when `stockLossC ≤ stockLossS`
 (`stockOwnFoldStrengthThreshold_le_of_gammar_le_of_lossC_le_lossS`). In the concrete slice
 `γh = 3`, `ζ = η = 1` the threshold is `5 log 2` at `γr = 1` and at `γr = 5/2` but strictly
-smaller at the intermediate `γr = 3/2`, where it equals
-`log 2 · (4 + √7)/(4 − √7)`, showing the monotonicity in `γr` fails without the loss condition.
+smaller at the intermediate `γr = 3/2`, where it equals `log 2 · (4 + √7)/(4 − √7)`
+(`stockOwnFoldStrengthThreshold_three_one_one_one`,
+`stockOwnFoldStrengthThreshold_three_one_five_halves_one`,
+`stockOwnFoldStrengthThreshold_three_one_three_halves_one`,
+`stockOwnFoldStrengthThreshold_three_one_three_halves_one_lt`); as a function of `γr` on this
+slice the threshold is neither monotone nor antitone
+(`not_monotone_stockOwnFoldStrengthThreshold_gammaR_three_one_one`,
+`not_antitone_stockOwnFoldStrengthThreshold_gammaR_three_one_one`), so monotonicity in `γr` fails
+without the loss condition.
 
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered

@@ -229,8 +229,38 @@ theorem stockOwnFoldStrengthThreshold_three_one_three_halves_one :
     (Real.sqrt_lt' (by norm_num : (0 : ℝ) < 8 / 3)).2 (by norm_num)
   have hden : 2 - Real.sqrt 7 / 2 ≠ 0 := by linarith
   have hden' : 4 - Real.sqrt 7 ≠ 0 := by linarith
-  field_simp [hden, hden']
-  rw [show (2 : ℝ) ^ 2 = 4 by norm_num]
-  field_simp [hden']
+  rw [div_eq_div_iff hden hden']
+  ring
+
+/-- The middle value is strictly below `5 * log 2`. -/
+theorem stockOwnFoldStrengthThreshold_three_one_three_halves_one_lt :
+    stockOwnFoldStrengthThreshold 3 1 (3 / 2) 1 < 5 * Real.log 2 := by
+  rw [stockOwnFoldStrengthThreshold_three_one_three_halves_one]
+  have hsqrt : Real.sqrt 7 < 8 / 3 :=
+    (Real.sqrt_lt' (by norm_num : (0 : ℝ) < 8 / 3)).2 (by norm_num)
+  have hden : 0 < 4 - Real.sqrt 7 := by linarith
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  rw [div_lt_iff₀ hden]
+  nlinarith [mul_lt_mul_of_pos_left hsqrt hlog]
+
+/-- On the concrete slice `γh = 3`, `ζ = η = 1`, the fold threshold is not
+monotone in `γr`: it strictly decreases from `γr = 1` to `γr = 3/2`. -/
+theorem not_monotone_stockOwnFoldStrengthThreshold_gammaR_three_one_one :
+    ¬ Monotone (fun γr : ℝ => stockOwnFoldStrengthThreshold 3 1 γr 1) := by
+  intro hmono
+  have h := hmono (show (1 : ℝ) ≤ 3 / 2 by norm_num)
+  dsimp only at h
+  rw [stockOwnFoldStrengthThreshold_three_one_one_one] at h
+  exact (not_le_of_gt stockOwnFoldStrengthThreshold_three_one_three_halves_one_lt) h
+
+/-- The same concrete fold threshold is not antitone in `γr`: it strictly
+increases from `γr = 3/2` to `γr = 5/2`. -/
+theorem not_antitone_stockOwnFoldStrengthThreshold_gammaR_three_one_one :
+    ¬ Antitone (fun γr : ℝ => stockOwnFoldStrengthThreshold 3 1 γr 1) := by
+  intro hanti
+  have h := hanti (show (3 / 2 : ℝ) ≤ 5 / 2 by norm_num)
+  dsimp only at h
+  rw [stockOwnFoldStrengthThreshold_three_one_five_halves_one] at h
+  exact (not_le_of_gt stockOwnFoldStrengthThreshold_three_one_three_halves_one_lt) h
 
 end SafeAgents.StockChain.OwnFixedPoint.FoldSensitivity
