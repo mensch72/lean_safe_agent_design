@@ -583,4 +583,53 @@ theorem exists_stockOwnFixedPoint (hγh : 0 < γh) (hζ : 0 < ζ) (hθ : 0 < η 
   exact ⟨p .s0 .hold, hfix, stockOwnFixedPoint_ge_half hγh hθ hγr hβ hfix,
     (stockOwnFixedPoint_bounds hfix).2⟩
 
+/-- **An upper bound for the own-reference probability of holding**: every solution `x` of the
+own-reference equation satisfies
+`x ≤ 1 / (1 + exp (−β (ℓ_hold − ℓ_use)))`, where `ℓ_hold`, `ℓ_use` are the long-term powers
+after the two actions (`stockHoldAfter`, `stockUseAfter`). -/
+theorem stockOwnFixedPoint_le {γh ζ γr η : ℝ} (hℓ : stockUseAfter γr ≤ stockHoldAfter γh ζ γr η)
+    {β : ℝ} (hβ : 0 ≤ β) {x : ℝ} (hx : stockOwnFixedPoint γh ζ γr η β x) :
+    x ≤ 1 / (1 + Real.exp (-(β * (stockHoldAfter γh ζ γr η - stockUseAfter γr)))) := by
+  rw [stockOwnFixedPoint] at hx
+  rw [hx]
+  unfold stockOwnNext
+  set sh : ℝ := stockPowerScore β (stockOwnRef γh ζ γr η x) (stockHoldAfter γh ζ γr η) with hsh
+  set su : ℝ := stockPowerScore β (stockOwnRef γh ζ γr η x) (stockUseAfter γr) with hsu
+  have hdiff : sh - su ≤
+      β * (stockHoldAfter γh ζ γr η - stockUseAfter γr) := by
+    rw [hsh, hsu]
+    unfold stockPowerScore
+    have hmax : max 0 (stockOwnRef γh ζ γr η x - stockUseAfter γr) -
+        max 0 (stockOwnRef γh ζ γr η x - stockHoldAfter γh ζ γr η) ≤
+        stockHoldAfter γh ζ γr η - stockUseAfter γr := by
+      have h2 : max 0 (stockOwnRef γh ζ γr η x - stockUseAfter γr) ≤
+          (stockHoldAfter γh ζ γr η - stockUseAfter γr) +
+            max 0 (stockOwnRef γh ζ γr η x - stockHoldAfter γh ζ γr η) := by
+        rcases le_total (stockOwnRef γh ζ γr η x) (stockHoldAfter γh ζ γr η) with hr | hr
+        · refine max_le ?_ ?_
+          · have h := le_max_left 0 (stockOwnRef γh ζ γr η x - stockHoldAfter γh ζ γr η)
+            linarith
+          nlinarith [le_max_left 0 (stockOwnRef γh ζ γr η x - stockHoldAfter γh ζ γr η), hℓ]
+        · rw [max_eq_right (by linarith : 0 ≤ stockOwnRef γh ζ γr η x - stockHoldAfter γh ζ γr η)]
+          rw [max_eq_right (by linarith : 0 ≤ stockOwnRef γh ζ γr η x - stockUseAfter γr)]
+          linarith
+      linarith
+    nlinarith [mul_le_mul_of_nonneg_left hmax hβ]
+  have hkey : Real.exp sh * Real.exp (-(β * (stockHoldAfter γh ζ γr η - stockUseAfter γr))) ≤
+      Real.exp su := by
+    rw [← Real.exp_add]
+    exact Real.exp_le_exp.2 (by linarith)
+  have hden : (0 : ℝ) < Real.exp sh + Real.exp su := by positivity
+  rw [div_le_div_iff₀ hden (by positivity)]
+  nlinarith [hkey]
+
+/-- **The own-reference probability of holding lies between `1/2` and the logistic bound** when
+`γh > 0`, `η/ζ > 0`, `γr ≥ 0` and `β ≥ 0`. -/
+theorem stockOwnFixedPoint_range (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β x : ℝ} (hβ : 0 ≤ β) (hx : stockOwnFixedPoint γh ζ γr η β x) :
+    1 / 2 ≤ x ∧
+      x ≤ 1 / (1 + Real.exp (-(β * (stockHoldAfter γh ζ γr η - stockUseAfter γr)))) :=
+  ⟨stockOwnFixedPoint_ge_half hγh hθ hγr hβ hx,
+    stockOwnFixedPoint_le (stockHoldAfter_gt_stockUseAfter hγh hθ hγr).le hβ hx⟩
+
 end SafeAgents.StockChain.OwnFixedPoint

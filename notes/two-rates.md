@@ -522,7 +522,9 @@ equation lies strictly between `0` and `1` (`stockOwnFixedPoint_bounds`), and wh
 long-term power after `hold` is greater than after `use` (`stockHoldAfter_gt_stockUseAfter`,
 `stockHoldTailLoss_lt_useTailLoss`): the power term of the rule favours holding at the start
 whatever the reference is. Such an `x` exists (`exists_stockOwnFixedPoint`: a fixed point of
-`stockOwnNext` lies in `[1/2, 1)`).
+`stockOwnNext` lies in `[1/2, 1)`). Every solution also lies below the logistic bound
+`1/(1 + exp(−β (ℓ_hold − ℓ_use)))` (`stockOwnFixedPoint_le`), so the fixed points lie in
+`[1/2, 1/(1 + exp(−β (ℓ_hold − ℓ_use)))]` (`stockOwnFixedPoint_range`).
 
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
