@@ -31,7 +31,7 @@ def growing(r, start):
 
 
 def accepted(A, w, beta, K, th=1.0):
-    """The later loss that a promise of one option after K stays may cost (1 = all power for ever)."""
+    """The later loss that is accepted for one option after K stays (1 = all power for ever)."""
     a, g = exp(-A), exp(-w)
     others = 1 / (1 - a)
     return (1 - g) * sum(g ** (t - K) * drop(others * exp(beta * t), a ** (K - t), th)
@@ -44,7 +44,8 @@ if __name__ == '__main__':
     for th, betas in ((1.0, (0, .02, .03, .05)), (2.0, (.015, .02))):
         for b in betas:
             print('  eta/zeta', th, 'beta', b, 'omega_r + (1 + eta/zeta) beta =',
-                  round(.1 + (1 + th) * b, 3), [best(.2, .1, growing(.15, e), th, b) for e in small])
+                  round(.1 + (1 + th) * b, 3),
+                  [best(.2, .1, growing(.15, e), th, b) for e in small])
     print('both axioms at once: zeta*omega_H = .2, omega_r = .15, beta = .05')
     for r in (.15, .17, .19):
         print('  B, r =', r, [best(.2, .15, growing(r, e), 1.0, .05) for e in small])
@@ -53,8 +54,11 @@ if __name__ == '__main__':
     for r in (.05, .09, .1, .12):
         print('  r =', r, [best(.4, .1, growing(r, e)) for e in small])
     print('options that level off at 20, r = .15 at first: zeta*omega_H = .2, omega_r = .1')
-    print('  ', [best(.2, .1, lambda K, e=e: 20 * (1 - exp(-e * exp(.15 * K) / 20))) for e in small])
-    print('large assets: stays per factor e of their size, and th/(omega_r + th*(zeta*omega_H - r))')
+    print('  ', [best(.2, .1, lambda K, e=e: 20 * (1 - exp(-e * exp(.15 * K) / 20)))
+                 for e in small])
+    print('large assets: stays per factor e of their size,',
+          'and th/(omega_r + th*(zeta*omega_H - r))')
     for A, w, r, th in ((.2, .1, 0, 1.0), (.2, .4, 0, 1.0), (.2, .4, .1, 1.0), (.2, .1, 0, 2.0)):
         k = [best(A, w, growing(r, n), th) for n in (1e6, 1e12)]
-        print('  ', A, w, r, th, round((k[1] - k[0]) / log(1e6), 2), round(th / (w + th * (A - r)), 2))
+        print('  ', A, w, r, th, round((k[1] - k[0]) / log(1e6), 2),
+              round(th / (w + th * (A - r)), 2))

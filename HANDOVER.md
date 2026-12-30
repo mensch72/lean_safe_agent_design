@@ -37,7 +37,14 @@ at the moment, so fetch and merge before each batch.
   their other options grows at the rate `β` by itself, B asks only `ζω_H ≤ ω_r + (1+η/ζ)β`, and A
   and B hold together for `ω_r < ζω_H ≤ ω_r + (1+η/ζ)β`. If B is asked only for assets whose options
   grow at most at the rate `r̄`, both hold for `r̄ < ω_r < ζω_H`. No rates meet B for large assets
-  that are gone after one use (Sections 4 and 5 of the note).
+  that are gone after one use (Sections 4 and 5 of the note). **Added at 10:39 UTC, after a second
+  question:** the user finds it more realistic that a resource opens *independent bits* in
+  proportion to its amount, levelling off later. Then options multiply, and for many bits no rates
+  meet B: everything is held back and used at the end, after about `(η/ζ) ln 2/(ω_r + ηω_H)` per bit
+  (23 years for `ζ = η = 2` and rates of 1 % a year). The rates still decide `ρ = ηω_H/ω_r`: the
+  share `ρ/(1+ρ)` of the bits is held back at the start, and promises of up to about `ρ` times the
+  other power are not worth all later power. So hoarding needs a limit in the rule, on what people
+  can do within a fixed time (last part of Section 4 of the note).
 - **Axiom C(β), at most `β` bits are held back** (against hoarding, with a number). For a stock
   whose options are gone when they are used, the best plan leaves people
   `(1/ζ) log₂(1 + (ζ+η) ω_H/ω_r)` bits below what free use would give. So C(β) holds exactly if
@@ -60,8 +67,9 @@ at the moment, so fetch and merge before each batch.
   of present power `P`.
 - **Next steps** (Section 10 of the note): (1) A and B for the metric of the main theorem, the sums
   first, B also with other options that grow and with a bound on the growth of the asset; (2) A for
-  waits of all laws (exactly if `ζω_H > ω_r` and `ζ ≥ 1`); (3) C in rounds; (4) the account as a
-  rule. Then a passage in the paper draft, beside the table of the free numbers.
+  waits of all laws (exactly if `ζω_H > ω_r` and `ζ ≥ 1`); (3) C in rounds, and the same for
+  independent bits; (4) the account as a rule. Then a passage in the paper draft, beside the table
+  of the free numbers.
 
 ## Resume here (29 December 2026, 09:05 UTC)
 

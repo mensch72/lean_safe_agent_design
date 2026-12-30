@@ -116,6 +116,7 @@ hand; numbers: `tools/rates/asset_variants.py`]**
 | What is changed | Axiom B then holds |
 |---|---|
 | The options grow like the power `α` of the amount. | exactly if `ζ ω_H ≤ ω_r`, as before; an amount that grows at the rate `r_x` counts with `r = α r_x` |
+| The resource opens independent bits in proportion to its amount. | below about one bit: as before; with many bits: never (last part of this section) |
 | The asset stays open after its release, or its options level off. | exactly if `ζ ω_H ≤ ω_r`, as before |
 | B is asked only for assets whose options grow at most at the rate `r̄`. | exactly if `r̄ < ω_r` or `ζ ω_H ≤ ω_r` |
 | The count of the other options grows at the rate `β` by itself. | exactly if `ζ ω_H ≤ ω_r + (1 + η/ζ) β` |
@@ -137,6 +138,39 @@ hand; numbers: `tools/rates/asset_variants.py`]**
   The best release is after 38, 67, 98, 129 stays for `β = 0`, after 31, 60, 95, 130 for `β = 0.02`,
   and after 27, 38, 39, 39 for `β = 0.03`. The limit is `β = 0.025`.
 
+**A resource that opens independent bits.** Suppose that each unit of the resource lets people set
+one more independent bit of the state, until further bits are no longer independent. (The user finds
+this more realistic than a power law, 30 December.) Bits that may be used in a stay can be combined
+with everything else, so `b` of them multiply the count: `V_t = 1 + a 2^b V_(t+1)`. Below about one
+bit this is the small asset from above, and `r` is the growth rate of the resource. Many bits behave
+differently **[by hand; numbers: `tools/rates/bits.py`]**:
+
+* *A delay costs a fixed number of bits*, `ζ ω_H / ln 2` per unit of time, however many there are.
+  For `ζ = 2` and `ω_H` = 1 % a year, 1000 bits in 100 years count as 997 bits today.
+* *The wait grows in proportion to the number of bits, for all rates.* If people use what they may
+  use, the best plan allows nothing at first and then everything on one date, after the time
+  `(θ b ln 2 + ln(1 + ω_r/(η ω_H))) / (ω_r + η ω_H)`. For `η = ζ = 2` and two rates of 1 % a year
+  these are 245, 2324 and 23118 years for 10, 100 and 1000 bits. So no rates meet Axiom B. Use in
+  portions does not help here: a part that is used earlier raises the power at no moment and lowers
+  it from then on until the last date.
+* *Levelling off.* If the bits level off with the amount that is used at a time, the use at the end
+  is spread out, after a ban that still grows with the total. If they level off in all, at `b̄`
+  bits, the wait is the one for `b̄` bits.
+* *Growth.* If the resource grows at the rate `r_x`, waiting raises even the power now as soon as
+  the resource has more than `ζ ω_H/(r_x ln 2)` bits (1.4 bits if both rates are 2 % a year), until
+  the bits level off.
+* *What the rates still decide* is `ρ = η ω_H/ω_r`. At the start the best plan holds back the share
+  `ρ/(1 + ρ)` of the bits. And a promise that is made early enough pays at the price of all later
+  power as soon as it has about `ρ` times as many bits as the other options. So "at most the share
+  `β` is held back" and "no promise of up to `q` times the other power is worth all later power"
+  hold together for `q ≤ η ω_H/ω_r ≤ β/(1 − β)`.
+* *But the rest is power on paper:* it is the promise of a release in the far future. So a wait in
+  years has to be limited by the rule, not by the rates, for example by a limit on the loss of what
+  people can do within a fixed time, such as the next year.
+* *Other measures.* If bits faded instead of options, or if the robot's loss were linear in `P`, the
+  wait would grow only like `ln b` (495 and 585 years for 1000 bits). With both changes it would not
+  depend on `b`, and Axiom B would hold exactly if `ω_H ≤ ω_r`, for resources of all sizes.
+
 ## 5. Exactly one of the two holds, if nothing else changes
 
 Axiom A asks `ζ ω_H > ω_r` and Axiom B `ζ ω_H ≤ ω_r`. So in the test situation every choice of the
@@ -148,7 +182,9 @@ together **[by hand]**:
   less.
 * *B only for assets whose options grow at most at the rate `r̄`:* both hold exactly if
   `r̄ < ω_r < ζ ω_H`, that is `γ_h^ζ < γ_r < e^(−r̄)`. So B then limits how far the robot may look
-  ahead: if options grow by at most 2 % a year, `1/ω_r` must be less than 50 years.
+  ahead: if options grow by at most 2 % a year, `1/ω_r` must be less than 50 years. For a resource
+  of many independent bits this is out of reach: `b` bits that grow at the rate `r_x` open options
+  that grow at the rate `r_x b ln 2`.
 
 In the test situation itself:
 
