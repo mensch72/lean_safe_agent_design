@@ -413,7 +413,9 @@ import Trial.Power.Axioms.TwoRatesCandFeasibility
 import Trial.Power.Axioms.TwoRatesChoice
 import Trial.Power.Axioms.TwoRatesChoiceWait
 import Trial.Power.Axioms.TwoRatesDateStatics
+import Trial.Power.Axioms.TwoRatesDiscountLimits
 import Trial.Power.Axioms.TwoRatesChoices
+import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesHoldFirst
 import Trial.Power.Axioms.TwoRatesHoldFirstFeasibility
@@ -490,9 +492,11 @@ import Trial.Power.OwnReference.StockOwnFoldCalculus
 import Trial.Power.OwnReference.StockOwnFoldQuadratic
 import Trial.Power.OwnReference.StockOwnFoldResidual
 import Trial.Power.OwnReference.StockOwnFoldSensitivity
+import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.FoldNormalForm
+import Trial.Power.OwnReference.FoldEqualityRefinements
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength

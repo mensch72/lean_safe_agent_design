@@ -1482,6 +1482,23 @@ one-step displacement is at most a quarter of the absolute logarithmic residual
 `dist_stockOwnIterFrom_fixedPoint_le_pow_mul_abs_stockOwnPhi_div` driven by the initial
 logarithmic residual.
 
+**Continuity of the fold thresholds and equality refinements** [Lean].
+`StockOwnFoldThresholdContinuity.lean`: the square-root threshold
+`stockOwnFoldStrengthThreshold` and the lower strength threshold
+`stockOwnFoldLowerStrengthThreshold` are continuous at every positive value of each of the four
+parameters `γr`, `η`, `ζ`, `γh` (where the losses are continuous and `0 < H < U`), via the
+explicit formulas in terms of the pure losses
+(`continuousAt_stockOwnFoldStrengthThreshold_gammaR`, `…_eta`, `…_zeta`, `…_gammah` and the
+lower-threshold variants).
+
+`FoldEqualityRefinements.lean` (namespace `…OwnFixedPoint.FoldNormalForm`): complete sign
+characterisation of the fold discriminant in the nondegenerate regime:
+`stockOwnFoldDiscriminant_eq_zero_iff`, `stockOwnFoldDiscriminant_pos_iff`,
+`stockOwnFoldDiscriminant_neg_iff` (positive exactly above the upper threshold, negative strictly
+between), `stockOwnFoldRootOffset_eq_zero_iff`, and the two roots coincide exactly at the
+threshold (`stockOwnFoldLowerRoot_eq_upperRoot_iff`,
+`stockOwnFoldLowerRoot_lt_upperRoot_iff`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

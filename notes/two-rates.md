@@ -663,7 +663,16 @@ prefix length while the undiscounted suffix loss need not be; the date-one conti
 holding first is the fresh tail problem and compares strictly with the longer no-ban candidate
 (`Trial/Power/Axioms/TwoRatesDateStatics.lean`: `roundSuffix_one_roundHoldSucc`,
 `roundPlanChoiceAt_one`, `roundLoss_mono_prefix`, `roundTotalUse_roundSuffix_antitone`,
-`roundLoss_roundSuffix_discounted_antitone`). The own-reference fixed point, its branches and its
+`roundLoss_roundSuffix_discounted_antitone`). Discount boundary limits: the round quantities have
+explicit one-sided limits as the discount `g` tends to `0⁺` and to `1⁻` (equivalently in the ratio
+`k = g^(1/(θ+1))`), for `roundK`, `roundC0`, `roundPeakB`, `roundPeakH`, `roundD`, `roundBanRho`
+and the geometric sums (`Trial/Power/Axioms/TwoRatesDiscountLimits.lean`:
+`tendsto_roundK_zero`, `tendsto_roundK_one`, `tendsto_roundD_zero`, `tendsto_roundD_one`,
+`tendsto_roundBanRho_zero`, `tendsto_roundBanRho_one`). Convexity of the round loss: the map
+`x ↦ x^(−θ)` is strictly convex on positive reals, hence the round loss is convex (strictly when
+the mixed plan differs on the relevant dates) and the feasible set is convex under mixing
+(`Trial/Power/Axioms/TwoRatesConvexity.lean`: `rpow_neg_strictConvexOn`, `roundPlan_roundMix`,
+`roundLoss_roundMix_le`, `roundLoss_roundMix_lt`). The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`.
 
 ## References
