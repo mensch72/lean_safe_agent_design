@@ -476,6 +476,10 @@ import Trial.Power.Axioms.StockOwnJointContinuity
 import Trial.Power.Axioms.StockOwnEtaSlice
 import Trial.Power.Axioms.StockOwnEtaMultiplicity
 import Trial.Power.Axioms.StockOwnGeneralBetaCompactness
+import Trial.Power.Axioms.StockOwnZetaSlice
+import Trial.Power.Axioms.StockOwnBetaSlice
+import Trial.Power.Axioms.StockOwnBranchContinuity
+import Trial.Power.Axioms.StockOwnEtaZetaGeneralBetaCompactness
 import Trial.Power.Axioms.SwitchOwnDynamics
 import Trial.Power.Axioms.TwoRatesStockOwnCrossing
 import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints

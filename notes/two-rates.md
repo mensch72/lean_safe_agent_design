@@ -1218,6 +1218,54 @@ on a neighbourhood of `η = 3` (`intermediate_phi_signs`,
 `eventually_exists_three_stockOwnFixedPoint_eta`,
 `eventually_not_existsUnique_stockOwnFixedPoint_eta`).
 
+**The ζ slice, the β slice, η/ζ compactness, and branch continuity** [Lean]. `StockOwnZetaSlice.lean`
+(namespace `…OwnFixedPoint.ZetaSlice`): continuity of `1 + γh^ζ`, `(1 + γh^ζ)^(−η/ζ)` and
+`2^(−η/ζ)` in `ζ > 0` (`continuous_zeta_stockStartCount`, `continuous_zeta_rpow_stockStartCount`,
+`continuous_zeta_rpow_two`), joint continuity of the map in `(ζ, x)`
+(`continuous_stockOwnNext_zeta_ioi`), the subtype maps `zetaOwnNext`/`zetaOwnNextOn` and their
+fixed-point correspondence (`zetaOwnNext_eq_self_iff`, `zetaOwnNextOn_eq_self_iff`), uniqueness for
+all `ζ ≥ ζ₁` under the left-endpoint small-strength threshold (`existsUnique_zetaOwnNextOn`,
+`existsUnique_zetaOwnNext`), connected graph and continuous selection
+(`isConnected_zeta_fixedPointGraphOn`, `exists_continuous_zeta_fixedPointSelectionOn`), and the
+slices `stockOwnSζ` over `[ζ₁, ζ₂]` and `stockOwnSζIci` over `[ζ₁, ∞)` are connected, equal their
+components, and project onto the interval (`isConnected_stockOwnSζ`, `fst_stockOwnSζ`,
+`connectedComponentIn_stockOwnSζ`, `fst_connectedComponentIn_stockOwnSζ`, and the `Ici`
+analogues); the explicit endpoint threshold in `S, c` is also given
+(`zeta_small_threshold_explicit_at_endpoint`, `isConnected_stockOwnSζ_of_explicit_threshold`,
+`isConnected_stockOwnSζIci_of_explicit_threshold`). `StockOwnBetaSlice.lean` (namespace
+`…OwnFixedPoint.BetaSlice`): under the small-strength bound at `b`, every `β ∈ [0, b]` has a
+unique fixed point (`existsUnique_stockOwnFixedPoint_of_small_beta_interval`,
+`existsUnique_betaOwnNext`), giving a continuous unique-fixed-point selection on the β slice
+(`betaOwnNext`, `continuous_betaOwnNext`, `exists_continuous_beta_fixedPointSelection`,
+`exists_continuous_stockOwnFixedPointSelection_beta`), a connected and path-connected graph
+(`isConnected_beta_fixedPointGraph`, `isPathConnected_beta_fixedPointGraph`), and the slice
+`stockOwnSβIcc` over `[0, b]` is connected and path-connected with every component (and the path
+component) the whole slice and projection `[0, b]`
+(`isConnected_stockOwnSβIcc_of_small_beta`, `isConnected_stockOwnSβIcc_of_small_beta`,
+`connectedComponentIn_stockOwnSβIcc_of_small_beta`,
+`fst_connectedComponentIn_stockOwnSβIcc_zero_of_small_beta`, explicit-threshold versions).
+`StockOwnEtaZetaGeneralBetaCompactness.lean` (namespace `…OwnFixedPoint.GeneralBetaEtaZeta`): at
+arbitrary `β ≥ 0` and for compact intervals `[a, b]` with `a > 0`, the η and ζ slices are compact,
+closed, project onto the interval, have nonempty compact fibres and a closed first projection,
+and every component projects onto a closed interval; meeting both endpoint fibres implies
+projection onto the whole interval (`stockOwnSηIcc`, `isCompact_stockOwnSηIcc`, `fst_stockOwnSηIcc`,
+`fst_connectedComponentIn_stockOwnSηIcc_eq_Icc`,
+`fst_connectedComponentIn_stockOwnSηIcc_of_endpoints`; the ζ analogues `stockOwnSζIcc`, …);
+`stockOwnSηIcc_eq_EtaSlice` identifies the η slice with the `EtaSlice` one.
+`StockOwnBranchContinuity.lean` (namespace `…OwnFixedPoint.ParameterBranchContinuity`): limits of
+fixed points are fixed points on the η and ζ slices (`stockOwnFixedPoint_of_tendsto_eta`,
+`stockOwnFixedPoint_of_tendsto_zeta`); without uniqueness the least fixed point is left-continuous
+in η and the greatest right-continuous, and in ζ the least is right-continuous and the greatest
+left-continuous (`continuousWithinAt_stockOwnLeast_eta_left`,
+`continuousWithinAt_stockOwnGreatest_eta_right`, `continuousWithinAt_stockOwnLeast_zeta_right`,
+`continuousWithinAt_stockOwnGreatest_zeta_left`); at uniqueness parameters both are continuous,
+and failure of continuity gives two fixed points
+(`exists_two_fixedPoints_of_not_continuousAt_stockOwnLeast_eta`, …); in the explicit example the
+least and greatest branches coincide and are continuous for `0 < η ≤ 1` and are eventually
+strictly separated near `η = 3` (`stockOwnLeast_eq_stockOwnGreatest_eta_le_one_example`,
+`continuousAt_stockOwnLeast_eta_le_one_example`,
+`eventually_stockOwnLeast_lt_stockOwnGreatest_eta_example`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
