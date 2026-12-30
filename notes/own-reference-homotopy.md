@@ -836,9 +836,11 @@ local branch in the strength `β` at a non-degenerate fixed point
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. For arbitrary strength `β` the `γr` slice is compact and its
-components project onto closed intervals, but it is not known whether the component through the
-unique `γr = 0` fixed point reaches every `γr ≥ 0` (known only under the small-strength
-threshold). The small-strength thresholds are sufficient, not known to be sharp. For the
+components project onto closed intervals; the component through the unique `γr = 0` fixed point
+reaches every `γr ≥ 0` under the small-strength thresholds above, but for general `β` this is not
+expected: a numerical scan at `γh = 0.8`, `ζ = 2`, `η = 1`, `β = 10` shows the branch from `x₀`
+ending in a fold near `γr ≈ 0.912`, after which only `1/2` remains a fixed point (no Lean
+counterexample is formalized). The small-strength thresholds are sufficient, not known to be sharp. For the
 constrained family `Par` the own-reference graph can be disconnected (the `jumpPar` example), and
 general own-reference branches beyond the explicit `highPoint`/`lowPoint` cases are not
 classified. For the steerability own reference the homotopy is complete for one overseer and for
