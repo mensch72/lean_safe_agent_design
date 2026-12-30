@@ -394,6 +394,72 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    (`waitB_growth_exp_iff`), a bound `r̄` on the growth of the asset
    (`waitB_restricted_exp_iff`), and the ranges in which A and B then hold together
    (`waitA_and_waitB_growth_iff`, `waitA_and_waitB_restricted_iff`).
+7. **[Lean, in part]** What the candidate rules do on the stock (Section 11;
+   `TwoRatesPolicy.lean`, `TwoRatesChoice.lean`, `TwoRatesMetric.lean`): the rule never bans an
+   action (`obey_pos`, `obey_lt_one`, `obey_odds`); the long-term power of a plan in bits is
+   `roundL g θ K V = −logb 2 (roundLoss g θ K V)`, which is the paper's `paperLP` on a pure
+   trajectory for `ξ = 1/ζ`, `ρ = 1` (`paperLP_eq_neg_logb_discSum_of_restLaw_pure`,
+   `discSum_range_roundLoss`); the two-round choice between holding and using (`roundTwoV`,
+   `roundChoice`, `roundSoftPolicy`, `roundChoice_law_use_expanded`, `twoRoundChoice_net_sub`,
+   `twoRoundChoice_odds`, `twoRoundChoice_ban_le`, `twoRoundChoice_use_le`), with worked numbers.
+   Not done: a full `Proposal` instance on a stock chain, the own-reference fixed point (`selfRule`)
+   on the stock, and the policy for general `K`.
+
+## 11. What the candidate rules do on the stock
+
+The least-loss plans of Section 6 are the comparison objects of the metric, not rules for the
+robot. The project's candidate rules decide step by step: the soft formula of
+`notes/proposed-rule.md` (`Proposal.Obeys`) and the earlier one-state family with a reference
+(`Par.rule`, `notes/constrained-rules.md`). What they do on the two-rates stock is computed in
+`Trial/Power/Axioms/TwoRatesPolicy.lean`, `TwoRatesChoice.lean` and `TwoRatesMetric.lean`.
+
+**The rule never bans an action** [Lean]. Under `Proposal.Obeys` every action of the robot's menu
+at a state that is not terminal has a strictly positive probability (`obey_pos`), since the softmax
+is an exponential over a positive sum; where two actions are available no action is certain
+(`obey_lt_one`); and the odds of two actions are `exp` of the difference of their scores
+(`obey_odds`). So on the stock the rule never reproduces the ban of a least-loss plan: it makes
+use unlikely, it does not exclude it.
+
+**The long-term power of a plan is the candidate metric's own `L`** [Lean]. Put
+`roundL g θ K V = −logb 2 (roundLoss g θ K V)` in bits (`TwoRatesPolicy.lean`); it falls as the
+loss rises (`roundL_le_iff`), so a least-loss plan maximises it (`roundCandV_roundL`,
+`roundBanV2_roundL`). For one counted human with `ξ = 1/ζ` and `ρ = 1`, the paper's `paperLP` on a
+pure trajectory is `−logb 2` of the discounted sum of `V(s)^(−η/ζ)` with `g = γ_r` and
+`θ = η/ζ` (`paperLP_eq_neg_logb_discSum_of_restLaw_pure`, `discSum_range_roundLoss`,
+`TwoRatesMetric.lean`), and the step cost `2^(−η P)` is `V^(−η/ζ)` (`twoRates_presentCost`).
+
+**The choice at date 0 of a two-round stock** [Lean]. For `0 ≤ x < R` let `roundTwoV a R x` be the
+plan that uses `x` at date 0 and `R − x` at date 1: `V_0 = x + a (R − x)`, `V_1 = R − x`; it is a
+plan (`roundTwoV_plan`), its loss is `(x + a (R − x))^(−θ) + g (R − x)^(−θ)`
+(`roundLoss_roundTwoV`), and `x = 0` is the ban plan `roundBanV2` (`roundTwoV_hold`). At the choice
+point `roundChoice a g θ R x qH qU` the two actions `hold` and `use` have the long-term powers of
+these plans and the assistance values `qH`, `qU`. The family `Par` with the soft-maximum reference
+gives the probabilities in closed form (`roundChoice_law_use_expanded`), and they are strictly
+mixed: `0 < p(use) < 1` (`roundSoftPolicy_use_pos`, `roundSoftPolicy_use_lt_one`,
+`ban_benchmark_but_soft_use_pos`, `noBan_benchmark_and_soft_use_pos`). With equal assistance and a
+reference `r` at least both powers the net score difference is
+`(B(r) + (1 − w(r)) β_P) (ℓ_hold − ℓ_use)` (`twoRoundChoice_net_sub`), so the rule prefers the
+action with the greater long-term power: in the ban regime (`1 ≤ a + g a^(θ+1)`, where the hold
+plan has least loss) it weakly prefers holding (`twoRoundChoice_ban_le`), and when there is no ban
+(`a + g a^(θ+1) < 1`, where `roundCandV` has least loss) it weakly prefers using as `roundCandV`
+does (`twoRoundChoice_use_le`).
+
+**Worked numbers** [numerically]: `tools/rates/rule_on_stock.py`, `θ = 1`, `R = 1`, and the
+strengths `β = β_A = β_L = β_P = band = floor = scale = 1`, `crit = 0` of `workedPar`, at the
+soft-maximum reference:
+
+| case | `a = g` | `a + g a^(θ+1)` | `x` | loss hold, use | `p(use)`, `p(hold)` |
+|---|---|---|---|---|---|
+| ban | `3/4` | `75/64 ≥ 1` | `1/2` | `25/12`, `37/14` | `0.335`, `0.665` |
+| no ban | `1/2` | `5/8 < 1` | `1/3` (= `roundCandV`) | `5/2`, `9/4` | `0.575`, `0.425` |
+
+So the rule tilts the way the least-loss plan does — hold when the ban criterion holds, use when
+it does not — but stays strictly mixed: the ban is a likelihood, not a prohibition.
+
+**What is not done.** A full `Proposal` instance on a stock chain (a `RoundModel` whose `paperLP`
+is `roundL`, and the whole score with present goal, overseer and harm) is not built; `roundChoice`
+is the one-state family at the soft-maximum reference, with `present` a dummy. The own-reference
+fixed point (`selfRule`) on the stock and the policy for general `K` are not computed.
 
 ## References
 
