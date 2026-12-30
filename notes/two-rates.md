@@ -358,8 +358,11 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    also in the discount factors of the note (`roundBan_first_gamma`,
    `roundGeom_of_exchange_gamma`: `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`, `V_(t+1) = γ_r^(ζ/(ζ+η)) V_t`).
    The share factor `((1 − a k) geomSum k M + k^M)⁻¹` tends to `(1 − k)/(1 − a k)`
-   (`roundShare_tendsto`). That an optimal plan exists, and a sequence of best plans whose share
-   tends to this, are not in Lean.
+   (`roundShare_tendsto`). When there is no ban at the start (`a + g a^(θ+1) < 1`) the explicit
+   plan `roundCandV` (`V_0 = C`, `V_t = c0 C k^(t−1)` with `c0 = (g/(1 − a))^(1/(θ+1))`) is in
+   Lean a plan and is optimal (`roundCandV_best`, `exists_bestRoundPlan_of_noBan`). The case of a
+   ban at the start, and a sequence of best plans whose share tends to the share, are not in
+   Lean.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). In `TwoRatesChoiceWait.lean` the wait with `m` choices at every stay

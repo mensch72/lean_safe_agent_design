@@ -34,6 +34,13 @@ So `a V_(t+1) ≤ V_t` and the total use `∑_{t < K} (V_t − a V_(t+1))` is at
 * **`roundBan_first_gamma`**, **`roundGeom_of_exchange_gamma`**: the ban and the geometric counts
   in the discount factors of the note, `γ_h^ζ + γ_r γ_h^(ζ + η) ≥ 1` and
   `V_(t+1) = γ_r^(ζ/(ζ + η)) V_t` (with `gammaH_pow_exponent`, `gammaR_pow_exponent`).
+* **`roundK`**, **`roundC0`**, **`roundD`**, **`roundCandV`**: the explicit candidate best plan
+  when there is no ban at the start (`a + g a^(θ + 1) < 1`): `V_0 = C`,
+  `V_t = c0 C k^(t − 1)` for `1 ≤ t < K`, with `k = g^(1/(θ+1))`,
+  `c0 = (g/(1 − a))^(1/(θ+1))` and `C = R/(1 + (1 − a) c0 geomSum k (K − 1))`.
+* **`roundCandV_best`**, **`exists_bestRoundPlan_of_noBan`**: in that case the candidate is a
+  plan (`roundCandV_step`, `roundCandV_totalUse`) and no plan has a smaller loss, by the tangent
+  inequality `rpow_neg_tangent` and the weights `roundCandV_lambda`.
 -/
 
 namespace SafeAgents
@@ -974,6 +981,376 @@ theorem roundShare_tendsto {a k : ℝ} (hak1 : a * k < 1)
     field_simp
     ring
   simpa [hval, div_eq_mul_inv] using hinv
+
+
+/-! ### The best plan when there is no ban at the start -/
+
+/-- The geometric factor of Theorem C in rounds, `k = g^(1/(θ + 1))`. -/
+noncomputable def roundK (g θ : ℝ) : ℝ := g ^ (1 / (θ + 1))
+
+/-- The ratio `c0 = (g/(1 − a))^(1/(θ + 1))` of the first two counts of the best plan when
+nothing is held back at the first date. -/
+noncomputable def roundC0 (a g θ : ℝ) : ℝ := (g / (1 - a)) ^ (1 / (θ + 1))
+
+/-- The factor by which `R = C` is divided for the candidate best plan:
+`1 + (1 − a) c0 geomSum k (K − 1)`. -/
+noncomputable def roundD (K : ℕ) (a g θ : ℝ) : ℝ :=
+  1 + (1 - a) * roundC0 a g θ * geomSum (roundK g θ) (K - 1)
+
+/-- **The candidate best plan of Theorem C in rounds when there is no ban at the start**:
+`V_0 = C`, `V_t = c0 C k^(t − 1)` for `1 ≤ t < K`, `V_t = 0` for `K ≤ t`, where
+`C = R / roundD K a g θ`. -/
+noncomputable def roundCandV (K : ℕ) (a g θ R : ℝ) : ℕ → ℝ :=
+  fun t => if t < K then (if t = 0 then R / roundD K a g θ
+    else roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1)) else 0
+
+theorem roundK_pos {g θ : ℝ} (hg0 : 0 < g) : 0 < roundK g θ :=
+  Real.rpow_pos_of_pos hg0 _
+
+theorem roundK_lt_one {g θ : ℝ} (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) : roundK g θ < 1 := by
+  unfold roundK
+  apply Real.rpow_lt_one hg0.le hg1
+  positivity
+
+theorem roundK_pow {g θ : ℝ} (hg0 : 0 < g) (hθ : 0 < θ) :
+    roundK g θ ^ (θ + 1) = g := by
+  unfold roundK
+  rw [← Real.rpow_mul hg0.le]
+  have h : 1 / (θ + 1) * (θ + 1) = 1 := by field_simp
+  rw [h, Real.rpow_one]
+
+theorem roundK_inv_pow {g θ : ℝ} (hg0 : 0 < g) (hθ : 0 < θ) :
+    roundK g θ ^ (-(θ + 1)) = g⁻¹ := by
+  unfold roundK
+  rw [← Real.rpow_mul hg0.le]
+  have h : 1 / (θ + 1) * -(θ + 1) = -1 := by field_simp
+  rw [h, Real.rpow_neg_one]
+
+theorem roundC0_pos {a g θ : ℝ} (ha1 : a < 1) (hg0 : 0 < g) : 0 < roundC0 a g θ :=
+  Real.rpow_pos_of_pos (div_pos hg0 (sub_pos.2 ha1)) _
+
+theorem roundC0_pow {a g θ : ℝ} (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) :
+    roundC0 a g θ ^ (θ + 1) = g / (1 - a) := by
+  unfold roundC0
+  rw [← Real.rpow_mul (div_pos hg0 (sub_pos.2 ha1)).le]
+  have h : 1 / (θ + 1) * (θ + 1) = 1 := by field_simp
+  rw [h, Real.rpow_one]
+
+theorem roundC0_inv_pow {a g θ : ℝ} (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) :
+    roundC0 a g θ ^ (-(θ + 1)) = (1 - a) / g := by
+  unfold roundC0
+  rw [← Real.rpow_mul (div_pos hg0 (sub_pos.2 ha1)).le]
+  have h : 1 / (θ + 1) * -(θ + 1) = -1 := by field_simp
+  rw [h, Real.rpow_neg_one, inv_div]
+
+theorem roundD_pos {K : ℕ} {a g θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) :
+    0 < roundD K a g θ := by
+  unfold roundD
+  have h1 : 0 < 1 - a := by linarith
+  have h2 : 0 < roundC0 a g θ := roundC0_pos ha1 hg0
+  have h3 : 0 ≤ geomSum (roundK g θ) (K - 1) :=
+    geomSum_nonneg (roundK_pos hg0).le _
+  have h4 : 0 < (1 - a) * roundC0 a g θ := mul_pos h1 h2
+  nlinarith [mul_nonneg h4.le h3]
+
+theorem roundCandV_eq_zero (K : ℕ) (a g θ R : ℝ) : roundCandV K a g θ R K = 0 := by
+  unfold roundCandV
+  simp
+
+theorem roundCandV_of_pos {K : ℕ} (a g θ R : ℝ) {t : ℕ} (ht : t < K) (ht0 : t ≠ 0) :
+    roundCandV K a g θ R t =
+      roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1) := by
+  unfold roundCandV
+  simp [ht, ht0]
+
+theorem roundCandV_zero_date {K : ℕ} (a g θ R : ℝ) (hK : 0 < K) :
+    roundCandV K a g θ R 0 = R / roundD K a g θ := by
+  unfold roundCandV
+  simp [hK]
+
+theorem roundCandV_pos {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hR : 0 < R) {t : ℕ} (ht : t < K) : 0 < roundCandV K a g θ R t := by
+  have hD : 0 < roundD K a g θ := roundD_pos ha0 ha1 hg0
+  by_cases ht0 : t = 0
+  · subst ht0
+    rw [roundCandV_zero_date a g θ R (by omega)]
+    exact div_pos hR hD
+  · rw [roundCandV_of_pos a g θ R ht ht0]
+    have hc : 0 < roundC0 a g θ := roundC0_pos (a := a) (g := g) (θ := θ) ha1 hg0
+    have hk := roundK_pos (g := g) (θ := θ) hg0
+    positivity
+
+/-- **The step of the candidate plan at date `0`**: `a c0 ≤ 1` when there is no ban. -/
+theorem roundCandV_step_zero {a g θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hθ : 0 < θ) (hcond : a + g * a ^ (θ + 1) < 1) :
+    a * roundC0 a g θ ≤ 1 := by
+  have hq : 0 < θ + 1 := by linarith
+  have hc0 : 0 < roundC0 a g θ := roundC0_pos (a := a) (g := g) (θ := θ) ha1 hg0
+  have hpos : 0 ≤ a * roundC0 a g θ := mul_nonneg ha0.le hc0.le
+  -- raise to the power `θ + 1`
+  have hpow : (a * roundC0 a g θ) ^ (θ + 1) ≤ (1 : ℝ) ^ (θ + 1) := by
+    rw [Real.one_rpow, Real.mul_rpow ha0.le hc0.le, roundC0_pow ha1 hg0 hθ]
+    rw [mul_div_assoc', div_le_one (sub_pos.2 ha1)]
+    nlinarith [Real.rpow_pos_of_pos ha0 (θ + 1), hcond]
+  exact (Real.rpow_le_rpow_iff hpos zero_le_one hq).1 hpow
+
+
+/-- **The total use of a plan is its first count plus `(1 − a)` times the later counts**:
+for `V_K = 0`, `∑_{t < K} (V_t − a V_(t+1)) = V_0 + (1 − a) ∑_{t < K − 1} V_(t+1)`. -/
+theorem roundTotalUse_eq {K : ℕ} {a : ℝ} {V : ℕ → ℝ} (hVK : V K = 0) :
+    roundTotalUse a K V = V 0 + (1 - a) * ∑ t ∈ Finset.range (K - 1), V (t + 1) := by
+  unfold roundTotalUse
+  rcases Nat.eq_zero_or_pos K with hK | hK
+  · subst hK
+    simp [hVK]
+  · have hK' : K = (K - 1) + 1 := by omega
+    have hA : (∑ t ∈ Finset.range K, V t) =
+        (∑ t ∈ Finset.range (K - 1), V (t + 1)) + V 0 := by
+      conv_lhs => rw [hK']
+      exact Finset.sum_range_succ' (fun t => V t) (K - 1)
+    have hB : (∑ t ∈ Finset.range K, V (t + 1)) =
+        (∑ t ∈ Finset.range (K - 1), V (t + 1)) + V K := by
+      conv_lhs => rw [hK']
+      rw [Finset.sum_range_succ]
+      simp only [show K - 1 + 1 = K by omega]
+    have hsum : (∑ t ∈ Finset.range K, (V t - a * V (t + 1))) =
+        (∑ t ∈ Finset.range K, V t) - a * (∑ t ∈ Finset.range K, V (t + 1)) := by
+      rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+    rw [hsum, hA, hB, hVK]
+    ring
+
+/-- **The step of the candidate plan**: `a V_(t+1) ≤ V_t` when there is no ban at the start. -/
+theorem roundCandV_step {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hcond : a + g * a ^ (θ + 1) < 1) (hR : 0 < R)
+    {t : ℕ} (ht : t < K) :
+    a * roundCandV K a g θ R (t + 1) ≤ roundCandV K a g θ R t := by
+  have hD : 0 < roundD K a g θ := roundD_pos ha0 ha1 hg0
+  have hC : 0 < R / roundD K a g θ := div_pos hR hD
+  have hk0 : 0 < roundK g θ := roundK_pos hg0
+  have hk1 : roundK g θ < 1 := roundK_lt_one hg0 hg1 hθ
+  have hac0 : a * roundC0 a g θ ≤ 1 := roundCandV_step_zero ha0 ha1 hg0 hθ hcond
+  by_cases ht0 : t = 0
+  · subst ht0
+    by_cases hK1 : K = 1
+    · subst hK1
+      rw [roundCandV_eq_zero, mul_zero]
+      exact hC.le
+    · have hlt1 : 1 < K := by omega
+      have hV1 : roundCandV K a g θ R 1 =
+          roundC0 a g θ * (R / roundD K a g θ) := by
+        rw [roundCandV_of_pos a g θ R hlt1 (by norm_num)]
+        simp
+      rw [roundCandV_zero_date a g θ R (by omega), hV1]
+      calc a * (roundC0 a g θ * (R / roundD K a g θ))
+          = (a * roundC0 a g θ) * (R / roundD K a g θ) := by ring
+        _ ≤ 1 * (R / roundD K a g θ) := mul_le_mul_of_nonneg_right hac0 hC.le
+        _ = R / roundD K a g θ := one_mul _
+  · have ht1 : 1 ≤ t := by omega
+    by_cases hnext : t + 1 < K
+    · have hVt := roundCandV_of_pos a g θ R ht ht0
+      have hVt1 := roundCandV_of_pos a g θ R hnext (by omega)
+      rw [show t + 1 - 1 = t by omega] at hVt1
+      rw [hVt, hVt1]
+      have hpow : roundK g θ ^ t = roundK g θ ^ (t - 1) * roundK g θ := by
+        have := pow_succ (roundK g θ) (t - 1)
+        rwa [show t - 1 + 1 = t by omega] at this
+      rw [hpow]
+      have hak : a * roundK g θ ≤ 1 := by nlinarith
+      have hfac : 0 ≤ roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1) := by
+        have hc0 : 0 < roundC0 a g θ := roundC0_pos (a := a) (g := g) (θ := θ) ha1 hg0
+        positivity
+      have h1 : (a * roundK g θ) *
+          (roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1)) ≤
+          1 * (roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1)) :=
+        mul_le_mul_of_nonneg_right hak hfac
+      calc a * (roundC0 a g θ * (R / roundD K a g θ) *
+            (roundK g θ ^ (t - 1) * roundK g θ))
+          = (a * roundK g θ) *
+            (roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1)) := by ring
+        _ ≤ 1 * (roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1)) := h1
+        _ = roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1) := by ring
+    · have hKt1 : t + 1 = K := by omega
+      rw [hKt1, roundCandV_eq_zero, mul_zero]
+      exact (roundCandV_pos ha0 ha1 hg0 hR ht).le
+
+/-- **The sum of the later counts of the candidate plan**:
+`∑_{t < K − 1} V_(t+1) = c0 C geomSum k (K − 1)`. -/
+theorem roundCandV_sum_tail {K : ℕ} {a g θ R : ℝ} :
+    (∑ t ∈ Finset.range (K - 1), roundCandV K a g θ R (t + 1)) =
+      roundC0 a g θ * (R / roundD K a g θ) * geomSum (roundK g θ) (K - 1) := by
+  rcases Nat.eq_zero_or_pos K with hK | hK
+  · subst hK
+    simp [geomSum]
+  · have hterm : ∀ t ∈ Finset.range (K - 1),
+        roundCandV K a g θ R (t + 1) =
+          roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ t := by
+      intro t ht
+      have hlt : t + 1 < K := by have := Finset.mem_range.mp ht; omega
+      rw [roundCandV_of_pos a g θ R hlt (by omega), show t + 1 - 1 = t by omega]
+    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, geomSum]
+
+/-- **The candidate plan uses the whole stock**: for `K ≥ 1` its total use is `R`. -/
+theorem roundCandV_totalUse {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hR : 0 < R) (hK : 1 ≤ K) :
+    roundTotalUse a K (roundCandV K a g θ R) = R := by
+  have hD : 0 < roundD K a g θ := roundD_pos (K := K) (a := a) (g := g) (θ := θ) ha0 ha1 hg0
+  have hDne : roundD K a g θ ≠ 0 := hD.ne'
+  rw [roundTotalUse_eq (roundCandV_eq_zero K a g θ R), roundCandV_sum_tail,
+    roundCandV_zero_date a g θ R (by omega)]
+  have hDval : 1 + (1 - a) * roundC0 a g θ * geomSum (roundK g θ) (K - 1) ≠ 0 := by
+    simpa [roundD] using hDne
+  rw [show roundD K a g θ = 1 + (1 - a) * roundC0 a g θ * geomSum (roundK g θ) (K - 1) from rfl]
+  field_simp [hDval]
+
+
+
+/-- **The tangent inequality for `x ↦ x^(−θ)`**: for `x, y > 0`,
+`y^(−θ) − x^(−θ) ≥ −θ x^(−θ−1) (y − x)`. -/
+theorem rpow_neg_tangent {θ x y : ℝ} (hθ : 0 < θ) (hx : 0 < x) (hy : 0 < y) :
+    -(θ * x ^ (-(θ + 1)) * (y - x)) ≤ y ^ (-θ) - x ^ (-θ) := by
+  rcases le_total x y with hxy | hxy
+  · have h := (rpow_neg_sub_bounds_pt hθ hx hxy).2
+    linarith
+  · have h := (rpow_neg_sub_bounds_pt hθ hy hxy).1
+    have h' : -(θ * x ^ (-(θ + 1)) * (y - x)) = θ * x ^ (-(θ + 1)) * (x - y) := by ring
+    rw [h']
+    exact h
+
+/-- **The weights of the exchange bracket in the candidate plan**: for `1 ≤ t < K`,
+`g^t V_t^(−θ−1) = (1 − a) V_0^(−θ−1)`. -/
+theorem roundCandV_lambda {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hθ : 0 < θ) (hR : 0 < R) {t : ℕ} (ht1 : 1 ≤ t) (ht : t < K) :
+    g ^ t * roundCandV K a g θ R t ^ (-(θ + 1)) =
+      (1 - a) * roundCandV K a g θ R 0 ^ (-(θ + 1)) := by
+  have hK : 0 < K := by omega
+  have hq : θ + 1 ≠ 0 := by linarith
+  have hD : 0 < roundD K a g θ := roundD_pos ha0 ha1 hg0
+  have hC : 0 < R / roundD K a g θ := div_pos hR hD
+  have hc0 : 0 < roundC0 a g θ := roundC0_pos (a := a) (g := g) (θ := θ) ha1 hg0
+  have hk : 0 < roundK g θ := roundK_pos hg0
+  have hVt := roundCandV_of_pos a g θ R ht (by omega)
+  rw [hVt, roundCandV_zero_date a g θ R hK]
+  have hcpow : roundC0 a g θ ^ (-(θ + 1)) = (1 - a) / g := roundC0_inv_pow ha1 hg0 hθ
+  have hkpow : (roundK g θ ^ (t - 1)) ^ (-(θ + 1)) = (g⁻¹) ^ (t - 1) := by
+    rw [← Real.rpow_natCast_mul hk.le (t - 1) (-(θ + 1))]
+    rw [show ((t - 1 : ℕ) : ℝ) * (-(θ + 1)) = (-(θ + 1)) * ((t - 1 : ℕ) : ℝ) by ring]
+    rw [← rpow_pow_nat hk.le (t - 1), roundK_inv_pow hg0 hθ]
+  have hmul : (roundC0 a g θ * (R / roundD K a g θ) * roundK g θ ^ (t - 1)) ^ (-(θ + 1)) =
+      roundC0 a g θ ^ (-(θ + 1)) * (R / roundD K a g θ) ^ (-(θ + 1)) *
+        (roundK g θ ^ (t - 1)) ^ (-(θ + 1)) := by
+    rw [Real.mul_rpow (mul_pos hc0 hC).le (pow_pos hk (t - 1)).le,
+      Real.mul_rpow hc0.le hC.le]
+  rw [hmul, hcpow, hkpow]
+  have hgpow : (g⁻¹) ^ (t - 1) = (g ^ t)⁻¹ * g := by
+    rw [inv_pow]
+    have hpowt : g ^ t = g ^ (t - 1) * g := by
+      have := pow_succ g (t - 1)
+      rwa [show t - 1 + 1 = t by omega] at this
+    rw [hpowt]
+    have hgne : g ≠ 0 := hg0.ne'
+    have hne : g ^ (t - 1) ≠ 0 := pow_ne_zero _ hgne
+    rw [mul_inv]
+    field_simp [hgne, hne]
+  rw [hgpow]
+  field_simp [hg0.ne']
+
+
+/-- **The candidate plan is best when there is no ban at the start**: if
+`a + g a^(θ + 1) < 1` and `R > 0`, then `roundCandV K a g θ R` is a plan and no plan has a
+smaller loss. -/
+theorem roundCandV_best {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R) (hcond : a + g * a ^ (θ + 1) < 1) :
+    RoundPlan K a R (roundCandV K a g θ R) ∧
+      ∀ W : ℕ → ℝ, RoundPlan K a R W →
+        roundLoss g θ K (roundCandV K a g θ R) ≤ roundLoss g θ K W := by
+  set V := roundCandV K a g θ R with hV
+  have hPlan : RoundPlan K a R V := by
+    refine ⟨roundCandV_eq_zero K a g θ R, ?_, ?_, ?_⟩
+    · intro t ht; exact roundCandV_pos ha0 ha1 hg0 hR ht
+    · intro t ht; exact roundCandV_step ha0 ha1 hg0 hg1 hθ hcond hR ht
+    · change roundTotalUse a K V ≤ R
+      by_cases hK : K = 0
+      · subst hK; unfold roundTotalUse; simp [hR.le]
+      · have hK1 : 1 ≤ K := by omega
+        rw [hV]
+        rw [roundCandV_totalUse ha0 ha1 hg0 hR hK1]
+  refine ⟨hPlan, fun W hW => ?_⟩
+  rcases Nat.eq_zero_or_pos K with hK | hKpos
+  · subst hK
+    simp [roundLoss]
+  have hVzero : V K = 0 := roundCandV_eq_zero K a g θ R
+  -- the tangent inequality, term by term
+  have hstep : ∀ t < K,
+      θ * (g ^ t * V t ^ (-(θ + 1)) * (V t - W t)) ≤
+        g ^ t * (W t ^ (-θ) - V t ^ (-θ)) := by
+    intro t ht
+    have hVt : 0 < V t := roundCandV_pos ha0 ha1 hg0 hR ht
+    have hWt : 0 < W t := hW.2.1 t ht
+    have h := rpow_neg_tangent (θ := θ) hθ hVt hWt
+    have h' : θ * (V t ^ (-(θ + 1)) * (V t - W t)) =
+        -(θ * V t ^ (-(θ + 1)) * (W t - V t)) := by ring
+    have hmul := mul_le_mul_of_nonneg_left h (pow_nonneg hg0.le t)
+    calc θ * (g ^ t * V t ^ (-(θ + 1)) * (V t - W t))
+        = g ^ t * (θ * (V t ^ (-(θ + 1)) * (V t - W t))) := by ring
+      _ ≤ g ^ t * (W t ^ (-θ) - V t ^ (-θ)) := by
+            rw [h']
+            simpa [mul_assoc] using hmul
+  -- the weighted sum of the differences of the counts
+  set S : ℝ := (V 0 - W 0) + (1 - a) *
+    ∑ t ∈ Finset.range (K - 1), (V (t + 1) - W (t + 1)) with hSdef
+  have hS : S = roundTotalUse a K V - roundTotalUse a K W := by
+    rw [roundTotalUse_eq hVzero, roundTotalUse_eq hW.1]
+    unfold S
+    simp only [Finset.sum_sub_distrib]
+    ring
+  have hSnonneg : 0 ≤ S := by
+    rw [hS, roundCandV_totalUse ha0 ha1 hg0 hR hKpos]
+    have hWuse : roundTotalUse a K W ≤ R := hW.2.2.2
+    linarith
+  have hlam_sum : (∑ t ∈ Finset.range K, g ^ t * V t ^ (-(θ + 1)) * (V t - W t)) =
+      V 0 ^ (-(θ + 1)) * S := by
+    have hK' : K = (K - 1) + 1 := by omega
+    rw [hK', Finset.sum_range_succ']
+    have hf0 : g ^ (0 : ℕ) * V 0 ^ (-(θ + 1)) * (V 0 - W 0) =
+        V 0 ^ (-(θ + 1)) * (V 0 - W 0) := by simp
+    rw [hf0]
+    have hft : ∀ t ∈ Finset.range (K - 1),
+        g ^ (t + 1) * V (t + 1) ^ (-(θ + 1)) * (V (t + 1) - W (t + 1)) =
+          (1 - a) * V 0 ^ (-(θ + 1)) * (V (t + 1) - W (t + 1)) := by
+      intro t ht
+      have hlt : t + 1 < K := by have := Finset.mem_range.mp ht; omega
+      rw [roundCandV_lambda ha0 ha1 hg0 hθ hR (t := t + 1) (by omega) hlt]
+    rw [Finset.sum_congr rfl hft, ← Finset.mul_sum]
+    unfold S
+    ring
+  -- combine
+  have hsum_step := Finset.sum_le_sum (fun t ht => hstep t (Finset.mem_range.mp ht))
+  have hdiff : roundLoss g θ K W - roundLoss g θ K V =
+      ∑ t ∈ Finset.range K, g ^ t * (W t ^ (-θ) - V t ^ (-θ)) := by
+    unfold roundLoss
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    ring
+  have hθsum : (∑ t ∈ Finset.range K,
+      θ * (g ^ t * V t ^ (-(θ + 1)) * (V t - W t))) =
+      θ * (V 0 ^ (-(θ + 1)) * S) := by
+    rw [← Finset.mul_sum, hlam_sum]
+  have hnonneg : 0 ≤ roundLoss g θ K W - roundLoss g θ K V := by
+    rw [hdiff]
+    refine le_trans ?_ hsum_step
+    rw [hθsum]
+    have hV0pow : 0 < V 0 ^ (-(θ + 1)) :=
+      Real.rpow_pos_of_pos (roundCandV_pos ha0 ha1 hg0 hR (by omega)) _
+    exact mul_nonneg hθ.le (mul_nonneg hV0pow.le hSnonneg)
+  linarith
+
+/-- **Existence of a best plan when there is no ban at the start**. -/
+theorem exists_bestRoundPlan_of_noBan {K : ℕ} {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (hcond : a + g * a ^ (θ + 1) < 1) :
+    ∃ V : ℕ → ℝ, RoundPlan K a R V ∧
+      ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W :=
+  ⟨roundCandV K a g θ R, roundCandV_best ha0 ha1 hg0 hg1 hθ hR hcond⟩
 
 end TwoRates
 

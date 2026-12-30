@@ -58,7 +58,9 @@ exchange bracket under shifting use between neighbouring dates (`roundExchange_n
 `1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`), the geometric counts
 `V_(t+1) = k V_t` with `k = g^(1/(θ+1))` (`roundGeom_of_exchange`, `roundGeom_tail`,
 `roundStock_tail_geom`, `roundFirstRatio`), also in the discount factors (`roundBan_first_gamma`,
-`roundGeom_of_exchange_gamma`). An independent audit of these
+`roundGeom_of_exchange_gamma`), and the optimal plan when there is no ban at the start
+(`roundCandV_best`, `exists_bestRoundPlan_of_noBan`: `V_0 = C`, `V_t = c0 C k^(t−1)` with
+`c0 = (g/(1 − a))^(1/(θ+1))`). An independent audit of these
 statements and of the Axiom B failure lemmas found no mismatch in the formal statements (examples
 in `.ultramath/` only; edge cases checked: `t + 1 < K` in `roundTotalUse_shiftUse`, `ω_r = 0`,
 `K = 0`, non-vacuity on small plans); two docstring wordings were corrected. No axiom is stated on
