@@ -757,6 +757,30 @@ e.g. `γh = 1/4`, `ζ = 1`, `γr = 1`, `η = 1` has unique fixed point `1/2`
 (`tendsto_stockOwnExtremes_small_eta`), and as `ζ → ∞` for `0 < γh ≤ 1`
 (`tendsto_stockOwnExtremes_large_zeta`).
 
+**The connected fixed-point branch through `(0, 1/2)`** [Lean].
+`TwoRatesStockOwnConnectedBranch.lean` (namespace `…M3ConnectedBranch`): for `0 < γh`, `0 < ζ`,
+`0 < η/ζ`, `0 ≤ γr`, the connected component of `stockOwnS = {(β,x) : β ≥ 0, 1/2 ≤ x ≤ 1,
+fixed point}` through `(0, 1/2)` has strength projection exactly `[0, ∞)`
+(`fst_connectedComponentIn_stockOwnS`). Proof: if `r(1/2) > ℓu` then `stockOwnDelta < 0` on
+`[1/2, 1)` (`delta_neg_of_mem_Ico`), and solving the logarithmic fixed-point equation for `β`
+gives the explicit preconnected branch
+`fixedPointBranch = {(log ((1−x)/x)/Δ(x), x) : x ∈ [1/2, 1)}` inside `stockOwnS` through
+`(0, 1/2)` (`isPreconnected_fixedPointBranch`, `fixedPointBranch_subset_stockOwnS`,
+`zero_half_mem_fixedPointBranch`), and `exists_stockOwnFixedPoint` places it above every
+`β ≥ 0`; if `r(1/2) ≤ ℓu` the horizontal half-line `{(β, 1/2)}` lies in `stockOwnS`. So the
+component through `(0, 1/2)` is a connected set of fixed points meeting every strength, even
+where the least branch jumps (`ici_zero_subset_fst_connectedComponentIn_stockOwnS_saddle`).
+
+**The completed graph and its closure** [Lean]. `TwoRatesStockOwnCompletedClosure.lean`
+(namespace `…M4Closure`): `stockOwnS` is closed (`isClosed_stockOwnS`); for a monotone `L` the
+one-sided endpoints `(x, L(x−))` and `(x, L(x+))` lie in the closure of the graph
+(`leftLimitOn_mem_closure_graphOn`, `rightLimitOn_mem_closure_graphOn`), but the completed
+graph can contain points outside it: `(1, 1/2)` is in the completed graph of a step function
+and not in the closure of its graph (`monotoneStep_midpoint_not_mem_closure_graphOn`,
+`completedGraph_monotoneStep_not_subset_closure_graphOn`), and at the saddle node `(β₀, 3/4)`
+is in the completed graph of `stockOwnLeast` and not in the closure of the fixed-point set
+(`saddle_completedGraph_not_subset_closure_stockOwnS`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

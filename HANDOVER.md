@@ -178,6 +178,12 @@ countable discontinuities (`countable_not_continuousWithinAt_stockOwnLeast`);
 `stockOwnFixedPoint_iff_half_of_power_bound`, `stockOwnFixedPoint_iff_half_of_small_gammah`,
 `stockOwnFixedPoint_iff_half_of_large_zeta`, `tendsto_stockOwnExtremes_small_gammah`,
 `tendsto_stockOwnExtremes_small_eta`, `tendsto_stockOwnExtremes_large_zeta`;
+`TwoRatesStockOwnCompletedClosure.lean`: `isClosed_stockOwnS`,
+`leftLimitOn_mem_closure_graphOn`, `saddle_completedGraph_not_subset_closure_stockOwnS`;
+`TwoRatesStockOwnConnectedBranch.lean`: `fixedPointBranch`,
+`ici_zero_subset_fst_connectedComponentIn_stockOwnS`, `fst_connectedComponentIn_stockOwnS`
+(`Prod.fst '' connectedComponentIn (stockOwnS γh ζ γr η) (0, 1/2) = Ici 0`), and the
+saddle-node instance;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
