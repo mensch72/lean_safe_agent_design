@@ -916,6 +916,19 @@ pure-power law (`tendsto_law_atBot`); the soft maximum tends to the hard maximum
 (`tendsto_softMax_atTop`), with the uniform-tie law when the maximisers share the remaining
 data (`tendsto_law_betaP_atTop_tie_uniform`, `boltz_const_eq_inv_length`).
 
+**The constrained family `Par` with the own reference** [Lean]. `ParOwnBranch.lean` (namespace
+`SafeAgents.Constrained.ParOwnBranch`): the own-reference relation of a `ChoicePoint`
+(`own P c r : c.present (P.law c r) = r`, `ReferenceVersions`) is solved in closed form on two
+explicit non-vacuous examples with strengths `(β_A, β_P)`. On `highPoint` (equal continuations,
+assistance `1` vs `0`, `present p = 1 + p true/2`) every own solution has weight 1 and
+`high_own_iff : own P highPoint r ↔ r = 1 + sigmoid β_A/2`; on `lowPoint` (continuations `1` vs
+`0`, `present p = −1 + p true/2`) every solution has weight 0 and zero shortfall and
+`low_own_iff : own P lowPoint r ↔ r = −1 + sigmoid β_P/2`. In both cases the own solution exists,
+is unique, is the least and the greatest own solution, is strictly monotone and continuous in
+the varying strength, equals `5/4` (resp. `−3/4`) at strength `0`, and its graph is connected
+and projects onto all real values of the strength (`isConnected_highGraph`, `fst_highGraph`, and
+the low analogues).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
