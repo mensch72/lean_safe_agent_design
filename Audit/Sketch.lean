@@ -529,6 +529,7 @@ import Trial.Power.OwnReference.StockOwnJointSlice
 import Trial.Power.OwnReference.StockOwnJumps
 import Trial.Power.OwnReference.StockOwnLimit
 import Trial.Power.OwnReference.StockOwnLocalFoldCalculus
+import Trial.Power.OwnReference.StockOwnMiddleCubicVieta
 import Trial.Power.OwnReference.StockOwnMultiplicity
 import Trial.Power.OwnReference.StockOwnMultiplicityTransitions
 import Trial.Power.OwnReference.StockOwnNoDiscount

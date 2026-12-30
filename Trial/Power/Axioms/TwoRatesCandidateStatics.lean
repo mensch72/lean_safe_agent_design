@@ -181,4 +181,111 @@ theorem tendsto_roundL_roundBanCandV_one {a θ R : ℝ}
     roundLoss_roundBanCandV_pos ha0 ha1 zero_lt_one hθ hR hsK
   simpa only [roundL] using (hloss.logb (b := 2) hpos.ne').neg
 
+/-- The singular zero-discount tail factor, with the divergent negative power
+removed.  The remaining factor has a finite explicit limit. -/
+theorem roundBan_tail_factor_eq {a g θ : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (s : ℕ) :
+    g ^ (s + 1) * (roundBanRho a g θ s) ^ (-θ) =
+      roundBanRho a g θ s *
+        (((1 - a) * roundPeakH a (roundPeakB a g θ) s) /
+          a ^ ((θ + 1) * (s : ℝ))) := by
+  let ρ := roundBanRho a g θ s
+  let H := roundPeakH a (roundPeakB a g θ) s
+  let A := a ^ ((θ + 1) * (s : ℝ))
+  have hρ : 0 < ρ := roundBanRho_pos ha0 ha1 hg0 s
+  have hH : 0 < H := roundPeakH_pos ha0 (roundPeakB_pos ha0 hg0) s
+  have hA : 0 < A := Real.rpow_pos_of_pos ha0 _
+  have hρpow : ρ ^ (θ + 1) = g ^ (s + 1) * A / ((1 - a) * H) := by
+    have h := roundBanRho_pow (a := a) (g := g) (θ := θ) ha0 ha1 hg0 hθ s
+    have hb := roundPeakB_pow (a := a) (g := g) (θ := θ) ha0 s
+    dsimp [ρ, H, A]
+    rw [h, hb, pow_succ']
+    ring
+  have hneg : ρ ^ (-θ) = ρ / ρ ^ (θ + 1) := by
+    calc
+      ρ ^ (-θ) = ρ ^ (1 - (θ + 1)) := by congr 1 <;> ring
+      _ = ρ ^ (1 : ℝ) / ρ ^ (θ + 1) := Real.rpow_sub hρ _ _
+      _ = ρ / ρ ^ (θ + 1) := by rw [Real.rpow_one]
+  change g ^ (s + 1) * ρ ^ (-θ) = ρ * (((1 - a) * H) / A)
+  rw [hneg, hρpow]
+  have hden : (1 - a) * H ≠ 0 := (mul_pos (sub_pos.mpr ha1) hH).ne'
+  have hgp : g ^ (s + 1) ≠ 0 := pow_ne_zero _ hg0.ne'
+  field_simp [hρ.ne', hA.ne', hden, hgp]
+  <;> ring
+
+/-- The singular tail factor in the fixed-ban loss tends to zero at zero
+discount. -/
+theorem tendsto_roundBan_tail_factor_zero {a θ : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hθ : 0 < θ) (s : ℕ) :
+    Tendsto (fun g : ℝ => g ^ (s + 1) * (roundBanRho a g θ s) ^ (-θ))
+      (nhdsWithin 0 (Ioi 0)) (nhds 0) := by
+  have hρ := tendsto_roundBanRho_zero (a := a) (θ := θ) ha0 ha1 hθ s
+  have hH := tendsto_roundPeakH_zero (a := a) θ s
+  have hden : Tendsto (fun g : ℝ => (1 - a) * roundPeakH a (roundPeakB a g θ) s)
+      (nhdsWithin 0 (Ioi 0)) (nhds ((1 - a) * a ^ s)) :=
+    tendsto_const_nhds.mul hH
+  have hfactor := hden.div_const (a ^ ((θ + 1) * (s : ℝ)))
+  have hlim : Tendsto
+      (fun g : ℝ => roundBanRho a g θ s *
+        (((1 - a) * roundPeakH a (roundPeakB a g θ) s) /
+          a ^ ((θ + 1) * (s : ℝ))))
+      (nhdsWithin 0 (Ioi 0)) (nhds 0) := by
+    simpa using hρ.mul hfactor
+  apply hlim.congr'
+  filter_upwards [self_mem_nhdsWithin] with g hg
+  exact (roundBan_tail_factor_eq ha0 ha1 hg hθ s).symm
+
+/-- At zero discount the fixed-ban candidate's loss tends to the date-zero
+prefix contribution `(a ^ s * R) ^ (-θ)`; the entire active tail vanishes. -/
+theorem tendsto_roundLoss_roundBanCandV_zero {a θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (K s : ℕ) (hsK : s < K) :
+    Tendsto (fun g : ℝ => roundLoss g θ K (roundBanCandV K a g θ R s))
+      (nhdsWithin 0 (Ioi 0)) (nhds ((a ^ s * R) ^ (-θ))) := by
+  have hD := tendsto_roundPeakD_zero (a := a) (θ := θ) ha0 ha1 hθ K s
+  have hC : Tendsto (fun g : ℝ => R / roundPeakD K a g θ s)
+      (nhdsWithin 0 (Ioi 0)) (nhds R) := by
+    have h := (tendsto_const_nhds (x := R) (f := nhdsWithin 0 (Ioi 0))).div hD one_ne_zero
+    convert h using 1
+    rw [div_one]
+  have hCpow := hC.rpow_const (p := -θ) (Or.inl hR.ne')
+  have hbase : Tendsto (fun g : ℝ => g * a ^ θ) (nhdsWithin 0 (Ioi 0))
+      (nhds 0) := by
+    simpa using tendsto_id_zero_right.mul_const (a ^ θ)
+  have hgeomPre : Tendsto (fun g : ℝ => geomSum (g * a ^ θ) (s + 1))
+      (nhdsWithin 0 (Ioi 0)) (nhds (geomSum 0 (s + 1))) := by
+    simpa only [Function.comp_def] using
+      (continuousAt_geomSum 0 (s + 1)).tendsto.comp hbase
+  have hpre := hgeomPre.const_mul ((a ^ s) ^ (-θ))
+  have hfactor := tendsto_roundBan_tail_factor_zero (a := a) (θ := θ) ha0 ha1 hθ s
+  have hgeomTail := tendsto_geomSum_roundK_zero (θ := θ) hθ (K - s - 1)
+  have htail := hfactor.mul hgeomTail
+  have hlim := hCpow.mul (hpre.add htail)
+  have hlim' : Tendsto
+      (fun g : ℝ => (R / roundPeakD K a g θ s) ^ (-θ) *
+        ((a ^ s) ^ (-θ) * geomSum (g * a ^ θ) (s + 1) +
+          g ^ (s + 1) * (roundBanRho a g θ s) ^ (-θ) *
+            geomSum (roundK g θ) (K - s - 1)))
+      (nhdsWithin 0 (Ioi 0)) (nhds (R ^ (-θ) * (a ^ s) ^ (-θ))) := by
+    simpa [geomSum_at_zero] using hlim
+  rw [show R ^ (-θ) * (a ^ s) ^ (-θ) = (a ^ s * R) ^ (-θ) by
+    rw [Real.mul_rpow (pow_pos ha0 s).le hR.le]
+    ring] at hlim'
+  apply hlim'.congr'
+  filter_upwards [self_mem_nhdsWithin] with g hg
+  exact (roundLoss_roundBanCandV ha0 ha1 hg hθ hR hsK).symm
+
+/-- At zero discount the fixed-ban candidate's long-term power tends to minus
+the logarithm of its limiting prefix loss. -/
+theorem tendsto_roundL_roundBanCandV_zero {a θ R : ℝ}
+    (ha0 : 0 < a) (ha1 : a < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (K s : ℕ) (hsK : s < K) :
+    Tendsto (fun g : ℝ => roundL g θ K (roundBanCandV K a g θ R s))
+      (nhdsWithin 0 (Ioi 0))
+      (nhds (-Real.logb 2 ((a ^ s * R) ^ (-θ)))) := by
+  have hloss := tendsto_roundLoss_roundBanCandV_zero ha0 ha1 hθ hR K s hsK
+  have hpos : 0 < (a ^ s * R) ^ (-θ) :=
+    Real.rpow_pos_of_pos (mul_pos (pow_pos ha0 s) hR) _
+  simpa only [roundL] using (hloss.logb (b := 2) hpos.ne').neg
+
 end SafeAgents.TwoRates

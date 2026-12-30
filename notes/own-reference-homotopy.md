@@ -1541,6 +1541,16 @@ of the right one is `{x₀ ∈ [1/2,1] : y < x₀}`
 (`stockOwnIterFrom_tendsto_iff_of_three_ordered_middleFixedPoint` and its `left`/`middle`/`right`
 `_iff` corollaries).
 
+`StockOwnMiddleCubicVieta.lean` (namespace `…OwnFixedPoint.MiddleCubicVieta`): at strength
+`2 * log 2` the own losses of middle-regime fixed points are roots of the monic cubic
+`L^3 − U L^2 + V^2 L − H V^2` (`stockMiddleLossCubic`,
+`stockMiddleLossCubic_eq_zero_of_stockMiddleFixedPoint`, from `stockMiddleCubic`), so three
+distinct middle fixed points satisfy Vieta's relations in the own loss
+(`stockMiddleFixedPoint_three_loss_vieta`: sum `U`, pairwise sum `V^2`, product `H V^2`) and,
+since `stockOwnLoss` is affine with nonzero slope `H − U` and hence injective, in the hold
+probability as well (`stockMiddleFixedPoint_three_vieta`), via the general Vieta lemma
+`monicCubic_vieta_of_three_distinct_roots`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

@@ -689,7 +689,10 @@ horizon (`Trial/Power/Axioms/TwoRatesCandidateStatics.lean`:
 `strictMono_roundLoss_roundCandV_succ`, `strictAnti_roundL_roundCandV_succ`), with explicit limits
 at `g → 0⁺` and `g → 1⁻` for the no-ban and initial-ban candidates
 (`tendsto_roundLoss_roundCandV_zero`, `tendsto_roundLoss_roundCandV_one`,
-`tendsto_roundLoss_roundBanCandV_one`, and the `roundL` versions).
+`tendsto_roundLoss_roundBanCandV_one`, and the `roundL` versions); at zero discount the fixed-ban candidate's loss tends to the prefix
+contribution `(a^s R)^(−θ)` while its active tail vanishes (`roundBan_tail_factor_eq`,
+`tendsto_roundBan_tail_factor_zero`, `tendsto_roundLoss_roundBanCandV_zero`,
+`tendsto_roundL_roundBanCandV_zero`).
 
 ## References
 
