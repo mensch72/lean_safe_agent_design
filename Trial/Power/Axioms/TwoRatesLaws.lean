@@ -17,6 +17,8 @@ import Mathlib.Analysis.Convex.Integral
   "Axiom A holds for stays of all laws if `ζ ω_H > ω_r` and `ζ ≥ 1`".
 * **`not_disc_rpow_lt_disc_sure`**: if `ζ ω_H ≤ ω_r`, every sure stay of positive length has
   `¬ (disc ω_H d)^ζ < disc ω_r d`.
+* **`twoPoint`**, **`disc_twoPoint`**: the stay that is short with probability `p` and long
+  otherwise, with discount `p e^(−ω ε) + (1 − p) e^(−ω T)`.
 -/
 
 namespace SafeAgents
@@ -24,6 +26,7 @@ namespace SafeAgents
 namespace TwoRates
 
 open MeasureTheory Filter
+open scoped ENNReal
 
 /-- `e^(−ω t)` raised to `ζ` is `e^(−ζ ω t)`. -/
 theorem expFactor_pow_eq (ω ζ t : ℝ) : expFactor ω t ^ ζ = expFactor (ζ * ω) t := by
@@ -118,6 +121,46 @@ theorem not_disc_rpow_lt_disc_sure {ζ ωH ωr : ℝ} (hrate : ζ * ωH ≤ ωr)
   intro h
   rw [expFactor, expFactor, Real.exp_lt_exp] at h
   nlinarith
+
+
+/-! ### Two-point laws -/
+
+/-- **A stay that is short with probability `p` and long otherwise**: the law
+`p • δ_ε + (1 − p) • δ_T` on `[0, ∞)`. -/
+noncomputable def twoPoint (p : ℝ≥0∞) (ε T : ℝ) (hε : 0 ≤ ε) (hT : 0 ≤ T) (hp : p ≤ 1) :
+    RandTime where
+  law := p • Measure.dirac ε + (1 - p) • Measure.dirac T
+  nonneg := by
+    have h1 : ε ∉ Set.Iio (0 : ℝ) := by simpa using hε
+    have h2 : T ∉ Set.Iio (0 : ℝ) := by simpa using hT
+    rw [add_apply, smul_apply, smul_apply]
+    rw [Measure.dirac_apply' _ measurableSet_Iio, Measure.dirac_apply' _ measurableSet_Iio]
+    simp [h1, h2]
+  mass := by
+    rw [add_apply, smul_apply, smul_apply]
+    simp only [Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
+    exact add_tsub_cancel_of_le hp
+
+/-- the two parts of a two-point law are laws of a wait. -/
+theorem twoPoint_part (p : ℝ≥0∞) (ε : ℝ) (hε : 0 ≤ ε) (hp : p ≤ 1) :
+    IsTimeLaw (p • Measure.dirac ε) where
+  nonneg := by
+    have h1 : ε ∉ Set.Iio (0 : ℝ) := by simpa using hε
+    rw [smul_apply, Measure.dirac_apply' _ measurableSet_Iio]
+    simp [h1]
+  le_one := by
+    rw [smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
+    exact hp
+
+/-- **The discount of a two-point stay** is the weighted sum of the two discounts. -/
+theorem disc_twoPoint (ω : ℝ) (hω : 0 ≤ ω) (p : ℝ≥0∞) (ε T : ℝ) (hε : 0 ≤ ε) (hT : 0 ≤ T)
+    (hp : p ≤ 1) :
+    RandTime.disc ω (twoPoint p ε T hε hT hp) =
+      p.toReal * expFactor ω ε + (1 - p).toReal * expFactor ω T := by
+  unfold RandTime.disc
+  show laplace ω (p • Measure.dirac ε + (1 - p) • Measure.dirac T) = _
+  rw [laplace_add hω (twoPoint_part p ε hε hp) (twoPoint_part (1 - p) T hT (tsub_le_self))]
+  rw [laplace_smul_dirac, laplace_smul_dirac]
 
 end TwoRates
 
