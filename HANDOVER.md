@@ -101,7 +101,11 @@ soft-maximum reference, `stock_obeys_exactly_one`, `stock_count_s0` = `1 + γh^�
 `stock_obeys_s0_use`, `stock_loss_s1hold_lt_s1use`, `stock_obeys_s0_use_lt_hold`: the rule
 strictly prefers holding at the start; `stockVersionsOwn`, `stock_obeys_own_exists`,
 `stockVersionsOwnMeasure`, `stock_own_picked_exactly_one`: the own reference `r(s) = L(s)` has a
-behaviour, and exactly one picked one), with the general evaluation
+behaviour, and exactly one picked one; `TwoRatesStockOwn.lean`: `stock_refOwn_s0`,
+`stockOwnFixedPoint`, `stockOwnNext`, `stock_obeys_own_iff_fixedPoint`: the own-reference fixed
+point at `s0` is the scalar equation `x = stockOwnNext γh ζ γr η β x`; `TwoRatesStockOwnConstants.lean`:
+closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
+and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation
 lemmas `Trial/Rules/ProposalEval.lean` (`obeys_power_apply`, `obeys_power_strict_pref`,
 `afterPower_le_refOf_softMax`, `refOf_softMax_later`) and `Trial/Rules/ProposalZero.lean`
 (`unprevented_eq_zero_of_cells_nil`, `leastHarm_eq_zero_of_harmful_false`,

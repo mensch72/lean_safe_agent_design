@@ -498,14 +498,22 @@ vanishing of the overseer and harm terms where there are no cells and no harmful
 user's formula) the stock chain has a behaviour that follows the rule (`stock_obeys_own_exists`),
 and with the project's measures for steerability and harm and a `Pick` exactly one picked
 behaviour follows it (`stock_own_picked_exactly_one`; `stockVersionsOwn`,
-`stockVersionsOwnMeasure`).
+`stockVersionsOwnMeasure`). The fixed point at `s0` is a scalar equation: `stockData.refOwn` at
+`s0` is `−logb 2 (x·Lh + (1−x)·Lu)` where `x = p s0 hold` and `Lh`, `Lu` are the two
+full-trajectory discounted loss sums (`stock_refOwn_s0`, `stock_refOwn_s0_discSum`,
+`TwoRatesStockOwn.lean`); a behaviour that satisfies the menu laws follows the own-reference rule
+with constant power strength `β` exactly iff `x` solves `stockOwnFixedPoint γh ζ γr η β x`, that is
+`x = stockOwnNext γh ζ γr η β x` (`stock_obeys_own_iff_fixedPoint`, `stock_score_hold`,
+`stock_score_use`). The two-trajectory losses in closed form and their strict order are in
+`TwoRatesStockOwnConstants.lean` (`stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`,
+`stockOwnStartUseLoss`, `stockOwn_holdLoss_lt_useLoss`).
 
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;
 `roundChoice` is the one-state family at the soft-maximum reference, with `present` a dummy. The
-own-reference fixed point (`selfRule`) on the stock and the policy for general `K` are not
-computed.
+own-reference equation is explicit (`stockOwnFixedPoint`) but its solution is not given in closed
+form, and the policy for general `K` is not computed.
 
 ## References
 

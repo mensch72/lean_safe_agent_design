@@ -414,6 +414,7 @@ import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Power.Axioms.TwoRatesRounds
 import Trial.Power.Axioms.TwoRatesStockChain
+import Trial.Power.Axioms.TwoRatesStockOwn
 import Trial.Power.Axioms.TwoRatesStockOwnConstants
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Bases
