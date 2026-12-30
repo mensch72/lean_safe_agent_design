@@ -31,7 +31,8 @@ edge is bounded above and below by multiples of `waitWeight a g K − g^K`; `wai
 for `g ≤ a < 1` and `a R < 1` it tends to 0, `waitHier_asset_value_tendsto_zero_fixed`: for
 `a < 1` and fixed `δ`, and `waitHier_asset_value_tendsto_zero_lt`: for `a < g` and `R g < 1`; and `waitHier_metricV_gen`, `waitHier_metricVL_gen`:
 the count, the powerlessness count, the `V_L` difference, the two promise criteria and the `L`
-comparisons for a general unit of volume `p₀`). Waits of all laws are begun in
+comparisons, and the bounds for the value of an asset at the edge, for a general unit of
+volume `p₀`). Waits of all laws are begun in
 `Trial/Power/Axioms/TwoRatesLaws.lean` (`disc_rpow_le`: Jensen's inequality
 `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`; `disc_lt_disc`: the discount falls strictly with
 the rate on a stay that is not sure zero; `disc_rpow_lt_disc`: `a < g` for every law if
