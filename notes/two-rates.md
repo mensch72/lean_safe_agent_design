@@ -646,7 +646,14 @@ plan is feasible exactly when its positive-length tail is, giving a sharp thresh
 the explicit no-ban candidate (including equality) and closed forms at every positive tail horizon
 (`Trial/Power/Axioms/TwoRatesHoldFirstFeasibility.lean`: `roundHoldSucc_plan_iff`,
 `roundHoldCandV_plan_iff_threshold_le`, `roundHoldCandV_plan_two`,
-`roundLoss_roundHoldCandV_succ_closed`). The own-reference fixed point, its branches and its
+`roundLoss_roundHoldCandV_succ_closed`). Unbounded-horizon limits: with the shifted horizons
+`N + 1` (no-ban candidate) and `N + s + 1` (fixed initial ban length `s`) the truncated
+subtrahends disappear and the geometric tail lengths are exactly `N`; the closed forms converge as
+`N → ∞` (`tendsto_roundD_succ`, `tendsto_roundPeakD_add_ban`, `tendsto_roundK_horizon`,
+`tendsto_roundBanRho_horizon`), are strictly monotone in the horizon
+(`strictMono_roundD_succ`, `strictMono_roundPeakD_add_ban`), and the tail difference is explicit
+(`roundDInf_sub_roundD_succ`, `dist_roundD_succ_eq_tail`) in
+`Trial/Power/Axioms/TwoRatesHorizonTail.lean`. The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`.
 
 ## References

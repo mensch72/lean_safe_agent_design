@@ -1433,6 +1433,35 @@ and points (`tendsto_stockOwnNext_atTop_of_tendsto`), so every convergent fixed-
 satisfies the explicit limiting equation (`stockOwnFixedPoint_cluster_atTop`,
 `stockOwnFixedPoint_tendsto_atTop`).
 
+**Global census, fold normal form and arbitrary-start iteration rates** [Lean].
+`StockOwnGlobalCensus.lean` (namespace `…OwnFixedPoint.GlobalCensus`): three ordered fixed points
+give an exact triple enumeration of the whole fixed-point set
+(`stockOwnFixedPoints_eq_triple_of_ordered`,
+`stockOwnFixedPoint_eq_middle_of_three_ordered`,
+`stockOwnFixedPoints_subset_Icc_of_three_ordered`), hence a one-, two- or three-element census
+(`stockOwnFixedPoints_census`), equality of the extremes in the singleton and pair cases
+(`stockOwnExtremes_eq_of_fixedPoints_eq_singleton`, `…_of_fixedPoints_eq_pair`) and the resulting
+orbit-limit statement (`exists_stockOwnIterFrom_tendsto_triple_of_ordered`).
+
+`FoldNormalForm.lean` (namespace `…OwnFixedPoint.FoldNormalForm`): the discriminant factors as a
+quadratic in `β` with the two strength thresholds
+(`stockOwnFoldDiscriminant_eq_threshold_factors`), the lower threshold sits between `log 2` and the
+square-root threshold (`stockOwnFoldLowerStrengthThreshold_lt_log_two`,
+`log_two_lt_stockOwnFoldStrengthThreshold`,
+`stockOwnFoldLowerStrengthThreshold_lt_upper`), and above the upper threshold the two roots have
+the vertex-plus-square-root normal form with explicit offset
+(`stockOwnFoldThresholdGap`, `stockOwnFoldRootOffset`) and quantitative two-sided square-root
+bounds.
+
+`StockOwnIterationRates.lean` (namespace `…OwnFixedPoint.IterationRates`): the contraction
+estimates hold from every initial point of `[0,1]`
+(`dist_stockOwnIterFrom_fixedPoint_le`, `dist_stockOwnIterFrom_fixedPoint_le_pow`,
+`dist_stockOwnIterFrom_fixedPoint_le_step_div`), with residual-based error bounds not needing the
+fixed point in advance, convergence when the contraction constant is below `1`
+(`tendsto_stockOwnIterFrom_fixedPoint_of_lt_one`), and uniqueness/existence from a contraction
+bound (`stockOwnFixedPoint_eq_of_contraction_lt_one`,
+`existsUnique_stockOwnFixedPoint_of_contraction_lt_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

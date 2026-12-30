@@ -415,6 +415,7 @@ import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesHoldFirst
 import Trial.Power.Axioms.TwoRatesHoldFirstFeasibility
+import Trial.Power.Axioms.TwoRatesHorizonTail
 import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesPlayAccount
@@ -488,6 +489,7 @@ import Trial.Power.OwnReference.StockOwnFoldQuadratic
 import Trial.Power.OwnReference.StockOwnFoldSensitivity
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
+import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength
@@ -502,10 +504,12 @@ import Trial.Power.OwnReference.StockOwnGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGeneralBetaProjection
 import Trial.Power.OwnReference.StockOwnGeneralMultiplicity
 import Trial.Power.OwnReference.StockOwnGeneralStrengthSlices
+import Trial.Power.OwnReference.StockOwnGlobalCensus
 import Trial.Power.OwnReference.StockOwnImprovedThreshold
 import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
 import Trial.Power.OwnReference.StockOwnIntermediateSharpness
+import Trial.Power.OwnReference.StockOwnIterationRates
 import Trial.Power.OwnReference.StockOwnJointContinuity
 import Trial.Power.OwnReference.StockOwnJointSelection
 import Trial.Power.OwnReference.StockOwnJointSlice
