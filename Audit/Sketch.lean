@@ -468,12 +468,14 @@ import Trial.Power.OwnReference.StockOwnCrossing
 import Trial.Power.OwnReference.StockOwnEtaGeneralProjection
 import Trial.Power.OwnReference.StockOwnEtaGlobalProjection
 import Trial.Power.OwnReference.StockOwnEtaMultiplicity
+import Trial.Power.OwnReference.StockOwnEtaPositiveProjection
 import Trial.Power.OwnReference.StockOwnEtaSlice
 import Trial.Power.OwnReference.StockOwnEtaZetaGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnEtaZetaSmallStrength
 import Trial.Power.OwnReference.StockOwnExactThreshold
 import Trial.Power.OwnReference.StockOwnFilledGraph
 import Trial.Power.OwnReference.StockOwnFoldCalculus
+import Trial.Power.OwnReference.StockOwnFoldQuadratic
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity

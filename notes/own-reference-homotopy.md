@@ -1179,6 +1179,32 @@ above `7` (`finite_log_sixteen_not_mem_fst_connectedComponent`); so the componen
 separated from scale `log 16` and the a priori `Icc 0 b` or `Ici 0` alternative
 (`fst_connectedComponentIn_parOwnGraph_zero_eq_Icc_or_Ici`) cannot be `Ici 0`.
 
+**The full positive `η` slice from an arbitrary basepoint** [Lean].
+`StockOwnEtaPositiveProjection.lean` (namespace `…OwnFixedPoint.GeneralEtaPositiveProjection`):
+for the positive slice `stockOwnSηPositive β γh ζ γr = {(η,x) : η > 0, 1/2 ≤ x ≤ 1, x fixed}` and
+at arbitrary strength `β ≥ 0`, for `γh, ζ > 0` and every `γr ≥ 0` there is a point `(e, x)` with
+`0 < e` such that `Prod.fst '' connectedComponentIn (stockOwnSηPositive β γh ζ γr) (e, x) =
+Set.Ioi 0` (`exists_stockOwnSηPositive_component_projection`). The proof uses a small-`η`
+uniqueness interval around `1/2` (or the explicit no-discount branch when `γr = 0`) as basepoint
+and the monotone projection to its right, with compact exhaustion
+(`fst_connectedComponentIn_stockOwnSηIcc_half_left_of_unique`,
+`fst_connectedComponentIn_stockOwnSηIcc_right_half_of_uniqueOn`,
+`fst_connectedComponentIn_stockOwnSηPositive_zero_discount`).
+
+**Algebraic consequences of the fold quadratic** [Lean]. `StockOwnFoldQuadratic.lean` (namespace
+`…OwnFixedPoint.FoldCharacterisation`): the discriminant and completion of the square of
+`stockOwnFoldQuad` (`stockOwnFoldDiscriminant_eq_factor`, `stockOwnFoldQuad_completing_square`);
+a middle fold requires `β > log 2` (`log_two_lt_beta_of_stockOwnMiddleFold`) and satisfies the
+threshold inequality (`stockOwnFold_threshold_of_stockOwnMiddleFold`); every middle fold lies at
+or above the explicit square-root threshold
+`stockOwnFoldStrengthThreshold = log 2 (√U + √H)/(√U − √H)`
+(`stockOwnFoldStrengthThreshold_le_of_stockOwnMiddleFold`, positive for `γr > 0`,
+`stockOwnFold_threshold_factorization` gives the two roots of the discriminant quadratic in
+`β`); at the threshold the discriminant vanishes, the quadratic has the double root
+`(β + log 2)/(2β)` and there is at most one middle fold
+(`stockOwnFoldQuad_eq_zero_iff_eq_vertex_of_eq_strengthThreshold`,
+`stockOwnMiddleFold_eq_of_eq_strengthThreshold`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
