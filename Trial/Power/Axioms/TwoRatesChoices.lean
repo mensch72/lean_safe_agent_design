@@ -20,6 +20,8 @@ grows without bound, and the loss sum is bounded exactly when `(m a)^θ g > 1`.
   linearly in `K` (bounded by `C (K + 1)`), holds exactly if `a ≤ g`.
 * **`promiseSum_linear_exp_iff`**: with `a = e^(−ζ ω_H d)` and `g = e^(−ω_r d)`, this is
   `ω_r ≤ ζ ω_H`.
+* **`waitAprime_and_waitB_iff`**, **`waitAprime_and_waitB_exp_iff`**: A′ and B hold together
+  exactly if `a = g`, that is `ζ ω_H = ω_r`.
 -/
 
 namespace SafeAgents
@@ -492,6 +494,45 @@ theorem promiseSum_linear_exp_iff {ζ ωH ωr d κ θ M Δ : ℝ} (hd : 0 < d) (
     nlinarith
   · intro hle
     exact (Real.exp_le_exp (x := -(ζ * ωH * d)) (y := -(ωr * d))).2 (by nlinarith)
+
+
+/-- **A′ and B hold together exactly at `a = g`**: the weaker demand A′ (at most linear growth)
+and Axiom B (no waiting without end) hold simultaneously exactly when `a = g`, the case in
+which all moments have the same say. -/
+theorem waitAprime_and_waitB_iff {κ g θ M Δ a : ℝ} (hκ : 0 < κ) (hg0 : 0 < g) (hg1 : g < 1)
+    (hθ : 0 < θ) (hM : 1 ≤ M) (hΔ : 0 < Δ) (ha : 0 < a) {Vx Vy : ℕ → ℝ}
+    (hx1 : ∀ j, 1 ≤ j → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → Vy j - Vx j = a ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → Vy j ≤ M) :
+    ((∃ C : ℝ, ∀ K : ℕ, promiseSum κ g θ Vx Vy K ≤ C * (K + 1)) ∧
+      (∀ R : ℝ, 0 < R → a * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight a g K ≤ 1)) ↔ a = g := by
+  rw [promiseSum_linear_iff hκ hg0 hg1 hθ hM hΔ ha hx1 hsub hyM, waitB_iff ha hg0]
+  constructor
+  · rintro ⟨h1, h2⟩
+    linarith
+  · intro h
+    subst h
+    exact ⟨le_rfl, le_rfl⟩
+
+/-- **A′ and B hold together exactly at `ζ ω_H = ω_r`**, in the rates of the mere wait. -/
+theorem waitAprime_and_waitB_exp_iff {ζ ωH ωr d κ θ M Δ : ℝ} (hd : 0 < d) (hωr : 0 < ωr)
+    (hκ : 0 < κ) (hθ : 0 < θ) (hM : 1 ≤ M) (hΔ : 0 < Δ) {Vx Vy : ℕ → ℝ}
+    (hx1 : ∀ j, 1 ≤ j → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → Vy j - Vx j = (Real.exp (-(ζ * ωH * d))) ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → Vy j ≤ M) :
+    ((∃ C : ℝ, ∀ K : ℕ, promiseSum κ (Real.exp (-(ωr * d))) θ Vx Vy K ≤ C * (K + 1)) ∧
+      (∀ R : ℝ, 0 < R → Real.exp (-(ζ * ωH * d)) * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight (Real.exp (-(ζ * ωH * d))) (Real.exp (-(ωr * d))) K ≤ 1)) ↔
+      ζ * ωH = ωr := by
+  have ha : 0 < Real.exp (-(ζ * ωH * d)) := Real.exp_pos _
+  have hg0 : 0 < Real.exp (-(ωr * d)) := Real.exp_pos _
+  have hg1 : Real.exp (-(ωr * d)) < 1 := by
+    rw [Real.exp_lt_one_iff]; nlinarith
+  have h := waitAprime_and_waitB_iff (a := Real.exp (-(ζ * ωH * d)))
+    (g := Real.exp (-(ωr * d))) hκ hg0 hg1 hθ hM hΔ ha hx1 hsub hyM
+  rw [h]
+  exact exp_wait_eq hd
 
 end TwoRates
 

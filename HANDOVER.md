@@ -39,7 +39,8 @@ the rate on a stay that is not sure zero; `disc_rpow_lt_disc`: `a < g` for every
 non-zero laws holds exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`). Choices during the wait are in `Trial/Power/Axioms/TwoRatesChoices.lean`:
 with `A = m a > 1` the loss sum is bounded exactly if `A^θ g > 1`
 (`promiseSum_waitCount_bounded_iff`), and the weaker demand A′
-(`promiseSum_linear_iff`, also in terms of the rates: `promiseSum_linear_exp_iff`). The account of Section 9 is in
+(`promiseSum_linear_iff`, also in terms of the rates: `promiseSum_linear_exp_iff`), and A′ and B
+hold together exactly at `a = g`, i.e. `ζ ω_H = ω_r` (`waitAprime_and_waitB_exp_iff`). The account of Section 9 is in
 `Trial/Power/Axioms/TwoRatesAccount.lean`: on a mere wait it is bounded exactly if `a < g`
 (`account_bounded_iff`). No axiom is stated on a model yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
