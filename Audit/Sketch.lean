@@ -451,6 +451,7 @@ import Trial.Power.OwnReference.RoundSoftStrengthHomotopy
 import Trial.Power.OwnReference.SoftmaxHomotopy
 import Trial.Power.OwnReference.StockChain
 import Trial.Power.OwnReference.StockOwn
+import Trial.Power.OwnReference.StockOwnBetaBoundary
 import Trial.Power.OwnReference.StockOwnBetaGeneralProjection
 import Trial.Power.OwnReference.StockOwnBetaSlice
 import Trial.Power.OwnReference.StockOwnBetaStatics
@@ -466,8 +467,10 @@ import Trial.Power.OwnReference.StockOwnContinuation
 import Trial.Power.OwnReference.StockOwnContinuity
 import Trial.Power.OwnReference.StockOwnContraction
 import Trial.Power.OwnReference.StockOwnCrossing
+import Trial.Power.OwnReference.StockOwnDisplacementInterlacing
 import Trial.Power.OwnReference.StockOwnEtaGeneralProjection
 import Trial.Power.OwnReference.StockOwnEtaGlobalProjection
+import Trial.Power.OwnReference.StockOwnEtaInfinity
 import Trial.Power.OwnReference.StockOwnEtaMultiplicity
 import Trial.Power.OwnReference.StockOwnEtaPositiveProjection
 import Trial.Power.OwnReference.StockOwnEtaSlice
@@ -497,6 +500,7 @@ import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
 import Trial.Power.OwnReference.StockOwnIntermediateSharpness
 import Trial.Power.OwnReference.StockOwnJointContinuity
+import Trial.Power.OwnReference.StockOwnJointSelection
 import Trial.Power.OwnReference.StockOwnJointSlice
 import Trial.Power.OwnReference.StockOwnJumps
 import Trial.Power.OwnReference.StockOwnLimit

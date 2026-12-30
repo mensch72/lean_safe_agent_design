@@ -1318,6 +1318,43 @@ example has a genuine fold yet exactly two fixed points
 (`stockOwnFold_saddle_and_encard_fixedPoints_eq_two`), so a fold alone does not give three fixed
 points.
 
+**Displacement sign interlacing and derivative roots between fixed points** [Lean].
+`StockOwnDisplacementInterlacing.lean` (namespace `…OwnFixedPoint.DisplacementInterlacing`):
+between any two ordered middle fixed points there is a zero of `stockOwnMiddlePhiDeriv`
+(`exists_stockOwnMiddlePhiDeriv_eq_zero_between_two_middleFixedPoint`); on a fixed-point-free open
+interval the residual `stockOwnNext − id` has one strict sign
+(`stockOwnNext_sub_self_eq_neg_or_pos_of_no_fixedPoint_on_Ioo`); and for three ordered middle
+fixed points the residual is negative on the first gap and positive on the second
+(`stockOwnNext_sub_self_interlaces_three_ordered_middleFixedPoint`), matching the upward
+quadratic.
+
+**Joint continuous selection over the full parameter domain** [Lean]. `StockOwnJointSelection.lean`
+(namespace `…OwnFixedPoint.JointSelection`): the own-reference map is jointly continuous in all
+five parameters and the fibre variable on the physical domain (`continuous_parameterOwnNext`);
+over an arbitrary topological parameter space `T`, fibre-wise uniqueness of the scalar fixed point
+gives a continuous selection into the compact fibre `[1/2, 1]`
+(`exists_continuous_parameterFixedPointSelection`), the ambient fixed-point graph/set is connected
+(respectively path-connected) whenever `T` is (`isConnected_parameterFixedPointGraph`,
+`isPathConnected_parameterFixedPointSet`), and the small-strength condition
+`stockOwnSmallStrength` gives uniqueness and continuity
+(`existsUnique_parameterFixedPoint_of_small`,
+`isConnected_parameterFixedPointSet_of_small`).
+
+**Large-strength and large-`η` boundaries** [Lean]. `StockOwnBetaBoundary.lean` (namespace
+`…OwnFixedPoint.BetaBoundary`): if the own reference at `1/2` is above the use continuation power,
+every fixed-point selection tends to `1` as `β → ∞`
+(`tendsto_beta_atTop_one_of_fixedPoint_selection_of_ref_half_gt`); every sequential cluster point
+of fixed points as `β → ∞` is `1/2`, the reference root, or `1`
+(`stockOwnFixedPoint_cluster_eq_half_or_root_or_one`). `StockOwnEtaInfinity.lean` (namespace
+`…OwnFixedPoint.EtaInfinity`): as `η → ∞` (with `γh, ζ > 0`) the use loss, own loss at `x < 1` and
+hold continuation power have explicit limits (the last to `+∞`), the clipped reference gap has an
+explicit limit (`stockEtaInfRefGap_eq`), the map converges pointwise
+(`tendsto_stockOwnNext_eta_atTop`) and every limit of fixed points below `1` satisfies the
+limiting logistic equation (`stockOwnFixedPoint_cluster_eta_atTop`); in the degenerate cases the
+selection tends to `1/2` (when `β = 0`) or to `1` (when `γr = 0`)
+(`tendsto_eta_atTop_half_of_fixedPoint_selection_zero_beta`,
+`tendsto_eta_atTop_one_of_fixedPoint_selection_zero_discount`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
