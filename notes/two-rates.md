@@ -581,6 +581,22 @@ continuous on `[0, ∞)` (`continuousWithinAt_stockOwnLeast_of_unique`,
 `continuousWithinAt_stockOwnGreatest_of_unique`), in particular at every parameter satisfying
 the small-strength bound (`…_of_small_beta`).
 
+**The intermediate regime and an explicit three-fixed-point example** [Lean].
+`TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
+`ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
+(`stockOwnPhi_half_neg`, `stockOwnPhi_soft_pos`), so by the intermediate value theorem there is
+a fixed point strictly between `1/2` and `p` (`exists_stockOwnFixedPoint_between_half_soft`);
+four alternating signs of `φ` at `a < b < c < d` in `(0,1)` give three distinct fixed points
+(`exists_three_stockOwnFixedPoint_of_phi_signs`).
+`TwoRatesStockOwnIntermediateExample.lean` (namespace `…OwnFixedPoint.IntermediateRegime`): the
+same interior existence (`exists_stockOwnFixedPoint_of_intermediate_endpoint_signs`), and a
+fully explicit example with three fixed points: at `γh = 3`, `ζ = 1`, `γr = 9/5`, `η = 3`,
+`β = 2 log 2` there are fixed points in each of `(1/2, 3/5)`, `(3/5, 4/5)` and
+`(4/5, 16384/16505)` (`exists_three_stockOwnFixedPoint_intermediate_example`); every fixed
+point of that example lies in `(1/2, 16384/16505)`
+(`stockOwnFixedPoint_intermediate_example_strict_interior`) and is a root of the explicit
+cubic `intermediateCubic` (`intermediateCubic_eq_zero_of_stockOwnFixedPoint`).
+
 **Comparison with the soft-maximum benchmark** [Lean]. `TwoRatesStockOwnSoftComparison.lean`
 writes the map as `stockLogistic (β * gap (r x))` with the clipped shortfall
 `gap r = max 0 (r − ℓ_use) − max 0 (r − ℓ_hold)` (`stockRefGap`,

@@ -136,6 +136,13 @@ of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
 `continuousWithinAt_stockOwnGreatest_right`), continuity at uniqueness parameters
 (`continuousWithinAt_stockOwnLeast_of_unique`, `continuousWithinAt_stockOwnGreatest_of_unique`,
 `…_of_small_beta`);
+`TwoRatesStockOwnIntermediate.lean`: signs of `φ` at the endpoints and interior existence
+(`stockOwnPhi_half_neg`, `stockOwnPhi_soft_pos`, `exists_stockOwnFixedPoint_between_half_soft`),
+three fixed points from alternating signs (`exists_three_stockOwnFixedPoint_of_phi_signs`);
+`TwoRatesStockOwnIntermediateExample.lean`: `exists_stockOwnFixedPoint_of_intermediate_endpoint_signs`,
+the explicit three-fixed-point example at `γh = 3, ζ = 1, γr = 9/5, η = 3, β = 2 log 2`
+(`exists_three_stockOwnFixedPoint_intermediate_example`, `intermediateCubic`,
+`intermediateCubic_eq_zero_of_stockOwnFixedPoint`);
 `TwoRatesStockOwnSoftComparison.lean`: clipped shortfall `stockRefGap`, soft benchmark
 `stockSoftBenchmark`, `stockOwnNext_eq_stockLogistic_gap`, the exact endpoint tests
 `stockOwnFixedPoint_half_iff` and `stockOwnFixedPoint_soft_iff`, `stockOwnFixedPoint_strict_interior`,
