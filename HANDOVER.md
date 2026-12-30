@@ -133,6 +133,14 @@ fixed points (`stockOwnLeast`, `stockOwnGreatest`, `exists_least_stockOwnFixedPo
 the unique regimes `stockOwnFixedPoint_half_unique_of_soft_ref_le_use` and
 `stockOwnFixedPoint_soft_unique_of_half_ref_ge_hold`, the bracket
 `stockOwnFixedPoint_endpoint_gap_bracket`, and three explicit examples;
+`TwoRatesStockOwnLimit.lean`: `stockOwnDelta`, the logistic form `stockOwnNext_eq_exp`, the
+root form `stockOwnFixedPoint_iff_log`, cluster points of fixed points as `β → ∞`
+(`stockOwnFixedPoint_cluster`), `stockOwnFixedPoint_half_isolated`, the lower bound
+`stockOwnFixedPoint_ge_logistic`, `stockOwnFixedPoint_tendsto_one_of_ref_half_gt`, and
+`stockOwnFixedPoint_iff_half_of_ref_one_le`; `TwoRatesStockOwnSmallBeta.lean`: uniqueness for
+small strength (`stockOwnFixedPoint_unique_of_small_beta`, `existsUnique_stockOwnFixedPoint_of_small_beta`,
+`stockOwnFixedPoint_unique_of_small_beta_soft`, `stockOwnFixedPoint_eq_half_of_small_beta`,
+`stockOwnFixedPoint_eq_soft_of_small_beta`);
 `TwoRatesStockOwnConstants.lean`:
 closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
 and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation

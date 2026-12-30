@@ -582,6 +582,26 @@ numeric examples cover the strict interior and the two unique regimes
 (`explicit_strict_interior_example`, `explicit_unique_half_example`,
 `explicit_unique_soft_example`).
 
+**The large-strength limit** [Lean]. `TwoRatesStockOwnLimit.lean` writes the map as
+`stockLogistic (−β Δ(x))` with `Δ(x) = max 0 (r(x) − ℓ_hold) − max 0 (r(x) − ℓ_use)`
+(`stockOwnDelta`, `stockOwnNext_eq_exp`), so a fixed point is a zero of
+`φ(x) = β Δ(x) − log ((1 − x)/x)` on `(0,1)` (`stockOwnFixedPoint_iff_log`,
+`stockOwnFixedPoint_iff_phi`). Any limit of fixed points with `β → ∞` lies in `[1/2, 1]`, has
+reference at most `ℓ_use` unless it is `1`, and reference exactly `ℓ_use` unless it is `1` or
+`1/2` (`stockOwnFixedPoint_cluster`); if `r(1/2) < ℓ_use` then `1/2` is an isolated fixed point
+for every `β` (`stockOwnFixedPoint_half_isolated`); if `r(1/2) > ℓ_use` then every fixed point
+passes above `1 − ε` for large `β` (`stockOwnFixedPoint_tendsto_one_of_ref_half_gt`, after the
+quantitative lower bound `stockOwnFixedPoint_ge_logistic`); and if `r(1) ≤ ℓ_use` then `1/2` is
+the only fixed point for every `β` (`stockOwnFixedPoint_iff_half_of_ref_one_le`).
+
+**Uniqueness for small strength** [Lean]. `TwoRatesStockOwnSmallBeta.lean`: if
+`β (U − H) ≤ 4 log 2 · H`, where `H` and `U` are the two full losses, the fixed point is unique
+(`stockOwnFixedPoint_unique_of_small_beta`, with existence `existsUnique_stockOwnFixedPoint_of_small_beta`);
+with the soft bound one may take `L(p_soft)` instead of `H`
+(`stockOwnFixedPoint_unique_of_small_beta_soft`); under the bound, `r(1/2) ≤ ℓ_use` makes `1/2`
+the fixed point and `ℓ_hold ≤ r(p_soft)` makes `p_soft` the fixed point
+(`stockOwnFixedPoint_eq_half_of_small_beta`, `stockOwnFixedPoint_eq_soft_of_small_beta`).
+
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;
