@@ -2,8 +2,10 @@
 
 *30 December 2026. A proposal, written down after a question of the user. The sums, the loss-sum bounds, the `a < g` / `g ≤ a` sum criteria, the equality case, the bound on the growth of assets and the first case of choices during the wait are in Lean
 (`Trial/Power/Axioms/TwoRates.lean`); the mere wait in the metric of the main theorem is in
-`Trial/Power/Axioms/TwoRatesWait.lean` (`V` and `V_L` of a wait, and the difference of `V_L` as
-`g^K` times the `promiseSum`). The axioms are not yet stated on a model.
+`Trial/Power/Axioms/TwoRatesWait.lean` (`V` and `V_L` of a wait, the difference of `V_L` as
+`g^K` times the `promiseSum`, and the two criteria for one promise: never pays if `a < g` and
+the later loss is above the bound, pays from some `K₀` on if `g ≤ a < 1`). The axioms are not
+yet stated on a model.
 **[by hand]** marks what is derived here, **[computed]** the numbers of `tools/rates/two_rates.py`.
 The axioms are versions side by side; none is chosen (rulings 46 and 119).*
 
