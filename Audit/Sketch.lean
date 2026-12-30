@@ -430,6 +430,7 @@ import Trial.Power.OwnReference.ParContinuity
 import Trial.Power.OwnReference.ParGeneralOwnCompactness
 import Trial.Power.OwnReference.ParGeneralOwnHomotopy
 import Trial.Power.OwnReference.ParGeneralOwnProjection
+import Trial.Power.OwnReference.ParGeneralOwnSelection
 import Trial.Power.OwnReference.ParHomotopy
 import Trial.Power.OwnReference.ParLimits
 import Trial.Power.OwnReference.ParMonotonicity
@@ -443,6 +444,7 @@ import Trial.Power.OwnReference.RoundSoftStrengthHomotopy
 import Trial.Power.OwnReference.SoftmaxHomotopy
 import Trial.Power.OwnReference.StockChain
 import Trial.Power.OwnReference.StockOwn
+import Trial.Power.OwnReference.StockOwnBetaGeneralProjection
 import Trial.Power.OwnReference.StockOwnBetaSlice
 import Trial.Power.OwnReference.StockOwnBetaStatics
 import Trial.Power.OwnReference.StockOwnBranchContinuity
@@ -471,6 +473,7 @@ import Trial.Power.OwnReference.StockOwnGammahGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGammahSlice
 import Trial.Power.OwnReference.StockOwnGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGeneralBetaProjection
+import Trial.Power.OwnReference.StockOwnGeneralMultiplicity
 import Trial.Power.OwnReference.StockOwnImprovedThreshold
 import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
@@ -493,6 +496,7 @@ import Trial.Power.OwnReference.StockOwnSharpThreshold
 import Trial.Power.OwnReference.StockOwnSmallBeta
 import Trial.Power.OwnReference.StockOwnSmallStrengthHomotopy
 import Trial.Power.OwnReference.StockOwnSoftComparison
+import Trial.Power.OwnReference.StockOwnSoftThreshold
 import Trial.Power.OwnReference.StockOwnZetaSlice
 import Trial.Power.OwnReference.SwitchAggregations
 import Trial.Power.OwnReference.SwitchAnyAudit

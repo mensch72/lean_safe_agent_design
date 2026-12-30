@@ -918,13 +918,67 @@ antitone in `r`; it is nonempty on `[y_T, x₀]` by the intermediate value theor
 (`g 0 x = x₀ − x ≥ 0`, and `g T x < 0` for `y_T < x ≤ x₀`), so `S'` is connected, contains
 `(0, x₀)` and `(T, y_T)`, lies in the component, and projects onto `[0, T]`.
 
+**The general-strength strength-slice projection** [Lean]. `StockOwnBetaGeneralProjection.lean`
+(namespace `…OwnFixedPoint.GeneralBetaStrengthProjection`): for every `γh, ζ, η > 0` with
+`0 < η/ζ`, every `γr ≥ 0` and every `T ≥ 0`, without a small-strength bound, the component of the
+compact strength slice `stockOwnSβIcc γh ζ γr η 0 T` through the unique zero-strength fixed point
+`(0, 1/2)` projects onto `[0, T]` (`fst_connectedComponentIn_stockOwnSβIcc_zero_of_general`), and
+the component of the full nonnegative strength slice `M9FilledGraph.stockOwnS` projects onto
+`[0, ∞)` (`fst_connectedComponentIn_stockOwnS_zero_of_general`). The proof is the `γr` argument
+with the parameter `β` in place of `γr` and the band `[1/2, y_T]` for
+`y_T = stockOwnLeast γh ζ γr η T`: the map is nondecreasing in `β`
+(`stockOwnNext_monotone_beta_stock`), so the horizontal fibres are intervals, and for
+`1/2 < x < y_T` the residual is `< 0` at `β = 0` (`stockOwnNext_zero_beta`) and `> 0` at `β = T`
+(otherwise iterating from `1/2` would give a fixed point below `y_T`); the intermediate value
+theorem in `β` makes every horizontal fibre nonempty, and
+`ZeroSetProjection.isConnected_of_isCompact_of_snd_surjective_of_preconnected_fibre` applies.
+
+**Multiplicity at general strength** [Lean]. `StockOwnGeneralMultiplicity.lean` (namespace
+`…OwnFixedPoint.GeneralMultiplicity`): at positive strength, `γh > 0`, `γr > 0` and `η/ζ > 0`
+there are no four strictly ordered middle-regime fixed points
+(`false_of_four_ordered_stockGeneralMiddleFixedPoint`), where a middle-regime fixed point
+(`stockGeneralMiddleFixedPoint`) has `stockUseAfter γr < stockOwnRef γh ζ γr η x <
+stockHoldAfter γh ζ γr η`. In that regime the derivative of `stockOwnPhi` is
+`−β(U−H)/(log 2 · L(x)) + 1/(1−x) + 1/x` (`hasDerivAt_stockOwnPhi_x_of_between`), and at a zero
+of it the point satisfies the quadratic
+`β(U−H)x² − (β + log 2)(U−H)x + log 2 · U = 0` (`stockOwnMiddleDeriv_eq_zero_quadratic`), with
+`β(U−H) ≠ 0`; four ordered zeros would give, by Rolle's theorem, three distinct roots of one
+nondegenerate quadratic (`false_of_three_ordered_roots_of_nonneg_left_of_deriv_quadratic`,
+`false_of_four_ordered_roots_of_deriv_quadratic`), which is impossible. So there are at most
+three middle-regime fixed points at any positive strength.
+
+**The soft denominator is strictly sharper than the universal one** [Lean].
+`StockOwnSoftThreshold.lean` (namespace `…OwnFixedPoint.SoftThreshold`): in the concrete slice
+`γh = ζ = γr = η = 1` at `β = log 65`, the universal loss criterion `β(U−H) ≤ 4 log 2 · H` fails
+(`universal_criterion_fails_log65`) while the soft-denominator criterion with
+`stockOwnSoftProb 1 1 1 1 (log 65) = 65/66` (`softProb_concrete`) holds
+(`soft_criterion_holds_log65`), so the fixed point is unique (`existsUnique_concrete_log65`); the
+proof uses `log 65 ≤ 6 log 2 + 1/64` (`log65_le`, from `Real.log_le_sub_one_of_pos`). The soft
+criterion is therefore not implied by the universal one.
+
+**Connected branches under fibre-wise uniqueness in `Par`** [Lean]. `ParGeneralOwnSelection.lean`
+(namespace `…Constrained.ParGeneralOwnSelection`): if the own reference is unique in every
+nonnegative-scale fibre, the selected branch `parOwnUniqueBranch` is continuous
+(`continuous_parOwnUniqueBranch`), its range is the whole own-reference graph
+(`range_parOwnUniqueBranch`), so the graph is connected and path-connected
+(`isConnected_parOwnGraph_of_unique`, `isPathConnected_parOwnGraph_of_unique`), has one connected
+and one path component (`connectedComponentIn_parOwnGraph_of_unique`,
+`pathComponentIn_parOwnGraph_of_unique`), and every component projects onto `Ici 0`. In the jump
+example the component of `(0, −8)` is a singleton (`connectedComponentIn_jumpGraph`), so no
+continuous own-reference selection on `[0, ∞)` passes through that zero-scale own reference
+(`not_exists_continuous_jumpSelection_through_zero`); the obstruction is exactly the multiple
+zero-scale fibre, not noncompactness.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
 thresholds are sufficient, not known to be sharp; the improved `improvedLossRatio` constant of
 `StockOwnImprovedThreshold.lean` strictly improves the uniform `γr` bound when `S < c`, and
 `StockOwnExactThreshold.lean` gives the exact optimal uniform ratio in that regime. The
-general-strength `γr` projection is proved in `StockOwnGeneralBetaProjection.lean`. For the
+general-strength projections are proved in `StockOwnGeneralBetaProjection.lean` (in `γr`) and
+`StockOwnBetaGeneralProjection.lean` (in `β`); `StockOwnGeneralMultiplicity.lean` excludes four
+ordered middle-regime fixed points at any positive strength, but no bound on the total number of
+fixed points at general strength is proved. For the
 constrained family `Par` the own-reference graph can be disconnected (the `jumpPar` example), and
 general own-reference branches beyond the explicit `highPoint`/`lowPoint` cases are not
 classified. For the steerability own reference the homotopy is complete for one overseer and for
