@@ -1,4 +1,4 @@
-import Trial.Power.Axioms.TwoRates
+import Trial.Power.Axioms.TwoRatesWait
 
 /-!
 # Two rates: the account of a mere wait (Section 9)
@@ -12,6 +12,8 @@ says: on a mere wait the account stays bounded exactly if Axiom A holds, that is
 * **`account_closed`**: `account r u K = ∑_{t ≤ K} r^(K − t) * u t`.
 * **`account_bounded_iff`**: with `u` between `c > 0` and `M`, the account is bounded above for all
   `K` exactly if `r < 1` — that is `a < g`, Axiom A.
+* **`account_mere_wait_bounded_iff`**: with `r = expFactor ω_H d ^ ζ / expFactor ω_r d` this is
+  `ω_r < ζ ω_H`.
 -/
 
 namespace SafeAgents
@@ -102,6 +104,19 @@ theorem account_bounded_iff {r : ℝ} {u : ℕ → ℝ} {c M : ℝ}
     calc ∑ t ∈ Finset.range (K + 1), r ^ (K - t) * u t
         ≤ M * geomSum r (K + 1) := hsum
       _ ≤ M * (1 / (1 - r)) := mul_le_mul_of_nonneg_left (geomSum_le_inv hr0.le hr1 (K + 1)) hM
+
+
+/-- **The account of Section 9 on a mere wait in terms of the two rates**: with the weight ratio
+`a/g = expFactor ω_H d ^ ζ / expFactor ω_r d`, the account is bounded for all lengths `K`
+exactly if `ω_r < ζ ω_H` — Axiom A. -/
+theorem account_mere_wait_bounded_iff {ζ ωH ωr d c M : ℝ} {u : ℕ → ℝ}
+    (hd : 0 < d) (hc : 0 < c) (hlo : ∀ t, c ≤ u t) (hup : ∀ t, u t ≤ M) :
+    (∃ C : ℝ, ∀ K : ℕ,
+        account (expFactor ωH d ^ ζ / expFactor ωr d) u K ≤ C) ↔ ωr < ζ * ωH := by
+  have hg0 : 0 < expFactor ωr d := Real.exp_pos _
+  have ha0 : 0 < expFactor ωH d ^ ζ := Real.rpow_pos_of_pos (Real.exp_pos _) _
+  rw [account_bounded_iff (div_pos ha0 hg0) hc hlo hup, div_lt_one hg0]
+  exact expFactor_rpow_lt_expFactor_iff hd
 
 end TwoRates
 
