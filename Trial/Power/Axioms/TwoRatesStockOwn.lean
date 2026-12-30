@@ -567,4 +567,20 @@ theorem stockOwnFixedPoint_bounds {γh ζ γr η β x : ℝ}
   · rw [div_lt_one (by positivity)]
     linarith
 
+/-- **The own-reference equation of the stock chain has a solution** in `[1/2, 1)` when
+`γh > 0`, `ζ > 0`, `η/ζ > 0`, `γr ≥ 0` and `β ≥ 0`: a behaviour that follows the rule with the
+own reference exists (`stock_obeys_own_exists`; with constant power strength `β`) and gives a
+fixed point of `stockOwnNext` through `stock_obeys_own_iff_fixedPoint`. -/
+theorem exists_stockOwnFixedPoint (hγh : 0 < γh) (hζ : 0 < ζ) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr)
+    {β : ℝ} (hβ : 0 ≤ β) :
+    ∃ x : ℝ, stockOwnFixedPoint γh ζ γr η β x ∧ 1 / 2 ≤ x ∧ x < 1 := by
+  obtain ⟨p, hp⟩ := stock_obeys_own_exists (γh := γh) (ζ := ζ) (γr := γr) (η := η)
+    (b := powerStrengths β) continuous_const hγh.le hζ hγr
+  have hlaws : ∀ s, stockData.model.terminal s = false →
+      p s ∈ lawsOn (stockData.model.robotMenu s) := fun s hs => (hp s hs).1
+  have hfix : stockOwnFixedPoint γh ζ γr η β (p .s0 .hold) :=
+    (stock_obeys_own_iff_fixedPoint hlaws hγh.le hζ hγr).1 hp
+  exact ⟨p .s0 .hold, hfix, stockOwnFixedPoint_ge_half hγh hθ hγr hβ hfix,
+    (stockOwnFixedPoint_bounds hfix).2⟩
+
 end SafeAgents.StockChain.OwnFixedPoint
