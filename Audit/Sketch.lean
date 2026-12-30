@@ -429,6 +429,7 @@ import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.ParContinuity
 import Trial.Power.OwnReference.ParGeneralOwnCompactness
 import Trial.Power.OwnReference.ParGeneralOwnHomotopy
+import Trial.Power.OwnReference.ParGeneralOwnProjection
 import Trial.Power.OwnReference.ParHomotopy
 import Trial.Power.OwnReference.ParLimits
 import Trial.Power.OwnReference.ParMonotonicity
@@ -459,6 +460,7 @@ import Trial.Power.OwnReference.StockOwnEtaMultiplicity
 import Trial.Power.OwnReference.StockOwnEtaSlice
 import Trial.Power.OwnReference.StockOwnEtaZetaGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnEtaZetaSmallStrength
+import Trial.Power.OwnReference.StockOwnExactThreshold
 import Trial.Power.OwnReference.StockOwnFilledGraph
 import Trial.Power.OwnReference.StockOwnFoldCalculus
 import Trial.Power.OwnReference.StockOwnGammaR

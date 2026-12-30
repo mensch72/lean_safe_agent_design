@@ -868,6 +868,40 @@ zero-scale point `(0, −8)` is isolated: its connected component is `{(0, −8)
 graph projects onto `Ici 0` (`connectedComponentIn_jumpGraph`,
 `fst_connectedComponentIn_jumpGraph`, `fst_connectedComponentIn_jumpGraph_ne`).
 
+
+
+**Exact uniform loss-ratio threshold** [Lean]. `StockOwnExactThreshold.lean` (namespace
+`…OwnFixedPoint.ExactThreshold`): for `0 < S < c < 1`, the positive stationary point
+`lossPeakGamma S c` and the ratio `optimalLossRatio S c` satisfy
+`optimalLossRatio S c * (S(1+g) + c g²) − (g(1−S) + g²(1−c)) = (...) (g − t)²`
+(`optimalLossRatio_sub_gap_eq_sq`), so the optimal ratio bounds the loss gap for every `γr ≥ 0`
+and no smaller uniform constant does (`loss_gap_le_optimalLossRatio`,
+`optimalLossRatio_le_of_forall`, `optimalLossRatio_le_improvedLossRatio`). At `S = 1/4`,
+`c = 1/2`, the peak is at `γr = 3/2` and the optimal ratio is `9/7`, strictly below the improved
+`9/4` (`lossPeakGamma_one_quarter_one_half`, `optimalLossRatio_one_quarter_one_half`,
+`improvedLossRatio_not_sharp_three_one_one`); the actual stock-loss bound is attained at `γr = 3/2`
+(`stockUseLoss_sub_stockHoldLoss_eq_exact_three_one_one`). The optimal threshold
+`β · optimalLossRatio S c ≤ 4 log 2` gives uniqueness for all `γr ≥ 0` and the full connected
+branch (`stockOwnFixedPoint_existsUnique_of_gammaR_small_beta_optimal`,
+`fst_connectedComponentIn_stockOwnSγr_of_small_beta_optimal`); in the concrete case
+`γh = 3`, `ζ = η = 1`, `β = 2 log 2` the improved threshold fails while the optimal one holds
+(`improved_threshold_fails_two_log_two`, `optimal_threshold_holds_two_log_two`,
+`fst_connectedComponentIn_stockOwnSγr_two_log_two`).
+
+**General `Par` own-reference projection and selection** [Lean]. `ParGeneralOwnProjection.lean`
+(namespace `…Constrained.ParGeneralOwnProjection`): a closed subset of `X × K` with `K` compact
+has a closed first-projection map (`isClosedMap_fst_subtype_of_isClosed_of_subset_prod_compact`),
+and the same closed-graph argument gives continuity (`continuous_of_isClosed_graphOn_of_subset_prod_compact`);
+every reference in `parOwnGraph P c` lies in a fixed compact interval uniformly in the scale
+(`parOwnGraph_subset_prod_Icc`), so the first projection is closed and every component has closed
+preconnected scale projection (`isClosed_fst_connectedComponentIn_parOwnGraph`,
+`isPreconnected_fst_connectedComponentIn_parOwnGraph`); a zero-based component projection is
+`Icc 0 b` or `Ici 0`, and if unbounded above it is `Ici 0`
+(`fst_connectedComponentIn_parOwnGraph_zero_eq_Icc_or_Ici`,
+`fst_connectedComponentIn_parOwnGraph_zero_of_not_bddAbove`). Fibre-wise uniqueness of the own
+reference on nonnegative scales gives a continuous real-valued selection
+(`continuous_parOwnUniqueSelection`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. For arbitrary strength `β` the `γr` slice is compact and its
