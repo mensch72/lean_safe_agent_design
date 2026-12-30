@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!
 # Two rates: the sums of a mere wait
@@ -40,6 +41,8 @@ less in `V_L`.
   together hold exactly for `r̄ < ω_r < ζ ω_H`.
 * **`waitB_fails_witness`**: if `a < g`, the growth rate `R = 1/g` has `a R < 1` and
   `R^K w(K) > 1` for all `K ≥ 1`, so Axiom B fails.
+* **`bits_held_iff`**: Axiom C(β) in numbers: `(1/ζ) log₂ (1 + (ζ + η) ω_H / ω_r) ≤ β` exactly
+  if `ω_H / ω_r ≤ (2^(ζβ) − 1)/(ζ + η)`.
 -/
 
 namespace SafeAgents
@@ -858,6 +861,41 @@ theorem waitB_fails_witness {a g : ℝ} (ha : 0 < a) (hag : a < g) :
   refine ⟨1 / g, one_div_pos.2 hgpos, ?_, fun K hK => waitWeight_inv_gt_one ha hag hK⟩
   rw [mul_one_div, div_lt_one hgpos]
   exact hag
+
+
+/-- **Axiom C(β) in numbers**: for `ζ, η, ω_r > 0` and `ω_H ≥ 0`, the best plan of a stock
+leaves people `(1/ζ) log₂ (1 + (ζ + η) ω_H / ω_r)` bits below free use; this is at most `β`
+exactly if `ω_H / ω_r ≤ (2^(ζβ) − 1)/(ζ + η)`. -/
+theorem bits_held_iff {ζ η ωH ωr β : ℝ} (hζ : 0 < ζ) (hη : 0 < η) (hωH : 0 ≤ ωH)
+    (hωr : 0 < ωr) :
+    (1 / ζ) * Real.logb 2 (1 + (ζ + η) * ωH / ωr) ≤ β ↔
+      ωH / ωr ≤ (2 ^ (ζ * β) - 1) / (ζ + η) := by
+  have hζη : 0 < ζ + η := by linarith
+  set X : ℝ := 1 + (ζ + η) * ωH / ωr with hX
+  have hXpos : 0 < X := by
+    rw [hX]
+    have h1 : 0 ≤ (ζ + η) * ωH / ωr := by positivity
+    linarith
+  have hlog1 : (1 / ζ) * Real.logb 2 X ≤ β ↔ Real.logb 2 X ≤ ζ * β := by
+    constructor
+    · intro h
+      calc Real.logb 2 X = ζ * ((1 / ζ) * Real.logb 2 X) := by field_simp
+        _ ≤ ζ * β := mul_le_mul_of_nonneg_left h hζ.le
+    · intro h
+      calc (1 / ζ) * Real.logb 2 X ≤ (1 / ζ) * (ζ * β) :=
+            mul_le_mul_of_nonneg_left h (one_div_pos.2 hζ).le
+        _ = β := by field_simp
+  rw [hlog1, Real.logb_le_iff_le_rpow one_lt_two hXpos]
+  have hXiff : X ≤ 2 ^ (ζ * β) ↔ ωH / ωr ≤ (2 ^ (ζ * β) - 1) / (ζ + η) := by
+    rw [hX]
+    have heq : (ζ + η) * ωH / ωr = (ζ + η) * (ωH / ωr) := by ring
+    rw [heq]
+    have e1 : 1 + (ζ + η) * (ωH / ωr) ≤ 2 ^ (ζ * β) ↔
+        (ζ + η) * (ωH / ωr) ≤ 2 ^ (ζ * β) - 1 := by
+      constructor <;> intro h <;> linarith
+    rw [e1, le_div_iff₀ hζη]
+    rw [mul_comm (ζ + η) (ωH / ωr)]
+  exact hXiff
 
 end TwoRates
 
