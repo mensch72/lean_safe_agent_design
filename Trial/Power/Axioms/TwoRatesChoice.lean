@@ -30,7 +30,8 @@ feasible, so this file does not misrepresent it as a robot action.
   `roundCandV_two_loss_lt` (via the strictly convex mixture `rpow_mix_lt`): without a ban
   (`a + g a^(θ+1) < 1`) the least-loss plan `roundCandV` has strictly smaller loss than holding;
   `roundSoftPolicy_noBan_lt`: hence at the soft-maximum reference the rule gives `hold` strictly
-  smaller probability than `use`.
+  smaller probability than `use`; `roundCandV_roundL_lt_ban` and `twoRoundChoice_noBan_lt`: the
+  same strict preference at any reference at least both powers.
 * `roundChoice_net_sub`: with a reference at least both powers, the net score difference of
   `hold` and `use` is `w(r) β_A (qH − qU) + (B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)`: the exchange
   rate between assistance and long-term power.
@@ -429,6 +430,31 @@ theorem roundCandV_two_loss_lt {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0
     rw [← hcast]
     exact mul_lt_mul_of_pos_left hDpow hpos
   exact hmul
+
+/-- **Without a ban the least-loss plan has strictly greater long-term power than holding**. -/
+theorem roundCandV_roundL_lt_ban {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hg0 : 0 < g)
+    (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R) (hcond : a + g * a ^ (θ + 1) < 1) :
+    roundL g θ 2 (roundBanV2 a R) < roundL g θ 2 (roundCandV 2 a g θ R) := by
+  have hloss := roundCandV_two_loss_lt ha0 ha1 hg0 hg1 hθ hR hcond
+  have hplanV := (roundCandV_leastLoss (K := 2) ha0 ha1 hg0 hg1 hθ hR hcond).1
+  have hplanB := roundBanV2_plan (a := a) (R := R) ha0 hR
+  exact (roundL_lt_iff (V := roundBanV2 a R) (W := roundCandV 2 a g θ R)
+    (roundLoss_pos hg0 (by norm_num) hplanB.2.1)
+    (roundLoss_pos hg0 (by norm_num) hplanV.2.1)).2 hloss
+
+/-- **Strict preference for the least-loss plan without a ban** at any reference at least both
+powers: `twoRoundChoice` with the power of `roundCandV` against that of `roundBanV2` gives the
+candidate action (`true`) strictly more probability than holding (`false`). -/
+theorem twoRoundChoice_noBan_lt {P : Par} (hP : P.Ok) {a g θ R r : ℝ} (ha0 : 0 < a)
+    (ha1 : a < 1) (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (hcond : a + g * a ^ (θ + 1) < 1)
+    (hr : roundL g θ 2 (roundCandV 2 a g θ R) ≤ r)
+    (hu : roundL g θ 2 (roundBanV2 a R) ≤ r) :
+    P.law (twoRoundChoice (roundL g θ 2 (roundCandV 2 a g θ R))
+        (roundL g θ 2 (roundBanV2 a R))) r false <
+      P.law (twoRoundChoice (roundL g θ 2 (roundCandV 2 a g θ R))
+        (roundL g θ 2 (roundBanV2 a R))) r true :=
+  twoRoundChoice_lt_of_lt hP (roundCandV_roundL_lt_ban ha0 ha1 hg0 hg1 hθ hR hcond) hr hu
 
 /-- **The exchange rate between assistance and long-term power** at the two-round choice point:
 for a reference at least both powers, the net score difference of `hold` against `use` is

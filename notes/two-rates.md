@@ -465,7 +465,8 @@ and `twoRoundChoice_ban_lt` at any reference at least both powers). Without a ba
 (`a + g a^(θ+1) < 1`) the least-loss plan `roundCandV` has strictly smaller loss than holding
 (`roundCandV_two_loss_lt`, from the strictly convex mixture `rpow_mix_lt`), so at the
 soft-maximum reference the rule gives holding strictly smaller probability than using
-(`roundSoftPolicy_noBan_lt`). For general `K`, at any date
+(`roundSoftPolicy_noBan_lt`); and `roundCandV_roundL_lt_ban`, `twoRoundChoice_noBan_lt` give the
+same strict preference at any reference at least both powers. For general `K`, at any date
 of a `K`-round stock the rule weakly prefers not to shift use to date 0 (`shiftUse_pref`, from
 `roundTailL_shiftUse_lt`), and with equal assistance it prefers the action of greater long-term
 power at any reference at least both powers (`twoRoundChoice_le_of_le`, `twoRoundChoice_lt_of_lt`).
