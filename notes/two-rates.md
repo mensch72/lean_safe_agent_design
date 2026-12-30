@@ -781,6 +781,27 @@ and not in the closure of its graph (`monotoneStep_midpoint_not_mem_closure_grap
 is in the completed graph of `stockOwnLeast` and not in the closure of the fixed-point set
 (`saddle_completedGraph_not_subset_closure_stockOwnS`).
 
+**The completed graph is connected** [Lean]. `TwoRatesStockOwnCompletedConnected.lean`
+(namespace `…ConnectedCompletedGraph`): for a monotone `L : ℝ → ℝ` the completed graph
+`completedGraphOn L univ` is preconnected (`isPreconnected_completedGraphOn_univ`) and
+connected (`isConnected_completedGraphOn_univ`); for `L` monotone on `Ici 0` with `L 0 ≥ 0`,
+`completedGraphOn L (Ici 0)` is connected (`isConnected_completedGraphOn_Ici_of_monotoneOn`).
+With the counterexample of the previous paragraph (the completed graph need not lie in the
+fixed-point set) this settles the general topological lemma.
+
+**Limit points inside the completed graph** [Lean]. `TwoRatesStockOwnCompletedLimitPoints.lean`
+(namespace `…CompletedLimitPoints`): every limit point of the graph of a monotone function lies
+in its completed graph (`closure_graph_subset_completedGraphOn_univ`); at a strict jump, a
+point strictly between the one-sided limits and different from the function value lies in the
+completed graph and not in the closure of the graph
+(`completedGraphOn_univ_not_mem_closure_graph_of_jump`). At the saddle-node slice,
+`(β₀, y) ∈ closure (stockOwnS …)` exactly for `y ∈ {25/34, 225/289}`
+(`saddle_mem_closure_stockOwnS_slice_iff`), so the points strictly between the two are not
+even limits of fixed points (`saddle_interior_not_mem_closure_stockOwnS`); the slice of
+`stockOwnS` at `β₀` is exactly `{25/34, 225/289}` (`saddle_stockOwnS_slice_iff`), and the
+completed graph of the least branch is not contained in the closure of the fixed-point set
+(`saddle_completedGraph_not_subset_closure_stockOwnS`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

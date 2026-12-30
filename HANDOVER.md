@@ -184,6 +184,11 @@ countable discontinuities (`countable_not_continuousWithinAt_stockOwnLeast`);
 `ici_zero_subset_fst_connectedComponentIn_stockOwnS`, `fst_connectedComponentIn_stockOwnS`
 (`Prod.fst '' connectedComponentIn (stockOwnS γh ζ γr η) (0, 1/2) = Ici 0`), and the
 saddle-node instance;
+`TwoRatesStockOwnCompletedConnected.lean`: `isPreconnected_completedGraphOn_univ`,
+`isConnected_completedGraphOn_univ`, `isConnected_completedGraphOn_Ici_of_monotoneOn`;
+`TwoRatesStockOwnCompletedLimitPoints.lean`: `closure_graph_subset_completedGraphOn_univ`,
+`completedGraphOn_univ_not_mem_closure_graph_of_jump`, `saddle_mem_closure_stockOwnS_slice_iff`,
+`saddle_stockOwnS_slice_iff`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

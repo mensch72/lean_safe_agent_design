@@ -438,6 +438,8 @@ import Trial.Power.Axioms.TwoRatesStockOwnJumps
 import Trial.Power.Axioms.TwoRatesStockOwnFilledGraph
 import Trial.Power.Axioms.TwoRatesStockOwnCompletedClosure
 import Trial.Power.Axioms.TwoRatesStockOwnConnectedBranch
+import Trial.Power.Axioms.TwoRatesStockOwnCompletedConnected
+import Trial.Power.Axioms.TwoRatesStockOwnCompletedLimitPoints
 import Trial.Power.Axioms.TwoRatesStockOwnCrossing
 import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints
 import Trial.Power.Axioms.TwoRatesStockOwnIntermediate
