@@ -28,7 +28,7 @@ Step X6 of `notes/phase-a-ptl-findings.md`, Section 7 (the note's Section 6.2, "
 
 **Departures from the note.** The note asks for a small `θ > 0`; every `θ` in `(0, 2)` serves. At
 `θ = 0` and at `θ = 2` (`−2κ ld ∑_h 2^(−ξ I_h / 2)`) the aggregate has the log-sum form
-[by hand].
+(`pRoundTheta_zero_logSum`, `pRoundTheta_two_logSum`).
 -/
 
 namespace SafeAgents
@@ -77,6 +77,36 @@ theorem pRoundTheta_ppAt {𝒟 : RoundDomain ℝ} {m : Multiset ℝ} {v : ℝ}
     v = -κ * Real.logb 2 (pRoundThetaS ξ θ m) ∧ m ≠ 0 := by
   obtain ⟨n, St, Ar, Ah, Γ, M, πr, who, s, -, -, hne, rfl, rfl⟩ := h
   exact ⟨rfl, by simp [ipProfile, hne]⟩
+
+/-- `S_θ` at `θ = 0` is the sum `∑ 2^(−ξ x)`. -/
+theorem pRoundThetaS_zero (ξ : ℝ) (m : Multiset ℝ) :
+    pRoundThetaS ξ 0 m = (m.map fun x => (2 : ℝ) ^ (-(ξ * x))).sum := by
+  simp [pRoundThetaS]
+
+/-- `S_θ` at `θ = 2` is `(∑ 2^(−ξ x / 2))²`. -/
+theorem pRoundThetaS_two (ξ : ℝ) (m : Multiset ℝ) :
+    pRoundThetaS ξ 2 m = ((m.map fun x => (2 : ℝ) ^ (-(ξ / 2 * x))).sum) ^ 2 := by
+  simp [pRoundThetaS]
+
+/-- **The `θ`-model at `θ = 0` has the log-sum form**: `−κ ld ∑ 2^(−ξ x)`. -/
+theorem pRoundTheta_zero_logSum {I : RoundIPObject ℝ} {κ ξ : ℝ} (hκ : 0 < κ) (hξ : 0 < ξ) :
+    PPLogSumForm I (pRoundThetaPP I κ ξ 0) (roundDomain ℝ) := by
+  refine ⟨κ, ξ, hκ, hξ, fun m v h => ?_⟩
+  rw [(pRoundTheta_ppAt h).1, pRoundThetaS_zero]
+
+/-- **The `θ`-model at `θ = 2` has the log-sum form**: `−2κ ld ∑ 2^(−ξ x / 2)`. -/
+theorem pRoundTheta_two_logSum {I : RoundIPObject ℝ} {κ ξ : ℝ} (hκ : 0 < κ) (hξ : 0 < ξ) :
+    PPLogSumForm I (pRoundThetaPP I κ ξ 2) (roundDomain ℝ) := by
+  refine ⟨2 * κ, ξ / 2, by positivity, by positivity, fun m v h => ?_⟩
+  obtain ⟨hv, hm⟩ := pRoundTheta_ppAt h
+  have hpos : 0 < (m.map fun x => (2 : ℝ) ^ (-(ξ / 2 * x))).sum := by
+    refine firstP_sum_pos (A := Set.univ) (e := fun x => (2 : ℝ) ^ (-(ξ / 2 * x))) ?_ hm ?_
+    · intro x _
+      exact Real.rpow_pos_of_pos two_pos _
+    · intro x _
+      trivial
+  rw [hv, pRoundThetaS_two, Real.logb_pow]
+  ring
 
 /-- `(2^(−ξ x / 2))² = 2^(−ξ x)`.
 

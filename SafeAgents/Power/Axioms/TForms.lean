@@ -15,7 +15,9 @@ proofs by hand of Sections 2, 4.1, 4.2, 4.4, 4.5 and 5.1 of that note.
   (`twoStateModel_isPlay`, `twoStateModel_prod_isPlay`); the law of a value under a point mass
   (`valueLaw_pure`).
 * **The discounted sum** (W7, Section 4): `discSum_nil`, `discSum_cons`, `discSum_singleton`,
-  `discSum_append_singleton`, `discSum_nonneg`.
+  `discSum_append_singleton`, `discSum_nonneg`; a common shift or factor of its entries
+  (`discSum_map_add`, `discSum_map_mul`, `discSum_map_pos`), and that every form of Proposition 5
+  satisfies (T7d) (`TPForm_axiomT7d`).
 * **Values at terminal states** (W14, Section 5.1, the part that names no object of the EMPO
   paper): a pair with a terminal component is terminal in the product
   (`RoundModel.prod_terminal_of_left`); the goals of the product that contain a pair number the
@@ -726,7 +728,7 @@ theorem FindingT4aT8aNoForm :
 /-- **(T7a), read across lengths, excludes the first form of Proposition 5** [proved].  With
 `c > 0`, the first form puts `(c)` below `(c, c)`; shifted by `δ = −c` both become sequences of
 zeros with the value `0`.  The second and third forms satisfy (T7a); every form satisfies
-(T7d) [by hand].
+(T7d) (`TPForm_axiomT7d`).
 
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
@@ -750,5 +752,171 @@ theorem FindingT7aExcludesFirst :
     (by simpa using h₄) (by rw [e₁, e₂]; nlinarith [mul_pos hl (mul_pos hγ hc)])
   rw [e₃, e₄] at this
   simp at this
+
+/-- **A common shift of a sequence raises its discounted sum by the shift times the discounts**: adding `c` to every entry adds `c` times `∑ γ^u`, which depends only on the length.
+
+* `γ`: the discount factor
+* `c`: the shift
+* `xs`: the sequence
+
+The result is the equation. -/
+theorem discSum_map_add (γ c : ℝ) (xs : List ℝ) :
+    discSum γ (xs.map fun x => x + c) =
+      discSum γ xs + c * discSum γ (List.replicate xs.length 1) := by
+  induction xs with
+  | nil => simp [discSum_nil]
+  | cons x xs ih =>
+    rw [List.map_cons, discSum_cons, discSum_cons, ih, List.length_cons, List.replicate_succ,
+      discSum_cons]
+    ring
+
+/-- **A common factor of a sequence comes out of its discounted sum**.
+
+* `γ`: the discount factor
+* `c`: the factor
+* `xs`: the sequence
+
+The result is the equation. -/
+theorem discSum_map_mul (γ c : ℝ) (xs : List ℝ) :
+    discSum γ (xs.map fun x => c * x) = c * discSum γ xs := by
+  induction xs with
+  | nil => simp [discSum_nil]
+  | cons x xs ih =>
+    rw [List.map_cons, discSum_cons, discSum_cons, ih]
+    ring
+
+/-- **The discounted sum of a nonempty sequence of positive numbers is positive**.
+
+* `γ`, `hγ`: the discount factor, positive
+* `xs`, `hne`: the sequence, nonempty
+* `f`, `hf`: the numbers; every entry of `xs` is positive
+
+The result is an inequality. -/
+theorem discSum_map_pos {γ : ℝ} (hγ : 0 < γ) {xs : List ℝ} (hne : xs ≠ [])
+    {f : ℝ → ℝ} (hf : ∀ x ∈ xs, 0 < f x) : 0 < discSum γ (xs.map f) := by
+  obtain ⟨x, xs, rfl⟩ := List.exists_cons_of_ne_nil hne
+  rw [List.map_cons, discSum_cons]
+  refine add_pos_of_pos_of_nonneg (hf x List.mem_cons_self) (mul_nonneg hγ.le ?_)
+  refine discSum_nonneg hγ.le fun y hy => ?_
+  obtain ⟨z, hz, rfl⟩ := List.mem_map.1 hy
+  exact (hf z (List.mem_cons_of_mem _ hz)).le
+
+private theorem sumForm_axiomT7d {P : RoundPPObject ℝ} {T : RoundTPObject ℝ}
+    {𝒟 : RoundDomain ℝ} {lam γ : ℝ} (hl : 0 < lam)
+    (hseq : TPOfSeq P T 𝒟 fun xs => lam * discSum γ xs) : AxiomT7d P T 𝒟 := by
+  intro xs ys δ a b a' b' hδ hlen hxa hyb hxa' hyb' hab
+  have e1 : a = lam * discSum γ xs := by simpa using hseq xs a hxa
+  have e2 : b = lam * discSum γ ys := by simpa using hseq ys b hyb
+  have e3 : a' = lam * discSum γ (xs.map fun x => x + δ) := by
+    simpa using hseq (xs.map fun x => x + δ) a' hxa'
+  have e4 : b' = lam * discSum γ (ys.map fun y => y + δ) := by
+    simpa using hseq (ys.map fun y => y + δ) b' hyb'
+  have hX : discSum γ xs < discSum γ ys := by
+    rw [e1, e2] at hab
+    exact (mul_lt_mul_iff_of_pos_left hl).1 hab
+  rw [e3, e4, discSum_map_add, discSum_map_add, hlen]
+  exact mul_lt_mul_of_pos_left (by linarith) hl
+
+private theorem logForm_axiomT7d {P : RoundPPObject ℝ} {T : RoundTPObject ℝ}
+    {𝒟 : RoundDomain ℝ} {lam γ η : ℝ} (hγ : 0 < γ)
+    (hseq : TPOfSeq P T 𝒟 fun xs =>
+      lam * Real.logb 2 (discSum γ (xs.map fun x => (2 : ℝ) ^ (-(η * x))))) :
+    AxiomT7d P T 𝒟 := by
+  intro xs ys δ a b a' b' hδ hlen hxa hyb hxa' hyb' hab
+  have hne_xs : xs ≠ [] := by
+    intro hnil
+    have hnil' : ys = [] := List.eq_nil_of_length_eq_zero (by rw [← hlen, hnil]; rfl)
+    subst hnil; subst hnil'
+    have e1 := hseq [] a hxa
+    have e2 := hseq [] b hyb
+    simp [discSum_nil] at e1 e2
+    linarith
+  have hne_ys : ys ≠ [] := by
+    intro hnil
+    have hnil' : xs = [] := List.eq_nil_of_length_eq_zero (by rw [hlen, hnil]; rfl)
+    exact hne_xs hnil'
+  have hpos_x : 0 < discSum γ (xs.map fun x => (2 : ℝ) ^ (-(η * x))) :=
+    discSum_map_pos hγ hne_xs fun x _ => Real.rpow_pos_of_pos two_pos _
+  have hpos_y : 0 < discSum γ (ys.map fun y => (2 : ℝ) ^ (-(η * y))) :=
+    discSum_map_pos hγ hne_ys fun y _ => Real.rpow_pos_of_pos two_pos _
+  have hshift : ∀ ws : List ℝ,
+      discSum γ ((ws.map fun x => x + δ).map fun x => (2 : ℝ) ^ (-(η * x))) =
+        (2 : ℝ) ^ (-(η * δ)) *
+          discSum γ (ws.map fun x => (2 : ℝ) ^ (-(η * x))) := by
+    intro ws
+    have emap : ((ws.map fun x => x + δ).map fun x => (2 : ℝ) ^ (-(η * x))) =
+        (ws.map fun x => (2 : ℝ) ^ (-(η * x))).map ((2 : ℝ) ^ (-(η * δ)) * ·) := by
+      rw [List.map_map, List.map_map]
+      refine List.map_congr_left fun x _ => ?_
+      simp only [Function.comp]
+      rw [show -(η * (x + δ)) = -(η * x) + -(η * δ) by ring]
+      rw [Real.rpow_add two_pos, mul_comm]
+    rw [emap, discSum_map_mul]
+  have hcpos : (0 : ℝ) < (2 : ℝ) ^ (-(η * δ)) := Real.rpow_pos_of_pos two_pos _
+  have e1 : a = lam * Real.logb 2 (discSum γ (xs.map fun x => (2 : ℝ) ^ (-(η * x)))) := by
+    simpa using hseq xs a hxa
+  have e2 : b = lam * Real.logb 2 (discSum γ (ys.map fun y => (2 : ℝ) ^ (-(η * y)))) := by
+    simpa using hseq ys b hyb
+  have e3 : a' = lam * Real.logb 2
+      (discSum γ ((xs.map fun x => x + δ).map fun x => (2 : ℝ) ^ (-(η * x)))) := by
+    simpa using hseq (xs.map fun x => x + δ) a' hxa'
+  have e4 : b' = lam * Real.logb 2
+      (discSum γ ((ys.map fun y => y + δ).map fun y => (2 : ℝ) ^ (-(η * y)))) := by
+    simpa using hseq (ys.map fun y => y + δ) b' hyb'
+  rw [e1, e2] at hab
+  rw [e3, e4, hshift xs, hshift ys, Real.logb_mul hcpos.ne' hpos_x.ne',
+    Real.logb_mul hcpos.ne' hpos_y.ne']
+  have h1 : lam * (Real.logb 2 ((2 : ℝ) ^ (-(η * δ))) +
+        Real.logb 2 (discSum γ (xs.map fun x => (2 : ℝ) ^ (-(η * x))))) =
+      lam * Real.logb 2 (discSum γ (xs.map fun x => (2 : ℝ) ^ (-(η * x)))) +
+        lam * Real.logb 2 ((2 : ℝ) ^ (-(η * δ))) := by ring
+  have h2 : lam * (Real.logb 2 ((2 : ℝ) ^ (-(η * δ))) +
+        Real.logb 2 (discSum γ (ys.map fun y => (2 : ℝ) ^ (-(η * y))))) =
+      lam * Real.logb 2 (discSum γ (ys.map fun y => (2 : ℝ) ^ (-(η * y)))) +
+        lam * Real.logb 2 ((2 : ℝ) ^ (-(η * δ))) := by ring
+  rw [h1, h2]
+  linarith [hab]
+
+/-- **The first form of Proposition 5 satisfies (T7d)**: a common shift of equal-length sequences adds the same number to both values.
+
+* `P`, `T`, `𝒟`: the present aggregate power, the trajectory-specific power and the domain
+* `h`: `T` has the first form of Proposition 5
+
+The result is `AxiomT7d P T 𝒟`. -/
+theorem TPFirstForm.axiomT7d {P : RoundPPObject ℝ} {T : RoundTPObject ℝ}
+    {𝒟 : RoundDomain ℝ} (h : TPFirstForm P T 𝒟) : AxiomT7d P T 𝒟 := by
+  obtain ⟨lam, γ, hl, -, -, hseq⟩ := h
+  exact sumForm_axiomT7d hl hseq
+
+/-- **The second form of Proposition 5 satisfies (T7d)**: a common shift multiplies the discounted sum by a positive factor and adds the same number to both logarithms. -/
+theorem TPSecondForm.axiomT7d {P : RoundPPObject ℝ} {T : RoundTPObject ℝ}
+    {𝒟 : RoundDomain ℝ} (h : TPSecondForm P T 𝒟) : AxiomT7d P T 𝒟 := by
+  obtain ⟨lam, γ, η, hl, hγ, -, hη, hseq⟩ := h
+  exact logForm_axiomT7d hγ hseq
+
+/-- **The third form of Proposition 5 satisfies (T7d)**, the same way as the second. -/
+theorem TPThirdForm.axiomT7d {P : RoundPPObject ℝ} {T : RoundTPObject ℝ}
+    {𝒟 : RoundDomain ℝ} (h : TPThirdForm P T 𝒟) : AxiomT7d P T 𝒟 := by
+  obtain ⟨lam, γ, η, hl, hγ, -, hη, hseq⟩ := h
+  have hseq' : TPOfSeq P T 𝒟 fun xs =>
+      (-lam) * Real.logb 2 (discSum γ (xs.map fun x => (2 : ℝ) ^ (-(η * x)))) := by
+    intro xs v hv
+    have := hseq xs v hv
+    simpa [neg_mul] using this
+  exact logForm_axiomT7d hγ hseq'
+
+/-- **Every form of Proposition 5 satisfies (T7d)**.
+
+* `P`, `T`, `𝒟`: the present aggregate power, the trajectory-specific power and the domain
+* `h`: `T` has one of the three forms
+
+The result is `AxiomT7d P T 𝒟`. -/
+theorem TPForm_axiomT7d {P : RoundPPObject ℝ} {T : RoundTPObject ℝ}
+    {𝒟 : RoundDomain ℝ}
+    (h : TPFirstForm P T 𝒟 ∨ TPSecondForm P T 𝒟 ∨ TPThirdForm P T 𝒟) : AxiomT7d P T 𝒟 := by
+  rcases h with h | h | h
+  · exact h.axiomT7d
+  · exact h.axiomT7d
+  · exact h.axiomT7d
 
 end SafeAgents

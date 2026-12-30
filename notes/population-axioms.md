@@ -352,13 +352,19 @@ who is born in any case, and the choice between two persons one of whom will be 
   its limit for long-term power, and there the question who counts comes back. The limit keeps its
   promise for every way to count persons by weights that are not negative and depend on the
   situation only (`OpenHier.KeepsLot.births_le`).
-* *With a critical level* the same limit keeps its promise, too, if persons and times are put
-  together with the same exponent, `η = ξ` (batch 144, `Trial/Rules/HierBirthsLevel.lean`,
-  **[Lean]**). The lack of all in a situation less the credit for those who live there can then be
-  negative. So the loss that the accounts of the persons allow is not a share of this net lack but a
-  number: at most `((1 − δ)^(−η/ζ) − 1)·W/ω`, where `δ` is the greatest allowance of a person, `W`
-  the greatest lack of all in one situation and `ω` the rate of the discount
-  (`OpenHier.KeepsLot.net_le`, `.planned_level`).
+* *With a critical level* the same limit keeps its promise (batch 144,
+  `Trial/Rules/HierBirthsLevel.lean`; `Trial/Rules/HierBirthsSigned.lean`, **[Lean]**). The lack of
+  all in a situation less the credit for those who live there can then be negative. If persons and
+  times are put together with the same exponent, `η = ξ`, the loss that the accounts of the persons
+  allow is not a share of this net lack but a number: at most
+  `((1 − δ)^(−η/ζ) − 1)·W/ω`, where `δ` is the greatest allowance of a person, `W` the greatest lack
+  of all in one situation and `ω` the rate of the discount (`OpenHier.KeepsLot.net_le`,
+  `.planned_level`). For `η ≠ ξ` the loss of a situation has either sign and is raised to the power
+  `η/ξ` on both sides of zero. The promise holds with the share `(1 − δ)^(−η/ζ)` and an added
+  number: at most `(1 − δ)^(−η/ζ)·(1 + b)·((η/ξ)(γ − 1) + (γ − 1)^(η/ξ))·M^(η/ξ)/ω`, where `b` is
+  how much a surplus counts against a shortfall, `γ = (1 − δ)^(−ξ/ζ)`, and `M` bounds the sum of the
+  weights in one situation (`OpenHier.KeepsLot.critical_le`, `.critical_long_le`,
+  `.planned_critical`).
 * *Births that cost others something* (batch 144, `Trial/Rules/HierBirthsCost.lean`, **[Lean]**).
   The robot decides whether somebody is born, and after the birth somebody who lives now will have
   less power, for example because the robot will care for the new person, too. The cost is how much
@@ -392,12 +398,11 @@ over time. Batch 141 has them. Batch 143 has a sentence that picks one of severa
 fit the actualist view, Arrhenius's theorem for slight differences, births to come in whole plays
 with chance, and births under the rule that assists within limits. Batch 144 says when exactly one
 behaviour fits the actualist view anyway, and has the promise of the accounts with a critical level.
-Left are:
+That promise now holds for all positive `η` and `ξ`, with powers on both sides of zero
+(`Trial/Rules/HierBirthsSigned.lean`). Left is:
 
 * *Thresholds over time.* A view with a threshold is not continuous in the powers, and no metric for
   whole plays is built on it here.
-* *A critical level for `η ≠ ξ`.* Then the sum over times needs powers of negative numbers. The
-  library has them (`Births.signedPow`), but the promise of the accounts is not proved for them.
 
 Variants may be added without asking (ruling 112).
 

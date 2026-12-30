@@ -10,7 +10,7 @@ situation is taken off the lack of power in this situation, as a credit.
 
 * `OpenHier.Tally.credit`, `OpenHier.realNet`: the lack of power over time less the credit, under
   the default plan and for what the robot will really do. **`OpenHier.planned_level`**: for `η = ξ`
-  a critical level is such a credit. (For `η ≠ ξ` one would need powers of negative numbers.)
+  a critical level is such a credit. (For `η ≠ ξ` see `Trial/Rules/HierBirthsSigned.lean`.)
 * **`OpenHier.KeepsLot.net_le`**: if the robot pays for its lotteries as in
   `Trial/Rules/HierBirthsReal.lean`, the net lack over time for what it will really do is at most
   the one under the plan, plus the allowance, plus `((1 - δ) ^ (-(η / ζ)) - 1) * W / ω`. Here `δ` is

@@ -1467,7 +1467,8 @@ a hierarchy, the robot acts in the finest model, moves take time, and hand-overs
 model. The laws ask that every move leads to later situations. This is not asked of the moves under
 an order of the overseer: there a situation that is not later counts as not prevented.
 
-* *Could also be meant:* Situations may recur. For the proposed rule nothing is proved there yet.
+* *Could also be meant:* Situations may recur. For the proposed rule, some behaviour is known to
+  fit in the finite case with time going on; uniqueness is not proved there yet.
 * *In Lean:* With finitely many situations that may recur, if time goes on, some behaviour fits the
   proposed rule, as for the note’s rule, and in an example three fit even with fixed levels. The
   contribution to harm is then one that does not depend on the behaviour. `HierProposal.fits_exists`
@@ -1655,7 +1656,8 @@ same situation are not told apart.
 * *In Lean:* If people see the action before they answer, the degrees in the variants 1 and 2 are
   the same sums as before, and in variant 3 the degree can only grow, in an example from 0 to 1. The
   least chance of harm that can be promised is the same, seen or not, if the robot draws no lots.
-  Variant 4 is not treated. `OpenHier.seen_helped_degree`, `OpenHier.seen_worst_degree`,
+  Under this alternative, variant 4 is not treated.
+  `OpenHier.seen_helped_degree`, `OpenHier.seen_worst_degree`,
   `OpenHier.seen_risk_degree` (`Trial/Rules/VersionsSeenHier.lean`); `Constrained.greet_degree`
   (`Trial/Rules/VersionsSeenExample.lean`); `OpenHier.worst_reached`
   (`SafeAgents/Rules/HierWorst.lean`).
@@ -2625,10 +2627,11 @@ number is right. Parts that follow each other are independent, and mixtures are 
   `expWait` (`SafeAgents/Measurable/Clock.lean`).
 
 **Cutting off a play under a time horizon.** Events come at a rate of at most `Λ`: by each time `t`
-one has come with at most the chance that a clock of this rate has rung. If the model is cut at the
-`n`-th event and time `t` is left, the error is at most `R` times the chance that a Poisson number
-with mean `Λ t` is at least `n`. Here `R` bounds how wrong the value at the cut may be. An event
-that is sure to come by some time, for example after a fixed duration, fits no such `Λ`.
+one has come with at most the chance that a clock of this rate has rung. If the cut allows `n`
+further events and time `t` is left, the error is at most `R` times the chance that a Poisson
+number with mean `Λ t` is at least `n + 1`. Here `R` bounds how wrong the value at the cut may
+be. An event that is sure to come by some time, for example after a fixed duration, fits no such
+`Λ`.
 
 * *Could also be meant:* A bound on the mean number of events.
 * *In Lean:* If at most m events come in the mean, a cut at the n-th event errs by at most R m/n,

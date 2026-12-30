@@ -445,6 +445,7 @@ import Trial.Power.BirthsSeen
 import Trial.Power.BirthsSeenAxioms
 import Trial.Power.BirthsSeenLists
 import Trial.Power.BirthsSigned
+import Trial.Power.BirthsSignedBound
 import Trial.Power.BirthsSlight
 import Trial.Power.BirthsThreshold
 import Trial.Power.BirthsTime
@@ -635,6 +636,7 @@ import Trial.Power.SemiMarkovWay
 import Trial.Power.Shape
 import Trial.Power.StayCount
 import Trial.Power.StayLength
+import Trial.Power.Axioms.TFormsAxiomT7a
 import Trial.Power.TickExamples
 import Trial.Power.TickReadings
 import Trial.Power.TrajCountAgree
@@ -813,6 +815,7 @@ import Trial.Rules.HierBirths
 import Trial.Rules.HierBirthsCost
 import Trial.Rules.HierBirthsLevel
 import Trial.Rules.HierBirthsReal
+import Trial.Rules.HierBirthsSigned
 import Trial.Rules.HierBits
 import Trial.Rules.HierBudget
 import Trial.Rules.HierDamage

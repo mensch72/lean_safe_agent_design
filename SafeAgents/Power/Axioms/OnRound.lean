@@ -1,4 +1,5 @@
 import SafeAgents.Power.Axioms.SemiMarkovReadings
+import SafeAgents.Models.RoundImage
 
 /-!
 # The restriction of the general objects to the Round domain
@@ -16,8 +17,8 @@ The agreement lemmas say that the values of the restrictions are those of the ge
 the image of the model as a situation of the SemiMarkov domain (`RoundModel.imageSit`, through
 `SemiMarkovModel.ofRound` and `SemiMarkovModel.sit`): a SemiMarkov form, restricted to Round
 images, can so be compared with the Round form (`notes/phase-a-g-semimarkov.md`, Section 3.1,
-step Y1). That the images of admissible Round models are admissible situations is not proved
-here [by hand].
+step Y1). That the images of admissible Round models are admissible situations is proved in
+`RoundModel.imageSit_adm`.
 -/
 
 namespace SafeAgents
@@ -126,6 +127,41 @@ The result is a situation of the SemiMarkov domain. -/
 def imageSit [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ K)
     (πr : St → FinDist K Ar) : SemiMarkovSit K :=
   (SemiMarkovModel.ofRound M).sit πr M.toRoundForm.firstHumanPolicy
+
+/-- **the image of an admissible Round model is an admissible situation**: if the model is
+well formed and `πr` is a policy on the robot's menu, `M.imageSit πr` satisfies `Adm`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars (implicit)
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the ordered field of the weights
+* `M`: the model
+* `hM`: the model is well formed
+* `πr`: the robot's policy
+* `hr`: `πr` is a policy on the robot's menu
+
+The result is `(M.imageSit πr).Adm`. -/
+theorem imageSit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (M : RoundModel n St Ar Ah Γ K) (hM : M.WF)
+    {πr : St → FinDist K Ar} (hr : IsPolicy M.toRoundForm.robotMenu πr) :
+    (M.imageSit πr).Adm := by
+  classical
+  have hR := M.toGame_isRound hM
+  have hW : (M.imageSit πr).W = M.toWorld := rfl
+  have hH : (M.imageSit πr).H = M.toHumanModel := rfl
+  have hr' : (M.imageSit πr).r = RoundMover.robot := rfl
+  have hh : (M.imageSit πr).humans = (List.finRange n).map RoundMover.human := rfl
+  have hs : (M.imageSit πr).start = (fun x => x.stage == 0) := rfl
+  have hp : (M.imageSit πr).π = M.roundProfile πr := rfl
+  unfold SemiMarkovSit.Adm SemiMarkovSit.AdmAt
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hW, hH, hr', hh, hs]
+    exact hR.toSemiMarkov
+  · rw [hp]
+    exact M.roundProfile_isPolicy hr
+  · rw [hW, hH, hh, hs]
+    exact hR.coverage'.weak hR.dataWF.2 (M.roundProfile πr)
 
 open Classical in
 /-- **a history for a trajectory of the Round domain**: some history from `round s` whose start
