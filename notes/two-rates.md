@@ -1266,6 +1266,41 @@ strictly separated near `η = 3` (`stockOwnLeast_eq_stockOwnGreatest_eta_le_one_
 `continuousAt_stockOwnLeast_eta_le_one_example`,
 `eventually_stockOwnLeast_lt_stockOwnGreatest_eta_example`).
 
+**`γh` slices at arbitrary strength and joint `η`–`ζ` boxes** [Lean].
+`StockOwnGammahGeneralBetaCompactness.lean` (namespace `…OwnFixedPoint.GeneralBetaGammah`):
+continuity in `(γh, x)` at nonnegative `γh` and `x ∈ [0, 1]` (boundary `γh = 0` via continuity of
+`γh^ζ` for `ζ > 0`), fixed points are at least `1/2` and exist for all `γh ≥ 0`, the subtype map
+`gammahIccMap` on `γh ∈ [a, b]`, and the slices `stockOwnSγhIcc` over compact `[a, b]` with
+`0 ≤ a` are compact (`isCompact_stockOwnSγhIcc`), closed, project onto `[a, b]`
+(`fst_stockOwnSγhIcc`), have nonempty compact fibres and a closed first projection, every
+component projects onto a closed interval (`fst_connectedComponentIn_stockOwnSγhIcc_eq_Icc`) and
+meeting both endpoint fibres gives the whole interval
+(`fst_connectedComponentIn_stockOwnSγhIcc_of_endpoints`), including the boundary `γh = 0` fibre
+(`fst_stockOwnSγhIcc_zero_left`, `nonempty_isCompact_stockOwnγhZeroFibre`).
+`StockOwnGammahBranchContinuity.lean` (namespace `…OwnFixedPoint.GammahBranchContinuity`):
+limits of fixed points in γh are fixed points (`stockOwnFixedPoint_of_tendsto_gammah`); the least
+fixed point is left-continuous and the greatest right-continuous in γh without a uniqueness
+assumption (`continuousWithinAt_stockOwnLeast_gammah_left`,
+`continuousWithinAt_stockOwnGreatest_gammah_right`). `StockOwnJointSlice.lean` (namespace
+`…OwnFixedPoint.JointSlice`): joint parameter slices along a path `(η(t), ζ(t))` and over the
+rectangle `[η₁, η₂] × [ζ₁, ζ₂]` (`jointOwnNext`, `stockOwnSJointPath`, `stockOwnSηζBox`); at
+arbitrary `β ≥ 0` the path slices and the box are compact and closed
+(`isCompact_stockOwnSJointPath`, `isCompact_stockOwnSηζBox`), project onto the path/box
+(`fst_coord_stockOwnSηζBox`, `snd_coord_stockOwnSηζBox`), have nonempty compact fibres and closed
+projections; every component projects onto closed intervals with no gaps in each coordinate
+(`fst_connectedComponentIn_stockOwnSJointPath_eq_Icc`,
+`fst_coord_connectedComponentIn_stockOwnSηζBox_eq_Icc`,
+`snd_coord_connectedComponentIn_stockOwnSηζBox_eq_Icc`), and meeting both endpoint fibres gives
+the whole path (`fst_connectedComponentIn_stockOwnSJointPath_of_endpoints`). Under the single
+corner small-strength threshold `β ((U − H)/H)(η₂, ζ₁) ≤ 4 log 2`, every point of the rectangle
+has a unique fixed point (`stockLossRatio_le_joint_corner`,
+`existsUnique_stockOwnFixedPoint_of_joint_small`, `existsUnique_etaZetaBoxOwnNext`), giving a
+continuous selection on the whole rectangle (`exists_continuous_etaZetaBoxFixedPointSelection`),
+a connected fixed-point graph (`isConnected_etaZetaBoxFixedPointGraph`), and the box slice itself
+connected with every component the whole slice and full projection
+(`isConnected_stockOwnSηζBox_of_small`, `connectedComponentIn_stockOwnSηζBox_of_small`,
+`fst_connectedComponentIn_stockOwnSηζBox_of_small`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

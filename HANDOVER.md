@@ -300,6 +300,15 @@ the held maximum), `transfer_any_start`, `transfer_expected_held_any`,
 `continuousWithinAt_stockOwnGreatest_eta_right`, `stockOwnFixedPoint_of_tendsto_eta`,
 `continuousWithinAt_stockOwnLeast_zeta_right`,
 `eventually_stockOwnLeast_lt_stockOwnGreatest_eta_example`;
+`StockOwnGammahGeneralBetaCompactness.lean`: `stockOwnSγhIcc`, `isCompact_stockOwnSγhIcc`,
+`fst_stockOwnSγhIcc`, `fst_connectedComponentIn_stockOwnSγhIcc_eq_Icc`,
+`fst_connectedComponentIn_stockOwnSγhIcc_of_endpoints`;
+`StockOwnGammahBranchContinuity.lean`: `stockOwnFixedPoint_of_tendsto_gammah`,
+`continuousWithinAt_stockOwnLeast_gammah_left`,
+`continuousWithinAt_stockOwnGreatest_gammah_right`;
+`StockOwnJointSlice.lean`: `stockOwnSJointPath`, `stockOwnSηζBox`, `stockLossRatio_le_joint_corner`,
+`existsUnique_stockOwnFixedPoint_of_joint_small`, `isConnected_stockOwnSηζBox_of_small`,
+`fst_connectedComponentIn_stockOwnSJointPath_of_endpoints`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

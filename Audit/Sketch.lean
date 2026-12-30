@@ -480,6 +480,9 @@ import Trial.Power.Axioms.StockOwnZetaSlice
 import Trial.Power.Axioms.StockOwnBetaSlice
 import Trial.Power.Axioms.StockOwnBranchContinuity
 import Trial.Power.Axioms.StockOwnEtaZetaGeneralBetaCompactness
+import Trial.Power.Axioms.StockOwnJointSlice
+import Trial.Power.Axioms.StockOwnGammahGeneralBetaCompactness
+import Trial.Power.Axioms.StockOwnGammahBranchContinuity
 import Trial.Power.Axioms.SwitchOwnDynamics
 import Trial.Power.Axioms.TwoRatesStockOwnCrossing
 import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints
