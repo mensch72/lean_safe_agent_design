@@ -468,10 +468,26 @@ soft-maximum reference:
 So the rule tilts the way the least-loss plan does — hold when the ban criterion holds, use when
 it does not — but stays strictly mixed: the ban is a likelihood, not a prohibition.
 
-**What is not done.** A full `Proposal` instance on a stock chain (a `RoundModel` whose `paperLP`
-is `roundL`, and the whole score with present goal, overseer and harm) is not built; `roundChoice`
-is the one-state family at the soft-maximum reference, with `present` a dummy. The own-reference
-fixed point (`selfRule`) on the stock and the policy for general `K` are not computed.
+**A full `Proposal` instance on a stock chain** [Lean]. `TwoRatesStockChain.lean` builds a
+five-state deterministic `RoundModel` with one human, two robot actions at the start (`hold`,
+`use`) and two goals. Its `Proposal` `stockData` obeys the laws (`stockData_ok`), with the paper's
+long-term power `stockLP γh ζ γr η = paperLP γh ζ (1/ζ) γr η 1` and the soft-maximum reference
+`stockData.refOf (stockLP …) (fun c => softMax 1 c.menu c.after)`. The capability count is
+`1 + γh^ζ` at `s0` and at `s1hold` and `1` at `s1use` (`stock_count_s0`, `stock_count_s1hold`,
+`stock_count_s1use`, also at the two end states), and the long-term power at `s1hold` and `s1use`
+is `−logb 2` of the two-date discounted loss sum (`stock_lp_s1hold`, `stock_lp_s1use`). Existence
+and uniqueness of the behaviour that follows the rule hold there (`stock_obeys_exactly_one`).
+`Trial/Rules/ProposalEval.lean` gives the closed form of the soft rule at a two-action state
+(`obeys_power_apply`: `p s x = exp(β ℓ x) / (exp(β ℓ a) + exp(β ℓ b))`, the reference cancels;
+`obeys_power_strict_pref`), and `Trial/Rules/ProposalZero.lean` the vanishing of the overseer and
+harm terms where there are no cells and no harmful states (`unprevented_eq_zero_of_cells_nil`,
+`leastHarm_eq_zero_of_harmful_false`, `score_eq_power_of_zero_terms`, `standardVersions`).
+
+**What is not done.** The closed-form probabilities at `s0` of `stockData` are not yet evaluated
+in Lean; the two-rates least-loss identities hold at `s0` only up to the terminal count of `2` or
+`1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; `roundChoice` is the one-state family
+at the soft-maximum reference, with `present` a dummy. The own-reference fixed point (`selfRule`)
+on the stock and the policy for general `K` are not computed.
 
 ## References
 

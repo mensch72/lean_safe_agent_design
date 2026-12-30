@@ -413,6 +413,7 @@ import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Power.Axioms.TwoRatesRounds
+import Trial.Power.Axioms.TwoRatesStockChain
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead
@@ -908,6 +909,7 @@ import Trial.Rules.PromiseBest
 import Trial.Rules.PromiseLuck
 import Trial.Rules.PromiseLuckLevel
 import Trial.Rules.ProposalDegree
+import Trial.Rules.ProposalEval
 import Trial.Rules.ProposalExample
 import Trial.Rules.ProposalExampleChoice
 import Trial.Rules.ProposalExampleColumns
@@ -925,6 +927,7 @@ import Trial.Rules.ProposalPlus
 import Trial.Rules.ProposalRange
 import Trial.Rules.ProposalStrict
 import Trial.Rules.ProposalTreeWF
+import Trial.Rules.ProposalZero
 import Trial.Rules.RefAxioms
 import Trial.Rules.RefAxiomsDecline
 import Trial.Rules.RefAxiomsExclusion

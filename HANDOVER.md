@@ -89,7 +89,15 @@ feasible, closed-form loss `roundLoss_roundTwoV`; `roundChoice`, `roundSoftPolic
 `worked_noBan_contrast`) and `Trial/Power/Axioms/TwoRatesMetric.lean`
 (`twoRatesCount`, `twoRates_presentCost`, `paperLP_eq_neg_logb_discSum_of_restLaw_pure`: the
 paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`). Numbers:
-`tools/rates/rule_on_stock.py`; `notes/two-rates.md` Section 11. An independent audit of these
+`tools/rates/rule_on_stock.py`; `notes/two-rates.md` Section 11. A full `Proposal` instance on a
+five-state stock chain is `Trial/Power/Axioms/TwoRatesStockChain.lean` (`stockModel`, `stock_wf`,
+`stockData`, `stockData_ok`, `stockVersions` with `stockLP = paperLP γh ζ (1/ζ) γr η 1` and the
+soft-maximum reference, `stock_obeys_exactly_one`, `stock_count_s0` = `1 + γh^ζ`,
+`stock_count_s1use` = `1`, `stock_lp_s1hold`, `stock_lp_s1use`), with the general evaluation
+lemmas `Trial/Rules/ProposalEval.lean` (`obeys_power_apply`, `obeys_power_strict_pref`,
+`afterPower_le_refOf_softMax`, `refOf_softMax_later`) and `Trial/Rules/ProposalZero.lean`
+(`unprevented_eq_zero_of_cells_nil`, `leastHarm_eq_zero_of_harmful_false`,
+`score_eq_power_of_zero_terms`, `standardVersions`). An independent audit of these
 statements and of the Axiom B failure lemmas found no mismatch in the formal statements (examples
 in `.ultramath/` only; edge cases checked: `t + 1 < K` in `roundTotalUse_shiftUse`, `ω_r = 0`,
 `K = 0`, non-vacuity on small plans); two docstring wordings were corrected. No axiom is stated on
