@@ -64,6 +64,9 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
   count `V_L` has the same closed form with that `a`.
 * **`waitHier_metricVL_sub_gen`**, **`waitHier_metricVL_sub_const_gen`**: the difference of `V_L`
   for two continuations, for a general unit of volume `p₀ > 0`.
+* **`waitHier_promise_not_pays_gen`**, **`waitHier_promise_pays_eventually_gen`**: the two
+  promise criteria for a general unit of volume `p₀ > 0` and
+  `a = p₀^(ζ−1) * expFactor ωH d ^ ζ`.
 -/
 
 namespace SafeAgents
@@ -1276,6 +1279,98 @@ theorem waitHier_metricVL_sub_const_gen (K : ℕ) (d : ℝ) (m : MetricPar)
   have h := waitHier_metricVL_sub_gen K d m hζ hξ hη hp (fun _ _ => Vx0) (fun _ _ => Vy0)
     (fun _ _ => hVx) (fun _ _ => hVy) (fun _ => Lx) (fun _ => Ly)
   simpa using h
+
+
+theorem waitHier_promise_not_pays_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    (hag : m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ < expFactor m.ωr d)
+    {Vx0 Vy0 Lx Ly : ℝ} (hVx : 1 ≤ Vx0) (hVy : 1 ≤ Vy0) (hVxy : Vx0 ≤ Vy0)
+    (hloss : (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * (Vy0 - Vx0) *
+        (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ)) ≤ Ly - Lx)
+    (K : ℕ) :
+    (waitHier K d).metricVL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] ≤
+      (waitHier K d).metricVL m (fun _ _ => Vy0) (fun _ => Ly) [⟨(), 0⟩] := by
+  set a := m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ
+  set g := expFactor m.ωr d
+  set θ := m.η / m.ζ
+  have ha0 : 0 < a := mul_pos (Real.rpow_pos_of_pos hp _) (Real.rpow_pos_of_pos (Real.exp_pos _) _)
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have ha1 : a < 1 := hag.trans hg1
+  have hθ : 0 < θ := div_pos hη hζ
+  have hΔ : 0 ≤ Vy0 - Vx0 := sub_nonneg.2 hVxy
+  have hbound : promiseSum (1 / m.ωr) g θ (waitCount a Vx0) (waitCount a Vy0) K ≤
+      (1 / m.ωr) * (1 - g) * θ * (Vy0 - Vx0) * (a / (g - a)) := by
+    refine promiseSum_le_of_lt (κ := 1 / m.ωr) (g := g) (θ := θ)
+      (M := 1 / (1 - a) + Vy0) (Δ := Vy0 - Vx0) (a := a) ?_ ha0 hag hg1 hθ hΔ ?_ ?_ ?_
+    · exact div_pos zero_lt_one hr |>.le
+    · intro j _ _
+      exact one_le_waitCount ha0.le hVx j
+    · intro j _ _
+      have := waitCount_sub a Vx0 Vy0 j
+      simpa using this
+    · intro j _ _
+      exact waitCount_le_of_lt_one ha0.le ha1 hVy j
+  have hid := waitHier_metricVL_sub_const_gen K d m hζ hξ hη hp hVx hVy (Lx := Lx) (Ly := Ly)
+  have hgk : 0 < g ^ K := pow_pos hg0 K
+  have hle : promiseSum (1 / m.ωr) g θ (waitCount a Vx0) (waitCount a Vy0) K ≤ Ly - Lx :=
+    hbound.trans hloss
+  have hnonpos : g ^ K * (promiseSum (1 / m.ωr) g θ (waitCount a Vx0) (waitCount a Vy0) K +
+      (Lx - Ly)) ≤ 0 := by
+    apply mul_nonpos_of_nonneg_of_nonpos hgk.le
+    linarith
+  rw [← sub_nonpos]
+  rw [hid]
+  exact hnonpos
+
+theorem waitHier_promise_pays_eventually_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    (hga : expFactor m.ωr d ≤ m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ)
+    (ha1 : m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ < 1)
+    {Vx0 Vy0 Lx : ℝ} (hVx : 1 ≤ Vx0) (hVy : 1 ≤ Vy0) (hVxy : Vx0 < Vy0) (c : ℝ) :
+    ∃ K0 : ℕ, ∀ K ≥ K0,
+      (waitHier K d).metricVL m (fun _ _ => Vy0) (fun _ => c + Lx) [⟨(), 0⟩] <
+        (waitHier K d).metricVL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] := by
+  set a := m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ
+  set g := expFactor m.ωr d
+  set θ := m.η / m.ζ
+  have ha0 : 0 < a := mul_pos (Real.rpow_pos_of_pos hp _) (Real.rpow_pos_of_pos (Real.exp_pos _) _)
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have hθ : 0 < θ := div_pos hη hζ
+  have hΔ : 0 < Vy0 - Vx0 := sub_pos.2 hVxy
+  have hlim : Tendsto
+      (fun K : ℕ => promiseSum (1 / m.ωr) g θ (waitCount a Vx0) (waitCount a Vy0) K)
+      atTop atTop := by
+    refine promiseSum_tendsto_atTop_of_ge (κ := 1 / m.ωr) (g := g) (θ := θ)
+      (M := 1 / (1 - a) + Vy0) (Δ := Vy0 - Vx0) (a := a) ?_ hg0 hg1 hθ ?_ hΔ hga ha0 ?_ ?_ ?_
+    · exact div_pos zero_lt_one hr
+    · have : 0 ≤ 1 / (1 - a) := by positivity
+      linarith
+    · intro j _
+      exact one_le_waitCount ha0.le hVx j
+    · intro j _
+      have := waitCount_sub a Vx0 Vy0 j
+      simpa using this
+    · intro j _
+      exact waitCount_le_of_lt_one ha0.le ha1 hVy j
+  have hev : ∀ᶠ K : ℕ in atTop,
+      c < promiseSum (1 / m.ωr) g θ (waitCount a Vx0) (waitCount a Vy0) K :=
+    hlim.eventually (Ioi_mem_atTop c)
+  rw [Filter.eventually_atTop] at hev
+  obtain ⟨K0, hK0⟩ := hev
+  refine ⟨K0, fun K hK => ?_⟩
+  have hid := waitHier_metricVL_sub_const_gen K d m hζ hξ hη hp hVx hVy (Lx := Lx) (Ly := c + Lx)
+  have hgk : 0 < g ^ K := pow_pos hg0 K
+  have hgt : c < promiseSum (1 / m.ωr) g θ (waitCount a Vx0) (waitCount a Vy0) K := hK0 K hK
+  have hpos : 0 < (waitHier K d).metricVL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] -
+      (waitHier K d).metricVL m (fun _ _ => Vy0) (fun _ => c + Lx) [⟨(), 0⟩] := by
+    rw [hid]
+    apply mul_pos hgk
+    linarith
+  linarith
+
+
 
 end TwoRates
 
