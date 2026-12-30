@@ -17,6 +17,21 @@ less in `V_L`.
   `R^K * waitWeight a g K` tends to 0.
 * **`waitWeight_R_gt_one`**: for `0 < a < g` and `K ≥ 1`, at `R = 1/g`
   the product is greater than 1.
+* **`waitCount_sub`**: the wait count satisfies `waitCount a g (K+1) − waitCount a g K = a^K (g − a)`.
+* **`promiseSum_bounds`**: bounds for the loss sum `promiseSum κ g θ Vx Vy K` of a promise
+  whose excess `Vy j − Vx j` is `g^j Δ`; **`promiseSum_bounded_iff`** and
+  **`promiseSum_tendsto_atTop_of_ge`** give the criterion `a < g` against `g ≤ a`.
+* **`gammaH_rpow_lt_gammaR_iff`**, **`gammaR_le_gammaH_rpow_iff`**: the thresholds
+  `γ_H^ζ < γ_R` and `γ_R ≤ γ_H^ζ` in terms of `ω_r` and `ζ ω_H`.
+* **`waitB_iff`**, **`waitB_exp_iff`**, **`waitB_sum_gamma_iff`**: the Axiom B sum condition
+  is equivalent to `g ≤ a`, that is `ω_r ≤ ζ ω_H`.
+* **`promiseSum_at_eq_bounds`**: at `a = g` the loss sum is bounded above and below by
+  multiples of `K`.
+* **`waitB_restricted_iff`**, **`waitB_restricted_exp_iff`**: if only rates `R ≤ Rmax`
+  (or `Rmax = e^(rbar d)`) are asked, Axiom B holds exactly if `g ≤ a` or `Rmax < 1/g`
+  (that is `rbar < ω_r` or `ζ ω_H ≤ ω_r`).
+* **`choices_course_A_iff`**: with `m` choices at each stay the factor is `m a`, and
+  `m a < g` exactly if `ω_r + ln m / d < ζ ω_H`.
 -/
 
 namespace SafeAgents
@@ -740,6 +755,50 @@ theorem waitB_restricted_iff {a g Rmax : ℝ} (ha : 0 < a) (hg : 0 < g) :
     rw [Filter.eventually_atTop] at hev
     obtain ⟨K0, hK0⟩ := hev
     exact ⟨K0, fun K hK => (hK0 K hK).le⟩
+
+/-- **Other options that grow at rate `β`** in the sum model of Axiom B: with `Rmax = e^(r̄ d)`,
+the sum condition holds exactly when `r̄ < ω_r` or `ζ ω_H ≤ ω_r`. -/
+theorem waitB_restricted_exp_iff {ζ ωH ωr rbar d : ℝ} (hd : 0 < d) :
+    (∀ R : ℝ, 0 < R → R ≤ Real.exp (rbar * d) →
+        Real.exp (-(ζ * ωH * d)) * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight (Real.exp (-(ζ * ωH * d))) (Real.exp (-(ωr * d))) K ≤ 1) ↔
+      rbar < ωr ∨ ζ * ωH ≤ ωr := by
+  have h := waitB_restricted_iff (a := Real.exp (-(ζ * ωH * d)))
+    (g := Real.exp (-(ωr * d))) (Rmax := Real.exp (rbar * d))
+    (Real.exp_pos _) (Real.exp_pos _)
+  rw [h]
+  have hga : Real.exp (-(ωr * d)) ≤ Real.exp (-(ζ * ωH * d)) ↔ ζ * ωH ≤ ωr :=
+    exp_wait_le hd
+  have hR : Real.exp (rbar * d) < 1 / Real.exp (-(ωr * d)) ↔ rbar < ωr := by
+    rw [one_div, ← Real.exp_neg (-(ωr * d)), neg_neg, Real.exp_lt_exp]
+    constructor
+    · intro h; nlinarith
+    · intro h; nlinarith
+  rw [hga, hR]
+  exact or_comm
+
+/-- **Choices during the wait**: if each stay gives `m` choices and goals are courses of events,
+the factor is `m a` in place of `a`; then `m a < g` exactly if `ω_r + ln(m)/d < ζ ω_H`. -/
+theorem choices_course_A_iff {m ζ ωH ωr d : ℝ} (hm : 0 < m) (hd : 0 < d) :
+    m * Real.exp (-(ζ * ωH * d)) < Real.exp (-(ωr * d)) ↔
+      ωr + Real.log m / d < ζ * ωH := by
+  have he : m * Real.exp (-(ζ * ωH * d)) = Real.exp (Real.log m + -(ζ * ωH * d)) := by
+    rw [Real.exp_add, Real.exp_log hm]
+  rw [he, Real.exp_lt_exp]
+  constructor
+  · intro h
+    have h1 : (ωr + Real.log m / d) * d < (ζ * ωH) * d := by
+      have h2 : ωr * d + Real.log m < ζ * ωH * d := by linarith
+      have h3 : (ωr + Real.log m / d) * d = ωr * d + Real.log m := by
+        field_simp [hd.ne']
+      linarith
+    exact lt_of_mul_lt_mul_right h1 hd.le
+  · intro h
+    have h1 : (ωr + Real.log m / d) * d < (ζ * ωH) * d :=
+      mul_lt_mul_of_pos_right h hd
+    have h2 : (ωr + Real.log m / d) * d = ωr * d + Real.log m := by
+      field_simp [hd.ne']
+    linarith
 
 end TwoRates
 
