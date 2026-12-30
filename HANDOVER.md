@@ -221,6 +221,10 @@ saddle-node instance;
 `exists_generalFixedPoint`, `generalLeast`, `generalGreatest`, `general_connectedBranch`
 (general `stop` predicate for the steerability own reference); `SwitchGeneralStop.lean`:
 `delta_stop_eq`, `obeys_stop_start`, `exists_stopFixedPoint`, `stopLeast`, `stopGreatest`;
+`SwitchAnyAudit.lean`: `anyPrevents_held`, `anyPrevents_start` (the `unpreventedAny` start
+capability is the maximum of the two expected individual capabilities, not the expectation of
+the held maximum), `transfer_any_start`, `transfer_expected_held_any`,
+`transfer_unpreventedAny_start_ne_expected_held_deficit`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

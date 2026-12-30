@@ -949,6 +949,23 @@ component through `(0, 1/2)` projects onto `[0, ∞)` in both non-constant regim
 general-stop equation (`delta_stop_eq`, `obeys_stop_start`, `exists_stopFixedPoint`,
 `stopLeast`, `stopGreatest`).
 
+**Audit of the "one is enough" aggregation** [Lean]. `SwitchAnyAudit.lean` (namespace
+`…Constrained.SwitchOwn.AnyAudit`): at `.held c` the `unpreventedAny` capability is the maximum
+of the two individual held capabilities (`anyPrevents_held`), but the maximum over overseers is
+taken at each state, so at `.start` it is the maximum of the two expected individual
+capabilities (`canPrevent_start_first`, `canPrevent_start_second`, `anyPrevents_start`), not the
+expectation of the held-state maximum. On the transfer table `generalTransferStop` with the
+policy `auditPolicy x` (`auditPolicy_isPolicy`, start probability `x` of `true`), the first
+overseer's start capability is `1 − x` and the second's is `x` (`transfer_first_start`,
+`transfer_second_start`), so the actual `unpreventedAny` start capability is `max x (1 − x)`
+(`transfer_any_start`), which is not affine, whereas the expectation of the held capability is
+constantly `1` (`transfer_expected_held_any`); at `x = 1/2`, `κ = 1`, `ε = 1/2` the own
+reference `unpreventedAny` at `.start` is `1` (`transfer_unpreventedAny_start_half`) and the
+deficit computed from the expected held capability is `0` (`transfer_expected_held_deficit_half`,
+`transfer_unpreventedAny_start_ne_expected_held_deficit`). So `unpreventedAny` is not covered by
+the affine template of `SwitchGeneral`; its scalar equation needs the max-of-two-affines start
+capability.
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
