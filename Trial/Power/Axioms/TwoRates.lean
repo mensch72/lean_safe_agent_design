@@ -17,12 +17,6 @@ less in `V_L`.
   `R^K * waitWeight a g K` tends to 0.
 * **`waitWeight_R_gt_one`**: for `0 < a < g` and `K ≥ 1`, at `R = 1/g`
   the product is greater than 1.
-* `geomTail r K = ∑_{j=1}^K r^j`: bounded by `r/(1-r)` when `r < 1`, grows without bound
-  when `1 ≤ r`.
-* `waitCount a V0 K` solves `V_j = 1 + a V_{j-1}` with `V_0 = V0`; its closed form is
-  `geomSum a K + a^K V0`, and two counts differ by `a^K (V0' − V0)`.
-* **`rpow_neg_sub_bounds`**: for `1 ≤ x ≤ y ≤ M` and `0 < θ`,
-  `θ M^(−(θ+1)) (y−x) ≤ x^(−θ) − y^(−θ) ≤ θ (y−x)`.
 -/
 
 namespace SafeAgents
@@ -370,6 +364,97 @@ theorem rpow_neg_sub_bounds {θ x y M : ℝ} (hθ : 0 < θ) (hx : 1 ≤ x) (hxy 
         nlinarith [mul_le_mul_of_nonneg_left hle1 hθ.le]
       have h2 := mul_le_mul_of_nonneg_right h1 hxypos.le
       simpa only [mul_assoc] using h2
+
+/-- the loss of one moment with power `P` of the count `V`: `V^(−θ)`. -/
+noncomputable def lossAt (θ V : ℝ) : ℝ := V ^ (-θ)
+
+/-- **What a mere wait adds for a promise**: `κ (1 − g) ∑_{j=1}^K g^(−j) (c(V_j^x) − c(V_j^y))`. -/
+noncomputable def promiseSum (κ g θ : ℝ) (Vx Vy : ℕ → ℝ) (K : ℕ) : ℝ :=
+  κ * (1 - g) * ∑ t ∈ Finset.range K,
+    (g⁻¹) ^ (t + 1) * (lossAt θ (Vx (t + 1)) - lossAt θ (Vy (t + 1)))
+
+private theorem inv_pow_mul_pow_mul {a g Δ : ℝ} (j : ℕ) :
+    (g⁻¹) ^ j * (a ^ j * Δ) = (a / g) ^ j * Δ := by
+  rw [div_pow, div_eq_mul_inv, inv_pow]
+  ring
+
+/-- **Bounds for the sum of a promise over `K` stays**: if each moment's count `Vx j` is at
+least 1, each `Vy j` is at most `M`, and `Vy j − Vx j = a^j Δ`, then the weighted difference of
+the powers `V^(−θ)` lies between the two multiples of `geomTail (a/g) K` displayed. -/
+theorem promiseSum_bounds {κ g θ M Δ a : ℝ} (hκ : 0 ≤ κ) (hg0 : 0 < g) (hg1 : g < 1)
+    (hθ : 0 < θ) (hΔ : 0 ≤ Δ) (ha : 0 ≤ a) {Vx Vy : ℕ → ℝ} {K : ℕ}
+    (hx1 : ∀ j, 1 ≤ j → j ≤ K → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → j ≤ K → Vy j - Vx j = a ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → j ≤ K → Vy j ≤ M) :
+    κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ * geomTail (a / g) K ≤
+        promiseSum κ g θ Vx Vy K ∧
+      promiseSum κ g θ Vx Vy K ≤
+        κ * (1 - g) * θ * Δ * geomTail (a / g) K := by
+  have hfac0 : 0 ≤ κ * (1 - g) := mul_nonneg hκ (sub_nonneg.2 hg1.le)
+  have hinner : ∀ t ∈ Finset.range K,
+      θ * M ^ (-(θ + 1)) * Δ * (a / g) ^ (t + 1) ≤
+        (g⁻¹) ^ (t + 1) *
+          (lossAt θ (Vx (t + 1)) - lossAt θ (Vy (t + 1))) ∧
+      (g⁻¹) ^ (t + 1) *
+          (lossAt θ (Vx (t + 1)) - lossAt θ (Vy (t + 1))) ≤
+        θ * Δ * (a / g) ^ (t + 1) := by
+    intro t ht
+    have htK : t + 1 ≤ K := Nat.succ_le_of_lt (Finset.mem_range.mp ht)
+    have h1 : 1 ≤ Vx (t + 1) := hx1 (t + 1) (by omega) htK
+    have hMle : Vy (t + 1) ≤ M := hyM (t + 1) (by omega) htK
+    have hsub' := hsub (t + 1) (by omega) htK
+    have hxyle : Vx (t + 1) ≤ Vy (t + 1) := by
+      have : 0 ≤ a ^ (t + 1) * Δ := mul_nonneg (pow_nonneg ha _) hΔ
+      linarith
+    have hb := rpow_neg_sub_bounds hθ h1 hxyle hMle
+    have hfac : 0 ≤ (g⁻¹) ^ (t + 1) := pow_nonneg (inv_nonneg.2 hg0.le) _
+    dsimp [lossAt]
+    constructor
+    · calc θ * M ^ (-(θ + 1)) * Δ * (a / g) ^ (t + 1)
+          = θ * M ^ (-(θ + 1)) * ((a / g) ^ (t + 1) * Δ) := by ring
+        _ = θ * M ^ (-(θ + 1)) * ((g⁻¹) ^ (t + 1) * (a ^ (t + 1) * Δ)) := by
+            rw [inv_pow_mul_pow_mul (t + 1)]
+        _ = (g⁻¹) ^ (t + 1) * (θ * M ^ (-(θ + 1)) * (a ^ (t + 1) * Δ)) := by ring
+        _ = (g⁻¹) ^ (t + 1) * (θ * M ^ (-(θ + 1)) * (Vy (t + 1) - Vx (t + 1))) := by
+            rw [hsub']
+        _ ≤ (g⁻¹) ^ (t + 1) * (Vx (t + 1) ^ (-θ) - Vy (t + 1) ^ (-θ)) :=
+            mul_le_mul_of_nonneg_left hb.1 hfac
+    · calc (g⁻¹) ^ (t + 1) * (Vx (t + 1) ^ (-θ) - Vy (t + 1) ^ (-θ))
+          ≤ (g⁻¹) ^ (t + 1) * (θ * (Vy (t + 1) - Vx (t + 1))) :=
+            mul_le_mul_of_nonneg_left hb.2 hfac
+        _ = (g⁻¹) ^ (t + 1) * (θ * (a ^ (t + 1) * Δ)) := by rw [hsub']
+        _ = θ * Δ * (a / g) ^ (t + 1) := by
+            rw [show (g⁻¹) ^ (t + 1) * (θ * (a ^ (t + 1) * Δ)) =
+              θ * ((g⁻¹) ^ (t + 1) * (a ^ (t + 1) * Δ)) by ring,
+              inv_pow_mul_pow_mul (t + 1)]
+            ring
+  have hsum_lo : θ * M ^ (-(θ + 1)) * Δ * geomTail (a / g) K ≤
+      ∑ t ∈ Finset.range K,
+        (g⁻¹) ^ (t + 1) *
+          (lossAt θ (Vx (t + 1)) - lossAt θ (Vy (t + 1))) := by
+    rw [geomTail, Finset.mul_sum]
+    exact Finset.sum_le_sum fun t ht => (hinner t ht).1
+  have hsum_hi : (∑ t ∈ Finset.range K,
+        (g⁻¹) ^ (t + 1) *
+          (lossAt θ (Vx (t + 1)) - lossAt θ (Vy (t + 1)))) ≤
+      θ * Δ * geomTail (a / g) K := by
+    rw [geomTail, Finset.mul_sum]
+    exact Finset.sum_le_sum fun t ht => (hinner t ht).2
+  constructor
+  · calc κ * (1 - g) * θ * M ^ (-(θ + 1)) * Δ * geomTail (a / g) K
+        = (κ * (1 - g)) * (θ * M ^ (-(θ + 1)) * Δ * geomTail (a / g) K) := by ring
+      _ ≤ (κ * (1 - g)) * (∑ t ∈ Finset.range K,
+            (g⁻¹) ^ (t + 1) *
+              (lossAt θ (Vx (t + 1)) - lossAt θ (Vy (t + 1)))) :=
+          mul_le_mul_of_nonneg_left hsum_lo hfac0
+      _ = promiseSum κ g θ Vx Vy K := by rw [promiseSum]
+  · calc promiseSum κ g θ Vx Vy K
+        = (κ * (1 - g)) * (∑ t ∈ Finset.range K,
+            (g⁻¹) ^ (t + 1) *
+              (lossAt θ (Vx (t + 1)) - lossAt θ (Vy (t + 1)))) := by rw [promiseSum]
+      _ ≤ (κ * (1 - g)) * (θ * Δ * geomTail (a / g) K) :=
+          mul_le_mul_of_nonneg_left hsum_hi hfac0
+      _ = κ * (1 - g) * θ * Δ * geomTail (a / g) K := by ring
 
 end TwoRates
 
