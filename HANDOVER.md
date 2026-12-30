@@ -33,7 +33,8 @@ for `g ≤ a < 1` and `a R < 1` it tends to 0, `waitHier_asset_value_tendsto_zer
 `a < 1` and fixed `δ`, and `waitHier_asset_value_tendsto_zero_lt`: for `a < g` and `R g < 1`;
 `waitHier_metricVL_sub_const_sum`: the value of an asset at the edge as a sum over the moments
 before it; `waitHier_axiomB_fails`: for `ω_r < ζ ω_H` Axiom B fails on the mere wait at the
-growth rate `R = e^((ζω_H + ω_r)d/2)`; and `waitHier_metricV_gen`, `waitHier_metricVL_gen`:
+growth rate `R = e^((ζω_H + ω_r)d/2)` (also for general `p₀`: `waitHier_axiomB_fails_gen`); and
+`waitHier_metricV_gen`, `waitHier_metricVL_gen`:
 the count, the powerlessness count, the `V_L` difference, the two promise criteria and the `L`
 comparisons, and the bounds and vanishing of the value of an asset at the edge, for a general
 unit of volume `p₀`). Waits of all laws are begun in
