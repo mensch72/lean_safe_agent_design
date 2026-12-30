@@ -969,6 +969,17 @@ continuous own-reference selection on `[0, ∞)` passes through that zero-scale 
 (`not_exists_continuous_jumpSelection_through_zero`); the obstruction is exactly the multiple
 zero-scale fibre, not noncompactness.
 
+**The monotone-parameter projection lemma** [Lean]. `MonotoneParameterProjection.lean` (namespace
+`…OwnFixedPoint.MonotoneParameterProjection`): `fst_connectedComponentIn_of_isCompact_of_monotone_of_endpoint_signs`
+— let `S ⊆ [a,b] × [c,e]` be compact, the zero set in `[a,b] × [c,e]` of a continuous `g` that is
+monotone in the parameter on `[a,b] × [c,d]`; if `g a c = 0`, `g b d = 0`, `g a x ≤ 0` and
+`0 ≤ g b x` for `x ∈ [c,d]`, then the component of `(a,c)` in `S` projects onto `[a,b]`. The
+horizontal fibres are intervals by monotonicity in the parameter, nonempty by the intermediate
+value theorem, and the zero-set lemma
+`ZeroSetProjection.isConnected_of_isCompact_of_snd_surjective_of_preconnected_fibre` connects the
+two endpoint fixed points. This packages the argument of the `γr` and `β` slice projections for
+all monotone parameters.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
