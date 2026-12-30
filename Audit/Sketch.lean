@@ -450,6 +450,8 @@ import Trial.Power.Axioms.SwitchSteerOwnLimits
 import Trial.Power.Axioms.ParHomotopy
 import Trial.Power.Axioms.ParMonotonicity
 import Trial.Power.Axioms.RoundChoiceLimits
+import Trial.Power.Axioms.ParContinuity
+import Trial.Power.Axioms.ParLimits
 import Trial.Power.Axioms.SwitchOwnDynamics
 import Trial.Power.Axioms.TwoRatesStockOwnCrossing
 import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints

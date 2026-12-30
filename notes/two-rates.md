@@ -899,6 +899,23 @@ as `r → −∞` (`roundChoice_law_use_tendsto_atBot`); as `r → +∞` it tend
 Boltzmann probability `exp(β_A q_U)/(exp(β_A q_H) + exp(β_A q_U))`
 (`roundChoice_law_use_tendsto_atTop`, via `roundChoice_net_sub`).
 
+**The constrained family `Par`: continuity and infinite-strength limits** [Lean].
+`ParContinuity.lean` (namespace `…ParHomotopy`, with `Par.withStrengths`, `Par.withCrit`,
+`Par.withBand`, `Par.withFloor`, `Par.withPenaltyCoeff`): the law is continuous in `(β_A, β_P)`
+(`continuous_law_betaA_betaP`, `continuous_law_strengths`), in `crit` (`continuous_law_crit`),
+in the floor where positive (`continuousOn_law_floor`), in `band` (`continuousOn_law_band`), in
+`(β_L, scale)` (`continuous_law_ref_penaltyCoeff`), and in `r` at every point where the penalty
+denominator stays positive (`continuousAt_law_ref`, `continuous_law_ref_of_floor_pos`; the
+general continuity lemma is `continuous_law_of_continuous_net`). `ParLimits.lean`: the Boltzmann
+law of an affine family in a parameter tends to the limit law on the maximisers
+(`tendsto_boltz_affine_atTop`, `tendsto_boltz_affine_atTop_of_strict`); for `Par` with
+`P.Ok`: `β_A → ∞` gives the pure-assistance Boltzmann law on the maximal-`q` actions
+(`tendsto_law_betaA_atTop`), `β_P → ∞` the pure-power law on the maximal-`ℓ` actions
+(`tendsto_law_betaP_atTop`), `r → +∞` the same (`tendsto_law_atTop`) and `r → −∞` the
+pure-power law (`tendsto_law_atBot`); the soft maximum tends to the hard maximum as `β → ∞`
+(`tendsto_softMax_atTop`), with the uniform-tie law when the maximisers share the remaining
+data (`tendsto_law_betaP_atTop_tie_uniform`, `boltz_const_eq_inv_length`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

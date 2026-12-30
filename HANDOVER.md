@@ -210,6 +210,11 @@ saddle-node instance;
 `law_strictMonoOn_of_after_eq_of_assist_max`, `counter_law_not_monotone`; `RoundChoiceLimits.lean`:
 `roundChoice_law_use_of_low`, `roundChoice_law_use_tendsto_atBot`,
 `roundChoice_law_use_tendsto_atTop`;
+`ParContinuity.lean`: `continuous_law_betaA_betaP`, `continuous_law_crit`,
+`continuousAt_law_ref`, `continuous_law_ref_of_floor_pos`; `ParLimits.lean`:
+`tendsto_boltz_affine_atTop`, `tendsto_law_betaA_atTop`, `tendsto_law_betaP_atTop`,
+`tendsto_law_atTop`, `tendsto_law_atBot`, `tendsto_softMax_atTop`,
+`tendsto_law_betaP_atTop_tie_uniform`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
