@@ -14,7 +14,12 @@ some other axiom about the opposite risk where the robot does not allow the usag
 now to preserve them for future power? maybe by a suitable combination of axioms we can pin down the
 relationship between the two gammas narrowly?"
 
-Details, proofs by hand and numbers: `notes/two-rates.md`, `tools/rates/two_rates.py`. **Lean
+Details, proofs by hand and numbers: `notes/two-rates.md`, `tools/rates/two_rates.py`. **The
+own-reference fixed-point and parameter-homotopy work that grew out of Section 11 of that note has
+its own note, `notes/own-reference-homotopy.md`; its Lean files are in `Trial/Power/OwnReference/`
+(the stock chain instance `StockChain.lean`, `StockOwn*.lean`, the `Par*` and `Switch*` files, the
+`Round*` candidates, `FunctionalRules`, `SoftmaxHomotopy` and the abstract selection and
+completed-graph tools), while the two-rates files stay in `Trial/Power/Axioms/`.** **Lean
 begun in `Trial/Power/Axioms/TwoRates.lean`: the sums of a mere wait (`geomSum`, `waitWeight`),
 their closed forms, the loss-sum bounds behind Axioms A and B, the bounded/unbounded
 dichotomy (`promiseSum_bounded_iff`, `waitB_iff`), the equality case at `a = g`
@@ -120,21 +125,21 @@ formal statements, an open item, and two numbers in `check_numbers.py`; committe
 `main` as `ea7a5fa0a`, followed by `55968de37` (the own-reference fixed point and the strict
 preference) `a94ad893f` (the strict no-ban preference) and `5bb5e5910` (own-reference bounds and the two
 explicit fixed points; all three check scripts pass, draft 184 pages). A full `Proposal` instance on a
-five-state stock chain is `Trial/Power/Axioms/TwoRatesStockChain.lean` (`stockModel`, `stock_wf`,
+five-state stock chain is `Trial/Power/OwnReference/StockChain.lean` (`stockModel`, `stock_wf`,
 `stockData`, `stockData_ok`, `stockVersions` with `stockLP = paperLP γh ζ (1/ζ) γr η 1` and the
 soft-maximum reference, `stock_obeys_exactly_one`, `stock_count_s0` = `1 + γh^ζ`,
 `stock_count_s1use` = `1`, `stock_lp_s1hold`, `stock_lp_s1use`, `stock_obeys_s0_hold`,
 `stock_obeys_s0_use`, `stock_loss_s1hold_lt_s1use`, `stock_obeys_s0_use_lt_hold`: the rule
 strictly prefers holding at the start; `stockVersionsOwn`, `stock_obeys_own_exists`,
 `stockVersionsOwnMeasure`, `stock_own_picked_exactly_one`: the own reference `r(s) = L(s)` has a
-behaviour, and exactly one picked one; `TwoRatesStockOwn.lean`: `stock_refOwn_s0`,
+behaviour, and exactly one picked one; `StockOwn.lean`: `stock_refOwn_s0`,
 `stockOwnFixedPoint`, `stockOwnNext`, `stock_obeys_own_iff_fixedPoint`: the own-reference fixed
 point at `s0` is the scalar equation `x = stockOwnNext γh ζ γr η β x`, whose solutions lie in
 `(0,1)` and, for `β ≥ 0`, give `x ≥ 1/2` (`stockOwnFixedPoint_bounds`,
 `stockOwnFixedPoint_ge_half`, `stockHoldAfter_gt_stockUseAfter`, `exists_stockOwnFixedPoint`,
 `stockOwnFixedPoint_le`, `stockOwnFixedPoint_range`, `stockOwnFixedPoint_half`,
 `stockOwnFixedPoint_soft`; numbers in `tools/rates/rule_own_stock.py`);
-`TwoRatesStockOwnNoDiscount.lean` solves the no-discount case `γr = 0` in closed form
+`StockOwnNoDiscount.lean` solves the no-discount case `γr = 0` in closed form
 (`stockOwnNext_zero_discount`: the map is constant in `x` and equal to
 `stockLogistic (β * stockHoldAfter …)`, `stockOwnFixedPoint_zero_discount_unique`,
 below the soft-maximum value for `β < 1` and above for `β > 1`
@@ -143,55 +148,55 @@ at `β = 1` (`stock_obeys_own_hold_eq_soft_zero_discount`), so no global order
 (`own_soft_ordering_depends_on_beta`), tending to `1` as `β → ∞`
 (`stockOwnNext_zero_discount_tendsto_one`), and the own reference is strictly below the
 soft-maximum reference (`stock_refOwn_lt_softMax_zero_discount`));
-`TwoRatesStockOwnRegularity.lean`: positivity and (strict) antitonicity of the own loss,
+`StockOwnRegularity.lean`: positivity and (strict) antitonicity of the own loss,
 monotonicity of the own reference on `[0,1]`, continuity of `stockOwnNext` in `x` and in `β`
 (`continuousOn_stockOwnNext_unit`, `continuous_stockOwnNext_beta`), the score-gap clamp identity
 `stockPowerScore_gap_eq_min`, and the monotonicity of the map (`stockOwnNext_monotoneOn_unit`,
-`stockOwnNext_monotone_beta`); `TwoRatesStockOwnOrder.lean`: least and greatest own-reference
+`stockOwnNext_monotone_beta`); `StockOwnOrder.lean`: least and greatest own-reference
 fixed points (`stockOwnLeast`, `stockOwnGreatest`, `exists_least_stockOwnFixedPoint`,
 `exists_greatest_stockOwnFixedPoint`), as limits of the iteration from `1/2` and from `1`
 (`stockOwnIterHalf_tendsto`, `stockOwnIterOne_tendsto`), `stockOwnFixedPoint_unique_iff`,
 monotonicity in `β` (`stockOwnLeast_mono_beta`, `stockOwnGreatest_mono_beta`), and
 convergence of every orbit from `[1/2, 1]` to a fixed point (`stockOwnIterFrom`,
 `exists_stockOwnIterFrom_tendsto`);
-`TwoRatesStockOwnComparativeStatics.lean`: pointwise monotonicity in the parameters
+`StockOwnComparativeStatics.lean`: pointwise monotonicity in the parameters
 (`stockOwnNext_le_of_gammah_le`, `stockOwnNext_le_of_eta_le`, `stockOwnNext_le_of_zeta_le`,
 `stockOwnNext_le_of_gammar_le`) and the eight extreme-fixed-point comparative statics
-(`stockOwnLeast_le_of_gammah_le` etc.); `TwoRatesStockOwnContinuation.lean`:
+(`stockOwnLeast_le_of_gammah_le` etc.); `StockOwnContinuation.lean`:
 `exists_local_continuous_branch_of_hasDerivAt`, `exists_local_stockOwnFixedPoint_branch_zero_discount`;
-`TwoRatesStockOwnGammaR.lean`: `stockOwnLeast_zero_discount`, `stockOwnGreatest_zero_discount`,
+`StockOwnGammaR.lean`: `stockOwnLeast_zero_discount`, `stockOwnGreatest_zero_discount`,
 `stockOwnLeast_eq_half_of_ref_one_le`, the threshold `stockOwnRef_one_le_useAfter_of_threshold`,
 `stockOwnFixedPoint_iff_half_of_threshold`, `stockOwnFixedPoint_iff_half_of_sixteen_le`,
 and the counterexample `not_isConnected_closure_monotoneStepGraph`;
-`TwoRatesStockOwnSaddleNode.lean`: `saddle_least_critical`, `saddle_not_fixed_of_beta_gt`,
+`StockOwnSaddleNode.lean`: `saddle_least_critical`, `saddle_not_fixed_of_beta_gt`,
 `saddle_least_gt_three_quarters`, `saddle_least_jump_bound`,
 `not_continuousAt_stockOwnLeast_saddle`;
-`TwoRatesStockOwnJumps.lean`: one-sided jump limits are fixed points
+`StockOwnJumps.lean`: one-sided jump limits are fixed points
 (`stockOwnFixedPoint_rightLim_stockOwnLeast`, `stockOwnFixedPoint_leftLim_stockOwnGreatest`),
 jump implies two fixed points (`exists_two_fixedPoints_of_not_continuousAt_stockOwnLeast`),
 countable discontinuities (`countable_not_continuousWithinAt_stockOwnLeast`);
-`TwoRatesStockOwnFilledGraph.lean`: `saddle_completedGraph_membership`,
-`saddle_completedGraph_not_subset_stockOwnS`; `TwoRatesStockOwnCrossing.lean`:
+`StockOwnFilledGraph.lean`: `saddle_completedGraph_membership`,
+`saddle_completedGraph_not_subset_stockOwnS`; `StockOwnCrossing.lean`:
 `stockOwnNext_sign_between_consecutive_fixedPoints`,
 `stockOwnNext_alternates_between_three_intermediate_fixedPoints`;
-`TwoRatesStockOwnParameterEndpoints.lean`: `stockOwnRef_one_le_useAfter_of_power_bound`,
+`StockOwnParameterEndpoints.lean`: `stockOwnRef_one_le_useAfter_of_power_bound`,
 `stockOwnFixedPoint_iff_half_of_power_bound`, `stockOwnFixedPoint_iff_half_of_small_gammah`,
 `stockOwnFixedPoint_iff_half_of_large_zeta`, `tendsto_stockOwnExtremes_small_gammah`,
 `tendsto_stockOwnExtremes_small_eta`, `tendsto_stockOwnExtremes_large_zeta`;
-`TwoRatesStockOwnCompletedClosure.lean`: `isClosed_stockOwnS`,
+`StockOwnCompletedClosure.lean`: `isClosed_stockOwnS`,
 `leftLimitOn_mem_closure_graphOn`, `saddle_completedGraph_not_subset_closure_stockOwnS`;
-`TwoRatesStockOwnConnectedBranch.lean`: `fixedPointBranch`,
+`StockOwnConnectedBranch.lean`: `fixedPointBranch`,
 `ici_zero_subset_fst_connectedComponentIn_stockOwnS`, `fst_connectedComponentIn_stockOwnS`
 (`Prod.fst '' connectedComponentIn (stockOwnS γh ζ γr η) (0, 1/2) = Ici 0`), and the
 saddle-node instance;
-`TwoRatesStockOwnCompletedConnected.lean`: `isPreconnected_completedGraphOn_univ`,
+`StockOwnCompletedConnected.lean`: `isPreconnected_completedGraphOn_univ`,
 `isConnected_completedGraphOn_univ`, `isConnected_completedGraphOn_Ici_of_monotoneOn`;
-`TwoRatesStockOwnCompletedLimitPoints.lean`: `closure_graph_subset_completedGraphOn_univ`,
+`StockOwnCompletedLimitPoints.lean`: `closure_graph_subset_completedGraphOn_univ`,
 `completedGraphOn_univ_not_mem_closure_graph_of_jump`, `saddle_mem_closure_stockOwnS_slice_iff`,
 `saddle_stockOwnS_slice_iff`;
-`TwoRatesFunctionalRules.lean`: `obeys_power_apply_strengthLogistic`, `steerStrengths`,
+`FunctionalRules.lean`: `obeys_power_apply_strengthLogistic`, `steerStrengths`,
 `steerVersions`, `steerCharge`, `score_steerStrengths`, `switch_steer_rule`;
-`TwoRatesSoftmaxHomotopy.lean`: `continuous_policy`, `odds`, `apply_zero`,
+`SoftmaxHomotopy.lean`: `continuous_policy`, `odds`, `apply_zero`,
 `apply_smul_monotone`, `apply_smul_strictMono`;
 `SwitchSteerOwn.lean`: the steerability own reference on the switch example (`capability`,
 `measure`, `scalarShortfall`, `scalarNext`, `ScalarFixedPoint`, `obeys_changeStop_start`,
@@ -309,42 +314,42 @@ the held maximum), `transfer_any_start`, `transfer_expected_held_any`,
 `StockOwnJointSlice.lean`: `stockOwnSJointPath`, `stockOwnSηζBox`, `stockLossRatio_le_joint_corner`,
 `existsUnique_stockOwnFixedPoint_of_joint_small`, `isConnected_stockOwnSηζBox_of_small`,
 `fst_connectedComponentIn_stockOwnSJointPath_of_endpoints`;
-`TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
+`StockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
 `continuousWithinAt_stockOwnGreatest_right`), continuity at uniqueness parameters
 (`continuousWithinAt_stockOwnLeast_of_unique`, `continuousWithinAt_stockOwnGreatest_of_unique`,
 `…_of_small_beta`);
-`TwoRatesStockOwnIntermediate.lean`: signs of `φ` at the endpoints and interior existence
+`StockOwnIntermediate.lean`: signs of `φ` at the endpoints and interior existence
 (`stockOwnPhi_half_neg`, `stockOwnPhi_soft_pos`, `exists_stockOwnFixedPoint_between_half_soft`),
 three fixed points from alternating signs (`exists_three_stockOwnFixedPoint_of_phi_signs`);
-`TwoRatesStockOwnIntermediateExample.lean`: `exists_stockOwnFixedPoint_of_intermediate_endpoint_signs`,
+`StockOwnIntermediateExample.lean`: `exists_stockOwnFixedPoint_of_intermediate_endpoint_signs`,
 the explicit three-fixed-point example at `γh = 3, ζ = 1, γr = 9/5, η = 3, β = 2 log 2`
 (`exists_three_stockOwnFixedPoint_intermediate_example`, `intermediateCubic`,
 `intermediateCubic_eq_zero_of_stockOwnFixedPoint`,
 `eq_or_eq_or_eq_stockOwnFixedPoint_intermediate_example`: exactly three fixed points there);
-`TwoRatesStockOwnSoftComparison.lean`: clipped shortfall `stockRefGap`, soft benchmark
+`StockOwnSoftComparison.lean`: clipped shortfall `stockRefGap`, soft benchmark
 `stockSoftBenchmark`, `stockOwnNext_eq_stockLogistic_gap`, the exact endpoint tests
 `stockOwnFixedPoint_half_iff` and `stockOwnFixedPoint_soft_iff`, `stockOwnFixedPoint_strict_interior`,
 the unique regimes `stockOwnFixedPoint_half_unique_of_soft_ref_le_use` and
 `stockOwnFixedPoint_soft_unique_of_half_ref_ge_hold`, the bracket
 `stockOwnFixedPoint_endpoint_gap_bracket`, and three explicit examples;
-`TwoRatesStockOwnLimit.lean`: `stockOwnDelta`, the logistic form `stockOwnNext_eq_exp`, the
+`StockOwnLimit.lean`: `stockOwnDelta`, the logistic form `stockOwnNext_eq_exp`, the
 root form `stockOwnFixedPoint_iff_log`, cluster points of fixed points as `β → ∞`
 (`stockOwnFixedPoint_cluster`), `stockOwnFixedPoint_half_isolated`, the lower bound
 `stockOwnFixedPoint_ge_logistic`, `stockOwnFixedPoint_tendsto_one_of_ref_half_gt`, and
-`stockOwnFixedPoint_iff_half_of_ref_one_le`; `TwoRatesStockOwnSmallBeta.lean`: uniqueness for
+`stockOwnFixedPoint_iff_half_of_ref_one_le`; `StockOwnSmallBeta.lean`: uniqueness for
 small strength (`stockOwnFixedPoint_unique_of_small_beta`, `existsUnique_stockOwnFixedPoint_of_small_beta`,
 `stockOwnFixedPoint_unique_of_small_beta_soft`, `stockOwnFixedPoint_eq_half_of_small_beta`,
 `stockOwnFixedPoint_eq_soft_of_small_beta`);
-`TwoRatesStockOwnContraction.lean`: quarter-Lipschitz logistic, Lipschitz constant
+`StockOwnContraction.lean`: quarter-Lipschitz logistic, Lipschitz constant
 `stockOwnContractionConstant = β (U − H)/(4 log 2 H)`, `dist_stockOwnNext_fixedPoint_le`,
 `dist_stockOwnIterHalf_le_half_mul_pow`, `dist_stockOwnIterOne_le_half_mul_pow`,
-`stockOwnContractionConstant_lt_one_iff`, explicit example; `TwoRatesStockOwnRoot.lean`:
+`stockOwnContractionConstant_lt_one_iff`, explicit example; `StockOwnRoot.lean`:
 `exists_stockOwnRef_eq_useAfter_half_one`, `stockOwnRef_eq_useAfter_unique_on_unit`,
 `stockOwnFixedPoint_eq_half_or_root_lt`, `stockOwnFixedPoint_cluster_eq_root`,
 `stockOwnFixedPoint_cluster_eq_root_or_one_of_ne_half`, `explicit_reference_root_example`;
-`TwoRatesStockOwnBetaStatics.lean`: at `β = 0` the map is `1/2` (`stockOwnNext_zero_beta`),
+`StockOwnBetaStatics.lean`: at `β = 0` the map is `1/2` (`stockOwnNext_zero_beta`),
 `stockOwnLeast_eq_half_of_ref_half_le`/`_iff`, strict monotonicity in `β` when `r(1/2) > ℓ_use`
 (`stockOwnLeast_strictMonoOn_beta_of_ref_half_gt`, `stockOwnGreatest_strictMonoOn_beta_of_ref_half_gt`),
 the limits `tendsto_stockOwnLeast_atTop_one_of_ref_half_gt`,
@@ -352,7 +357,7 @@ the limits `tendsto_stockOwnLeast_atTop_one_of_ref_half_gt`,
 `stockOwnGreatest_tendsto_one_of_ref_half_eq`, and at least two fixed points for large `β`
 (`exists_two_stockOwnFixedPoint_of_ref_half_le_of_ref_one_gt`,
 `exists_two_stockOwnFixedPoint_of_ref_half_eq`);
-`TwoRatesStockOwnConstants.lean`:
+`StockOwnConstants.lean`:
 closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
 and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation
 lemmas `Trial/Rules/ProposalEval.lean` (`obeys_power_apply`, `obeys_power_strict_pref`,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Own-reference fixed points of the stock chain of
-`Trial/Power/Axioms/TwoRatesStockOwn.lean` (navigation aid to `notes/two-rates.md`, Section 11).
+`Trial/Power/OwnReference/StockOwn.lean` (navigation aid to `notes/own-reference-homotopy.md`).
 
 With A = 1 + gh^z, th = eta/zeta:
   Htail = A^(-th) + gr 2^(-th),   Utail = 1 + gr,   lh = -log2 Htail,  lu = -log2 Utail

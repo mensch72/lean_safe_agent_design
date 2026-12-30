@@ -231,6 +231,16 @@ modules = ["Rules/RefAxioms*", "Rules/Reference*", "Rules/Constrained(Continuity
 
 [[topic]]
 part = "Rules of the robot"
+name = "Own-reference fixed points and their homotopies"
+notes = ["own-reference-homotopy"]
+ask = "Where is the robot's own long-term power a fixed point of its choice, and how does that fixed point move with the strength and the parameters?"
+main = []
+also = []
+order = "The stock chain instance and its own-reference fixed point (`StockOwn*`, `StockChain`), the constrained family `Par` files, the steerability switch files (`Switch*`), the candidate policy files (`FunctionalRules`, `SoftmaxHomotopy`, `Round*`, `CandidatePolicyHomotopy`), and the abstract selection and completed-graph tools (`AbstractFixedPointSelection`, `ParameterHomotopyEngine`)."
+modules = ["Power/OwnReference/*"]
+
+[[topic]]
+part = "Rules of the robot"
 name = "The proposed rule, in rounds"
 notes = ["proposed-rule"]
 ask = "Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee?"
