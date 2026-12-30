@@ -447,14 +447,53 @@ The next theorems identify this `x` with the geometric least-loss candidate. -/
 noncomputable def workedNoBanChoice : ChoicePoint StockAction :=
   roundChoice (1 / 2) (1 / 2) 1 1 (1 / 3) 0 0
 
+/-- **The losses of the worked ban case** (`a = g = 3/4`, `θ = 1`, `R = 1`): hold `25/12`, use
+with `x = 1/2` `37/14`. -/
+theorem worked_ban_losses :
+    roundLoss (3 / 4) 1 2 (roundTwoV (3 / 4) 1 0) = 25 / 12 ∧
+      roundLoss (3 / 4) 1 2 (roundTwoV (3 / 4) 1 (1 / 2)) = 37 / 14 := by
+  constructor
+  · rw [roundLoss_roundTwoV]
+    norm_num [Real.rpow_neg_one]
+  · rw [roundLoss_roundTwoV]
+    norm_num [Real.rpow_neg_one]
+
+/-- **The losses of the worked no-ban case** (`a = g = 1/2`, `θ = 1`, `R = 1`): hold `5/2`, use
+with `x = 1/3` (the `roundCandV` plan) `9/4`. -/
+theorem worked_noBan_losses :
+    roundLoss (1 / 2) 1 2 (roundTwoV (1 / 2) 1 0) = 5 / 2 ∧
+      roundLoss (1 / 2) 1 2 (roundTwoV (1 / 2) 1 (1 / 3)) = 9 / 4 := by
+  constructor
+  · rw [roundLoss_roundTwoV]
+    norm_num [Real.rpow_neg_one]
+  · rw [roundLoss_roundTwoV]
+    norm_num [Real.rpow_neg_one]
+
+/-- **The long-term powers `roundL` of the worked ban case** are `−logb 2 (25/12)` and
+`−logb 2 (37/14)`. -/
+theorem worked_ban_roundL :
+    roundL (3 / 4) 1 2 (roundTwoV (3 / 4) 1 0) = -Real.logb 2 (25 / 12) ∧
+      roundL (3 / 4) 1 2 (roundTwoV (3 / 4) 1 (1 / 2)) = -Real.logb 2 (37 / 14) := by
+  rw [roundL, roundL, worked_ban_losses.1, worked_ban_losses.2]
+  exact ⟨rfl, rfl⟩
+
+/-- **The long-term powers `roundL` of the worked no-ban case** are `−logb 2 (5/2)` and
+`−logb 2 (9/4)`. -/
+theorem worked_noBan_roundL :
+    roundL (1 / 2) 1 2 (roundTwoV (1 / 2) 1 0) = -Real.logb 2 (5 / 2) ∧
+      roundL (1 / 2) 1 2 (roundTwoV (1 / 2) 1 (1 / 3)) = -Real.logb 2 (9 / 4) := by
+  rw [roundL, roundL, worked_noBan_losses.1, worked_noBan_losses.2]
+  exact ⟨rfl, rfl⟩
+
 /-- **Worked ban contrast, proved in Lean.**  Here
 `a + g * a ^ (θ + 1) = 75/64 ≥ 1`.  The hold plan is least-loss, the
 `x = 1/2` use plan is feasible, and the soft rule is strictly mixed.
 
-[Numerically, from `roundChoice_law_use_expanded`: the losses of hold and use
-are `25/12` and `37/14`, their `roundL` values are approximately `-1.058894`
-and `-1.402098`, and `workedPar` gives `p(use) ≈ 0.3348322712`.  The decimal
-is a numerical evaluation, not a Lean norm-num proof.] -/
+The losses are exactly `25/12` and `37/14` (`worked_ban_losses`) and their `roundL`
+values are `−logb 2 (25/12)` and `−logb 2 (37/14)` (`worked_ban_roundL`).
+[Numerically, from `roundChoice_law_use_expanded`: the `roundL` values are about
+`-1.058894` and `-1.402098`, and `workedPar` gives `p(use) ≈ 0.3348322712`.  The
+decimal is a numerical evaluation, not a Lean norm-num proof.] -/
 theorem worked_ban_contrast :
     RoundPlan 2 (3 / 4) 1 (roundTwoV (3 / 4) 1 (1 / 2)) ∧
     (∀ W : ℕ → ℝ, RoundPlan 2 (3 / 4) 1 W →
@@ -472,9 +511,10 @@ theorem worked_ban_contrast :
 `a + g * a ^ (θ + 1) = 5/8 < 1`.  The geometric candidate is least-loss and
 uses positively at date 0, while the soft rule remains strictly mixed.
 
-[Numerically: the hold and use losses are `5/2` and `9/4`, their `roundL`
-values are approximately `-1.321928` and `-1.169925`, and `workedPar` gives
-`p(use) ≈ 0.5754215692`.  This decimal is a numerical evaluation.] -/
+The losses are exactly `5/2` and `9/4` (`worked_noBan_losses`) and their `roundL`
+values are `−logb 2 (5/2)` and `−logb 2 (9/4)` (`worked_noBan_roundL`).
+[Numerically: the `roundL` values are about `-1.321928` and `-1.169925`, and
+`workedPar` gives `p(use) ≈ 0.5754215692`.  This decimal is a numerical evaluation.] -/
 theorem worked_noBan_contrast :
     RoundPlan 2 (1 / 2) 1 (roundTwoV (1 / 2) 1 (1 / 3)) ∧
     (∀ W : ℕ → ℝ, RoundPlan 2 (1 / 2) 1 W →

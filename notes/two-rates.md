@@ -465,6 +465,10 @@ soft-maximum reference:
 | ban | `3/4` | `75/64 ≥ 1` | `1/2` | `25/12`, `37/14` | `0.335`, `0.665` |
 | no ban | `1/2` | `5/8 < 1` | `1/3` (= `roundCandV`) | `5/2`, `9/4` | `0.575`, `0.425` |
 
+The losses are exact in Lean (`worked_ban_losses`, `worked_noBan_losses`) and so are the
+`roundL` values `−logb 2` of them (`worked_ban_roundL`, `worked_noBan_roundL`); the
+probabilities in the last column are floating point.
+
 So the rule tilts the way the least-loss plan does — hold when the ban criterion holds, use when
 it does not — but stays strictly mixed: the ban is a likelihood, not a prohibition.
 
