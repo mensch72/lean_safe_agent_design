@@ -427,6 +427,7 @@ import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.ParContinuity
+import Trial.Power.OwnReference.ParGeneralOwnCompactness
 import Trial.Power.OwnReference.ParGeneralOwnHomotopy
 import Trial.Power.OwnReference.ParHomotopy
 import Trial.Power.OwnReference.ParLimits
@@ -467,6 +468,7 @@ import Trial.Power.OwnReference.StockOwnGammahBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammahGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGammahSlice
 import Trial.Power.OwnReference.StockOwnGeneralBetaCompactness
+import Trial.Power.OwnReference.StockOwnImprovedThreshold
 import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
 import Trial.Power.OwnReference.StockOwnJointContinuity
@@ -483,6 +485,7 @@ import Trial.Power.OwnReference.StockOwnRegularity
 import Trial.Power.OwnReference.StockOwnRoot
 import Trial.Power.OwnReference.StockOwnSaddleNode
 import Trial.Power.OwnReference.StockOwnScaling
+import Trial.Power.OwnReference.StockOwnScalingComponents
 import Trial.Power.OwnReference.StockOwnSharpThreshold
 import Trial.Power.OwnReference.StockOwnSmallBeta
 import Trial.Power.OwnReference.StockOwnSmallStrengthHomotopy

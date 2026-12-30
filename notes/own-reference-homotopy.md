@@ -833,14 +833,54 @@ local branch in the strength `β` at a non-degenerate fixed point
 `stockLogOddsDeriv` and the double-root derivative vanishes at `β₀`
 (`hasDerivAt_stockOwnPhi_saddle_high_root`, `saddle_double_root_phi_and_deriv_zero`).
 
+
+
+**Scaling invariance of slices and components** [Lean]. `StockOwnScalingComponents.lean`
+(namespace `…OwnFixedPoint.ScalingComponents`): the scaling symmetry of `StockOwnScaling` leaves
+`β`, `γr` and `x` unchanged, so the compact γr slice `stockOwnSγrIcc` and the full slice
+`stockOwnSγr` are literally equal at scaled parameters (`stockOwnSγrIcc_scale`,
+`stockOwnSγr_scale`); membership, connected components and the first projections of components
+transfer by equality, including failure of a component to project onto the full interval
+(`fst_connectedComponentIn_stockOwnSγrIcc_scale`, …), and every statement has a canonical
+`ζ = 1` normalized form (`stockOwnSγrIcc_normalize`, …).
+
+**An improved uniform `γr` threshold** [Lean]. `StockOwnImprovedThreshold.lean` (namespace
+`…OwnFixedPoint.SharperThreshold`): when `S < c`, retaining the constant term `S` in the hold
+loss gives the strictly smaller ratio bound `improvedLossRatio S c = (1 − S)/S −
+min (1 − S) ((c − S)/S)/(2S + c)` (`stockUseLoss_sub_stockHoldLoss_le_improved`), hence uniform
+uniqueness for all `γr ≥ 0` and the full connected branch under `β · improvedLossRatio S c ≤
+4 log 2` (`stockOwnFixedPoint_existsUnique_of_gammaR_small_beta_improved`,
+`fst_connectedComponentIn_stockOwnSγr_of_small_beta_improved`). The concrete case
+`γh = 3`, `ζ = η = 1`, `β = (3/2) log 2` satisfies the improved threshold but not the previous
+sharp uniform one (`old_sharp_threshold_fails_three_one_one`,
+`improved_threshold_holds_three_one_one`,
+`fst_connectedComponentIn_stockOwnSγr_three_one_one`).
+
+**Bounded `Par` own-reference graphs and the `jumpPar` component** [Lean].
+`ParGeneralOwnCompactness.lean` (namespace `…Constrained.ParGeneralOwnHomotopy`): for a valid
+`Par` rule and choice point and a compact scale interval `[a, b]`, the own-reference graph
+`parOwnGraphIcc` is closed and compact, projects onto `[a, b]`, has nonempty compact fibres and a
+closed first projection (`isClosed_parOwnGraphIcc`, `isCompact_parOwnGraphIcc`, `fst_parOwnGraphIcc`),
+and every component projects onto a closed interval; meeting both endpoint fibres gives the whole
+interval (`fst_connectedComponentIn_parOwnGraphIcc_eq_Icc`,
+`fst_connectedComponentIn_parOwnGraphIcc_of_endpoints`). For the explicit `jumpPar` example, the
+zero-scale point `(0, −8)` is isolated: its connected component is `{(0, −8)}` while the whole
+graph projects onto `Ici 0` (`connectedComponentIn_jumpGraph`,
+`fst_connectedComponentIn_jumpGraph`, `fst_connectedComponentIn_jumpGraph_ne`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. For arbitrary strength `β` the `γr` slice is compact and its
 components project onto closed intervals; the component through the unique `γr = 0` fixed point
-reaches every `γr ≥ 0` under the small-strength thresholds above, but for general `β` this is not
-expected: a numerical scan at `γh = 0.8`, `ζ = 2`, `η = 1`, `β = 10` shows the branch from `x₀`
-ending in a fold near `γr ≈ 0.912`, after which only `1/2` remains a fixed point (no Lean
-counterexample is formalized). The small-strength thresholds are sufficient, not known to be sharp. For the
+reaches every `γr ≥ 0` under the small-strength thresholds above, but for general `β` the
+projection is not yet proved. A proposed fixed-`x` separator counterexample is impossible by the
+intermediate value theorem (at `γr = 0` the map is constant at `x₀ > x*`, and at `γr = 1` a
+fixed point `≤ x*` forces a crossing through `x = x*`); with the correct parameter reading
+`γh = 4/5`, `ζ = 2`, `η/ζ = 1` (`η = 2`), `β = 10`, a numerical scan shows the upper branch
+folding near `γr ≈ 0.9125` and joining the fixed `1/2` ray, so the component still appears to
+project. The small-strength thresholds are sufficient, not known to be sharp; the improved
+`improvedLossRatio` constant of `StockOwnImprovedThreshold.lean` strictly improves the uniform
+`γr` bound when `S < c`. For the
 constrained family `Par` the own-reference graph can be disconnected (the `jumpPar` example), and
 general own-reference branches beyond the explicit `highPoint`/`lowPoint` cases are not
 classified. For the steerability own reference the homotopy is complete for one overseer and for
