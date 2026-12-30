@@ -97,7 +97,12 @@ feasible iff `a + g a^(θ+1) ≤ 1` for `K ≥ 2`), `not_roundCandV_plan_of_stri
 `roundHoldCandV_two`, `roundHoldCandV_two_eq_roundTwoV`.
 `TwoRatesRoundClosedForms.lean`: `roundLoss_roundCandV`, `roundLoss_roundCandV_eq_rpow`,
 `roundLoss_roundCandV_closed`, `roundL_roundCandV`, `roundLoss_roundBanCandV`,
-`roundLoss_roundBanCandV_closed`, `roundL_roundBanCandV`, `geomSum_eq_div`. Numbers:
+`roundLoss_roundBanCandV_closed`, `roundL_roundBanCandV`, `geomSum_eq_div`.
+`TwoRatesRoundKChoice.lean`: `roundPlanChoice`, `roundPlanChoice_net_sub`,
+`roundPlanChoice_law_false_le_true_iff`/`_lt_true_iff`, `roundCandV_choice_le`/`_lt`,
+`roundBanCandV_choice_le`/`_lt`, `exists_roundPlanChoice_max`, the soft-maximum Boltzmann
+probabilities `roundPlanChoice_softPolicy_true`/`_false`, and the `K = 2` identifications
+`roundChoice_law_use_eq_roundPlanChoice`. Numbers:
 `tools/rates/rule_on_stock.py`; `notes/two-rates.md` Section 11. The paper draft in the private
 sandbox (`lean_safe_agent_design/drafts/paper-power/`) has this as its Section 15, "Two rates, and
 what a rule does with them": `parts/10z-two-rates.tex`, claims N1--N9, rows in the index of the

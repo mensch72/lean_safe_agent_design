@@ -504,6 +504,24 @@ geomSum (roundK g θ) (K − s − 1))` (`roundLoss_roundBanCandV`, fully closed
 power `roundL_roundBanCandV`; at `s = 0` the prefix ratio is the no-ban first ratio
 (`roundBanRho_zero`).
 
+**The date-0 choice between two plans on a `K`-round stock** [Lean]. `TwoRatesRoundKChoice.lean`
+(namespace `SafeAgents.TwoRates`): `roundPlanChoice g θ K V W : ChoicePoint Bool` is
+`twoRoundChoice (roundL g θ K V) (roundL g θ K W)`, the general-horizon form of the two-round
+choice; its net-score difference at a reference at least both powers is
+`(B(r) + (1 − w(r)) β_P) (roundL V − roundL W)` (`roundPlanChoice_net_sub`). For positive losses
+and `P.Ok` the rule weakly prefers the plan of smaller loss
+(`roundPlanChoice_law_false_le_true_iff`: `law false ≤ law true ↔ roundLoss V ≤ roundLoss W`),
+strictly for strictly smaller loss (`roundPlanChoice_law_false_lt_true_iff`), with the
+complementary directions and equal probabilities for equal losses. Instances:
+`roundCandV_choice_le`/`_lt` against any `RoundPlan K a R W` in the no-ban regime,
+`roundBanCandV_choice_le`/`_lt` for the ban candidate, `exists_roundPlanChoice_max`/`_strict`
+(some least-loss plan is preferred to every plan with no smaller loss), and
+`roundBanCandV_choice_roundCandV` with feasibility kept explicit. At the soft-maximum reference
+the probabilities are the Boltzmann form `exp(C ℓ)/(exp(C ℓ₁) + exp(C ℓ₂))` with
+`C = B(r) + (1 − w(r)) β_P` (`roundPlanChoice_softPolicy_true`/`_false`); and at `K = 2` the
+`roundChoice` probabilities coincide with `roundPlanChoice` (`roundChoice_law_use_eq_roundPlanChoice`
+and the `hold` and soft-policy versions).
+
 **Worked numbers** [numerically]: `tools/rates/rule_on_stock.py`, `θ = 1`, `R = 1`, and the
 strengths `β = β_A = β_L = β_P = band = floor = scale = 1`, `crit = 0` of `workedPar`, at the
 soft-maximum reference:
