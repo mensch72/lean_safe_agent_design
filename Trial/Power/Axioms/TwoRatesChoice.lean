@@ -25,7 +25,8 @@ feasible, so this file does not misrepresent it as a robot action.
   `roundTwoV`, with date-0 use `V 0 − a V 1`.
 * `roundLoss_roundTwoV_lt`: in the ban regime with `1 < a + g a^(θ+1)` the holding plan has
   strictly smaller loss than any plan with use at date 0; `roundSoftPolicy_ban_lt`: hence at the
-  soft-maximum reference the rule gives `use` strictly smaller probability than `hold`.
+  soft-maximum reference the rule gives `use` strictly smaller probability than `hold`;
+  `twoRoundChoice_ban_lt`: the strict preference at any reference at least both powers.
 * `roundChoice_net_sub`: with a reference at least both powers, the net score difference of
   `hold` and `use` is `w(r) β_A (qH − qU) + (B(r) + (1 − w(r)) β_P) (ℓhold − ℓuse)`: the exchange
   rate between assistance and long-term power.
@@ -347,6 +348,47 @@ theorem roundSoftPolicy_ban_lt {P : Par} (hP : P.Ok) {a g θ R x q : ℝ} (ha0 :
     have h3 : 0 ≤ P.betaP := hP.betaP_pos.le
     nlinarith
   have hpos : 0 < P.net c r .hold - P.net c r .use := by
+    rw [hsub]
+    exact mul_pos hcoef (sub_pos.2 hlt)
+  linarith
+
+/-- **Strict preference for holding in the ban regime** at any reference at least both powers:
+for `1 < a + g a^(θ+1)` and `0 < x < R`, the action of `twoRoundChoice` with the holding power
+has strictly greater probability than the other, whenever the rule family `Par` has the signs of
+`Par.Ok`. -/
+theorem twoRoundChoice_ban_lt {P : Par} (hP : P.Ok) {a g θ R x r : ℝ} (ha0 : 0 < a)
+    (ha1 : a < 1) (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R) (hx0 : 0 < x) (hxR : x < R)
+    (hban : 1 < a + g * a ^ (θ + 1))
+    (hr : roundL g θ 2 (roundTwoV a R 0) ≤ r) (hu : roundL g θ 2 (roundTwoV a R x) ≤ r) :
+    P.law (twoRoundChoice (roundL g θ 2 (roundTwoV a R 0)) (roundL g θ 2 (roundTwoV a R x))) r
+        false <
+      P.law (twoRoundChoice (roundL g θ 2 (roundTwoV a R 0)) (roundL g θ 2 (roundTwoV a R x))) r
+        true := by
+  have hnd : (twoRoundChoice (roundL g θ 2 (roundTwoV a R 0))
+      (roundL g θ 2 (roundTwoV a R x))).menu.Nodup := by simp [twoRoundChoice]
+  have hf : false ∈ (twoRoundChoice (roundL g θ 2 (roundTwoV a R 0))
+      (roundL g θ 2 (roundTwoV a R x))).menu := by simp [twoRoundChoice]
+  have ht : true ∈ (twoRoundChoice (roundL g θ 2 (roundTwoV a R 0))
+      (roundL g θ 2 (roundTwoV a R x))).menu := by simp [twoRoundChoice]
+  rw [law_lt_iff hP.beta_pos hnd r hf ht]
+  have hlt : roundL g θ 2 (roundTwoV a R x) < roundL g θ 2 (roundTwoV a R 0) := by
+    have hloss := roundLoss_roundTwoV_lt ha0 ha1 hg0 hθ hR hx0 hxR hban
+    have hpos0 : 0 < roundLoss g θ 2 (roundTwoV a R 0) :=
+      roundLoss_roundTwoV_pos ha0 hg0 le_rfl hR
+    have hposx : 0 < roundLoss g θ 2 (roundTwoV a R x) :=
+      roundLoss_roundTwoV_pos ha0 hg0 hx0.le hxR
+    exact (roundL_lt_iff (V := roundTwoV a R x) (W := roundTwoV a R 0) hposx hpos0).2 hloss
+  have hsub := twoRoundChoice_net_sub (P := P) (ℓhold := roundL g θ 2 (roundTwoV a R 0))
+    (ℓuse := roundL g θ 2 (roundTwoV a R x)) (r := r) hr hu
+  have hcoef : 0 < P.penalty r + (1 - P.weight r) * P.betaP := by
+    have h1 : 0 < P.penalty r := par_penalty_pos hP r
+    have h2 : 0 ≤ 1 - P.weight r := by linarith [(par_weight_bounds P r).2]
+    have h3 : 0 ≤ P.betaP := hP.betaP_pos.le
+    nlinarith
+  have hpos : 0 < P.net (twoRoundChoice (roundL g θ 2 (roundTwoV a R 0))
+        (roundL g θ 2 (roundTwoV a R x))) r true -
+      P.net (twoRoundChoice (roundL g θ 2 (roundTwoV a R 0))
+        (roundL g θ 2 (roundTwoV a R x))) r false := by
     rw [hsub]
     exact mul_pos hcoef (sub_pos.2 hlt)
   linarith
