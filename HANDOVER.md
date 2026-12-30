@@ -261,6 +261,21 @@ the held maximum), `transfer_any_start`, `transfer_expected_held_any`,
 `StockOwnMultiplicity.lean`: `stockMiddleCubic`, `stockOwnPhi_two_log_eq_log`,
 `stockOwnFixedPoint_two_log_iff_middleCubic`, `stockMiddleCubic_monic_eq_zero`,
 `eq_or_eq_or_eq_of_stockMiddleFixedPoint`;
+`StockOwnGammaRSmallStrength.lean`: `stockLossS`, `stockLossC`, `stockHoldLoss_eq_formula`,
+`stockUseLoss_sub_stockHoldLoss_eq`, `stockUseLoss_sub_stockHoldLoss_le_planned`,
+`stockUseLoss_sub_stockHoldLoss_le_sharp`;
+`StockOwnParameterInfrastructure.lean`: `GammaRParameter`, `StockOwnFibre`, `gammaRMap`,
+`stockOwnSγr`, `continuous_gammaRMap`, `image_fixedPointGraph_gammaRMap`,
+`isConnected_stockOwnSγr_of_unique`, `fst_connectedComponentIn_stockOwnSγr_of_unique`;
+`StockOwnSmallStrengthHomotopy.lean`: `stockOwnFixedPoint_existsUnique_of_gammaR_small_beta`,
+`gammaRMap_existsUnique_of_small_beta`, `fst_connectedComponentIn_stockOwnSγr_of_small_beta`;
+`StockOwnGammahSlice.lean`: `gammahOwnNext`, `existsUnique_gammahOwnNext`,
+`exists_continuous_gammah_fixedPointSelection`, `stockOwnSγh`, `isConnected_stockOwnSγh`,
+`fst_connectedComponentIn_stockOwnSγh`;
+`StockOwnEtaZetaSmallStrength.lean`: `stockLossRatio_le_of_powers_le`,
+`existsUnique_stockOwnFixedPoint_of_eta_le`, `existsUnique_stockOwnFixedPoint_of_zeta_le`;
+`GeneralContinuation.lean`: `hasDerivAt_stockOwnPhi_x_of_between`,
+`hasDerivAt_stockOwnPhi_beta`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

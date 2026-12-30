@@ -466,6 +466,12 @@ import Trial.Power.Axioms.ParGeneralOwnHomotopy
 import Trial.Power.Axioms.RoundChoiceStrengthHomotopy
 import Trial.Power.Axioms.RoundSoftStrengthHomotopy
 import Trial.Power.Axioms.StockOwnMultiplicity
+import Trial.Power.Axioms.GeneralContinuation
+import Trial.Power.Axioms.StockOwnParameterInfrastructure
+import Trial.Power.Axioms.StockOwnGammaRSmallStrength
+import Trial.Power.Axioms.StockOwnGammahSlice
+import Trial.Power.Axioms.StockOwnEtaZetaSmallStrength
+import Trial.Power.Axioms.StockOwnSmallStrengthHomotopy
 import Trial.Power.Axioms.SwitchOwnDynamics
 import Trial.Power.Axioms.TwoRatesStockOwnCrossing
 import Trial.Power.Axioms.TwoRatesStockOwnParameterEndpoints

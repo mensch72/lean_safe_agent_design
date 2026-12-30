@@ -1141,6 +1141,48 @@ rational expression `x (stockOwnLoss / stockUseTailLoss)^2 / (1 − x)`
 middle-regime fixed points at `2 log 2` at least two are equal
 (`eq_or_eq_or_eq_of_stockMiddleFixedPoint`).
 
+**Small-strength parameter homotopies of the stock own reference** [Lean].
+`StockOwnGammaRSmallStrength.lean` (namespace `…OwnFixedPoint.GammaRSlice`): with
+`S = stockLossS γh ζ η = (1 + γh^ζ)^(−η/ζ)` and `c = stockLossC ζ η = 2^(−η/ζ)`, the losses are
+`stockHoldLoss = S(1 + γr) + c γr²` and `stockUseLoss = S + γr + γr²`
+(`stockHoldLoss_eq_formula`, `stockUseLoss_eq_formula`), so
+`stockUseLoss − stockHoldLoss = γr(1 − S) + γr²(1 − c)` (`stockUseLoss_sub_stockHoldLoss_eq`);
+uniformly over `γr ≥ 0` the gap satisfies
+`stockUseLoss − stockHoldLoss ≤ ((2 − S − c) / min S c) stockHoldLoss`
+(`stockUseLoss_sub_stockHoldLoss_le_planned`), and also the sharper bound with
+`max ((1 − S)/S) ((1 − c)/c)` (`stockUseLoss_sub_stockHoldLoss_le_sharp`, `sharp_le_planned`).
+`StockOwnParameterInfrastructure.lean` (namespace `…OwnFixedPoint.ParameterHomotopy`): on `γr ≥ 0`
+the stock map lifts to a self-map of the compact fibre `[1/2, 1]` (`gammaRMap`), jointly
+continuous (`continuous_gammaRMap`); the raw slice `stockOwnSγr` is the image of its abstract
+fixed-point graph (`image_fixedPointGraph_gammaRMap`) and projects onto `Ici 0` unconditionally
+(`fst_stockOwnSγr`); fibre-wise uniqueness gives a continuous selection
+(`exists_continuous_stockOwnFixedPointSelection_gammaR_of_unique`), a connected slice
+(`isConnected_stockOwnSγr_of_unique`), and the component through any fixed point at `γr = 0`
+projecting onto `Ici 0` (`fst_connectedComponentIn_stockOwnSγr_of_unique`).
+`StockOwnSmallStrengthHomotopy.lean` combines the two: if
+`β (2 − S − c) ≤ 4 log 2 · min S c`, every `γr ≥ 0` has exactly one fixed point
+(`stockOwnFixedPoint_existsUnique_of_gammaR_small_beta`, `gammaRMap_existsUnique_of_small_beta`),
+and the component of the `γr` slice through `(0, stockLogistic (β · stockHoldAfter γh ζ 0 η))`
+projects onto `Ici 0` (`fst_connectedComponentIn_stockOwnSγr_of_small_beta`).
+`StockOwnGammahSlice.lean` (namespace `…OwnFixedPoint.GammahSlice`): for `γr > 0` and small
+`β (1 + (1 − c) γr) ≤ 4 log 2 · c γr`, every `γh > 0` has a unique fixed point
+(`existsUnique_stockOwnFixedPoint_of_gammah_small_beta`), the lifted map on
+`(0, ∞) × [1/2, 1]` has a continuous selection (`exists_continuous_gammah_fixedPointSelection`),
+the slice `stockOwnSγh` is connected, projects onto `(0, ∞)`, and every component is the whole
+slice (`isConnected_stockOwnSγh`, `fst_stockOwnSγh`, `connectedComponentIn_stockOwnSγh`,
+`fst_connectedComponentIn_stockOwnSγh`). `StockOwnEtaZetaSmallStrength.lean` (namespace
+`…OwnFixedPoint.ParameterHomotopy`): the loss-gap ratio is monotone in the two powers
+(`stockLossRatio_le_of_powers_le`), so on `0 < η ≤ η₂` it is bounded by its value at `η₂` and on
+`ζ ≥ ζ₁ > 0` by its value at `ζ₁` (`stockLossRatio_le_right_of_eta_le`,
+`stockLossRatio_le_left_of_zeta_le`), giving uniform existence and uniqueness of the fixed point
+with the smallness threshold evaluated at that one endpoint
+(`existsUnique_stockOwnFixedPoint_of_eta_le`, `existsUnique_stockOwnFixedPoint_of_zeta_le`).
+`GeneralContinuation.lean` (namespace `…OwnFixedPoint.GeneralContinuation`): derivatives of
+`stockOwnLoss`, `stockOwnRef`, `stockOwnDelta` and `stockOwnPhi` in `x` and `β`, in the three
+regimes separated by `stockUseAfter`, `stockOwnRef` and `stockHoldAfter`
+(`hasDerivAt_stockOwnPhi_x_of_ref_lt_use`, `…_of_between`, `…_of_hold_lt_ref`,
+`hasDerivAt_stockOwnPhi_beta`), for local continuation.
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
