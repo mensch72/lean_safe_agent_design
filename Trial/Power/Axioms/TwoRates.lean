@@ -51,9 +51,10 @@ less in `V_L`.
   `ω_r ≤ r < ζ ω_H`: at `R = e^(r d)` one has `a R < 1` and `R^K w(K) > 1` for every `K ≥ 1`.
 * **`theoremC_T0_pos`**, **`bits_held_pos`**: for positive rates the ban `T₀` and the bits held
   back in Theorem C are positive.
-* **`geomSum_tendsto_inv`**, **`rounds_share`**: `geomSum r K → 1/(1 − r)` for `0 ≤ r < 1`; with
-  use of the share `1 − k` every round the count over `K` rounds tends to the share
-  `(1 − k)/(1 − γ_h^ζ k)` of what is left (Theorem C in rounds).
+* **`geomSum_tendsto_inv`**, **`rounds_share`**, **`rounds_share_gamma`**: `geomSum r K → 1/(1 − r)`
+  for `0 ≤ r < 1`; with use of the share `1 − k` every round the count over `K` rounds tends to
+  the share `(1 − k)/(1 − γ_h^ζ k)` of what is left (Theorem C in rounds), in particular with
+  `k = γ_r^(ζ/(ζ + η))`.
 -/
 
 namespace SafeAgents
@@ -1094,6 +1095,30 @@ theorem rounds_share {a k R : ℝ} (hak0 : 0 ≤ a * k) (hak1 : a * k < 1) :
     Tendsto (fun K : ℕ => (1 - k) * R * geomSum (a * k) K) atTop
       (nhds ((1 - k) * R * (1 / (1 - a * k)))) :=
   (geomSum_tendsto_inv hak0 hak1).const_mul ((1 - k) * R)
+
+
+/-- **The share of Theorem C in rounds in the discount factors**: with `a = γ_h^ζ` and
+`k = γ_r^(ζ/(ζ+η))` the count with use of the share `1 − k` every round tends to
+`(1 − k)/(1 − γ_h^ζ k)` of what is left. -/
+theorem rounds_share_gamma {ζ η ωH ωr R : ℝ} (hζ : 0 < ζ) (hη : 0 < η) (hωH : 0 < ωH)
+    (hωr : 0 < ωr) :
+    Tendsto (fun K : ℕ => (1 - gammaR ωr ^ (ζ / (ζ + η))) * R *
+        geomSum (gammaH ωH ^ ζ * gammaR ωr ^ (ζ / (ζ + η))) K) atTop
+      (nhds ((1 - gammaR ωr ^ (ζ / (ζ + η))) * R *
+        (1 / (1 - gammaH ωH ^ ζ * gammaR ωr ^ (ζ / (ζ + η)))))) := by
+  have hγH0 : 0 < gammaH ωH := Real.exp_pos _
+  have hγH1 : gammaH ωH < 1 := by
+    rw [gammaH, Real.exp_lt_one_iff]; linarith
+  have hγR0 : 0 < gammaR ωr := Real.exp_pos _
+  have hγR1 : gammaR ωr < 1 := by
+    rw [gammaR, Real.exp_lt_one_iff]; linarith
+  have ha0 : 0 ≤ gammaH ωH ^ ζ := (Real.rpow_pos_of_pos hγH0 _).le
+  have ha1 : gammaH ωH ^ ζ < 1 := Real.rpow_lt_one hγH0.le hγH1 hζ
+  have hexp : 0 < ζ / (ζ + η) := div_pos hζ (by linarith)
+  have hk0 : 0 ≤ gammaR ωr ^ (ζ / (ζ + η)) := (Real.rpow_pos_of_pos hγR0 _).le
+  have hk1 : gammaR ωr ^ (ζ / (ζ + η)) < 1 := Real.rpow_lt_one hγR0.le hγR1 hexp
+  refine rounds_share (mul_nonneg ha0 hk0) ?_
+  nlinarith
 
 end TwoRates
 
