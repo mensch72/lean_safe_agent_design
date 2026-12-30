@@ -76,7 +76,8 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitHier_asset_value_tendsto_zero_gen`**, **`waitHier_asset_value_tendsto_zero_fixed_gen`**,
   **`waitHier_asset_value_tendsto_zero_lt_gen`**: the three vanishing results for the value of an
   asset at the edge, for a general unit of volume `p₀ > 0`.
-* **`waitHier_axiomA_witness_gen`**: the witness of Axiom A for a general unit of volume `p₀ > 0`.
+* **`waitHier_axiomA_witness_gen`**, **`waitHier_axiomA_witness_L_gen`**: the witness of Axiom A,
+  and its form in terms of `L`, for a general unit of volume `p₀ > 0`.
 -/
 
 namespace SafeAgents
@@ -1726,6 +1727,42 @@ theorem waitHier_axiomA_witness_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
   refine waitHier_promise_not_pays_gen hd m hζ hξ hη hr hp hag le_rfl (by norm_num)
     (by norm_num) ?_ K
   norm_num
+
+
+theorem waitHier_axiomA_witness_L_gen {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : 0 < m.p₀)
+    (hag : m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ < expFactor m.ωr d) :
+    ∃ (Vx0 Vy0 Lx Ly : ℝ), 1 ≤ Vx0 ∧ Vx0 < Vy0 ∧ 0 < Lx ∧ 0 < Ly ∧
+      ∀ K : ℕ, (waitHier K d).metricL m (fun _ _ => Vy0) (fun _ => Ly) [⟨(), 0⟩] ≤
+        (waitHier K d).metricL m (fun _ _ => Vx0) (fun _ => Lx) [⟨(), 0⟩] := by
+  set B : ℝ := (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * 1 *
+      (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ)) with hB
+  have hg1 : expFactor m.ωr d < 1 := expFactor_lt_one hr hd
+  have hBpos : 0 < B := by
+    rw [hB]
+    have h1 : 0 < 1 / m.ωr := one_div_pos.2 hr
+    have h2 : 0 < 1 - expFactor m.ωr d := by linarith
+    have h3 : 0 < m.η / m.ζ := div_pos hη hζ
+    have h4 : 0 < m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ := mul_pos (Real.rpow_pos_of_pos hp _) (Real.rpow_pos_of_pos (Real.exp_pos _) _)
+    have h5 : 0 < expFactor m.ωr d - m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ := by linarith
+    have h6 : 0 < m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ) :=
+      div_pos h4 h5
+    positivity
+  refine ⟨1, 2, 1, 1 + B, le_rfl, one_lt_two, one_pos, by linarith, fun K => ?_⟩
+  have hloss : (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * (2 - 1) *
+      (m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ / (expFactor m.ωr d - m.p₀ ^ (m.ζ - 1) * expFactor m.ωH d ^ m.ζ)) ≤
+        (1 + B) - 1 := by
+    rw [hB]; norm_num
+  have hnot := waitHier_promise_not_pays_gen hd m hζ hξ hη hr hp hag
+    (Vx0 := 1) (Vy0 := 2) (Lx := 1) (Ly := 1 + B) le_rfl (by norm_num) (by norm_num)
+    hloss K
+  exact waitHier_metricL_le_of_metricVL_le_gen hd m hζ hξ hη hr hp
+    (fun _ _ => 2) (fun _ _ => 1)
+    (fun _ _ => show (1 : ℝ) ≤ 2 by norm_num) (fun _ _ => le_rfl)
+    (fun _ => 1 + B) (fun _ => 1)
+    (by linarith : 0 < (1 + B)) one_pos hnot
+
+
 
 end TwoRates
 

@@ -25,7 +25,8 @@ during the wait (`choices_course_A_iff`); and the mere wait in the metric of the
 (`Trial/Power/Axioms/TwoRatesWait.lean`: `waitHier_metricV`, `waitHier_metricVL`,
 `waitHier_metricVL_sub`, and for one promise `waitHier_promise_not_pays` (`a < g`) and
 `waitHier_promise_pays_eventually` (`g ≤ a < 1`), also in terms of the rates, and the witness
-`waitHier_axiomA_witness`, `waitHier_axiomA_witness_gen` and `waitHier_axiomA_witness_L` for Axiom A; `waitHier_metricL_lt_of_metricVL_lt`: lower `V_L` is
+`waitHier_axiomA_witness`, `waitHier_axiomA_witness_gen`, `waitHier_axiomA_witness_L` and
+`waitHier_axiomA_witness_L_gen` for Axiom A; `waitHier_metricL_lt_of_metricVL_lt`: lower `V_L` is
 higher `L`; `waitHier_metricVL_sub_le` and `waitHier_metricVL_sub_ge`: the value of an asset released at the
 edge is bounded above and below by multiples of `waitWeight a g K − g^K`; `waitHier_asset_value_tendsto_zero`:
 for `g ≤ a < 1` and `a R < 1` it tends to 0, `waitHier_asset_value_tendsto_zero_fixed`: for
