@@ -650,7 +650,8 @@ to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly a
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;
 `roundChoice` is the one-state family at the soft-maximum reference, with `present` a dummy. The
 own-reference equation is explicit (`stockOwnFixedPoint`); its solution is in closed form only
-when `γr = 0` and is otherwise not known, and the policy for general `K` is not computed.
+when `γr = 0`; for `γr > 0` its solutions are located and ordered (the paragraphs above) but no
+closed form is known, and the policy for general `K` is not computed.
 
 ## References
 
