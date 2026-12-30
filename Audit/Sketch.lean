@@ -406,9 +406,11 @@ import Trial.Power.Axioms.TwoRates
 import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesBanned
 import Trial.Power.Axioms.TwoRatesBanPlan
+import Trial.Power.Axioms.TwoRatesChoice
 import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesChoiceWait
 import Trial.Power.Axioms.TwoRatesLaws
+import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Power.Axioms.TwoRatesRounds
 import Trial.Power.Axioms.TwoRatesWait

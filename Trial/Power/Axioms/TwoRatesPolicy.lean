@@ -41,7 +41,6 @@ so it is positive. The rule never excludes an action; on the two-rates stock it 
 date, it only makes it unlikely.
 
 * `D`: the data of the rule
-* `hD`: the model obeys the laws of the Round domain
 * `b`, `v`: the strengths and the versions
 * `p`: the behaviour
 * `hp`: the behaviour follows the rule
@@ -49,19 +48,19 @@ date, it only makes it unlikely.
 * `hs`: the state is not terminal
 * `a`: the action
 
-The result is `0 < p s a`. -/
-theorem obey_pos {D : Proposal n St Ar Ah Γ Θ} (hD : D.model.WF)
+The result is `0 < p s a`. No law of the model is needed: the action is in the menu, so the
+normalising sum is not empty. -/
+theorem obey_pos {D : Proposal n St Ar Ah Γ Θ}
     {b : Strengths} {v : Versions St Ar} {p : St → Ar → ℝ} (hp : D.Obeys b v p)
     {s : St} (hs : D.model.terminal s = false) {a : Ar} (ha : a ∈ D.model.robotMenu s) :
     0 < p s a := by
   rw [(hp s hs).2 a ha]
-  exact div_pos (Real.exp_pos _) (sum_exp_pos (hD.form.robotMenu_ok s hs).1 _)
+  exact div_pos (Real.exp_pos _) (sum_exp_pos (List.ne_nil_of_mem ha) _)
 
 /-- **The odds of two available actions** under the proposed rule are `exp` of the difference of
 their scores: `p s a / p s a' = exp (score s a − score s a')`.
 
 * `D`: the data of the rule
-* `hD`: the model obeys the laws of the Round domain
 * `b`, `v`: the strengths and the versions
 * `p`: the behaviour
 * `hp`: the behaviour follows the rule
@@ -70,7 +69,7 @@ their scores: `p s a / p s a' = exp (score s a − score s a')`.
 * `a`, `a'`: two actions of the menu
 
 The result is that ratio. -/
-theorem obey_odds {D : Proposal n St Ar Ah Γ Θ} (hD : D.model.WF)
+theorem obey_odds {D : Proposal n St Ar Ah Γ Θ}
     {b : Strengths} {v : Versions St Ar} {p : St → Ar → ℝ} (hp : D.Obeys b v p)
     {s : St} (hs : D.model.terminal s = false) {a a' : Ar}
     (ha : a ∈ D.model.robotMenu s) (ha' : a' ∈ D.model.robotMenu s) :
@@ -78,7 +77,7 @@ theorem obey_odds {D : Proposal n St Ar Ah Γ Θ} (hD : D.model.WF)
       Real.exp (D.score b v (D.policy p) s a - D.score b v (D.policy p) s a') := by
   rw [(hp s hs).2 a ha, (hp s hs).2 a' ha']
   have hS : ((D.model.robotMenu s).map fun c => Real.exp (D.score b v (D.policy p) s c)).sum ≠ 0 :=
-    (sum_exp_pos (hD.form.robotMenu_ok s hs).1 _).ne'
+    (sum_exp_pos (List.ne_nil_of_mem ha) _).ne'
   rw [div_div_div_cancel_right₀ hS, ← Real.exp_sub]
 
 /-- Two terms of a list with nonnegative images have sum at most the sum of the images. -/
@@ -112,18 +111,18 @@ theorem two_le_sum_map {A : Type*} {f : A → ℝ} :
 /-- **No available action is ever certain** where there are two different actions: its probability
 is strictly below 1, because another action has positive probability.
 
-* `D`, `hD`, `b`, `v`, `p`, `hp`, `s`, `hs`: as in `obey_pos`
+* `D`, `b`, `v`, `p`, `hp`, `s`, `hs`: as in `obey_pos`
 * `a`, `a'`: two different actions of the menu
 
 The result is `p s a < 1`. -/
-theorem obey_lt_one {D : Proposal n St Ar Ah Γ Θ} (hD : D.model.WF)
+theorem obey_lt_one {D : Proposal n St Ar Ah Γ Θ}
     {b : Strengths} {v : Versions St Ar} {p : St → Ar → ℝ} (hp : D.Obeys b v p)
     {s : St} (hs : D.model.terminal s = false) {a a' : Ar}
     (ha : a ∈ D.model.robotMenu s) (ha' : a' ∈ D.model.robotMenu s) (hne : a ≠ a') :
     p s a < 1 := by
   rw [(hp s hs).2 a ha]
   have hS : 0 < ((D.model.robotMenu s).map fun c => Real.exp (D.score b v (D.policy p) s c)).sum :=
-    sum_exp_pos (hD.form.robotMenu_ok s hs).1 _
+    sum_exp_pos (List.ne_nil_of_mem ha) _
   rw [div_lt_one hS]
   have hle := two_le_sum_map (f := fun c => Real.exp (D.score b v (D.policy p) s c))
     (fun c _ => (Real.exp_pos _).le) ha ha' hne

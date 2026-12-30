@@ -1,0 +1,346 @@
+import Trial.Power.Axioms.TwoRatesPolicy
+import SafeAgents.Rules.ReferenceVersions
+
+/-!
+# A reduced two-rates stock choice under the soft candidate rule
+
+This file separates two objects that must not be identified (the long-term power `roundL`
+and the positivity lemmas are in `TwoRatesPolicy.lean`):
+
+* `roundBanV2` and `roundCandV` are least-loss **comparison plans** for the
+  candidate metric.  They are not robot policies.
+* `roundChoice` is a two-action choice point for the earlier one-state candidate
+  family `Par.law`.  `roundSoftPolicy` evaluates that family at its existing
+  `softMaxRef` reference version.  It is a reduced calculation, not yet a full
+  `Proposal` instance on a stock-chain `RoundModel`.
+
+For `0 ≤ x < R`, `roundTwoV a R x` is the feasible two-round plan that uses `x`
+at date 0 and `R - x` at date 1.  Thus `x = 0` is the banned-start plan and
+`x > 0` is a feasible use action.  Its counts and loss are computed in closed
+form below.  In the no-ban regime the geometric amount prescribed by
+`roundCandV` can be used as `x`; in the ban regime that candidate need not be
+feasible, so this file does not misrepresent it as a robot action.
+-/
+
+namespace SafeAgents.TwoRates
+
+open SafeAgents.Constrained
+
+/-- The two actions in the reduced stock choice. -/
+inductive StockAction : Type
+  /-- Use nothing at date 0; use the whole stock at date 1. -/
+  | hold
+  /-- Use `x > 0` at date 0 and the remainder at date 1. -/
+  | use
+  deriving DecidableEq
+
+/-- **A feasible two-round stock plan parameterized by its date-0 use `x`.**
+The counts are `V₀ = x + a (R - x)`, `V₁ = R - x`, and `V₂ = 0`; hence the
+uses are `V₀ - aV₁ = x` and `V₁ - aV₂ = R - x`. -/
+noncomputable def roundTwoV (a R x : ℝ) : ℕ → ℝ :=
+  fun t => if t = 0 then x + a * (R - x) else if t = 1 then R - x else 0
+
+@[simp] theorem roundTwoV_at_zero (a R x : ℝ) :
+    roundTwoV a R x 0 = x + a * (R - x) := by
+  simp [roundTwoV]
+
+@[simp] theorem roundTwoV_at_one (a R x : ℝ) :
+    roundTwoV a R x 1 = R - x := by
+  simp [roundTwoV]
+
+@[simp] theorem roundTwoV_at_two (a R x : ℝ) :
+    roundTwoV a R x 2 = 0 := by
+  norm_num [roundTwoV]
+
+/-- The parameterized two-round profile uses exactly the stock `R`. -/
+theorem roundTwoV_totalUse (a R x : ℝ) :
+    roundTotalUse a 2 (roundTwoV a R x) = R := by
+  simp [roundTotalUse, Finset.sum_range_succ, roundTwoV]
+  ring
+
+/-- **Feasibility of the two-round profile.**  For `0 ≤ x < R`, positive `a`
+and positive `R`, it is a `RoundPlan`; both dates have positive counts. -/
+theorem roundTwoV_plan {a R x : ℝ} (ha : 0 < a) (_hR : 0 < R)
+    (hx : 0 ≤ x) (hxR : x < R) : RoundPlan 2 a R (roundTwoV a R x) := by
+  have hrem : 0 < R - x := sub_pos.mpr hxR
+  refine ⟨roundTwoV_at_two a R x, ?_, ?_, ?_⟩
+  · intro t ht
+    have ht' : t = 0 ∨ t = 1 := by omega
+    rcases ht' with rfl | rfl
+    · rw [roundTwoV_at_zero]
+      positivity
+    · rw [roundTwoV_at_one]
+      exact hrem
+  · intro t ht
+    have ht' : t = 0 ∨ t = 1 := by omega
+    rcases ht' with rfl | rfl
+    · rw [roundTwoV_at_zero, roundTwoV_at_one]
+      linarith
+    · rw [roundTwoV_at_one, roundTwoV_at_two, mul_zero]
+      exact hrem.le
+  · change roundTotalUse a 2 (roundTwoV a R x) ≤ R
+    rw [roundTwoV_totalUse]
+
+/-- **Closed form of the two-round loss.** -/
+theorem roundLoss_roundTwoV (a g θ R x : ℝ) :
+    roundLoss g θ 2 (roundTwoV a R x) =
+      (x + a * (R - x)) ^ (-θ) + g * (R - x) ^ (-θ) := by
+  norm_num [roundLoss, Finset.sum_range_succ, roundTwoV]
+
+/-- The loss of every feasible parameterized two-round profile is positive. -/
+theorem roundLoss_roundTwoV_pos {a g θ R x : ℝ} (ha : 0 < a) (hg : 0 < g)
+    (hx : 0 ≤ x) (hxR : x < R) : 0 < roundLoss g θ 2 (roundTwoV a R x) := by
+  rw [roundLoss_roundTwoV]
+  have hrem : 0 < R - x := sub_pos.mpr hxR
+  have hcount : 0 < x + a * (R - x) := by positivity
+  positivity
+
+/-- **Closed form of the power used as `ChoicePoint.after` in the reduced choice.** -/
+theorem roundL_roundTwoV (a g θ R x : ℝ) :
+    roundL g θ 2 (roundTwoV a R x) =
+      -Real.logb 2 ((x + a * (R - x)) ^ (-θ) + g * (R - x) ^ (-θ)) := by
+  rw [roundL, roundLoss_roundTwoV]
+
+/-- At `x = 0`, the parameterized profile is exactly the banned-start plan
+`roundBanV2`: no use at date 0 and all stock used at date 1. -/
+theorem roundTwoV_hold (a R : ℝ) : roundTwoV a R 0 = roundBanV2 a R := by
+  funext t
+  by_cases h0 : t = 0
+  · subst t
+    simp [roundTwoV, roundBanV2]
+  by_cases h1 : t = 1
+  · subst t
+    simp [roundTwoV, roundBanV2]
+  simp [roundTwoV, roundBanV2, h0, h1]
+
+/-- **The two-round least-loss ban criterion**, transferred to `roundTwoV`.
+The left side says that the hold profile is least-loss among all feasible
+plans.  This is a statement about the variational benchmark only. -/
+theorem roundTwoHold_leastLoss_iff {a g θ R : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R) :
+    (∀ W : ℕ → ℝ, RoundPlan 2 a R W →
+      roundLoss g θ 2 (roundTwoV a R 0) ≤ roundLoss g θ 2 W) ↔
+      1 ≤ a + g * a ^ (θ + 1) := by
+  rw [roundTwoV_hold]
+  exact roundBanV2_leastLoss_iff ha0 ha1 hg0 hθ hR
+
+/-- **The reduced two-action choice point.**  `after hold` and `after use` are
+the closed-form powers of the corresponding two-round continuations.  The
+assistance values `qH` and `qU` are arguments.  `present` is a dummy zero:
+this reduced object supports references such as `softMaxRef` that read the
+menu and `after`, but it does not implement the own-reference fixed point.
+
+The least-loss plans above are comparison objects of the metric, not rules for
+the robot.  This choice point is the robot-rule calculation. -/
+noncomputable def roundChoice (a g θ R x qH qU : ℝ) : ChoicePoint StockAction where
+  menu := [.hold, .use]
+  after := fun act => match act with
+    | .hold => roundL g θ 2 (roundTwoV a R 0)
+    | .use => roundL g θ 2 (roundTwoV a R x)
+  assist := fun act => match act with
+    | .hold => qH
+    | .use => qU
+  present := fun _ => 0
+  level := 0
+
+/-- **The existing soft-maximum reference version, evaluated as a policy.** -/
+noncomputable def roundSoftPolicy {A : Type} (P : Par) (c : ChoicePoint A) : A → ℝ :=
+  P.law c (softMax P.beta c.menu c.after)
+
+/-- `roundSoftPolicy` is precisely the candidate family rule at `softMaxRef`.
+This is the robot rule; it is not the least-loss benchmark. -/
+theorem roundSoftPolicy_spec {A : Type} (P : Par) (c : ChoicePoint A) :
+    familyRule softMaxRef P c (softMax P.beta c.menu c.after) (roundSoftPolicy P c) := by
+  exact ⟨rfl, rfl⟩
+
+/-- The net score at the reduced choice, written out in the parameters and
+strengths.  Here `ℓH` and `ℓU` are the two closed-form `roundL` values. -/
+theorem roundChoice_net (P : Par) (a g θ R x qH qU r : ℝ) (act : StockAction) :
+    P.net (roundChoice a g θ R x qH qU) r act =
+      P.weight r * P.betaA * (roundChoice a g θ R x qH qU).assist act -
+        P.penalty r * max 0 (r - (roundChoice a g θ R x qH qU).after act) +
+        (1 - P.weight r) * P.betaP * (roundChoice a g θ R x qH qU).after act := by
+  exact Par.net_eq P (roundChoice a g θ R x qH qU) r act
+
+/-- **Explicit probability of `use` at a reference `r`.**  The denominator is
+exactly `exp (net hold) + exp (net use)`.  Expanding `roundChoice_net` and the
+two `after` projections gives the probability entirely in `a, g, θ, R, x`,
+the assistance values, the reference, and the strengths. -/
+theorem roundChoice_law_use (P : Par) (hP : 0 < P.beta)
+    (a g θ R x qH qU r : ℝ) :
+    P.law (roundChoice a g θ R x qH qU) r .use =
+      Real.exp (P.net (roundChoice a g θ R x qH qU) r .use) /
+        (Real.exp (P.net (roundChoice a g θ R x qH qU) r .hold) +
+          Real.exp (P.net (roundChoice a g θ R x qH qU) r .use)) := by
+  rw [law_apply hP (by simp [roundChoice]) r (by simp [roundChoice])]
+  simp [roundChoice]
+
+/-- **Fully expanded closed form of the use probability.**  This is the
+softmax formula in `a, g, θ, R, x`, the two assistance values, the reference
+`r`, and all fields of `P`; `roundL_roundTwoV` further expands each `roundL`
+as `-logb 2` of the corresponding closed-form loss. -/
+theorem roundChoice_law_use_expanded (P : Par) (hP : 0 < P.beta)
+    (a g θ R x qH qU r : ℝ) :
+    P.law (roundChoice a g θ R x qH qU) r .use =
+      Real.exp (P.weight r * P.betaA * qU -
+        P.penalty r * max 0 (r - roundL g θ 2 (roundTwoV a R x)) +
+        (1 - P.weight r) * P.betaP * roundL g θ 2 (roundTwoV a R x)) /
+      (Real.exp (P.weight r * P.betaA * qH -
+        P.penalty r * max 0 (r - roundL g θ 2 (roundTwoV a R 0)) +
+        (1 - P.weight r) * P.betaP * roundL g θ 2 (roundTwoV a R 0)) +
+      Real.exp (P.weight r * P.betaA * qU -
+        P.penalty r * max 0 (r - roundL g θ 2 (roundTwoV a R x)) +
+        (1 - P.weight r) * P.betaP * roundL g θ 2 (roundTwoV a R x))) := by
+  rw [roundChoice_law_use P hP]
+  simp only [roundChoice_net]
+  rfl
+
+/-- **The soft-max-reference policy still uses with positive probability.** -/
+theorem roundSoftPolicy_use_pos (P : Par) (hP : 0 < P.beta)
+    (a g θ R x qH qU : ℝ) :
+    0 < roundSoftPolicy P (roundChoice a g θ R x qH qU) .use := by
+  exact law_pos hP (by simp [roundChoice]) _ (by simp [roundChoice])
+
+/-- **The soft-max-reference policy is strictly mixed.**  Both `use` and `hold`
+have positive probability, so `0 < p(use) < 1`; the rule never implements the
+benchmark's deterministic ban. -/
+theorem roundSoftPolicy_use_lt_one (P : Par) (hP : 0 < P.beta)
+    (a g θ R x qH qU : ℝ) :
+    roundSoftPolicy P (roundChoice a g θ R x qH qU) .use < 1 := by
+  rw [roundSoftPolicy, roundChoice_law_use P hP]
+  have hH : 0 < Real.exp (P.net (roundChoice a g θ R x qH qU)
+      (softMax P.beta (roundChoice a g θ R x qH qU).menu
+        (roundChoice a g θ R x qH qU).after) .hold) := Real.exp_pos _
+  have hU : 0 < Real.exp (P.net (roundChoice a g θ R x qH qU)
+      (softMax P.beta (roundChoice a g θ R x qH qU).menu
+        (roundChoice a g θ R x qH qU).after) .use) := Real.exp_pos _
+  apply (div_lt_one (by positivity)).2
+  linarith
+
+/-- **Ban benchmark versus actual soft rule.**  When the two-round ban
+criterion holds and `0 ≤ x < R`, the use profile is feasible and the hold
+profile is least-loss among all plans, yet the soft-max-reference candidate
+rule gives `use` positive probability (and less than one).  The least-loss
+conjunct concerns only the metric's comparison plan; the probability
+conjuncts concern the robot's candidate rule. -/
+theorem ban_benchmark_but_soft_use_pos {P : Par} (hP : P.Ok)
+    {a g θ R x qH qU : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hg0 : 0 < g) (hθ : 0 < θ) (hR : 0 < R)
+    (hx : 0 ≤ x) (hxR : x < R) (hban : 1 ≤ a + g * a ^ (θ + 1)) :
+    RoundPlan 2 a R (roundTwoV a R x) ∧
+    (∀ W : ℕ → ℝ, RoundPlan 2 a R W →
+      roundLoss g θ 2 (roundTwoV a R 0) ≤ roundLoss g θ 2 W) ∧
+    0 < roundSoftPolicy P (roundChoice a g θ R x qH qU) .use ∧
+      roundSoftPolicy P (roundChoice a g θ R x qH qU) .use < 1 := by
+  refine ⟨roundTwoV_plan ha0 hR hx hxR,
+    (roundTwoHold_leastLoss_iff ha0 ha1 hg0 hθ hR).2 hban,
+    roundSoftPolicy_use_pos P hP.beta_pos a g θ R x qH qU,
+    roundSoftPolicy_use_lt_one P hP.beta_pos a g θ R x qH qU⟩
+
+/-- **No-ban benchmark versus actual soft rule.**  If
+`a + g * a ^ (θ + 1) < 1`, the explicit geometric least-loss candidate uses a
+positive amount at date 0.  The soft-max-reference robot rule nevertheless
+remains strictly mixed between hold and the feasible use profile. -/
+theorem noBan_benchmark_and_soft_use_pos {P : Par} (hP : P.Ok)
+    {a g θ R x qH qU : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) (hR : 0 < R)
+    (hx : 0 ≤ x) (hxR : x < R) (hnoBan : a + g * a ^ (θ + 1) < 1) :
+    RoundPlan 2 a R (roundTwoV a R x) ∧
+    (∀ W : ℕ → ℝ, RoundPlan 2 a R W →
+      roundLoss g θ 2 (roundCandV 2 a g θ R) ≤ roundLoss g θ 2 W) ∧
+    0 < roundCandV 2 a g θ R 0 - a * roundCandV 2 a g θ R 1 ∧
+    0 < roundSoftPolicy P (roundChoice a g θ R x qH qU) .use ∧
+      roundSoftPolicy P (roundChoice a g θ R x qH qU) .use < 1 := by
+  refine ⟨roundTwoV_plan ha0 hR hx hxR,
+    (roundCandV_leastLoss ha0 ha1 hg0 hg1 hθ hR hnoBan).2,
+    roundCandV_use_pos ha0 ha1 hg0 hg1 hθ hR hnoBan (by norm_num),
+    roundSoftPolicy_use_pos P hP.beta_pos a g θ R x qH qU,
+    roundSoftPolicy_use_lt_one P hP.beta_pos a g θ R x qH qU⟩
+
+/-- One explicit set of strengths used in the worked numbers: all sharpnesses
+and weights are one, and `crit = 0`. -/
+noncomputable def workedPar : Par where
+  beta := 1
+  betaA := 1
+  betaL := 1
+  betaP := 1
+  crit := 0
+  band := 1
+  floor := 1
+  scale := 1
+
+theorem workedPar_ok : workedPar.Ok := by
+  constructor <;> norm_num [workedPar]
+
+/-- Ban-regime choice: `a = g = 3/4`, `θ = 1`, `R = 1`, date-0 use
+`x = 1/2`, and zero assistance values. -/
+noncomputable def workedBanChoice : ChoicePoint StockAction :=
+  roundChoice (3 / 4) (3 / 4) 1 1 (1 / 2) 0 0
+
+/-- No-ban-regime choice: `a = g = 1/2`, `θ = 1`, `R = 1`, and `x = 1/3`.
+The next theorems identify this `x` with the geometric least-loss candidate. -/
+noncomputable def workedNoBanChoice : ChoicePoint StockAction :=
+  roundChoice (1 / 2) (1 / 2) 1 1 (1 / 3) 0 0
+
+/-- **Worked ban contrast, proved in Lean.**  Here
+`a + g * a ^ (θ + 1) = 75/64 ≥ 1`.  The hold plan is least-loss, the
+`x = 1/2` use plan is feasible, and the soft rule is strictly mixed.
+
+[Numerically, from `roundChoice_law_use_expanded`: the losses of hold and use
+are `25/12` and `37/14`, their `roundL` values are approximately `-1.058894`
+and `-1.402098`, and `workedPar` gives `p(use) ≈ 0.3348322712`.  The decimal
+is a numerical evaluation, not a Lean norm-num proof.] -/
+theorem worked_ban_contrast :
+    RoundPlan 2 (3 / 4) 1 (roundTwoV (3 / 4) 1 (1 / 2)) ∧
+    (∀ W : ℕ → ℝ, RoundPlan 2 (3 / 4) 1 W →
+      roundLoss (3 / 4) 1 2 (roundTwoV (3 / 4) 1 0) ≤
+        roundLoss (3 / 4) 1 2 W) ∧
+    0 < roundSoftPolicy workedPar workedBanChoice .use ∧
+      roundSoftPolicy workedPar workedBanChoice .use < 1 := by
+  simpa [workedBanChoice] using
+    (ban_benchmark_but_soft_use_pos (P := workedPar) workedPar_ok
+      (a := 3 / 4) (g := 3 / 4) (θ := 1) (R := 1) (x := 1 / 2) (qH := 0) (qU := 0)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num [Real.rpow_two]))
+
+/-- **Worked no-ban contrast, proved in Lean.**  Here
+`a + g * a ^ (θ + 1) = 5/8 < 1`.  The geometric candidate is least-loss and
+uses positively at date 0, while the soft rule remains strictly mixed.
+
+[Numerically: the hold and use losses are `5/2` and `9/4`, their `roundL`
+values are approximately `-1.321928` and `-1.169925`, and `workedPar` gives
+`p(use) ≈ 0.5754215692`.  This decimal is a numerical evaluation.] -/
+theorem worked_noBan_contrast :
+    RoundPlan 2 (1 / 2) 1 (roundTwoV (1 / 2) 1 (1 / 3)) ∧
+    (∀ W : ℕ → ℝ, RoundPlan 2 (1 / 2) 1 W →
+      roundLoss (1 / 2) 1 2 (roundCandV 2 (1 / 2) (1 / 2) 1 1) ≤
+        roundLoss (1 / 2) 1 2 W) ∧
+    0 < roundCandV 2 (1 / 2) (1 / 2) 1 1 0 -
+      (1 / 2) * roundCandV 2 (1 / 2) (1 / 2) 1 1 1 ∧
+    0 < roundSoftPolicy workedPar workedNoBanChoice .use ∧
+      roundSoftPolicy workedPar workedNoBanChoice .use < 1 := by
+  simpa [workedNoBanChoice] using
+    (noBan_benchmark_and_soft_use_pos (P := workedPar) workedPar_ok
+      (a := 1 / 2) (g := 1 / 2) (θ := 1) (R := 1) (x := 1 / 3) (qH := 0) (qU := 0)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num [Real.rpow_two]))
+
+/-- **The no-ban worked action is exactly the geometric candidate.**  At
+`K = 2`, `a = g = 1/2`, `θ = 1`, and `R = 1`, `roundCandV` has counts
+`V₀ = V₁ = 2/3`, hence date-0 use `1/3` and date-1 use `2/3`. -/
+theorem worked_noBan_geometric :
+    roundCandV 2 (1 / 2) (1 / 2) 1 1 = roundTwoV (1 / 2) 1 (1 / 3) := by
+  funext t
+  by_cases h0 : t = 0
+  · subst t
+    norm_num [roundCandV, roundTwoV, roundD, roundC0, geomSum]
+  by_cases h1 : t = 1
+  · subst t
+    norm_num [roundCandV, roundTwoV, roundD, roundC0, geomSum]
+  by_cases h2 : t = 2
+  · subst t
+    norm_num [roundCandV, roundTwoV]
+  have ht : ¬t < 2 := by omega
+  simp [roundCandV, roundTwoV, h0, h1, ht]
+
+end SafeAgents.TwoRates
