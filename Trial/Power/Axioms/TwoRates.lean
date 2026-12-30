@@ -559,6 +559,63 @@ theorem gammaH_rpow_eq_gammaR_iff {ζ ωH ωr : ℝ} :
   rw [gammaH_rpow, gammaR, Real.exp_eq_exp]
   constructor <;> intro h <;> linarith
 
+/-- **Axiom B at a mere wait, in the sums**: every asset whose growth `R` satisfies `a R < 1`
+pays at most as much as a release at once after sufficiently many stays, exactly if `g ≤ a`. -/
+theorem waitB_iff {a g : ℝ} (ha : 0 < a) (hg : 0 < g) :
+    (∀ R : ℝ, 0 < R → a * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight a g K ≤ 1) ↔ g ≤ a := by
+  constructor
+  · intro hB
+    by_contra hga
+    have hlt : a < g := lt_of_not_ge hga
+    have hRpos : 0 < 1 / g := one_div_pos.2 hg
+    have haR : a * (1 / g) < 1 := by
+      rw [mul_one_div, div_lt_one hg]
+      exact hlt
+    obtain ⟨K0, hK0⟩ := hB (1 / g) hRpos haR
+    have hgt := waitWeight_inv_gt_one ha hlt (K := max K0 1) (le_max_right _ _)
+    have hle := hK0 (max K0 1) (le_max_left _ _)
+    linarith
+  · intro hga R hR haR
+    have h := waitWeight_R_tendsto_zero ha.le hg.le hga hR.le haR
+    have hev : ∀ᶠ K : ℕ in atTop, R ^ K * waitWeight a g K < 1 :=
+      h.eventually (Iio_mem_nhds zero_lt_one)
+    rw [Filter.eventually_atTop] at hev
+    obtain ⟨K0, hK0⟩ := hev
+    exact ⟨K0, fun K hK => (hK0 K hK).le⟩
+
+theorem waitB_exp_iff {ζ ωH ωr d : ℝ} (hd : 0 < d) :
+    (∀ R : ℝ, 0 < R → Real.exp (-(ζ * ωH * d)) * R < 1 → ∃ K0 : ℕ, ∀ K ≥ K0,
+        R ^ K * waitWeight (Real.exp (-(ζ * ωH * d))) (Real.exp (-(ωr * d))) K ≤ 1) ↔
+      ζ * ωH ≤ ωr := by
+  have h := waitB_iff (a := Real.exp (-(ζ * ωH * d))) (g := Real.exp (-(ωr * d)))
+    (Real.exp_pos _) (Real.exp_pos _)
+  exact h.trans (exp_wait_le hd)
+
+/-- **Axiom A at a mere wait, in the sums**: the loss sums of all promises with initial gain `Δ`
+are bounded above exactly when `a < g`. -/
+theorem promiseSum_bounded_iff {κ g θ M Δ a : ℝ} (hκ : 0 < κ) (hg0 : 0 < g) (hg1 : g < 1)
+    (hθ : 0 < θ) (hM : 1 ≤ M) (hΔ : 0 < Δ) (ha : 0 < a) {Vx Vy : ℕ → ℝ}
+    (hx1 : ∀ j, 1 ≤ j → 1 ≤ Vx j)
+    (hsub : ∀ j, 1 ≤ j → Vy j - Vx j = a ^ j * Δ)
+    (hyM : ∀ j, 1 ≤ j → Vy j ≤ M) :
+    (∃ C : ℝ, ∀ K : ℕ, promiseSum κ g θ Vx Vy K ≤ C) ↔ a < g := by
+  constructor
+  · intro hbdd
+    by_contra hlt
+    have hge : g ≤ a := le_of_not_gt hlt
+    have ht := promiseSum_tendsto_atTop_of_ge hκ hg0 hg1 hθ hM hΔ hge ha hx1 hsub hyM
+    obtain ⟨C, hC⟩ := hbdd
+    have hev : ∀ᶠ K : ℕ in atTop, C < promiseSum κ g θ Vx Vy K :=
+      ht.eventually (Ioi_mem_atTop C)
+    rw [Filter.eventually_atTop] at hev
+    obtain ⟨K0, hK0⟩ := hev
+    linarith [hK0 K0 le_rfl, hC K0]
+  · intro hlt
+    refine ⟨κ * (1 - g) * θ * Δ * (a / (g - a)), fun K => ?_⟩
+    exact promiseSum_le_of_lt hκ.le ha hlt hg1 hθ hΔ.le
+      (fun j hj _ => hx1 j hj) (fun j hj _ => hsub j hj) (fun j hj _ => hyM j hj)
+
 end TwoRates
 
 end SafeAgents
