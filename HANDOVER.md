@@ -93,7 +93,9 @@ paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`). N
 five-state stock chain is `Trial/Power/Axioms/TwoRatesStockChain.lean` (`stockModel`, `stock_wf`,
 `stockData`, `stockData_ok`, `stockVersions` with `stockLP = paperLP γh ζ (1/ζ) γr η 1` and the
 soft-maximum reference, `stock_obeys_exactly_one`, `stock_count_s0` = `1 + γh^ζ`,
-`stock_count_s1use` = `1`, `stock_lp_s1hold`, `stock_lp_s1use`), with the general evaluation
+`stock_count_s1use` = `1`, `stock_lp_s1hold`, `stock_lp_s1use`, `stock_obeys_s0_hold`,
+`stock_obeys_s0_use`, `stock_loss_s1hold_lt_s1use`, `stock_obeys_s0_use_lt_hold`: the rule
+strictly prefers holding at the start), with the general evaluation
 lemmas `Trial/Rules/ProposalEval.lean` (`obeys_power_apply`, `obeys_power_strict_pref`,
 `afterPower_le_refOf_softMax`, `refOf_softMax_later`) and `Trial/Rules/ProposalZero.lean`
 (`unprevented_eq_zero_of_cells_nil`, `leastHarm_eq_zero_of_harmful_false`,

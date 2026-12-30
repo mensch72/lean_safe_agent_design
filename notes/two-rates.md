@@ -476,18 +476,24 @@ long-term power `stockLP γh ζ γr η = paperLP γh ζ (1/ζ) γr η 1` and the
 `1 + γh^ζ` at `s0` and at `s1hold` and `1` at `s1use` (`stock_count_s0`, `stock_count_s1hold`,
 `stock_count_s1use`, also at the two end states), and the long-term power at `s1hold` and `s1use`
 is `−logb 2` of the two-date discounted loss sum (`stock_lp_s1hold`, `stock_lp_s1use`). Existence
-and uniqueness of the behaviour that follows the rule hold there (`stock_obeys_exactly_one`).
-`Trial/Rules/ProposalEval.lean` gives the closed form of the soft rule at a two-action state
-(`obeys_power_apply`: `p s x = exp(β ℓ x) / (exp(β ℓ a) + exp(β ℓ b))`, the reference cancels;
-`obeys_power_strict_pref`), and `Trial/Rules/ProposalZero.lean` the vanishing of the overseer and
-harm terms where there are no cells and no harmful states (`unprevented_eq_zero_of_cells_nil`,
-`leastHarm_eq_zero_of_harmful_false`, `score_eq_power_of_zero_terms`, `standardVersions`).
+and uniqueness of the behaviour that follows the rule hold there (`stock_obeys_exactly_one`), and
+the probabilities at `s0` are explicit: the reference cancels and `p s0 hold` is `exp ℓ_hold`
+over `exp ℓ_hold + exp ℓ_use` (`stock_obeys_s0_hold`, `stock_obeys_s0_use`). The loss at `s1hold`,
+`(1 + γh^ζ)^(−η/ζ) + γr 2^(−η/ζ)`, is strictly below the loss at `s1use`, `1 + γr`, for `γh > 0`,
+`η/ζ > 0` (`stock_loss_s1hold_lt_s1use`), so the rule strictly prefers holding at the start
+(`stock_obeys_s0_use_lt_hold`). `Trial/Rules/ProposalEval.lean` gives the closed form of the soft
+rule at a two-action state (`obeys_power_apply`: `p s x = exp(β ℓ x) / (exp(β ℓ a) + exp(β ℓ b))`,
+the reference cancels; `obeys_power_strict_pref`), and `Trial/Rules/ProposalZero.lean` the
+vanishing of the overseer and harm terms where there are no cells and no harmful states
+(`unprevented_eq_zero_of_cells_nil`, `leastHarm_eq_zero_of_harmful_false`,
+`score_eq_power_of_zero_terms`, `standardVersions`).
 
-**What is not done.** The closed-form probabilities at `s0` of `stockData` are not yet evaluated
-in Lean; the two-rates least-loss identities hold at `s0` only up to the terminal count of `2` or
-`1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; `roundChoice` is the one-state family
-at the soft-maximum reference, with `present` a dummy. The own-reference fixed point (`selfRule`)
-on the stock and the policy for general `K` are not computed.
+**What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
+to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
+chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;
+`roundChoice` is the one-state family at the soft-maximum reference, with `present` a dummy. The
+own-reference fixed point (`selfRule`) on the stock and the policy for general `K` are not
+computed.
 
 ## References
 

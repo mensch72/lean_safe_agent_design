@@ -2,6 +2,7 @@ import SafeAgents.Rules.ProposalExists
 import SafeAgents.Rules.ProposalRefs
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesPolicy
+import Trial.Rules.ProposalEval
 
 /-!
 # A concrete two-round stock chain for the proposed soft rule
@@ -15,7 +16,7 @@ at `s1use`.  All human actions and types are `Unit`, and all laws are pure.
 
 namespace SafeAgents.StockChain
 
-open SafeAgents SafeAgents.Constrained SafeAgents.TwoRates
+open SafeAgents SafeAgents.Constrained SafeAgents.TwoRates SafeAgents.ProposalEval
 
 /-- The states of the finite stock chain. -/
 inductive StockState where
@@ -170,14 +171,14 @@ noncomputable def stockVersions (γh ζ γr η : ℝ) : Versions StockState Stoc
   cap := fun _ _ => 0
   harm := fun _ _ _ => 0
 
-/-- Only the power restraint has nonzero weight; steer and harm have weight one
-but their measures are identically zero. -/
+/-- Only the power restraint has a nonzero weight (strength `1`); it is `powerStrengths 1` of
+`Trial/Rules/ProposalEval.lean`. -/
 def stockStrengths : Strengths where
   alpha := 0
   aspire := 0
   power := fun _ => 1
-  steer := 1
-  harm := 1
+  steer := 0
+  harm := 0
 
 /-- The chosen versions fit backward induction. -/
 theorem stockVersions_fits {γh ζ γr η : ℝ} (hγh : 0 ≤ γh) (hζ : 0 < ζ)
@@ -471,6 +472,195 @@ theorem stock_lp_s1use {π : StockState → FinDist ℝ StockAction}
     (paperLP_eq_neg_logb_discSum_of_restLaw_pure γh ζ γr η hγr stockModel π
       (stock_adm hπ) 0 .s1use [.doneUse]
       (stock_restLaw_s1use hrest (ν := stockModel.joint) (by rfl)) hpos)
+
+/-- The one-step law of the stock chain from `s0` under `hold`. -/
+theorem stock_nextLaw_s0_hold :
+    nextLaw stockModel stockModel.joint .s0 .hold = FinDist.pure .s1hold := by
+  simp [nextLaw, stockModel, stockTrans, FinDist.bind, FinDist.pure]
+
+/-- The one-step law of the stock chain from `s0` under `use`. -/
+theorem stock_nextLaw_s0_use :
+    nextLaw stockModel stockModel.joint .s0 .use = FinDist.pure .s1use := by
+  simp [nextLaw, stockModel, stockTrans, FinDist.bind, FinDist.pure]
+
+/-- **What the proposed rule does at the start of the stock chain**: the unique behaviour `p`
+that follows the rule (`stockStrengths`, `stockVersions`) gives `hold` the probability `exp ℓhold`
+over `exp ℓhold + exp ℓuse`, where `ℓhold` and `ℓuse` are the long-term powers at `s1hold` and
+`s1use`, each `−logb 2` of a two-date discounted loss sum. The reference (`softMax 1` of the two
+powers) cancels (`obeys_power_apply`). -/
+theorem stock_obeys_s0_hold {p : StockState → StockAction → ℝ}
+    (hp : stockData.Obeys stockStrengths (stockVersions γh ζ γr η) p)
+    (hγh : 0 ≤ γh) (hγr : 0 ≤ γr) :
+    p .s0 .hold =
+      Real.exp (-Real.logb 2 (discSum γr ((.s1hold :: [.doneHold]).map fun s' =>
+          (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ))))) /
+        (Real.exp (-Real.logb 2 (discSum γr ((.s1hold :: [.doneHold]).map fun s' =>
+            (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ))))) +
+          Real.exp (-Real.logb 2 (discSum γr ((.s1use :: [.doneUse]).map fun s' =>
+            (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ)))))) := by
+  have hp' : stockData.Obeys (powerStrengths 1)
+      (inertVersions (stockLP γh ζ γr η)
+        (stockData.refOf (stockLP γh ζ γr η)
+          (fun c : ChoicePoint StockAction => softMax 1 c.menu c.after))) p := hp
+  have hpol : IsPolicy stockModel.robotMenu (stockData.policy p) :=
+    Proposal.policy_isPolicy stockData_ok (fun s hs => (hp s hs).1)
+  have hmem : StockAction.hold ∈ stockData.model.robotMenu .s0 := by simp [stockData, stockModel]
+  have hmemU : StockAction.use ∈ stockData.model.robotMenu .s0 := by
+    simp [stockData, stockModel]
+  have hleH : afterPower stockData (stockLP γh ζ γr η) (stockData.policy p) .s0 .hold ≤
+      stockData.refOf (stockLP γh ζ γr η)
+        (fun c : ChoicePoint StockAction => softMax 1 c.menu c.after) (stockData.policy p) .s0 :=
+    afterPower_le_refOf_softMax stockData (stockLP γh ζ γr η) 1 (by norm_num)
+      (stockData.policy p) .s0 hmem
+  have hleU : afterPower stockData (stockLP γh ζ γr η) (stockData.policy p) .s0 .use ≤
+      stockData.refOf (stockLP γh ζ γr η)
+        (fun c : ChoicePoint StockAction => softMax 1 c.menu c.after) (stockData.policy p) .s0 :=
+    afterPower_le_refOf_softMax stockData (stockLP γh ζ γr η) 1 (by norm_num)
+      (stockData.policy p) .s0 hmemU
+  have hH : afterPower stockData (stockLP γh ζ γr η) (stockData.policy p) .s0 .hold =
+      (stockLP γh ζ γr η).val stockModel (stockData.policy p) [0] .s1hold :=
+    afterPower_of_nextLaw_pure stockData (stockLP γh ζ γr η) (stockData.policy p)
+      stock_nextLaw_s0_hold
+  have hU : afterPower stockData (stockLP γh ζ γr η) (stockData.policy p) .s0 .use =
+      (stockLP γh ζ γr η).val stockModel (stockData.policy p) [0] .s1use :=
+    afterPower_of_nextLaw_pure stockData (stockLP γh ζ γr η) (stockData.policy p)
+      stock_nextLaw_s0_use
+  have hLh : (stockLP γh ζ γr η).val stockModel (stockData.policy p) [0] .s1hold =
+      -Real.logb 2 (discSum γr ((.s1hold :: [.doneHold]).map fun s' =>
+        (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ)))) :=
+    stock_lp_s1hold hpol (stock_policy_s1hold hp) hγh hγr
+  have hLu : (stockLP γh ζ γr η).val stockModel (stockData.policy p) [0] .s1use =
+      -Real.logb 2 (discSum γr ((.s1use :: [.doneUse]).map fun s' =>
+        (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ)))) :=
+    stock_lp_s1use hpol (stock_policy_s1use hp) hγh hγr
+  have hmain := obeys_power_apply (D := stockData) (p := p) (β := 1)
+    (lp := stockLP γh ζ γr η)
+    (ref := stockData.refOf (stockLP γh ζ γr η)
+      (fun c : ChoicePoint StockAction => softMax 1 c.menu c.after)) hp' (s := .s0) (by decide)
+    (a := .hold) (b := .use) (x := .hold) rfl (by simp) hleH hleH hleU
+  rw [hmain, hH, hU, hLh, hLu]
+  simp
+
+/-- **The proposed rule at the start of the stock chain**, for the action `use`: the same closed
+form with `ℓuse` in the numerator (`stock_obeys_s0_hold`). -/
+theorem stock_obeys_s0_use {p : StockState → StockAction → ℝ}
+    (hp : stockData.Obeys stockStrengths (stockVersions γh ζ γr η) p)
+    (hγh : 0 ≤ γh) (hγr : 0 ≤ γr) :
+    p .s0 .use =
+      Real.exp (-Real.logb 2 (discSum γr ((.s1use :: [.doneUse]).map fun s' =>
+          (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ))))) /
+        (Real.exp (-Real.logb 2 (discSum γr ((.s1hold :: [.doneHold]).map fun s' =>
+            (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ))))) +
+          Real.exp (-Real.logb 2 (discSum γr ((.s1use :: [.doneUse]).map fun s' =>
+            (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ)))))) := by
+  have hp' : stockData.Obeys (powerStrengths 1)
+      (inertVersions (stockLP γh ζ γr η)
+        (stockData.refOf (stockLP γh ζ γr η)
+          (fun c : ChoicePoint StockAction => softMax 1 c.menu c.after))) p := hp
+  have hpol : IsPolicy stockModel.robotMenu (stockData.policy p) :=
+    Proposal.policy_isPolicy stockData_ok (fun s hs => (hp s hs).1)
+  have hmem : StockAction.hold ∈ stockData.model.robotMenu .s0 := by simp [stockData, stockModel]
+  have hmemU : StockAction.use ∈ stockData.model.robotMenu .s0 := by
+    simp [stockData, stockModel]
+  have hleH : afterPower stockData (stockLP γh ζ γr η) (stockData.policy p) .s0 .hold ≤
+      stockData.refOf (stockLP γh ζ γr η)
+        (fun c : ChoicePoint StockAction => softMax 1 c.menu c.after) (stockData.policy p) .s0 :=
+    afterPower_le_refOf_softMax stockData (stockLP γh ζ γr η) 1 (by norm_num)
+      (stockData.policy p) .s0 hmem
+  have hleU : afterPower stockData (stockLP γh ζ γr η) (stockData.policy p) .s0 .use ≤
+      stockData.refOf (stockLP γh ζ γr η)
+        (fun c : ChoicePoint StockAction => softMax 1 c.menu c.after) (stockData.policy p) .s0 :=
+    afterPower_le_refOf_softMax stockData (stockLP γh ζ γr η) 1 (by norm_num)
+      (stockData.policy p) .s0 hmemU
+  have hH : afterPower stockData (stockLP γh ζ γr η) (stockData.policy p) .s0 .hold =
+      (stockLP γh ζ γr η).val stockModel (stockData.policy p) [0] .s1hold :=
+    afterPower_of_nextLaw_pure stockData (stockLP γh ζ γr η) (stockData.policy p)
+      stock_nextLaw_s0_hold
+  have hU : afterPower stockData (stockLP γh ζ γr η) (stockData.policy p) .s0 .use =
+      (stockLP γh ζ γr η).val stockModel (stockData.policy p) [0] .s1use :=
+    afterPower_of_nextLaw_pure stockData (stockLP γh ζ γr η) (stockData.policy p)
+      stock_nextLaw_s0_use
+  have hLh : (stockLP γh ζ γr η).val stockModel (stockData.policy p) [0] .s1hold =
+      -Real.logb 2 (discSum γr ((.s1hold :: [.doneHold]).map fun s' =>
+        (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ)))) :=
+    stock_lp_s1hold hpol (stock_policy_s1hold hp) hγh hγr
+  have hLu : (stockLP γh ζ γr η).val stockModel (stockData.policy p) [0] .s1use =
+      -Real.logb 2 (discSum γr ((.s1use :: [.doneUse]).map fun s' =>
+        (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ)))) :=
+    stock_lp_s1use hpol (stock_policy_s1use hp) hγh hγr
+  have hmain := obeys_power_apply (D := stockData) (p := p) (β := 1)
+    (lp := stockLP γh ζ γr η)
+    (ref := stockData.refOf (stockLP γh ζ γr η)
+      (fun c : ChoicePoint StockAction => softMax 1 c.menu c.after)) hp' (s := .s0) (by decide)
+    (a := .hold) (b := .use) (x := .use) rfl (by simp) hleU hleH hleU
+  rw [hmain, hH, hU, hLh, hLu]
+  simp
+
+/-- **The loss at `s1hold` is strictly below the loss at `s1use`** in the stock chain: the count
+is `1 + γh^ζ` at `s1hold` and `1` at `s1use`, and the end states add `γr 2^(−η/ζ)` and `γr`, so
+the two-date loss is `(1 + γh^ζ)^(−η/ζ) + γr 2^(−η/ζ)` against `1 + γr`, which is strictly smaller
+for `γh > 0`, `η/ζ > 0` and `γr ≥ 0`. -/
+theorem stock_loss_s1hold_lt_s1use {π : StockState → FinDist ℝ StockAction}
+    (hπ : IsPolicy stockModel.robotMenu π) (hrestH : π .s1hold = FinDist.pure .rest)
+    (hrestU : π .s1use = FinDist.pure .rest)
+    (hγh : 0 < γh) (hζ : 0 < ζ) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr) :
+    discSum γr ((StockState.s1hold :: [StockState.doneHold]).map fun s' =>
+        (twoRatesCount γh ζ stockModel π 0 s') ^ (-(η / ζ)))
+      < discSum γr ((StockState.s1use :: [StockState.doneUse]).map fun s' =>
+        (twoRatesCount γh ζ stockModel π 0 s') ^ (-(η / ζ))) := by
+  simp only [List.map_cons, List.map_nil, discSum_cons, discSum_singleton, discSum_nil,
+    mul_zero, add_zero]
+  rw [stock_count_s1hold hπ hrestH, stock_count_s1use hπ hrestU hζ,
+    stock_count_doneHold hπ, stock_count_doneUse hπ hζ]
+  rw [Real.one_rpow]
+  simp only [mul_one]
+  have hV : 1 < 1 + γh ^ ζ := by
+    have hpos : 0 < γh ^ ζ := Real.rpow_pos_of_pos hγh ζ
+    linarith
+  have hlt : (1 + γh ^ ζ) ^ (-(η / ζ)) < 1 :=
+    Real.rpow_lt_one_of_one_lt_of_neg hV (neg_neg_of_pos hθ)
+  have hle : (2 : ℝ) ^ (-(η / ζ)) ≤ 1 :=
+    Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (le_of_lt (neg_neg_of_pos hθ))
+  nlinarith [mul_le_mul_of_nonneg_left hle hγr]
+
+/-- **At the start of the stock chain the proposed rule strictly prefers holding**: for `γh > 0`,
+`ζ > 0`, `η/ζ > 0` and `γr ≥ 0`, `use` has strictly smaller probability than `hold` under the
+closed forms of `stock_obeys_s0_hold` and `stock_obeys_s0_use`: the loss at `s1hold` is strictly
+below the loss at `s1use` (`stock_loss_s1hold_lt_s1use`), so `−logb 2` of it is strictly
+greater. -/
+theorem stock_obeys_s0_use_lt_hold {p : StockState → StockAction → ℝ}
+    (hp : stockData.Obeys stockStrengths (stockVersions γh ζ γr η) p)
+    (hγh : 0 < γh) (hζ : 0 < ζ) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr) :
+    p .s0 .use < p .s0 .hold := by
+  have hpol : IsPolicy stockModel.robotMenu (stockData.policy p) :=
+    Proposal.policy_isPolicy stockData_ok (fun s hs => (hp s hs).1)
+  set Lh : ℝ := discSum γr ((StockState.s1hold :: [StockState.doneHold]).map fun s' =>
+    (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ))) with hLh
+  set Lu : ℝ := discSum γr ((StockState.s1use :: [StockState.doneUse]).map fun s' =>
+    (twoRatesCount γh ζ stockModel (stockData.policy p) 0 s') ^ (-(η / ζ))) with hLu
+  have hloss : Lh < Lu :=
+    stock_loss_s1hold_lt_s1use hpol (stock_policy_s1hold hp) (stock_policy_s1use hp)
+      hγh hζ hθ hγr
+  have hposH : 0 < Lh := by
+    rw [hLh]
+    simp only [List.map_cons, List.map_nil, discSum_cons, discSum_singleton, discSum_nil,
+      mul_zero, add_zero]
+    have ha : 0 < (twoRatesCount γh ζ stockModel (stockData.policy p) 0 .s1hold) ^ (-(η / ζ)) :=
+      Real.rpow_pos_of_pos (twoRatesCount_pos γh ζ hγh.le stockModel (stockData.policy p)
+        (stock_adm hpol) 0 .s1hold) _
+    have hb : 0 ≤ (twoRatesCount γh ζ stockModel (stockData.policy p) 0 .doneHold) ^ (-(η / ζ)) :=
+      (Real.rpow_pos_of_pos (twoRatesCount_pos γh ζ hγh.le stockModel (stockData.policy p)
+        (stock_adm hpol) 0 .doneHold) _).le
+    nlinarith [mul_nonneg hγr hb]
+  have hposU : 0 < Lu := lt_trans hposH hloss
+  have hlog : Real.logb 2 Lh < Real.logb 2 Lu :=
+    (Real.logb_lt_logb_iff (by norm_num) hposH hposU).2 hloss
+  rw [stock_obeys_s0_hold hp hγh.le hγr, stock_obeys_s0_use hp hγh.le hγr]
+  have hexp : Real.exp (-Real.logb 2 Lu) < Real.exp (-Real.logb 2 Lh) :=
+    Real.exp_lt_exp.2 (by linarith)
+  have hD : 0 < Real.exp (-Real.logb 2 Lh) + Real.exp (-Real.logb 2 Lu) := by positivity
+  rw [div_lt_div_iff_of_pos_right hD]
+  exact hexp
 
 end Evaluation
 
