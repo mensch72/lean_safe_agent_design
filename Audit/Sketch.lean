@@ -519,6 +519,7 @@ import Trial.Power.OwnReference.StockOwnTotalCardinality
 import Trial.Power.OwnReference.StockOwnZeroStrengthLimit
 import Trial.Power.OwnReference.StockOwnZetaSelectionRegularity
 import Trial.Power.OwnReference.StockOwnZetaZeroBoundary
+import Trial.Power.OwnReference.StockOwnZetaGeneralProjection
 import Trial.Power.OwnReference.StockOwnZetaInfinity
 import Trial.Power.OwnReference.StockOwnZetaSlice
 import Trial.Power.OwnReference.SwitchAggregations

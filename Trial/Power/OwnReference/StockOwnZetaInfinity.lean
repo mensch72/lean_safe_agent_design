@@ -1,4 +1,5 @@
 import Trial.Power.OwnReference.StockOwnParameterEndpoints
+import Trial.Power.OwnReference.StockOwnSoftComparison
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
@@ -16,6 +17,7 @@ open scoped Topology
 
 open SafeAgents.StockChain.OwnFixedPoint
 open SafeAgents.StockChain.OwnFixedPoint.NoDiscount
+open SafeAgents.StockChain.OwnFixedPoint.SoftComparison
 
 variable {γh ζ γr η β x : ℝ}
 
@@ -109,5 +111,168 @@ theorem tendsto_stockStartCount_rpow_neg_eta_div_atTop_of_one_le
       atTop (𝓝 (γh ^ (-η))) := by
   simpa [stockZetaInfPower, max_eq_right hγh1] using
     tendsto_stockStartCount_rpow_neg_eta_div_atTop hγh η
+
+/-- The limiting hold-tail loss. -/
+noncomputable def stockZetaInfHoldTailLoss (γh γr η : ℝ) : ℝ :=
+  stockZetaInfPower γh η + γr
+
+/-- The limiting full hold loss, expanded as a polynomial in `γr`. -/
+noncomputable def stockZetaInfHoldLoss (γh γr η : ℝ) : ℝ :=
+  stockZetaInfPower γh η * (1 + γr) + γr ^ 2
+
+/-- The limiting full use loss. -/
+noncomputable def stockZetaInfUseLoss (γh γr η : ℝ) : ℝ :=
+  stockZetaInfPower γh η + γr + γr ^ 2
+
+/-- The limiting own loss at hold probability `x`. -/
+noncomputable def stockZetaInfOwnLoss (γh γr η x : ℝ) : ℝ :=
+  x * stockZetaInfHoldLoss γh γr η + (1 - x) * stockZetaInfUseLoss γh γr η
+
+/-- The limiting own reference. -/
+noncomputable def stockZetaInfOwnRef (γh γr η x : ℝ) : ℝ :=
+  -Real.logb 2 (stockZetaInfOwnLoss γh γr η x)
+
+/-- The limiting hold continuation power. -/
+noncomputable def stockZetaInfHoldAfter (γh γr η : ℝ) : ℝ :=
+  -Real.logb 2 (stockZetaInfHoldTailLoss γh γr η)
+
+/-- The limiting own-reference map in logistic-gap form. -/
+noncomputable def stockZetaInfNext (γh γr η β x : ℝ) : ℝ :=
+  stockLogistic (β * stockRefGap (stockZetaInfOwnRef γh γr η x)
+    (stockZetaInfHoldAfter γh γr η) (stockUseAfter γr))
+
+/-- The limiting scalar fixed-point equation. -/
+def stockZetaInfFixedPoint (γh γr η β x : ℝ) : Prop :=
+  x = stockZetaInfNext γh γr η β x
+
+/-- The limiting first negative power is strictly positive. -/
+theorem stockZetaInfPower_pos (γh η : ℝ) : 0 < stockZetaInfPower γh η := by
+  apply Real.rpow_pos_of_pos
+  exact zero_lt_one.trans_le (le_max_left _ _)
+
+/-- The limiting hold-tail loss is positive for nonnegative discounting. -/
+theorem stockZetaInfHoldTailLoss_pos (γh η : ℝ) (hγr : 0 ≤ γr) :
+    0 < stockZetaInfHoldTailLoss γh γr η := by
+  exact add_pos_of_pos_of_nonneg (stockZetaInfPower_pos γh η) hγr
+
+/-- The limiting full hold loss is positive for nonnegative discounting. -/
+theorem stockZetaInfHoldLoss_pos (γh η : ℝ) (hγr : 0 ≤ γr) :
+    0 < stockZetaInfHoldLoss γh γr η := by
+  unfold stockZetaInfHoldLoss
+  exact add_pos_of_pos_of_nonneg
+    (mul_pos (stockZetaInfPower_pos γh η) (by linarith)) (sq_nonneg γr)
+
+/-- The limiting full use loss is positive for nonnegative discounting. -/
+theorem stockZetaInfUseLoss_pos (γh η : ℝ) (hγr : 0 ≤ γr) :
+    0 < stockZetaInfUseLoss γh γr η := by
+  unfold stockZetaInfUseLoss
+  have hs := stockZetaInfPower_pos γh η
+  nlinarith [sq_nonneg γr]
+
+/-- The limiting own loss is positive on the closed unit interval. -/
+theorem stockZetaInfOwnLoss_pos (γh η : ℝ) (hγr : 0 ≤ γr)
+    {x : ℝ} (hx : x ∈ Set.Icc 0 1) : 0 < stockZetaInfOwnLoss γh γr η x := by
+  unfold stockZetaInfOwnLoss
+  rcases hx.1.eq_or_lt with hx0 | hxpos
+  · subst x
+    simpa using stockZetaInfUseLoss_pos γh η hγr
+  · exact add_pos_of_pos_of_nonneg
+      (mul_pos hxpos (stockZetaInfHoldLoss_pos γh η hγr))
+      (mul_nonneg (sub_nonneg.mpr hx.2) (stockZetaInfUseLoss_pos γh η hγr).le)
+
+/-- The hold-tail loss tends to `s + γr`. -/
+theorem tendsto_stockHoldTailLoss_atTop (hγh : 0 < γh) (η γr : ℝ) :
+    Tendsto (fun ζ : ℝ => stockHoldTailLoss γh ζ γr η) atTop
+      (𝓝 (stockZetaInfHoldTailLoss γh γr η)) := by
+  have hS := tendsto_stockStartCount_rpow_neg_eta_div_atTop hγh η
+  have hC := tendsto_two_rpow_neg_eta_div_atTop η
+  have h := hS.add (Filter.Tendsto.const_mul γr hC)
+  simpa only [stockHoldTailLoss, stockZetaInfHoldTailLoss, mul_one] using h
+
+/-- The full hold loss tends to `s * (1 + γr) + γr²`. -/
+theorem tendsto_stockHoldLoss_atTop (hγh : 0 < γh) (η γr : ℝ) :
+    Tendsto (fun ζ : ℝ => stockHoldLoss γh ζ γr η) atTop
+      (𝓝 (stockZetaInfHoldLoss γh γr η)) := by
+  have hS := tendsto_stockStartCount_rpow_neg_eta_div_atTop hγh η
+  have hC := tendsto_two_rpow_neg_eta_div_atTop η
+  have htail := hS.add (Filter.Tendsto.const_mul γr hC)
+  have h := hS.add (Filter.Tendsto.const_mul γr htail)
+  convert h using 1 <;> simp [stockHoldLoss, stockHoldTailLoss,
+    stockZetaInfHoldLoss, stockZetaInfHoldTailLoss] <;> ring
+
+/-- The full use loss tends to `s + γr + γr²`. -/
+theorem tendsto_stockUseLoss_atTop (hγh : 0 < γh) (η γr : ℝ) :
+    Tendsto (fun ζ : ℝ => stockUseLoss γh ζ γr η) atTop
+      (𝓝 (stockZetaInfUseLoss γh γr η)) := by
+  have hS := tendsto_stockStartCount_rpow_neg_eta_div_atTop hγh η
+  have h := hS.add (tendsto_const_nhds (x := γr * (1 + γr)))
+  convert h using 1 <;> simp [stockUseLoss, stockUseTailLoss,
+    stockZetaInfUseLoss] <;> ring
+
+/-- The mixed own loss tends to the corresponding convex combination. -/
+theorem tendsto_stockOwnLoss_atTop (hγh : 0 < γh) (η γr x : ℝ) :
+    Tendsto (fun ζ : ℝ => stockOwnLoss γh ζ γr η x) atTop
+      (𝓝 (stockZetaInfOwnLoss γh γr η x)) := by
+  have hH := tendsto_stockHoldLoss_atTop hγh η γr
+  have hU := tendsto_stockUseLoss_atTop hγh η γr
+  have h := (Filter.Tendsto.const_mul x hH).add
+    (Filter.Tendsto.const_mul (1 - x) hU)
+  simpa only [stockOwnLoss, stockZetaInfOwnLoss] using h
+
+/-- The hold continuation power converges to its explicit logarithmic limit. -/
+theorem tendsto_stockHoldAfter_atTop (hγh : 0 < γh) (hγr : 0 ≤ γr) (η : ℝ) :
+    Tendsto (fun ζ : ℝ => stockHoldAfter γh ζ γr η) atTop
+      (𝓝 (stockZetaInfHoldAfter γh γr η)) := by
+  have h := (tendsto_stockHoldTailLoss_atTop hγh η γr).logb (b := 2)
+    (stockZetaInfHoldTailLoss_pos γh η hγr).ne'
+  simpa only [stockHoldAfter, stockZetaInfHoldAfter] using h.neg
+
+/-- On the unit interval, the own reference converges to its explicit limit. -/
+theorem tendsto_stockOwnRef_atTop (hγh : 0 < γh) (hγr : 0 ≤ γr)
+    (η : ℝ) {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+    Tendsto (fun ζ : ℝ => stockOwnRef γh ζ γr η x) atTop
+      (𝓝 (stockZetaInfOwnRef γh γr η x)) := by
+  have h := (tendsto_stockOwnLoss_atTop hγh η γr x).logb (b := 2)
+    (stockZetaInfOwnLoss_pos γh η hγr hx).ne'
+  simpa only [stockOwnRef, stockZetaInfOwnRef] using h.neg
+
+/-- Continuity of the logistic probability, proved directly from its formula. -/
+theorem continuous_stockLogistic_aux : Continuous stockLogistic := by
+  unfold stockLogistic
+  exact continuous_const.div
+    (continuous_const.add (Real.continuous_exp.comp continuous_neg))
+    (fun x => by
+      change 1 + Real.exp (-x) ≠ 0
+      positivity)
+
+/-- Pointwise convergence of the own-reference map on the unit interval. -/
+theorem tendsto_stockOwnNext_atTop (hγh : 0 < γh) (hγr : 0 ≤ γr)
+    (η β : ℝ) {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+    Tendsto (fun ζ : ℝ => stockOwnNext γh ζ γr η β x) atTop
+      (𝓝 (stockZetaInfNext γh γr η β x)) := by
+  have href := tendsto_stockOwnRef_atTop hγh hγr η hx
+  have hhold := tendsto_stockHoldAfter_atTop hγh hγr η
+  have hgap : Tendsto
+      (fun ζ : ℝ => stockRefGap (stockOwnRef γh ζ γr η x)
+        (stockHoldAfter γh ζ γr η) (stockUseAfter γr)) atTop
+      (𝓝 (stockRefGap (stockZetaInfOwnRef γh γr η x)
+        (stockZetaInfHoldAfter γh γr η) (stockUseAfter γr))) := by
+    unfold stockRefGap
+    exact (tendsto_const_nhds.max (href.sub tendsto_const_nhds)).sub
+      (tendsto_const_nhds.max (href.sub hhold))
+  have harg := Filter.Tendsto.const_mul β hgap
+  have hlog : Tendsto
+      (fun ζ : ℝ => stockLogistic (β * stockRefGap (stockOwnRef γh ζ γr η x)
+        (stockHoldAfter γh ζ γr η) (stockUseAfter γr))) atTop
+      (𝓝 (stockZetaInfNext γh γr η β x)) := by
+    exact (continuous_stockLogistic_aux.tendsto _).comp harg
+  simpa only [stockOwnNext_eq_stockLogistic_gap] using hlog
+
+/-- The fixed-point residual converges to the limiting residual. -/
+theorem tendsto_stockOwnNext_sub_self_atTop (hγh : 0 < γh) (hγr : 0 ≤ γr)
+    (η β : ℝ) {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+    Tendsto (fun ζ : ℝ => stockOwnNext γh ζ γr η β x - x) atTop
+      (𝓝 (stockZetaInfNext γh γr η β x - x)) :=
+  (tendsto_stockOwnNext_atTop hγh hγr η β hx).sub tendsto_const_nhds
 
 end SafeAgents.StockChain.OwnFixedPoint.ZetaInfinity

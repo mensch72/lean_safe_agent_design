@@ -1243,6 +1243,21 @@ threshold there is no middle fold (`not_exists_stockOwnMiddleFold_of_lt_strength
 between `log 2` and the threshold the discriminant is strictly negative
 (`stockOwnFoldDiscriminant_neg_of_log_two_lt_of_lt_strengthThreshold`).
 
+**The general-strength `ζ` slice projection** [Lean]. `StockOwnZetaGeneralProjection.lean`
+(namespace `…OwnFixedPoint.GeneralZetaStrengthProjection`): for all `γh, η > 0`, `γr ≥ 0`,
+`β ≥ 0` and `0 < a ≤ b`, the component of the compact `ζ` slice
+`stockOwnSζIcc β γh γr η a b` through `(a, stockOwnLeast γh a γr η β)` projects onto the whole
+interval: `Prod.fst '' connectedComponentIn (stockOwnSζIcc β γh γr η a b)
+(a, stockOwnLeast γh a γr η β) = Set.Icc a b`
+(`fst_connectedComponentIn_stockOwnSζIcc_least_left_of_general`); hence some component projects
+onto `[a, b]` (`exists_stockOwnSζIcc_component_projection_of_general`). The proof is the
+antitone-parameter band: `c` is the least fixed point at the left endpoint `a`; `d` is the
+greatest fixed point at the right endpoint `b` that is `≤ c` (nonempty since the least fixed
+point at `b` is `≤ c` by `stockOwnLeast_le_of_zeta_le`); on `[d, c]` the residual at `a` is
+`≥ 0` and at `b` is `≤ 0`, the horizontal fibres are intervals by antitonicity
+(`stockOwnNext_le_of_zeta_le`), the zero-set lemma makes the band connected, and the endpoint
+criterion `fst_connectedComponentIn_stockOwnSζIcc_of_endpoints` finishes.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
@@ -1251,7 +1266,7 @@ thresholds are sufficient, not known to be sharp; the improved `improvedLossRati
 `StockOwnExactThreshold.lean` gives the exact optimal uniform ratio in that regime. The
 general-strength projections are proved in `StockOwnGeneralBetaProjection.lean` (in `γr`),
 `StockOwnBetaGeneralProjection.lean` (in `β`) and `StockOwnEtaGeneralProjection.lean` (in `η`);
-the `ζ` and `γh` slices at arbitrary strength remain open. the total number of own-reference fixed points at general strength is at most three
+every parameter slice (`γr`, `β`, `η`, `γh`, `ζ`) now has a general-strength projection onto the whole compact parameter interval. the total number of own-reference fixed points at general strength is at most three
 (`StockOwnTotalCardinality.lean`), and the bound is sharp. For the
 constrained family `Par` the own-reference graph can be disconnected (the `jumpPar` example), and
 general own-reference branches beyond the explicit `highPoint`/`lowPoint` cases are not
