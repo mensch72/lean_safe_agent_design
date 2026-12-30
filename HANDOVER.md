@@ -65,7 +65,10 @@ left from date 1 is `roundCandV_stock_tail`, and its share tends to `(1 − k)/(
 horizon grows `roundCandV_share_tendsto`; the two-round ban criterion `roundBanV2_best_iff` and
 the one-round case `roundCandV_best_one`). The ban regime has its dual certificate and crossing
 sequence in `Trial/Power/Axioms/TwoRatesBanned.lean` (`roundMarginal`,
-`roundOptimal_of_roundMarginal_le`, `roundBanD`, `exists_roundBanD_neg`). An independent audit of these
+`roundOptimal_of_roundMarginal_le`, `roundOptimal_of_initialBan_brackets`, `roundBanD`,
+`exists_roundBanD_crossing`), and the candidate plan with an initial ban in
+`Trial/Power/Axioms/TwoRatesBanPlan.lean` (`roundBanCandV`, `roundBanCandV_plan`,
+`roundBanCandV_totalUse`, `roundBan_step_iff`). An independent audit of these
 statements and of the Axiom B failure lemmas found no mismatch in the formal statements (examples
 in `.ultramath/` only; edge cases checked: `t + 1 < K` in `roundTotalUse_shiftUse`, `ω_r = 0`,
 `K = 0`, non-vacuity on small plans); two docstring wordings were corrected. No axiom is stated on

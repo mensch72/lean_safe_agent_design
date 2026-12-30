@@ -10,12 +10,14 @@ initial ban:
   factor `θ`; its increments are the exchange brackets (`roundBracket_eq_roundMarginal_sub`).
 * `roundWeightedUse_eq_weightedCounts`: summation by parts, relating the weighted uses to the
   weighted counts.
-* `roundOptimal_of_roundMarginal_le`: if all cumulative marginal values are at most `lam`, with
-  equality at every date where `V` uses stock, and `V` uses the whole budget, then `V` is optimal.
-* `roundBanB`: the base `g a^θ`; `roundBanD`: a multiple of the exchange-bracket increment after a
-  banned prefix, with `roundBanD s + 1 = b * roundBanD s − (1 − a)` and
-  `roundBanD 0 = a + g a^(θ+1) − 1`; `exists_roundBanD_neg`: in the ban regime it becomes
-  negative.
+* `roundOptimal_of_roundMarginal_le`, `roundOptimal_of_initialBan_brackets`: if all cumulative
+  marginal values are at most `lam`, with equality at every date where `V` uses stock, and `V`
+  uses the whole budget, then `V` is optimal; in particular a plan with an initial zero-use
+  prefix, nonnegative brackets on the prefix and zero brackets on its active tail is best.
+* `roundBanB`: the base `g a^θ`; `roundBanD`: a multiple of the exchange-bracket increment after
+  a banned prefix, with `roundBanD s + 1 = b * roundBanD s − (1 − a)` and
+  `roundBanD 0 = a + g a^(θ+1) − 1`; `exists_roundBanD_crossing`: in the ban regime there is a
+  first negative crossing index.
 -/
 
 namespace SafeAgents
@@ -232,6 +234,196 @@ theorem exists_roundBanD_neg {a g θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
     linarith
   have hneg : roundBanD a g θ s < 0 := by linarith
   exact (not_lt_of_ge (h s)) hneg
+
+/-- The crossing sequence has an explicit fixed-point form. -/
+theorem roundBanD_add_const {a g θ : ℝ} (hb1 : roundBanB a g θ < 1) (s : ℕ) :
+    roundBanD a g θ s + (1 - a) / (1 - roundBanB a g θ) =
+      (roundBanB a g θ) ^ s *
+        (roundBanD a g θ 0 + (1 - a) / (1 - roundBanB a g θ)) := by
+  have hbne : 1 - roundBanB a g θ ≠ 0 := ne_of_gt (sub_pos.mpr hb1)
+  induction s with
+  | zero => simp
+  | succ s ih =>
+      rw [roundBanD_succ]
+      calc
+        roundBanB a g θ * roundBanD a g θ s - (1 - a) +
+            (1 - a) / (1 - roundBanB a g θ) =
+            roundBanB a g θ * (roundBanD a g θ s +
+              (1 - a) / (1 - roundBanB a g θ)) := by
+                field_simp [hbne]
+                ring
+        _ = roundBanB a g θ * ((roundBanB a g θ) ^ s *
+              (roundBanD a g θ 0 + (1 - a) / (1 - roundBanB a g θ))) := by rw [ih]
+        _ = (roundBanB a g θ) ^ (s + 1) *
+              (roundBanD a g θ 0 + (1 - a) / (1 - roundBanB a g θ)) := by
+                rw [pow_succ]
+                ring
+
+theorem roundBanD_succ_lt_of_nonneg {a g θ : ℝ} {s : ℕ}
+    (ha1 : a < 1) (hb1 : roundBanB a g θ < 1)
+    (hs : 0 ≤ roundBanD a g θ s) :
+    roundBanD a g θ (s + 1) < roundBanD a g θ s := by
+  rw [roundBanD_succ]
+  have hmul := mul_le_mul_of_nonneg_right (le_of_lt hb1) hs
+  have ha : 0 < 1 - a := sub_pos.mpr ha1
+  nlinarith
+
+theorem roundBanD_succ_neg_of_neg {a g θ : ℝ} {s : ℕ}
+    (ha1 : a < 1) (hb0 : 0 < roundBanB a g θ)
+    (hs : roundBanD a g θ s < 0) : roundBanD a g θ (s + 1) < 0 := by
+  rw [roundBanD_succ]
+  have hmul : roundBanB a g θ * roundBanD a g θ s < 0 := mul_neg_of_pos_of_neg hb0 hs
+  have ha : 0 < 1 - a := sub_pos.mpr ha1
+  linarith
+
+/-- The first negative crossing index, with all earlier terms nonnegative. -/
+theorem exists_roundBanD_crossing {a g θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hg0 : 0 < g) (hg1 : g < 1) (hθ : 0 < θ) :
+    ∃ s, roundBanD a g θ s < 0 ∧ ∀ j < s, 0 ≤ roundBanD a g θ j := by
+  have hex : ∃ s, roundBanD a g θ s < 0 :=
+    exists_roundBanD_neg ha0 ha1 hg0 hg1 hθ
+  let s := Nat.find hex
+  refine ⟨s, Nat.find_spec hex, ?_⟩
+  intro j hj
+  exact le_of_not_gt (Nat.find_min hex hj)
+
+/-- Nonnegative exchange brackets make the cumulative marginal values monotone. -/
+theorem roundMarginal_le_of_bracket_nonneg {a g θ : ℝ} {V : ℕ → ℝ} {s t : ℕ}
+    (hts : t ≤ s) (h : ∀ j, t ≤ j → j < s → 0 ≤ roundBracket a g θ j V) :
+    roundMarginal a g θ V t ≤ roundMarginal a g θ V s := by
+  induction s, hts using Nat.le_induction with
+  | base => exact le_rfl
+  | succ s hts ih =>
+      have hstep : roundMarginal a g θ V s ≤ roundMarginal a g θ V (s + 1) := by
+        have hj := h s (by omega) (by omega)
+        rw [roundBracket_eq_roundMarginal_sub] at hj
+        exact sub_nonneg.mp hj
+      exact (ih fun j hj1 hj2 => h j hj1 (by omega)).trans hstep
+
+/-- A plan with an initial zero-use prefix, nonnegative brackets on that prefix,
+and zero brackets on its active tail satisfies the dual certificate. -/
+theorem roundOptimal_of_initialBan_brackets {K : ℕ} {a R g θ : ℝ} {V : ℕ → ℝ}
+    (hV : RoundPlan K a R V) (ha0 : 0 < a) (hg0 : 0 < g) (hθ : 0 < θ)
+    (hfull : roundTotalUse a K V = R) {s : ℕ} (hsK : s < K)
+    (husezero : ∀ t < s, roundUse a V t = 0)
+    (hprefix : ∀ t < s, 0 ≤ roundBracket a g θ t V)
+    (htail : ∀ t, s ≤ t → t + 1 < K → roundBracket a g θ t V = 0) :
+    ∀ W : ℕ → ℝ, RoundPlan K a R W → roundLoss g θ K V ≤ roundLoss g θ K W := by
+  let lam := roundMarginal a g θ V s
+  have hlam : 0 ≤ lam := by
+    unfold lam roundMarginal
+    apply Finset.sum_nonneg
+    intro t ht
+    have hts : t < s + 1 := Finset.mem_range.mp ht
+    have htK : t < K := by omega
+    exact mul_nonneg
+      (mul_nonneg (pow_nonneg hg0.le t) (pow_nonneg ha0.le (s - t)))
+      (Real.rpow_pos_of_pos (hV.2.1 t htK) _).le
+  have htail_eq : ∀ t, s ≤ t → t < K → roundMarginal a g θ V t = lam := by
+    intro t hst htK
+    induction t, hst using Nat.le_induction with
+    | base => rfl
+    | succ t hst ih =>
+        have hb := htail t (by omega) (by omega)
+        rw [roundBracket_eq_roundMarginal_sub] at hb
+        have hi := ih (by omega)
+        dsimp [lam]
+        linarith
+  apply roundOptimal_of_roundMarginal_le hV hθ hg0 hlam hfull
+  · intro t htK
+    by_cases hts : s ≤ t
+    · rw [htail_eq t hts htK]
+    · have hts' : t ≤ s := by omega
+      have hle := roundMarginal_le_of_bracket_nonneg (a := a) (g := g) (θ := θ)
+        (V := V) hts' (fun j hj1 hj2 => hprefix j (by omega))
+      exact hle.trans_eq (htail_eq s le_rfl hsK)
+  · intro t htK huse
+    by_cases hts : s ≤ t
+    · exact htail_eq t hts htK
+    · have : t < s := by omega
+      rw [husezero t this] at huse
+      exact (lt_irrefl 0 huse).elim
+
+/-! ### Explicit banned-prefix quantities -/
+
+/-- `e = a*b = g*a^(θ+1)`, used in the first active ratio. -/
+noncomputable def roundBanE (a g θ : ℝ) : ℝ := a * roundBanB a g θ
+
+/-- The banned-prefix sum `H_s = a^s * ∑_{j=0}^s b^j`. -/
+noncomputable def roundBanH (a g θ : ℝ) (s : ℕ) : ℝ :=
+  a ^ s * geomSum (roundBanB a g θ) (s + 1)
+
+/-- The ratio `V_(s+1)/V_s` at the first active date. -/
+noncomputable def roundBanC (a g θ : ℝ) (s : ℕ) : ℝ :=
+  (g * (roundBanE a g θ) ^ s / ((1 - a) * roundBanH a g θ s)) ^ (1 / (θ + 1))
+
+theorem roundBanE_eq {a g θ : ℝ} (ha0 : 0 < a) :
+    roundBanE a g θ = g * a ^ (θ + 1) := by
+  unfold roundBanE roundBanB
+  rw [Real.rpow_add ha0, Real.rpow_one]
+  ring
+
+theorem roundBanE_pos {a g θ : ℝ} (ha0 : 0 < a) (hg0 : 0 < g) :
+    0 < roundBanE a g θ :=
+  mul_pos ha0 (roundBanB_pos ha0 hg0)
+
+theorem roundBanH_pos {a g θ : ℝ} (ha0 : 0 < a) (hg0 : 0 < g) (s : ℕ) :
+    0 < roundBanH a g θ s := by
+  have hb0 := roundBanB_pos (a := a) (g := g) (θ := θ) ha0 hg0
+  have hsum : 0 < geomSum (roundBanB a g θ) (s + 1) := by
+    rw [geomSum_succ]
+    have hpow : 0 < (roundBanB a g θ) ^ s := pow_pos hb0 s
+    have hnonneg := geomSum_nonneg hb0.le s
+    linarith
+  exact mul_pos (pow_pos ha0 s) hsum
+
+theorem roundBanC_pos {a g θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hg0 : 0 < g) (s : ℕ) : 0 < roundBanC a g θ s := by
+  apply Real.rpow_pos_of_pos
+  apply div_pos
+  · exact mul_pos hg0 (pow_pos (roundBanE_pos ha0 hg0) s)
+  · exact mul_pos (sub_pos.mpr ha1) (roundBanH_pos ha0 hg0 s)
+
+theorem roundBanC_pow {a g θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hg0 : 0 < g) (hθ : 0 < θ) (s : ℕ) :
+    roundBanC a g θ s ^ (θ + 1) =
+      g * (roundBanE a g θ) ^ s / ((1 - a) * roundBanH a g θ s) := by
+  have hbase : 0 < g * (roundBanE a g θ) ^ s / ((1 - a) * roundBanH a g θ s) := by
+    apply div_pos
+    · exact mul_pos hg0 (pow_pos (roundBanE_pos ha0 hg0) s)
+    · exact mul_pos (sub_pos.mpr ha1) (roundBanH_pos ha0 hg0 s)
+  unfold roundBanC
+  rw [← Real.rpow_mul hbase.le]
+  have h : 1 / (θ + 1) * (θ + 1) = 1 := by field_simp
+  rw [h, Real.rpow_one]
+
+theorem roundBanC_inv_pow {a g θ : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
+    (hg0 : 0 < g) (hθ : 0 < θ) (s : ℕ) :
+    roundBanC a g θ s ^ (-(θ + 1)) =
+      ((1 - a) * roundBanH a g θ s) / (g * (roundBanE a g θ) ^ s) := by
+  have hbase : 0 < g * (roundBanE a g θ) ^ s / ((1 - a) * roundBanH a g θ s) := by
+    apply div_pos
+    · exact mul_pos hg0 (pow_pos (roundBanE_pos ha0 hg0) s)
+    · exact mul_pos (sub_pos.mpr ha1) (roundBanH_pos ha0 hg0 s)
+  unfold roundBanC
+  rw [← Real.rpow_mul hbase.le]
+  have h : 1 / (θ + 1) * (-(θ + 1)) = -1 := by field_simp
+  rw [h, Real.rpow_neg_one, inv_div]
+
+/-- The increment of `H` is a positive multiple of the crossing sequence. -/
+theorem roundBanH_succ_sub {a g θ : ℝ} (ha0 : 0 < a) (s : ℕ) :
+    roundBanH a g θ (s + 1) - roundBanH a g θ s =
+      a ^ s * roundBanD a g θ s := by
+  have hA : a ^ (θ + 1) * g = a * roundBanB a g θ := by
+    calc
+      a ^ (θ + 1) * g = g * a ^ (θ + 1) := by ring
+      _ = roundBanE a g θ := (roundBanE_eq ha0).symm
+      _ = a * roundBanB a g θ := rfl
+  unfold roundBanH roundBanD
+  rw [geomSum_succ (roundBanB a g θ) (s + 1)]
+  simp only [pow_succ]
+  rw [hA]
+  ring
 
 end TwoRates
 end SafeAgents

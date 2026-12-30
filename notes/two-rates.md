@@ -368,8 +368,13 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/`.
    `1 ≤ a + g a^(θ+1)` (`roundBanV2_best_iff`); in one round `roundCandV_best_one`. The best
    plan in the ban regime for general `K` is not yet in Lean; what is in Lean is the dual
    certificate for its search (`TwoRatesBanned.lean`: `roundMarginal`,
-   `roundOptimal_of_roundMarginal_le`) and the crossing sequence `roundBanD` that determines the
-   initial ban (`roundBanD_succ`, `exists_roundBanD_neg`).
+   `roundOptimal_of_roundMarginal_le`, `roundOptimal_of_initialBan_brackets`) and the crossing
+   sequence `roundBanD` that determines the initial ban (`roundBanD_succ`,
+   `exists_roundBanD_crossing`). In `TwoRatesBanPlan.lean` the candidate `roundBanCandV` (an
+   initial ban of `s` dates, then the geometric tail) is a plan using the whole stock
+   (`roundBanCandV_plan`, `roundBanCandV_totalUse`) whenever `a * roundBanRho a g θ s ≤ 1`, which
+   is the peak condition `roundBanH a b (s + 1) ≤ roundBanH a b s` (`roundBan_step_iff`); the
+   bracket check and optimality of this candidate are the next step.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). In `TwoRatesChoiceWait.lean` the wait with `m` choices at every stay
