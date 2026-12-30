@@ -1326,7 +1326,13 @@ strictly increasing function of the measure, and the fifth one also with the uni
 * A goal in `RevealingGoals/` is a set of courses, and its capability is discounted up to the
   moment at which the goal is certain. The published note counts paths of waypoints in several
   rounds, and discounts up to the last waypoint. Section 11 has the goals of the paper as the
-  outcomes of one prospect. No theorem compares the two counts on one play.
+  outcomes of one prospect. On the deterministic three-state chain `0 → 1 → 2`
+  (`Trial/GoalFree/RevealChain.lean`) the two counts agree: the path count `n2Count γ ζ` is
+  `1 + γ^ζ + (γ^2)^ζ` (`chain_n2Count`), the three singleton goals have capabilities
+  `1`, `γ`, `γ^2` on both sides (`chainGame_capability`, `chain_paperC`), and `n2Count γ ζ` is
+  the sum of the `ζ`-th powers of the capabilities (`chain_n2Count_eq_capabilitySum`); the two
+  individual powers agree (`chain_indPower_eq_paperIP`). A comparison on general plays is open, as
+  is a comparison with `HumanModel.trajCount`.
 * Any number of outcomes (Section 15): the axioms on groups and on long-term power there, where the
   power of a person may be `∞`; the axioms for several rounds with infinitely many waypoints (the
   metric itself, as a limit on ever finer grids, is in `notes/weighted-metric.md`, Section 7.5);
