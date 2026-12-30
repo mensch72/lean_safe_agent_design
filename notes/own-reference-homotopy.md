@@ -816,6 +816,23 @@ and both are continuous at a uniqueness parameter (`continuousAt_stockOwnLeast_g
 `(p₀, x₀)`, continuous coefficients and `∂_x F(p₀, x₀) ≠ 0`, a locally unique branch `ψ` through
 `(p₀, x₀)` is differentiable with `ψ'(p₀) = −F_p/F_x`).
 
+
+
+**Local fold calculus** [Lean]. `StockOwnFoldCalculus.lean` (namespace `…OwnFixedPoint.FoldCalculus`):
+the scalar continuation theorem is upgraded to a differentiable local branch
+(`exists_local_differentiable_branch_of_hasDerivAt`), and the stock own-reference equation gets a
+local branch in the strength `β` at a non-degenerate fixed point
+(`exists_local_stockOwnFixedPoint_branch_beta_of_hasDerivAt`); the derivative of `stockOwnPhi` in
+`x` is `stockLogOddsDeriv` (`1/(1 − x) + 1/x`) in the three strict clipping regimes
+(`hasDerivAt_stockOwnPhi_x_of_ref_lt_use'`, `…_of_between'`, `…_of_hold_lt_ref'`), with
+`stockOwnMiddlePhiDeriv` in the middle regime and continuity of the derivative coefficients
+(`continuousAt_stockOwnDelta_pair`, `continuousAt_stockLogOddsDeriv_pair`,
+`continuousAt_stockOwnMiddlePhiDeriv_pair`) and of the regime neighbourhoods
+(`eventually_stockOwnRef_lt_use`, `eventually_stockHold_lt_stockOwnRef`,
+`eventually_stockOwnRef_between`); at the saddle-node high root `stockOwnPhi` has derivative
+`stockLogOddsDeriv` and the double-root derivative vanishes at `β₀`
+(`hasDerivAt_stockOwnPhi_saddle_high_root`, `saddle_double_root_phi_and_deriv_zero`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. For arbitrary strength `β` the `γr` slice is compact and its

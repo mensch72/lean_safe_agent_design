@@ -459,6 +459,7 @@ import Trial.Power.OwnReference.StockOwnEtaSlice
 import Trial.Power.OwnReference.StockOwnEtaZetaGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnEtaZetaSmallStrength
 import Trial.Power.OwnReference.StockOwnFilledGraph
+import Trial.Power.OwnReference.StockOwnFoldCalculus
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength

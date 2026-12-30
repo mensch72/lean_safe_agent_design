@@ -21,7 +21,8 @@ its own note, `notes/own-reference-homotopy.md`; its Lean files are in `Trial/Po
 `Round*` candidates, `FunctionalRules`, `SoftmaxHomotopy` and the abstract selection and
 completed-graph tools), while the two-rates files stay in `Trial/Power/Axioms/`.** The newest additions there are the scaling reduction (`StockOwnScaling.lean`),
 the γr branch continuity (`StockOwnGammaRBranchContinuity.lean`), the sharper γr threshold
-(`StockOwnSharpThreshold.lean`) and the scalar local-branch lemma (`StockOwnLocalFoldCalculus.lean`). **Lean
+(`StockOwnSharpThreshold.lean`), the scalar local-branch lemma (`StockOwnLocalFoldCalculus.lean`)
+and the differentiable local branch and fold calculus (`StockOwnFoldCalculus.lean`). **Lean
 begun in `Trial/Power/Axioms/TwoRates.lean`: the sums of a mere wait (`geomSum`, `waitWeight`),
 their closed forms, the loss-sum bounds behind Axioms A and B, the bounded/unbounded
 dichotomy (`promiseSum_bounded_iff`, `waitB_iff`), the equality case at `a = g`
