@@ -20,8 +20,10 @@ import Mathlib.Analysis.Convex.Integral
 * **`twoPoint`**, **`disc_twoPoint`**, **`disc_twoPoint_half`**: the stay that is short with
   probability `p` and long otherwise, with discount `p e^(−ω ε) + (1 − p) e^(−ω T)`; for
   `p = 1/2` and `ε = 0` it is `(1 + e^(−ω T))/2`.
-* **`exists_twoPoint_not_lt`**: if `ζ < 1`, a long enough two-point stay has
+* **`exists_twoPoint_not_lt`**, **`twoPoint_pos`**: if `ζ < 1`, a long enough two-point stay has
   `(disc ω_H d)^ζ ≥ disc ω_r d`, so Axiom A fails for stays of all laws.
+* **`disc_rpow_lt_disc_all_iff`**: for `ζ > 0` and positive rates, `(disc ω_H d)^ζ < disc ω_r d`
+  for every stay that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`.
 -/
 
 namespace SafeAgents
@@ -184,7 +186,7 @@ theorem disc_twoPoint_half (ω T : ℝ) (hω : 0 ≤ ω) (hT : 0 ≤ T) :
 `T` with probability `1/2`). -/
 theorem exists_twoPoint_not_lt {ζ ωH ωr : ℝ} (hζ0 : 0 < ζ) (hζ1 : ζ < 1) (hωH : 0 ≤ ωH)
     (hωr : 0 < ωr) :
-    ∃ T : ℝ, ∃ hT : 0 ≤ T,
+    ∃ T : ℝ, ∃ hT : 0 ≤ T, 0 < T ∧
       ¬ RandTime.disc ωH (twoPoint (1 / 2) 0 T le_rfl hT (by norm_num)) ^ ζ <
         RandTime.disc ωr (twoPoint (1 / 2) 0 T le_rfl hT (by norm_num)) := by
   set δ : ℝ := (1 / 2 : ℝ) ^ ζ - 1 / 2 with hδdef
@@ -202,7 +204,14 @@ theorem exists_twoPoint_not_lt {ζ ωH ωr : ℝ} (hζ0 : 0 < ζ) (hζ1 : ζ < 1
     apply Real.log_nonneg
     rw [le_div_iff₀ hδpos]
     linarith
-  refine ⟨T, hT, ?_⟩
+  have hTpos : 0 < T := by
+    rw [hTdef]
+    apply div_pos _ hωr
+    apply Real.log_pos
+    rw [lt_div_iff₀ hδpos]
+    have h1 : (1 / 2 : ℝ) ^ ζ < 1 := Real.rpow_lt_one (by norm_num) (by norm_num) hζ0
+    linarith
+  refine ⟨T, hT, hTpos, ?_⟩
   have hexp : expFactor ωr T = δ := by
     rw [expFactor, hTdef]
     have harg : -(ωr * (Real.log (1 / δ) / ωr)) = -Real.log (1 / δ) := by
@@ -219,6 +228,55 @@ theorem exists_twoPoint_not_lt {ζ ωH ωr : ℝ} (hζ0 : 0 < ζ) (hζ1 : ζ < 1
   rw [hδ'] at hge
   intro hlt
   linarith
+
+
+/-- **A two-point stay with `0 < p < 1` and `0 < T` is not sure zero.** -/
+theorem twoPoint_pos {p : ℝ≥0∞} {ε T : ℝ} (hε : 0 ≤ ε) (hT : 0 ≤ T) (hp : p ≤ 1)
+    (hp1 : p < 1) (hTpos : 0 < T) :
+    0 < twoPoint p ε T hε hT hp := by
+  rw [lt_iff_le_not_ge]
+  refine ⟨RandTime.zero_le _, fun hle => ?_⟩
+  have h0 : ((0 : RandTime).law) (Set.Ici (T / 2)) = 0 := by
+    rw [RandTime.law_zero, Measure.dirac_apply' _ measurableSet_Ici]
+    have hpos : (0 : ℝ) < T / 2 := by linarith
+    simp [hpos.not_ge]
+  have hle' := hle (T / 2)
+  rw [h0] at hle'
+  have hge : 1 - p ≤ (twoPoint p ε T hε hT hp).law (Set.Ici (T / 2)) := by
+    show 1 - p ≤ (p • Measure.dirac ε + (1 - p) • Measure.dirac T) (Set.Ici (T / 2))
+    rw [add_apply, smul_apply, smul_apply]
+    have hTm : T ∈ Set.Ici (T / 2) := by simp; linarith
+    rw [Measure.dirac_apply_of_mem hTm]
+    simp only [smul_eq_mul, mul_one]
+    calc 1 - p = 0 + (1 - p) := by rw [zero_add]
+      _ ≤ p * Measure.dirac ε (Set.Ici (T / 2)) + (1 - p) := by
+            gcongr
+            exact zero_le
+  have hpos : 0 < 1 - p := tsub_pos_iff_lt.2 hp1
+  exact not_lt_of_ge hle' (lt_of_lt_of_le hpos hge)
+
+/-- **Axiom A for waits of all laws, the factor condition**: for `ζ > 0` and positive rates,
+`(disc ω_H d)^ζ < disc ω_r d` for every stay that is not sure zero exactly if `ζ ≥ 1` and
+`ω_r < ζ ω_H`. -/
+theorem disc_rpow_lt_disc_all_iff {ζ ωH ωr : ℝ} (hζ0 : 0 < ζ) (hωH : 0 < ωH) (hωr : 0 < ωr) :
+    (∀ d : RandTime, 0 < d → RandTime.disc ωH d ^ ζ < RandTime.disc ωr d) ↔
+      1 ≤ ζ ∧ ωr < ζ * ωH := by
+  constructor
+  · intro h
+    constructor
+    · by_contra hζ1
+      have hlt : ζ < 1 := lt_of_not_ge hζ1
+      obtain ⟨T, hT, hTpos, hnot⟩ := exists_twoPoint_not_lt hζ0 hlt hωH.le hωr
+      have hp : (1 / 2 : ℝ≥0∞) ≤ 1 := by norm_num
+      have hpos := twoPoint_pos (p := (1 / 2 : ℝ≥0∞)) (ε := 0) (T := T) le_rfl hT hp
+        (by norm_num) hTpos
+      exact hnot (h _ hpos)
+    · by_contra hle
+      have hrate : ζ * ωH ≤ ωr := le_of_not_gt hle
+      have hnot := not_disc_rpow_lt_disc_sure hrate (t := 1) one_pos
+      exact hnot (h _ (RandTime.sure_pos one_pos))
+  · rintro ⟨hζ1, hrate⟩ d hd
+    exact disc_rpow_lt_disc hζ1 hωH.le hωr.le hrate hd
 
 end TwoRates
 

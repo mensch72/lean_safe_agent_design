@@ -7,7 +7,8 @@
 the later loss is above the bound, pays from some `K₀` on if `g ≤ a < 1`). The axioms are not
 yet stated on a model; waits of all laws are begun in `Trial/Power/Axioms/TwoRatesLaws.lean`
 (Jensen's inequality `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`; `a < g` for every law if
-`ω_r < ζ ω_H`; and a sure or two-point stay with `a ≥ g` if `ζ ω_H ≤ ω_r` or `ζ < 1`).
+`ω_r < ζ ω_H`; and a sure or two-point stay with `a ≥ g` if `ζ ω_H ≤ ω_r` or `ζ < 1`; so the
+factor condition for stays of all laws holds exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`).
 **[by hand]** marks what is derived here, **[computed]** the numbers of `tools/rates/two_rates.py`.
 The axioms are versions side by side; none is chosen (rulings 46 and 119).*
 

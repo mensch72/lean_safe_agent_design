@@ -30,7 +30,8 @@ during the wait (`choices_course_A_iff`); and the mere wait in the metric of the
 `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`; `disc_lt_disc`: the discount falls strictly with
 the rate on a stay that is not sure zero; `disc_rpow_lt_disc`: `a < g` for every law if
 `ω_r < ζ ω_H`; `not_disc_rpow_lt_disc_sure` and `exists_twoPoint_not_lt`: A fails for a law if
-`ζ ω_H ≤ ω_r` or `ζ < 1`). No axiom is stated on a model yet.** The session that wrote
+`ζ ω_H ≤ ω_r` or `ζ < 1`; `disc_rpow_lt_disc_all_iff`: the factor condition `a < g` for all
+non-zero laws holds exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`). No axiom is stated on a model yet.** The session that wrote
 this begins nothing new before its week resets (1 January, 10:00 UTC). Two sessions work on `main`
 at the moment, so fetch and merge before each batch.
 
