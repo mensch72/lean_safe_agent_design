@@ -71,9 +71,15 @@ at the moment, so fetch and merge before each batch.
   independent bits; (4) the account as a rule. Then a passage in the paper draft, beside the table
   of the free numbers.
 
-## Resume here (29 December 2026, 09:05 UTC)
+## Resume here (30 December 2026, 10:25 UTC)
 
-- **State.** `main` is at merge batch 156 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 156 of wave 12 plus the commit after it (GATE-OK, standard
+  axioms only), which closes the open point of `notes/population-axioms.md` §8 for a critical level
+  with `η ≠ ξ` (`Trial/Power/BirthsSignedBound.lean`, `Trial/Rules/HierBirthsSigned.lean`), proves
+  (T7d) for all three forms of Proposition 5 and (T7a) for the second and third
+  (`SafeAgents/Power/Axioms/TForms.lean`, `Trial/Power/Axioms/TFormsAxiomT7a.lean`), and commits the
+  three wording fixes in `notes/readings.md` and the independent review notes of 24, 27 and 29
+  December. The Stages 3
   to 5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have two rounds each; of Stage 4 task
@@ -83,24 +89,23 @@ at the moment, so fetch and merge before each batch.
   123, 26 December): the main session checks them against their sources. `MAP.md` says which module
   holds what and which definitions a main theorem rests on; `notes/readings.md` says what these
   definitions mean and what else could be meant.
-- **Running**: nothing. The week reached 95 % on 29 December, 00:15 UTC. After that only the user's
-  review points of 29 December were fixed (batch 156), and nothing else is begun before the week
-  resets. Everything is committed and pushed; the paper draft (178 pages) is at batch 156, the
-  generated files (browser, MAP) are at batch 156, the short documents at batch 153
-  (`drafts/assist-rule/`) and 148 (`drafts/power-variant/`).
+- **Running**: nothing. The week reached 95 % on 29 December, 00:15 UTC; the work after batch 156
+  was done on 30 December, and everything is committed and pushed. The paper draft (178 pages) is
+  at batch 156, the generated files (browser, MAP) are at batch 156, the short documents at batch
+  153 (`drafts/assist-rule/`) and 148 (`drafts/power-variant/`).
 - **Next, in this order.** (1) Open points of the notes: `notes/weighted-metric.md` Section 8,
-  `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10, `notes/population-axioms.md`
-  Section 8; the rule in units of the present lack on endless plays, on a continuum and with rough
-  models; further marks "by hand" in Lean headers and in the notes on power
-  (`notes/power-axiomatics.md`, `notes/phase-b-*.md`); perhaps the bound of batch 124 without its
-  second part `2 ω_H ℓ'/ln 2`, which does not fall with the rate. (2) Ideas not begun: a robot that
-  learns (`harm_unknown` with `δ = 0`); an account in the states of any hierarchy; default plans on
-  a continuum; the failure of `ex:pile` in the paper for robots that take turns; thresholds over
-  time. When this list is done, the session looks for the next useful work itself (ruling 124).
-  After each two or three batches the generated files. The private reference page for the user
-  ("What the definitions say", state of batch 88) belongs to another account and cannot be reached
-  from here; it needs no change, because no definition behind a main theorem has changed since
-  (compared on 27 December).
+  `notes/goal-free.md` Section 18, `notes/proposed-rule.md` Section 10,
+  `notes/population-axioms.md` Section 8 (only thresholds over time is left there); the rule in
+  units of the present lack on endless plays, on a continuum and with rough models; further marks
+  "by hand" in Lean headers and in the notes on power (`notes/power-axiomatics.md`,
+  `notes/phase-b-*.md`); perhaps the bound of batch 124 without its second part `2 ω_H ℓ'/ln 2`,
+  which does not fall with the rate. (2) Ideas not begun: a robot that learns (`harm_unknown` with
+  `δ = 0`); an account in the states of any hierarchy; default plans on a continuum; the failure of
+  `ex:pile` in the paper for robots that take turns; thresholds over time. When this list is done,
+  the session looks for the next useful work itself (ruling 124). After each two or three batches
+  the generated files. The private reference page for the user ("What the definitions say", state
+  of batch 88) belongs to another account and cannot be reached from here; it needs no change,
+  because no definition behind a main theorem has changed since (compared on 27 December).
 - **Questions to the user**: only decisions that lock the project in (ruling 123: "only ask me
   decisions that cause lock ins. remember, we don't settle on any candidates, just characterize them
   and might recommend some in papers"). Axioms, metrics, rules and readings are versions side by
@@ -1292,6 +1297,19 @@ at the moment, so fetch and merge before each batch.
     again (`check_numbers.py`); all claims are used, and all main theorems are named; `check.py` and
     `check_names.py` are stricter and give an exit code. New claims X272, X273, K4; the next free
     numbers are X274 and K5.
+- **Work after batch 156 (30 December, GATE-OK at 10:10 UTC): the critical level for `η ≠ ξ`, and
+  the forms of Proposition 5 under (T7d) and (T7a).** `Trial/Power/BirthsSignedBound.lean` proves
+  the shift estimate `signedPow_shift_le` for the signed power; `Trial/Rules/HierBirthsSigned.lean`
+  defines `Tally.critical`, `realCritical`, `byCritical` and proves `planned_critical`,
+  `critical_pointwise_le`, `realCritical_le`, `KeepsLot.critical_le` and `KeepsLot.critical_long_le`.
+  The promise of the accounts with a critical level now holds for all positive `η` and `ξ`
+  (`notes/population-axioms.md` §7 and §8, `notes/proposed-rule.md` §9.9). In
+  `SafeAgents/Power/Axioms/TForms.lean`, `discSum_map_add`, `discSum_map_mul`, `discSum_map_pos`,
+  `TPFirstForm.axiomT7d`, `TPSecondForm.axiomT7d`, `TPThirdForm.axiomT7d` and `TPForm_axiomT7d`
+  replace the mark "by hand" on (T7d); `Trial/Power/Axioms/TFormsAxiomT7a.lean` proves
+  `TPSecondForm.axiomT7a` and `TPThirdForm.axiomT7a`. The three wording fixes in `notes/readings.md`
+  and the independent review notes of 24, 27 and 29 December are committed, too. `Audit/Sketch.lean`
+  imports the new `Trial` modules.
 - **Status block of wave 12** (refreshed by `w12heartbeat` while agents keep backups in
   the private repository; at present there are none; stop it with `touch /tmp/w12heartbeat.stop`):
 
