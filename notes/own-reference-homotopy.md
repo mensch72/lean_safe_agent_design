@@ -1035,6 +1035,18 @@ regime are impossible (`false_of_two_ordered_stockGeneralLowFixedPoint`,
 `false_of_two_ordered_stockGeneralHighFixedPoint`). Together with `StockOwnGeneralMultiplicity`:
 at most one low, at most one high and at most three middle fixed points.
 
+**Compact exhaustion of components** [Lean]. `CompactExhaustion.lean` (namespace
+`…OwnFixedPoint.CompactExhaustion`): if compact connected subsets of a full slice share a basepoint
+and their first projections are cofinal in the parameter set, then their union is preconnected and
+lies in the component of the basepoint in the full slice, so that component projects onto the
+whole parameter set (`image_connectedComponentIn_eq_of_compact_exhaustion`,
+`fst_connectedComponentIn_stockOwnSγr_of_compact_exhaustion`,
+`fst_connectedComponentIn_stockOwnSβ_zero_of_compact_exhaustion`). This is a second route to the
+general-strength `γr` and `β` projections which uses only the compact-slice components, and the
+general lemmas (`isPreconnected_iUnion_connectedComponentIn`,
+`image_iUnion_connectedComponentIn_eq`) apply to any exhaustion of a parameter set by compact
+slices.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
