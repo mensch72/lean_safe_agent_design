@@ -50,6 +50,10 @@ person of weight 1, no choice, `K` stays of the length `d`, and one continuation
 * **`waitHier_metricVL_sub_nonneg`**: the value of an asset at the edge is not negative.
 * **`waitHier_asset_value_tendsto_zero`**: if `g ≤ a < 1` and `a R < 1`, the value of an asset of
   amount `ε R^K` released at the edge tends to 0 with `K`.
+* **`waitWeight_le_of_le`**, **`waitWeight_tendsto_zero`**: `waitWeight a g K → 0` when `a < 1`
+  and `g < 1`.
+* **`waitHier_asset_value_tendsto_zero_fixed`**: for `a < 1` and fixed `δ ≥ 0`, the value of an
+  asset released at the edge tends to 0 with `K`.
 -/
 
 namespace SafeAgents
@@ -956,6 +960,76 @@ theorem waitHier_asset_value_tendsto_zero {d : ℝ} (hd : 0 < d) (m : MetricPar)
     simpa using hw.const_mul ((1 / m.ωr) * (1 - g) * (m.η / m.ζ) * ε)
   refine squeeze_zero (fun K => ?_) (fun K => hupper K) hlim
   exact waitHier_metricVL_sub_nonneg hd m hζ hξ hη hr hp hV0 (by positivity)
+
+
+/-- for `a, g ≤ r` the wait weight is at most `(K + 1) r^K`. -/
+theorem waitWeight_le_of_le {a g r : ℝ} (ha : 0 ≤ a) (hg : 0 ≤ g) (har : a ≤ r) (hgr : g ≤ r)
+    (K : ℕ) : waitWeight a g K ≤ ((K : ℝ) + 1) * r ^ K := by
+  have hr : 0 ≤ r := le_trans ha har
+  rw [waitWeight]
+  calc ∑ t ∈ Finset.range (K + 1), g ^ t * a ^ (K - t)
+      ≤ ∑ _t ∈ Finset.range (K + 1), r ^ K := by
+        refine Finset.sum_le_sum fun t ht => ?_
+        have htK : t ≤ K := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
+        calc g ^ t * a ^ (K - t)
+            ≤ r ^ t * r ^ (K - t) :=
+              mul_le_mul (pow_le_pow_left₀ hg hgr t) (pow_le_pow_left₀ ha har (K - t))
+                (pow_nonneg ha _) (pow_nonneg hr _)
+          _ = r ^ (t + (K - t)) := by rw [← pow_add]
+          _ = r ^ K := by rw [Nat.add_sub_cancel' htK]
+    _ = ((K : ℝ) + 1) * r ^ K := by
+        simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+
+/-- the wait weight tends to 0 when `a < 1` and `g < 1`. -/
+theorem waitWeight_tendsto_zero {a g : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hg0 : 0 ≤ g)
+    (hg1 : g < 1) :
+    Tendsto (fun K : ℕ => waitWeight a g K) atTop (nhds 0) := by
+  have hr0 : 0 ≤ max a g := le_trans ha0 (le_max_left _ _)
+  have hr1 : max a g < 1 := max_lt ha1 hg1
+  have hlim : Tendsto (fun K : ℕ => ((K : ℝ) + 1) * (max a g) ^ K) atTop (nhds 0) := by
+    have h1 := tendsto_self_mul_const_pow_of_lt_one hr0 hr1
+    have h2 := tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1
+    simpa [add_mul, one_mul] using h1.add h2
+  refine squeeze_zero (fun K => ?_) (fun K => ?_) hlim
+  · rw [waitWeight]
+    exact Finset.sum_nonneg fun t _ => mul_nonneg (pow_nonneg hg0 _) (pow_nonneg ha0 _)
+  · exact waitWeight_le_of_le ha0 hg0 (le_max_left _ _) (le_max_right _ _) K
+
+/-- **The value of a fixed asset released at the edge tends to 0** when `a < 1`: raising the
+continuation count at the edge by `δ ≥ 0` lowers `V_L` at the start of the wait by an amount
+that tends to 0 with the length `K` of the wait. -/
+theorem waitHier_asset_value_tendsto_zero_fixed {d : ℝ} (hd : 0 < d) (m : MetricPar)
+    (hζ : 0 < m.ζ) (hξ : 0 < m.ξ) (hη : 0 < m.η) (hr : 0 < m.ωr) (hp : m.p₀ = 1)
+    {V0 δ Lx : ℝ} (hV0 : 1 ≤ V0) (hδ : 0 ≤ δ)
+    (ha1 : expFactor m.ωH d ^ m.ζ < 1) :
+    Tendsto (fun K : ℕ =>
+      (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+        (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩])
+      atTop (nhds 0) := by
+  set a := expFactor m.ωH d ^ m.ζ with ha_def
+  set g := expFactor m.ωr d with hg_def
+  have ha0 : 0 ≤ a := (Real.rpow_pos_of_pos (Real.exp_pos _) _).le
+  have hg0 : 0 < g := Real.exp_pos _
+  have hg1 : g < 1 := expFactor_lt_one hr hd
+  have hlim : Tendsto (fun K : ℕ =>
+      (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * waitWeight a g K) atTop (nhds 0) := by
+    have hw := waitWeight_tendsto_zero ha0 ha1 hg0.le hg1
+    simpa using hw.const_mul ((1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ)
+  refine squeeze_zero (fun K => ?_) (fun K => ?_) hlim
+  · exact waitHier_metricVL_sub_nonneg hd m hζ hξ hη hr hp hV0 hδ
+  · have h := waitHier_metricVL_sub_le (K := K) hd m hζ hξ hη hr hp (V0 := V0) (δ := δ) (Lx := Lx)
+      hV0 hδ ha1
+    calc (waitHier K d).metricVL m (fun _ _ => V0) (fun _ => Lx) [⟨(), 0⟩] -
+          (waitHier K d).metricVL m (fun _ _ => V0 + δ) (fun _ => Lx) [⟨(), 0⟩]
+        ≤ (1 / m.ωr) * (1 - expFactor m.ωr d) * (m.η / m.ζ) * δ *
+            (waitWeight (expFactor m.ωH d ^ m.ζ) (expFactor m.ωr d) K -
+              (expFactor m.ωr d) ^ K) := h
+      _ = (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * (waitWeight a g K - g ^ K) := by
+            rw [← hg_def, ← ha_def]
+      _ ≤ (1 / m.ωr) * (1 - g) * (m.η / m.ζ) * δ * waitWeight a g K := by
+            have h1 : waitWeight a g K - g ^ K ≤ waitWeight a g K := by
+              linarith [pow_nonneg hg0.le K]
+            exact mul_le_mul_of_nonneg_left h1 (by positivity)
 
 end TwoRates
 
