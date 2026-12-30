@@ -902,19 +902,29 @@ preconnected scale projection (`isClosed_fst_connectedComponentIn_parOwnGraph`,
 reference on nonnegative scales gives a continuous real-valued selection
 (`continuous_parOwnUniqueSelection`).
 
+
+
+**The general-strength `γr` projection** [Lean]. `StockOwnGeneralBetaProjection.lean` (namespace
+`…OwnFixedPoint.GeneralBetaProjection`): for every `γh, ζ, η > 0` with `0 < η/ζ` and every
+`β ≥ 0`, without a small-strength bound, the connected component of the compact `γr` slice
+`stockOwnSγrIcc β γh ζ η 0 T` through `(0, stockLogistic (β * stockHoldAfter γh ζ 0 η))`
+projects onto all of `[0, T]` (`fst_connectedComponentIn_stockOwnSγrIcc_of_general_beta`), and
+the component of the full slice `stockOwnSγr` projects onto `[0, ∞)`
+(`fst_connectedComponentIn_stockOwnSγr_of_general_beta`). The proof applies
+`ZeroSetProjection.isConnected_of_isCompact_of_snd_surjective_of_preconnected_fibre` to
+`S' = S ∩ {y_T ≤ x ≤ x₀}`, where `y_T = stockOwnGreatest γh ζ T η β`: the horizontal fibre at
+`x` is the zero set of `r ↦ stockOwnNext γh ζ r η β x − x`, an interval because the map is
+antitone in `r`; it is nonempty on `[y_T, x₀]` by the intermediate value theorem in `r`
+(`g 0 x = x₀ − x ≥ 0`, and `g T x < 0` for `y_T < x ≤ x₀`), so `S'` is connected, contains
+`(0, x₀)` and `(T, y_T)`, lies in the component, and projects onto `[0, T]`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
-but no closed form is known. For arbitrary strength `β` the `γr` slice is compact and its
-components project onto closed intervals; the component through the unique `γr = 0` fixed point
-reaches every `γr ≥ 0` under the small-strength thresholds above, but for general `β` the
-projection is not yet proved. A proposed fixed-`x` separator counterexample is impossible by the
-intermediate value theorem (at `γr = 0` the map is constant at `x₀ > x*`, and at `γr = 1` a
-fixed point `≤ x*` forces a crossing through `x = x*`); with the correct parameter reading
-`γh = 4/5`, `ζ = 2`, `η/ζ = 1` (`η = 2`), `β = 10`, a numerical scan shows the upper branch
-folding near `γr ≈ 0.9125` and joining the fixed `1/2` ray, so the component still appears to
-project. The small-strength thresholds are sufficient, not known to be sharp; the improved
-`improvedLossRatio` constant of `StockOwnImprovedThreshold.lean` strictly improves the uniform
-`γr` bound when `S < c`. For the
+but no closed form is known. The small-strength
+thresholds are sufficient, not known to be sharp; the improved `improvedLossRatio` constant of
+`StockOwnImprovedThreshold.lean` strictly improves the uniform `γr` bound when `S < c`, and
+`StockOwnExactThreshold.lean` gives the exact optimal uniform ratio in that regime. The
+general-strength `γr` projection is proved in `StockOwnGeneralBetaProjection.lean`. For the
 constrained family `Par` the own-reference graph can be disconnected (the `jumpPar` example), and
 general own-reference branches beyond the explicit `highPoint`/`lowPoint` cases are not
 classified. For the steerability own reference the homotopy is complete for one overseer and for

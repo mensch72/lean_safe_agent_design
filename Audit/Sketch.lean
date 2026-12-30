@@ -470,6 +470,7 @@ import Trial.Power.OwnReference.StockOwnGammahBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammahGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnGammahSlice
 import Trial.Power.OwnReference.StockOwnGeneralBetaCompactness
+import Trial.Power.OwnReference.StockOwnGeneralBetaProjection
 import Trial.Power.OwnReference.StockOwnImprovedThreshold
 import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
@@ -503,6 +504,7 @@ import Trial.Power.OwnReference.SwitchOwnTopological
 import Trial.Power.OwnReference.SwitchSteerBranch
 import Trial.Power.OwnReference.SwitchSteerOwn
 import Trial.Power.OwnReference.SwitchSteerOwnLimits
+import Trial.Power.OwnReference.ZeroSetProjection
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead
 import Trial.Power.BirthsAny

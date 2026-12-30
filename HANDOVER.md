@@ -22,7 +22,7 @@ its own note, `notes/own-reference-homotopy.md`; its Lean files are in `Trial/Po
 completed-graph tools), while the two-rates files stay in `Trial/Power/Axioms/`.** The newest additions there are the scaling reduction (`StockOwnScaling.lean`),
 the γr branch continuity (`StockOwnGammaRBranchContinuity.lean`), the sharper γr threshold
 (`StockOwnSharpThreshold.lean`), the scalar local-branch lemma (`StockOwnLocalFoldCalculus.lean`)
-the differentiable local branch and fold calculus (`StockOwnFoldCalculus.lean`), the scaling invariance of slices and components (`StockOwnScalingComponents.lean`), the improved uniform γr threshold (`StockOwnImprovedThreshold.lean`), the exact optimal uniform ratio (`StockOwnExactThreshold.lean`), bounded `Par` own-reference compactness (`ParGeneralOwnCompactness.lean`) and general `Par` projection/selection (`ParGeneralOwnProjection.lean`). **Lean
+the differentiable local branch and fold calculus (`StockOwnFoldCalculus.lean`), the scaling invariance of slices and components (`StockOwnScalingComponents.lean`), the improved uniform γr threshold (`StockOwnImprovedThreshold.lean`), the exact optimal uniform ratio (`StockOwnExactThreshold.lean`), bounded `Par` own-reference compactness (`ParGeneralOwnCompactness.lean`) and general `Par` projection/selection (`ParGeneralOwnProjection.lean`), the general-strength `γr` projection (`StockOwnGeneralBetaProjection.lean`, `ZeroSetProjection.lean`). **Lean
 begun in `Trial/Power/Axioms/TwoRates.lean`: the sums of a mere wait (`geomSum`, `waitWeight`),
 their closed forms, the loss-sum bounds behind Axioms A and B, the bounded/unbounded
 dichotomy (`promiseSum_bounded_iff`, `waitB_iff`), the equality case at `a = g`
