@@ -605,6 +605,27 @@ with the soft bound one may take `L(p_soft)` instead of `H`
 the fixed point and `ℓ_hold ≤ r(p_soft)` makes `p_soft` the fixed point
 (`stockOwnFixedPoint_eq_half_of_small_beta`, `stockOwnFixedPoint_eq_soft_of_small_beta`).
 
+**Iteration estimates** [Lean]. `TwoRatesStockOwnContraction.lean` (namespace
+`…OwnFixedPoint.Contraction`): `stockLogistic` is quarter-Lipschitz
+(`abs_stockLogistic_sub_le_quarter`, from the sigmoid derivative), so the own-reference map is
+Lipschitz on `[0,1]` with constant `K = β (U − H)/(4 log 2 · H)` (`stockOwnNext_sub_le_of_le`,
+`dist_stockOwnNext_le`); the distance to any fixed point contracts by `K` per step
+(`dist_stockOwnNext_fixedPoint_le`), the error of the iteration from `1/2` (from `1`) is at
+most `K^n/2` (`dist_stockOwnIterHalf_le_half_mul_pow`, `dist_stockOwnIterOne_le_half_mul_pow`)
+and tends to `0` when `K < 1`, that is `β (U − H) < 4 log 2 · H`
+(`stockOwnContractionConstant_lt_one_iff`), with an explicit example.
+
+**The reference root and the branches at large strength** [Lean]. `TwoRatesStockOwnRoot.lean`
+(namespace `…OwnFixedPoint.RootAnalysis`): if `r(1/2) < ℓ_use < r(1)` there is a root
+`x₀ ∈ (1/2, 1)` of `r(x₀) = ℓ_use` (`exists_stockOwnRef_eq_useAfter_half_one`), unique on `[0,1]`
+by strict monotonicity (`stockOwnRef_eq_useAfter_unique_on_unit`). A root above `1/2` is never a
+fixed point (`stockOwnFixedPoint_root_not_fixed_of_half_lt`); every fixed point is `1/2` or lies
+strictly above `x₀` (`stockOwnFixedPoint_eq_half_or_root_lt`); a cluster point of fixed points as
+`β → ∞` other than `1` and `1/2` equals `x₀` (`stockOwnFixedPoint_cluster_eq_root`), and a
+convergent sequence of fixed points all different from `1/2` with `x₀ > 1/2` has limit `x₀` or
+`1` (`stockOwnFixedPoint_cluster_eq_root_or_one_of_ne_half`); explicit example `γh = ζ = η = 1`,
+`γr = 3/2` (`explicit_reference_root_example`).
+
 **What is not done.** In the stock chain the two-rates least-loss identities hold at `s0` only up
 to the terminal count of `2` or `1` (the `1` in `V = 1 + a V′`), not exactly as `roundLoss`; the
 chain has fixed counts (`1 + γh^ζ` against `1`), so the no-ban regime is not represented there;

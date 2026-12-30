@@ -142,6 +142,13 @@ root form `stockOwnFixedPoint_iff_log`, cluster points of fixed points as `β �
 small strength (`stockOwnFixedPoint_unique_of_small_beta`, `existsUnique_stockOwnFixedPoint_of_small_beta`,
 `stockOwnFixedPoint_unique_of_small_beta_soft`, `stockOwnFixedPoint_eq_half_of_small_beta`,
 `stockOwnFixedPoint_eq_soft_of_small_beta`);
+`TwoRatesStockOwnContraction.lean`: quarter-Lipschitz logistic, Lipschitz constant
+`stockOwnContractionConstant = β (U − H)/(4 log 2 H)`, `dist_stockOwnNext_fixedPoint_le`,
+`dist_stockOwnIterHalf_le_half_mul_pow`, `dist_stockOwnIterOne_le_half_mul_pow`,
+`stockOwnContractionConstant_lt_one_iff`, explicit example; `TwoRatesStockOwnRoot.lean`:
+`exists_stockOwnRef_eq_useAfter_half_one`, `stockOwnRef_eq_useAfter_unique_on_unit`,
+`stockOwnFixedPoint_eq_half_or_root_lt`, `stockOwnFixedPoint_cluster_eq_root`,
+`stockOwnFixedPoint_cluster_eq_root_or_one_of_ne_half`, `explicit_reference_root_example`;
 `TwoRatesStockOwnConstants.lean`:
 closed forms `stockOwnHoldLoss`, `stockOwnUseLoss`, `stockOwnStartHoldLoss`, `stockOwnStartUseLoss`
 and `stockOwn_holdLoss_lt_useLoss`), with the general evaluation
