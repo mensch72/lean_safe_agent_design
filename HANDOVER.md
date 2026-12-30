@@ -189,6 +189,10 @@ saddle-node instance;
 `TwoRatesStockOwnCompletedLimitPoints.lean`: `closure_graph_subset_completedGraphOn_univ`,
 `completedGraphOn_univ_not_mem_closure_graph_of_jump`, `saddle_mem_closure_stockOwnS_slice_iff`,
 `saddle_stockOwnS_slice_iff`;
+`TwoRatesFunctionalRules.lean`: `obeys_power_apply_strengthLogistic`, `steerStrengths`,
+`steerVersions`, `steerCharge`, `score_steerStrengths`, `switch_steer_rule`;
+`TwoRatesSoftmaxHomotopy.lean`: `continuous_policy`, `odds`, `apply_zero`,
+`apply_smul_monotone`, `apply_smul_strictMono`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,

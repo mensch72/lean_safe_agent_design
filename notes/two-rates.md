@@ -802,6 +802,22 @@ even limits of fixed points (`saddle_interior_not_mem_closure_stockOwnS`); the s
 completed graph of the least branch is not contained in the closure of the fixed-point set
 (`saddle_completedGraph_not_subset_closure_stockOwnS`).
 
+**Candidate functional rules: explicit policies** [Lean]. `TwoRatesFunctionalRules.lean`
+(namespace `SafeAgents.FunctionalRules`): the logistic and `strengthLogistic β Δ = 1/(1+e^{−βΔ})`
+are continuous, strictly monotone in `Δ` and tend to `0`/`1` at `±∞`
+(`continuous_strengthLogistic`, `strictMono_strengthLogistic_of_pos`,
+`tendsto_strengthLogistic_atTop_of_pos`); at a two-action menu the power-only rule with any
+reference covering both powers has `p s a = strengthLogistic β (ℓ_a − ℓ_b)`
+(`obeys_power_apply_strengthLogistic`); with only a steerability restraint
+(`steerStrengths`, `steerVersions`, `steerCharge`, `score_steerStrengths`) the switch example
+gives `p .start true = 1/(1 + exp (b · charge))` (`switch_steer_rule`).
+`TwoRatesSoftmaxHomotopy.lean` (namespace `SafeAgents.SoftmaxHomotopy`): for a finite menu the
+Boltzmann policy is continuous in the whole score vector (`continuous_policy`), the odds are
+`exp (s a − s b)` (`odds`), probabilities are ordered like the scores (`apply_lt_apply_iff`), at
+zero strength each action has probability `1/|menu|` (`apply_zero`), and along a strength ray
+the probability of a highest-valued action is monotone in `β`, strictly if some action has a
+lower value (`apply_smul_monotone`, `apply_smul_strictMono`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`
