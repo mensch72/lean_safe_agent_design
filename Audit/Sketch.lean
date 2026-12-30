@@ -430,6 +430,7 @@ import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParContinuity
+import Trial.Power.OwnReference.ParFiniteComponentBase
 import Trial.Power.OwnReference.ParGeneralOwnCompactness
 import Trial.Power.OwnReference.ParGeneralOwnHomotopy
 import Trial.Power.OwnReference.ParGeneralOwnProjection

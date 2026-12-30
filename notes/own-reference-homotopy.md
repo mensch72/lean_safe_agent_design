@@ -1091,6 +1091,18 @@ with a later fixed point cannot lie in the non-strict high regime
 (`ref_lt_hold_of_stockOwnFixedPoint_of_lt_of_stockOwnFixedPoint`); the middle-regime derivative is
 positive where its quadratic is positive (`stockOwnMiddlePhiDeriv_pos_of_quadratic_pos`).
 
+**A bounded `Par` component: the explicit example and its first bounds** [Lean].
+`ParFiniteComponentBase.lean` (namespace `…Constrained.ParFiniteComponent`): the example
+`finitePar` (`β = 1`, `β_A = β_L = 1`, `β_P = 1/5`, `crit = 20`, `band = 1`, `floor = 1`) with the
+two-action choice point `finitePoint` (`after true = 10`, `after false = 5`, `present p = 20 p true
+− 10`) is a valid rule and choice point (`finitePar_ok`, `finitePoint_ok`). Every own reference lies
+in `[−10, 10]` (`finite_own_bounds`) and the own-reference equation in that range is
+`r = 20 (sigmoid (finiteGap r + t) − 1/2)` with `finiteGap r = max 0 (r − 5) − max 0 (r − 10)`
+(`finite_own_iff`); `7` is never an own reference at a nonnegative scale (`finite_seven_not_own`),
+while at scale `log 16` every own reference is strictly above `7`
+(`finite_at_log_sixteen_gt_seven`). These are the bounds for isolating the zero-based component in
+a finite interval `[0, b]`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
