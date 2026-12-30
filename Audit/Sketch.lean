@@ -433,6 +433,7 @@ import Trial.Power.OwnReference.ParGeneralOwnHomotopy
 import Trial.Power.OwnReference.ParGeneralOwnProjection
 import Trial.Power.OwnReference.ParGeneralOwnSelection
 import Trial.Power.OwnReference.ParHomotopy
+import Trial.Power.OwnReference.ParJumpLimits
 import Trial.Power.OwnReference.ParLimits
 import Trial.Power.OwnReference.ParMonotonicity
 import Trial.Power.OwnReference.ParOwnBranch

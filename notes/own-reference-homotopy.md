@@ -980,6 +980,18 @@ value theorem, and the zero-set lemma
 two endpoint fixed points. This packages the argument of the `γr` and `β` slice projections for
 all monotone parameters.
 
+**Large-scale limits in the explicit jump family** [Lean]. `ParJumpLimits.lean` (namespace
+`…Constrained.ParJumpLimits`): for every function `r` with `own (jumpFamily t) jumpPoint (r t)`
+for all `t ≥ 0`, `r t = 8 · sigmoid (r t + 8 + t) − 12`
+(`jump_own_eq_sigmoid`), and `8 · sigmoid t − 12 ≤ r t ≤ −4` (`jump_own_lower_bound`), so
+`r t → −4` as `t → ∞` (`tendsto_jumpOwn_atTop`) and the probability of `true` tends to `1`
+(`tendsto_jumpLaw_true_atTop`); no continuity, measurability or uniqueness is assumed, and the
+limit holds for every own-reference branch. `jumpSelectedOwn` is an explicit selection defined by
+choice at nonnegative scales and `−4` at negative ones, with the same two limits
+(`tendsto_jumpSelectedOwn_atTop`, `tendsto_jumpSelectedLaw_true_atTop`). So while the zero-scale
+point `(0, −8)` is isolated (`connectedComponentIn_jumpGraph`), every branch escapes the
+isolation as the scale grows and converges to `−4`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
