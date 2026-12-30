@@ -186,4 +186,129 @@ theorem exists_stockOwnIterFrom_tendsto_triple_of_ordered
     exact hLfix
   exact ⟨L, hLlim, by simpa only [mem_insert_iff, mem_singleton_iff] using hmem⟩
 
+/-- There is no additional fixed point in the left gap of three ordered fixed
+points. -/
+theorem not_stockOwnFixedPoint_of_three_ordered_of_mem_left_Ioo
+    (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr) (hβ : 0 ≤ β)
+    {x y z w : ℝ} (hxy : x < y) (hyz : y < z)
+    (hx : stockOwnFixedPoint γh ζ γr η β x)
+    (hy : stockOwnFixedPoint γh ζ γr η β y)
+    (hz : stockOwnFixedPoint γh ζ γr η β z)
+    (hw : w ∈ Ioo x y) : ¬ stockOwnFixedPoint γh ζ γr η β w := by
+  intro hwfix
+  have heq := stockOwnFixedPoint_eq_middle_of_three_ordered hγh hθ hγr hβ
+    hxy hyz hx hy hz ⟨hw.1, hw.2.trans hyz⟩ hwfix
+  linarith [hw.2, heq]
+
+/-- There is no additional fixed point in the right gap of three ordered fixed
+points. -/
+theorem not_stockOwnFixedPoint_of_three_ordered_of_mem_right_Ioo
+    (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr) (hβ : 0 ≤ β)
+    {x y z w : ℝ} (hxy : x < y) (hyz : y < z)
+    (hx : stockOwnFixedPoint γh ζ γr η β x)
+    (hy : stockOwnFixedPoint γh ζ γr η β y)
+    (hz : stockOwnFixedPoint γh ζ γr η β z)
+    (hw : w ∈ Ioo y z) : ¬ stockOwnFixedPoint γh ζ γr η β w := by
+  intro hwfix
+  have heq := stockOwnFixedPoint_eq_middle_of_three_ordered hγh hθ hγr hβ
+    hxy hyz hx hy hz ⟨hxy.trans hw.1, hw.2⟩ hwfix
+  linarith [hw.1, heq]
+
+/-- On each gap between three ordered fixed points, the displacement has one
+strict sign.  This is the general consecutive-root input to the crossing API;
+unlike the middle-regime interlacing theorem, it does not predict which sign
+occurs. -/
+theorem stockOwnNext_sign_between_three_ordered
+    (hγh : 0 < γh) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr) (hβ : 0 ≤ β)
+    {x y z : ℝ} (hxy : x < y) (hyz : y < z)
+    (hx : stockOwnFixedPoint γh ζ γr η β x)
+    (hy : stockOwnFixedPoint γh ζ γr η β y)
+    (hz : stockOwnFixedPoint γh ζ γr η β z) :
+    ((∀ t ∈ Ioo x y, t < stockOwnNext γh ζ γr η β t) ∨
+      (∀ t ∈ Ioo x y, stockOwnNext γh ζ γr η β t < t)) ∧
+    ((∀ t ∈ Ioo y z, t < stockOwnNext γh ζ γr η β t) ∨
+      (∀ t ∈ Ioo y z, stockOwnNext γh ζ γr η β t < t)) := by
+  have hx0 : 0 < x := (stockOwnFixedPoint_bounds hx).1
+  have hz1 : z < 1 := (stockOwnFixedPoint_bounds hz).2
+  have hy0 : 0 < y := hx0.trans hxy
+  have hy1 : y < 1 := hyz.trans hz1
+  constructor
+  · apply stockOwnNext_sign_between_consecutive_fixedPoints
+      (γh := γh) (ζ := ζ) (γr := γr) (η := η) (β := β)
+      hγh.le hγr hx0 hy1 hxy hx hy
+    intro t ht
+    exact not_stockOwnFixedPoint_of_three_ordered_of_mem_left_Ioo
+      hγh hθ hγr hβ hxy hyz hx hy hz ht
+  · apply stockOwnNext_sign_between_consecutive_fixedPoints
+      (γh := γh) (ζ := ζ) (γr := γr) (η := η) (β := β)
+      hγh.le hγr hy0 hz1 hyz hy hz
+    intro t ht
+    exact not_stockOwnFixedPoint_of_three_ordered_of_mem_right_Ioo
+      hγh hθ hγr hβ hxy hyz hx hy hz ht
+
+/-- Three distinct real labels can be reordered so that the same three-element
+set is written with strictly increasing entries. -/
+lemma exists_ordered_triple_of_eq_triple {s : Set ℝ} {x y z : ℝ}
+    (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (hset : s = {x, y, z}) :
+    ∃ a b c : ℝ, a < b ∧ b < c ∧ s = {a, b, c} := by
+  rcases lt_trichotomy x y with hxy' | hxy' | hyx'
+  · rcases lt_trichotomy y z with hyz' | hyz' | hzy'
+    · exact ⟨x, y, z, hxy', hyz', hset⟩
+    · exact (hyz hyz').elim
+    · rcases lt_trichotomy x z with hxz' | hxz' | hzx'
+      · refine ⟨x, z, y, hxz', hzy', ?_⟩
+        rw [hset]
+        ext w
+        simp only [mem_insert_iff, mem_singleton_iff]
+        tauto
+      · exact (hxz hxz').elim
+      · refine ⟨z, x, y, hzx', hxy', ?_⟩
+        rw [hset]
+        ext w
+        simp only [mem_insert_iff, mem_singleton_iff]
+        tauto
+  · exact (hxy hxy').elim
+  · rcases lt_trichotomy x z with hxz' | hxz' | hzx'
+    · refine ⟨y, x, z, hyx', hxz', ?_⟩
+      rw [hset]
+      ext w
+      simp only [mem_insert_iff, mem_singleton_iff]
+      tauto
+    · exact (hxz hxz').elim
+    · rcases lt_trichotomy y z with hyz' | hyz' | hzy'
+      · refine ⟨y, z, x, hyz', hzx', ?_⟩
+        rw [hset]
+        ext w
+        simp only [mem_insert_iff, mem_singleton_iff]
+        tauto
+      · exact (hyz hyz').elim
+      · refine ⟨z, y, x, hzy', hyx', ?_⟩
+        rw [hset]
+        ext w
+        simp only [mem_insert_iff, mem_singleton_iff]
+        tauto
+
+/-- Ordered form of the global fixed-point census: the set is a singleton, an
+increasing pair, or an increasing triple. -/
+theorem stockOwnFixedPoints_ordered_census
+    (hγh : 0 < γh) (hζ : 0 < ζ) (hθ : 0 < η / ζ) (hγr : 0 ≤ γr) (hβ : 0 ≤ β) :
+    (∃ x : ℝ, stockOwnFixedPoints γh ζ γr η β = {x}) ∨
+      (∃ x y : ℝ, x < y ∧ stockOwnFixedPoints γh ζ γr η β = {x, y}) ∨
+      (∃ x y z : ℝ, x < y ∧ y < z ∧
+        stockOwnFixedPoints γh ζ γr η β = {x, y, z}) := by
+  rcases stockOwnFixedPoints_census hγh hζ hθ hγr hβ with h | h | h
+  · exact Or.inl h
+  · right
+    left
+    obtain ⟨x, y, hne, hset⟩ := h
+    rcases lt_or_gt_of_ne hne with hxy | hyx
+    · exact ⟨x, y, hxy, hset⟩
+    · exact ⟨y, x, hyx, hset.trans (Set.pair_comm x y)⟩
+  · right
+    right
+    obtain ⟨x, y, z, hxy, hxz, hyz, hset⟩ := h
+    obtain ⟨a, b, c, hab, hbc, hset'⟩ :=
+      exists_ordered_triple_of_eq_triple hxy hxz hyz hset
+    exact ⟨a, b, c, hab, hbc, hset'⟩
+
 end SafeAgents.StockChain.OwnFixedPoint.GlobalCensus
