@@ -818,6 +818,32 @@ zero strength each action has probability `1/|menu|` (`apply_zero`), and along a
 the probability of a highest-valued action is monotone in `β`, strictly if some action has a
 lower value (`apply_smul_monotone`, `apply_smul_strictMono`).
 
+**The steerability own reference on the switch example** [Lean]. `SwitchSteerOwn.lean` (namespace
+`SafeAgents.Constrained.SwitchOwn`): for the switch `switchData stop` with the own steerability
+reference `steer = cap = fun π s => (switchData stop).unprevented κ ε π s` and strengths
+`steerStrengths b`, the capability at the start is
+`capability stop x = (1 − x) won (firstCan stop false) + x won (firstCan stop true)` and the
+measure is `measure stop κ ε x = (max ε (capability stop x))⁻¹^κ − 1`
+(`unprevented_start`, `unprevented_start_policy`, `after_unprevented_start`). With
+`changeStop c x _ = c && x` the capability is `x`, the shortfall is
+`scalarShortfall κ ε x = max 0 (ε⁻¹^κ − 1 − measure changeStop κ ε x)`, and any behaviour
+following the rule obeys the scalar fixed point equation `x = logistic (b · scalarShortfall κ ε x)`
+(`scalarNext`, `ScalarFixedPoint`, `obeys_changeStop_start`, `obeys_own_start`,
+`obeys_own_start_exp`). For this equation: existence for every real `b` (`exists_scalarFixedPoint`,
+by the intermediate value theorem); at `b = 0` the unique fixed point is `1/2`
+(`scalarFixedPoint_zero_iff`); for `b ≥ 0` the map is monotone on `[0,1]` and in `b`, giving
+least and greatest fixed points (`least`, `greatest`, `exists_least_scalarFixedPoint`,
+`exists_greatest_scalarFixedPoint`, `least_mono_strength`, `greatest_mono_strength`), every
+fixed point is `≥ 1/2` (`half_le_of_scalarFixedPoint`), the relation has closed graph
+(`scalarFixedPoint_of_tendsto_of_tendsto`), and the logarithmic form is
+`b · scalarShortfall κ ε x = log (x/(1 − x))` (`scalarFixedPoint_iff_log`).
+`SwitchOwnTopological.lean` (namespace `SafeAgents.SwitchOwnTopological`): an abstract version
+for the equation `x = logistic (b · delta A₀ A₁ M x)` with `charge A M = max 0 (A − M)` and a
+continuous `M` on `[0,1]`: if `delta` is antitone on `[1/2, 1]` and nonpositive on `[0,1]`, the
+connected component of the fixed-point set through `(0, 1/2)` has strength projection exactly
+`[0, ∞)` (`fst_connectedComponentIn_graph`), with an explicit nonconstant example
+(`fst_connectedComponentIn_graph_example`).
+
 **The intermediate regime and an explicit three-fixed-point example** [Lean].
 `TwoRatesStockOwnIntermediate.lean` (namespace `…OwnFixedPoint.Intermediate`): if
 `ℓ_use < r(1/2)` and `r(p) < ℓ_hold` (with `β > 0`) then `φ(1/2) < 0 < φ(p)`

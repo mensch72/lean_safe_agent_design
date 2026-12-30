@@ -193,6 +193,11 @@ saddle-node instance;
 `steerVersions`, `steerCharge`, `score_steerStrengths`, `switch_steer_rule`;
 `TwoRatesSoftmaxHomotopy.lean`: `continuous_policy`, `odds`, `apply_zero`,
 `apply_smul_monotone`, `apply_smul_strictMono`;
+`SwitchSteerOwn.lean`: the steerability own reference on the switch example (`capability`,
+`measure`, `scalarShortfall`, `scalarNext`, `ScalarFixedPoint`, `obeys_changeStop_start`,
+`exists_scalarFixedPoint`, `least`, `greatest`, `least_mono_strength`, `scalarFixedPoint_iff_log`);
+`SwitchOwnTopological.lean`: `fst_connectedComponentIn_graph`,
+`fst_connectedComponentIn_graph_example`;
 `TwoRatesStockOwnContinuity.lean`: closed graph of the fixed-point relation
 (`stockOwnFixedPoint_of_tendsto_of_tendsto`), left-continuity of the least and right-continuity
 of the greatest fixed point (`continuousWithinAt_stockOwnLeast_left`,
