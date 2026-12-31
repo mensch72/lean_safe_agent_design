@@ -674,14 +674,15 @@ the mixed plan differs on the relevant dates) and the feasible set is convex und
 (`Trial/Power/Axioms/TwoRatesConvexity.lean`: `rpow_neg_strictConvexOn`, `roundPlan_roundMix`,
 `roundLoss_roundMix_le`, `roundLoss_roundMix_lt`). The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`. On a finite graph with cycles
-the account is characterised in the strict-contraction and unbounded cases: if every reachable
-simple cycle has product below one the accounts of all plays from the start are uniformly bounded
-(`TwoRatesCycleAccountBounded.lean`), while a reachable cycle of product above one with positive
-account, or product one with positive gain, makes them unbounded
+the account is characterised: if every reachable simple cycle has product below one the accounts
+of all plays from the start are uniformly bounded (`TwoRatesCycleAccountBounded.lean`), and if
+every reachable simple cycle has product at most one and every reachable positive-length cycle of
+product one has zero gain, they are bounded too (`TwoRatesCycleAccountCriticalBounded.lean`,
+`account_bounded_of_reachable_simpleCycles_le_one_of_cycleGain_eq_zero`); a reachable cycle of
+product above one with positive account, or product one with positive gain, makes them unbounded
 (`TwoRatesCycleAccount.lean`, `TwoRatesCycleAccountUnbounded.lean`). The cycle-erasure
 decomposition, the uniform simple-cycle maximum and the Bellman potential are in
-`TwoRatesCycleErasure.lean` and `TwoRatesCycleAccountBellman.lean`. The critical case
-(reachable cycle products at most one with zero-gain product-one cycles) is not yet closed in Lean.
+`TwoRatesCycleErasure.lean` and `TwoRatesCycleAccountBellman.lean`.
 
 Scale invariance: multiplying every count by a positive constant scales total use by that
 constant, the loss by `c^(−θ)`, and the feasible set accordingly; least-loss plans are exactly
@@ -2630,6 +2631,19 @@ consequence that a unit-product closed chain has zero increment at every visited
 `edgeProd_snoc` (edge product of a snoc), `contrib_snoc` (appending one vertex scales all old
 contributions and adds the new one) and `contrib_append_scale` (appending a suffix scales all
 earlier contributions by the suffix product and adds the suffix's own).
+
+**The account on finite graphs with cycles: critical boundedness** [Lean].
+`TwoRatesCycleAccountCriticalBounded.lean` (namespace `SafeAgents.TwoRates.CriticalBoundedDone`):
+given a finite vertex type, `0 ≤ u ≤ M`, `0 ≤ ρ ≤ R`, if every reachable simple cycle has
+`edgeProd ρ (closeCycle c) ≤ 1` and every reachable positive-length cycle `c` with `prod ρ c = 1`
+has `cycleGain u ρ c = 0`, then there is `C` with `p.account u ρ ≤ C` for every finite play from
+`s₀` (`account_bounded_of_reachable_simpleCycles_le_one_of_cycleGain_eq_zero`). The proof builds a
+uniform `q < 1` for strict reachable simple cycles (`exists_strict_reachable_cycle_max`) and a
+bound `D ≥ 1` on reachable products (`exists_reachable_edgeProd_max`), shows closed walks at a
+vertex with `0 < u w` have product below one (`edgeProd_closed_lt_one_of_increment_pos`) and hence
+at most `q` (`edgeProd_closed_le_of_increment_pos`), bounds each vertex contribution by a
+last-occurrence geometric recurrence (`contrib_end_le`, `contrib_le`), and sums
+`∑ w, D * (u w / (1 − q))` using `account_eq_listAccount` and `listAccount_eq_sum_contrib`.
 
 ## References
 

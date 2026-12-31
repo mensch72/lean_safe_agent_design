@@ -490,6 +490,7 @@ import Trial.Power.Axioms.TwoRatesCycleAccountBoundedAux
 import Trial.Power.Axioms.TwoRatesCycleAccountBoundedPaths
 import Trial.Power.Axioms.TwoRatesCycleAccountCritical
 import Trial.Power.Axioms.TwoRatesCycleAccountCriticalAux
+import Trial.Power.Axioms.TwoRatesCycleAccountCriticalBounded
 import Trial.Power.Axioms.TwoRatesCycleAccountUnbounded
 import Trial.Power.Axioms.TwoRatesCycleErasure
 import Trial.Power.Axioms.TwoRatesFixedStateBoundary
