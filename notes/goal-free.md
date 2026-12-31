@@ -384,7 +384,12 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
     (`planWeights_iff_blockWeights_of_card_le_two`), so least and greatest coincide and every
     metric of the class takes that value (`onlyPossible_binary_unique`); `OnlyPossibleTimeScale.lean`
     — delay scaling normalises the delay rate (`onlyPossibleMetric_normalize_rate_iff`,
-    `leastPossible_timeScale` and the three siblings).
+    `leastPossible_timeScale` and the three siblings). Further: `OnlyPossibleMono.lean` — the mixed
+    family is antitone in its exponent (`rootWeights_block_of_le`, `mixedWeights_block_of_le`,
+    `mixedPossible_of_le`, `mixedPossible_le_mostPossible`, with the two-sided comparisons
+    `weightPower_plan_le_mixedWeights_block`, `weightPower_mixedWeights_block_le_plan`);
+    `OnlyPossibleBlocks.lean` — the blocks of `threeWays` are the sets of at least two outcomes
+    (`blocks_threeWays_iff_two_le_card`, `blockWeights_threeWays_iff`, `rootWeights_block_threeWays_iff`).
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.

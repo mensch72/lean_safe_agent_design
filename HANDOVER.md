@@ -181,6 +181,8 @@ relationship between the two gammas narrowly?"
   only-possible metrics — endpoint collapse, weight axioms, outcome doubling, boundary and plans.
   `OnlyPossibleUpward.lean`, `OnlyPossibleBinary.lean`, `OnlyPossibleTimeScale.lean`: upward
   closure, binary rigidity and delay normalisation.
+  `OnlyPossibleMono.lean`, `OnlyPossibleBlocks.lean`: monotonicity of the mixed family; blocks of
+  the three-outcome three-plan example.
   `Trial/Power/BirthsCountedAgg.lean`: aggregate-power axiom lists for situation-dependent
   effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
   `BirthsCountedMean.lean`, `BirthsCountedLevel.lean`, `BirthsCountedDemands.lean`,
