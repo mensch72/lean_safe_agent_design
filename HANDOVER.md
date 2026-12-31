@@ -230,6 +230,12 @@ relationship between the two gammas narrowly?"
   `weightedDist`. `UncertainAtomicMeasure.lean`: atomic prior bridge `atomicMeasure`.
   `UncertainMeasureCounterexample.lean`: null-evidence and non-integrability counterexamples
   (`naive_bayes_identity_counterexample`).
+  `Trial/Power/UncertainAggregateMeasure.lean`: aggregate `TimeRule` over a measure space
+  (`timeRule_aggregateLevel_of_ae`). `UncertainPosteriorTime.lean`: rule after a Bayesian update
+  (`timeRule_posteriorIntegral`). `UncertainMeasureModelDiscount.lean`: survival masses and
+  posteriors (`beliefs_timeRule_modelDiscount_integral`). `UncertainAtomicTimeRule.lean`: atomic
+  bridge (`timeRule_levelPMeasure_atomicMeasure_common`). `UncertainMeasureSharpness.lean`: failure
+  without integrability (`aggregate_timeRule_failure`).
   `Trial/Rules/WideOwnNearTie.lean`: a one-state near-tie reverses the own-levels pick
   (`exists_near_tie_pick_flip`: level error at most `δ` but the picks at distance `1/4`).
   `WideOwnHelped.lean`: some people's answer attains the finite helped harm minimum

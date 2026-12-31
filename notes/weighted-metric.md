@@ -1221,8 +1221,23 @@ definitions (`seenChanceMeasure_atomicMeasure`, `levelPMeasure_atomicMeasure`,
 the non-integrable likelihood `invLikelihood` on `[0, 1]` has `naiveSeen = 0`, so the naive Bayes
 identity fails (`naive_bayes_identity_counterexample`), a zero lintegral `withDensity` is zero
 (`withDensity_eq_zero_of_lintegral_eq_zero`), and integral linearity fails without integrability
-(`integral_add_without_integrability_counterexample`). The aggregate time rule on a general
-uncountable model space is not yet proved.
+(`integral_add_without_integrability_counterexample`). The aggregate time rule over a general
+measurable model space is on main as well. `Trial/Power/UncertainAggregateMeasure.lean`: with
+`aggregateLevel η μ X s = levelPMeasure η μ (fun m => X m s)`, an almost-everywhere per-model
+`TimeRule` integrates to `TimeRule η κ a T (aggregateLevel η μ P) (aggregateLevel η μ L)`
+(`integral_timeRule_of_ae`, `timeRule_aggregateLevel_of_ae`, the arbitrary-measure form
+`timeRule_aggregateLevel_of_ae_of_pos`, and the forall corollary
+`timeRule_aggregateLevel_of_forall`). `Trial/Power/UncertainPosteriorTime.lean`: after a Bayesian
+update the rule holds for `posteriorIntegral` (`timeRule_posteriorIntegral`,
+`seenChance_mul_lowOf_levelPMeasure_posterior`, `seenChance_mul_timeRule_posterior`).
+`Trial/Power/UncertainMeasureModelDiscount.lean`: model-dependent discounts with survival masses
+and posteriors (`survivalLikelihood`, `waitLikelihood`, `survivalMassIntegral`,
+`survivalPosteriorIntegral`, `waitChanceIntegral`, `waitPosteriorIntegral`,
+`beliefs_timeRule_modelDiscount_integral`). `Trial/Power/UncertainAtomicTimeRule.lean`: the atomic
+bridge (`timeRule_levelPMeasure_atomicMeasure_common`,
+`timeRule_levelPMeasure_atomicPosterior_common`, `timeRule_levelPCount_common`).
+`Trial/Power/UncertainMeasureSharpness.lean`: without integrability the aggregate identity fails
+(`badPresent`, `badLong`, `bad_model_timeRule`, `aggregate_timeRule_failure`).
 
 ### 7.3 Which chance counts if others act, too
 
@@ -2023,9 +2038,11 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   supported on a finite set — the countable case is done (Bayes update, time rule for `η ≠ 0` and
   `η = 0`, model-dependent discounts, and the summability obstructions); on a general measurable
   model space the Bayes update (`UncertainMeasure`), the integral level and weighted distance
-  (`UncertainMeasureMetric`), the atomic bridge (`UncertainAtomicMeasure`) and integrability
-  counterexamples (`UncertainMeasureCounterexample`) are on main, while the aggregate time rule over
-  an uncountable space is open; and the rule on a
+  (`UncertainMeasureMetric`), the atomic bridge (`UncertainAtomicMeasure`), integrability
+  counterexamples (`UncertainMeasureCounterexample`), the aggregate time rule
+  (`UncertainAggregateMeasure`), its posterior and model-discount forms (`UncertainPosteriorTime`,
+  `UncertainMeasureModelDiscount`, `UncertainAtomicTimeRule`) and the failure without integrability
+  (`UncertainMeasureSharpness`) are on main; and the rule on a
   hierarchy: the model-dependent discounts lift (`UncertainHierarchyModelDiscount`), the
   factorized `TimeRule` has a unique fixed point for any finite state space (`UncertainTimeRuleFixedPoint`),
   the mean-discount step from counts fails for a correlated wait and landing
