@@ -1795,6 +1795,41 @@ bound specialises here (`fiftyFiveSixtyFourths_roundK`,
 `fiftyFiveSixtyFourths_roundOptimalLossTruncationAsymptoticConst_sharp`,
 `fiftyFiveSixtyFourths_roundOptimalLossInf_sub_roundOptimalLoss_le_general_noBan_box`).
 
+`WaitWeightNewIdentities.lean` (namespace `SafeAgents.TwoRates.WaitWeightNewIdentities`): further
+wait-weight identities. Reciprocal scaling `w_{a,g}(K) = (a g)^K w_{g^{-1},a^{-1}}(K)` for nonzero
+rates (`waitWeight_reciprocal`) and sign parity `w_{-a,-g}(K) = (-1)^K w_{a,g}(K)` (`waitWeight_neg`);
+binomial comparisons: `w_{a,g}(K) ≤ (a+g)^K` for nonnegative rates, strict for positive rates and
+`K ≥ 2`, and `(a+g)^K ≤ 2^K w_{a,g}(K)` (`waitWeight_le_add_pow`, `waitWeight_lt_add_pow`,
+`add_pow_le_two_pow_mul_waitWeight`). The exact first-moment identity
+`(a - g) * sum_{t ≤ K} t g^t a^(K-t) = g * (w(K) - (K+1) g^K)` (`waitWeight_firstMoment`) has the
+diagonal closed form `K (K+1) / 2 * a^K` (`waitWeight_firstMoment_diag`).
+
+`CrossTupleCumulativeUse.lean` (namespaces `SafeAgents.TwoRates.CrossTupleCumulativeUse` and
+`SafeAgents.TwoRates.CrossThetaCumulativeUse`): cross-tuple plan comparisons changing horizon and
+stock. In the canonical round plan, a longer horizon with no more stock uses at most as much at every
+prefix date, weakly, with strictness and equality characterised
+(`roundUse_roundOptimalPlan_le_of_horizon_lt_of_stock_le`,
+`roundUse_roundOptimalPlan_lt_of_horizon_lt_of_stock_le_iff`,
+`roundPrefixUse_roundOptimalPlan_le_of_horizon_lt_of_stock_le`,
+`roundPrefixUse_roundOptimalPlan_lt_of_horizon_lt_of_stock_le_iff`,
+`roundPrefixUse_roundOptimalPlan_eq_of_horizon_lt_of_stock_le_iff`,
+`roundPrefixUse_roundOptimalPlan_lt_stock_of_horizon_lt_of_stock_le`), and the prefix truncation error
+is weakly decreasing, again with strict and equality characterisations
+(`roundPrefixUseTruncationError_le_of_horizon_lt_of_stock_le`,
+`roundPrefixUseTruncationError_lt_of_horizon_lt_of_stock_le_iff`,
+`roundPrefixUseTruncationError_eq_of_horizon_lt_of_stock_le_iff`). On the worked three-round slice
+`a = 15/16`, `g = 1/16`, changing exponent and stock together: explicit ratio, normalisation,
+threshold, ban, plan and prefix values at exponents one and three (`k_theta_one`, `k_theta_three`,
+`c0_theta_one`, `c0_theta_three`, `D_theta_one`, `D_theta_three`, `threshold_theta_one`,
+`threshold_theta_three`, `ban_theta_one`, `ban_theta_three`, `plan_theta_one`, `plan_theta_three`,
+`prefix_theta_one_one`, `prefix_theta_one_two`, `prefix_theta_one_three`, `prefix_theta_three_one`,
+`prefix_theta_three_two`, `prefix_theta_three_three`), the stock scalings
+(`prefix_theta_one_one_mul`, `prefix_theta_one_two_mul`, `prefix_theta_three_one_mul`,
+`prefix_theta_three_two_mul`), the cross-exponent-stock prefix comparisons
+(`crossThetaStock_prefix_one_iff`: `69 S < 70 R`; `crossThetaStock_prefix_two_iff`:
+`1311 S < 1855 R`) and the stock-doubling reversal of the first-prefix comparison
+(`crossThetaStock_reversal`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
