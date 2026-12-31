@@ -392,7 +392,9 @@ import Trial.Power.Axioms.CrossThetaFreshThreeRoundSlice
 import Trial.Power.Axioms.CrossThetaNonBalancedGeneral
 import Trial.Power.Axioms.CrossThetaSevenEighthsGeneral
 import Trial.Power.Axioms.CrossThetaSuffixUse
+import Trial.Power.Axioms.CrossThetaThreeFifthsThirtySecondGeneral
 import Trial.Power.Axioms.CrossThetaThreeQuartersSixteenthGeneral
+import Trial.Power.Axioms.CrossThetaTwoThirdsSixteenthGeneral
 import Trial.Power.Axioms.CrossTupleCumulativeUse
 import Trial.Power.Axioms.Findings
 import Trial.Power.Axioms.FirstIP34E
@@ -547,6 +549,7 @@ import Trial.Power.Axioms.WaitWeightCrossRatio
 import Trial.Power.Axioms.WaitWeightDecomposition
 import Trial.Power.Axioms.WaitWeightEighthMomentAndWeightedConvolutions
 import Trial.Power.Axioms.WaitWeightEleventhMoment
+import Trial.Power.Axioms.WaitWeightFifteenthMomentAndSixthBinomialIndexMoments
 import Trial.Power.Axioms.WaitWeightFoldBridge
 import Trial.Power.Axioms.WaitWeightFourteenthMomentAndFifthBinomialIndexMoments
 import Trial.Power.Axioms.WaitWeightFourthMoment
@@ -609,6 +612,7 @@ import Trial.Power.OwnReference.MiddleCubicCriticalPointSharpLocation
 import Trial.Power.OwnReference.MiddleCubicFourthOrderStatics
 import Trial.Power.OwnReference.MiddleCubicGapRatioDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioEighthDerivatives
+import Trial.Power.OwnReference.MiddleCubicGapRatioEleventhDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioFifthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioFourthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioHigherDerivatives
@@ -646,6 +650,7 @@ import Trial.Power.OwnReference.ParCrossLawPositiveStrength
 import Trial.Power.OwnReference.ParCurvedEighthOrderRates
 import Trial.Power.OwnReference.ParCurvedFifthOrderDefectRates
 import Trial.Power.OwnReference.ParCurvedFourthOrderDefectRates
+import Trial.Power.OwnReference.ParCurvedNinthOrderRates
 import Trial.Power.OwnReference.ParCurvedSecondOrderDefectRates
 import Trial.Power.OwnReference.ParCurvedSeventhOrderRates
 import Trial.Power.OwnReference.ParCurvedSixthOrderDefectRates
@@ -703,6 +708,7 @@ import Trial.Power.OwnReference.RoundChoiceLimits
 import Trial.Power.OwnReference.RoundChoiceStrengthHomotopy
 import Trial.Power.OwnReference.RoundSoftStrengthHomotopy
 import Trial.Power.OwnReference.SevenEightySecondsBridge
+import Trial.Power.OwnReference.SixtyNineEightySecondsBridge
 import Trial.Power.OwnReference.SmallStrengthEquality
 import Trial.Power.OwnReference.SoftmaxHomotopy
 import Trial.Power.OwnReference.StockChain
@@ -784,6 +790,7 @@ import Trial.Power.OwnReference.FiveFortyFirstsBridge
 import Trial.Power.OwnReference.FoldMobiusConjugacy
 import Trial.Power.OwnReference.FoldMobiusCrossRatio
 import Trial.Power.OwnReference.FoldMobiusExactIterates
+import Trial.Power.OwnReference.FoldMobiusFifteenEightyEighthsFiveTwelfths
 import Trial.Power.OwnReference.FoldMobiusFreshRationalExtras
 import Trial.Power.OwnReference.FoldMobiusFreshRationalIterates
 import Trial.Power.OwnReference.FoldMobiusLoci
@@ -899,8 +906,10 @@ import Trial.Power.OwnReference.SwitchSteerBranch
 import Trial.Power.OwnReference.SwitchSteerOwn
 import Trial.Power.OwnReference.SwitchSteerOwnLimits
 import Trial.Power.OwnReference.ThirtyFiveSixtyTwosBridge
+import Trial.Power.OwnReference.ThirtyTwoFortyFirstsBridge
 import Trial.Power.OwnReference.TwoOneOneSliceCounterexamples
 import Trial.Power.OwnReference.TwoRatesBridge
+import Trial.Power.OwnReference.UniformBoxDecicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxFiveSixthsSixtyFourthCubicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxLogTwoQuarterCertificates
 import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily

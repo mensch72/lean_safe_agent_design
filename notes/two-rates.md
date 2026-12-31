@@ -2305,6 +2305,53 @@ algebraic cross-theta-stock if-and-only-if thresholds and boundary and reversal 
 `nb58s_prefix_two_boundary_and_reversal`, `nb58s_suffix_one_boundary_and_reversal`,
 `nb58s_suffix_two_boundary_and_reversal`).
 
+
+`CrossThetaTwoThirdsSixteenthGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaTwoThirdsSixteenthGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 2/3`, `g = 1/16`, keeping
+`theta > 0` arbitrary. The first-interior base is `3/16` and the geometric base `1/16`; both
+`k` and `c0` strictly increase with `theta` (`nb23s_roundK_strictMono`, `nb23s_roundC0_strictMono`,
+`nb23s_roundD_strictMono`), the strict no-ban regime holds for every `theta > 0`
+(`nb23s_threshold`, `nb23s_ban_eq_zero`, `nb23s_plan_eq_cand`), and both prefixes strictly
+decrease and both suffixes strictly increase between arbitrary `0 < theta < theta'` at every
+positive stock (`nb23s_prefix_one_strictAnti`, `nb23s_prefix_two_strictAnti`,
+`nb23s_suffix_one_strictMono`, `nb23s_suffix_two_strictMono`, `nb23s_prefix_full`). With
+`s = sqrt 3` and `t = sqrt s`, at `theta = 1` the values are `k = 1/4`, `c0 = s/4`,
+`D = (48 + 5 s)/48`, and at `theta = 3` they are `k = 1/2`, `c0 = t/2`, `D = (4 + t)/4`
+(`nb23s_k_one`, `nb23s_k_three`, `nb23s_c0_one`, `nb23s_c0_three`, `nb23s_D_one`,
+`nb23s_D_three`), with exact cross-theta-stock if-and-only-if thresholds and positive boundary
+stocks and reversal witnesses.
+
+`CrossThetaThreeFifthsThirtySecondGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaThreeFifthsThirtySecondGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 3/5`, `g = 1/32`, keeping
+`theta > 0` arbitrary. The first-interior base is `5/64` and the geometric base `1/32`; with
+`s = sqrt 5`, `r = sqrt 2`, `q = sqrt s` and `u = sqrt r`, at `theta = 1` the values are
+`k = r/8`, `c0 = s/8`, `D = (320 + 16 s + 2 s r)/320`, and at `theta = 3` they are
+`k = r u/4`, `c0 = q r/4`, `D = (40 + 4 q r + 2 q u)/40` (`nb35s_k_one`, `nb35s_k_three`,
+`nb35s_c0_one`, `nb35s_c0_three`, `nb35s_D_one`, `nb35s_D_three`). The no-ban regime
+(`nb35s_threshold`, `nb35s_ban_eq_zero`, `nb35s_plan_eq_cand`), strict prefix decrease and suffix
+increase (`nb35s_prefix_one_strictAnti`, `nb35s_prefix_two_strictAnti`,
+`nb35s_suffix_one_strictMono`, `nb35s_suffix_two_strictMono`, `nb35s_prefix_full`) and the exact
+cross-theta-stock if-and-only-if thresholds are proved
+(`nb35s_crossThetaStock_prefix_one_three_one_iff`,
+`nb35s_crossThetaStock_prefix_two_three_one_iff`,
+`nb35s_crossThetaStock_suffix_one_one_three_iff`,
+`nb35s_crossThetaStock_suffix_two_one_three_iff`).
+
+`WaitWeightFifteenthMomentAndSixthBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightFifteenthMomentAndSixthBinomialIndexMoments`): the exact fifteenth
+wait-weight moment with its Eulerian and correction polynomials and recursion
+`waitWeightFifteenthQ_rec`, the division-free identity `waitWeight_fifteenthMoment` for arbitrary
+real rates and every horizon and its diagonal Faulhaber form `waitWeight_fifteenthMoment_diag`.
+The sixth-index-weighted binomial development uses one general falling-factorial summation lemma
+(`binomial_falling_pow_sum`) with Stirling coefficients `1, 31, 90, 65, 15, 1`, the sixth-power sum
+`binomial_sixth_pow_sum` and the shifted sum `binomial_sixth_mul_pow_sum`, yielding the all-order
+generating identities `waitWeight_binomial_sextic_index_generating`,
+`waitWeight_binomial_sextic_index_sum`,
+`waitWeight_binomial_cross_sextic_index_generating` and
+`waitWeight_binomial_cross_sextic_index_sum`.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
