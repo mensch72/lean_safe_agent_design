@@ -2102,6 +2102,19 @@ points of the dominated and dominating aggregation laws, not just their fixed-po
 `not_generalExtremum_and_secondExtremum_at_parMidPowerOnly_of_endpoint_lt`,
 `not_dualExtremum_and_secondExtremum_at_parMidPowerOnly_of_endpoint_lt`).
 
+`StockOwnFoldThresholdGammaRThresholdSecondOrder.lean` (namespace
+`…OwnFixedPoint.FoldThresholdRates`): threshold-level second-order expansions at large `γr`.
+Combining the exact second-order loss-ratio expansion with the quadratic Möbius remainder bounds
+gives map-level bounds (`abs_foldLowerMobius_comp_gammaR_secondOrder_le`,
+`abs_foldUpperMobius_comp_gammaR_secondOrder_le`) and hence explicit bounds on both fold
+thresholds after subtracting their first-order `1/γr` terms: for `γr ≥ 1` the lower threshold is
+within an explicit constant over `γr²` of
+`log 2 (1 − √c)/(1 + √c) + log 2 (S − c)/(γr √c (1 + √c)²)`
+(`abs_stockOwnFoldLowerStrengthThreshold_gammaR_secondOrder_le`), and for `γr ≥ 2` the upper
+threshold is within an explicit constant over `γr²` of
+`log 2 (1 + √c)/(1 − √c) − log 2 (S − c)/(γr √c (1 − √c)²)`
+(`abs_stockOwnFoldStrengthThreshold_gammaR_secondOrder_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
