@@ -434,6 +434,7 @@ import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
+import Trial.Power.Axioms.TwoRatesFixedStateRegimes
 import Trial.Power.Axioms.TwoRatesFixedStateStructure
 import Trial.Power.Axioms.TwoRatesGammaRange
 import Trial.Power.Axioms.TwoRatesGeneralAccount
@@ -519,6 +520,7 @@ import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParScaledOwnBranch
 import Trial.Power.OwnReference.ParStrictFixedPointSeparation
+import Trial.Power.OwnReference.ParStrictFixedPointSeparationBelowHalf
 import Trial.Power.OwnReference.ParThresholdOwnBranch
 import Trial.Power.OwnReference.ParZeroStrength
 import Trial.Power.OwnReference.ParZeroStrengthBridge
@@ -575,6 +577,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdEtaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammaRSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammaRThresholdSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammahInfinityRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdGammahInfinitySecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammahZeroSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdLogarithmicRates
