@@ -3669,6 +3669,20 @@ defect at `+∞` and of the sigmoid at `-∞`
 (`tendsto_one_sub_sigmoid_alt_remainder_third_order_atTop`,
 `tendsto_sigmoid_alt_remainder_third_order_atBot`).
 
+`FoldMobiusLoci.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldMobiusLoci`): monotonicity,
+inverses and composition loci of the fold argument maps. For positive `L` the upper argument map is
+positive and strictly monotone on `(-1, 1)`, the lower is positive and strictly antitone
+(`foldUpperArgMap_pos`, `foldLowerArgMap_pos`, `foldUpperArgMap_strictMonoOn`,
+`foldLowerArgMap_strictAntiOn`), with two-sided inverses on the coordinate (`foldUpperArgMap_inv_coord`,
+`foldUpperArgMap_left_inv`, `foldUpperArgMap_right_inv`, `foldLowerArgMap_inv_coord`,
+`foldLowerArgMap_left_inv`, `foldLowerArgMap_right_inv`), negation symmetry
+(`foldLowerArgMap_eq_upperArgMap_neg`, `foldUpperArgMap_eq_lowerArgMap_neg`), inversion of the
+coordinate (`foldUpperArgMap_inv`, `foldLowerArgMap_inv`), the product law
+`foldUpperArgMap L x * foldLowerArgMap L x = L^2`, and the four composition laws for upper and
+lower argument maps plus the unit-`L` specialisations (`foldUpperArgMap_comp_upper`,
+`foldLowerArgMap_comp_lower`, `foldUpperArgMap_comp_lower`, `foldLowerArgMap_comp_upper`,
+`foldUpperArgMap_comp_one`, `foldLowerArgMap_comp_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

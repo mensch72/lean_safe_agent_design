@@ -739,6 +739,7 @@ import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
 import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
+import Trial.Power.OwnReference.FoldMobiusLoci
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
 import Trial.Power.OwnReference.FoldSensitivityDerivativeBounds
