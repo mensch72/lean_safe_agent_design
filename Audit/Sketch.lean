@@ -546,6 +546,7 @@ import Trial.Power.Axioms.WaitWeightRatioAudit
 import Trial.Power.Axioms.WaitWeightRatioLimits
 import Trial.Power.Axioms.WaitWeightResidualIdentities
 import Trial.Power.Axioms.WaitWeightSecondOrder
+import Trial.Power.Axioms.WaitWeightSeventhMoment
 import Trial.Power.Axioms.WaitWeightSixthMoment
 import Trial.Power.Axioms.WaitWeightSumConvolution
 import Trial.Power.Axioms.WaitWeightThirdMoment
@@ -744,6 +745,7 @@ import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
 import Trial.Power.OwnReference.FoldSensitivityDerivativeBounds
 import Trial.Power.OwnReference.FoldThresholdGapBounds
+import Trial.Power.OwnReference.FoldThresholdGapPeakAudit
 import Trial.Power.OwnReference.FoldThresholdLipschitzBox
 import Trial.Power.OwnReference.FoldThresholdMobiusAlgebra
 import Trial.Power.OwnReference.FoldThresholdMobiusComposition

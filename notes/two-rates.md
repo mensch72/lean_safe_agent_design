@@ -2035,6 +2035,11 @@ dated uses at exponents one and three are explicit at every date
 `use_theta_one_zero`, `use_theta_one_one`, `use_theta_one_two`, `use_theta_three_zero`,
 `use_theta_three_one`, `use_theta_three_two`).
 
+`WaitWeightSeventhMoment.lean` (namespace `SafeAgents.TwoRates.WaitWeightSeventhMoment`): the exact
+seventh-moment identity for wait weights, valid for all real rates and every horizon without
+denominator hypotheses (Eulerian coefficients `1, 120, 1191, 2416, 1191, 120, 1`), with the diagonal
+Faulhaber closed form (`waitWeight_seventhMoment`, `waitWeight_seventhMoment_diag`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

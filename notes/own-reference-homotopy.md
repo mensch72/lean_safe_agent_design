@@ -3683,6 +3683,19 @@ lower argument maps plus the unit-`L` specialisations (`foldUpperArgMap_comp_upp
 `foldLowerArgMap_comp_lower`, `foldUpperArgMap_comp_lower`, `foldLowerArgMap_comp_upper`,
 `foldUpperArgMap_comp_one`, `foldLowerArgMap_comp_one`).
 
+`FoldThresholdGapPeakAudit.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldGapPeakAudit`):
+the fold-threshold separation and its loss-ratio peak. On the positive part of the interval below the
+loss-ratio peak the threshold gap is strictly antitone, beyond the peak strictly monotone
+(`stockOwnFoldThresholdGap_strictAntiOn_lossPeak_left`,
+`stockOwnFoldThresholdGap_strictMonoOn_lossPeak_right`), and has a strict global minimum at the
+loss-ratio peak (`stockOwnFoldThresholdGap_lossPeak_lt_of_ne`). In the `γh = 8` unit slice the loss
+constants are strictly ordered (`stockLossS_lt_stockLossC_eight_one_one`), the loss-ratio peak is
+exactly `2/3` (`lossPeakGamma_eight_one_one`), at every positive discount other than `2/3` the
+separation is strictly larger than at the peak
+(`stockOwnFoldThresholdGap_eight_two_thirds_lt_of_ne`), and the separation is neither monotone nor
+antitone in the robot discount (`not_monotone_stockOwnFoldThresholdGap_gammaR_eight_one_one`,
+`not_antitone_stockOwnFoldThresholdGap_gammaR_eight_one_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
