@@ -422,6 +422,7 @@ import Trial.Power.Axioms.TwoRatesChoiceWait
 import Trial.Power.Axioms.TwoRatesDateStatics
 import Trial.Power.Axioms.TwoRatesDiscountLimits
 import Trial.Power.Axioms.TwoRatesChoices
+import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
@@ -436,6 +437,7 @@ import Trial.Power.Axioms.TwoRatesInfMarginal
 import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesOptimalBan
+import Trial.Power.Axioms.TwoRatesOptimalDiscountEndpoints
 import Trial.Power.Axioms.TwoRatesOptimalHorizon
 import Trial.Power.Axioms.TwoRatesOptimalHorizonStatics
 import Trial.Power.Axioms.TwoRatesOptimalPolicy
@@ -542,6 +544,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaryQuantitative
 import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaryRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
 import Trial.Power.OwnReference.StockOwnFoldThresholdEndpointRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdEtaInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdEtaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammahInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
@@ -621,6 +624,7 @@ import Trial.Power.OwnReference.StockOwnZetaGeneralProjection
 import Trial.Power.OwnReference.StockOwnZetaInfinity
 import Trial.Power.OwnReference.StockOwnZetaInfinityFixedPoint
 import Trial.Power.OwnReference.StockOwnZetaSlice
+import Trial.Power.OwnReference.StrictAggregationDominance
 import Trial.Power.OwnReference.SwitchAggregations
 import Trial.Power.OwnReference.SwitchAnyAudit
 import Trial.Power.OwnReference.SwitchGeneral
