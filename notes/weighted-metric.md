@@ -1830,8 +1830,7 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   `countedLow_eq_lowOf_openHierPowerDivisor`) and the five-axiom ranking family
   (`powerFamilyAxioms_iff`); and `BirthsCountedTime.lean` shows that over time
   evaluation-independence holds exactly when every normalised weight `w s h u / n s u` is
-  independent of the evaluation `s` (`lowFrom_evalIndependent_iff_normalized`). The general
-  over-time list with a varying divisor remains open. `BirthsCountedTimeDivisor.lean`: with a
+  independent of the evaluation `s` (`lowFrom_evalIndependent_iff_normalized`). `BirthsCountedTimeDivisor.lean`: with a
   divisor `n s u = d (∑ h, w s h u)` of the total weight and evaluation-independent raw weights
   the axioms CutOwn and SameOrder hold (`cutOwn_and_sameOrder_of_totalWeightDivisor`), while a
   four-state fork with `n = 4` at one situation and `1` elsewhere breaks SameOrder
