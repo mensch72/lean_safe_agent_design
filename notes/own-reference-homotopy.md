@@ -2510,6 +2510,22 @@ the lower, upper and two-sided estimates
 `abs_foldUpperMobius_secondOrder_remainder_le_uniform_box_of_error`,
 `abs_foldUpperMobius_secondOrder_remainder_le_uniform_box_twoSided_of_error`).
 
+`LossRatioExplicitSharpnessTwoThirds.lean` (namespace `…ExplicitLossRatioSharpnessTwoThirds`):
+equality refinements for the exact optimal quadratic loss ratio and a second rational sharpness
+witness. For `0 < S < c < 1` the defect of the optimal quadratic loss ratio is a positive multiple
+of a square, so equality in its uniform bound holds exactly at the positive stationary point
+`lossPeakGamma S c` (`loss_gap_eq_optimalLossRatio_iff`) and is strict elsewhere
+(`loss_gap_lt_optimalLossRatio_of_ne`). At `S = 2/3`, `c = 5/6` the peak is `γ = 2`
+(`lossPeakGamma_two_thirds_five_sixths`), the optimal and uniform loss ratios are `1/4`
+(`optimalLossRatio_two_thirds_five_sixths`, `uniformLossRatio_two_thirds_five_sixths`), the
+quadratic loss ratio attains `1/4` at `γ = 2`
+(`quadraticLossRatio_two_thirds_five_sixths_two`), the exact defect is `(1/24)(γ − 2)^2`
+(`optimalLossRatio_sub_gap_two_thirds_five_sixths`), giving the quarter bound
+(`loss_gap_le_one_quarter_two_thirds_five_sixths`), equality exactly at `γ = 2`
+(`loss_gap_eq_one_quarter_iff_two_thirds_five_sixths`), strictness elsewhere
+(`loss_gap_lt_one_quarter_of_ne_two_two_thirds_five_sixths`) and sharpness of `1/4`
+(`one_quarter_le_of_forall_loss_gap_bound_two_thirds_five_sixths`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

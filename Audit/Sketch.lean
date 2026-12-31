@@ -444,6 +444,7 @@ import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesFixedStateBoundary
 import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
+import Trial.Power.Axioms.TwoRatesFixedStateGeneralGlobal
 import Trial.Power.Axioms.TwoRatesFixedStateGeneralMinimizer
 import Trial.Power.Axioms.TwoRatesFixedStateGrowing
 import Trial.Power.Axioms.TwoRatesFixedStateMinimizer
@@ -516,6 +517,7 @@ import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.LossRatioExplicitSharpness
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessEight
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessFiveEighths
+import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoThirds
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParAggregationRigidity

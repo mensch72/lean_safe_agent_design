@@ -1353,6 +1353,14 @@ of its derivative on the right of the critical point is nonnegative
 (`twoRoundStockCoef_nonneg`), and the loss is strictly monotone on `[R/(1+d), R)`
 (`twoRoundStockLoss_rpow_monotoneOn`).
 
+`TwoRatesFixedStateGeneralGlobal.lean` (namespace `SafeAgents.TwoRates`): the global fixed-stock
+minimiser of the two-round value for general `θ > 0`. The stock-limited branch is the real-power
+loss `x^(−θ) + g (1 − a)^θ (R − x)^(−θ)` (`roundFixedStateValue_two_eq_stockLimited_rpow`), whose
+critical-point value is `(1 + d)^(θ+1) / R^θ` with `d = (g (1 − a)^θ)^(1/(θ+1))`
+(`roundFixedStateValue_two_critical_rpow`). If `a (1 + d) ≤ 1` the unconstrained critical point is
+the global minimiser on `(0, R)` (`roundFixedStateValue_two_isMinOn_critical_rpow`); otherwise the
+regime crossing `a R` is the global minimiser (`roundFixedStateValue_two_isMinOn_cross_rpow`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
