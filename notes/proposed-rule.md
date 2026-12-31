@@ -2273,3 +2273,13 @@ listed prevention capability at thresholds above the floor `ε`
 readings can separate for one harm: in the corridor of `RemarksWays.lean` the risk reading and its
 matching backward degree (variant 3) are `1`, while the helped, worst-case and negligence readings
 and their degrees (variants 1, 2 and 4) are `0` (`corridor_readings_separate`).
+Further: `Trial/Rules/ProposalHarmReadings.lean` proves for one harm and `D.Ok` the pointwise
+bounds `harmHelped_le_harmRisk`, `harmNegligence_le_harmRisk` and at path level
+`helped_degree_le_risk_degree`, `negligence_degree_le_risk_degree` for the backward degrees of
+`D.harmEvent`, and `exists_answers_helped` for an answer attaining the helped reading.
+`Trial/Rules/ProposalNetLoss.lean` proves zero net charge can accompany a 1-to-0 transfer of
+prevention capability and switching probability `1/2` for every `B` (`transfer_overseerLoss`,
+`transfer_charges`, `transfer_capabilities`, `exists_netLoss_transfer`).
+`Trial/Rules/ProposalBoundsTail.lean` transfers the tail bound from the unprevented deficit to the
+prevention capabilities of the listed cells (`preventionFailure_le_deficitTail`,
+`Held.play_steer_prevention_tail`, `Held.play_steer_prevention_probability`).

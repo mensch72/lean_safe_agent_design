@@ -168,6 +168,8 @@ relationship between the two gammas narrowly?"
   value `G/2`, offer classes separated, and a `cosh` bound for fair offers.
   `Trial/Rules/ProposalBoundsSteer.lean`, `ProposalDegreeCorridor.lean`: tail bound and prevention
   bound from the rule's steer budget; a corridor where the harm readings separate.
+  `ProposalHarmReadings.lean`, `ProposalNetLoss.lean`, `ProposalBoundsTail.lean`: degree bounds
+  for one harm, a zero-charge net loss transfer and the prevention tail.
   `Trial/Power/BirthsCountedAgg.lean`: aggregate-power axiom lists for situation-dependent
   effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
   `BirthsCountedMean.lean`, `BirthsCountedLevel.lean`, `BirthsCountedDemands.lean`,
