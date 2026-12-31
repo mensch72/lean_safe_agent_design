@@ -224,6 +224,12 @@ relationship between the two gammas narrowly?"
   `UncertainIndependentHierarchy.lean`: product next law gives `TimeRule` for the random-duration
   hierarchy (`timeRule_randomL_of_independent`). `UncertainIndependentWaitCap.lean`: event/cap
   route (`lowOf_lowRuleUnit_independentRandMove_eq_eventRule`).
+  `Trial/Power/UncertainMeasure.lean`: measure-theoretic posterior `posteriorIntegral`, Bayes
+  identity `integral_posteriorIntegral`, sequential composition `posteriorIntegral_seq`.
+  `UncertainMeasureMetric.lean`: integral level `levelPMeasure` and weighted distance
+  `weightedDist`. `UncertainAtomicMeasure.lean`: atomic prior bridge `atomicMeasure`.
+  `UncertainMeasureCounterexample.lean`: null-evidence and non-integrability counterexamples
+  (`naive_bayes_identity_counterexample`).
   `Trial/Rules/WideOwnNearTie.lean`: a one-state near-tie reverses the own-levels pick
   (`exists_near_tie_pick_flip`: level error at most `δ` but the picks at distance `1/4`).
   `WideOwnHelped.lean`: some people's answer attains the finite helped harm minimum

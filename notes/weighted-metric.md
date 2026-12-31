@@ -1200,6 +1200,30 @@ situation, zero discount and `κ = 2`, all per-model `TimeRule` holding, and bot
 constant and non-summable, so the conclusion fails
 (`beliefs_timeRule_tsum_fails_without_weighted_summability`).
 
+**Uncountable models.** `Trial/Power/UncertainMeasure.lean`: on a measurable model space `M` with
+likelihood `l : M → O → ℝ≥0`, the seen chance `seenChanceIntegral μ l o = ∫⁻ m, l m o ∂μ` and the
+posterior `posteriorIntegral μ l o = μ.withDensity (fun m => l m o / Z o)`; a zero seen chance gives
+the zero measure (`posteriorIntegral_eq_zero_of_seenChance_eq_zero`,
+`not_isProbabilityMeasure_posteriorIntegral_of_seenChance_eq_zero`), a positive one a probability
+measure (`isProbabilityMeasure_posteriorIntegral`), with the Bayes identity `integral_posteriorIntegral`,
+`seenChance_mul_integral_posteriorIntegral`, and composition of two observations
+(`seqLikelihoodIntegral`, `seenChance_seqIntegral`, `posteriorIntegral_seq`); a bounded likelihood is
+integrable (`integrable_likelihood_of_le_one`). `Trial/Power/UncertainMeasureMetric.lean`: the
+integral order-`η` level `levelPMeasure η μ f` (`lowOf_levelPMeasure`, `levelPMeasure_const`,
+`levelPMeasure_mono`, `levelPMeasure_zero_exponent`), agreeing with the finite and countable cases
+(`levelPMeasure_fintype`, `levelPMeasure_countable`), and the weighted distance `weightedDist` with
+the metric laws and monotonicity in the weight (`weightedDist_self`, `weightedDist_triangle`,
+`weightedDist_congr_ae`, `weightedDist_mono`). `Trial/Power/UncertainAtomicMeasure.lean`: an atomic
+prior `atomicMeasure S₀ p` on a countable subset of an arbitrary measurable space
+(`integral_atomicMeasure`, `isProbabilityMeasure_atomicMeasure`) and its bridges to the `tsum`
+definitions (`seenChanceMeasure_atomicMeasure`, `levelPMeasure_atomicMeasure`,
+`seenChanceMeasure_mul_integral_atomicPosterior`). `Trial/Power/UncertainMeasureCounterexample.lean`:
+the non-integrable likelihood `invLikelihood` on `[0, 1]` has `naiveSeen = 0`, so the naive Bayes
+identity fails (`naive_bayes_identity_counterexample`), a zero lintegral `withDensity` is zero
+(`withDensity_eq_zero_of_lintegral_eq_zero`), and integral linearity fails without integrability
+(`integral_add_without_integrability_counterexample`). The aggregate time rule on a general
+uncountable model space is not yet proved.
+
 ### 7.3 Which chance counts if others act, too
 
 The metric reads, for each waypoint, the chance to reach it when aiming at it, discounted by the
@@ -1997,7 +2021,11 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   limits of cut plays are asked as well is open, since a rival formula need not have such limits.
 * Models that are uncertain among several (Section 7.2): infinitely many models beyond a belief
   supported on a finite set — the countable case is done (Bayes update, time rule for `η ≠ 0` and
-  `η = 0`, model-dependent discounts, and the summability obstructions); and the rule on a
+  `η = 0`, model-dependent discounts, and the summability obstructions); on a general measurable
+  model space the Bayes update (`UncertainMeasure`), the integral level and weighted distance
+  (`UncertainMeasureMetric`), the atomic bridge (`UncertainAtomicMeasure`) and integrability
+  counterexamples (`UncertainMeasureCounterexample`) are on main, while the aggregate time rule over
+  an uncountable space is open; and the rule on a
   hierarchy: the model-dependent discounts lift (`UncertainHierarchyModelDiscount`), the
   factorized `TimeRule` has a unique fixed point for any finite state space (`UncertainTimeRuleFixedPoint`),
   the mean-discount step from counts fails for a correlated wait and landing
