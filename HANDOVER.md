@@ -113,8 +113,9 @@ relationship between the two gammas narrowly?"
   `Trial/Power/WideMoveScoreContinuity.lean` continuity of the stay/later split on sound numbers
   (`continuous_levelL_staySplit_of_sound`), `Trial/Power/WideMoveSound.lean` continuity of the Move
   value in a one-state update for measurable behaviours (`wideQMove_contOn_of_measurable`), and
-  `Trial/Power/WideMoveDirectChoice.lean` the degenerate cases `β = 0` and `η = 0`. Existence for
-  general durations is open (`notes/weighted-metric.md`, Section 7.5).
+  `Trial/Power/WideMoveDirectChoice.lean` the degenerate cases `β = 0` and `η = 0`, and
+  `Trial/Power/WideMoveDurationZero.lean` the case `ωr = 0`. Existence for general durations is open
+  (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

@@ -1475,7 +1475,11 @@ continuity of the Move value in a one-state update when the old numbers are soun
 and hence for every measurable behaviour under the usual continuity and positivity hypotheses
 (`wideQMove_contOn_of_measurable`): that is the hypothesis `hcont` for measurable behaviours.
 `Trial/Power/WideMoveDirectChoice.lean` settles two degenerate cases of existence
-(`exists_followsMove_of_beta_eq_zero`, `exists_followsMove_of_eta_eq_zero`). The rule that
+(`exists_followsMove_of_beta_eq_zero`, `exists_followsMove_of_eta_eq_zero`).
+`Trial/Power/WideMoveDurationZero.lean` treats zero robot discount rate: then the present-stay
+rule is the ordinary rule (`wideQMove_eq_wideQ_of_omegaR_eq_zero`,
+`followsMove_iff_follows_of_omegaR_eq_zero`) and has a following behaviour
+(`exists_followsMove_of_omegaR_eq_zero`). The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 

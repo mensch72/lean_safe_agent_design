@@ -1362,6 +1362,7 @@ import Trial.Power.WideMoveCongr
 import Trial.Power.WideMoveContinuity
 import Trial.Power.WideMoveDirect
 import Trial.Power.WideMoveDirectChoice
+import Trial.Power.WideMoveDurationZero
 import Trial.Power.WideMoveEmpty
 import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveGrid
