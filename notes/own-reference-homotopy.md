@@ -1733,6 +1733,32 @@ and, under the strictly antitone loss-to-probability map, in the hold probabilit
 `stockMiddleFixedPoint_probability_signChange_brackets`,
 `stockMiddleFixedPoint_probability_middle_brackets`).
 
+`StockOwnFoldThresholdBoundaryQuantitative.lean` (namespace
+`…OwnFixedPoint.FoldThresholdRates`): quantitative estimates for the pure-loss ratio of the fold
+thresholds. The ratio is written as a function of `S = stockLossS` and `c = stockLossC`
+(`foldLossRatio`, `stockOwnLossRatio_eq_foldLossRatio`) with denominator positivity,
+nonnegativity and the `< 1` bound, exact left/right difference formulas
+(`foldLossRatio_sub_sub_left`, `foldLossRatio_sub_sub_right`), bracket positivity and sign
+(`foldLossRatio_bracket_pos`, `foldLossRatio_bracket_le`), absolute difference bounds
+(`abs_foldLossRatio_sub_le_of_left`, `abs_foldLossRatio_sub_le_of_right`,
+`abs_foldLossRatio_sub_le`), the Möbius forms of the two thresholds (`foldUpperMobius`,
+`foldLowerMobius`, `stockOwnFoldStrengthThreshold_eq_foldUpperMobius`,
+`stockOwnFoldLowerStrengthThreshold_eq_foldLowerMobius`, `foldUpperMobius_div_eq`,
+`foldLowerMobius_div_eq`), monotonicity in `S` and `c` and membership of the ratio in a box
+(`foldLossRatio_mem_box`).
+
+`ParBranchOrder.lean` (namespace `…Constrained.ParOwnBranch`): ordering of the explicit
+constrained branches and residual zero-strength laws. `highRef` and `lowRef` are order
+isomorphisms (`highRef_le_highRef_iff`, `lowRef_lt_lowRef_iff`), the penalty references are unit
+shifts (`penaltyHighRef_eq_highRef_add_one`, `penaltyLowRef_eq_lowRef_add_one`) with order and
+strict comparison criteria and the special values `5/4` and `-3/4`, `midRef` sits at `1/4` exactly
+when `t = 0` and satisfies the reflection identities, the law-true probabilities and their
+strict increase under penalty are explicit (`high_own_law_true`, `penaltyHigh_own_law_true`,
+`high_own_law_true_lt_penaltyHigh_own_law_true`), and the residual zero-strength pair law has
+half-line and sign criteria (`parScale_zero_law_pair_apply`,
+`parScale_zero_present_lt_full_zero_iff`, `parScale_zero_present_eq_full_zero_iff`,
+`own_parScale_zero_pair_affine_iff_of_full_zero_mul_eq_zero`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

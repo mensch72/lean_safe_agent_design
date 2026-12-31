@@ -806,6 +806,22 @@ Bounded promise sums for contracting choice counts (`TwoRatesChoiceBounded.lean`
 when `A < g`, independently of `θ` (`promiseSum_waitCount_bounded_iff_of_lt_one`,
 `choiceWait_promiseSum_bounded_iff_of_count_lt_one`).
 
+Marginal certificates at the unbounded horizon (`TwoRatesInfMarginal.lean`): the finite canonical
+plans converge pointwise to `roundOptimalPlanInf` and every cumulative marginal value and use
+converges at each fixed date (`tendsto_roundMarginal_optimalPlan`, `tendsto_roundUse_optimalPlan`);
+the infinite optimal plan and the infinite ban candidate are positive, have explicit disjoint
+and tail uses (`roundBanCandVInf_of_ban`, `roundBanCandVInf_at_s`,
+`roundUse_roundBanCandVInf_at_s_pos`, `roundUse_optimalPlanInf_firstBanCrossing_pos`), and satisfy
+the infinite-horizon dominance and marginal price certificate (`RoundMarginalDominanceInf`,
+`RoundMarginalPriceCertificateInf`, `roundOptimalPlanInf_marginalDominance`,
+`roundOptimalPlanInf_marginalPriceCertificate`), with uniqueness of the price
+(`roundMarginalPriceCertificateInf_unique`, `roundMarginalCertificate_price_unique`). First-order
+marginal value of a delayed release (`TwoRatesAssetMarginal.lean`): the derivative of the
+one-moment release value (`hasDerivAt_waitMomentReleaseValue`,
+`hasDerivAt_waitMomentReleaseValue_zero`) and of the delayed-release value, which agrees near
+zero with the sum of the moment-wise marginal values (`hasDerivAt_waitDelayedReleaseSum`,
+`waitDelayedReleaseValue_eventuallyEq_sum`, `hasDerivAt_waitDelayedReleaseValue`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
