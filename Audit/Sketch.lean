@@ -515,6 +515,7 @@ import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
 import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WaitWeightCasoratian
+import Trial.Power.Axioms.WaitWeightDecomposition
 import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightMinMax
 import Trial.Power.Axioms.WaitWeightSecondOrder

@@ -1635,6 +1635,12 @@ canonical plan has zero optimal ban (`roundOptimalBan_highGain`), explicit peak 
 proper nonempty prefix uses strictly less stock at the larger gain while both plans consume the
 whole stock over all three rounds (`roundPrefixUse_gain_lt_example`).
 
+`WaitWeightDecomposition.lean` (namespace `SafeAgents.TwoRates.WaitWeightDecomposition`): the exact
+two-block decomposition of a wait weight at an arbitrary split,
+`w(m+n+1) = a^(n+1) w(m) + g^(m+1) w(n)` for all real `a, g` and naturals `m, n`
+(`waitWeight_add_add_one`), and its symmetric odd-index factorisation
+`w(2K+1) = (a^(K+1) + g^(K+1)) w(K)` (`waitWeight_two_mul_add_one`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
