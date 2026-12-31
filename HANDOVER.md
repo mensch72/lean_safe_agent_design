@@ -168,6 +168,9 @@ relationship between the two gammas narrowly?"
   comparisons with `HumanModel.trajCount` (embedding bound, cherry, variational).
   `Trial/Power/Axioms/TwoRatesStepAccount.lean`, `TwoRatesInitialAccount.lean`: the step-by-step
   account of two-rates §9 (bounded iff Axiom A; initial account).
+  `Trial/Rules/ProposalSoftAssistJoint.lean`, `ProposalSoftAssistAxioms.lean`, `TeamJoint.lean`,
+  `ProposalResponsibilityIndependence.lean`: question 9 — joint soft bounds for power, steerability
+  and harm responsibility, and the independence of responsibility from power data.
   `TwoRatesVaryingAccount.lean`, `TwoRatesRequiredFloor.lean`, `TwoRatesStatePath.lean`,
   `TwoRatesStoppingChoice.lean`, `TwoRatesStepRule.lean`: varying factors, required floor,
   state-versus-path, Bellman stopping and the telescoping rule.

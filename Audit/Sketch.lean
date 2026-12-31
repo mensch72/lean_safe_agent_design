@@ -1632,6 +1632,9 @@ import Trial.Rules.ProposalOneChoice
 import Trial.Rules.ProposalPick
 import Trial.Rules.ProposalPlus
 import Trial.Rules.ProposalRange
+import Trial.Rules.ProposalResponsibilityIndependence
+import Trial.Rules.ProposalSoftAssistAxioms
+import Trial.Rules.ProposalSoftAssistJoint
 import Trial.Rules.ProposalStrict
 import Trial.Rules.ProposalTreeWF
 import Trial.Rules.ProposalZero
@@ -1708,6 +1711,7 @@ import Trial.Rules.Solo
 import Trial.Rules.TeamExamples
 import Trial.Rules.TeamExcuse
 import Trial.Rules.TeamHarm
+import Trial.Rules.TeamJoint
 import Trial.Rules.TeamRule
 import Trial.Rules.TeamWeak
 import Trial.Rules.VersionsBestChance

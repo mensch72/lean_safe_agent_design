@@ -2310,3 +2310,19 @@ the risk backward degrees summed over the family equal the path sum of the summe
 and path sums over a harm family are invariant under relabelling and adjoining a dummy agent
 (`backward_degreeSums_relabel`, `backward_degreeSums_dummy_agent`, `contributionSum_family_relabel`,
 `planReachable_family_relabel`).
+
+**Question 9: the three soft-assist constraints together** (31 December 2026).
+`Trial/Rules/ProposalSoftAssistJoint.lean`: `JointBounds` collects soft bounds — a bounded expected
+drop of aggregate long-term power, a bounded probability that a listed prevention capability falls
+below `δ`, and bounds on expected contribution-to-harm readings — from `Held`
+(`jointBounds_ofHeld`), and `homeKept_joint_satisfiable_unique` gives joint satisfiability and
+uniqueness in the kept example. `Trial/Rules/ProposalSoftAssistAxioms.lean`: joint power,
+steerability and harm-responsibility targets in one form; an action meeting all three bounds each
+expected shortfall by the same budget over its strength (`mean_powerLoss_le`, `mean_steerLoss_le`,
+`mean_harmExcess_le`). `Trial/Rules/TeamJoint.lean`: for an arranged team the arranged charge
+combines with actual long-term power and overseer capability (`jointBounds_of_vouches`,
+`obeys_of_vouches`, `vouches_unique_of_turns`). `Trial/Rules/ProposalResponsibilityIndependence.lean`:
+aggregate power and prevention data do not determine responsibility — the gate example with a
+changing model of the human's response has worst-case readings from `0` to `1`
+(`gateSoftAssistBounded_not_unique`, `joint_responsibility_cap_iff_forecast_cap`,
+`joint_zero_responsibility_iff_forecast_zero`, `helped_and_worst_readings_separate`).
