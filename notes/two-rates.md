@@ -1857,6 +1857,34 @@ explicit and show `w(0) < w(1)` and `w(4) < w(3)`, so the sequence is neither mo
 `waitWeight_threeQuarters_zero_lt_one`, `waitWeight_threeQuarters_four_lt_three`,
 `not_monotone_waitWeight_threeQuarters`, `not_antitone_waitWeight_threeQuarters`).
 
+`WaitWeightConvexityAudit.lean` (namespace `SafeAgents.TwoRates.WaitWeightConvexityAudit`): horizon
+convexity of wait weights: counterexamples and a sharp repair. The general second difference of the
+wait-weight sequence is `(a + g - 2) w(K+1) + (1 - a g) w(K)` (`waitWeight_secondDifference_eq`);
+on the diagonal it factors as `a^K (1 - a) ((K+1) - (K+3) a)` (`diagSecondDifference`,
+`diagSecondDifference_eq_factor`), giving nonnegativity of every second difference for nonnegative
+diagonal rates exactly when `a ≤ 1/3` or `1 ≤ a` (`diagSecondDifference_nonneg_of_le_oneThird`,
+`diagSecondDifference_nonneg_of_one_le`, `forall_diagSecondDifference_nonneg_iff`). At `a = 1/2` the
+initial second difference is `-1/4` and at `a = 1/4` it is `3/16`, so global horizon convexity and
+concavity both fail, even on the diagonal
+(`diagSecondDifference_half_zero`, `diagSecondDifference_quarter_zero`,
+`not_forall_diagSecondDifference_nonneg_half`, `not_forall_diagSecondDifference_nonpos_quarter`).
+
+`PlanResidualAccounting.lean` (namespace `SafeAgents.TwoRates.PlanResidualAccounting`): residual-stock
+accounting for the canonical round plan. With `roundResidualStock R a V n = R - roundPrefixUse a V n`
+the residual obeys the one-step recursion `residual (n+1) = residual n - use n`, splits over an
+intermediate interval, equals the suffix total use on a plan exhausting the stock, and is a reindexed
+sum of adjacent count differences (`roundResidualStock_zero`, `roundResidualStock_succ`,
+`roundResidualStock_eq_sum_Ico_add`, `roundResidualStock_eq_roundTotalUse_roundSuffix`,
+`roundResidualStock_eq_sum_range`). For the canonical plan the residual equals the suffix use, is
+`R` through the ban date, vanishes at `K`, is positive exactly before `K`, strictly decreases exactly
+on the active dates, and after the ban has the explicit geometric-tail closed form in the last plan
+coordinate (`roundResidualStock_roundOptimalPlan_eq_suffix`,
+`roundResidualStock_roundOptimalPlan_eq_stock_of_le_optimalBan`,
+`roundResidualStock_roundOptimalPlan_self`,
+`roundResidualStock_roundOptimalPlan_succ_lt_iff`,
+`roundResidualStock_roundOptimalPlan_pos_iff`,
+`roundResidualStock_roundOptimalPlan_eq_geometric_tail`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

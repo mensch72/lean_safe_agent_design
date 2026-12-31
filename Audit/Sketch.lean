@@ -417,6 +417,7 @@ import Trial.Power.Axioms.PlanHorizonComparison
 import Trial.Power.Axioms.PlanHorizonGrowth
 import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.PlanPrefixAccounting
+import Trial.Power.Axioms.PlanResidualAccounting
 import Trial.Power.Axioms.PlanSupportAndUseDynamics
 import Trial.Power.Axioms.PlanSupportDiscountStatics
 import Trial.Power.Axioms.PlanTruncationSharpness
@@ -525,6 +526,7 @@ import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformDiscountStockTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WaitWeightCasoratian
+import Trial.Power.Axioms.WaitWeightConvexityAudit
 import Trial.Power.Axioms.WaitWeightDecomposition
 import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightHorizonMonotonicity
@@ -607,6 +609,7 @@ import Trial.Power.OwnReference.ParPenaltyOwnContinuity
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParRayLimits
+import Trial.Power.OwnReference.ParRayQuantitativeRates
 import Trial.Power.OwnReference.ParReferenceInflection
 import Trial.Power.OwnReference.ParReferenceInflectionMidpoint
 import Trial.Power.OwnReference.ParScaledOwnBranch
@@ -801,6 +804,7 @@ import Trial.Power.OwnReference.SwitchOwnTopological
 import Trial.Power.OwnReference.SwitchSteerBranch
 import Trial.Power.OwnReference.SwitchSteerOwn
 import Trial.Power.OwnReference.SwitchSteerOwnLimits
+import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
 import Trial.Power.OwnReference.ZeroSetProjection
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead

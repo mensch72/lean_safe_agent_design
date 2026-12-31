@@ -3095,6 +3095,36 @@ derivative `-405/8 * (A^2 - 3B)^(-7/2)`, strictly negative
 (`iteratedDeriv_four_monicCubicCriticalPointGap`,
 `iteratedDeriv_four_monicCubicCriticalPointGap_neg`).
 
+`ParRayQuantitativeRates.lean` (namespace `SafeAgents.Constrained.ParRayQuantitativeRates`):
+quantitative exponential rates for the ray limits of `ParRayLimits`. An affine-score Boltzmann
+probability is at most its exponential odds against any fixed action (`boltz_affine_le_exp_sub`),
+so on a fixed-ratio ray every action's probability is bounded by `exp` of the ray slope gap plus the
+residual-score gap (`law_withStrengths_ray_le_exp_sub`). On a two-action menu the ray law is the
+sigmoid of the affine gap (`law_withStrengths_ray_two_eq_sigmoid`), the defect of the first action is
+at most the exponential of the negated gap (`one_sub_law_withStrengths_ray_two_le_exp`, split as an
+explicit constant times `exp (-(t * slope gap))` under a residual-gap bound
+`one_sub_law_withStrengths_ray_two_le_exp_mul_exp_neg`), and on the explicit high-point diagonal at
+reference `1` the defect from probability one is at most `exp (-t)`
+(`one_sub_high_law_diagonal_le_exp_neg`).
+
+`UniformBoxQuadraticThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxQuadraticThetaCertificates`): explicit rational
+evaluation certificates for the uniform-box bounds at the fresh tuple
+`(1/2, 2, 1/32, 4)` with `η/ζ = 2`. The start count is `5/4`, the hold loss `67609/102400`, the use
+loss `17209/25600`, the contraction constant `1227 β / (270436 log 2)`
+(`stockStartCount_quadraticThetaBoxTuple`, `stockHoldLoss_quadraticThetaBoxTuple`,
+`stockUseLoss_quadraticThetaBoxTuple`, `stockOwnContractionConstant_quadraticThetaBoxTuple`). The
+tuple lies in the box `B = 1`, `ρ = 1/32`, `Θ = 2` (`quadraticThetaBoxTuple_mem_uniformBox`), whose
+uniform factor is below `1/16` (`uniformBoxContractionFactor_quadraticThetaBox_lt_sixteenth`); at
+unit strength the pointwise constant is below `1/64`
+(`stockOwnContractionConstant_quadraticThetaBoxTuple_unit_lt_sixtyfourth`), the tuple has a unique
+own-reference fixed point (`quadraticThetaBoxTuple_existsUnique_fixedPoint`), and five steps give a
+millionth certificate on the whole box and from the tuple itself at unit strength
+(`dist_stockOwnIterFrom_quadraticThetaBox_lt_millionth_of_five_le`,
+`dist_stockOwnIterFrom_succ_quadraticThetaBox_lt_millionth_of_five_le`,
+`stockOwnIterOne_sub_half_quadraticThetaBox_lt_millionth_of_five_le`,
+`dist_stockOwnIterFrom_quadraticThetaBoxTuple_lt_millionth_of_four_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
