@@ -514,6 +514,7 @@ import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
 import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WaitWeightGapAudit
+import Trial.Power.Axioms.WaitWeightSecondOrder
 import Trial.Power.Axioms.WorkedSharpTruncation
 import Trial.Power.Axioms.WorkedSharpTruncationFifteenSixteenths
 import Trial.Power.OwnReference.AbstractFixedPointSelection
@@ -670,6 +671,7 @@ import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
 import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
+import Trial.Power.OwnReference.FoldThresholdQuarter
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity

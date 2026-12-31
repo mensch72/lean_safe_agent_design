@@ -1595,6 +1595,11 @@ changes weakly (`waitWeight_lt_of_a_lt`, `waitWeight_lt_of_g_lt`); it obeys the 
 nonnegative and `max a g R < 1` then `R^K waitWeight a g K → 0`
 (`waitWeight_R_tendsto_zero_of_max_mul_lt_one`).
 
+`WaitWeightSecondOrder.lean` (namespace `SafeAgents.TwoRates.WaitWeightSecondOrder`): the
+second-order recurrence for wait weights, with characteristic roots `a` and `g`
+(`waitWeight_succ_succ`), and the uniqueness theorem that this recurrence together with its first
+two values determines the wait-weight sequence (`eq_waitWeight_of_succ_succ`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

@@ -2796,6 +2796,29 @@ the middle root outward (`monicCubic_ordered_roots_lt_of_linearCoefficient_lt_of
 in both regimes (`monicCubic_ordered_root_gaps_lt_of_linearCoefficient_lt_of_pos`,
 `monicCubic_ordered_rootGapRatio_lt_of_linearCoefficient_lt_of_pos` and the `_of_neg` analogues).
 
+`FoldThresholdQuarter.lean` (namespace `…QuarterFoldExplicitInstances`): a rational fold-threshold
+witness at `γh = 1/4` in the positive slice `ζ = 1`, `η = 2`, `γr = 7/24`. The losses are
+`S = 16/25` and `c = 1/4` (`stockLossS_quarter_one_two`, `stockLossC_one_two`); the pure losses are
+rational squares `(221/240)^2` and `(121/120)^2`
+(`stockHoldLoss_quarter_one_seven_twentyfourths_two`,
+`stockUseLoss_quarter_one_seven_twentyfourths_two`,
+`sqrt_stockHoldLoss_quarter_one_seven_twentyfourths_two`,
+`sqrt_stockUseLoss_quarter_one_seven_twentyfourths_two`), the upper and lower zero-discriminant
+strengths are `(463/21) log 2` and `(21/463) log 2`
+(`stockOwnFoldStrengthThreshold_quarter_one_seven_twentyfourths_two`,
+`stockOwnFoldLowerStrengthThreshold_quarter_one_seven_twentyfourths_two`), the fold quadratic is an
+explicit rational square at both thresholds and the discriminant vanishes
+(`stockOwnFoldQuad_quarter_one_seven_twentyfourths_two_upper`,
+`stockOwnFoldQuad_quarter_one_seven_twentyfourths_two_lower`,
+`stockOwnFoldDiscriminant_quarter_one_seven_twentyfourths_two_upper`,
+`stockOwnFoldDiscriminant_quarter_one_seven_twentyfourths_two_lower`), both derivative roots coalesce
+at `242/463` (upper) and `242/21` (lower)
+(`stockOwnFold_roots_quarter_one_seven_twentyfourths_two_upper`,
+`stockOwnFold_roots_quarter_one_seven_twentyfourths_two_lower`), and below the upper threshold there
+is no middle fold and exactly one own-reference fixed point for every nonnegative strength
+(`not_exists_stockOwnMiddleFold_quarter_one_seven_twentyfourths_two_of_lt`,
+`existsUnique_stockOwnFixedPoint_quarter_one_seven_twentyfourths_two_of_lt`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
