@@ -784,6 +784,13 @@ invariant, and strictly decreasing in stock (`roundOptimalLossInf_le_of_discount
 `roundOptimalLossInf_anti_of_a_le`, `roundOptimalLossInf_scale`,
 `roundOptimalLossInf_lt_of_stock_lt`).
 
+Short-stay optimal release time (`TwoRatesReleaseTime.lean`): for `B = ωr − r > 0` and
+`D = A − ωr > 0` the exponential objective `(exp (−B t) − exp (−(B + D) t)) / D`
+(`shortStayReleaseValue`) has the unique global maximiser `log (1 + D / B) / D`
+(`shortStayReleaseTime`), proved without derivatives via the Bernoulli inequality
+(`shortStayReleaseValue_lt_of_ne`, `isGreatest_range_shortStayReleaseValue`,
+`shortStayBestReleaseTime_eq`, `shortStayRateValue_le`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

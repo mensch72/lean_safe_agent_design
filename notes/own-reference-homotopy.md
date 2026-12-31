@@ -1637,6 +1637,38 @@ general-stop equation with the disjunction of the two endpoints
 give `anyLeast`, `anyGreatest`, their monotonicity in strength and the value `1/2` when the
 endpoints agree (`anyLeast_zero`, `anyLeast_eq_half_of_eq`, `anyLeast_mono_strength_of_false_true`).
 
+`StockOwnMiddleCubicDiscriminant.lean` (namespace `…OwnFixedPoint.MiddleCubicDiscriminant`):
+discriminant of the middle-regime own-loss cubic. For a monic cubic the discriminant
+`monicCubicDiscriminant` is the product of squared pairwise root gaps
+(`monicCubicDiscriminant_eq_root_product`) and is positive for three distinct roots
+(`monicCubicDiscriminant_pos_of_three_distinct_roots`); at strength `2 log 2` it has an explicit
+coefficient formula (`stockMiddleLossCubicDiscriminant_eq_coefficients`), equals the root-gap
+products in the own loss and in the hold probability
+(`stockMiddleLossCubicDiscriminant_eq_loss_root_product`,
+`stockMiddleLossCubicDiscriminant_eq_probability_root_product`) and is strictly positive for
+three distinct middle fixed points (`stockMiddleLossCubicDiscriminant_pos_of_three_distinct`).
+
+`ParZeroStrength.lean` (namespace `…Constrained.ParOwnBranch`): the two zero-strength fibres of
+the constrained equation. Scaling all three strengths to zero makes the law uniform and gives a
+unique own reference (`withStrengthScale_zero_law`, `own_withStrengthScale_zero_iff`,
+`existsUnique_own_withStrengthScale_zero`, `ownLeast_withStrengthScale_zero_iff`); scaling only
+assistance and power keeps the shortfall penalty and leaves an explicit residual term
+(`parScale_zero_net`, `own_parScale_zero_iff_of_shortfall_const`,
+`own_parScale_zero_pair_affine_iff`). The two fibres agree at `highPoint` and `lowPoint`
+(`high_zero_fibres_agree`, `low_zero_fibres_agree`) and differ at `penaltyHigh` and
+`penaltyLow` (`penaltyHigh_zero_fibres_differ`, `penaltyLow_zero_fibres_differ`, with
+`5/4 < penaltyHighRef 0` and `-3/4 < penaltyLowRef 0`).
+
+`DualAggregation.lean` (namespace `…Constrained.SwitchOwn.Aggregations`): the min-of-two-affines
+dual of the "one is enough" aggregation. `dualCapability` takes the minimum of the two affine
+functions with the endpoint conjunction; it is continuous, its measure dominates the max and
+single-capability measures (`dualCapability_le_anyCapability`, `anyMeasure_le_dualMeasure`,
+`measure_le_dualMeasure`), and on the unit interval its fixed-point equation reduces to a
+general-stop equation with the dual stop table (`dualFixedPoint_iff_general_dualStop`), giving
+least and greatest fixed points (`dualLeast_fixedPoint`, `dualGreatest_fixedPoint`), zero and
+equal-endpoint values (`dualFixedPoint_zero_iff`, `dualFixedPoint_iff_half_of_eq`) and the
+strength comparisons.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
