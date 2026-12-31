@@ -3125,6 +3125,42 @@ millionth certificate on the whole box and from the tuple itself at unit strengt
 `stockOwnIterOne_sub_half_quadraticThetaBox_lt_millionth_of_five_le`,
 `dist_stockOwnIterFrom_quadraticThetaBoxTuple_lt_millionth_of_four_le`).
 
+`FoldThresholdGapBounds.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldThresholdGapComparison`):
+the gap between the upper and lower Möbius fold expressions. `foldMobiusGap L q` is the difference
+of the two Möbius expressions and equals `L` times the square-root gap factor
+(`foldMobiusGap_eq_sqrt`), strictly positive for `L > 0` and `0 < q < 1` (`foldMobiusGap_pos`);
+the scalar factor `s / (1 - s^2)` is strictly increasing, respectively nondecreasing, on `[0, 1)`
+(`sqrt_gapFactor_strictMono`, `sqrt_gapFactor_mono`), so the gap is strictly increasing in the loss
+ratio on `(0, 1)` (`foldMobiusGap_strictMonoOn`). On the rational parameter box the loss ratio lies
+in `[1/4, 16/25]` (`sqrt_foldLossRatio_rational_box`), the upper Möbius expression lies between
+`3 L` and `9 L` (`foldUpperMobius_rational_box_bounds`), the lower between `L / 9` and `L / 3`
+(`foldLowerMobius_rational_box_bounds`), and the Möbius gap between `(8/3) L` and `(80/9) L`
+(`foldMobiusGap_rational_box_bounds`).
+
+`MiddleCubicAllOrderStatics.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.MiddleCubicAllOrderStatics`):
+all-order derivatives of the middle-cubic critical points in the linear coefficient. The Taylor
+coefficients `criticalSqrtDerivCoeff` of the square-root critical discriminant are strictly negative
+at every positive order (`criticalSqrtDerivCoeff_succ_neg`), with the explicit double-factorial form
+from order two on (`criticalSqrtDerivCoeff_succ_succ`), giving the all-order derivative formula
+(`iteratedDeriv_sqrt_criticalDiscriminant`). Consequently every positive-order derivative of the
+lower critical point is strictly positive, of the upper critical point strictly negative, and of the
+critical-point gap strictly negative
+(`iteratedDeriv_succ_monicCubicLowerCriticalPoint`,
+`iteratedDeriv_succ_monicCubicUpperCriticalPoint`,
+`iteratedDeriv_succ_monicCubicLowerCriticalPoint_pos`,
+`iteratedDeriv_succ_monicCubicUpperCriticalPoint_neg`,
+`iteratedDeriv_succ_monicCubicCriticalPointGap`,
+`iteratedDeriv_succ_monicCubicCriticalPointGap_neg`); the lower derivatives are strictly monotone
+and the upper and gap derivatives strictly antitone in the linear coefficient
+(`iteratedDeriv_succ_monicCubicLowerCriticalPoint_strictMonoOn`,
+`iteratedDeriv_succ_monicCubicUpperCriticalPoint_strictAntiOn`,
+`iteratedDeriv_succ_monicCubicCriticalPointGap_strictAntiOn`), lower and upper derivatives sum to
+zero (`iteratedDeriv_succ_monicCubicLower_add_upper`), and the fifth-order formulas are recorded
+explicitly (`iteratedDeriv_five_sqrt_criticalDiscriminant`,
+`iteratedDeriv_five_monicCubicLowerCriticalPoint`,
+`iteratedDeriv_five_monicCubicUpperCriticalPoint`,
+`iteratedDeriv_five_monicCubicCriticalPointGap`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

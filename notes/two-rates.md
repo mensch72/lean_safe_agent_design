@@ -1885,6 +1885,16 @@ coordinate (`roundResidualStock_roundOptimalPlan_eq_suffix`,
 `roundResidualStock_roundOptimalPlan_pos_iff`,
 `roundResidualStock_roundOptimalPlan_eq_geometric_tail`).
 
+`PlanSuffixAccounting.lean` (namespace `SafeAgents.TwoRates.PlanSuffixAccounting`): suffix accounting
+of the canonical round plan in terminal-corrected count form. Total use and the total use of a
+suffix have count forms with the terminal-count correction (`roundTotalUse_eq_count_form_terminal`,
+`roundTotalUse_roundSuffix_eq_count_form_terminal`); the residual use `roundResidualUse` from date
+`n` on equals the full total use at `0`, vanishes at the terminal date, is the sum of dated use from
+`n` to the end, satisfies the recursion `residual n = use n + residual (n+1)`, has the
+terminal-corrected count form, and equals total use minus prefix use
+(`roundResidualUse_eq_sum_Ico_roundUse`, `roundResidualUse_succ`,
+`roundResidualUse_eq_count_form_terminal`, `roundResidualUse_eq_totalUse_sub_prefixUse`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
