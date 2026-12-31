@@ -2484,6 +2484,36 @@ stock, all eight exact prefix and suffix specialisations, four exact cross-theta
 if-and-only-if thresholds, positive boundary stocks and reversal witnesses are proved under the
 `nb1112s_` prefix (98 theorems).
 
+`WaitWeightTwentyFirstMomentAndTwelfthBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightTwentyFirstMomentAndTwelfthBinomialIndexMoments`): the exact
+twenty-first wait-weight moment with explicit degree-twenty Eulerian polynomial
+`waitWeightTwentyFirstP(a, g)` and correction polynomial `waitWeightTwentyFirstQ` built from
+twenty homogeneous `(a - g)^j` blocks, with recursion `waitWeightTwentyFirstQ_rec`, the
+division-free identity `waitWeight_twentyFirstMoment` for arbitrary real rates and every horizon
+and its diagonal Faulhaber form `waitWeight_twentyFirstMoment_diag` (denominator `660`, leading
+polynomial `30 K^18 + 270 K^17 + 585 K^16` and lower terms). The twelfth-index-weighted binomial
+development uses the Stirling coefficients `1, 2047, 86526, 611501, 1379400, 1323652, 627396,
+159027, 22275, 1705, 66, 1` and the shifted falling-factorial sums `binomial_twelfth_pow_sum` and
+`binomial_twelfth_mul_pow_sum`, giving the single-sequence and cross-convolution generating
+identities and their values at `x = 1` (`waitWeight_binomial_twelfth_index_generating`,
+`waitWeight_binomial_twelfth_index_sum`,
+`waitWeight_binomial_cross_twelfth_index_generating`,
+`waitWeight_binomial_cross_twelfth_index_sum`). A parallel file with the same nine declarations
+in the same namespace was left out.
+
+`CrossThetaThirteenFourteenthsTwentyEighthGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaThirteenFourteenthsTwentyEighthGeneral`): general-exponent
+cross-discount comparisons on the fresh non-balanced three-round slice `a = 13/14`, `g = 1/28`,
+`K = 3`, keeping `theta > 0` arbitrary. The first-interior base is `1/2`; with `S = sqrt 2`,
+`T = sqrt 7`, `Q = 2^(1/4)` and `U = (1/28)^(1/4)`, at `theta = 1` the values are `k = T/14`,
+`c0 = S/2`, `D = (392 + 14 S + S T)/392`, and at `theta = 3` they are `k = U`, `c0 = Q^3/2`,
+`D = (28 + Q^3 + Q^3 U)/28` (`nb1314s_k_one`, `nb1314s_c0_one`, `nb1314s_D_one`,
+`nb1314s_k_three`, `nb1314s_c0_three`, `nb1314s_D_three`). The strict no-ban regime, closed forms
+for dated, prefix and suffix use, strict prefix decrease and suffix increase at every positive
+stock, all eight exact prefix and suffix specialisations, four exact cross-theta-stock
+if-and-only-if thresholds, positive boundary stocks and reversal witnesses are proved under the
+`nb1314s_` prefix.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
