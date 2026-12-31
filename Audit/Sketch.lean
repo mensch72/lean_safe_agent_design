@@ -535,6 +535,7 @@ import Trial.Power.Axioms.WaitWeightCrossConvolution
 import Trial.Power.Axioms.WaitWeightCrossRatio
 import Trial.Power.Axioms.WaitWeightDecomposition
 import Trial.Power.Axioms.WaitWeightFoldBridge
+import Trial.Power.Axioms.WaitWeightFourthMoment
 import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightHorizonMonotonicity
 import Trial.Power.Axioms.WaitWeightMinMax
@@ -638,6 +639,7 @@ import Trial.Power.OwnReference.ParRaySecondOrderRates
 import Trial.Power.OwnReference.ParRayThirdOrderRates
 import Trial.Power.OwnReference.ParRayTwoActionAllOrderRates
 import Trial.Power.OwnReference.ParRayVariableDirectionBounds
+import Trial.Power.OwnReference.ParRayVariableDirectionPaths
 import Trial.Power.OwnReference.ParReferenceInflection
 import Trial.Power.OwnReference.ParReferenceInflectionMidpoint
 import Trial.Power.OwnReference.ParScaledOwnBranch
@@ -738,6 +740,7 @@ import Trial.Power.OwnReference.FoldEqualityRefinements
 import Trial.Power.OwnReference.FoldSensitivityDerivativeBounds
 import Trial.Power.OwnReference.FoldThresholdGapBounds
 import Trial.Power.OwnReference.FoldThresholdLipschitzBox
+import Trial.Power.OwnReference.FoldThresholdMobiusAlgebra
 import Trial.Power.OwnReference.FoldThresholdQuarter
 import Trial.Power.OwnReference.FoldThresholdThreeFourteenths
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox

@@ -3562,6 +3562,41 @@ millionth certificate (`uniformBoxContractionFactor_logTwoQuarterStrengthBox_cri
 `dist_stockOwnIterFrom_logTwoQuarterStrengthTuple_critical_le_pow`,
 `dist_stockOwnIterFrom_logTwoQuarterStrengthTuple_critical_lt_millionth_of_five_le`).
 
+`ParRayVariableDirectionPaths.lean` (namespace `SafeAgents.Constrained.ParRayVariableDirectionPaths`):
+all-order path bounds for two-action `Par` laws along arbitrary strength and reference paths. The
+strength gap `parStrengthGap` is the difference of the two net scores and the two-action law at any
+strengths is the sigmoid of the strength gap (`parStrengthGap_eq_net_sub`,
+`law_withStrengths_two_eq_sigmoid_gap`); along any path of strengths and references the law is the
+sigmoid of the path gap `parPathGap` (`parPathGap_law_eq_sigmoid`). The path law and path defect
+have exact all-order alternating expansions with remainder, two-sided all-order bounds and absolute
+all-order error bounds (`path_law_eq_altSum_add_remainder`,
+`path_one_sub_law_eq_altSum_add_remainder`, `path_law_alt_bounds`,
+`path_one_sub_law_alt_bounds`, `abs_path_law_sub_altSum_le`,
+`abs_path_one_sub_law_sub_altSum_le`), exact normalized remainder quotients
+(`path_law_alt_remainder_div_exp_eq`, `path_one_sub_law_alt_remainder_div_exp_eq`), and whenever
+the gap tends to `+∞` (respectively `-∞`) the normalized `n`-th alternating remainder of the defect
+(respectively of the law) tends to its limit with a second-order refinement
+(`tendsto_path_one_sub_law_alt_remainder_atTop`,
+`tendsto_path_one_sub_law_alt_remainder_second_order_atTop`,
+`tendsto_path_law_alt_remainder_atBot`,
+`tendsto_path_law_alt_remainder_second_order_atBot`).
+
+`FoldThresholdMobiusAlgebra.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldMobiusAlgebra`):
+the Möbius algebra behind the fold thresholds. The reciprocal involution `foldPhi` and the
+order-four map `foldTau` generate the upper and lower fold argument maps with the explicit factors
+`L` (`foldPhi`, `foldTau`, `foldUpperArgMap`, `foldLowerArgMap`,
+`foldUpperMobius_eq_argMap`, `foldLowerMobius_eq_argMap`,
+`foldUpperArgMap_eq_mul_foldTau`, `foldLowerArgMap_eq_mul_foldPhi`). The group laws are
+`foldPhi ∘ foldPhi = id` off `-1`, `foldTau ∘ foldPhi = reciprocal`, `foldPhi ∘ foldTau = negate`,
+`foldTau ∘ foldTau = negative reciprocal` and `foldTau` has order four (`foldPhi_foldPhi`,
+`foldTau_foldPhi`, `foldPhi_foldTau`, `foldTau_foldTau`, `foldTau_four`), with inversion laws for
+the upper and lower fold thresholds and their squares and products, and invariance of the upper and
+lower Mobius expressions under inversion and argument maps
+(`foldUpperMobius_inv_ratio`, `foldLowerMobius_inv_ratio`,
+`foldUpperMobius_inv_ratio_sq`, `foldLowerMobius_inv_ratio_sq`,
+`foldUpperMobius_mul_foldLowerMobius`, `foldUpperMobius_inv_arg`,
+`foldLowerMobius_inv_arg`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

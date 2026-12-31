@@ -2004,6 +2004,14 @@ parity law (`waitWeight_swap_neg`), the even-order alternating self-convolution 
 closed form (`waitWeight_alternating_convolution_even`) and every odd-order alternating
 self-convolution vanishes, including on the diagonal (`waitWeight_alternating_convolution_odd`).
 
+`WaitWeightFourthMoment.lean` (namespace `SafeAgents.TwoRates.WaitWeightFourthMoment`): higher
+moments and index-weighted sums of wait weights. The exact fourth- and fifth-moment identities hold
+for all real rates with diagonal sum-of-powers closed forms (`waitWeight_fourthMoment`,
+`waitWeight_fourthMoment_diag`, `waitWeight_fifthMoment`, `waitWeight_fifthMoment_diag`); the
+index-weighted cumulative-sum law, obtained by differentiating the generating identity, has a fully
+closed denominator-free form (`waitWeight_weighted_sum_eq`, `waitWeight_weighted_sum_closed`), and
+the second index-weighted cumulative-sum law is `waitWeight_weighted_sq_sum_eq`.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
