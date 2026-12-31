@@ -1309,6 +1309,30 @@ finite-horizon value for any finite set `P` of persons (`Offer Bool P`, `value`)
 case with the original pair value. The least constant for two is still open, now between
 `(4 − 2√3)/√2` (from `n = 2`) and `1/2`.
 
+**New on main (selection among fitting behaviours).** `Trial/Rules/EndlessHarmSelection.lean`: a
+general least-value API (`PicksLeastValueOn`, `PicksLeastValue`, `PicksLeastValueAt`,
+`PicksLeastFitting`, `LeastFittingBehaviours`, `PicksLeastFittingIndex`, `PicksLeastThenFittingIndex`,
+`leastThenFittingChoice`): existence on finite nonempty index types and finite sets, on compact
+fitting sets with continuous or lower-semicontinuous harm, uniqueness of the minimal value
+(`picksLeastValue_value_unique`, `picksLeastFitting_value_unique`), strict uniqueness under
+injectivity (`existsUnique_picksLeastFittingIndex_of_injective`), lexicographic tie-break
+(`existsUnique_picksLeastThenFittingIndex`), and the recurring-harm instance
+(`three_policyHarm_fits_and_unique_general_least_pick`). `Trial/Rules/EndlessHarmCompact.lean`:
+compact least-harm selection (`FittingSet`, `PicksLeastHarm`, `leastHarmSet`,
+`exists_picksLeastHarm_of_isCompact`, `leastHarmSet_nonempty`, `isCompact_leastHarmSet`,
+`existsUnique_picksLeastHarm_iff_strictMin`, `existsUnique_picksLeastHarm_of_injOn`) and its
+lexicographic version (`PicksLeastLex`, `exists_picksLeastLex_of_isCompact`,
+`existsUnique_picksLeastLex_of_injOn`). `Trial/Rules/EndlessHarmFamily.lean`: for every `k` the
+recurring-harm proposal has `3 + k` fitting behaviours with exactly one least-value pick
+(`extended_policyHarm_fits_and_unique_least_pick`), the last `k` tying with the third. `Trial/Rules/EndlessHarmBoundary.lean`:
+counterexamples without compactness or continuity (`no_pick_natHarm`, `no_pick_natReciprocalHarm`,
+`no_pick_openInterval`, `no_pick_compactHarm`, `tied_not_unique`) and existence under compactness
+plus lower semicontinuity (`exists_pick_of_compact_lowerSemicontinuousOn`).
+`Trial/Rules/TeamLeastPaymentSelection.lean`: least total payment combined with plans-ahead
+uniqueness (`BestPairLeast`, `PlansAheadBestPairLeast`, `plansLeast_iff_bestPairLeast`,
+`bestPairLeast_paymentTotal_unique`, `plansLeast_unique_on_moves`,
+`plansAheadLeast_unique_on_moves_of_convex`, `existsUnique_plansAheadLeast_of_all_moves_of_convex`).
+
 ### 9.4 On a hierarchy of models
 
 Files: `Trial/Rules/HierPlus.lean`, `HierDamage.lean`, `HierAppraisal.lean`, `HierGroups.lean`,
@@ -2386,7 +2410,10 @@ What this means for the other parts of the rule:
   `(4 − 2√3)/√2` and `1/2`; many persons are in `LedgerManyPersonValue`. A policy-dependent
   reading of the contribution to harm where situations recur and a least-value pick are in
   `Trial/Rules/EndlessHarm.lean` (`three_policyHarm_fits_and_unique_least_pick`); a general
-  sentence that picks one of several behaviours that fit is open.
+  sentence that picks one of several behaviours that fit is on main: general least-value selection
+  (`EndlessHarmSelection`, `EndlessHarmCompact`), an arbitrary finite family of fitting behaviours
+  (`EndlessHarmFamily`), boundary counterexamples (`EndlessHarmBoundary`) and the team
+  least-payment combination (`TeamLeastPaymentSelection`).
 * **[open]** Models whose states fill a continuum: grids for the rule with the own levels `r = L(s)`
   and `m = M(s)`, the readings by risk and by negligence, and how far off a given grid is (end of
   Section 8). Partly on main: the grid rule with uniqueness (`WideOwnGrid`), the scalar gap bounds

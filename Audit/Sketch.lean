@@ -1545,6 +1545,10 @@ import Trial.Rules.EndlessConstantBaseline
 import Trial.Rules.EndlessConstantPower
 import Trial.Rules.EndlessCountPowerInvariance
 import Trial.Rules.EndlessHarm
+import Trial.Rules.EndlessHarmBoundary
+import Trial.Rules.EndlessHarmCompact
+import Trial.Rules.EndlessHarmFamily
+import Trial.Rules.EndlessHarmSelection
 import Trial.Rules.EndlessMultiRoom
 import Trial.Rules.EndlessPoweredChain
 import Trial.Rules.EndlessPoweredRoomConstant
@@ -1797,6 +1801,7 @@ import Trial.Rules.TeamExamples
 import Trial.Rules.TeamExcuse
 import Trial.Rules.TeamHarm
 import Trial.Rules.TeamJoint
+import Trial.Rules.TeamLeastPaymentSelection
 import Trial.Rules.TeamPlansAheadObeys
 import Trial.Rules.TeamPlansAheadTie
 import Trial.Rules.TeamPlansAheadUnique

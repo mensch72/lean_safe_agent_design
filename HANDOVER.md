@@ -319,6 +319,12 @@ relationship between the two gammas narrowly?"
   value with two-sided bounds (`value_sqrt`, `value_two_sided`, `three_person_two_sided`).
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
+  `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,
+  `existsUnique_picksLeastFittingIndex_of_injective`). `EndlessHarmCompact.lean`: compact
+  least-harm selection (`exists_picksLeastHarm_of_isCompact`). `EndlessHarmFamily.lean`:
+  `3 + k` fitting behaviours with unique least pick (`extended_policyHarm_fits_and_unique_least_pick`).
+  `EndlessHarmBoundary.lean`: failures without compactness or continuity. `TeamLeastPaymentSelection.lean`:
+  least payment with plans-ahead uniqueness (`existsUnique_plansAheadLeast_of_all_moves_of_convex`).
   `Trial/Rules/RoughPowerTables.lean`: common-table bound for long-term power (`power_tables`).
   `RoughOwnTablesLinear.lean`: own tables defeat the linear error bound
   (`Pile.own_tables_linear_bound_fail`). `RoughContinuumTables.lean`: common tables along a
