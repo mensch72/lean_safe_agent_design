@@ -925,6 +925,25 @@ Constant-increment accounts (`TwoRatesAccountRegimes.lean`, namespace
 (`tendsto_account_mereWait_const_of_rate_lt`) and divergence for `ζ ω_H ≤ ω_r`
 (`tendsto_account_mereWait_const_atTop_of_rate_le`).
 
+`TwoRatesHorizonTruncation.lean` (namespace `SafeAgents.TwoRates`): explicit geometric truncation
+bound for the fixed-ban candidate on shifted horizons. A Lipschitz estimate for positive real powers
+on `[1, M]` (`rpow_sub_le_of_one_le`) and the exact infinite-minus-finite gap
+(`roundBanCandVLossInf_sub_roundLoss_add_ban`) give, with the explicit positive constants
+`roundBanTailNormCoeff`, `roundBanInfWeight`, `roundBanPowLipConst`, `roundBanTruncationConst`,
+the bound
+`roundBanCandVLossInf a g θ R s − roundLoss g θ (N + s + 1) (roundBanCandV (N + s + 1) a g θ R s) ≤
+roundBanTruncationConst a g θ R s · roundK g θ ^ N`
+(`roundBanCandVLossInf_sub_roundLoss_add_ban_le`).
+
+`TwoRatesContinuousMarginal.lean` (namespace `SafeAgents.TwoRates.ContinuousStock`): evaluation of
+the continuous-stock marginal integral. The negative powers of the count before and after the ban
+are explicit exponentials (`count_rpow_before`, `count_rpow_after`), the integrand factors on each
+side (`integrand_eq_before`, `integrand_eq_after`), the exponential identities at the ban hold
+(`exp_neg_rateSum_ban`, `mul_exp_theta_ban`), the integrals over a prefix of the ban and over the
+active tail are evaluated (`integral_integrand_before`, `integral_integrand_after`), giving that
+the cumulative marginal value equals the constant price at the ban (`marginal_ban_eq_price`) and on
+the initial ban is an explicit difference of two exponentials (`marginal_eq_before`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

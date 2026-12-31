@@ -1996,6 +1996,20 @@ strictly invariant after any entrance time
 (`stockOwnIterFrom_lt_middle_of_le_of_lt_of_three_ordered_middleFixedPoint`,
 `stockOwnIterFrom_gt_middle_of_le_of_gt_of_three_ordered_middleFixedPoint`).
 
+`ParBranchOrderRefinements.lean` (namespace `…Constrained.ParOwnBranch`): universal ordering and
+quantitative gaps of the five explicit `Par` reference branches. Every low reference (penalised or
+not) lies below every high reference, with a gap of more than `3/2`
+(`lowRef_lt_highRef`, `lowRef_lt_penaltyHighRef`, `penaltyLowRef_lt_highRef`,
+`penaltyLowRef_lt_penaltyHighRef`, `three_halves_lt_highRef_sub_lowRef`,
+`three_halves_lt_penaltyHighRef_sub_penaltyLowRef`); every high reference exceeds every middle
+reference by more than `1/2`, and every middle reference exceeds every low reference by more than
+`1/2` (`one_half_lt_highRef_sub_midRef`, `one_half_lt_midRef_sub_lowRef`). The opposite-parameter
+sums `highRef a + lowRef b` and `midRef s + midRef t` are below, equal to or above `1/2` exactly
+according as the parameter sum is negative, zero or positive (`highRef_add_lowRef_lt_half_iff`,
+`highRef_add_lowRef_eq_half_iff`, `half_lt_highRef_add_lowRef_iff`,
+`midRef_add_midRef_lt_half_iff`, `midRef_add_midRef_eq_half_iff`,
+`half_lt_midRef_add_midRef_iff`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
