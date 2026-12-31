@@ -657,8 +657,9 @@ universal bound `dist qg qc ≤ B δ` with `B δ → 0` holds (`no_vanishing_lev
 whole-play harm at most the backward number plus `rank x · (α U + log |Ar|) / b_R`
 (`harm_helped_response_of`, `ObeysOwn.play_helped_response`); in the crate example the constant
 response is helped (`crate_helpedResponse`, `crate_ownHelpedResponse`, `crate_helped_integral`).
-Still open: a play bound for the risk reading of a behaviour obeying the own-level rule directly,
-and a general error bound for a given grid beyond the near-tie equation.
+Still open: a play bound for the risk reading of a behaviour obeying the own-level rule without the
+explicit charge comparison below, and a general error bound for a given grid beyond the modulus or
+Lipschitz assumptions.
 
 **New on main (risk and negligence).** `Trial/Rules/WideOwnRisk.lean`: a finite risk table
 (`RiskTable`) with `harmRisk`, `leastRisk`, `harmNegligence`, `harmWorst`, `harmLeast`, the
@@ -678,6 +679,24 @@ wide `harmRiskAfter_le_harmRisk`, `harmNegligence_le_harmRisk`,
 `harmNegligence_grid_error_of_lipschitz`. `Trial/Rules/WideOwnGridRiskError.lean`: `fullRisk` and
 `gridRisk` errors (`fullRisk_sub_gridRisk_le`, `abs_fullRisk_sub_gridRisk_le`, the Lipschitz form),
 `riskNegligence_le_risk` and `abs_negligence_sub_grid_le`.
+
+**New on main (play bounds).** `Trial/Rules/WideOwnPlayRisk.lean`: for the own-level rule, under the
+explicit comparison `hcharge` (the rule's charged harm rise dominates the raw risk `harmRiskAfter`),
+a fixed response `k` gives the play bound `along ≤ responseHarm D k x + rank x · (α U + log |Ar|) / b_R`
+(`along_responseLaw_le_responseHarm_add_rank_of_charge`, `ObeysOwn_play_risk_of_charge`), with
+`responseHarm_nonneg` and `sum_integral_responseHarm_eq_add_sum_responseRise`.
+`Trial/Rules/WideOwnNegligencePath.lean`: along the play with fixed response `k`, terminal harm
+equals `responseHarm + along responseRise` (`response_play_harm_eq_responseHarm_add_along_responseRise`),
+`responseRise ≤ harmRiskAfter` pathwise (`along_responseRise_le_along_harmRiskAfter`) and harm is at
+most `responseHarm + along harmRiskAfter` (`response_play_harm_le_responseHarm_add_along_harmRiskAfter`);
+linearity and monotonicity `along_add`, `along_sub`, `along_mono`. `Trial/Rules/WideOwnPathGridError.lean`:
+modulus and Lipschitz grid errors for the path risk and negligence
+(`pathRisk_gridRisk_error_of_modulus`, `pathNegligence_grid_error_of_modulus`,
+`pathRisk_gridRisk_error_of_lipschitz`, `pathNegligence_grid_error_of_lipschitz`,
+`abs_pathNegligence_sub_pathGridNegligence_le_max`). `Trial/Rules/WideOwnCountableApprox.lean`:
+partial maxima converge to `supReading` (`tendsto_partialSups_supReading`) and, when measurable and
+integrable, their integrals converge to the integral of `harmRisk` (`tendsto_partialSups_harmRisk`,
+`tendsto_integral_partialSups_harmRisk`).
 
 ## 9. Several harms, several overseers, several principals
 

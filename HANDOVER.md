@@ -236,7 +236,11 @@ relationship between the two gammas narrowly?"
   `WideOwnCountableRisk.lean`: countable response families measurable and integrable
   (`integrable_supReading`, `integral_negReading_eq`). `WideOwnRiskGrid.lean` and
   `WideOwnGridRiskError.lean`: grid errors for risk and negligence (`negligence_grid_error`,
-  `abs_negligence_sub_grid_le`).
+  `abs_negligence_sub_grid_le`). `WideOwnPlayRisk.lean`: fixed-response risk play bound under the
+  charge comparison (`ObeysOwn_play_risk_of_charge`). `WideOwnNegligencePath.lean`: telescoping
+  `response_play_harm_eq_responseHarm_add_along_responseRise`. `WideOwnPathGridError.lean`: path
+  risk/negligence grid errors (`pathNegligence_grid_error_of_lipschitz`).
+  `WideOwnCountableApprox.lean`: partial maxima converge (`tendsto_integral_partialSups_harmRisk`).
   `Trial/Power/BirthsCountedScaled.lean`: `CutOwn` and `SameOrder` from evaluation-scaled
   normalised coefficients (`cutOwn_and_sameOrder_of_evalScaled`, separated divisors), strictly
   weaker than evaluation-independence. `BirthsCountedMeanDivisor.lean`: the mean list for a
