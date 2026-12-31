@@ -425,6 +425,7 @@ import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
+import Trial.Power.Axioms.TwoRatesGeneralHorizonRecursion
 import Trial.Power.Axioms.TwoRatesGeneralOptimality
 import Trial.Power.Axioms.TwoRatesHoldFirst
 import Trial.Power.Axioms.TwoRatesHoldFirstFeasibility
@@ -487,6 +488,7 @@ import Trial.Power.OwnReference.ParMonotonicity
 import Trial.Power.OwnReference.ParNegativeLimits
 import Trial.Power.OwnReference.ParOwnBranch
 import Trial.Power.OwnReference.ParPenaltyBranchFineStructure
+import Trial.Power.OwnReference.ParPenaltyBranchStrengthStatics
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParScaledOwnBranch
@@ -571,6 +573,7 @@ import Trial.Power.OwnReference.StockOwnImprovedThreshold
 import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
 import Trial.Power.OwnReference.StockOwnIntermediateSharpness
+import Trial.Power.OwnReference.StockOwnInvariantRegions
 import Trial.Power.OwnReference.StockOwnIterationRates
 import Trial.Power.OwnReference.StockOwnJointContinuity
 import Trial.Power.OwnReference.StockOwnJointSelection

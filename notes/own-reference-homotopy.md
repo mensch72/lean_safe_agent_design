@@ -1902,6 +1902,27 @@ continuation comparisons (`least_lt_iff_of_next_le`, `greatest_lt_iff_of_next_le
 `least_le_least_of_measure_le_of_continuation_le`,
 `least_le_least_of_measure_le_of_continuation_ge`).
 
+`StockOwnInvariantRegions.lean` (namespace `…OwnFixedPoint.InvariantRegions`): invariant regions
+and orbit comparison for the stock own-reference map. Closed intervals between fixed points are
+positively invariant for a monotone map (`mapsTo_Icc_of_monotoneOn_fixed_endpoints`,
+`stockOwnNext_mapsTo_Icc_of_fixedPoints`, `stockOwnIterFrom_mem_Icc_of_fixedPoints`), and the
+displacement interlacing sharpens the two sides of a middle fixed point to strictly invariant
+regions (`stockOwnNext_lt_middle_of_lt_of_three_ordered_middleFixedPoint`,
+`stockOwnIterFrom_lt_middle_of_lt_of_three_ordered_middleFixedPoint`, `…_gt_middle…`). Two
+parameter tuples with pointwise ordered maps have ordered arbitrary-start orbits and limits
+(`stockOwnIterFrom_le_of_next_le`, `stockOwnOrbitLimit_le_of_next_le`,
+`stockOwnIterFrom_le_of_beta_le`, `stockOwnOrbitLimit_le_of_beta_le`).
+
+`ParPenaltyBranchStrengthStatics.lean` (namespace `…Constrained.ParOwnBranch`): strength statics
+and separation of the explicit `Par` branches. Each branch law-true probability is strictly
+monotone in its own strength and its complementary probability strictly antitone
+(`high_own_law_true_strictMono_betaA`, `penaltyHigh_own_law_true_strictMono_betaA`,
+`low_own_law_true_strictMono_betaP`, `penaltyLow_own_law_true_strictMono_betaP`,
+`mid_own_law_true_strictMono`, and the `_strictAnti` forms), each law is independent of the
+irrelevant strength (`high_own_law_betaP_independent`, `low_own_law_betaA_independent`), and the
+low, middle and high reference branches are uniformly separated
+(`high_own_law_true_lt_penaltyHigh_own_law_true_iff`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

@@ -883,6 +883,14 @@ antitone in the count (`value_available_le_unavailable`, `value_antitone_count`,
 matching feasibility and path-cost comparisons (`feasible_replicate_wait`,
 `pathCost_replicate_wait_le`).
 
+Recursive finite-horizon Bellman certificates (`TwoRatesGeneralHorizonRecursion.lean`): the
+inductive predicate `RoundBellmanFrom` records the optimal first continuation and a Bellman
+certificate for its tail through the whole horizon (`roundBellmanFrom_zero_iff`,
+`roundBellmanFrom_succ_iff`), equivalently the least-loss plan from a fixed state
+(`roundBellmanFrom_iff_leastLossFrom`), compatible with prepending a count
+(`roundBellmanFrom_roundCons`, `roundLeastLossFrom_roundCons_iff`) and with tail optimality
+(`roundBellmanFrom_tail_and_least`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
