@@ -1361,16 +1361,19 @@ import Trial.Power.WideMoveBridge
 import Trial.Power.WideMoveCongr
 import Trial.Power.WideMoveCongrPower
 import Trial.Power.WideMoveContinuity
+import Trial.Power.WideMoveCountContinuity
 import Trial.Power.WideMoveDirect
 import Trial.Power.WideMoveDirectChoice
 import Trial.Power.WideMoveDurationZero
 import Trial.Power.WideMoveEmpty
 import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveGrid
+import Trial.Power.WideMoveLevelLCriteria
 import Trial.Power.WideMoveLocal
 import Trial.Power.WideMoveLocalSound
 import Trial.Power.WideMoveMeasurable
 import Trial.Power.WideMoveMeasurableExists
+import Trial.Power.WideMoveNonneg
 import Trial.Power.WideMovePick
 import Trial.Power.WideMovePicked
 import Trial.Power.WideMovePickedContinuity
@@ -1379,6 +1382,7 @@ import Trial.Power.WideMoveScoreContinuity
 import Trial.Power.WideMoveSound
 import Trial.Power.WideMoveStruct
 import Trial.Power.WideMoveSufficiency
+import Trial.Power.WideMoveTopology
 import Trial.Power.WideMoveTransport
 import Trial.Power.WideOwnError
 import Trial.Power.WideOwnRule

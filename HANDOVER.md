@@ -121,8 +121,14 @@ relationship between the two gammas narrowly?"
   `WideMoveMeasurableExists.lean` **existence of a measurable following behaviour**
   (`exists_followsMove_measurable`, all `η`), `WideMoveTransport.lean` its transport to
   `FollowsMove`, and `WideMovePickedMeasurable.lean` the picked version
-  (`exists_pickedMove_measurable`, `pickedMove_measurable_unique`). Still open: arbitrary
-  (non-measurable) behaviours (`notes/weighted-metric.md`, Section 7.5).
+  (`exists_pickedMove_measurable`, `pickedMove_measurable_unique`); tools for arbitrary behaviours
+  are `WideMoveNonneg.lean` (nonnegativity of the stay integral without measurability,
+  `wideQMove_arg_nonneg_of_fits`), `WideMoveLevelLCriteria.lean` (when the `levelL` of a
+  composition vanishes eventually: `continuousOn_levelL_comp_iff`), `WideMoveTopology.lean` (the
+  simplex of laws is not discrete and limits of rules: `tendsto_wideQMove_seq_of_continuousOn`)
+  and `WideMoveCountContinuity.lean` (the count at a state is continuous in the law:
+  `continuous_countAt_of_measurable_bounded`). Still open: arbitrary (non-measurable) behaviours
+  (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

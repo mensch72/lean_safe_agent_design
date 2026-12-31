@@ -1484,7 +1484,14 @@ under `O.Ok`, `0 < m.ζ`, `0 < m.p₀`, `0 < m.ωr`, continuity of `Vbar`/`VLbar
 `O.FollowsMove m Vbar VLbar φ` (all `η`). `Trial/Power/WideMoveTransport.lean` shows that a
 behaviour following the bridge own-rule (with sound numbers and `η ≠ 0`) follows the
 stay-inclusive rule (`followsMove_of_followsOwn`, `ownLaw_eq_widePiMove`,
-`bridge_score_eq_wideQMove`, `bridge_crit_eq_movePower`). `Trial/Power/WideMovePickedMeasurable.lean`
+`bridge_score_eq_wideQMove`, `bridge_crit_eq_movePower`). For the arbitrary-behaviour question
+`Trial/Power/WideMoveTopology.lean`, `WideMoveCountContinuity.lean`, `WideMoveNonneg.lean` and
+`WideMoveLevelLCriteria.lean` collect tools: topology of the simplex (`pointProb`, `mixProb`,
+`accPt_pointProb_probs`, `not_isDiscrete_probs`), continuity of the one-step count
+(`continuous_countAt_of_measurable_bounded`), nonnegativity of the stay value and the argument of
+`levelL` (`withStay_nonneg_of_fits`, `wideQMove_arg_nonneg_of_fits`, `wideLow_pos`,
+`wideVL_nonneg_of_fits`) and when `levelL` is continuous (`continuousOn_levelL_comp_iff`,
+`eventually_eq_zero_of_tendsto_logb_comp`). `Trial/Power/WideMovePickedMeasurable.lean`
 adds the picked version: a measurable behaviour picked by greatest present power exists
 (`exists_pickedMove_measurable`) and two measurable picked behaviours agree at every nonterminal
 state (`pickedMove_measurable_unique`). `Trial/Power/WideMoveCongrPower.lean` has the congruence
