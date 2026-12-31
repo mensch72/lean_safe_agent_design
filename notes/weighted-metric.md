@@ -1454,7 +1454,10 @@ relates a change of a behaviour at one state to `WideRule.numbers_change` and `n
 (`wideV_update_eq_countAt`, `wideVL_update_eq_of_rank_lt`). `Trial/Power/WideMoveAudit.lean` shows
 that the bridge score of `WideMoveBridge.lean` is not globally continuous in its means
 (`not_continuous_levelL`, `not_continuous_rule_score`, `not_rule_ok_of_ne_zero`), so
-`WideRule.Ok` of that rule fails at zero. The rule that
+`WideRule.Ok` of that rule fails at zero. `Trial/Power/WideMovePick.lean` works around that: the
+score-zero copy `baseRule` of the bridge rule satisfies the general `WideRule` conditions
+(`baseRule_ok`), and the own-reference record `own` satisfies its conditions (`own_ok`, with
+`continuous_levelP_levels`, `continuous_own_pair`). The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 

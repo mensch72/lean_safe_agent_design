@@ -103,9 +103,10 @@ relationship between the two gammas narrowly?"
   `Trial/Power/WideMoveGrid.lean` proves positivity on a grid (`gridVL_pos`),
   `Trial/Power/WideMovePicked.lean` gives `exists_pickedMove_of_continuous`,
   `Trial/Power/WideMoveMeasurable.lean` updates the numbers at one state (`wideV_update_eq_countAt`),
-  and `Trial/Power/WideMoveAudit.lean` shows the bridge rule's score is not globally continuous
-  (`not_rule_ok_of_ne_zero`). Existence for general durations is open
-  (`notes/weighted-metric.md`, Section 7.5).
+  `Trial/Power/WideMoveAudit.lean` shows the bridge rule's score is not globally continuous
+  (`not_rule_ok_of_ne_zero`), and `Trial/Power/WideMovePick.lean` proves the general conditions for
+  the score-zero copy of the bridge rule (`baseRule_ok`) and for `own` (`own_ok`). Existence for
+  general durations is open (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

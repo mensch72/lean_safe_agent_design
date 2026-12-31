@@ -1364,6 +1364,7 @@ import Trial.Power.WideMoveDirect
 import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveGrid
 import Trial.Power.WideMoveMeasurable
+import Trial.Power.WideMovePick
 import Trial.Power.WideMovePicked
 import Trial.Power.WideMoveStruct
 import Trial.Power.WideOwnError
