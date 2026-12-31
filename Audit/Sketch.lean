@@ -406,6 +406,7 @@ import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
+import Trial.Power.Axioms.PlanCumulativeDiscountStatics
 import Trial.Power.Axioms.PlanCumulativeStockStatics
 import Trial.Power.Axioms.PlanCumulativeUse
 import Trial.Power.Axioms.PlanHorizonComparison
@@ -509,7 +510,9 @@ import Trial.Power.Axioms.TwoRatesWorkedProbabilities
 import Trial.Power.Axioms.TwoRoundMinimizerStatics
 import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
 import Trial.Power.Axioms.UniformBoxTruncation
+import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WorkedSharpTruncation
+import Trial.Power.Axioms.WorkedSharpTruncationFifteenSixteenths
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
 import Trial.Power.OwnReference.AggregationDominance
@@ -608,6 +611,7 @@ import Trial.Power.OwnReference.StockOwnContinuation
 import Trial.Power.OwnReference.StockOwnContinuity
 import Trial.Power.OwnReference.StockOwnContraction
 import Trial.Power.OwnReference.StockOwnCrossing
+import Trial.Power.OwnReference.StockOwnCrossTupleDynamics
 import Trial.Power.OwnReference.StockOwnDisplacementInterlacing
 import Trial.Power.OwnReference.StockOwnDynamics
 import Trial.Power.OwnReference.StockOwnEndpointSelectionLimits

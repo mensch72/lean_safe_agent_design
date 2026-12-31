@@ -1531,6 +1531,42 @@ in the discount and strictly smaller exactly under the same strict ban condition
 discounts `4/5` and `9/10` in five rounds
 (`roundUse_roundOptimalPlan_support_card_discount_lt_example`).
 
+`WorkedSharpTruncationFifteenSixteenths.lean` (namespace `SafeAgents.TwoRates.WorkedFifteenSixteenths`):
+a second rational worked instance of sharp plan truncation, at `a = 15/16`, `g = 1/16`,
+`θ = 1`, `R = 1`. The geometric ratio is `1/4` (`fifteenSixteenths_roundK`), the instance is in
+the no-ban regime with first crossing zero (`fifteenSixteenths_roundBanRho_zero`,
+`fifteenSixteenths_roundFirstBanCrossing`), the peak normalisation is explicit
+(`fifteenSixteenths_roundPeakDInf`, `fifteenSixteenths_roundPeakD`), the infinite and finite
+optimal losses are explicit (`fifteenSixteenths_roundOptimalLossInf`,
+`fifteenSixteenths_roundOptimalLoss`), the normalised truncation error has the closed form
+`fifteenSixteenths_roundOptimalLoss_error_div` with limit
+`fifteenSixteenths_roundOptimalLossTruncationAsymptoticConst`,
+`tendsto_fifteenSixteenths_roundOptimalLoss_error_div`, and the asymptotic constant `13/72` is
+sharp (`fifteenSixteenths_roundOptimalLossTruncationAsymptoticConst_sharp`).
+
+`PlanCumulativeDiscountStatics.lean` (namespace `SafeAgents.TwoRates.CumulativeDiscountExample`):
+cumulative stock use across two discount parameters on a rational three-round slice (`a = 3/4`,
+`θ = 1`, `R = 1`, discounts `1/16` and `1/4`). Both are in the no-ban regime with explicit ban,
+peaks and prefix uses (`roundK_one_quarter`, `roundBanRho_zero_one_quarter`,
+`roundFirstBanCrossing_one_quarter`, `roundOptimalBan_low`, `roundOptimalBan_high`,
+`roundPeakD_low_three`, `roundPeakD_high_three`, the `roundPrefixUse_{low,high}_{one,two,three}`
+evaluations), and every proper nonempty prefix uses strictly less stock at the larger discount
+while both plans consume the whole stock over all three rounds
+(`roundPrefixUse_discount_lt_example`).
+
+`UniformNoBanBox.lean` (namespace `SafeAgents.TwoRates.UniformNoBanBox`): a uniform truncation
+bound throughout the strict no-ban regime at `θ = 1`, `R = 1`. For `0 < a < 1` and `0 < g ≤ 1/16`
+with `a + g a² < 1`, the geometric ratio satisfies `roundK ≤ 1/4`
+(`roundK_mul_self`, `roundK_le_quarter`), the first crossing is zero
+(`lt_one_of_strict_noBan`, `roundFirstBanCrossing_eq_zero`), the tail multiplier is at most `1/4`
+(`roundC0_mul_self`, `tailMultiplier_mul_self`, `tailMultiplier_le_quarter`), the optimal losses
+are squares of their normalisations (`roundOptimalLossInf_eq_sq`, `roundOptimalLoss_eq_sq`,
+`roundDInf_sub_roundD_eq`, `roundDInf_eq`), and the bound `(1/4)^N` on horizon `N + 1` holds for
+every parameter in the no-ban region
+(`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_noBan_box`), with the horizon form and the
+absolute-distance form (`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_noBan_box_geometric`,
+`dist_roundOptimalLoss_le_uniform_noBan_box_geometric`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

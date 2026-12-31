@@ -2738,6 +2738,18 @@ criteria for own-law probabilities and their complements (`own_law_true_add_comp
 `high_own_law_true_add_penaltyLow_own_law_true_compare_one`,
 `high_own_law_false_add_penaltyLow_own_law_false_compare_one`).
 
+`StockOwnCrossTupleDynamics.lean` (namespace `…CrossTupleDynamics`): cross-tuple invariant boxes
+and endpoint orbit comparisons. For two pointwise ordered stock own-reference maps, a fixed point
+of the lower map and a fixed point of the upper map give a common inward-endpoint interval
+(`mapsTo_Icc_of_monotoneOn_inward_endpoints`,
+`stockOwnNext_mapsTo_Icc_of_fixedPoints_across`); the interval from the least fixed point of the
+lower map to the greatest fixed point of the upper map is a common trapping region
+(`stockOwnLeast_le_stockOwnGreatest_across`,
+`stockOwnIterFrom_mem_Icc_least_greatest_across`,
+`stockOwnIterFrom_mem_Icc_of_fixedPoints_across`), supported by the orbit comparison
+`stockOwnIterFrom_le_of_next_le_of_start_le` and the cross-tuple monotone comparison
+`stockOwnIterHalf_le_stockOwnIterOne_across`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
