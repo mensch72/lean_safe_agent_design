@@ -1881,8 +1881,21 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   (`lowFrom_divided_evalIndependent_iff_divNormalized`); `BirthsCountedExtension.lean` adds a
   zero-weight dead coordinate without changing the values (`absentInvariance_of_divisor_eq`) and
   shows the birth/death axiom `dummyInvariance` fails for this extension
-  (`dead_zero_weight_divisor_counterexample`, `not_dummyInvariance_unit`). The general over-time
-  list with a varying divisor remains open.
+  (`dead_zero_weight_divisor_counterexample`, `not_dummyInvariance_unit`).
+  `BirthsCountedScaled.lean`: `CutOwn` and `SameOrder` hold also when the normalised coefficients
+  are `a s * b h u` with `a s > 0` and `b` independent of the evaluation
+  (`cutOwn_and_sameOrder_of_evalScaled`; corollary for a divisor `f s * n₀ u`,
+  `cutOwn_and_sameOrder_of_separatedDivisor`), which is strictly weaker than
+  evaluation-independence (`not_lowFrom_evalIndependent_evalOnlyDivisor`).
+  `BirthsCountedMeanDivisor.lean`: the mean list holds for a total-weight divisor
+  (`meanAxioms_power_totalWeightDivisor`) and fails for the four-situation fork divisor
+  (`not_meanAxioms_power_fixed_forkDivisor`). `BirthsCountedExtensionDivisor.lean`: on the
+  edge-only flow, the zero-weight extension keeps its value at `s` for all profiles exactly when
+  the divisor agrees at `s` or every old weight at `s` is zero (`dummyInvarianceStays_iff`; fixed
+  profile `lowAt_stays_extend_iff_divisor_eq_of_pos`), and for an arbitrary flow agreement of the
+  divisor on every reachable situation suffices (`dummyInvariance_of_divisor_eq_on_reach`). The
+  general over-time list with a varying divisor remains open beyond these cases (the other axioms
+  and a classification of all divisors).
 * What a person can reach while others act (Section 7.3): whole plays of three sides or more;
   infinitely many options; plays that need not end.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,

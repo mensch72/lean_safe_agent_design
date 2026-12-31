@@ -1056,8 +1056,11 @@ import Trial.Power.BirthsCountedAgg
 import Trial.Power.BirthsCountedAggTime
 import Trial.Power.BirthsCountedDemands
 import Trial.Power.BirthsCountedExtension
+import Trial.Power.BirthsCountedExtensionDivisor
 import Trial.Power.BirthsCountedLevel
 import Trial.Power.BirthsCountedMean
+import Trial.Power.BirthsCountedMeanDivisor
+import Trial.Power.BirthsCountedScaled
 import Trial.Power.BirthsCountedTime
 import Trial.Power.BirthsCountedTimeDivisor
 import Trial.Power.BirthsCritical

@@ -217,6 +217,12 @@ relationship between the two gammas narrowly?"
   (`exists_near_tie_pick_flip`: level error at most `δ` but the picks at distance `1/4`).
   `WideOwnHelped.lean`: some people's answer attains the finite helped harm minimum
   (`exists_helpedResponse`).
+  `Trial/Power/BirthsCountedScaled.lean`: `CutOwn` and `SameOrder` from evaluation-scaled
+  normalised coefficients (`cutOwn_and_sameOrder_of_evalScaled`, separated divisors), strictly
+  weaker than evaluation-independence. `BirthsCountedMeanDivisor.lean`: the mean list for a
+  total-weight divisor and its failure for the fork divisor. `BirthsCountedExtensionDivisor.lean`:
+  the edge-only criterion for dummy invariance after a zero-weight extension
+  (`dummyInvarianceStays_iff`) and the reachable-divisor sufficient condition.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
