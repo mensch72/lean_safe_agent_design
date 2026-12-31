@@ -1469,7 +1469,11 @@ and the behaviour built by rank recursion follows the rule and gives existence
 continuation mean is `laterPart` (`mean_true_eq_laterPart`) and the score scalar of `own` equals
 the stay-inclusive integral (`scoreMean_eq_integral`). `Trial/Power/WideMoveScoreContinuity.lean`
 proves continuity in the present law of the stay/later split of `levelL` on sound numbers
-(`continuous_levelL_staySplit_of_sound`). `Trial/Power/WideMoveSound.lean` turns this into
+(`continuous_levelL_staySplit_of_sound`). `Trial/Power/WideMoveLocalSound.lean` proves that on
+sound numbers the score is measurable and continuous (`measurable_score`, `continuous_score_of_sound`)
+and so is the bridge own law (`continuous_ownLaw_of_sound`, `measurable_ownLaw_of_sound`), and that
+at each state some probabilities are picked using only this local continuity
+(`exists_pickedAt_of_sound`). `Trial/Power/WideMoveSound.lean` turns this into
 continuity of the Move value in a one-state update when the old numbers are sound
 (`wideLow_update_eq_lowFor`, `wideQMove_update_eq_levelL_staySplit`, `wideQMove_contOn_of_sound`),
 and hence for every measurable behaviour under the usual continuity and positivity hypotheses

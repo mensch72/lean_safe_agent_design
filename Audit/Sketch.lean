@@ -1367,6 +1367,7 @@ import Trial.Power.WideMoveEmpty
 import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveGrid
 import Trial.Power.WideMoveLocal
+import Trial.Power.WideMoveLocalSound
 import Trial.Power.WideMoveMeasurable
 import Trial.Power.WideMovePick
 import Trial.Power.WideMovePicked
