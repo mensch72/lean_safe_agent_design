@@ -3540,10 +3540,10 @@ variable-direction quarter-Lipschitz bound in the direction coordinates
 
 `UniformBoxLogTwoStrengthFamily.lean` (namespace
 `SafeAgents.StockChain.OwnFixedPoint.UniformBoxLogTwoStrengthFamily`): a symbolic strength family for
-the log-2 quarter box. At the log-two quarter tuple the pointwise contraction constant is linear in
-strength (`stockOwnContractionConstant_logTwoQuarterTuple_of_strength`) and the uniform factor of the
-box `B`, `ρ = 1/4`? — precisely the box with variable strength `B` and the quarter stock and unit
-discount is explicit (`uniformBoxContractionFactor_logTwoQuarterStrengthBox`). At the simultaneous
+the log-2 quarter box. At the log-two quarter tuple `(1/4, 2, 1/32, 2)` the pointwise contraction constant is the explicit
+linear function `81 β / (135236 log 2)` (`stockOwnContractionConstant_logTwoQuarterTuple_of_strength`)
+and the uniform factor of the box with variable strength endpoint `B`, `ρ = 1/32`, `Θ = 1` is
+`B / (64 log 2)` (`uniformBoxContractionFactor_logTwoQuarterStrengthBox`). At the simultaneous
 strength endpoint `β = B` the tuple lies in the box (`logTwoQuarterStrengthTuple_mem_uniformBox`),
 the pointwise constant has an exact ratio and exact gap to the uniform factor and stays strictly
 below it (`stockOwnContractionConstant_logTwoQuarterStrengthTuple_ratio`,

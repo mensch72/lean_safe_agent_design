@@ -1983,7 +1983,7 @@ the unit-rate wait weights `w(1, g; 1)` and `w(1, g; 2)`
 `stockHoldLoss_eq_waitWeight_coordinates`, `stockUseLoss_eq_waitWeight_coordinates`,
 `stockOwnLoss_eq_waitWeight_coordinates`), and the loss ratio driving the fold thresholds is
 expressed entirely through them (`stockOwnLossRatio_eq_waitWeight_coordinates`). At the rational
-wait-weight tuple `(3, 1, 8/23?, 1)` the coordinates are explicit, the pure losses are `(29/46)^2` and
+wait-weight tuple `(3, 1, 8/23, 1)` the coordinates are explicit, the pure losses are `(29/46)^2` and
 `(39/46)^2`, the loss ratio is explicit, and the upper and lower fold thresholds and their gap are
 exact (`waitWeight_eight_twentythirds_one`, `waitWeight_eight_twentythirds_two`,
 `stockHoldLoss_three_one_eight_twentythirds_one`,
