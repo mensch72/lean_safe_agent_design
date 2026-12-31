@@ -434,6 +434,7 @@ import Trial.Power.Axioms.TwoRatesOptimalBan
 import Trial.Power.Axioms.TwoRatesOptimalHorizon
 import Trial.Power.Axioms.TwoRatesOptimalHorizonStatics
 import Trial.Power.Axioms.TwoRatesOptimalPolicy
+import Trial.Power.Axioms.TwoRatesOptimalPolicyMixing
 import Trial.Power.Axioms.TwoRatesOptimalStatics
 import Trial.Power.Axioms.TwoRatesPlanStatics
 import Trial.Power.Axioms.TwoRatesPlayAccount
@@ -476,6 +477,7 @@ import Trial.Power.OwnReference.ParMiddleOwnBranch
 import Trial.Power.OwnReference.ParMonotonicity
 import Trial.Power.OwnReference.ParNegativeLimits
 import Trial.Power.OwnReference.ParOwnBranch
+import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParScaledOwnBranch
 import Trial.Power.OwnReference.ParThresholdOwnBranch
@@ -525,6 +527,7 @@ import Trial.Power.OwnReference.StockOwnFoldResidual
 import Trial.Power.OwnReference.StockOwnFoldSensitivity
 import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaryQuantitative
+import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaryRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
 import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdQuantitative
@@ -580,6 +583,7 @@ import Trial.Power.OwnReference.StockOwnScalingComponents
 import Trial.Power.OwnReference.StockOwnSharpThreshold
 import Trial.Power.OwnReference.StockOwnSimpleBranch
 import Trial.Power.OwnReference.StockOwnSmallBeta
+import Trial.Power.OwnReference.StockOwnSmallBetaNotNecessary
 import Trial.Power.OwnReference.StockOwnSmallStrengthHomotopy
 import Trial.Power.OwnReference.StockOwnSoftComparison
 import Trial.Power.OwnReference.StockOwnSoftThreshold

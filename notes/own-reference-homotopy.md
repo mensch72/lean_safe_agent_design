@@ -1759,6 +1759,42 @@ half-line and sign criteria (`parScale_zero_law_pair_apply`,
 `parScale_zero_present_lt_full_zero_iff`, `parScale_zero_present_eq_full_zero_iff`,
 `own_parScale_zero_pair_affine_iff_of_full_zero_mul_eq_zero`).
 
+`StockOwnFoldThresholdBoundaryRates.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+explicit convergence rates for the boundary limits of the fold thresholds: a square-root error
+bound relative to a positive limiting ratio (`abs_sqrt_sub_le_div_sqrt_right`), Möbius error
+bounds (`abs_foldLowerMobius_sub_le_of_right_pos`, `abs_foldUpperMobius_sub_le_of_right_pos`),
+stock-power estimates built on `1 − A^(−θ) ≤ θ (A − 1)` (`one_sub_stockLossC_le`,
+`one_sub_stockLossS_le_gammah_pow`, `abs_stockLossS_sub_stockZetaInfPower_le`), the ratio
+bounds for the ζ→∞ and γh→0⁺ regimes, and the four explicit rate theorems
+(`abs_stockOwnFoldLowerStrengthThreshold_zeta_atTop_sub_limit_le`,
+`abs_stockOwnFoldStrengthThreshold_zeta_atTop_sub_limit_le_of_one_lt`,
+`abs_stockOwnFoldLowerStrengthThreshold_gammah_zero_right_sub_limit_le`,
+`abs_stockOwnFoldStrengthThreshold_gammah_zero_right_sub_limit_le`, the last two with an
+explicit `hγr : 0 ≤ γr` in the Möbius–radical identities).
+
+`StockOwnSmallBetaNotNecessary.lean` (namespace `…OwnFixedPoint.SmallBetaNotNecessary`): the
+small-strength uniqueness criteria are sufficient but not necessary. In the rational slice
+`γh = ζ = η = 1`, `γr = 2` the own loss is `7/2` and the use loss `13/2` at `x = 1/2`, the fixed
+point is `1/2` for every `β ≥ 0` and unique (`stockOwnFixedPoint_half_unique_unique_half_slice`,
+`existsUnique_stockOwnFixedPoint_unique_half_slice`), while at strength `10 log 2` both explicit
+small-strength sufficient criteria fail (`smallBeta_criterion_fails_unique_half_slice_ten_log_two`,
+`smallBetaSoft_criterion_fails_unique_half_slice_ten_log_two`,
+`smallBeta_criteria_not_necessary_unique_half_slice`).
+
+`ParPenaltyPowerComparison.lean` (namespaces `…Constrained.ParOwnBranch` and
+`…Constrained.SwitchOwn.Aggregations`): finite-strength pure-power comparisons on the
+active-penalty branches. At `penaltyHighPoint` the constrained and power-only references are
+ordered exactly by `2 β_P ≤ β_A + 1` (`penaltyHighRef_powerOnly_compare`,
+`penaltyHighRef_powerOnly_strictCompare`, `penaltyHighRef_eq_powerOnly_iff`, with the equal-strength
+threshold `t = 1`); at `penaltyLowPoint` the constrained reference and `true` probability strictly
+exceed the pure-power ones at every finite strength (`penaltyLow_powerOnly_reference_lt_own`,
+`penaltyLow_powerChoice_true_lt_own_law`, `penaltyLow_own_law_ne_powerChoice`); along `midFamily`
+the two laws and reference fibres agree exactly (`mid_own_iff_powerOnly`,
+`mid_own_law_eq_powerChoice`). At the middle pure-power reference the max and dual capabilities
+collapse (`anyCapability_eq_parMidPowerOnly_of_endpoint_le`,
+`dualCapability_eq_parMidPowerOnly_of_endpoint_le`,
+`parMidPowerOnly_aggregation_fixedPoint_collapse`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

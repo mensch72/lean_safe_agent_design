@@ -822,6 +822,17 @@ one-moment release value (`hasDerivAt_waitMomentReleaseValue`,
 zero with the sum of the moment-wise marginal values (`hasDerivAt_waitDelayedReleaseSum`,
 `waitDelayedReleaseValue_eventuallyEq_sum`, `hasDerivAt_waitDelayedReleaseValue`).
 
+Exact finite-horizon stock-choice probabilities (`TwoRatesOptimalPolicyMixing.lean`): on the
+Boolean menu the policy at an arbitrary reference is the sigmoid of the net-score gap, hence,
+when the reference dominates both continuation powers, the sigmoid of the positive power
+coefficient times the power gap (`roundPlanChoice_law_true_eq_sigmoid`,
+`roundPlanChoice_law_true_eq_sigmoid_power`, `roundPlanChoiceAt_law_true_eq_sigmoid_power`); the
+probability lies strictly between 0 and 1 (`roundPlanChoice_law_pos`, `roundPlanChoice_law_lt_one`),
+with the canonical-plan and soft-policy forms, their half-equality and strict-bound criteria at
+date 0 and at a residual date (`roundOptimalPlan_choice_law_true_eq_sigmoid`,
+`roundOptimalPlan_choice_eq_half_iff`, `roundOptimalPlan_choiceAt_law_true_eq_sigmoid`,
+`roundOptimalPlan_softPolicyAt_eq_half_iff`), giving the general-`K` policy characterisation.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
