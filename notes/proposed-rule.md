@@ -1252,6 +1252,25 @@ A record can also take the place of any lots that only look ahead, for example o
 everybody gets on average over chance at least what the lots give on average, less
 `G √(K ln N / 2)`, where `G` now bounds what a choice changes of these means (`record_for_lots`).
 
+**New on main.** The constant for two persons is narrowed. `Trial/Rules/LedgerTwoPersonHalf.lean`:
+in mid and half-difference coordinates the value obeys
+`value G n D ≤ mid D + √(halfDiff D² + n G²/4)` (`value_le_sqrtBound`), hence
+`value G n (0, 0) ≤ (G / 2) √n` (`value_sqrt_half`), strictly below the exponential-potential
+bound `G √(n log 2 / 2)` for `G, n > 0` (`value_sqrt_half_strictly_better`,
+`value_lt_exponential_bound`). `Trial/Rules/LedgerTwoPersonSmallHorizons.lean`: the exact two-step
+value is `value G 2 (0, 0) = (4 − 2 √3) G` (`value_two_origin_pos`), about `0.3789 G √2`, so at
+horizon two the least constant is at least `(4 − 2 √3)/√2`. `Trial/Rules/LedgerTwoPersonWalkEight.lean`:
+an eighth-order sum-of-squares minorant for the random walk gives `walk n 0 ≥ (3/5) √n`
+(`walk_three_fifths`), hence every no-lot rule has a play of length `n` with a person lacking at
+least `(3/20) G √n` (`two_person_no_lot_lower_bound_three_twentieths`, improving `1/(4√3)`;
+`sharp_constant_lt_three_twentieths`). `Trial/Rules/LedgerManyPersonValue.lean`: the
+finite-horizon value for any finite set `P` of persons (`Offer Bool P`, `value`), with upper bound
+`G √(n log |P| / 2)` (`value_sqrt`), lower bound `G √n / (4 √3)` (`lower_bound`) and, for
+`n ≥ log₂ |P|`, `G √(n log₂ |P|) / 10` (`log_lower_bound`, `value_log_two_sided`);
+`three_person_two_sided` is the three-person case and `value_eq_twoPerson` identifies the `Bool`
+case with the original pair value. The least constant for two is still open, now between
+`(4 − 2√3)/√2` (from `n = 2`) and `1/2`.
+
 ### 9.4 On a hierarchy of models
 
 Files: `Trial/Rules/HierPlus.lean`, `HierDamage.lean`, `HierAppraisal.lean`, `HierGroups.lean`,
@@ -2311,10 +2330,13 @@ What this means for the other parts of the rule:
   persons: for two the finite-horizon value is defined and obeys `G √(n log 2 / 2)`
   (`Trial/Rules/LedgerTwoPersonValue.lean`: `value_sqrt`), with the explicit lower bounds
   `1/(4√3) G √n` and `1/8 G √n` (`LedgerTwoPersonSynthesis.lean`), while the least constant is
-  open. A policy-dependent reading of the contribution to harm where situations recur and a
-  least-value pick are in `Trial/Rules/EndlessHarm.lean`
-  (`three_policyHarm_fits_and_unique_least_pick`); a general sentence that picks one of several
-  behaviours that fit is open.
+  open. On main the all-horizon upper bound is `(G / 2) √n` (`LedgerTwoPersonHalf`), the
+  all-horizon lower bound `(3/20) G √n` (`LedgerTwoPersonWalkEight`), the exact two-step value is
+  `(4 − 2 √3) G` (`LedgerTwoPersonSmallHorizons`), so the least constant lies between
+  `(4 − 2√3)/√2` and `1/2`; many persons are in `LedgerManyPersonValue`. A policy-dependent
+  reading of the contribution to harm where situations recur and a least-value pick are in
+  `Trial/Rules/EndlessHarm.lean` (`three_policyHarm_fits_and_unique_least_pick`); a general
+  sentence that picks one of several behaviours that fit is open.
 * **[open]** Models whose states fill a continuum: grids for the rule with the own levels `r = L(s)`
   and `m = M(s)`, the readings by risk and by negligence, and how far off a given grid is (end of
   Section 8). Partly on main: the grid rule with uniqueness (`WideOwnGrid`), the scalar gap bounds

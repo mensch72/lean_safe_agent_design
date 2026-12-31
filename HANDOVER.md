@@ -278,7 +278,12 @@ relationship between the two gammas narrowly?"
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper
-  bound. `EndlessHarm.lean`: policy-dependent harm where a situation recurs
+  bound. `LedgerTwoPersonHalf.lean`: all-horizon upper bound `(G / 2) √n` (`value_sqrt_half`).
+  `LedgerTwoPersonSmallHorizons.lean`: exact two-step value `(4 − 2 √3) G`
+  (`value_two_origin_pos`). `LedgerTwoPersonWalkEight.lean`: lower bound `(3/20) G √n`
+  (`two_person_no_lot_lower_bound_three_twentieths`). `LedgerManyPersonValue.lean`: many-person
+  value with two-sided bounds (`value_sqrt`, `value_two_sided`, `three_person_two_sided`).
+  `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `Trial/Rules/RoughPowerTables.lean`: common-table bound for long-term power (`power_tables`).
   `RoughOwnTablesLinear.lean`: own tables defeat the linear error bound
