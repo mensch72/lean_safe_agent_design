@@ -2282,6 +2282,29 @@ with exact algebraic cross-theta-stock if-and-only-if thresholds and boundary an
 `nb34s_prefix_two_boundary_and_reversal`, `nb34s_suffix_one_boundary_and_reversal`,
 `nb34s_suffix_two_boundary_and_reversal`).
 
+
+`CrossThetaFiveEighthsThirtySecondGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaFiveEighthsThirtySecondGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 5/8`, `g = 1/32`, keeping
+`theta > 0` arbitrary. The first-interior base is `1/12` and the geometric ratio
+`k = (1/32)^(1/(theta+1))`, both strictly increasing in `theta` (`nb58s_roundK_strictMono`,
+`nb58s_roundC0_strictMono`, `nb58s_roundD_strictMono`), the strict no-ban regime holds for every
+`theta > 0` (`nb58s_threshold`, `nb58s_ban_eq_zero`, `nb58s_plan_eq_cand`), and both proper
+prefixes strictly decrease and both proper suffixes strictly increase between arbitrary
+`0 < theta < theta'` at every positive stock (`nb58s_prefix_one_strictAnti`,
+`nb58s_prefix_two_strictAnti`, `nb58s_suffix_one_strictMono`, `nb58s_suffix_two_strictMono`,
+`nb58s_prefix_full`). With `S = sqrt 2`, `R = sqrt 3`, `T = sqrt S` and `U = sqrt R`, the exact
+values at `theta = 1` are `k = S/8`, `c0 = R/6`, `D = (128 + 8 R + R S)/128`, and at `theta = 3`
+they are `k = S T/4`, `c0 = S R U/6`, `D = (64 + 4 S R U + 2 R U T)/64` (`nb58s_k_one`,
+`nb58s_c0_one`, `nb58s_D_one`, `nb58s_k_three`, `nb58s_c0_three`, `nb58s_D_three`), with exact
+algebraic cross-theta-stock if-and-only-if thresholds and boundary and reversal witnesses
+(`nb58s_crossThetaStock_prefix_one_three_one_iff`,
+`nb58s_crossThetaStock_prefix_two_three_one_iff`,
+`nb58s_crossThetaStock_suffix_one_one_three_iff`,
+`nb58s_crossThetaStock_suffix_two_one_three_iff`, `nb58s_prefix_one_boundary_and_reversal`,
+`nb58s_prefix_two_boundary_and_reversal`, `nb58s_suffix_one_boundary_and_reversal`,
+`nb58s_suffix_two_boundary_and_reversal`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

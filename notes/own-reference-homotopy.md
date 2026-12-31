@@ -4529,6 +4529,110 @@ certificates (`middleCubicNormalizedGapNinthDeriv_neg_of_le_17_2`,
 `middleCubicNormalizedGapNinthDeriv_thirtytwo_fortyfifths`,
 `middleCubicNormalizedGapNinthDeriv_fortyfive_thirtytwos`).
 
+
+`ParCurvedEighthOrderRates.lean` (namespace `SafeAgents.Constrained.ParCurvedEighthOrderRates`):
+eighth-order defect rates along curved two-action `Par` paths. The quantitative octic exponential
+Taylor remainder bound `mul_pow8_exp_div_taylor_error_bound` (constant `(1/326592) |a|^9 / t`), its
+limit form `tendsto_mul_pow8_exp_div_eighth_order`, the exact eighth-order alternating sigmoid
+expansion `one_sub_sigmoid_eq_eighth_sum_add_remainder` and two-sided bounds
+`one_sub_sigmoid_eighth_order_bounds`, the normalized curved sigmoid defect limit
+`tendsto_curved_sigmoid_defect_eighth_order` (gap `t S + R + C / t`, `S > 0`, limit `C^8/40320`),
+the lift to every two-action curved strength path `tendsto_curve_one_sub_law_defect_eighth_order`,
+the high-point specialization `tendsto_high_law_curved_defect_eighth_order`, its exact
+specialisations at `-1`, `3`, `1/3` and `5/2`
+(`tendsto_high_law_curved_defect_eighth_order_neg_one`,
+`tendsto_high_law_curved_defect_eighth_order_three`,
+`tendsto_high_law_curved_defect_eighth_order_one_third`,
+`tendsto_high_law_curved_defect_eighth_order_five_halves`) and the two-sided path bounds
+`one_sub_law_withStrengths_curve_eighth_order_bounds`.
+
+`UniformBoxNonicThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxNonicThetaCertificates`): the fresh uniform
+contraction box `B = 2`, `rho = 1/4096`, `Theta = 9` and tuple `(1, 1, 1/4096, 9, 2)`. Exact losses
+(`stockHoldLoss_nonicTuple` = `16781313/8589934592`, `stockUseLoss_nonicTuple` = `36865/16777216`),
+pointwise constant (`stockOwnContractionConstant_nonicTuple` = `28679 beta / (919524 log 2)`, at
+`beta = 2` equal to `28679/(459762 log 2)`), uniform factor `uniformBoxContractionFactor_nonicBox` =
+`1/(16 log 2)` with window `(9/100, 1/11)`, pointwise constant below `1/11` on the box, sharpness
+witnesses `not_nonicBox_uniform_bound_four_forty_fifths` and
+`not_nonicBox_uniform_bound_eightyNineNineThousandths`, the ratio `229432/229881` with window
+`(510/511, 511/512)` (`stockOwnContractionConstant_nonicTuple_ratio`, `nonicTuple_ratio_window`),
+the contraction threshold `beta < 919524 log 2 / 28679` (`nonicTuple_contraction_lt_one_iff`), the
+threshold window `nonicTuple_contraction_threshold_window`, the exact gap
+`449/(3678096 log 2)` (`uniformBoxContractionFactor_sub_nonicTuple`), the halve-rate/shift-Theta laws
+to the octic and septic boxes (`uniformBoxContractionFactor_nonicBox_eq_octicBox`,
+`uniformBoxContractionFactor_nonicBox_eq_septicBox`, `uniformBoxContractionFactor_halve_rate_iterate`,
+`uniformBoxContractionFactor_nonicScaled`) and doubling of the stock rate
+(`nonicBox_subset_rateDoubledBox`, `uniformBoxContractionFactor_nonicBox_rateDoubled`). Unique fixed
+points, six-step millionth certificates and the `(1/11)^n` majorant are recorded uniformly over the
+box (`nonicTuple_existsUnique_fixedPoint`, `existsUnique_stockOwnFixedPoint_nonicBox`,
+`dist_stockOwnIterFrom_nonicBox_lt_millionth_of_six_le`,
+`dist_stockOwnIterFrom_succ_nonicBox_lt_millionth_of_six_le`,
+`stockOwnIterOne_sub_half_nonicBox_lt_millionth_of_six_le`,
+`dist_stockOwnIterFrom_nonicTuple_le_eleventh_pow`,
+`dist_stockOwnIterFrom_nonicTuple_lt_millionth_of_six_le`).
+
+`MiddleCubicGapRatioTenthDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioTenthDerivatives`): the explicit tenth
+derivative `middleCubicNormalizedGapTenthDeriv` (`4725 N(r) / (512 (1+r)^11 (r^2+r+1)^9
+sqrt(r^2+r+1))` with a degree-nineteen numerator `N`), its derivative chain, sign certificates
+(`middleCubicNormalizedGapTenthDeriv_pos_of_le_19_2`,
+`middleCubicNormalizedGapTenthDeriv_neg_of_ge_39_4`), the resulting shape laws for the ninth
+derivative (strictly increasing on `[0, 19/2]`, strictly decreasing on `[39/4, infinity)`) and for
+the convexity and concavity of the eighth derivative, a unique zero of the tenth derivative in
+`(19/2, 39/4)` via strict decrease of the numerator on `[19/2, infinity)`, and exact values at `0`,
+`1`, `17/63`, `63/17`, `40/51`, `51/40` (`middleCubicNormalizedGapTenthDeriv_zero`,
+`middleCubicNormalizedGapTenthDeriv_one`,
+`middleCubicNormalizedGapTenthDeriv_seventeen_sixtythirds`,
+`middleCubicNormalizedGapTenthDeriv_sixtythree_seventeenths`,
+`middleCubicNormalizedGapTenthDeriv_forty_fiftyfirsts`,
+`middleCubicNormalizedGapTenthDeriv_fiftyone_fortieths`).
+
+`ZetaTwoTwoTwoSliceCounterexamples.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.ZetaTwoTwoTwoConditionalCounterexamples`): fresh rational
+fold-threshold counterexamples on the slice `(gamma_h, zeta, eta) = (2, 2, 2)`, where `S = 1/5` and
+`c = 1/2`. The pure-loss ratio is `(5 r^2 + 2 r + 2)/(10 r^2 + 10 r + 2)` with fibres `r1 = r2` or
+`15 r1 r2 - 5 r1 - 5 r2 - 8 = 0` (`stockOwnLossRatio_two_two_two_eq_iff`). The distinct discounts `1`
+and `13/10` share ratio `9/22` and both thresholds
+(`stockOwnFoldStrengthThreshold_two_two_two_one_eq_thirteen_tenths`), while the values at `1/2`, `1`
+and `2` reverse direction (`stockOwnFoldStrengthThreshold_two_two_two_one_lt_half`,
+`stockOwnFoldStrengthThreshold_two_two_two_one_lt_two`); unconditional equality and monotonicity
+laws fail for both thresholds
+(`not_unconditional_stockOwnFoldStrengthThreshold_eq_iff_gammaR_two_two_two`,
+`not_monotone_stockOwnFoldStrengthThreshold_gammaR_two_two_two`,
+`not_antitone_stockOwnFoldStrengthThreshold_gammaR_two_two_two` and the lower analogues), and the
+corrected ratio-based laws and discriminant characterisations are proved
+(`stockOwnFoldStrengthThreshold_two_two_two_lt_iff`,
+`stockOwnLossRatio_two_two_two_lt_iff`).
+
+`SevenEightySecondsBridge.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.SevenEightySecondsBridge`): the fresh 46-theorem rational bridge
+at `(3, 1, 7/82, 1)`: conic square `(43/41)^2`, wait weights `89/82`, `7347/6724` and `602797/551368`,
+hold and use losses `1849/6724 = (43/82)^2` and `576/1681 = (24/41)^2`, ratio `1849/2304` with
+square root `43/48`, upper threshold `(91/5) log 2`, lower threshold `(5/91) log 2`, mixed loss and
+own-reference values, the `Par` law and odds, the fold threshold gap and discriminant data
+(`waitWeight_seven_eightyseconds_one`, `waitWeight_seven_eightyseconds_two`,
+`stockHoldLoss_three_one_seven_eightyseconds_one`, `stockUseLoss_three_one_seven_eightyseconds_one`,
+`stockOwnLossRatio_three_one_seven_eightyseconds_one`,
+`sqrt_stockOwnLossRatio_three_one_seven_eightyseconds_one`,
+`stockOwnFoldStrengthThreshold_three_one_seven_eightyseconds_one`,
+`stockOwnFoldLowerStrengthThreshold_three_one_seven_eightyseconds_one` and the remaining theorems).
+
+`ThirtyFiveSixtyTwosBridge.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.ThirtyFiveSixtyTwosBridge`): the fresh 46-theorem rational
+bridge at `(3, 1, 35/62, 1)`: conic square `2 r^2 + r + 1 = (46/31)^2`, wait weights `97/62`,
+`7239/3844` and `491693/238328`, hold and use losses `529/961 = (23/31)^2` and
+`1089/961 = (33/31)^2`, ratio `529/1089 = (23/33)^2` with square root `23/33`, upper threshold
+`(28/5) log 2`, lower threshold `(5/28) log 2`, gap `(759/140) log 2`, the own-reference/`Par` law,
+odds, discriminant factorisation and double-root quadratics
+(`waitWeight_thirtyfive_sixtytwos_one`, `waitWeight_thirtyfive_sixtytwos_two`,
+`stockHoldLoss_three_one_thirtyfive_sixtytwos_one`,
+`stockUseLoss_three_one_thirtyfive_sixtytwos_one`,
+`stockOwnLossRatio_three_one_thirtyfive_sixtytwos_one`,
+`sqrt_stockOwnLossRatio_three_one_thirtyfive_sixtytwos_one`,
+`stockOwnFoldStrengthThreshold_three_one_thirtyfive_sixtytwos_one`,
+`stockOwnFoldLowerStrengthThreshold_three_one_thirtyfive_sixtytwos_one`,
+`stockOwnFoldThresholdGap_three_one_thirtyfive_sixtytwos_one` and the remaining theorems).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
