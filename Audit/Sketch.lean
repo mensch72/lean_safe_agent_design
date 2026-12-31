@@ -402,6 +402,7 @@ import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
+import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.ReciprocalGeomSum
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
@@ -607,6 +608,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
+import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
 import Trial.Power.OwnReference.StockOwnGammaR
@@ -644,6 +646,7 @@ import Trial.Power.OwnReference.StockOwnMiddleCubicDiscriminant
 import Trial.Power.OwnReference.StockOwnMiddleCubicLocalisation
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootComparativeStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootRegimes
+import Trial.Power.OwnReference.StockOwnMiddleCubicRootSecondOrder
 import Trial.Power.OwnReference.StockOwnMiddleCubicSecondOrderStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicSeparation
 import Trial.Power.OwnReference.StockOwnMiddleCubicVieta
