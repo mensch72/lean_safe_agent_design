@@ -416,6 +416,7 @@ import Trial.Power.Axioms.TwoRatesBanComparison
 import Trial.Power.Axioms.TwoRatesBanOptimality
 import Trial.Power.Axioms.TwoRatesBanPlan
 import Trial.Power.Axioms.TwoRatesBanned
+import Trial.Power.Axioms.TwoRatesBindingGain
 import Trial.Power.Axioms.TwoRatesCandFeasibility
 import Trial.Power.Axioms.TwoRatesCandidateStatics
 import Trial.Power.Axioms.TwoRatesChoice
@@ -450,6 +451,7 @@ import Trial.Power.Axioms.TwoRatesOptimalPolicy
 import Trial.Power.Axioms.TwoRatesOptimalPolicyMixing
 import Trial.Power.Axioms.TwoRatesOptimalStatics
 import Trial.Power.Axioms.TwoRatesPlanStatics
+import Trial.Power.Axioms.TwoRatesPlanTruncation
 import Trial.Power.Axioms.TwoRatesPlayAccount
 import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Power.Axioms.TwoRatesReleaseBackward
@@ -503,6 +505,7 @@ import Trial.Power.OwnReference.ParPenaltyBranchStrengthStatics
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParScaledOwnBranch
+import Trial.Power.OwnReference.ParStrictFixedPointSeparation
 import Trial.Power.OwnReference.ParThresholdOwnBranch
 import Trial.Power.OwnReference.ParZeroStrength
 import Trial.Power.OwnReference.ParZeroStrengthBridge
@@ -556,6 +559,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
 import Trial.Power.OwnReference.StockOwnFoldThresholdEndpointRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdEtaInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdEtaZeroRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdGammaRSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammahInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdLogarithmicRates
@@ -609,6 +613,7 @@ import Trial.Power.OwnReference.StockOwnMultiplicity
 import Trial.Power.OwnReference.StockOwnMultiplicityTransitions
 import Trial.Power.OwnReference.StockOwnNoDiscount
 import Trial.Power.OwnReference.StockOwnOrder
+import Trial.Power.OwnReference.StockOwnOrbitCauchyRates
 import Trial.Power.OwnReference.StockOwnParameterEndpoints
 import Trial.Power.OwnReference.StockOwnParameterInfrastructure
 import Trial.Power.OwnReference.StockOwnRegularity
