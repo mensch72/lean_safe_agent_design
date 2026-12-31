@@ -1063,6 +1063,35 @@ give the two versions.
   how, since a waypoint contains the actions (`Uncertain.belief_whoever`,
   `Trial/Power/RemarksBeliefs.lean`).
 
+**A model-dependent wait.** The discount `a(m, s)` may depend on the model
+(`Trial/Power/UncertainModelDiscount.lean`). The mean of the order `η` over the models then no
+longer obeys the rule above with one common discount. It splits into the mass that stays with the
+present power and the wait chances: with `B = ∑_m p(m)(1 − a(m, s))`, the survival belief
+`p⁰(m) = p(m)(1 − a(m, s))/B`, `W(s′) = ∑_m p(m) a(m, s) T(m, s, s′)` and the belief after `s′`,
+`q_{s′}(m) = p(m) a(m, s) T(m, s, s′)/W(s′)`,
+
+`2^(−η L) = κ B ∑_m p⁰(m) 2^(−η P(m, s)) + ∑_{s′} W(s′) ∑_m q_{s′}(m) 2^(−η L(m, s′))`
+
+(`beliefs_timeRule_modelDiscount`), with `∑_{s′} W(s′) = ∑_m p(m) a(m, s)` and
+`B = 1 − ∑_m p(m) a(m, s)` (`sum_waitChance`, `survivalMass_eq`). Zero masses need no case
+distinction, by the convention of `beliefAfter`. For a discount common to the models this is the
+rule above (`beliefs_timeRule_modelDiscount_constant`). The old form fails for every common
+discount: two equally likely models, one of which waits and one of which moves on
+(`ModelDiscountCounterexample.old_rule_fails`).
+
+**An observation-dependent loss.** A look never makes up for a loss also when what the act leaves
+depends on the observation as well as on the model (`levelP_look_never_pays`,
+`modelsLast_look_never_pays`, and their strict forms;
+`Trial/Power/UncertainLookLoss.lean`). Two successive observations compose into one observation
+with the joint likelihood, also when one of them has probability 0 (`seenChance_seq`,
+`beliefAfter_seq`, `seqLikelihood_law`; `Trial/Power/UncertainSequentialLooks.lean`).
+
+**Whole hierarchies.** Let finitely many hierarchies have the same shape, metric parameters,
+discount and numbers of humans. If each one's metric powers obey the rule `TimeRule` on a finite
+set of observations, then their mean of the order `η` obeys it on beliefs
+(`beliefs_hierarchy_timeRule`, `Trial/Power/UncertainHierarchies.lean`). The rule in each
+hierarchy is assumed there; whether the counts of a hierarchy with a random wait give it is open.
+
 ### 7.3 Which chance counts if others act, too
 
 The metric reads, for each waypoint, the chance to reach it when aiming at it, discounted by the
@@ -1806,8 +1835,9 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   Durations with any law and plays that may never end are covered (Section 2). Which axioms are
   needed is settled where every play ends (Section 6); whether each of them is still needed if the
   limits of cut plays are asked as well is open, since a rival formula need not have such limits.
-* Models that are uncertain among several (Section 7.2): infinitely many models, waits whose law
-  depends on the model, and a theorem for whole hierarchies.
+* Models that are uncertain among several (Section 7.2): infinitely many models; and the rule on
+  a hierarchy follows only from a per-hierarchy rule that is assumed, not from the counts of the
+  hierarchy with a random wait.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly

@@ -200,6 +200,16 @@ relationship between the two gammas narrowly?"
   `BirthsCountedTime.lean`: the mean, level, divisor and over-time lists for `countedLow`.
   `BirthsCountedTimeDivisor.lean`, `BirthsCountedAggTime.lean`, `BirthsCountedExtension.lean`:
   divisor steps over time, aggregate over time, zero-weight extension.
+  `Trial/Power/UncertainModelDiscount.lean`: long-term power on beliefs when the discount of the
+  wait depends on the model (`beliefs_timeRule_modelDiscount`, masses `sum_waitChance`,
+  `survivalMass_eq`, reduction `beliefs_timeRule_modelDiscount_constant`); the old common-discount
+  form fails for every common discount (`ModelDiscountCounterexample.old_rule_fails`).
+  `UncertainLookLoss.lean`: a look never makes up for an observation-dependent loss
+  (`levelP_look_never_pays`, `modelsLast_look_never_pays`, strict forms).
+  `UncertainSequentialLooks.lean`: successive observations compose (`beliefAfter_seq`,
+  `seenChance_seq`, `seqLikelihood_law`). `UncertainHierarchies.lean`:
+  `beliefs_hierarchy_timeRule` applies the belief rule to a finite family of whole hierarchies of
+  the same shape, from a per-hierarchy `TimeRule` assumed there.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
