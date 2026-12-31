@@ -161,6 +161,7 @@ import Trial.GoalFree.OnePlan
 import Trial.GoalFree.OnlyPossible
 import Trial.GoalFree.OnlyPossibleAbove
 import Trial.GoalFree.OnlyPossibleBelow
+import Trial.GoalFree.OnlyPossibleBinary
 import Trial.GoalFree.OnlyPossibleBoundary
 import Trial.GoalFree.OnlyPossibleCosts
 import Trial.GoalFree.OnlyPossibleDiffer
@@ -171,7 +172,9 @@ import Trial.GoalFree.OnlyPossibleMixed
 import Trial.GoalFree.OnlyPossibleMixedEndpoint
 import Trial.GoalFree.OnlyPossibleOther
 import Trial.GoalFree.OnlyPossiblePlanBlock
+import Trial.GoalFree.OnlyPossibleTimeScale
 import Trial.GoalFree.OnlyPossibleTwo
+import Trial.GoalFree.OnlyPossibleUpward
 import Trial.GoalFree.OnlyPossibleValues
 import Trial.GoalFree.OnlyPossibleWeightAxioms
 import Trial.GoalFree.OrderLoss

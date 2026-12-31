@@ -179,6 +179,8 @@ relationship between the two gammas narrowly?"
   `Trial/GoalFree/OnlyPossibleMixedEndpoint.lean`, `OnlyPossibleWeightAxioms.lean`,
   `OnlyPossibleDouble.lean`, `OnlyPossibleBoundary.lean`, `OnlyPossiblePlanBlock.lean`: the
   only-possible metrics — endpoint collapse, weight axioms, outcome doubling, boundary and plans.
+  `OnlyPossibleUpward.lean`, `OnlyPossibleBinary.lean`, `OnlyPossibleTimeScale.lean`: upward
+  closure, binary rigidity and delay normalisation.
   `Trial/Power/BirthsCountedAgg.lean`: aggregate-power axiom lists for situation-dependent
   effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
   `BirthsCountedMean.lean`, `BirthsCountedLevel.lean`, `BirthsCountedDemands.lean`,

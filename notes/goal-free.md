@@ -377,7 +377,14 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
     — direct substitution of the boundary parameters in `lowPower` is at most `leastPossible`
     and not an `OnlyPossibleMetric` (`lowPowerBoundaryOfOrder_le_leastPossible`,
     `not_onlyPossibleMetric_lowPowerBoundaryOfOrder`); `OnlyPossiblePlanBlock.lean` — drawn plans
-    give block weights (`planWeights_block`).
+    give block weights (`planWeights_block`). Further: `OnlyPossibleUpward.lean` — every weight
+    rule has a nonnegative upward-closed representative with the same metric
+    (`WeightRule.upWeights`, `WeightRule.exists_upWeights_onlyPossibleMetric`);
+    `OnlyPossibleBinary.lean` — with at most two outcomes `PlanWeights ↔ BlockWeights`
+    (`planWeights_iff_blockWeights_of_card_le_two`), so least and greatest coincide and every
+    metric of the class takes that value (`onlyPossible_binary_unique`); `OnlyPossibleTimeScale.lean`
+    — delay scaling normalises the delay rate (`onlyPossibleMetric_normalize_rate_iff`,
+    `leastPossible_timeScale` and the three siblings).
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
