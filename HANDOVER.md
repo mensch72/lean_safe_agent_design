@@ -217,6 +217,13 @@ relationship between the two gammas narrowly?"
   (`exists_near_tie_pick_flip`: level error at most `δ` but the picks at distance `1/4`).
   `WideOwnHelped.lean`: some people's answer attains the finite helped harm minimum
   (`exists_helpedResponse`).
+  `Trial/Rules/WideOwnGrid.lean`: own-level rule on a `SimpleFunc` grid with congruence lemmas and
+  uniqueness of the grid pick (`pickedAtOn_unique`, `picksOwnOn_unique`). `WideOwnLevelGap.lean`:
+  scalar gap bounds for the near-tie equation (`high_root_error_of_perturbed`,
+  `picked_continuum_high_and_perturbed_solution_close`). `WideOwnGridSharp.lean`: explicit `1/4`
+  near-tie family with vanishing level error (`gridPick_not_tendsto_continuumPick`,
+  `no_vanishing_level_error_bound`). `WideOwnHelpedResponse.lean`: whole-play harm bound for a
+  helped response with own levels (`ObeysOwn.play_helped_response`).
   `Trial/Power/BirthsCountedScaled.lean`: `CutOwn` and `SameOrder` from evaluation-scaled
   normalised coefficients (`cutOwn_and_sameOrder_of_evalScaled`, separated divisors), strictly
   weaker than evaluation-independence. `BirthsCountedMeanDivisor.lean`: the mean list for a

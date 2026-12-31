@@ -622,6 +622,7 @@ belongs to the mean of `V_L` is at most the mean of the levels (`WideOpen.levelL
 *Not covered.* Grids for the rule with the own levels. Where two solutions are nearly equally good,
 the pick on a grid may be the other one; so it is not clear whether the picked behaviours tend to
 the one on the continuum. The readings by risk and by negligence. An error bound for a given grid.
+Part is settled below.
 
 **A near-tie can reverse the pick** (`Trial/Rules/WideOwnNearTie.lean`). At one state with two
 actions let the own-level equation be `p ↦ −p³ + (7/4)p² + 3/16`, which has exactly two solutions,
@@ -636,6 +637,28 @@ error of the levels alone does not bound the error of the picked behaviour.
 **A helped response** (`Trial/Rules/WideOwnHelped.lean`). With finitely many things the people may
 do and at least one, at every state and action some answer attains the finite minimum of the chance
 of harm in the reading `helped` (`exists_helpedResponse`).
+
+**New on main.** `Trial/Rules/WideOwnGrid.lean`: the own-level rule on a grid given by a `SimpleFunc`
+of landings (`presentOn`, `ownLawOn`, `SolvesAtOn`, `PickedAtOn`, `FollowsOwnOn`, `PicksOwnOn`);
+the grid numbers agree with the continuum ones (`numbersOn_present`, `presentOn_congr`,
+`solvesAtOn_congr`, `pickedAtOn_congr`), and a picked behaviour on a grid is unique at nonterminal
+states when the criteria separate (`pickedAtOn_unique`, `picksOwnOn_unique`).
+`WideOwnLevelGap.lean`: scalar gap calculus for the equation `F p = −p³ + (7/4)p² + 3/16`:
+factorisation and roots (`F_sub_self`, `fixed_point_iff`), a generic residual-gap bound
+(`abs_sub_le_of_perturbed_fixed`), at the simple root `|p − 3/4| ≤ ε/δ²` when `δ ≤ |p − 1/2|`
+(`high_root_error_of_gap`, `high_root_error_64`), at the double root `|p − 1/2|² ≤ ε/δ`
+(`low_root_sq_error_of_gap`), and `dist q high ≤ η/δ²` for a perturbed solution
+(`picked_continuum_high_and_perturbed_solution_close`). `WideOwnGridSharp.lean`: the explicit family
+`mesh n = 1/(n+1)` has unique picks `high` and `low` at distance `1/4` while the level error is at
+most `mesh n` (`dist_picks_family`), so the selection gap `mesh n/4` tends to zero and the pick does
+not converge (`continuum_selection_gap_tendsto_zero`, `gridPick_not_tendsto_continuumPick`); no
+universal bound `dist qg qc ≤ B δ` with `B δ → 0` holds (`no_vanishing_level_error_bound`).
+`WideOwnHelpedResponse.lean`: a helped response attains the one-step helped minimum and gives
+whole-play harm at most the backward number plus `rank x · (α U + log |Ar|) / b_R`
+(`harm_helped_response_of`, `ObeysOwn.play_helped_response`); in the crate example the constant
+response is helped (`crate_helpedResponse`, `crate_ownHelpedResponse`, `crate_helped_integral`).
+Still open: the readings by risk and by negligence on the own-level rule, and a general error bound
+for a given grid beyond the near-tie equation.
 
 ## 9. Several harms, several overseers, several principals
 
@@ -2276,7 +2299,9 @@ What this means for the other parts of the rule:
   behaviours that fit is open.
 * **[open]** Models whose states fill a continuum: grids for the rule with the own levels `r = L(s)`
   and `m = M(s)`, the readings by risk and by negligence, and how far off a given grid is (end of
-  Section 8).
+  Section 8). Partly on main: the grid rule with uniqueness (`WideOwnGrid`), the scalar gap bounds
+  and the sharp `1/4` near-tie family (`WideOwnLevelGap`, `WideOwnGridSharp`), the helped response
+  (`WideOwnHelpedResponse`).
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set

@@ -1825,7 +1825,11 @@ import Trial.Rules.VersionsTailHier
 import Trial.Rules.VersionsThreshold
 import Trial.Rules.WideAlong
 import Trial.Rules.WideOwn
+import Trial.Rules.WideOwnGrid
+import Trial.Rules.WideOwnGridSharp
 import Trial.Rules.WideOwnHelped
+import Trial.Rules.WideOwnHelpedResponse
+import Trial.Rules.WideOwnLevelGap
 import Trial.Rules.WideOwnNearTie
 import Trial.Rules.WideOwnNumbers
 import Trial.Rules.WideOwnPick
