@@ -2341,6 +2341,41 @@ identity (`monicCubicEval_eq_fixedPart_add`, `monicCubicFixedPart_eq_neg_of_eval
 sign-based root-ordering lemmas (`leastRoot_lt_of_eval_pos`, `greatestRoot_gt_of_eval_neg`,
 `middleRoot_gt_of_eval_pos`, `middleRoot_lt_of_eval_neg`).
 
+`LossRatioExplicitSharpnessEight.lean` (namespace `…ExplicitLossRatioSharpnessEight`): an explicit
+sharp loss-ratio witness in the `γh = 8`, `ζ = η = 1` unit slice (`S = 1/9`, `c = 1/2`). The peak
+is at `γr = 2/3` with sharp ratio `2` (`lossPeakGamma_one_ninth_one_half`,
+`optimalLossRatio_one_ninth_one_half`, `uniformLossRatio_one_ninth_one_half`), the loss gap is at
+most `2` for every real `γ` with equality exactly at `2/3`, and `2` is the least uniform constant
+(`loss_gap_le_two_one_ninth_one_half`, `loss_gap_eq_two_iff_one_ninth_one_half`,
+`two_le_of_forall_loss_gap_bound_one_ninth_one_half`), with the stock-slice analogues
+(`stockOwnLossRatio_eight_one_one`, `stockUseLoss_sub_stockHoldLoss_le_two_eight_one_one`,
+`stockUseLoss_sub_stockHoldLoss_eq_two_eight_one_two_thirds`,
+`stockUseLoss_sub_stockHoldLoss_eq_two_iff_eight_one_one`,
+`two_le_of_forall_stockLoss_bound_eight_one_one`) and the `β = 2 log 2` uniqueness statement
+(`smallBeta_uniform_criterion_iff_eight`, `existsUnique_stockOwnFixedPoint_eight_two_log_two`).
+
+`StockOwnMiddleCubicRootCurvature.lean` (namespace `…MiddleCubicRootCurvature`): curvature of
+ordered monic-cubic roots in the constant term. With `IsOrderedRootTriple` and the chord identity,
+the critical-point interlacing determines the chord-bracket sign (`chordBracket_neg_of_nonpos`,
+`chordBracket_pos_of_nonneg`, `monicCubicEval_chord_pos_of_bracket_neg`,
+`monicCubicEval_chord_neg_of_bracket_pos`) and the roots are located relative to the chord
+(`leastRoot_lt_chord`, `chord_lt_greatestRoot`, `chord_lt_middleRoot_of_le`,
+`middleRoot_lt_chord_of_ge`). Hence the outer roots are strictly convex/concave and the middle root
+has the stated curvature on either side of `−A/3` (`strictConvexOn_leastRoot`,
+`strictConcaveOn_greatestRoot`, `strictConcaveOn_middleRoot_of_le`,
+`strictConvexOn_middleRoot_of_ge`), with midpoint second-order inequalities
+(`leastRoot_midpoint_second_order_lt`, `greatestRoot_midpoint_second_order_lt`,
+`middleRoot_midpoint_second_order_lt_of_le`, `middleRoot_midpoint_second_order_lt_of_ge`).
+
+`StockOwnBasinComparativeStatics.lean` (namespace `…BasinComparativeStatics`): comparative statics
+of own-reference basins inside the physical interval `[1/2, 1]` (`stockOwnBasin`). The three-fixed-
+point basin characterisation turns an order between two middle fixed points into inclusions of the
+left and right basins (`stockOwnBasin_subset_left_of_beta_le_of_middle_ge`,
+`stockOwnBasin_subset_right_of_beta_le_of_middle_ge`,
+`stockOwnBasin_ssubset_left_of_beta_le_of_middle_lt`,
+`stockOwnBasin_ssubset_right_of_beta_le_of_middle_lt`), with convergence from any point of a middle
+window (`stockOwnIterFrom_tendsto_of_mem_middle_window`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

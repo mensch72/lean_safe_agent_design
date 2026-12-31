@@ -1223,6 +1223,20 @@ lies strictly above its infinite-horizon limit (`roundOptimalPlanInf_lt_roundOpt
 and hence that the absolute truncation error at a fixed date is strictly decreasing in the horizon
 (`dist_roundOptimalPlan_lt_of_horizon_lt`).
 
+`PlanValueMonotonicity.lean` (namespace `SafeAgents.TwoRates`): strict horizon dynamics of the
+canonical ban and optimal value. For positive horizons `K < L` the canonical ban strictly lengthens
+exactly when `K` has not yet passed the first negative crossing
+(`roundOptimalBan_lt_of_horizon_lt_iff`), and is unchanged afterwards
+(`roundOptimalBan_eq_of_horizon_le_of_crossing_lt`). The finite-horizon optimal loss is positive
+(`roundOptimalLoss_pos`), the optimal long-term power strictly decreases with the horizon and lies
+strictly above its infinite-horizon limit (`roundOptimalL_lt_of_horizon_lt`,
+`roundOptimalL_anti_of_horizon_le`, `roundOptimalLInf_lt_roundOptimalL`,
+`roundOptimalLInf_le_roundOptimalL`), and the optimal-loss truncation error, its relative version
+and the optimal-power truncation error strictly decrease in the horizon
+(`roundOptimalLossInf_sub_roundOptimalLoss_lt_of_horizon_lt`,
+`dist_roundOptimalLoss_lt_of_horizon_lt`, `roundOptimalLoss_relativeTruncation_lt_of_horizon_lt`,
+`dist_roundOptimalL_lt_of_horizon_lt`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
