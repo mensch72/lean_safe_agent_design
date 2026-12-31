@@ -722,6 +722,32 @@ least two rounds (`roundLeastLoss_loss_lt_of_discount_lt`,
 `roundLeastLoss_roundL_lt_of_discount_lt`), and the one-round optimal values are explicit
 (`roundLeastLoss_loss_eq_one`, `roundLeastLoss_roundL_eq_one`).
 
+General marginal optimality (`TwoRatesGeneralOptimality.lean`): for an arbitrary feasible round
+plan `V` with full stock use, being least-loss is equivalent to the existence of a nonnegative
+price `lam` bounding every cumulative marginal value and attained wherever the plan uses stock
+(`RoundMarginalCertificate`), equivalently to marginal dominance (`RoundMarginalDominance`) and
+to global exchange-bracket balance (`RoundExchangeBalance`)
+(`roundPlan_leastLoss_iff_exists_marginalCertificate`,
+`roundMarginalDominance_iff_exchangeBalance`, `roundMarginalCertificate_iff_dominance`), and
+the canonical ban candidate satisfies the certificate. Plan-level statics in the count discount
+`a`: raising `a` at fixed dated uses (counts raised by `roundRaiseA`) preserves total use and
+feasibility and makes the optimal loss antitone, strictly so with at least two rounds
+(`roundLeastLoss_loss_lt_of_a_lt`, `roundLeastLoss_roundL_lt_of_a_lt`; in `TwoRatesAStatics.lean`).
+Suffix splicing (`TwoRatesSuffixDP.lean`): `roundReplaceSuffix` replaces the tail from date `t`
+by a reindexed profile `U`, with exact loss and total-use splits (`roundLoss_replaceSuffix`,
+`roundTotalUse_replaceSuffix`), feasibility under a matching count and budget
+(`roundPlan_replaceSuffix`), and the Bellman principle that the suffix of a least-loss plan is
+least-loss among admissible replacements, hence weakly preferred by the date-`t` choice rule
+(`roundLoss_suffix_le_of_leastLoss_of_replaceSuffix`,
+`roundPlanChoiceAt_replaceSuffix_le_of_leastLoss`,
+`roundLoss_tail_le_of_roundHoldSucc_leastLoss`). Wait-metric asset value
+(`TwoRatesAssetValue.lean`): the one-moment release value is `waitMomentReleaseValue`, the
+one-stay increment has a closed form (`waitWeight_one_sub_terminal`), and the linear scaling by
+`waitWeight` does not hold for the metric value at a fixed release: explicit nonlinear
+counterexamples `assetCounter_exact_scaling_ne`, `assetCounter_truncated_scaling_ne`,
+`assetCounter_full_scaling_ne`, `waitMomentReleaseValue_not_linear` show it holds only in the
+sums.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

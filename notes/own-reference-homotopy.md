@@ -1574,6 +1574,18 @@ converge actionwise as `t → −∞` to the residual-score Boltzmann law on the
 (`tendsto_law_betaA_atBot`, `tendsto_law_betaP_atBot` and their `_of_strict` forms) and the
 whole-policy limit of the softmax policy (`tendsto_softmaxPolicy_atBot_of_strict`).
 
+`StockOwnFoldGammaRPeak.lean` (namespace `…OwnFixedPoint.FoldGammaRPeak`): one-sided
+monotonicity of the fold thresholds at the loss-ratio peak. For `0 < S < c < 1` the relative
+loss ratio `stockOwnLossRatio` strictly increases up to `lossPeakGamma S c` and strictly
+decreases afterwards (`stockOwnLossRatio_strictMonoOn_lossPeak`,
+`stockOwnLossRatio_strictAntiOn_lossPeak`); the upper fold threshold is strictly antitone on
+the left of the peak and strictly monotone on the right
+(`stockOwnFoldStrengthThreshold_strictAntiOn_lossPeak_left`,
+`stockOwnFoldStrengthThreshold_strictMonoOn_lossPeak_right`), the lower one is strictly
+monotone on the left and strictly antitone on the right, and the peak value is strictly
+extremal (`stockOwnFoldStrengthThreshold_lossPeak_lt_of_ne`,
+`stockOwnFoldLowerStrengthThreshold_lt_lossPeak_of_ne`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
