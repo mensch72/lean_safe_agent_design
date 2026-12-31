@@ -2785,6 +2785,17 @@ gap is at most half the sum of the two endpoint contraction powers
 parameter tuples and independent initial points are separated by at most the gap plus half that
 sum (`dist_stockOwnIterFrom_le_gap_add_geometric_across`).
 
+`MiddleCubicLinearCoefficientStatics.lean` (namespace `…MiddleCubicLinearCoefficientStatics`):
+ordered-root statics in the linear coefficient. For `P_B(t) = t³ + A t² + B t + C` the
+perturbation between two linear coefficients is `(B₂ − B₁) t`, whose sign is fixed on a positive
+(or negative) root regime; on positive roots increasing `B` moves the two outer roots inward and
+the middle root outward (`monicCubic_ordered_roots_lt_of_linearCoefficient_lt_of_pos`,
+`explicit_positive_linearCoefficient_statics`), while on negative roots all three movements reverse
+(`monicCubic_ordered_roots_lt_of_linearCoefficient_lt_of_neg`,
+`explicit_negative_linearCoefficient_statics`). The adjacent-gap and gap-ratio comparisons follow
+in both regimes (`monicCubic_ordered_root_gaps_lt_of_linearCoefficient_lt_of_pos`,
+`monicCubic_ordered_rootGapRatio_lt_of_linearCoefficient_lt_of_pos` and the `_of_neg` analogues).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

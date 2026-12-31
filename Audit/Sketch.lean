@@ -513,6 +513,7 @@ import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
 import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
 import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformNoBanBox
+import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WorkedSharpTruncation
 import Trial.Power.Axioms.WorkedSharpTruncationFifteenSixteenths
 import Trial.Power.OwnReference.AbstractFixedPointSelection
@@ -541,6 +542,7 @@ import Trial.Power.OwnReference.LossRatioExplicitSharpnessEight
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessFiveEighths
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoFifths
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoThirds
+import Trial.Power.OwnReference.MiddleCubicLinearCoefficientStatics
 import Trial.Power.OwnReference.MiddleCubicThirdOrderStatics
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences

@@ -1586,6 +1586,15 @@ value over the initial count at two rounds gives exactly the canonical optimal l
 decreases in the count discount `a`, including across a change of minimiser regime
 (`twoRoundMinimumValue_lt_of_a_lt`).
 
+`WaitWeightGapAudit.lean` (namespace `SafeAgents.TwoRates.WaitWeightGapAudit`): scaling and
+order-free bounds for `waitWeight`. Multiplying both rates by `R` multiplies the `K`-th wait weight
+by `R^K` (`waitWeight_scale`); the wait weight is jointly monotone in the two rates
+(`waitWeight_mono`) and at a positive index strictly increases in either rate while the other
+changes weakly (`waitWeight_lt_of_a_lt`, `waitWeight_lt_of_g_lt`); it obeys the max-rate bound
+`R^K waitWeight a g K ≤ (K + 1) (max a g R)^K` (`waitWeight_R_le_max`), and if both rates are
+nonnegative and `max a g R < 1` then `R^K waitWeight a g K → 0`
+(`waitWeight_R_tendsto_zero_of_max_mul_lt_one`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
