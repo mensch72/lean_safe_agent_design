@@ -482,6 +482,7 @@ import Trial.Power.Axioms.TwoRatesContinuousMarginal
 import Trial.Power.Axioms.TwoRatesContinuousStatics
 import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
+import Trial.Power.Axioms.TwoRatesCriticalContribution
 import Trial.Power.Axioms.TwoRatesCycleAccount
 import Trial.Power.Axioms.TwoRatesCycleAccountBellman
 import Trial.Power.Axioms.TwoRatesCycleAccountBounded

@@ -2621,6 +2621,16 @@ is `edgeProd_erase_middle'`), the closed-residual
 representation `closed_residual_rep`, and product bounds on closed walks from reachable simple
 cycles (`edgeProd_closed_le_one`, `edgeProd_closed_le_of_lt_one`).
 
+**The account on finite graphs with cycles: contribution algebra** [Lean].
+`TwoRatesCriticalContribution.lean` (namespace `SafeAgents.TwoRates.CriticalContribution`):
+play construction from a vertex chain (`consPlay`, `playOfChain`, `visits_of_mem_playOfChain`),
+the transport lemmas `eqRec_target_length`, `eqRec_target_prod`, `eqRec_target_visits`, the
+consequence that a unit-product closed chain has zero increment at every visited vertex
+(`increment_eq_zero_of_mem_closed_of_prod_eq_one`), and the per-vertex contribution algebra:
+`edgeProd_snoc` (edge product of a snoc), `contrib_snoc` (appending one vertex scales all old
+contributions and adds the new one) and `contrib_append_scale` (appending a suffix scales all
+earlier contributions by the suffix product and adds the suffix's own).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
