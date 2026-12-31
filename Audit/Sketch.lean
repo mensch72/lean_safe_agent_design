@@ -741,6 +741,7 @@ import Trial.Power.OwnReference.FoldSensitivityDerivativeBounds
 import Trial.Power.OwnReference.FoldThresholdGapBounds
 import Trial.Power.OwnReference.FoldThresholdLipschitzBox
 import Trial.Power.OwnReference.FoldThresholdMobiusAlgebra
+import Trial.Power.OwnReference.FoldThresholdMobiusComposition
 import Trial.Power.OwnReference.FoldThresholdQuarter
 import Trial.Power.OwnReference.FoldThresholdThreeFourteenths
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
@@ -844,6 +845,7 @@ import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
 import Trial.Power.OwnReference.UniformBoxQuarticThetaNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates
+import Trial.Power.OwnReference.UniformBoxTwoThirdsSixtyFourthCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
 import Trial.Power.OwnReference.ZeroSetProjection
 import Trial.Power.Bases

@@ -3597,6 +3597,47 @@ lower Mobius expressions under inversion and argument maps
 `foldUpperMobius_mul_foldLowerMobius`, `foldUpperMobius_inv_arg`,
 `foldLowerMobius_inv_arg`).
 
+`FoldThresholdMobiusComposition.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FoldMobiusComposition`): composition and fixed-locus laws for the
+fold Möbius maps in the rational square-root coordinate. Away from the poles the product of the
+upper and lower argument maps is `L^2` (`foldUpperArgMap_mul_foldLowerArgMap`), the upper argument
+map after the reciprocal involution is `L / x` and the lower after the order-four map is `-L x`
+(`foldUpperArgMap_comp_foldPhi`, `foldLowerArgMap_comp_foldTau`); the upper and lower argument maps
+each have fixed locus exactly `L * x = 0`, and they agree precisely on that locus
+(`foldUpperArgMap_eq_self_iff`, `foldLowerArgMap_eq_self_iff`,
+`foldUpperArgMap_eq_foldLowerArgMap_iff`); the third iterate of the order-four map is the negated
+reciprocal involution (`foldTau_foldTau_foldTau`).
+
+`UniformBoxTwoThirdsSixtyFourthCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxTwoThirdsSixtyFourthCertificates`): explicit
+certificates on the fresh box `B = 1`, `ρ = 1/64`, `Θ = 2` and its boundary tuple
+`(2/3, 2, 1/64, 4)`. The start count, hold and use tails and losses and the linear-in-strength
+contraction constant are explicit (`stockStartCount_twoThirdsSixtyFourthTuple`,
+`stockHoldTailLoss_twoThirdsSixtyFourthTuple`, `stockHoldLoss_twoThirdsSixtyFourthTuple`,
+`stockUseLoss_twoThirdsSixtyFourthTuple`,
+`stockOwnContractionConstant_twoThirdsSixtyFourthTuple`), the tuple lies in the box whose uniform
+factor has an exact closed form below `1/32`
+(`twoThirdsSixtyFourthTuple_mem_uniformBox`,
+`uniformBoxContractionFactor_twoThirdsSixtyFourthBox`,
+`uniformBoxContractionFactor_twoThirdsSixtyFourthBox_lt_thirtysecond`), the unit-strength
+pointwise constant lies in an explicit window, every box member has pointwise constant below `1/32`
+and no constant at most `1/180` bounds the box (`stockOwnContractionConstant_twoThirdsSixtyFourthTuple_unit_window`,
+`twoThirdsSixtyFourthBox_stockOwnContractionConstant_lt_thirtysecond`,
+`not_twoThirdsSixtyFourthBox_uniform_bound_180th`). Strict contraction at the tuple is equivalent
+to an explicit linear strength threshold
+(`twoThirdsSixtyFourthTuple_contraction_lt_one_iff`), at simultaneous endpoints the pointwise
+constant has an exact ratio and gap to the uniform factor and stays strictly below it
+(`stockOwnContractionConstant_twoThirdsSixtyFourthTuple_ratio`,
+`uniformBoxContractionFactor_sub_twoThirdsSixtyFourthTuple`,
+`stockOwnContractionConstant_twoThirdsSixtyFourthTuple_lt_uniformBox`), the tuple has a unique
+fixed point, four steps give millionth certificates (fixed-point, residual, envelope) and every
+orbit at the tuple has the explicit majorant `(1/160)^n`
+(`twoThirdsSixtyFourthTuple_existsUnique_fixedPoint`,
+`dist_stockOwnIterFrom_twoThirdsSixtyFourthBox_lt_millionth_of_four_le`,
+`dist_stockOwnIterFrom_succ_twoThirdsSixtyFourthBox_lt_millionth_of_four_le`,
+`stockOwnIterOne_sub_half_twoThirdsSixtyFourthBox_lt_millionth_of_four_le`,
+`dist_stockOwnIterFrom_twoThirdsSixtyFourthTuple_unit_le_160th_pow`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
