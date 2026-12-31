@@ -367,7 +367,17 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
     gives more power than the other in some situation (`onlyPossible_incomparable`).
   * **So the metrics are known up to this one gap** (`optionMetrics_cases`): a metric that meets the
     five axioms and `AxiomSeenLot` is `powerOfOrder β ζ r` for three numbers, or it lies between
-    `leastPossible` and `mostPossible` for some `β < 0` and `r ≥ 0`.
+    `leastPossible` and `mostPossible` for some `β < 0` and `r ≥ 0`. New on main:
+    `Trial/GoalFree/OnlyPossibleMixedEndpoint.lean` — the second family collapses at its end
+    (`mixedPossible_one`: `mixedPossible 1 = mostPossible`); `OnlyPossibleWeightAxioms.lean` —
+    `PlanRealizable` forces `leastPossible` (`WeightRule.eq_leastPossible_of_planRealizable`) and
+    `BlockComplete` forces `mostPossible` (`WeightRule.eq_mostPossible_of_blockComplete`);
+    `OnlyPossibleDouble.lean` — doubling outcomes changes no `weightPower` metric
+    (`WeightRule.weightPower_outcomeDouble`, and the four instances); `OnlyPossibleBoundary.lean`
+    — direct substitution of the boundary parameters in `lowPower` is at most `leastPossible`
+    and not an `OnlyPossibleMetric` (`lowPowerBoundaryOfOrder_le_leastPossible`,
+    `not_onlyPossibleMetric_lowPowerBoundaryOfOrder`); `OnlyPossiblePlanBlock.lean` — drawn plans
+    give block weights (`planWeights_block`).
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
