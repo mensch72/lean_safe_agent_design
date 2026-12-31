@@ -2376,6 +2376,43 @@ left and right basins (`stockOwnBasin_subset_left_of_beta_le_of_middle_ge`,
 `stockOwnBasin_ssubset_right_of_beta_le_of_middle_lt`), with convergence from any point of a middle
 window (`stockOwnIterFrom_tendsto_of_mem_middle_window`).
 
+`StockOwnMiddleCubicRootGapStatics.lean` (namespace `…MiddleCubicRootGapStatics`): comparative
+statics and curvature of the adjacent root gaps of the monic cubic in the constant term. Increasing
+the constant term strictly increases the lower adjacent gap and strictly decreases the upper one
+(`monicCubic_ordered_root_gaps_lt_of_constantTerm_lt`) and therefore strictly increases the gap
+ratio (`monicCubic_ordered_rootGapRatio_lt_of_constantTerm_lt`); the merged root-curvature lemmas
+give strict concavity of the lower gap below the inflection point and of the upper gap above it
+(`lowerRootGap_chord_lt_of_le`, `upperRootGap_chord_lt_of_ge`). For the middle-regime loss cubic,
+increasing the hold loss strictly decreases the lower adjacent loss-root gap and strictly increases
+the upper one (`middleLossCubic_ordered_root_gaps_lt_of_holdLoss_lt`) and strictly decreases the gap
+ratio (`middleLossCubic_ordered_rootGapRatio_lt_of_holdLoss_lt`).
+
+`ParReferenceInflectionMidpoint.lean` (namespace `SafeAgents.Constrained.ParOwnBranch`): strict
+two-point midpoint Jensen bounds at every explicit `Par` reference inflection. Each reference is
+strictly convex on its left half-line and strictly concave on its right half-line, with the
+penalised branches turning at `−1` instead of `0`; the midpoint of two distinct points of the
+convex side lies strictly below the average of the endpoint values and on the concave side strictly
+above it, for the high, low and middle references (`highRef_midpoint_lt_average_of_nonpos`,
+`average_lt_highRef_midpoint_of_nonneg`, `lowRef_midpoint_lt_average_of_nonpos`,
+`average_lt_lowRef_midpoint_of_nonneg`, `midRef_midpoint_lt_average_of_nonpos`,
+`average_lt_midRef_midpoint_of_nonneg`) and the two penalised references
+(`penaltyHighRef_midpoint_lt_average_of_le_neg_one`,
+`average_lt_penaltyHighRef_midpoint_of_neg_one_le`,
+`penaltyLowRef_midpoint_lt_average_of_le_neg_one`,
+`average_lt_penaltyLowRef_midpoint_of_neg_one_le`).
+
+`ParTotalAggregationSeparation.lean` (namespace `SafeAgents.Constrained.SwitchOwn.Aggregations`):
+separation of the totalised extrema at the middle reference. Strict endpoint dominance (both
+endpoint comparisons `≤`, at least one strict) prevents a totalised general, minimum-dual or
+second-overseer extremum from coinciding with the middle reference together with a totalised
+maximum-aggregation extremum
+(`not_generalExtremumTotal_and_anyExtremumTotal_at_parMidPowerOnly_of_endpoint_lt`,
+`not_dualExtremumTotal_and_anyExtremumTotal_at_parMidPowerOnly_of_endpoint_lt`,
+`not_generalExtremumTotal_and_secondExtremumTotal_at_parMidPowerOnly_of_endpoint_lt`,
+`not_dualExtremumTotal_and_secondExtremumTotal_at_parMidPowerOnly_of_endpoint_lt`). At negative
+strength all eight totalised extrema default to `1/2` and hence differ from every explicit `Par`
+reference (`totalisedExtrema_ne_explicitParRef_of_strength_neg`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

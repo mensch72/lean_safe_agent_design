@@ -444,6 +444,7 @@ import Trial.Power.Axioms.TwoRatesFixedStateRegimes
 import Trial.Power.Axioms.TwoRatesFixedStateStockValue
 import Trial.Power.Axioms.TwoRatesFixedStateStructure
 import Trial.Power.Axioms.TwoRatesFixedStateValueConvexity
+import Trial.Power.Axioms.TwoRatesFixedStateValueGeometry
 import Trial.Power.Axioms.TwoRatesGammaRange
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
@@ -487,6 +488,7 @@ import Trial.Power.Axioms.TwoRatesSuffixDPConverse
 import Trial.Power.Axioms.TwoRatesUniformStockTruncation
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Axioms.TwoRatesWorkedProbabilities
+import Trial.Power.Axioms.WorkedSharpTruncation
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
 import Trial.Power.OwnReference.AggregationDominance
@@ -533,12 +535,14 @@ import Trial.Power.OwnReference.ParPenaltyBranchStrengthStatics
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParReferenceInflection
+import Trial.Power.OwnReference.ParReferenceInflectionMidpoint
 import Trial.Power.OwnReference.ParScaledOwnBranch
 import Trial.Power.OwnReference.ParStrictFixedPointSeparation
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationAboveHalf
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationBelowHalf
 import Trial.Power.OwnReference.ParThresholdOwnBranch
 import Trial.Power.OwnReference.ParTotalAggregationCollapse
+import Trial.Power.OwnReference.ParTotalAggregationSeparation
 import Trial.Power.OwnReference.ParZeroStrength
 import Trial.Power.OwnReference.ParZeroStrengthBridge
 import Trial.Power.OwnReference.ParameterHomotopyEngine
@@ -649,6 +653,7 @@ import Trial.Power.OwnReference.StockOwnMiddleCubicDiscriminant
 import Trial.Power.OwnReference.StockOwnMiddleCubicLocalisation
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootComparativeStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootCurvature
+import Trial.Power.OwnReference.StockOwnMiddleCubicRootGapStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootRegimes
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootSecondOrder
 import Trial.Power.OwnReference.StockOwnMiddleCubicSecondOrderStatics

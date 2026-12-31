@@ -1237,6 +1237,34 @@ and the optimal-power truncation error strictly decrease in the horizon
 `dist_roundOptimalLoss_lt_of_horizon_lt`, `roundOptimalLoss_relativeTruncation_lt_of_horizon_lt`,
 `dist_roundOptimalL_lt_of_horizon_lt`).
 
+`TwoRatesFixedStateValueGeometry.lean` (namespace `SafeAgents.TwoRates`): endpoint geometry of the
+fixed-state least-loss value. Whenever the maximal decay profile fits the stock bound (only
+`0 < a` is required), it is least-loss and determines the value exactly
+(`roundFixedStateValue_eq_roundLoss_roundDecayPlan`), and the date-zero term bounds it below by
+`x^(-θ)` (`roundFixedStateValue_initial_rpow_neg_le`). For every positive horizon and stock, the
+value is eventually exactly the decay-plan loss as the initial count tends to zero from above
+(`eventually_roundFixedStateValue_eq_roundLoss_roundDecayPlan_of_nhdsGT_zero`) and diverges to
+`+∞` (`tendsto_roundFixedStateValue_nhdsGT_zero`); for fixed positive `x` the decay profile is
+eventually least-loss as `R → ∞` (`eventually_roundFixedStateValue_eq_roundLoss_roundDecayPlan_of_stock_atTop`)
+and the value converges to its loss (`tendsto_roundFixedStateValue_stock_atTop`). In two rounds the
+step plateau holds for every `a > 0`
+(`roundFixedStateValue_two_eq_stepPlateau_of_le`) with large-stock limit `(1 + g a^θ) x^(-θ)`
+(`tendsto_roundFixedStateValue_two_stock_atTop`).
+
+`WorkedSharpTruncation.lean` (namespace `SafeAgents.TwoRates`): a worked rational instance of the
+sharp truncation theorem at `a = 3/4`, `g = 1/16`, `θ = 1`, `R = 1`. Here `roundK = 1/4`
+(`worked_roundK`), the first tail ratio is `1/2` (`worked_roundBanRho_zero`), the instance is in
+the strict no-ban regime with first crossing zero (`worked_roundFirstBanCrossing`), the peak
+normalisation is `7/6` (`worked_roundPeakDInf`) with finite-horizon form
+`7/6 − (1/6) 4^(-N)` (`worked_roundPeakD`), the infinite-horizon optimal loss is `49/36`
+(`worked_roundOptimalLossInf`) and the finite-horizon optimal loss is
+`(7/6 − (1/6) 4^(-N))^2` (`worked_roundOptimalLoss`). The normalised truncation error equals
+`7/18 − (1/36) 4^(-N)` (`worked_roundOptimalLoss_error_div`) and tends to `7/18`
+(`tendsto_worked_roundOptimalLoss_error_div`), the asymptotic constant evaluates to `7/18`
+(`worked_roundOptimalLossTruncationAsymptoticConst`), and `7/18` is sharp: every quotient is below
+it and every smaller constant is exceeded on some horizon
+(`worked_roundOptimalLossTruncationAsymptoticConst_sharp`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
