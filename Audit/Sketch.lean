@@ -378,6 +378,7 @@ import Trial.Parallel.SubMoveWait
 import Trial.Parallel.TickProduct
 import Trial.Parallel.UnitDiscount
 import Trial.Power.AdversaryPlayers
+import Trial.Power.Axioms.ContinuousStockQuadrature
 import Trial.Power.Axioms.Counters
 import Trial.Power.Axioms.Findings
 import Trial.Power.Axioms.FirstIP34E
@@ -403,10 +404,12 @@ import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.PlanHorizonMonotonicity
+import Trial.Power.Axioms.PlanUseStatics
 import Trial.Power.Axioms.PlanValueMonotonicity
 import Trial.Power.Axioms.ReciprocalGeomSum
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
+import Trial.Power.Axioms.StockFixedStateStockStrict
 import Trial.Power.Axioms.TwoRates
 import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesAccountAcyclic
@@ -440,6 +443,7 @@ import Trial.Power.Axioms.TwoRatesFixedStateBoundary
 import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
 import Trial.Power.Axioms.TwoRatesFixedStateGrowing
+import Trial.Power.Axioms.TwoRatesFixedStateMinimizer
 import Trial.Power.Axioms.TwoRatesFixedStateRegimes
 import Trial.Power.Axioms.TwoRatesFixedStateStockValue
 import Trial.Power.Axioms.TwoRatesFixedStateStructure
@@ -542,6 +546,7 @@ import Trial.Power.OwnReference.ParStrictFixedPointSeparationAboveHalf
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationBelowHalf
 import Trial.Power.OwnReference.ParThresholdOwnBranch
 import Trial.Power.OwnReference.ParTotalAggregationCollapse
+import Trial.Power.OwnReference.ParTotalAggregationOffHalf
 import Trial.Power.OwnReference.ParTotalAggregationSeparation
 import Trial.Power.OwnReference.ParZeroStrength
 import Trial.Power.OwnReference.ParZeroStrengthBridge
@@ -609,6 +614,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdQuantitative
 import Trial.Power.OwnReference.StockOwnFoldThresholdRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdSharpenedRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdUniformBoxSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaInfinitySecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroSecondOrder

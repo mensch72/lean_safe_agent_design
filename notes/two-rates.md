@@ -1265,6 +1265,51 @@ normalisation is `7/6` (`worked_roundPeakDInf`) with finite-horizon form
 it and every smaller constant is exceeded on some horizon
 (`worked_roundOptimalLossTruncationAsymptoticConst_sharp`).
 
+`ContinuousStockQuadrature.lean` (namespace `SafeAgents.TwoRates.ContinuousStock`): quadrature and
+stock conservation for the explicit piecewise-exponential continuous-stock plan. The count
+factors into exponentials before the ban, after it, at time zero and at the end of the ban
+(`count_eq_before_exp`, `count_eq_after_exp`, `count_zero`, `count_at_ban`), and the tail
+decay rate is positive (`tailRate_pos`). The count and the stock-use rate are integrated exactly
+on a ban prefix and on an active-tail interval (`integral_count_before`, `integral_count_after`,
+`integral_use_before`, `integral_use_after`), are interval integrable on both pieces
+(`intervalIntegrable_count_before`, `intervalIntegrable_count_after`,
+`intervalIntegrable_use_before`, `intervalIntegrable_use_after`), and obey the conservation
+identity `∫₀ᵘ use = A ∫₀ᵘ count + count 0 − count u` on the active tail and from time zero through
+any date (`integral_use_after_conservation`, `integral_use_to_conservation_before`,
+`integral_use_to_conservation_after`, `integral_use_to_conservation`), with the total count and
+use quadratures from time zero (`integral_count_to_of_ban_le`, `integral_use_to_of_ban_le`).
+
+`PlanUseStatics.lean` (namespace `SafeAgents.TwoRates`): stock-bound comparative statics of the
+canonical plan's coordinates and dated use. Dated use is linear in a plan's scale
+(`roundUse_roundScale`), the canonical plan has strictly positive counts inside the horizon
+(`roundOptimalPlan_pos`) and dated use nonnegative there (`roundUse_roundOptimalPlan_nonneg`);
+dated use of the canonical finite- and infinite-horizon plans is linear in the stock bound
+(`roundUse_roundOptimalPlan_scale`, `roundUse_roundOptimalPlanInf_scale`), and a larger stock
+strictly raises every in-horizon count of the canonical finite-horizon plan
+(`roundOptimalPlan_lt_of_stock_lt`) and every coordinate of the canonical infinite-horizon plan
+(`roundOptimalPlanInf_lt_of_stock_lt`).
+
+`StockFixedStateStockStrict.lean` (namespace `SafeAgents.TwoRates`): exact stock monotonicity of
+the fixed-state value. Mixing two least-loss plans that differ at some date gives strict
+convexity of the value in the stock bound (`roundFixedStateValue_stock_mix_lt_of_ne`); once the
+maximal decay profile fits, the value is on the plateau determined by its loss
+(`roundFixedStateValue_stock_plateau_of_decayUse_le`); below that threshold it is strictly
+decreasing in the stock whenever a least-loss plan exists
+(`roundFixedStateValue_stock_lt_of_lt_decayUse`, `roundFixedStateValue_stock_lt_of_active`,
+`roundFixedStateValue_stock_lt_of_active_of_lt_one`) and strictly antitone on the whole active
+interval `(x, x / a^(K−1))` in the `a < 1`, `K ≥ 2` regime
+(`strictAntiOn_roundFixedStateValue_stock_active_of_lt_one`).
+
+`TwoRatesFixedStateMinimizer.lean` (namespace `SafeAgents.TwoRates`): the exact fixed-stock
+minimiser of the two-round value at `θ = 1`. With `c = √(g (1 − a))` the stock-limited branch is
+`x⁻¹ + c² / (R − x)`, whose square identity puts its unconstrained minimum at `R/(1 + c)` with
+value `(1 + c)² / R` (`twoRoundStockLoss_sub_minimum`, `roundFixedStateValue_two_eq_stockLimited_inv`,
+`twoRoundStockLoss_critical`); this lower bound holds on both branches
+(`roundFixedStateValue_two_lower_bound`). If `a (1 + c) ≤ 1` the point `R/(1 + c)` is the global
+minimiser on `(0, R)` (`roundFixedStateValue_two_isMinOn_critical`); otherwise the global
+minimiser is the regime crossing `a R` (`roundFixedStateValue_two_isMinOn_cross`), with the
+supporting brackets `twoRoundStockLoss_sub_stockLoss` and `twoRoundCrossBracket_nonneg`.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

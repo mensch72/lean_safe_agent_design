@@ -2413,6 +2413,29 @@ maximum-aggregation extremum
 strength all eight totalised extrema default to `1/2` and hence differ from every explicit `Par`
 reference (`totalisedExtrema_ne_explicitParRef_of_strength_neg`).
 
+`ParTotalAggregationOffHalf.lean` (namespace `SafeAgents.Constrained.SwitchOwn.Aggregations`):
+separation of the totalised extrema away from one half. Combining the merged below-half and
+above-half fixed-point separation gives the fibre separation at every point `x ≠ 1/2`
+(`not_generalFixedPoint_and_anyFixedPoint_of_ne_half_of_endpoint_lt`,
+`not_dualFixedPoint_and_anyFixedPoint_of_ne_half_of_endpoint_lt`,
+`not_generalOrDual_and_secondOrAny_of_ne_half_of_endpoint_lt`), and the merged fixed-point
+lemmas transport each to the four totalised extremum pairs at positive strength
+(`not_generalExtremumTotal_and_anyExtremumTotal_of_ne_half_of_endpoint_lt`,
+`not_dualExtremumTotal_and_anyExtremumTotal_of_ne_half_of_endpoint_lt`,
+`not_generalExtremumTotal_and_secondExtremumTotal_of_ne_half_of_endpoint_lt`,
+`not_dualExtremumTotal_and_secondExtremumTotal_of_ne_half_of_endpoint_lt`), the second-overseer
+statements through the totalised collapse identities.
+
+`StockOwnFoldThresholdUniformBoxSecondOrder.lean` (namespace `…FoldThresholdRates`): second-order
+Möbius bounds with one constant on a whole ratio box. With the explicit box constants
+`foldLowerSecondOrderBoxConst` and `foldUpperSecondOrderBoxConst` (defined from `|L|`, `qmin`,
+`qmax` only), the pointwise second-order coefficients are bounded by them
+(`foldLowerSecondOrder_coefficient_le_box`, `foldUpperSecondOrder_coefficient_le_box`), and hence
+the lower-Möbius remainder is bounded uniformly over `q, q₀ ∈ [qmin, qmax]` with `qmin > 0`
+(`abs_foldLowerMobius_secondOrder_remainder_le_uniform_box`) and the upper-Möbius remainder
+uniformly on the one-sided range `q ≤ q₀` with `qmin > 0` and `qmax < 1`
+(`abs_foldUpperMobius_secondOrder_remainder_le_uniform_box`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
