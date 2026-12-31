@@ -538,6 +538,7 @@ import Trial.Power.Axioms.WaitWeightConvexityAudit
 import Trial.Power.Axioms.WaitWeightCrossConvolution
 import Trial.Power.Axioms.WaitWeightCrossRatio
 import Trial.Power.Axioms.WaitWeightDecomposition
+import Trial.Power.Axioms.WaitWeightEighthMomentAndWeightedConvolutions
 import Trial.Power.Axioms.WaitWeightFoldBridge
 import Trial.Power.Axioms.WaitWeightFourthMoment
 import Trial.Power.Axioms.WaitWeightGapAudit
@@ -592,6 +593,7 @@ import Trial.Power.OwnReference.MiddleCubicCriticalGapBounds
 import Trial.Power.OwnReference.MiddleCubicCriticalPointSharpLocation
 import Trial.Power.OwnReference.MiddleCubicFourthOrderStatics
 import Trial.Power.OwnReference.MiddleCubicGapRatioDerivatives
+import Trial.Power.OwnReference.MiddleCubicGapRatioFourthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioHigherDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioMonotonicity
 import Trial.Power.OwnReference.MiddleCubicGapRatioRefinements
@@ -642,6 +644,7 @@ import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParRayAllOrderRates
 import Trial.Power.OwnReference.ParRayAllOrderRayBounds
+import Trial.Power.OwnReference.ParRayCurvedRemainderRates
 import Trial.Power.OwnReference.ParRayDriftedCurvedPaths
 import Trial.Power.OwnReference.ParRayFourthOrderRates
 import Trial.Power.OwnReference.ParRayLimits
@@ -747,6 +750,7 @@ import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
 import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
 import Trial.Power.OwnReference.FoldMobiusConjugacy
+import Trial.Power.OwnReference.FoldMobiusCrossRatio
 import Trial.Power.OwnReference.FoldMobiusLoci
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
@@ -854,6 +858,7 @@ import Trial.Power.OwnReference.SwitchSteerBranch
 import Trial.Power.OwnReference.SwitchSteerOwn
 import Trial.Power.OwnReference.SwitchSteerOwnLimits
 import Trial.Power.OwnReference.TwoRatesBridge
+import Trial.Power.OwnReference.UniformBoxFiveSixthsSixtyFourthCubicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxLogTwoQuarterCertificates
 import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates

@@ -3872,6 +3872,87 @@ their gap are exact, the two thresholds straddle `log 2` and the gap exceeds `5 
 `stockOwnFoldThresholds_three_one_fifteen_thirtyfourths_one_separated`,
 `five_log_two_lt_stockOwnFoldThresholdGap_three_one_fifteen_thirtyfourths_one`).
 
+`MiddleCubicGapRatioFourthDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioFourthDerivatives`): fourth-order derivative
+statics of the normalized middle-cubic critical gap. The explicit fourth derivative
+`middleCubicNormalizedGapFourthDeriv` has `hasDerivAt_middleCubicNormalizedGapThirdDeriv`,
+`deriv_middleCubicNormalizedGapThirdDeriv`,
+`hasDerivAt_deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`,
+`deriv_deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`; the fourth derivative is positive for
+`r ≤ 31/8` and negative for `r ≥ 4`
+(`middleCubicNormalizedGapFourthDeriv_pos_of_le_31_8`,
+`middleCubicNormalizedGapFourthDeriv_neg_of_ge_four`), and the second- and third-derivative sign
+thresholds are sharpened to `393/200`, `983/500`, `2923/1000`, `731/250`
+(`middleCubicNormalizedGapSecondDeriv_pos_of_le_393_200`,
+`middleCubicNormalizedGapSecondDeriv_neg_of_ge_983_500`,
+`middleCubicNormalizedGapThirdDeriv_neg_of_le_2923_1000`,
+`middleCubicNormalizedGapThirdDeriv_pos_of_ge_731_250`), giving the refined convexity/concavity
+intervals `[0, 393/200]` and `[983/500, ∞)` and the corresponding strict monotonicity of the
+derivative and of the second derivative
+(`middleCubicNormalizedGapOfRatio_convexOn_Icc_zero_393_200`,
+`middleCubicNormalizedGapOfRatio_concaveOn_Ici_983_500`,
+`middleCubicNormalizedGapDeriv_strictMonoOn_Icc_zero_393_200`,
+`middleCubicNormalizedGapDeriv_strictAntiOn_Ici_983_500`,
+`middleCubicNormalizedGapSecondDeriv_strictAntiOn_Icc_zero_2923_1000`,
+`middleCubicNormalizedGapSecondDeriv_strictMonoOn_Ici_731_250` and the further statements in the
+file).
+
+`ParRayCurvedRemainderRates.lean` (namespace `SafeAgents.Constrained.ParRayCurvedRemainderRates`):
+asymptotic rates along curved drifted paths. Elementary limits
+`tendsto_mul_exp_div_sub_one`, `tendsto_mul_sq_exp_div_sub_one_sub`,
+`tendsto_pow_mul_exp_neg_curve`; the exact unshifted normalized alternating remainder quotient identity
+`one_sub_sigmoid_alt_remainder_div_unshifted_eq`; the curve amplitude `parCurveAmplitude` equals the
+drift amplitude (`parCurveAmplitude_eq_driftAmplitude`), and the unshifted normalized remainder of a
+curved two-action ray equals the explicit quotient
+`curve_one_sub_law_alt_remainder_div_unshifted_eq`.
+
+`FoldMobiusCrossRatio.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldMobiusCrossRatio`):
+reciprocal-parameter duality and cross-ratio conjugation for the fold argument maps. Reciprocating
+the parameter turns the lower argument map into the inverse of the upper and the upper into the
+inverse of the lower (`foldLowerArgMap_inv_param`, `foldUpperArgMap_inv_param`), the cross-parameter
+products with the reciprocated map equal one
+(`foldUpperArgMap_mul_foldLowerArgMap_inv_param`,
+`foldLowerArgMap_mul_foldUpperArgMap_inv_param`), and the reciprocal involution and order-four map
+conjugate the argument maps:
+`foldPhi_comp_foldUpperArgMap_comp_foldPhi`, `foldTau_comp_foldUpperArgMap_comp_foldPhi`,
+`foldPhi_comp_foldLowerArgMap_comp_foldTau`, `foldTau_comp_foldLowerArgMap_comp_foldTau`,
+`foldUpperArgMap_comp_foldPhi_comp_self`.
+
+`UniformBoxFiveSixthsSixtyFourthCubicThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxFiveSixthsSixtyFourthCubicThetaCertificates`):
+certificates on the box `B = 3/2`, `ρ = 1/64`, `Θ = 3` and its boundary tuple
+`(5/6, 2, 1/64, 6, 3/2)`. Exact losses and linear pointwise constant
+`93915267 β / (6211754644 log 2)` (`stockHoldLoss_fiveSixthsSixtyFourthTuple`,
+`stockUseLoss_fiveSixthsSixtyFourthTuple`,
+`stockOwnContractionConstant_fiveSixthsSixtyFourthTuple`), box membership and uniform factor
+`3/(64 log 2)` below `1/14` (`fiveSixthsSixtyFourthTuple_mem_uniformBox`,
+`uniformBoxContractionFactor_fiveSixthsSixtyFourthCubicThetaBox`,
+`uniformBoxContractionFactor_fiveSixthsSixtyFourthBox_lt_fourteenth`), unit-strength window
+`(1/46, 1/45)` and strength-three-halves window, contraction failures at strength `64 log 2`, no
+uniform bound at most `1/17`, ratio `751322136/1552938661`, strict endpoint non-attainment,
+six-step millionth certificates and explicit majorants
+(`stockOwnContractionConstant_fiveSixthsSixtyFourthTuple_unit_window`,
+`stockOwnContractionConstant_fiveSixthsSixtyFourthTuple_three_halves`,
+`fiveSixthsSixtyFourthTuple_not_contraction_at_sixtyfour`,
+`not_fiveSixthsSixtyFourthBox_uniform_bound_seventeenth`,
+`stockOwnContractionConstant_fiveSixthsSixtyFourthTuple_ratio`,
+`dist_stockOwnIterFrom_fiveSixthsSixtyFourthBox_lt_millionth_of_six_le`,
+`dist_stockOwnIterFrom_fiveSixthsSixtyFourthTuple_three_halves_le_thirtieth_pow`). General laws:
+subset inclusion with the two-thirds and three-quarters boxes, monotonicity of the box and factor in
+strength and in `Θ` and `ρ`, homogenity in `ρ` and `B`, and factor identities for the cubic-`Θ`
+box (`uniformContractionBox_subset_of_caps`,
+`twoThirdsSixtyFourthBox_subset_fiveSixthsSixtyFourthBox`,
+`threeQuartersSixtyFourthBox_subset_fiveSixthsSixtyFourthBox`,
+`uniformContractionBox_mono_rate`, `uniformBoxContractionFactor_mul_rate`,
+`uniformBoxContractionFactor_mul_strength_rate`, `uniformBoxContractionFactor_mono_rate`,
+`uniformBoxContractionFactor_fiveSixthsSixtyFourthCubicThetaBox_eq_three_halves`,
+`uniformBoxContractionFactor_fiveSixthsSixtyFourthCubicThetaBox_eq_three_times_twoThirds`,
+`uniformBoxContractionFactor_fiveSixthsSixtyFourthCubicThetaBox_eq_twice_quadratic_strength`,
+`uniformBoxContractionFactor_fiveSixthsSixtyFourthBox_rate_doubling`); a second tuple
+`(1, 1, 1/64, 6)` is also certified (`oneOneSixtyFourthTuple_mem_uniformBox`,
+`stockOwnContractionConstant_oneOneSixtyFourthTuple_three_halves`,
+`stockOwnContractionConstant_oneOneSixtyFourthTuple_three_halves_window`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

@@ -42,7 +42,8 @@ noncomputable def freshSuffixUse (θ R : ℝ) (n : ℕ) : ℝ :=
 private theorem fresh_base_fourth :
     (freshG / (1 - freshA)) ^ (1 / 4 : ℝ) = 3 / 4 := by
   convert (Real.pow_rpow_inv_natCast (x := (3 / 4 : ℝ)) (n := 4)
-    (by norm_num) (by norm_num)) using 1 <;> norm_num [freshA, freshG]
+    (by norm_num) (by norm_num)) using 1
+  norm_num [freshA, freshG]
 
 theorem freshC0_one_third : roundC0 freshA freshG (1 / 3) = 27 / 64 := by
   unfold roundC0
@@ -347,5 +348,62 @@ theorem fresh_terminal_datedUse_chain :
     freshDatedUse 1 1 2 < freshDatedUse 3 1 2 := by
   rw [fresh_use_one_third_two, fresh_use_one_two, fresh_use_three_two]
   constructor <;> norm_num
+
+/-- At the first prefix, exponent `3` with stock `S` uses less than exponent
+`1` with stock `R` exactly below the sharp rational stock threshold. -/
+theorem fresh_crossThetaStock_prefix_one_three_one_iff (R S : ℝ) :
+    freshPrefixUse 3 S 1 < freshPrefixUse 1 R 1 ↔ 1763 * S < 2607 * R := by
+  rw [freshPrefixUse_eq_mul_of_unit S fresh_prefix_three_one,
+    freshPrefixUse_eq_mul_of_unit R fresh_prefix_one_one]
+  constructor <;> intro h <;> nlinarith
+
+/-- At the first prefix, exponent `1` with stock `R` uses less than exponent
+`1/3` with stock `S` exactly below the sharp rational stock threshold. -/
+theorem fresh_crossThetaStock_prefix_one_one_third_iff (R S : ℝ) :
+    freshPrefixUse 1 R 1 < freshPrefixUse (1 / 3) S 1 ↔
+      8295 * R < 10414 * S := by
+  rw [freshPrefixUse_eq_mul_of_unit R fresh_prefix_one_one,
+    freshPrefixUse_eq_mul_of_unit S fresh_prefix_one_third_one]
+  constructor <;> intro h <;> nlinarith
+
+/-- The first-suffix comparison between exponents `1` and `3` has an explicit
+sharp threshold when their stocks vary independently. -/
+theorem fresh_crossThetaStock_suffix_one_one_three_iff (R S : ℝ) :
+    freshSuffixUse 1 R 1 < freshSuffixUse 3 S 1 ↔ 2805 * R < 3649 * S := by
+  rw [freshSuffixUse_eq_mul_of_unit R fresh_suffix_one_one,
+    freshSuffixUse_eq_mul_of_unit S fresh_suffix_three_one]
+  constructor <;> intro h <;> nlinarith
+
+/-- The first-suffix comparison between exponents `1/3` and `1` has an explicit
+sharp threshold when their stocks vary independently. -/
+theorem fresh_crossThetaStock_suffix_one_third_one_iff (R S : ℝ) :
+    freshSuffixUse (1 / 3) R 1 < freshSuffixUse 1 S 1 ↔
+      6806 * R < 8925 * S := by
+  rw [freshSuffixUse_eq_mul_of_unit R fresh_suffix_one_third_one,
+    freshSuffixUse_eq_mul_of_unit S fresh_suffix_one_one]
+  constructor <;> intro h <;> nlinarith
+
+/-- The first-prefix stock threshold is sharp: equality holds on its rational
+boundary, and the strict order reverses between stocks `1/2` and `2`. -/
+theorem fresh_crossThetaStock_prefix_one_boundary_and_reversal :
+    freshPrefixUse 3 (2607 / 1763) 1 = freshPrefixUse 1 1 1 ∧
+    (freshPrefixUse 3 (1 / 2) 1 < freshPrefixUse 1 1 1 ∧
+      freshPrefixUse 1 1 1 < freshPrefixUse 3 2 1) := by
+  rw [freshPrefixUse_eq_mul_of_unit (2607 / 1763) fresh_prefix_three_one,
+    freshPrefixUse_eq_mul_of_unit (1 / 2) fresh_prefix_three_one,
+    freshPrefixUse_eq_mul_of_unit 2 fresh_prefix_three_one,
+    freshPrefixUse_eq_mul_of_unit 1 fresh_prefix_one_one]
+  constructor
+  · norm_num
+  · constructor <;> norm_num
+
+/-- Neither weak monotone order along `1/3 → 1 → 3` holds at the middle date. -/
+theorem fresh_middle_datedUse_not_monotone :
+    (¬ (freshDatedUse (1 / 3) 1 1 ≤ freshDatedUse 1 1 1 ∧
+      freshDatedUse 1 1 1 ≤ freshDatedUse 3 1 1)) ∧
+    (¬ (freshDatedUse 3 1 1 ≤ freshDatedUse 1 1 1 ∧
+      freshDatedUse 1 1 1 ≤ freshDatedUse (1 / 3) 1 1)) := by
+  rw [fresh_use_one_third_one, fresh_use_one_one, fresh_use_three_one]
+  norm_num
 
 end SafeAgents.TwoRates.CrossThetaFreshSlice

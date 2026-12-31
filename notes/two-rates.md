@@ -2094,6 +2094,25 @@ prefix and suffix comparisons have sharp iff thresholds with a boundary and reve
 `fresh_crossThetaStock_suffix_one_third_one_iff`,
 `fresh_crossThetaStock_prefix_one_boundary_and_reversal`).
 
+`WaitWeightEighthMomentAndWeightedConvolutions.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightEighthMomentAndWeightedConvolutions`): the eighth wait-weight moment
+with its diagonal form, the weighted self-convolution identity and the even-order alternating
+weighted convolution (`waitWeight_eighthMoment`, `waitWeight_eighthMoment_diag`,
+`waitWeight_weighted_self_convolution`, `waitWeight_alt_weighted_convolution_even`).
+
+The two fresh slices were later expanded: `CrossThetaFreshFourRoundSlice.lean` adds general-exponent
+values (`D_fresh_general`, `ban_fresh_general`, `c0_fresh_general`), the prefix and suffix chains
+for the chain `1 → 2 → 5`, dated-gap laws at the middle dates, full prefix comparison and the
+cross-theta-stock boundary and reversal witnesses
+(`crossThetaStock_fresh_prefix_one_boundary_and_reversal`,
+`crossThetaStock_fresh_suffix_one_boundary_and_reversal`,
+`crossThetaStock_fresh_prefix_one_five_one_iff`,
+`crossThetaStock_fresh_prefix_one_two_one_iff`,
+`crossThetaStock_fresh_suffix_one_five_two_iff`,
+`crossThetaStock_fresh_suffix_two_two_one_iff`), and
+`CrossThetaFreshThreeRoundSlice.lean` adds further dated-use values at exponents one and three so
+that every dated use of the three plans is explicit.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
