@@ -164,6 +164,8 @@ relationship between the two gammas narrowly?"
   `Trial/GoalFree/RevealCherry.lean`, `RevealCompare.lean`: the RevealingGoals power equals `log₂`
   of the path count on the stochastic cherry, and the optimized power is `ζ` times the prospect
   power without disjointness.
+  `Trial/GoalFree/RevealTrajEmbedding.lean`, `RevealTrajCherry.lean`, `RevealTrajVariational.lean`:
+  comparisons with `HumanModel.trajCount` (embedding bound, cherry, variational).
   `Trial/Rules/LedgerTwoPersonOffers.lean`, `LedgerFairOwn.lean`: the exact one-step two-person
   value `G/2`, offer classes separated, and a `cosh` bound for fair offers.
   `Trial/Rules/ProposalBoundsSteer.lean`, `ProposalDegreeCorridor.lean`: tail bound and prevention

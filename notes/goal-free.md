@@ -1368,7 +1368,17 @@ strictly increasing function of the measure, and the fifth one also with the uni
   (`exists_capability_eq_best_unrestricted`), the optimized individual power is `ζ` times the
   prospect power (`exists_indPower_eq_unrestricted`) and `log₂` of the prospect value
   (`exists_indPower_eq_logb_prospectValue`). A comparison on general plays is open, as is a
-  comparison with `HumanModel.trajCount`.
+  comparison with `HumanModel.trajCount`. Towards the latter, on main:
+  `Trial/GoalFree/RevealTrajEmbedding.lean` — if the goals of a finite RevealingGoals game inject
+  into the trajectory goals of a `HumanModel` with the same capabilities, the power sum is at most
+  `HumanModel.trajCount` (`HumanModel.sum_capability_pow_le_trajCount_of_embedding`,
+  `HumanModel.indPower_le_logb_trajCount_of_embedding`,
+  `HumanModel.revealingIndPower_le_logb_trajCount_of_embedding`);
+  `Trial/GoalFree/RevealTrajCherry.lean` — on the stochastic cherry a trajectory count equals the
+  sum of the `ζ`-th powers of the capabilities and its `log₂` is the individual power
+  (`exists_cherry_trajCount_eq_capabilitySum`, `exists_cherry_indPower_eq_logb_trajCount`);
+  `Trial/GoalFree/RevealTrajVariational.lean` — variational comparison of the optimized
+  RevealingGoals power with an upper-bounded trajectory count (`exists_indPower_le_logb_of_upper_bounded`).
 * Any number of outcomes (Section 15): the axioms on groups and on long-term power there, where the
   power of a person may be `∞`; the axioms for several rounds with infinitely many waypoints (the
   metric itself, as a limit on ever finer grids, is in `notes/weighted-metric.md`, Section 7.5);

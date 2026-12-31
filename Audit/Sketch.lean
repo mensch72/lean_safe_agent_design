@@ -207,6 +207,9 @@ import Trial.GoalFree.RemarksWide
 import Trial.GoalFree.RevealChain
 import Trial.GoalFree.RevealCherry
 import Trial.GoalFree.RevealCompare
+import Trial.GoalFree.RevealTrajCherry
+import Trial.GoalFree.RevealTrajEmbedding
+import Trial.GoalFree.RevealTrajVariational
 import Trial.GoalFree.RevealingPower
 import Trial.GoalFree.Revelation
 import Trial.GoalFree.Rough
