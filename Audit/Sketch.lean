@@ -418,6 +418,7 @@ import Trial.Power.Axioms.TwoRatesBanOptimality
 import Trial.Power.Axioms.TwoRatesBanPlan
 import Trial.Power.Axioms.TwoRatesBanned
 import Trial.Power.Axioms.TwoRatesBindingGain
+import Trial.Power.Axioms.TwoRatesBindingGainGeneral
 import Trial.Power.Axioms.TwoRatesCandFeasibility
 import Trial.Power.Axioms.TwoRatesCandidateStatics
 import Trial.Power.Axioms.TwoRatesChoice
@@ -430,6 +431,7 @@ import Trial.Power.Axioms.TwoRatesContinuousCertificate
 import Trial.Power.Axioms.TwoRatesContinuousMarginal
 import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
+import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesGammaRange
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
