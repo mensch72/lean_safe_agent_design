@@ -1005,6 +1005,33 @@ coordinate of the fixed-ban candidate (`dist_roundBanCandV_add_ban_le`, `dist_ro
 and of the canonical optimal plan beyond the first negative crossing
 (`dist_roundOptimalPlan_le`).
 
+`TwoRatesPlanDynamics.lean` (namespace `SafeAgents.TwoRates`): plan-level dynamics and first-order
+coordinate asymptotics. The canonical optimal ban is eventually constant at the first negative
+crossing and hence convergent (`eventuallyEq_roundOptimalBan_firstBanCrossing`,
+`tendsto_roundOptimalBan_firstBanCrossing`). With the explicit positive asymptotic constant
+`roundBanPlanTruncationAsymptoticConst`, the exact coordinate differences are computed and divided
+by the geometric tail (`roundBanCandV_sub_roundBanCandVInf_add_ban`,
+`roundBanCandVInf_lt_roundBanCandV_add_ban`,
+`roundBanCandV_sub_roundBanCandVInf_div_pow_add_ban`,
+`tendsto_roundBanCandV_sub_roundBanCandVInf_div_pow_add_ban`), and the canonical optimal plan
+satisfies the corresponding identities and limit
+(`roundOptimalPlan_sub_roundOptimalPlanInf_add_firstBanCrossing`,
+`roundOptimalPlanInf_lt_roundOptimalPlan_add_firstBanCrossing`,
+`tendsto_roundOptimalPlan_sub_roundOptimalPlanInf_div_pow_add_firstBanCrossing`).
+
+`TwoRatesContinuousCertificate.lean` (namespace `SafeAgents.TwoRates.ContinuousStock`): the global
+marginal-price certificate for the continuous-stock plan. The marginal integrand is interval
+integrable on each side (`intervalIntegrable_integrand_before`, `intervalIntegrable_integrand_after`),
+the cumulative marginal value equals the price throughout the active tail
+(`marginal_eq_price_after`), is strictly increasing before the ban
+(`strictMonoOn_exp_sub_exp_of_exp_eq`, `strictMonoOn_marginal_before`) and strictly below the
+price there (`marginal_lt_price_before`). The price bounds every nonnegative-date marginal value
+(`marginal_le_price`) and is attained exactly from the initial ban onward (`marginal_eq_price_iff`,
+`isLeast_ban_marginal_eq_price`); stock use is zero before the ban and positive from it on
+(`use_eq_zero_of_lt_ban`, `use_pos_of_ban_le`, `use_pos_iff_ban_le`), so the price is attained
+exactly where stock use is positive (`marginal_eq_price_iff_use_pos`,
+`marginal_price_certificate`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

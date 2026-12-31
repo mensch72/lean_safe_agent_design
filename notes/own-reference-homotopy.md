@@ -2078,6 +2078,30 @@ decay geometrically from the observable initial step (`dist_stockOwnIterFrom_suc
 contraction makes every unit-interval orbit Cauchy without selecting a fixed point in advance
 (`cauchySeq_stockOwnIterFrom_of_contraction_lt_one`).
 
+`StockOwnUniformDynamics.lean` (namespace `…OwnFixedPoint.UniformDynamics`): uniform dynamics in
+the unique-fixed-point regime. From the endpoint-envelope width bound and its zero limit, one
+time threshold works for every physical initial point
+(`exists_stockOwnIterFrom_dist_lt_of_unique`), the arbitrary-start iteration converges uniformly on
+`Icc 1/2 1` to the least fixed point (`tendstoUniformlyOn_stockOwnIterFrom_of_unique`), and after
+one step it converges uniformly over all real initial points
+(`tendstoUniformly_stockOwnIterFrom_succ_of_unique`), without any contraction hypothesis.
+
+`ParAggregationBranchConsequences.lean` (namespaces `…SwitchOwnTopological` and
+`…SwitchOwn.Aggregations`): fixed-point localisation at the explicit `Par` references and strict
+extrema. Every scalar own-reference fixed point lies strictly between zero and one, so none of the
+four outer explicit `Par` references (`highRef`, `lowRef`, `penaltyHighRef`, `penaltyLowRef`) can
+be a fixed point (`not_scalarFixedPoint_at_highRef`, `not_scalarFixedPoint_at_lowRef`,
+`not_scalarFixedPoint_at_penaltyHighRef`, `not_scalarFixedPoint_at_penaltyLowRef`); a fixed point
+at any of the five explicit references must be the middle one
+(`eq_midRef_of_fixedPoint_of_explicitParRef`, `explicitParRef_fixedPoint_localization`). At the
+middle `Par` power reference, strict endpoint dominance separates the least and greatest fixed
+points of the dominated and dominating aggregation laws, not just their fixed-point predicates
+(`not_generalOrDual_and_secondOrAny_at_parMidPowerOnly_of_endpoint_lt`,
+`not_generalExtremum_and_anyExtremum_at_parMidPowerOnly_of_endpoint_lt`,
+`not_dualExtremum_and_anyExtremum_at_parMidPowerOnly_of_endpoint_lt`,
+`not_generalExtremum_and_secondExtremum_at_parMidPowerOnly_of_endpoint_lt`,
+`not_dualExtremum_and_secondExtremum_at_parMidPowerOnly_of_endpoint_lt`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
