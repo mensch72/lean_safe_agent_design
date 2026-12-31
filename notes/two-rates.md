@@ -1665,6 +1665,36 @@ loss on every horizon `K ≥ 2` and every `a` in the box
 (`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_strictBan_box`,
 `dist_roundOptimalLoss_le_uniform_strictBan_box`).
 
+`TwoRatesThetaStatics.lean` (namespace `SafeAgents.TwoRates`): `θ`-comparative statics on
+small-stock round problems. For `a ≤ 1`, every count of a feasible round plan is bounded by its
+total use and hence by the stock bound (`roundPlan_zero_le_totalUse`,
+`roundPlan_count_le_totalUse`, `roundPlan_count_le_stock`), and if the stock is at most one,
+increasing `θ` increases every term `V t ^ (−θ)` (`roundPlan_zero_lt_one_of_stock_le_one`).
+Consequently the round loss is monotone in `θ`
+(`roundLoss_le_of_theta_le_of_stock_le_one`, `roundLoss_lt_of_theta_lt_of_stock_le_one`), and so
+are the least-loss and canonical optimal losses
+(`roundLeastLoss_loss_le_of_theta_le_of_stock_le_one`,
+`roundLeastLoss_loss_lt_of_theta_lt_of_stock_le_one`,
+`roundOptimalLoss_le_of_theta_le_of_stock_le_one`,
+`roundOptimalLoss_lt_of_theta_lt_of_stock_le_one`) and the two-round minimum value
+(`twoRoundMinimumValue_le_of_theta_le_of_stock_le_one`,
+`twoRoundMinimumValue_lt_of_theta_lt_of_stock_le_one`), with no ban/no-ban or critical/crossing
+regime hypothesis.
+
+`UniformDiscountStockTruncation.lean` (namespace `SafeAgents.TwoRates.NoBanDiscountStock`): uniform
+no-ban truncation with varying discount and stock. At zero ban the prefix weight is one for every
+exponent, the tail weight and infinite peak normalisation have closed forms, the first crossing is
+zero in the strict no-ban regime and the optimal losses have closed forms
+(`roundBanPrefixWeight_zero_eq_one`, `roundBanTailWeight_zero_eq`,
+`roundPeakDInf_zero_eq`, `roundFirstBanCrossing_eq_zero_of_strict_noBan`,
+`roundOptimalLossInf_eq_rpow_of_strict_noBan`, `roundOptimalLoss_eq_rpow_of_strict_noBan`,
+`roundOptimalLossInf_sub_roundOptimalLoss_eq_of_strict_noBan`). On a box where the discount, gain,
+exponent and stock all vary (`strict_noBan_of_mem_box`) with `roundK ≤ 1/4`
+(`roundK_le_quarter_of_discount_mem`), `roundC0 ≤ 1` (`roundC0_le_one_of_mem_box`) and tail
+multiplier at most `1/2` (`tailMultiplier_le_half_of_mem_box`),
+`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_discountStock_box` gives one explicit
+geometric truncation bound uniform over the whole box.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

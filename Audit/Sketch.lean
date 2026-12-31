@@ -507,6 +507,7 @@ import Trial.Power.Axioms.TwoRatesScaleInvariance
 import Trial.Power.Axioms.TwoRatesSharpTruncation
 import Trial.Power.Axioms.TwoRatesSuffixDP
 import Trial.Power.Axioms.TwoRatesSuffixDPConverse
+import Trial.Power.Axioms.TwoRatesThetaStatics
 import Trial.Power.Axioms.TwoRatesUniformStockTruncation
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Axioms.TwoRatesWorkedProbabilities
@@ -515,6 +516,7 @@ import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
 import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
 import Trial.Power.Axioms.UniformBanBox
 import Trial.Power.Axioms.UniformBoxTruncation
+import Trial.Power.Axioms.UniformDiscountStockTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WaitWeightCasoratian
 import Trial.Power.Axioms.WaitWeightDecomposition
@@ -527,6 +529,7 @@ import Trial.Power.Axioms.WorkedSharpTruncationFifteenSixteenths
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
 import Trial.Power.OwnReference.AggregationDominance
+import Trial.Power.OwnReference.AggregationSigmoidSumLaws
 import Trial.Power.OwnReference.AntitoneParameterProjection
 import Trial.Power.OwnReference.AnyAggregationBranch
 import Trial.Power.OwnReference.AnyAggregationContinuity

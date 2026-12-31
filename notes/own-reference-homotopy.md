@@ -2870,6 +2870,17 @@ upper strength alone (`dist_stockOwnIterFrom_unique_half_cross_le`,
 (`tendsto_dist_stockOwnIterFrom_unique_half_cross_zero`,
 `tendsto_dist_explicit_positive_strength_crossTuple_zero`).
 
+`AggregationSigmoidSumLaws.lean` (namespace `SafeAgents.SwitchOwnTopological`): sigmoid-sum laws for
+the own-reference update. The scalar own-reference map is a sigmoid of the negated exponent gap
+(`next_eq_sigmoid_neg`), so the sum of two own-reference values compares with one according to the
+sign of the sum of the exponent gaps (`next_add_compare_one`); fixed points inherit the comparison
+(`fixedPoint_compare`, `fixedPoint_add_compare_one`, `fixedPoint_false_add_compare_one`,
+`fixedPoint_true_add_false_compare_one`), and the explicit own-law instances and mixed
+high/middle true/false and any/dual fixed-point comparisons follow
+(`own_law_true_add_false_compare_one`,
+`high_own_law_true_add_mid_own_law_false_compare_one`,
+`anyFixedPoint_add_dualFixedPoint_compare_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
