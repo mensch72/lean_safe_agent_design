@@ -408,6 +408,7 @@ import Trial.Power.Axioms.StockChainTerminalLoss
 import Trial.Power.Axioms.TwoRates
 import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesAccountAcyclic
+import Trial.Power.Axioms.TwoRatesAccountComparison
 import Trial.Power.Axioms.TwoRatesAccountFinite
 import Trial.Power.Axioms.TwoRatesAccountFiniteSharpness
 import Trial.Power.Axioms.TwoRatesAccountRegimes
@@ -438,6 +439,7 @@ import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
 import Trial.Power.Axioms.TwoRatesFixedStateGrowing
 import Trial.Power.Axioms.TwoRatesFixedStateRegimes
+import Trial.Power.Axioms.TwoRatesFixedStateStockValue
 import Trial.Power.Axioms.TwoRatesFixedStateStructure
 import Trial.Power.Axioms.TwoRatesFixedStateValueConvexity
 import Trial.Power.Axioms.TwoRatesGammaRange
@@ -525,6 +527,7 @@ import Trial.Power.OwnReference.ParPenaltyBranchFineStructure
 import Trial.Power.OwnReference.ParPenaltyBranchStrengthStatics
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
+import Trial.Power.OwnReference.ParReferenceInflection
 import Trial.Power.OwnReference.ParScaledOwnBranch
 import Trial.Power.OwnReference.ParStrictFixedPointSeparation
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationAboveHalf
@@ -638,6 +641,7 @@ import Trial.Power.OwnReference.StockOwnMiddleCubicDiscriminant
 import Trial.Power.OwnReference.StockOwnMiddleCubicLocalisation
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootComparativeStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootRegimes
+import Trial.Power.OwnReference.StockOwnMiddleCubicSecondOrderStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicSeparation
 import Trial.Power.OwnReference.StockOwnMiddleCubicVieta
 import Trial.Power.OwnReference.StockOwnMultiplicity
