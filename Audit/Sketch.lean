@@ -434,6 +434,7 @@ import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
+import Trial.Power.Axioms.TwoRatesFixedStateGrowing
 import Trial.Power.Axioms.TwoRatesFixedStateRegimes
 import Trial.Power.Axioms.TwoRatesFixedStateStructure
 import Trial.Power.Axioms.TwoRatesFixedStateValueConvexity
@@ -491,9 +492,11 @@ import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.CompactExhaustion
 import Trial.Power.OwnReference.DualAggregation
 import Trial.Power.OwnReference.DualAggregationBranches
+import Trial.Power.OwnReference.DualAggregationContinuity
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
+import Trial.Power.OwnReference.LossRatioExplicitSharpness
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParBranchCollapseRefinements
