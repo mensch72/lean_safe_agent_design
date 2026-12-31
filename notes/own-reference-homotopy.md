@@ -3467,6 +3467,69 @@ tuple (`quarticThetaNonUnitTuple_contraction_lt_one_iff`,
 `stockOwnIterOne_sub_half_quarticThetaNonUnitBox_lt_millionth_of_sixteen_le`,
 `dist_stockOwnIterFrom_quarticThetaNonUnitTuple_lt_millionth_of_thirteen_le`).
 
+`MiddleCubicGapRatioMonotonicity.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioMonotonicity`): monotonicity and threshold
+characterisations of the normalized middle-cubic critical gap as a function of the root gap ratio.
+With the normalized lower critical position, normalized gap and inverse ratio as explicit functions
+of `r` (`middleCubicLowerCriticalPositionOfRatio`, `middleCubicNormalizedGapOfRatio`,
+`middleCubicGapRatioOfPosition`), the normalized gap is nonnegative and positive for `r > 0`
+(`middleCubicNormalizedGapOfRatio_nonneg`, `middleCubicNormalizedGapOfRatio_pos`), its square has the
+explicit closed form and difference and inversion laws
+(`middleCubicNormalizedGapOfRatio_sq`, `middleCubicNormalizedGapOfRatio_sq_eq_one_third_add`,
+`middleCubicNormalizedGapOfRatio_sq_sub_sq`, `middleCubicNormalizedGapOfRatio_inv`), with comparison
+and injectivity criteria (`middleCubicNormalizedGapOfRatio_gt_of_lt_of_mul_lt_one`,
+`middleCubicNormalizedGapOfRatio_lt_of_lt_of_one_lt_mul`, `middleCubicNormalizedGapOfRatio_eq_iff`).
+It is antitone on `(0, 1]` and monotone on `[1, ∞)`, with minimal value `sqrt 3 / 3` exactly at
+`r = 1` and strictly below `2/3` (`middleCubicNormalizedGapOfRatio_antitoneOn_Ioc`,
+`middleCubicNormalizedGapOfRatio_monotoneOn_Ici`,
+`middleCubicNormalizedGapOfRatio_ge_sqrt_three_div_three`,
+`middleCubicNormalizedGapOfRatio_sq_eq_one_third_iff`,
+`middleCubicNormalizedGapOfRatio_lt_two_thirds`), with explicit square-root threshold
+characterisations at `3/5` and `26/45` and their reciprocal forms
+(`middleCubicNormalizedGapOfRatio_ge_iff_sq`,
+`middleCubicNormalizedGapOfRatio_ge_three_fifths_iff`,
+`middleCubicNormalizedGapOfRatio_ge_three_fifths_iff_reciprocal`,
+`middleCubicNormalizedGapOfRatio_ge_26_45_iff`,
+`middleCubicNormalizedGapOfRatio_gt_iff_sq`,
+`middleCubicNormalizedGapOfRatio_gt_26_45_iff`) and exact values at `r = 7/8` and `r = 8/7`
+(`middleCubicNormalizedGapOfRatio_seven_eighths`,
+`middleCubicNormalizedGapOfRatio_eight_sevenths`).
+
+`OwnReferencePlanBridge.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.PlanBridge`): a bridge
+between the three-round two-rates plan and the stock own reference — reported as
+`OwnReferencePlanBridge.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.PlanBridge`). The pure
+hold and pure use profiles of the stock chain with count factor `γh ^ ζ` are three-round plans and
+their total use has the explicit closed form
+(`roundTotalUse_three_stockChainHoldProfile`, `roundTotalUse_three_stockChainUseProfile`,
+`stockChainHoldProfile_roundPlan`, `stockChainUseProfile_roundPlan`). For `0 < γh < 1`, `0 < ζ`,
+`0 < η/ζ`, `0 < γr < 1`, the canonical three-round optimal loss at discount `γh^ζ`, stock
+`4 - γh^ζ - (γh^ζ)^2` is at most the pure hold loss and at most the pure use loss
+(`roundOptimalLoss_le_stockHoldLoss`, `roundOptimalLoss_le_stockUseLoss`), hence at most the own
+loss at any `x ∈ [0, 1]` (`roundOptimalLoss_le_stockOwnLoss`); the bridge theorem bounds the own
+reference by the canonical optimal loss (`stockOwnRef_le_roundOptimalL`).
+
+`ParRayAllOrderRayBounds.lean` (namespace `SafeAgents.Constrained.ParRayAllOrderRayBounds`):
+all-order alternating bounds for the sigmoid and the two-action `Par` ray. The alternating partial
+sums have one-step recurrences (`sigmoidDefectAltSum_succ`, `sigmoidAltSum_succ`), the defect and
+the sigmoid lie between consecutive partial sums with parity-split statements
+(`one_sub_sigmoid_alt_sum_bounds_of_even`, `one_sub_sigmoid_alt_sum_bounds_of_odd`,
+`sigmoid_alt_sum_bounds_of_even`, `sigmoid_alt_sum_bounds_of_odd`), with absolute all-order error
+bounds against the next exponential
+(`abs_one_sub_sigmoid_sub_altSum_le`, `abs_sigmoid_sub_altSum_le`) and second-order normalized
+remainder limits (`tendsto_one_sub_sigmoid_alt_remainder_second_order_atTop`,
+`tendsto_sigmoid_alt_remainder_second_order_atBot`). On a two-action `Par` ray the alternating sums
+`parRayDefectAltSum` and `parRayLawAltSum` give the exact all-order expansion with remainder, the
+all-order two-sided bounds (general, even and odd),
+`one_sub_law_withStrengths_ray_two_eq_altSum_add_remainder`,
+`one_sub_law_withStrengths_ray_two_all_order_exp_bounds`,
+`one_sub_law_withStrengths_ray_two_alt_sum_bounds_of_even`,
+`one_sub_law_withStrengths_ray_two_alt_sum_bounds_of_odd`,
+`abs_one_sub_law_withStrengths_ray_two_sub_altSum_le`, the exact normalized remainder quotient
+`one_sub_law_withStrengths_ray_two_alt_remainder_div_exp_eq`, its limit `(-1)^n` at positive slope
+gap and its second-order normalized refinement
+(`tendsto_one_sub_law_withStrengths_ray_two_alt_remainder_div_exp`,
+`tendsto_one_sub_law_withStrengths_ray_two_alt_remainder_second_order`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

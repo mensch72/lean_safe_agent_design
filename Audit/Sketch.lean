@@ -582,12 +582,14 @@ import Trial.Power.OwnReference.MiddleCubicAllOrderStatics
 import Trial.Power.OwnReference.MiddleCubicCriticalGapBounds
 import Trial.Power.OwnReference.MiddleCubicCriticalPointSharpLocation
 import Trial.Power.OwnReference.MiddleCubicFourthOrderStatics
+import Trial.Power.OwnReference.MiddleCubicGapRatioMonotonicity
 import Trial.Power.OwnReference.MiddleCubicGapRatioRefinements
 import Trial.Power.OwnReference.MiddleCubicLinearCoefficientStatics
 import Trial.Power.OwnReference.MiddleCubicNearUpperCertificates
 import Trial.Power.OwnReference.MiddleCubicNearUpperFamilyCertificates
 import Trial.Power.OwnReference.MiddleCubicThirdOrderStatics
 import Trial.Power.OwnReference.MonotoneParameterProjection
+import Trial.Power.OwnReference.OwnReferencePlanBridge
 import Trial.Power.OwnReference.OwnReferencePlateauAudit
 import Trial.Power.OwnReference.OwnReferencePlateauCurvatureAudit
 import Trial.Power.OwnReference.OwnReferenceScaleComposition
@@ -626,6 +628,7 @@ import Trial.Power.OwnReference.ParPenaltyOwnContinuity
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParRayAllOrderRates
+import Trial.Power.OwnReference.ParRayAllOrderRayBounds
 import Trial.Power.OwnReference.ParRayFourthOrderRates
 import Trial.Power.OwnReference.ParRayLimits
 import Trial.Power.OwnReference.ParRayQuantitativeRates
