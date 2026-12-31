@@ -428,6 +428,7 @@ import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
 import Trial.Power.Axioms.TwoRatesGeneralOptimality
 import Trial.Power.Axioms.TwoRatesHoldFirst
 import Trial.Power.Axioms.TwoRatesHoldFirstFeasibility
+import Trial.Power.Axioms.TwoRatesHorizonAsymptotics
 import Trial.Power.Axioms.TwoRatesHorizonTail
 import Trial.Power.Axioms.TwoRatesInfMarginal
 import Trial.Power.Axioms.TwoRatesLaws
@@ -454,6 +455,7 @@ import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationDominance
 import Trial.Power.OwnReference.AntitoneParameterProjection
 import Trial.Power.OwnReference.AnyAggregationBranch
+import Trial.Power.OwnReference.AnyAggregationContinuity
 import Trial.Power.OwnReference.AnyAggregationFibres
 import Trial.Power.OwnReference.AnyAggregationExtrema
 import Trial.Power.OwnReference.CandidatePolicyHomotopy
@@ -532,6 +534,8 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaryQuantitative
 import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaryRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
+import Trial.Power.OwnReference.StockOwnFoldThresholdEndpointRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdEtaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammahInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdQuantitative
@@ -570,6 +574,7 @@ import Trial.Power.OwnReference.StockOwnLimit
 import Trial.Power.OwnReference.StockOwnLocalFoldCalculus
 import Trial.Power.OwnReference.StockOwnMiddleCubicDiscriminant
 import Trial.Power.OwnReference.StockOwnMiddleCubicLocalisation
+import Trial.Power.OwnReference.StockOwnMiddleCubicRootRegimes
 import Trial.Power.OwnReference.StockOwnMiddleCubicSeparation
 import Trial.Power.OwnReference.StockOwnMiddleCubicVieta
 import Trial.Power.OwnReference.StockOwnMultiplicity
@@ -595,6 +600,7 @@ import Trial.Power.OwnReference.StockOwnStrictParameterStatics
 import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnTotalCardinality
+import Trial.Power.OwnReference.StockOwnUniformThreshold
 import Trial.Power.OwnReference.StockOwnUniqueCardinality
 import Trial.Power.OwnReference.StockOwnZeroStrengthLimit
 import Trial.Power.OwnReference.StockOwnZetaSelectionRegularity

@@ -1816,6 +1816,45 @@ increasing-orientation or `false_true` fixed points at the middle reference
 `not_generalFixedPoint_at_parMidPowerOnly_of_increasing`,
 `not_anyFixedPoint_at_parMidPowerOnly_of_false_true`).
 
+`StockOwnFoldThresholdEndpointRates.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+explicit convergence rates at the remaining parameter boundaries: the small-`γr` blow-up
+bounds (`abs_stockOwnFoldLowerStrengthThreshold_gammaR_zero_right_le`,
+`stockOwnFoldStrengthThreshold_gammaR_zero_right_ge`), the large-`γr` `O(1/γr)` convergence to
+the explicit limits (`abs_stockOwnFoldLowerStrengthThreshold_gammaR_atTop_sub_limit_le`,
+`abs_stockOwnFoldStrengthThreshold_gammaR_atTop_sub_limit_le`), and the ratio estimates
+`abs_foldLossRatio_sub_stockLossC_le`, `foldLossRatio_le_half_add_of_two_le`; the small-`η`
+blow-ups live in `StockOwnFoldThresholdEtaZeroRates.lean`: the loss-ratio gap is linear in
+`η`, giving a rate for the lower threshold tending to zero
+(`abs_stockOwnFoldLowerStrengthThreshold_eta_zero_right_le`) and a lower bound for the
+blow-up of the upper threshold (`stockOwnFoldStrengthThreshold_eta_zero_right_lower_bound`).
+
+`StockOwnUniformThreshold.lean` (namespace `…OwnFixedPoint.ExactThreshold`): the sharp uniform
+loss-ratio threshold in every regime. `limitLossRatio c = (1 − c)/c` is the limit of the
+quadratic ratio at infinity, `uniformLossRatio S c` is `optimalLossRatio S c` for `S < c` and
+`limitLossRatio c` for `c ≤ S` (`uniformLossRatio_eq_optimalLossRatio_of_lt`,
+`uniformLossRatio_eq_limitLossRatio_of_ge`); for `c ≤ S` the ratio is strictly increasing with
+that limit (`tendsto_quadraticLossRatio_atTop`), the bound `loss_gap_le_uniformLossRatio` is
+sharp (`uniformLossRatio_le_of_forall`) and compares with the older sharp bound
+(`uniformLossRatio_le_sharp`, `uniformLossRatio_eq_sharp_iff`).
+
+`AnyAggregationContinuity.lean` (namespaces `SafeAgents.Constrained.SwitchOwn` and
+`…Aggregations`): one-sided continuity of the extremal own-reference fixed points, totalised by
+`1/2` below zero strength: for a nonpositive exponent gap the least selection is left-continuous
+and the greatest right-continuous, for a nonnegative gap the roles reverse
+(`continuousWithinAt_generalLeastTotal_left_of_nonpos`,
+`continuousWithinAt_generalGreatestTotal_right_of_nonpos`,
+`continuousWithinAt_anyLeastTotal_left_of_false_true`,
+`continuousWithinAt_anyGreatestTotal_left_of_true_false`, and the equal-endpoint continuity
+`continuousAt_anyLeastTotal_of_eq`).
+
+`StockOwnMiddleCubicRootRegimes.lean` (namespace `…OwnFixedPoint.MiddleCubicRootRegimes`):
+root regimes of the middle cubic. It factors as `L^2 (L − U) + V^2 (L − H)`, all real roots lie
+strictly between `H` and `U` (`stockMiddleLossCubic_root_mem_Ioo`), and three ordered real roots
+exist exactly when the discriminant is positive and the critical values have the alternating
+signs (`stockMiddleLossCubic_three_ordered_roots_iff`,
+`stockMiddleLossCubicDiscriminant_pos_iff_three_ordered_roots`,
+`monicCubic_criticalValues_signs_of_discriminant_pos`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

@@ -850,6 +850,13 @@ terminal-inclusive losses equal to the discounted sums of the chain
 and with terminal counts `2` and `1` they are not `RoundPlan 2` profiles
 (`not_roundPlan_stockChainHoldProfile`, `not_roundPlan_stockChainUseProfile`).
 
+Quantitative large-horizon asymptotics (`TwoRatesHorizonAsymptotics.lean`): the finite-horizon
+optimal value differs from the infinite-horizon optimum by an explicit geometric tail with
+prefix and tail weights (`roundBanPrefixWeight`, `roundBanTailWeight`,
+`roundBanCandVLossInf_eq_weights`, `roundLoss_roundBanCandV_weights`,
+`roundOptimalLossInf_sub_roundOptimalLoss`), giving the first-order asymptotic constant and an
+explicit geometric error bound.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
