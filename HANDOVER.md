@@ -270,6 +270,8 @@ relationship between the two gammas narrowly?"
   `UncertainCountableModelDiscount.lean`: countable model-dependent discount
   (`beliefs_timeRule_modelDiscount_tsum`). `UncertainCountableSummability.lean`: counterexample
   to dropping weighted summability (`seen_mul_lowOf_levelPCount_fails_without_weighted_summability`).
+  `UncertainCountableTimeCounterexample.lean`: the time rule itself fails without summability
+  (`beliefs_timeRule_tsum_fails_without_weighted_summability`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

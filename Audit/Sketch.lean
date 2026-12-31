@@ -1332,6 +1332,7 @@ import Trial.Power.UncertainCountableModelDiscount
 import Trial.Power.UncertainCountableObstruction
 import Trial.Power.UncertainCountableSummability
 import Trial.Power.UncertainCountableTime
+import Trial.Power.UncertainCountableTimeCounterexample
 import Trial.Power.UncertainCountableZero
 import Trial.Power.UncertainGoals
 import Trial.Power.UncertainHierarchies

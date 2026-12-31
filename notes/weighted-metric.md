@@ -1139,6 +1139,11 @@ countable analogue of `beliefs_timeRule_modelDiscount` (`beliefs_timeRule_modelD
 The weighted summability hypotheses are necessary: `Trial/Power/UncertainCountableSummability.lean`
 gives a geometric counterexample where every other hypothesis of `seen_mul_lowOf_levelPCount`
 holds but its conclusion fails (`seen_mul_lowOf_levelPCount_fails_without_weighted_summability`).
+The full time rule too fails without its summability hypotheses:
+`Trial/Power/UncertainCountableTimeCounterexample.lean` has a geometric prior on `ℕ`, one
+situation, zero discount and `κ = 2`, all per-model `TimeRule` holding, and both weighted series
+constant and non-summable, so the conclusion fails
+(`beliefs_timeRule_tsum_fails_without_weighted_summability`).
 
 ### 7.3 Which chance counts if others act, too
 
