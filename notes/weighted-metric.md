@@ -1107,6 +1107,18 @@ much as all its options", and (3) where the robot has no choice (`cautious_iff`)
 number predicts what the person does. The chance that counts as power there is then the one under
 the rule that the robot really follows.
 
+**A robot that does not see what the other people do** (31 December 2026).
+`Trial/AxiomPool/OthersRobotBlind.lean` treats the reading in which the robot fixes its action
+before the choice of the people: `cautiousBlind β M = max_a min_r ∑_p β_p M a p r`. For `β.Ok` it
+satisfies `TrioSure`, `TrioRise`, `TrioOwn`, `TrioShown`, `TrioAdds`, the `p`-independent robot
+restriction `TrioRobotBlind` and the constant pure reply `TrioReplyBlind`, and these seven axioms
+characterise it (`cautiousBlind_iff`). The seeing robot prevents at least as much
+(`cautious_le_cautiousBlind`), and the reverse inequality is false (`matchingTable_not_le`): on
+the matching table with `A = Unit`, `P = R = Bool` and the uniform belief its value is `1/2`
+against `0`. The axiom `TrioRobot` of `OthersRobot.lean`, whose restriction may depend on the
+people's action, fails for it (`not_trioRobot_cautiousBlind_uniform`); `TrioReply` holds
+(`cautiousBlind_reply`).
+
 ### 7.4 A model that is only roughly right
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
@@ -1743,8 +1755,7 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   of a hierarchy and for the same number of humans, so a group that grows or shrinks has to be split
   into several players; `countedLow` of batch 122 takes numbers that depend on the situation, but
   the lists of axioms are not proved for it.
-* What a person can reach while others act (Section 7.3): a robot that does not see what the other
-  people do, with the least chance outside of the mean; whole plays of three sides or more;
+* What a person can reach while others act (Section 7.3): whole plays of three sides or more;
   infinitely many options; plays that need not end.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions

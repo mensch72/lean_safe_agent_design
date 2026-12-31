@@ -137,6 +137,10 @@ relationship between the two gammas narrowly?"
   `integral_gridDens_mul_eq`. `Trial/Power/WideGridCounter.lean` shows the relative bound fails
   without zero-uniformity (`counter_gap`: for every `T` a finite one-move model with
   `gridV > 2 ^ T * wideV`, `ζ = 1/2`, `counterGridV_false`, `counterWideV_false`).
+  `Trial/AxiomPool/OthersRobotBlind.lean`: the three-sided reading in which the robot does not see
+  the people's choice, `cautiousBlind β M = max_a min_r ∑_p β_p M a p r`, is characterised by seven
+  axioms (`cautiousBlind_iff`), `cautious ≤ cautiousBlind` with the reverse false, and `TrioRobot`
+  fails for it (`not_trioRobot_cautiousBlind_uniform`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

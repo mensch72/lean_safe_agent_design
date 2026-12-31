@@ -75,6 +75,7 @@ import Trial.AxiomPool.OthersNeeded
 import Trial.AxiomPool.OthersPlay
 import Trial.AxiomPool.OthersReadings
 import Trial.AxiomPool.OthersRobot
+import Trial.AxiomPool.OthersRobotBlind
 import Trial.AxiomPool.OthersTable
 import Trial.AxiomPool.OthersValue
 import Trial.AxiomPool.OverTime
