@@ -941,6 +941,12 @@ and every solution of its count recursion, then all steady values agree
 (`CommonValueUnique.steady_exactly_one`), with no `SameTime`, `NoHand` or `β ≤ η` condition; the
 file also builds a three-state model whose power depends on the situation (`VaryingPowerChain`).
 Whether a varying-power model admits such a `W₀` — or two steady policies — remains open.
+`Trial/Rules/EndlessPoweredChain.lean` builds a one-way three-state chain whose two move
+situations have different fixed powers (`poweredData`, `waypoints`, `goalCount`,
+`counts_eq_goalCount`, `powerOf_upper`, `powerOf_lower`), proves the powered room equation has a
+unique positive root (`poweredRoom_ratio_unique`) and computes the rule ratios at both situations
+(`rule_upper_ratio`, `rule_lower_ratio`); the backward uniqueness theorem for this chain is not yet
+proved.
 
 ### 7.2 When it is uncertain which of several models holds
 

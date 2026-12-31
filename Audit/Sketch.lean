@@ -1459,6 +1459,7 @@ import Trial.Rules.EndlessCommonValue
 import Trial.Rules.EndlessConstantBaseline
 import Trial.Rules.EndlessConstantPower
 import Trial.Rules.EndlessMultiRoom
+import Trial.Rules.EndlessPoweredChain
 import Trial.Rules.EndlessRoom
 import Trial.Rules.EndlessRoomDifferent
 import Trial.Rules.EndlessRoomReduction

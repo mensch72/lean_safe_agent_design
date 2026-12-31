@@ -159,6 +159,8 @@ relationship between the two gammas narrowly?"
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
   consistent policy is unique under `TimeRuns`.
+  `EndlessPoweredChain.lean`: a one-way chain with two different fixed powers and its powered room
+  equation (unique positive root).
   `Trial/GoalFree/RevealCherry.lean`, `RevealCompare.lean`: the RevealingGoals power equals `log₂`
   of the path count on the stochastic cherry, and the optimized power is `ζ` times the prospect
   power without disjointness.
