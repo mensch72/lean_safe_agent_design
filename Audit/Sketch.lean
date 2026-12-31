@@ -388,6 +388,7 @@ import Trial.Power.Axioms.CrossThetaFixedStock
 import Trial.Power.Axioms.CrossThetaFreshFiveRoundSlice
 import Trial.Power.Axioms.CrossThetaFreshFourRoundSlice
 import Trial.Power.Axioms.CrossThetaFreshThreeRoundSlice
+import Trial.Power.Axioms.CrossThetaNonBalancedGeneral
 import Trial.Power.Axioms.CrossThetaSuffixUse
 import Trial.Power.Axioms.CrossTupleCumulativeUse
 import Trial.Power.Axioms.Findings
@@ -561,6 +562,7 @@ import Trial.Power.Axioms.WaitWeightSixthMoment
 import Trial.Power.Axioms.WaitWeightSumConvolution
 import Trial.Power.Axioms.WaitWeightTenthMomentAndWeightedBinomials
 import Trial.Power.Axioms.WaitWeightThirdMoment
+import Trial.Power.Axioms.WaitWeightTwelfthMomentAndThirdBinomialIndexMoments
 import Trial.Power.Axioms.WaitWeightWeightedSelfConvolution
 import Trial.Power.Axioms.WorkedGeneralNoBanFiftyFiveSixtyFourths
 import Trial.Power.Axioms.WorkedGeneralThetaMinimiser
@@ -606,6 +608,7 @@ import Trial.Power.OwnReference.MiddleCubicGapRatioFourthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioHigherDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioMonotonicity
 import Trial.Power.OwnReference.MiddleCubicGapRatioRefinements
+import Trial.Power.OwnReference.MiddleCubicGapRatioSeventhDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioSixthDerivatives
 import Trial.Power.OwnReference.MiddleCubicLinearCoefficientStatics
 import Trial.Power.OwnReference.MiddleCubicNearUpperCertificates
@@ -632,6 +635,7 @@ import Trial.Power.OwnReference.ParContinuity
 import Trial.Power.OwnReference.ParCrossBranchFalseLaws
 import Trial.Power.OwnReference.ParCrossBranchSymmetry
 import Trial.Power.OwnReference.ParCrossLawPositiveStrength
+import Trial.Power.OwnReference.ParCurvedFifthOrderDefectRates
 import Trial.Power.OwnReference.ParCurvedFourthOrderDefectRates
 import Trial.Power.OwnReference.ParCurvedSecondOrderDefectRates
 import Trial.Power.OwnReference.ParCurvedThirdOrderDefectRates
@@ -766,7 +770,9 @@ import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
 import Trial.Power.OwnReference.FoldMobiusConjugacy
 import Trial.Power.OwnReference.FoldMobiusCrossRatio
 import Trial.Power.OwnReference.FoldMobiusExactIterates
+import Trial.Power.OwnReference.FoldMobiusFreshRationalIterates
 import Trial.Power.OwnReference.FoldMobiusLoci
+import Trial.Power.OwnReference.FoldMobiusTwoFifteenthsIterates
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
 import Trial.Power.OwnReference.FoldSensitivityDerivativeBounds
@@ -780,6 +786,7 @@ import Trial.Power.OwnReference.FoldThresholdQuarter
 import Trial.Power.OwnReference.FoldThresholdThreeFourteenths
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBoxRates
+import Trial.Power.OwnReference.FreshFoldConditionalCounterexamples
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength
@@ -889,6 +896,7 @@ import Trial.Power.OwnReference.UniformBoxTwoThirdsSixtyFourthCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
 import Trial.Power.OwnReference.WaitWeightPlanFoldElevenTwentyThirdsBridge
 import Trial.Power.OwnReference.WaitWeightPlanFoldFreshBridge
+import Trial.Power.OwnReference.WaitWeightPlanFoldParTwentyFourFortySeventhsBridge
 import Trial.Power.OwnReference.WaitWeightPlanFoldThirteenThirtyFourthsBridge
 import Trial.Power.OwnReference.ZeroSetProjection
 import Trial.Power.Bases

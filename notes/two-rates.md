@@ -2185,6 +2185,38 @@ first-prefix use strictly decrease (`balanced_use_zero_strictAnti`,
 `balanced_prefixOne_strictAnti`) while the suffix strictly increases
 (`balanced_suffixOne_strictMono`).
 
+
+`CrossThetaNonBalancedGeneral.lean` (namespace `SafeAgents.TwoRates.CrossThetaNonBalancedGeneral`):
+general-exponent cross-discount comparisons on the fresh non-balanced three-round slice
+`a = 15/16`, `g = 1/256`, keeping `θ > 0` arbitrary. The first-interior base is `1/16` and the
+geometric ratio `k = (1/256)^(1/(θ+1))`; both strictly increase with `θ`
+(`nb_roundK_strictMono`, `nb_roundC0_strictMono`, `nb_roundD_strictMono`), the no-ban regime holds
+for every `θ > 0` (`nb_threshold`, `nb_ban_eq_zero`, `nb_plan_eq_cand`) and both proper prefixes
+strictly decrease and both proper suffixes strictly increase between arbitrary `0 < θ < θ'` at
+every positive stock (`nb_use_zero_formula`, `nb_use_one_formula`, `nb_use_two_formula`,
+`nb_prefix_one_strictAnti`, `nb_prefix_two_strictAnti`, `nb_suffix_one_strictMono`,
+`nb_suffix_two_strictMono`, `nb_prefix_full`). At `θ = 1` and `θ = 3` the exact values are
+`k_1 = 1/16`, `k_3 = 1/4`, `c0_1 = 1/4`, `c0_3 = 1/2`, `D_1 = 1041/1024`, `D_3 = 133/128`
+(`nb_k_one`, `nb_k_three`, `nb_c0_one`, `nb_c0_three`, `nb_D_one`, `nb_D_three`), with exact
+cross-theta-stock if-and-only-if thresholds for prefixes and suffixes and boundary/reversal
+witnesses (`nb_crossThetaStock_prefix_one_three_one_iff`,
+`nb_crossThetaStock_prefix_two_three_one_iff`,
+`nb_crossThetaStock_suffix_one_one_three_iff`,
+`nb_crossThetaStock_suffix_two_one_three_iff`, `nb_prefix_one_boundary_and_reversal`,
+`nb_prefix_two_boundary_and_reversal`, `nb_suffix_one_boundary_and_reversal`,
+`nb_suffix_two_boundary_and_reversal`).
+
+`WaitWeightTwelfthMomentAndThirdBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightTwelfthMomentAndThirdBinomialIndexMoments`): the exact twelfth
+wait-weight moment with correction polynomial `waitWeightTwelfthQ` and recursion
+`waitWeightTwelfthQ_rec`, the division-free identity `waitWeight_twelfthMoment` for arbitrary real
+rates and every horizon, its diagonal Faulhaber form `waitWeight_twelfthMoment_diag`, and the
+all-order division-free binomial transforms weighted by the cube of the index for a single
+wait-weight sequence and for cross-convolutions, with their `x = 1` specialisations
+(`waitWeight_binomial_cube_index_generating`, `waitWeight_binomial_cube_index_sum`,
+`waitWeight_binomial_cross_cube_index_generating`,
+`waitWeight_binomial_cross_cube_index_sum`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
