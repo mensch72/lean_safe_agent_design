@@ -1346,7 +1346,7 @@ lies in `(0, R)`, satisfies the critical-point equation and has the critical val
 `(1+d)^(θ+1)/R^θ` (`twoRoundStockRoot_pos`, `twoRoundStockRoot_pow`,
 `twoRoundStockCriticalPoint_pos`, `twoRoundStockCriticalPoint_lt`,
 `twoRoundStockCriticalPoint_sub`, `twoRoundStockCriticalPoint_crit`,
-`twoRoundStockCriticalPoint_value`). The stock-limited loss `x^(−θ) + C (R−x)^(θ̂−θ)` (with
+`twoRoundStockCriticalPoint_value`). The stock-limited loss `x^(−θ) + C (R − x)^(−θ)` (with
 `C = g(1−a)^θ`) is bounded below by the critical value
 (`twoRoundStockLoss_rpow_lower_bound`, `twoRoundStockLoss_rpow_lower_bound_lt`), the coefficient
 of its derivative on the right of the critical point is nonnegative
