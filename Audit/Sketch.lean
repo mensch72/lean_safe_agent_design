@@ -542,6 +542,7 @@ import Trial.Power.Axioms.WaitWeightRatioAudit
 import Trial.Power.Axioms.WaitWeightRatioLimits
 import Trial.Power.Axioms.WaitWeightResidualIdentities
 import Trial.Power.Axioms.WaitWeightSecondOrder
+import Trial.Power.Axioms.WaitWeightSumConvolution
 import Trial.Power.Axioms.WaitWeightThirdMoment
 import Trial.Power.Axioms.WorkedGeneralNoBanFiftyFiveSixtyFourths
 import Trial.Power.Axioms.WorkedGeneralThetaMinimiser

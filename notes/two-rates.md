@@ -1965,6 +1965,17 @@ top-power polynomial correction (`waitWeight_thirdMoment`, proven by induction w
 nonzero-denominator hypothesis), and on the diagonal the third moment is the square of the
 triangular number times `a^K` (`waitWeight_thirdMoment_diag`).
 
+`WaitWeightSumConvolution.lean` (namespace `SafeAgents.TwoRates.WaitWeightSumConvolution`): weighted
+sums and self-convolution of wait weights. The finite generating identity
+`sum_{j ≤ N} w(j) x^j * (x - a)(x - g)` has the explicit closed form (`waitWeight_range_sum_mul`);
+at `x = 1` this gives the cumulative-sum law, at `x = -1` the alternating-sum law, and the cumulative
+sum is also the difference of the geometric sums of the two rates (`waitWeight_sum_eq`,
+`waitWeight_alt_sum_eq`, `waitWeight_sum_eq_geomSum`). A wait weight is `a^K` times the
+constant-increment account with ratio `g / a` (`waitWeight_eq_pow_mul_account_const`), the exact
+self-convolution is `waitWeight_convolution_sum`, and for nonnegative rates the convolution gives the
+two-sided AM-GM bounds, strict at positive distinct rates (`waitWeight_amgm_le`,
+`waitWeight_amgm_lt_of_ne`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
