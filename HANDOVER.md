@@ -104,9 +104,12 @@ relationship between the two gammas narrowly?"
   `Trial/Power/WideMovePicked.lean` gives `exists_pickedMove_of_continuous`,
   `Trial/Power/WideMoveMeasurable.lean` updates the numbers at one state (`wideV_update_eq_countAt`),
   `Trial/Power/WideMoveAudit.lean` shows the bridge rule's score is not globally continuous
-  (`not_rule_ok_of_ne_zero`), and `Trial/Power/WideMovePick.lean` proves the general conditions for
-  the score-zero copy of the bridge rule (`baseRule_ok`) and for `own` (`own_ok`). Existence for
-  general durations is open (`notes/weighted-metric.md`, Section 7.5).
+  (`not_rule_ok_of_ne_zero`), `Trial/Power/WideMovePick.lean` proves the general conditions for
+  the score-zero copy of the bridge rule (`baseRule_ok`) and for `own` (`own_ok`),
+  `Trial/Power/WideMovePickedContinuity.lean` proves continuity of the present power
+  (`movePower_contOn_of_measurable`) and `Trial/Power/WideMoveEmpty.lean` existence with no human
+  players (`exists_followsMove_of_empty`). Existence for general durations is open
+  (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

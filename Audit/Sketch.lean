@@ -1361,11 +1361,13 @@ import Trial.Power.WideMoveBridge
 import Trial.Power.WideMoveCongr
 import Trial.Power.WideMoveContinuity
 import Trial.Power.WideMoveDirect
+import Trial.Power.WideMoveEmpty
 import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveGrid
 import Trial.Power.WideMoveMeasurable
 import Trial.Power.WideMovePick
 import Trial.Power.WideMovePicked
+import Trial.Power.WideMovePickedContinuity
 import Trial.Power.WideMoveStruct
 import Trial.Power.WideOwnError
 import Trial.Power.WideOwnRule

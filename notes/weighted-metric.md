@@ -1457,7 +1457,14 @@ that the bridge score of `WideMoveBridge.lean` is not globally continuous in its
 `WideRule.Ok` of that rule fails at zero. `Trial/Power/WideMovePick.lean` works around that: the
 score-zero copy `baseRule` of the bridge rule satisfies the general `WideRule` conditions
 (`baseRule_ok`), and the own-reference record `own` satisfies its conditions (`own_ok`, with
-`continuous_levelP_levels`, `continuous_own_pair`). The rule that
+`continuous_levelP_levels`, `continuous_own_pair`). `Trial/Power/WideMovePickedContinuity.lean`
+proves that the present power is continuous in a one-state update when the old numbers are sound
+(`movePower_update_eq_levelP_countAt`, `continuous_movePower_update_of_sound`,
+`movePower_contOn_of_sound`), and hence for every measurable behaviour under the usual continuity
+and positivity hypotheses (`movePower_contOn_of_measurable`). `Trial/Power/WideMoveEmpty.lean`
+treats the case of no human players: present power vanishes (`wideP_eq_zero`, `wideLow_eq_one`),
+and the behaviour built by rank recursion follows the rule and gives existence
+(`behaviour_eq_step`, `followsMove_behaviour`, `exists_followsMove_of_empty`). The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 
