@@ -940,7 +940,23 @@ and every solution of its count recursion, then all steady values agree
 (`CommonValueUnique.steady_values_unique`) and the consistent policy is unique
 (`CommonValueUnique.steady_exactly_one`), with no `SameTime`, `NoHand` or `β ≤ η` condition; the
 file also builds a three-state model whose power depends on the situation (`VaryingPowerChain`).
-Whether a varying-power model admits such a `W₀` — or two steady policies — remains open.
+Both happen. In a varying-power room with one waypoint and `β = 2 > η` there are two steady
+policies with different long-term values (`Trial/Rules/EndlessVaryingPowerCounterexample.lean`:
+`power_varies`, `first_steady`, `second_steady`, `two_steady_policies_and_values`). In the
+three-state chain with `ζ = p₀ = 1` and equal durations of the two upper actions, an explicit
+function is a common `W₀` for every lawful policy and count solution
+(`Trial/Rules/EndlessVaryingPowerCommon.lean`: `common_lowsOn`, `canonical_power_varying`), so all
+steady values agree and the steady policy is unique (`steady_values_unique`,
+`steady_exactly_one`), with arbitrary positive lower durations. `Trial/Rules/EndlessPoweredSeparation.lean`
+shows that a common `W₀` is stronger than uniqueness: with one positive duration for every action
+the powered chain has exactly one steady policy (`steady_unique_varyingPower_without_common`), yet
+no function solves the recursion for every lawful policy and count solution
+(`no_common_low_of_constant_duration`), with an explicit instance
+(`numeric_steady_unique_varyingPower_without_common`). `Trial/Rules/EndlessCountPowerInvariance.lean`:
+the count recursion reads the policy only through the waypoint terms (`CountsOn.of_wayTermsOn`,
+`CountsOn.unique_of_wayTermsOn`), so present power is independent of the lawful policy and of the
+chosen count solution under `NoHand` (`powerOf_eq_of_noHand`) while still varying by situation. A
+characterisation of when a varying-power model admits a common `W₀` remains open.
 `Trial/Rules/EndlessPoweredChain.lean` builds a one-way three-state chain whose two move
 situations have different fixed powers (`poweredData`, `waypoints`, `goalCount`,
 `counts_eq_goalCount`, `powerOf_upper`, `powerOf_lower`), proves the powered room equation has a

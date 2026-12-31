@@ -1495,8 +1495,10 @@ import Trial.Rules.EndlessChain
 import Trial.Rules.EndlessCommonValue
 import Trial.Rules.EndlessConstantBaseline
 import Trial.Rules.EndlessConstantPower
+import Trial.Rules.EndlessCountPowerInvariance
 import Trial.Rules.EndlessMultiRoom
 import Trial.Rules.EndlessPoweredChain
+import Trial.Rules.EndlessPoweredSeparation
 import Trial.Rules.EndlessPoweredUnique
 import Trial.Rules.EndlessRoom
 import Trial.Rules.EndlessRoomDifferent
@@ -1517,6 +1519,8 @@ import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
 import Trial.Rules.EndlessRuleZeroBeta
 import Trial.Rules.EndlessTripleChain
+import Trial.Rules.EndlessVaryingPowerCommon
+import Trial.Rules.EndlessVaryingPowerCounterexample
 import Trial.Rules.FinestState
 import Trial.Rules.HierAccount
 import Trial.Rules.HierAccountDegree

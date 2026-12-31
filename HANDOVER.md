@@ -223,6 +223,13 @@ relationship between the two gammas narrowly?"
   total-weight divisor and its failure for the fork divisor. `BirthsCountedExtensionDivisor.lean`:
   the edge-only criterion for dummy invariance after a zero-weight extension
   (`dummyInvarianceStays_iff`) and the reachable-divisor sufficient condition.
+  `Trial/Rules/EndlessVaryingPowerCounterexample.lean`: a varying-power room with two steady
+  policies (`two_steady_policies_and_values`, `power_varies`). `EndlessVaryingPowerCommon.lean`:
+  a varying-power chain with a common `W₀` (`common_lowsOn`) and unique steady policy without
+  `SameTime` or `β ≤ η` (`steady_exactly_one`). `EndlessPoweredSeparation.lean`: unique steady
+  policy without a common `W₀` (`steady_unique_varyingPower_without_common`).
+  `EndlessCountPowerInvariance.lean`: counts and present power depend on the policy only through
+  the waypoint terms (`powerOf_eq_of_wayTermsOn`, `powerOf_eq_of_noHand`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
