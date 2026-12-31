@@ -1129,8 +1129,16 @@ converges (`seen_mul_afterTsum_of_pos`). Without summability a `tsum` is zero
 discount `a`, if in each model `TimeRule η κ a (T m) (levelP ξ w (I m ·)) (L m)` and the weighted
 series `∑' m, p m * lowOf η (L m s)` and `∑' m, p m * lowOf η (levelP ξ w (I m s))` are summable,
 then the order-η mean over the models `levelPCount η p f = levelL η (∑' m, p m * lowOf η (f m))`
-obeys the belief rule with `tsum` (`beliefs_timeRule_tsum`). The case `η = 0` and a
-model-dependent discount are not included.
+obeys the belief rule with `tsum` (`beliefs_timeRule_tsum`). The boundary case `η = 0` is in
+`Trial/Power/UncertainCountableZero.lean`: `levelPCount 0 p f = 0`, `TimeRule 0` says
+`1 = κ (1 − a s) + a s` when the rows are laws (`timeRule_zero_iff`), and the aggregate equation
+is equivalent to this scalar identity (`etaZero_aggregate_iff`, `beliefs_timeRule_tsum_zero`),
+with the finite analogues (`beliefs_timeRule_zero`, `beliefs_timeRule_modelDiscount_zero`). With
+a model-dependent discount, `Trial/Power/UncertainCountableModelDiscount.lean` proves the
+countable analogue of `beliefs_timeRule_modelDiscount` (`beliefs_timeRule_modelDiscount_tsum`).
+The weighted summability hypotheses are necessary: `Trial/Power/UncertainCountableSummability.lean`
+gives a geometric counterexample where every other hypothesis of `seen_mul_lowOf_levelPCount`
+holds but its conclusion fails (`seen_mul_lowOf_levelPCount_fails_without_weighted_summability`).
 
 ### 7.3 Which chance counts if others act, too
 
@@ -1907,9 +1915,10 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   needed is settled where every play ends (Section 6); whether each of them is still needed if the
   limits of cut plays are asked as well is open, since a rival formula need not have such limits.
 * Models that are uncertain among several (Section 7.2): infinitely many models beyond a belief
-  supported on a finite set (the countable Bayes update and the time rule for `η ≠ 0` are done;
-  `η = 0` and model-dependent discounts are not); and the rule on a hierarchy follows only from a
-  per-hierarchy rule that is assumed, not from the counts of the hierarchy with a random wait.
+  supported on a finite set — the countable case is done (Bayes update, time rule for `η ≠ 0` and
+  `η = 0`, model-dependent discounts, and the summability obstructions); and the rule on a
+  hierarchy follows only from a per-hierarchy rule that is assumed, not from the counts of the
+  hierarchy with a random wait.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly

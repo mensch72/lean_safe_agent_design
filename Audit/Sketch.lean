@@ -1328,8 +1328,11 @@ import Trial.Power.TrajCountTreeModel
 import Trial.Power.UncertainClash
 import Trial.Power.UncertainCountable
 import Trial.Power.UncertainCountableExample
+import Trial.Power.UncertainCountableModelDiscount
 import Trial.Power.UncertainCountableObstruction
+import Trial.Power.UncertainCountableSummability
 import Trial.Power.UncertainCountableTime
+import Trial.Power.UncertainCountableZero
 import Trial.Power.UncertainGoals
 import Trial.Power.UncertainHierarchies
 import Trial.Power.UncertainLearning
