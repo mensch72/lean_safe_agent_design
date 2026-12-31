@@ -2012,6 +2012,29 @@ index-weighted cumulative-sum law, obtained by differentiating the generating id
 closed denominator-free form (`waitWeight_weighted_sum_eq`, `waitWeight_weighted_sum_closed`), and
 the second index-weighted cumulative-sum law is `waitWeight_weighted_sq_sum_eq`.
 
+`WaitWeightSixthMoment.lean` (namespace `SafeAgents.TwoRates.WaitWeightSixthMoment`): the sixth
+wait-weight moment and further index-weighted alternating sums. The exact sixth-moment identity
+holds for all real rates, with diagonal sum-of-sixth-powers closed form
+(`waitWeight_sixthMoment`, `waitWeight_sixthMoment_diag`); the first and second index-weighted
+alternating cumulative-sum laws and the denominator-free closed form of the first are
+`waitWeight_alt_weighted_sum_eq`, `waitWeight_alt_weighted_sum_closed`,
+`waitWeight_alt_weighted_sq_sum_eq`, and the third index-weighted cumulative-sum law at `x = 1` is
+`waitWeight_weighted_cube_sum_eq`.
+
+`CrossThetaFixedStock.lean` (namespace `SafeAgents.TwoRates.CrossThetaFixedStock`): closed forms for
+no-ban candidates and explicit cross-discount values on the worked three-round slice. The interior
+counts of a no-ban candidate over any prefix form a geometric sum
+(`roundCandV_sum_Ico_prefix`), a positive-length proper prefix of a no-ban candidate has an exact
+closed form (`roundPrefixUse_roundCandV_of_lt`), and on the slice `a = 15/16`, `g = 1/16` the
+discount `θ = 1/3` instance has explicit ratio `1/8`, normalisation `1`, threshold, ban and plan,
+with prefix values at all three dates (`k_theta_one_third`, `c0_theta_one_third`,
+`D_theta_one_third`, `threshold_theta_one_third`, `ban_theta_one_third`, `plan_theta_one_third`,
+`prefix_theta_one_third_one`, `prefix_theta_one_third_two`, `prefix_theta_one_third_three`); the
+dated uses at exponents one and three are explicit at every date
+(`use_theta_one_third_zero`, `use_theta_one_third_one`, `use_theta_one_third_two`,
+`use_theta_one_zero`, `use_theta_one_one`, `use_theta_one_two`, `use_theta_three_zero`,
+`use_theta_three_one`, `use_theta_three_two`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

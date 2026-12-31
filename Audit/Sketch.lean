@@ -383,6 +383,7 @@ import Trial.Power.Axioms.AccountScaleComparison
 import Trial.Power.Axioms.ContinuousStockQuadrature
 import Trial.Power.Axioms.ContinuousStockInfiniteHorizon
 import Trial.Power.Axioms.Counters
+import Trial.Power.Axioms.CrossThetaFixedStock
 import Trial.Power.Axioms.CrossTupleCumulativeUse
 import Trial.Power.Axioms.Findings
 import Trial.Power.Axioms.FirstIP34E
@@ -545,6 +546,7 @@ import Trial.Power.Axioms.WaitWeightRatioAudit
 import Trial.Power.Axioms.WaitWeightRatioLimits
 import Trial.Power.Axioms.WaitWeightResidualIdentities
 import Trial.Power.Axioms.WaitWeightSecondOrder
+import Trial.Power.Axioms.WaitWeightSixthMoment
 import Trial.Power.Axioms.WaitWeightSumConvolution
 import Trial.Power.Axioms.WaitWeightThirdMoment
 import Trial.Power.Axioms.WorkedGeneralNoBanFiftyFiveSixtyFourths
@@ -633,6 +635,7 @@ import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParRayAllOrderRates
 import Trial.Power.OwnReference.ParRayAllOrderRayBounds
+import Trial.Power.OwnReference.ParRayDriftedCurvedPaths
 import Trial.Power.OwnReference.ParRayFourthOrderRates
 import Trial.Power.OwnReference.ParRayLimits
 import Trial.Power.OwnReference.ParRayQuantitativeRates

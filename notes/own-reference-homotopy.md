@@ -3657,6 +3657,18 @@ fresh rational ratios `3/5` and `5/3` are recorded
 `middleCubicNormalizedGapDeriv_five_thirds`,
 `middleCubicNormalizedGapSecondDeriv_five_thirds`).
 
+`ParRayDriftedCurvedPaths.lean` (namespace `SafeAgents.Constrained.ParRayDriftedCurvedPaths`):
+third-order normalized remainder limits for the sigmoid and its defect. The exponent rewriting
+`(exp (-x))^(n+1) = exp (-((n+1) x))` (`exp_neg_pow_eq`) gives the exact normalized `n`-th
+alternating remainder quotient of the defect, `(-1)^n / (1 + exp (-x))`
+(`one_sub_sigmoid_alt_remainder_quotient_eq`) and of the sigmoid (`sigmoid_alt_remainder_quotient_eq`),
+uniform bounds on the quotients and their deviations
+(`abs_one_sub_sigmoid_alt_remainder_quotient_sub_le`,
+`abs_sigmoid_alt_remainder_quotient_sub_le`), and third-order normalized remainder limits of the
+defect at `+∞` and of the sigmoid at `-∞`
+(`tendsto_one_sub_sigmoid_alt_remainder_third_order_atTop`,
+`tendsto_sigmoid_alt_remainder_third_order_atBot`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
