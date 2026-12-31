@@ -590,6 +590,7 @@ import Trial.Power.OwnReference.MiddleCubicCriticalGapBounds
 import Trial.Power.OwnReference.MiddleCubicCriticalPointSharpLocation
 import Trial.Power.OwnReference.MiddleCubicFourthOrderStatics
 import Trial.Power.OwnReference.MiddleCubicGapRatioDerivatives
+import Trial.Power.OwnReference.MiddleCubicGapRatioHigherDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioMonotonicity
 import Trial.Power.OwnReference.MiddleCubicGapRatioRefinements
 import Trial.Power.OwnReference.MiddleCubicLinearCoefficientStatics
@@ -615,6 +616,7 @@ import Trial.Power.OwnReference.ParContinuity
 import Trial.Power.OwnReference.ParCrossBranchFalseLaws
 import Trial.Power.OwnReference.ParCrossBranchSymmetry
 import Trial.Power.OwnReference.ParCrossLawPositiveStrength
+import Trial.Power.OwnReference.ParDriftedCurvedRefinements
 import Trial.Power.OwnReference.ParFiniteComponentBase
 import Trial.Power.OwnReference.ParFiniteComponentExample
 import Trial.Power.OwnReference.ParGeneralOwnCompactness
@@ -853,6 +855,7 @@ import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
 import Trial.Power.OwnReference.UniformBoxQuarticThetaNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates
+import Trial.Power.OwnReference.UniformBoxThreeQuartersSixtyFourthCubicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxTwoThirdsFortyEighthNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxTwoThirdsSixtyFourthCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates

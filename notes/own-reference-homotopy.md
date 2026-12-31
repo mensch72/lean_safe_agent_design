@@ -3729,6 +3729,102 @@ member have a unique fixed point and five steps give millionth certificates
 `dist_stockOwnIterFrom_succ_twoThirdsFortyEighthNonUnitBox_lt_millionth_of_five_le`, plus the
 envelope-width statement in the file).
 
+`MiddleCubicGapRatioHigherDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioHigherDerivatives`): third-order derivative
+statics of the normalized middle-cubic critical gap. The explicit third derivative
+`middleCubicNormalizedGapThirdDeriv` has
+`hasDerivAt_middleCubicNormalizedGapSecondDeriv`, `deriv_middleCubicNormalizedGapSecondDeriv`,
+`hasDerivAt_deriv_deriv_middleCubicNormalizedGapOfRatio` and
+`deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`. The second derivative is positive for
+`0 < r ≤ 49/25` and negative for `r ≥ 197/100`, the third derivative is negative for `r ≤ 29/10`
+and positive for `r ≥ 3`
+(`middleCubicNormalizedGapSecondDeriv_pos_of_le_49_25`,
+`middleCubicNormalizedGapSecondDeriv_neg_of_ge_197_100`,
+`middleCubicNormalizedGapThirdDeriv_neg_of_le_29_10`,
+`middleCubicNormalizedGapThirdDeriv_pos_of_ge_three`), so the normalized gap is convex on
+`[0, 49/25]` and concave on `[197/100, ∞)`, its derivative is strictly monotone there, and its
+second derivative is strictly antitone on `[0, 29/10]` and strictly monotone on `[3, ∞)`
+(`middleCubicNormalizedGapOfRatio_convexOn_Icc_zero_49_25`,
+`middleCubicNormalizedGapOfRatio_concaveOn_Ici_197_100`,
+`middleCubicNormalizedGapDeriv_strictMonoOn_Icc_zero_49_25`,
+`middleCubicNormalizedGapDeriv_strictAntiOn_Ici_197_100`,
+`middleCubicNormalizedGapSecondDeriv_strictAntiOn_Icc_zero_29_10`,
+`middleCubicNormalizedGapSecondDeriv_strictMonoOn_Ici_three`); exact third-derivative values are
+recorded at `3/5`, `5/3`, `7/8`, `8/7` and `1`
+(`middleCubicNormalizedGapThirdDeriv_three_fifths`,
+`middleCubicNormalizedGapThirdDeriv_five_thirds`,
+`middleCubicNormalizedGapThirdDeriv_seven_eighths`,
+`middleCubicNormalizedGapThirdDeriv_eight_sevenths`,
+`middleCubicNormalizedGapThirdDeriv_one`).
+
+`ParDriftedCurvedRefinements.lean` (namespace `SafeAgents.Constrained.ParRayDriftedCurvedRefinements`):
+drifted and curved strength paths for two-action `Par` laws. The direction coefficients
+`parAssistDir`, `parPowerDir`, drift offset `parDriftOffset`, curvature coefficient
+`parCurveCoefficient` and `parDriftedResidual` decompose the strength gap, affine ray gap and slope
+difference (`parRaySlope_sub_eq`, `parStrengthGap_eq_dirs`, `parRayAffineGap_eq_dirs`,
+`parStrengthGap_drift_eq`, `parStrengthGap_drift_eq_affine`, `parStrengthGap_curve_eq`,
+`parStrengthGap_curve_eq_affine`), the drifted and curved laws are sigmoids of the affine and
+`t*S + R + C/t` gaps (`parSlopeGap`, `parRayAffineGap_add_parDriftOffset_eq`,
+`law_withStrengths_drift_eq_sigmoid`, `law_withStrengths_drift_eq_sigmoid_affine`,
+`law_withStrengths_curve_eq_sigmoid`, `law_withStrengths_curve_eq_sigmoid_affine`), and the
+normalized remainder quotients satisfy uniform deviation bounds and a quarter-Lipschitz bound
+(`abs_path_one_sub_law_alt_remainder_quotient_sub_le`,
+`abs_path_law_alt_remainder_quotient_sub_le`, `abs_defect_quotient_value_sub_le_quarter`,
+`abs_law_quotient_value_sub_le_quarter`,
+`abs_path_one_sub_law_alt_remainder_quotient_sub_le_quarter`,
+`abs_path_law_alt_remainder_quotient_sub_le_quarter`). With a drift amplitude `parDriftAmplitude`
+the unshifted normalized remainders and their second-order refinements converge
+(`drift_one_sub_law_alt_remainder_div_unshifted_eq`,
+`tendsto_drift_one_sub_law_alt_remainder_unshifted_atTop`,
+`drift_one_sub_law_alt_remainder_second_order_div_eq`,
+`tendsto_drift_one_sub_law_alt_remainder_unshifted_second_order`).
+
+`UniformBoxThreeQuartersSixtyFourthCubicThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxThreeQuartersSixtyFourthCubicThetaCertificates`):
+certificates on the cubic-theta box `B = 1`, `ρ = 1/64`, `Θ = 3` and its boundary tuple
+`(3/4, 2, 1/64, 6)`. The start count, hold tail and losses and the linear-in-strength contraction
+constant `6012223 β / (545322020 log 2)` are explicit
+(`stockStartCount_threeQuartersSixtyFourthTuple`,
+`stockHoldTailLoss_threeQuartersSixtyFourthTuple`,
+`stockHoldLoss_threeQuartersSixtyFourthTuple`,
+`stockUseLoss_threeQuartersSixtyFourthTuple`,
+`stockOwnContractionConstant_threeQuartersSixtyFourthTuple`), the tuple lies in the box whose
+uniform factor is exactly `1/(32 log 2)` and below `1/22`
+(`threeQuartersSixtyFourthTuple_mem_uniformBox`,
+`uniformBoxContractionFactor_threeQuartersSixtyFourthCubicThetaBox`,
+`uniformBoxContractionFactor_threeQuartersSixtyFourthBox_lt_twentysecond`,
+`uniformBoxContractionFactor_threeQuartersSixtyFourthBox_window`); at the simultaneous endpoints the
+pointwise constant lies in explicit windows at strengths one and one half, the contraction at
+strength `64 log 2` fails, every box member has pointwise constant below `1/22` and no uniform bound
+at most `1/64` holds (`stockOwnContractionConstant_threeQuartersSixtyFourthTuple_unit_window`,
+`stockOwnContractionConstant_threeQuartersSixtyFourthTuple_half_window`,
+`threeQuartersSixtyFourthTuple_contraction_gt_one_at_sixtyfour`,
+`threeQuartersSixtyFourthTuple_not_contraction_at_sixtyfour`,
+`threeQuartersSixtyFourthBox_stockOwnContractionConstant_lt_twentysecond`,
+`not_threeQuartersSixtyFourthBox_uniform_bound_sixtyfourth`). Strict contraction at the tuple is
+equivalent to a linear strength threshold, the simultaneous-endpoint ratio lies in an explicit
+window, the pointwise constant stays below the uniform factor, the tuple has a unique fixed point,
+five steps give millionth certificates on the box and every orbit at the tuple has the explicit
+majorant `(1/62)^n`
+(`threeQuartersSixtyFourthTuple_contraction_lt_one_iff`,
+`stockOwnContractionConstant_threeQuartersSixtyFourthTuple_ratio`,
+`threeQuartersSixtyFourthTuple_ratio_window`,
+`stockOwnContractionConstant_threeQuartersSixtyFourthTuple_ratio_bounds`,
+`uniformBoxContractionFactor_sub_threeQuartersSixtyFourthTuple`,
+`stockOwnContractionConstant_threeQuartersSixtyFourthTuple_lt_uniformBox`,
+`threeQuartersSixtyFourthTuple_existsUnique_fixedPoint`,
+`dist_stockOwnIterFrom_threeQuartersSixtyFourthBox_lt_millionth_of_five_le`,
+`dist_stockOwnIterFrom_succ_threeQuartersSixtyFourthBox_lt_millionth_of_five_le`,
+`stockOwnIterOne_sub_half_threeQuartersSixtyFourthBox_lt_millionth_of_five_le`,
+`dist_stockOwnIterFrom_threeQuartersSixtyFourthTuple_unit_le_sixtytwoth_pow`,
+`dist_stockOwnIterFrom_threeQuartersSixtyFourthTuple_lt_millionth_of_four_le`). General monotonicity
+laws for the box and factor are recorded: monotonicity in `Θ` and in `B`, homogenity of the factor
+in `B`, the cubic-`Θ` factor is twice the quadratic one, and the two-thirds box is a subset of the
+cubic-`Θ` box (`uniformContractionBox_mono_theta`, `uniformContractionBox_mono_strength`,
+`uniformBoxContractionFactor_mul_strength`,
+`uniformBoxContractionFactor_threeQuartersSixtyFourthCubicThetaBox_eq_twice_quadratic`,
+`twoThirdsSixtyFourthBox_subset_threeQuartersSixtyFourthCubicThetaBox`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
