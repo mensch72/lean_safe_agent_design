@@ -2750,6 +2750,32 @@ lower map to the greatest fixed point of the upper map is a common trapping regi
 `stockOwnIterFrom_le_of_next_le_of_start_le` and the cross-tuple monotone comparison
 `stockOwnIterHalf_le_stockOwnIterOne_across`.
 
+`ParPenalisedLawSumComparison.lean` (namespace `SafeAgents.Constrained.ParOwnBranch`): the sixteen
+remaining sum-versus-one comparisons on the explicit `Par` branches. Instantiating the merged
+criteria `own_law_true_add_compare_one` and `own_law_false_add_compare_one` with the explicit
+own-law formulas gives every remaining unordered pair of distinct branches, for both `true` and
+`false` probabilities: high/middle, high/penalised-high, low/middle, low/penalised-high,
+low/penalised-low, penalised-high/middle, middle/penalised-low and
+penalised-high/penalised-low (e.g. `high_own_law_true_add_mid_own_law_true_compare_one`,
+`low_own_law_false_add_penaltyHigh_own_law_false_compare_one`,
+`penaltyHigh_own_law_true_add_penaltyLow_own_law_true_compare_one`).
+
+`StockOwnCrossTupleEnvelope.lean` (namespace `…CrossTupleEnvelopeIntervals`): finite-time
+cross-tuple endpoint envelopes for two pointwise ordered stock own-reference maps. The lower
+tuple's iteration from `1/2` and the upper tuple's iteration from `1` are ordered
+(`stockOwnIterHalf_le_stockOwnIterHalf_across`, `stockOwnIterOne_le_stockOwnIterOne_across`) and
+form a common positively invariant envelope for both maps and all finite times
+(`stockOwnNext_mapsTo_crossEndpointEnvelope`,
+`stockOwnIterFrom_mem_crossEndpointEnvelope_across`,
+`stockOwnIterFrom_mem_crossEndpointEnvelope_of_mem_across`,
+`stockOwnIterFrom_mem_crossEndpointEnvelope_of_le_across`), nested in time
+(`crossEndpointEnvelope_subset_of_le_across`), containing every fixed point of either tuple
+(`fixedPoint_mem_crossEndpointEnvelope_left`, `fixedPoint_mem_crossEndpointEnvelope_right`); the
+envelope width bounds the distance of any two physical orbits with independent initial points
+(`dist_stockOwnIterFrom_le_crossEndpointEnvelope_width_across`) and converges to the gap from the
+lower tuple's least fixed point to the upper tuple's greatest fixed point
+(`tendsto_crossEndpointEnvelope_width_across`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

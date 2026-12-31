@@ -570,6 +570,7 @@ import Trial.Power.OwnReference.ParMonotonicity
 import Trial.Power.OwnReference.ParNegativeLimits
 import Trial.Power.OwnReference.ParOwnBranch
 import Trial.Power.OwnReference.ParOwnLawSumComparison
+import Trial.Power.OwnReference.ParPenalisedLawSumComparison
 import Trial.Power.OwnReference.ParPenaltyBranchFineStructure
 import Trial.Power.OwnReference.ParPenaltyBranchStrengthStatics
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
@@ -614,6 +615,7 @@ import Trial.Power.OwnReference.StockOwnContinuity
 import Trial.Power.OwnReference.StockOwnContraction
 import Trial.Power.OwnReference.StockOwnCrossing
 import Trial.Power.OwnReference.StockOwnCrossTupleDynamics
+import Trial.Power.OwnReference.StockOwnCrossTupleEnvelope
 import Trial.Power.OwnReference.StockOwnDisplacementInterlacing
 import Trial.Power.OwnReference.StockOwnDynamics
 import Trial.Power.OwnReference.StockOwnEndpointSelectionLimits
