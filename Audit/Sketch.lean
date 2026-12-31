@@ -426,6 +426,7 @@ import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesContinuousMarginal
 import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
+import Trial.Power.Axioms.TwoRatesGammaRange
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
 import Trial.Power.Axioms.TwoRatesGeneralHorizonRecursion
@@ -443,6 +444,7 @@ import Trial.Power.Axioms.TwoRatesOptimalBan
 import Trial.Power.Axioms.TwoRatesOptimalDiscountEndpoints
 import Trial.Power.Axioms.TwoRatesOptimalHorizon
 import Trial.Power.Axioms.TwoRatesOptimalHorizonStatics
+import Trial.Power.Axioms.TwoRatesOptimalHorizonTruncation
 import Trial.Power.Axioms.TwoRatesOptimalPolicy
 import Trial.Power.Axioms.TwoRatesOptimalPolicyMixing
 import Trial.Power.Axioms.TwoRatesOptimalStatics
@@ -528,6 +530,7 @@ import Trial.Power.OwnReference.StockOwnCrossing
 import Trial.Power.OwnReference.StockOwnDisplacementInterlacing
 import Trial.Power.OwnReference.StockOwnDynamics
 import Trial.Power.OwnReference.StockOwnEndpointSelectionLimits
+import Trial.Power.OwnReference.StockOwnEnvelopeIntervals
 import Trial.Power.OwnReference.StockOwnEtaGeneralProjection
 import Trial.Power.OwnReference.StockOwnEtaGlobalProjection
 import Trial.Power.OwnReference.StockOwnEtaInfinity
