@@ -2405,6 +2405,30 @@ the all-order generating identities `waitWeight_binomial_octic_index_generating`
 `waitWeight_binomial_cross_octic_index_sum` (a parallel file with the same nine declarations in a
 different namespace was left out).
 
+
+`WaitWeightEighteenthMomentAndNinthBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightEighteenthMomentAndNinthBinomialIndexMoments`): the exact
+eighteenth wait-weight moment with its Eulerian and correction polynomials and recursion
+`waitWeightEighteenthQ_rec`, the division-free identity `waitWeight_eighteenthMoment` for arbitrary
+real rates and every horizon and its diagonal Faulhaber form `waitWeight_eighteenthMoment_diag`.
+The ninth-index-weighted binomial development uses the shifted falling-factorial sums
+`binomial_ninth_pow_sum` and `binomial_ninth_mul_pow_sum`, giving the all-order generating
+identities `waitWeight_binomial_ninth_index_generating`,
+`waitWeight_binomial_ninth_index_sum`,
+`waitWeight_binomial_cross_ninth_index_generating` and
+`waitWeight_binomial_cross_ninth_index_sum`.
+
+`CrossThetaEightNinthsEighteenthGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaEightNinthsEighteenthGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 8/9`, `g = 1/18`, keeping
+`theta > 0` arbitrary. The first-interior base is `1/2` and the geometric base `1/18`; with
+`S = sqrt 2`, `Q = sqrt S` and `T = sqrt 3`, at `theta = 1` the values are `k = S/6`, `c0 = S/2`,
+`D = (55 + 3 S)/54`, and at `theta = 3` they are `k = Q^3 T/6`, `c0 = Q^3/2`,
+`D = (54 + 3 Q^3 + Q^2 T)/54` (`nb89s_k_one`, `nb89s_k_three`, `nb89s_c0_one`, `nb89s_c0_three`,
+`nb89s_D_one`, `nb89s_D_three`). The strict no-ban regime, closed forms for every theta, strict
+prefix decrease and suffix increase at every positive stock, and the exact cross-theta-stock
+if-and-only-if thresholds are proved under the `nb89s_` prefix (96 theorems).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
