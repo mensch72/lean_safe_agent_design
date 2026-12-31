@@ -410,6 +410,7 @@ import Trial.Power.Axioms.PlanCumulativeDiscountStatics
 import Trial.Power.Axioms.PlanCumulativeStockStatics
 import Trial.Power.Axioms.PlanCumulativeUse
 import Trial.Power.Axioms.PlanHorizonComparison
+import Trial.Power.Axioms.PlanHorizonGrowth
 import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.PlanSupportAndUseDynamics
 import Trial.Power.Axioms.PlanSupportDiscountStatics
@@ -509,6 +510,7 @@ import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Axioms.TwoRatesWorkedProbabilities
 import Trial.Power.Axioms.TwoRoundMinimizerStatics
 import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
+import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
 import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WorkedSharpTruncation

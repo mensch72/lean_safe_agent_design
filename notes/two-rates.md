@@ -1567,6 +1567,25 @@ every parameter in the no-ban region
 absolute-distance form (`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_noBan_box_geometric`,
 `dist_roundOptimalLoss_le_uniform_noBan_box_geometric`).
 
+`PlanHorizonGrowth.lean` (namespace `SafeAgents.TwoRates`): exact one-step horizon growth of the
+canonical plan. Before the first negative crossing the canonical ban increases by exactly one per
+step and afterwards stays fixed (`roundOptimalBan_succ_eq_add_one_of_le`,
+`roundOptimalBan_succ_eq_of_crossing_lt`, `roundOptimalBan_succ_eq_add_one_iff`), so on
+pre-crossing horizons it grows additively (`roundOptimalBan_eq_add_sub_of_le_of_le_succ`). The
+active support follows the matching exact recurrence: the singleton terminal date before the
+crossing (`roundUse_roundOptimalPlan_support_succ_eq_singleton_of_le`), insertion of the new
+terminal date afterwards (`roundUse_roundOptimalPlan_support_succ_eq_insert_of_crossing_lt`,
+`roundUse_roundOptimalPlan_support_succ_eq`), with cardinality unchanged through the crossing step
+and increasing by one at every later step (`roundUse_roundOptimalPlan_support_card_succ_eq`).
+
+`TwoRoundMinimumValueAStatics.lean` (namespace `SafeAgents.TwoRates`): the two-round minimum value
+and its count-discount statics. The fixed-state value is bounded by the loss of every feasible plan
+with the same initial state (`roundFixedStateValue_le_roundLoss_of_plan`); minimising the fixed-state
+value over the initial count at two rounds gives exactly the canonical optimal loss
+(`twoRoundMinimumValue_eq_roundOptimalLoss`), and the explicit two-round minimum value strictly
+decreases in the count discount `a`, including across a change of minimiser regime
+(`twoRoundMinimumValue_lt_of_a_lt`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
