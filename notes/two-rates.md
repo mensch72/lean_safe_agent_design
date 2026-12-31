@@ -748,6 +748,26 @@ counterexamples `assetCounter_exact_scaling_ne`, `assetCounter_truncated_scaling
 `assetCounter_full_scaling_ne`, `waitMomentReleaseValue_not_linear` show it holds only in the
 sums.
 
+Unbounded-horizon optimal value and plan (`TwoRatesOptimalHorizon.lean`): the canonical ban
+length stabilises at the first negative crossing `s0` once `K > s0`
+(`roundOptimalBan_eq_firstBanCrossing_of_lt`, `roundOptimalBan_add_firstBanCrossing`, exactly on
+horizons `N + s0 + 1`), the fixed-`s0` ban candidate is least-loss with loss equal to the finite
+optimal value (`roundBanCandV_add_firstBanCrossing_leastLoss`,
+`roundLoss_optimalBan_add_firstBanCrossing`), the optimal loss and its long-term power converge
+as `N → ∞` (`tendsto_roundLoss_optimalBan_add_firstBanCrossing`,
+`tendsto_roundL_optimalBan_add_firstBanCrossing`), the candidate converges pointwise
+(`tendsto_roundBanCandV_add_ban_date`,
+`tendsto_roundBanCandV_optimalBan_add_firstBanCrossing_date`) and every least-loss plan
+converges pointwise to the explicit infinite plan
+(`tendsto_leastLoss_roundPlan_add_firstBanCrossing_date`). Plan-level statics
+(`TwoRatesPlanStatics.lean`): the first negative crossing and the canonical ban length are
+monotone in the discount and in the horizon (`roundFirstBanCrossing_mono_of_discount_le`,
+`roundOptimalBan_mono_of_discount_le`, `roundOptimalBan_mono_of_horizon_le`), the least-loss
+plan uses zero stock before the optimal ban, positive use at the first active date, and
+`roundUse_pos_iff_optimalBan_le_of_leastLoss` identifies the active dates with the dates at or
+after the optimal ban (`roundUse_optimalBan_eq_zero_of_lt`,
+`roundUse_eq_optimalBan_of_leastLoss`, `roundUse_roundBanCandV_pos_of_terminal`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

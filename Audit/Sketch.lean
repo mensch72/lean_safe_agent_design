@@ -428,7 +428,9 @@ import Trial.Power.Axioms.TwoRatesHorizonTail
 import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesOptimalBan
+import Trial.Power.Axioms.TwoRatesOptimalHorizon
 import Trial.Power.Axioms.TwoRatesOptimalStatics
+import Trial.Power.Axioms.TwoRatesPlanStatics
 import Trial.Power.Axioms.TwoRatesPlayAccount
 import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Power.Axioms.TwoRatesRoundClosedForms
@@ -441,6 +443,7 @@ import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AntitoneParameterProjection
 import Trial.Power.OwnReference.AnyAggregationBranch
+import Trial.Power.OwnReference.AnyAggregationFibres
 import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.CompactExhaustion
 import Trial.Power.OwnReference.FunctionalRules
@@ -457,6 +460,7 @@ import Trial.Power.OwnReference.ParGeneralOwnSelection
 import Trial.Power.OwnReference.ParHomotopy
 import Trial.Power.OwnReference.ParJumpLimits
 import Trial.Power.OwnReference.ParLimits
+import Trial.Power.OwnReference.ParMiddleOwnBranch
 import Trial.Power.OwnReference.ParMonotonicity
 import Trial.Power.OwnReference.ParNegativeLimits
 import Trial.Power.OwnReference.ParOwnBranch
@@ -506,6 +510,7 @@ import Trial.Power.OwnReference.StockOwnFoldResidual
 import Trial.Power.OwnReference.StockOwnFoldSensitivity
 import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
+import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak

@@ -1586,6 +1586,38 @@ monotone on the left and strictly antitone on the right, and the peak value is s
 extremal (`stockOwnFoldStrengthThreshold_lossPeak_lt_of_ne`,
 `stockOwnFoldLowerStrengthThreshold_lt_lossPeak_of_ne`).
 
+`StockOwnFoldThresholdJointBoundaries.lean` (namespace
+`…OwnFixedPoint.FoldThresholdJointBoundaries`): joint boundary limits of the explicit thresholds
+on the slice `γh = 1`. Along the positive paths `γr = k * stockLossC ζ η` as `ζ → 0⁺` both
+`γr` and `ζ` tend to zero but the normalised losses have limits that depend on `k`, so the lower
+threshold has path-dependent limits at the corner and no common joint limit
+(`stockOwnFoldLowerStrengthThreshold_path_limits_differ`,
+`stockOwnFoldLowerStrengthThreshold_no_common_joint_limit`), with explicit path limits at `k = 3`
+and `k = 8` and differing iterated limits
+(`stockOwnFoldLowerStrengthThreshold_iterated_limits_differ`).
+
+`AnyAggregationFibres.lean` (namespace `…Constrained.SwitchOwn.Aggregations`): fibre
+classification for the "one is enough" own-reference equation. Equal endpoint capabilities give
+the unique fixed point `1/2` at every strength (`anyFixedPoint_iff_half_of_eq`,
+`existsUnique_anyFixedPoint_of_eq`, `anyFixedPoint_zero_iff`), the mixed orientations confine
+every nonnegative-strength fixed point to the upper or lower half
+(`half_le_of_anyFixedPoint_of_false_true`, `anyFixedPoint_le_half_of_true_false`), and the
+bounded graph fibres coincide with the unrestricted ones in those regimes
+(`mem_anyGraph_iff_of_false_true`, `mem_anyLowerGraph_iff_of_true_false`,
+`anyGraph_eq_horizontal_of_eq`, `transferAnyFixedPoint_iff`).
+
+`ParMiddleOwnBranch.lean` (namespace `…Constrained.ParOwnBranch`): further explicit
+own-reference branches for the constrained family with active shortfall penalties.
+`penaltyHighPoint` (high-weight region, continuations `2` and `0`, own reference
+`1 + sigmoid (β_A + 1) / 2`), `penaltyLowPoint` (low-weight region, continuations `-1` and
+`-2`, own reference `-1 + sigmoid (β_P + 1) / 2`) and the family `midPoint`/`midFamily` inside
+the weight band with own reference `sigmoid (2 t) / 2` along `β_A = 2 t - 1`, `β_P = t`; each
+comes with `_ok`, uniqueness, least/greatest characterisations, strict monotonicity of the
+reference and connected graph/projection results (`penaltyHigh_ownLeast_iff`,
+`penaltyLow_ownLeast_iff`, `mid_existsUnique`, `fst_penaltyHighGraph`,
+`fst_penaltyLowGraph`), and `own_iff_pair_affine` reduces the two-action equation to a scalar
+logistic equation.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
