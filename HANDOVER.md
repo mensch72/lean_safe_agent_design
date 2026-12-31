@@ -91,8 +91,9 @@ relationship between the two gammas narrowly?"
 - The continuum robot rule whose action value counts the present stay (`widePiMove`):
   `Trial/Power/WideMoveStruct.lean` defines the predicates (`FollowsMove`, `PickedMove`,
   `FollowsOnMove`, `PickedOnMove`), writes them as `StepRule`s and proves the zero-duration
-  reduction to `Follows`/`FollowsOn`; existence for general durations is open
-  (`notes/weighted-metric.md`, Section 7.5).
+  reduction to `Follows`/`FollowsOn`; `Trial/Power/WideMoveCongr.lean` proves the lower-rank
+  congruence (`wideV_congr_now`, `wideVL_congr_now`, `wideQMove_congr_now`). Existence for general
+  durations is open (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

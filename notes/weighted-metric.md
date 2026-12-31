@@ -1418,7 +1418,10 @@ this very choice (`notes/proposed-rule.md`, Section 8). That form is not treated
 `PickedMove`, `FollowsOnMove`, `PickedOnMove`), writes them as `Constrained.StepRule`s
 (`followsMove_iff_stepRule`), and shows that they reduce to `Follows` and `FollowsOn` when all
 durations are zero (`exists_followsMove_of_dur_eq_zero`, `exists_followsOnMove_of_dur_eq_zero`);
-no behaviour is found for general durations yet. The rule that
+no behaviour is found for general durations yet. `Trial/Power/WideMoveCongr.lean` proves that two
+behaviours that agree at a state and at every state of lower rank give the same numbers there
+(`wideV_congr_now`, `wideP_congr_now`, `wideVL_congr_now`) and the same Move value of each action
+(`wideQMove_congr_now`), by induction on the rank. The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 
