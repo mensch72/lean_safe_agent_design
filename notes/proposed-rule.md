@@ -1764,7 +1764,7 @@ misplace at most the chance `d_i` in each step.
 **[open]** How far off single worlds are if the errors hang together a little; tables of all robots
 for long-term power and for the overseer (`Team.carefulBy_le` is general, `Team.harm_tables` is for
 the chance of an outcome); the same on a continuum of states. Robots with different models that keep
-accounts: Section 9.9.
+accounts: Section 9.9. Part on correlated errors is on main below.
 
 **New on main.** With finitely many robots and finite menus, a continuum of states needs no extra
 hypothesis: `Trial/Rules/RoughContinuumTables.lean` gives the arranged common-table bound along a
@@ -1785,6 +1785,24 @@ characterises the deficit through a fixed overseer plan (`unprevented_le_planDef
 `unprevented_plan_characterization`); and `RoughOverseerCounterexample.lean` shows that the reverse
 inequality needed to read `M` directly as a `riskBy` table fails in the matching example
 (`overseer_reverse_bound_fails`).
+
+**New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
+centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
+`D` have mean square at most `n (D + 1) c²` (`Dependency.square_sum`) and excess `a` with chance at
+most `n (D + 1) c² / a²` (`Dependency.rare_sum`), with the pairwise-uncorrelated `n c²` and fully
+correlated `n² c²` endpoints (`square_sum_of_pairwise_uncorrelated`, `square_sum_fully_correlated`).
+`Trial/Rules/RoughHistoryErrors.lean`: increments with conditional mean zero given the whole past
+(arbitrary dependence, `ConditionalErrors`) still satisfy `mean_accumulated`,
+`square_accumulated` (`E[(∑ d)²] ≤ n c²`) and `rare_accumulated` (`≤ n c² / a²`), with equality
+when every conditional second moment is `c²`. `Trial/Rules/RoughLatentApart.lean`: a finite mixture
+of `Apart` models conditioned on a latent value (`LatentApart`) has `LatentApart.square_drawn`
+(`≤ ∑ l, q l · n c(l)²`) and `LatentApart.rare_drawn`, with constants `square_drawn_const`,
+`rare_drawn_const`; unconditional mean-rightness alone is not enough. `Trial/Rules/RoughCommonShock.lean`:
+the `n`-step common shock (`world`, `model`) is right on average at every step with per-step
+discrepancy `1/2`, yet `mean_square` is `n²/4` and at excess `n/2` the chance is `1/2`
+(`rare_at_half`), while the independent bound is `1/n` (`rare_beats_independent`,
+`independent_square_too_small`). Still open: blocks of size `B` and the Efron–Stein
+bounded-difference bound.
 
 ### 9.9 Promises for any number of choices
 

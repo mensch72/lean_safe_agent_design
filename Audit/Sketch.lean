@@ -1717,7 +1717,9 @@ import Trial.Rules.RoughAccount
 import Trial.Rules.RoughApart
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
+import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
+import Trial.Rules.RoughDependency
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenGrows
 import Trial.Rules.RoughFixed
@@ -1730,6 +1732,8 @@ import Trial.Rules.RoughGrowsLevel
 import Trial.Rules.RoughGrowsRule
 import Trial.Rules.RoughGrowsWorld
 import Trial.Rules.RoughHier
+import Trial.Rules.RoughHistoryErrors
+import Trial.Rules.RoughLatentApart
 import Trial.Rules.RoughLimits
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast

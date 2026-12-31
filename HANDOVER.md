@@ -282,6 +282,12 @@ relationship between the two gammas narrowly?"
   (`Team.common_tables_range`); `RoughOverseerSteering.lean`: one-step move bound for the shifted
   overseer deficit; `RoughOverseerDeficit.lean`: plan-wise characterisation of the deficit;
   `RoughOverseerCounterexample.lean`: the reverse inequality fails (`overseer_reverse_bound_fails`).
+  `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
+  `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
+  history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,
+  `rare_accumulated`). `RoughLatentApart.lean`: finite mixture of independent conditional models
+  (`LatentApart.square_drawn`, `rare_drawn`). `RoughCommonShock.lean`: `n`-step common shock with
+  mean square `n²/4` and exceedance chance `1/2` (`mean_square`, `rare_beats_independent`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks
