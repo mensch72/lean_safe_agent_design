@@ -2115,6 +2115,19 @@ threshold is within an explicit constant over `γr²` of
 `log 2 (1 + √c)/(1 − √c) − log 2 (S − c)/(γr √c (1 − √c)²)`
 (`abs_stockOwnFoldStrengthThreshold_gammaR_secondOrder_le`).
 
+`StockOwnFoldThresholdZetaZeroSecondOrder.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+second-order expansions at the small-`ζ` boundary. About ratio zero the two Möbius maps have exact
+expansions `foldLowerMobius L q − L + 2 L √q = 2 L q/(1 + √q)` and
+`foldUpperMobius L q − L − 2 L √q = 2 L q/(1 − √q)` (`foldLowerMobius_zero_secondOrder`,
+`foldUpperMobius_zero_secondOrder`), with remainder bounds `2 L q` and `4 L q` on `q ≤ 1/4`
+(`abs_foldLowerMobius_zero_secondOrder_le`, `abs_foldUpperMobius_zero_secondOrder_le`). At the
+threshold level both fold thresholds are within `2 log 2 · q` and `4 log 2 · q` of their linear
+`√q` expansions (`abs_stockOwnFoldLowerStrengthThreshold_zeta_zero_secondOrder_le`,
+`abs_stockOwnFoldStrengthThreshold_zeta_zero_secondOrder_le`), and with the merged small-`ζ` ratio
+bound the remainder is at most a constant times `(3/2)^(−η/ζ)`
+(`abs_stockOwnFoldLowerStrengthThreshold_zeta_zero_right_secondOrder_le`,
+`abs_stockOwnFoldStrengthThreshold_zeta_zero_right_secondOrder_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

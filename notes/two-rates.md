@@ -1032,6 +1032,23 @@ price there (`marginal_lt_price_before`). The price bounds every nonnegative-dat
 exactly where stock use is positive (`marginal_eq_price_iff_use_pos`,
 `marginal_price_certificate`).
 
+`TwoRatesReleaseWaitStrict.lean` (namespace `SafeAgents.TwoRates.AssetRelease`): strict global
+optimality and uniqueness of the all-wait plan in the finite-horizon asset-release recursion.
+Every feasible action list other than the all-wait list has strictly larger path cost
+(`value_lt_pathCost_of_ne_replicate_wait`), the all-wait list strictly beats every other feasible
+list of the same length (`pathCost_replicate_wait_lt_of_ne`), and hence is the unique minimiser
+(`eq_replicate_wait_of_pathCost_le`), obtained by propagating the one-step strict wait-dominance
+estimate through arbitrary feasible lists.
+
+`ReciprocalGeomSum.lean` (namespace `SafeAgents.TwoRates`): quantitative reciprocal geometric
+say-sum surplus. On the side with ratio at least one the linear summand gives
+`K + r ≤ geomSum r (K + 1)` (`geomSum_ge_nat_add_of_one_le`), strictly for `r > 1` and `K ≥ 2`
+(`geomSum_gt_nat_add_of_one_lt`); hence the larger of `geomSum r (K + 1)` and
+`geomSum r⁻¹ (K + 1)` is at least `K + max r r⁻¹` (`geomSum_max_ge_nat_add_max`), strictly when
+`r ≠ 1` and `K ≥ 2` (`geomSum_max_gt_nat_add_max_of_ne`), which in the two-rate ratios `a/g` and
+`g/a` reads `K + max (a/g) (g/a) ≤ max (geomSum (a/g) (K + 1)) (geomSum (g/a) (K + 1))`
+(`geomSum_ratio_max_ge_nat_add_max`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
