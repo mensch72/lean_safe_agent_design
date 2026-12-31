@@ -531,10 +531,12 @@ import Trial.Power.Axioms.UniformDiscountStockTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WaitWeightCasoratian
 import Trial.Power.Axioms.WaitWeightConvexityAudit
+import Trial.Power.Axioms.WaitWeightCrossRatio
 import Trial.Power.Axioms.WaitWeightDecomposition
 import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightHorizonMonotonicity
 import Trial.Power.Axioms.WaitWeightMinMax
+import Trial.Power.Axioms.WaitWeightMomentsAndProduct
 import Trial.Power.Axioms.WaitWeightNewIdentities
 import Trial.Power.Axioms.WaitWeightRatioAudit
 import Trial.Power.Axioms.WaitWeightRatioLimits
@@ -620,6 +622,8 @@ import Trial.Power.OwnReference.ParPenaltyBranchStrengthStatics
 import Trial.Power.OwnReference.ParPenaltyOwnContinuity
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
+import Trial.Power.OwnReference.ParRayAllOrderRates
+import Trial.Power.OwnReference.ParRayFourthOrderRates
 import Trial.Power.OwnReference.ParRayLimits
 import Trial.Power.OwnReference.ParRayQuantitativeRates
 import Trial.Power.OwnReference.ParRaySecondOrderRates
@@ -725,6 +729,7 @@ import Trial.Power.OwnReference.FoldSensitivityDerivativeBounds
 import Trial.Power.OwnReference.FoldThresholdGapBounds
 import Trial.Power.OwnReference.FoldThresholdLipschitzBox
 import Trial.Power.OwnReference.FoldThresholdQuarter
+import Trial.Power.OwnReference.FoldThresholdThreeFourteenths
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBoxRates
 import Trial.Power.OwnReference.StockOwnGammaR
@@ -820,7 +825,10 @@ import Trial.Power.OwnReference.SwitchOwnTopological
 import Trial.Power.OwnReference.SwitchSteerBranch
 import Trial.Power.OwnReference.SwitchSteerOwn
 import Trial.Power.OwnReference.SwitchSteerOwnLimits
+import Trial.Power.OwnReference.TwoRatesBridge
+import Trial.Power.OwnReference.UniformBoxLogTwoQuarterCertificates
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
+import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
 import Trial.Power.OwnReference.ZeroSetProjection
 import Trial.Power.Bases

@@ -1940,6 +1940,24 @@ normalized optimal price unchanged
 (`roundOptimalPlan_prefix_bracket_mul_initial_pow_succ_eq_of_stable`,
 `roundOptimalLoss_div_stock_mul_initial_coordinate_pow_succ_eq_of_stable`).
 
+`WaitWeightCrossRatio.lean` (namespace `SafeAgents.TwoRates.WaitWeightCrossRatio`): telescoping sum
+and cross-ratio product laws for wait weights. The successive-ratio drops telescope over any finite
+interval (`waitWeight_ratio_drop_sum`), the product of normalised consecutive Casoratians telescopes
+to the four-weight cross-ratio `w(K) w(K+n+1) / (w(K+1) w(K+n))` (`waitWeight_casoratian_ratio_prod`),
+and the product of the explicit one-minus-Casoratian defects equals the same cross-ratio
+(`waitWeight_casoratian_defect_prod`). Every nontrivial telescoped cross-ratio is strictly below one
+for positive rates (`waitWeight_crossRatio_lt_one`).
+
+`WaitWeightMomentsAndProduct.lean` (namespace `SafeAgents.TwoRates.WaitWeightMomentsAndProduct`):
+product convolutions and moments of wait weights. The shifted product identity and the product
+convolution
+`w(m) w(n) = sum_{k ≤ min m n} (a g)^k w(m + n - 2k)` hold for all real rates
+(`waitWeight_mul_shift`, `waitWeight_sq_eq_sum`, `waitWeight_mul_eq_sum`), giving
+supermultiplicativity of wait weights for nonnegative rates and strict supermultiplicativity for
+positive rates (`waitWeight_le_mul_shift`, `waitWeight_lt_mul_shift`). The exact second-moment
+identity and its diagonal closed form are `waitWeight_secondMoment` and
+`waitWeight_secondMoment_diag`.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

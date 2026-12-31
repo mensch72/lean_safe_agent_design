@@ -3304,6 +3304,117 @@ functions of `n` (`monicCubicEval_nearUpperFamily_factor`,
 `4 (n - 1)/(3 (3 n^2 + 2 n - 1))`, positive and below `1/n`, so the gap is strictly below the sharp
 upper constant `2/3` (`monicCubicCriticalPointGap_nearUpperFamily_defect`).
 
+`ParRayAllOrderRates.lean` (namespace `SafeAgents.Constrained.ParRayAllOrderRates`): all-order
+alternating expansions of the sigmoid and its defect. With the `n`-term alternating geometric
+partial sums (`sigmoidDefectAltSum`, `sigmoidAltSum`), the sigmoid is its partial sum plus the
+explicit remainder (`sigmoid_eq_alt_sum_add_remainder`), the defect lies between two consecutive
+alternating sums (`one_sub_sigmoid_alt_bounds`) and so does the sigmoid (`sigmoid_alt_bounds`). The
+fourth-order expansion of the defect and of the sigmoid with signed fifth-order remainder and the
+fourth-order two-sided bounds are `one_sub_sigmoid_eq_fourth_sum_add_remainder`,
+`one_sub_sigmoid_fourth_order_bounds`, `sigmoid_eq_fourth_sum_add_remainder`,
+`sigmoid_fourth_order_bounds`, and the normalized `n`-th alternating remainder tends to zero at
+`+∞`, respectively at `-∞` (`tendsto_one_sub_sigmoid_alt_remainder_div_exp_atTop`,
+`tendsto_sigmoid_alt_remainder_div_exp_atBot`).
+
+`ParRayFourthOrderRates.lean` (namespace `SafeAgents.Constrained.ParRayFourthOrderRates`):
+fourth-order exponential bounds for the `Par` ray defect. The exact fourth-order expansion with
+positive fifth-order remainder (`one_sub_sigmoid_fourth_order_expansion`), the two-sided fourth-order
+bounds (`one_sub_sigmoid_fourth_order_bounds`), the mirror expansion for the sigmoid
+(`sigmoid_fourth_order_expansion`), the normalized fourth-order coefficient tending to `-1`
+(`tendsto_one_sub_sigmoid_fourth_order_coefficient`) and the normalized quintic remainder tending to
+some limit (`tendsto_one_sub_sigmoid_fourth_order_remainder`). On any two-action `Par` strength ray
+the fourth-order exponential bounds hold, the normalized fourth-order defect coefficient converges
+to `-1` when the slope gap is strictly positive, and the high-point diagonal has the same limit
+(`one_sub_law_withStrengths_ray_two_fourth_order_exp_bounds`,
+`tendsto_one_sub_law_withStrengths_ray_two_fourth_order_coefficient`,
+`tendsto_one_sub_high_law_diagonal_fourth_order_coefficient`). (The namespace is distinct from
+`ParRayAllOrderRates`, whose fourth-order bounds concern the scalar sigmoid; the ray-level lift lives
+here.)
+
+`UniformBoxLogTwoQuarterCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxLogTwoQuarterCertificates`): a rational trajectory and
+a sharpness witness at strength `log 2`. At `(γh, ζ, γr, η) = (1/4, 2, 1/32, 2)` the start count is
+`17/16`, the hold loss `33809/34816`, the tails are explicit
+(`stockStartCount_logTwoQuarterTuple`, `stockHoldTailLoss_logTwoQuarterTuple`,
+`stockUseTailLoss_logTwoQuarterTuple`, `stockHoldLoss_logTwoQuarterTuple`,
+`stockUseLoss_logTwoQuarterTuple`), the own loss is affine
+(`stockOwnLoss_logTwoQuarterTuple`), every point of the unit interval is strictly in the middle regime
+(`stockOwnRef_logTwoQuarterTuple_middle`), and at strength `log 2` the own-reference update is the
+explicit rational map with rational first three iterates from zero, strictly increasing
+(`stockOwnNext_logTwoQuarterTuple`, `stockOwnIterFrom_logTwoQuarterTuple_zero_one`,
+`stockOwnIterFrom_logTwoQuarterTuple_zero_two`,
+`stockOwnIterFrom_logTwoQuarterTuple_zero_three`,
+`stockOwnIterFrom_logTwoQuarterTuple_zero_strict`). The tuple lies in the box `B = 1`, `ρ = 1/32`,
+`Θ = 1` (`logTwoQuarterTuple_mem_uniformBox`) with rational pointwise constant `81/135236`
+(`stockOwnContractionConstant_logTwoQuarterTuple`) and box factor `1/(64 log 2)`
+(`uniformBoxContractionFactor_logTwoQuarterBox`); the sharpness witness shows the box factor is more
+than thirty-two times the pointwise constant
+(`thirtyTwo_mul_logTwoQuarterContraction_lt_uniformBox`).
+
+`UniformBoxThetaThreeBoundaryCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxThetaThreeBoundaryCertificates`): certificates on the
+cubic-theta box `B = 1`, `ρ = 1/32`, `Θ = 3` and its boundary tuple `(1, 1, 1/32, 3)`. The start
+count, hold and use losses, linear-in-strength contraction constant, box membership and box factor
+are explicit (`stockStartCount_thetaThreeBoundaryTuple`,
+`stockHoldLoss_thetaThreeBoundaryTuple`, `stockUseLoss_thetaThreeBoundaryTuple`,
+`stockOwnContractionConstant_thetaThreeBoundaryTuple`,
+`thetaThreeBoundaryTuple_mem_uniformBox`, `uniformBoxContractionFactor_thetaThreeBox`,
+`uniformBoxContractionFactor_thetaThreeBox_window`); the unit-strength pointwise constant lies in an
+explicit window (`stockOwnContractionConstant_thetaThreeBoundaryTuple_unit_window`), every member of
+the box has pointwise constant below `1/11` but no uniform bound at most `1/13` holds
+(`thetaThreeBox_stockOwnContractionConstant_lt_eleventh`,
+`not_thetaThreeBox_uniform_bound_thirteenth`), the box factor is strictly above the boundary
+tuple's pointwise constant (`stockOwnContractionConstant_thetaThreeBoundaryTuple_lt_uniformBox`),
+strict contraction at the tuple holds exactly below a linear strength threshold, six steps give
+millionth certificates (fixed-point, residual, envelope width) on the whole box and at the boundary
+tuple, and on any box the uniform factor is not attained at positive strength
+(`thetaThreeBoundaryTuple_contraction_lt_one_iff`,
+`dist_stockOwnIterFrom_thetaThreeBox_lt_millionth_of_six_le`,
+`dist_stockOwnIterFrom_succ_thetaThreeBox_lt_millionth_of_six_le`,
+`stockOwnIterOne_sub_half_thetaThreeBox_lt_millionth_of_six_le`,
+`thetaThreeBoundaryTuple_existsUnique_fixedPoint`,
+`dist_stockOwnIterFrom_thetaThreeBoundaryTuple_lt_millionth_of_six_le`,
+`stockOwnContractionConstant_lt_uniform_box_of_pos`).
+
+`FoldThresholdThreeFourteenths.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FoldThresholdThreeFourteenths`): an explicit rational slice with
+rational threshold squares and a separated threshold region. At `(γh, ζ, γr, η) = (3, 1, 3/14, 1)`
+the pure hold and use losses have rational square roots
+(`stockHoldLoss_three_one_three_fourteenths_one`, `stockUseLoss_three_one_three_fourteenths_one`,
+`sqrt_stockHoldLoss_three_one_three_fourteenths_one`,
+`sqrt_stockUseLoss_three_one_three_fourteenths_one`), the upper zero-discriminant strength is
+exactly `9 log 2` and the lower exactly `(1/9) log 2`, strictly separated, with gap `(80/9) log 2`
+greater than `8 log 2` (`stockOwnFoldStrengthThreshold_three_one_three_fourteenths_one`,
+`stockOwnFoldLowerStrengthThreshold_three_one_three_fourteenths_one`,
+`stockOwnFoldThresholds_three_one_three_fourteenths_one_separated`,
+`stockOwnFoldLowerStrengthThreshold_three_one_three_fourteenths_one_lt_upper`,
+`stockOwnFoldThresholdGap_three_one_three_fourteenths_one`,
+`eight_log_two_lt_stockOwnFoldThresholdGap_three_one_three_fourteenths_one`), the fold discriminant
+factors and vanishes at both thresholds, with exact value and negative sign at the intermediate
+strength `log 2`.
+(`stockOwnFoldDiscriminant_three_one_three_fourteenths_one_factor`,
+`stockOwnFoldDiscriminant_three_one_three_fourteenths_one_upper`,
+`stockOwnFoldDiscriminant_three_one_three_fourteenths_one_lower`,
+`stockOwnFoldDiscriminant_three_one_three_fourteenths_one_log_two`,
+`stockOwnFoldDiscriminant_three_one_three_fourteenths_one_log_two_neg`). On the whole slice
+`γh = 3`, `ζ = 1`, `η = 1` with `0 < r ≤ 1/4` the two thresholds are strictly separated with gap at
+least `(63/8) log 2` (`stockOwnFoldThresholds_three_one_quarter_region_separated`,
+`stockOwnFoldThresholdGap_three_one_quarter_region_lower_bound`,
+`stockOwnFoldThresholds_three_one_quarter_region_strict`).
+
+`TwoRatesBridge.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.TwoRatesBridge`): a bridge
+between the stock own-reference map and the constrained `Par` law. The stock chain is the `Par` law
+of an explicit choice point (`stockOwnChoice`, `stockOwnParAt`) with assistance weight `1` and
+penalty `β` at the reference and unit `beta`
+(`stockOwnParAt_weight`, `stockOwnParAt_penalty`, `stockOwnParAt_beta_pos`,
+`stockOwnParAt_net_true`, `stockOwnParAt_net_false`, `stockOwnParAt_net_diff`); the own-reference map
+equals the `Par` law at `hold` (`stockOwnNext_eq_parLaw`), its odds are `exp` of `β` times the
+clipped power gap (`stockOwnNext_odds`), and the scalar fixed-point equation is exactly the `Par`
+own-reference equation (`stockOwnFixedPoint_iff_parOwn`). The own loss is the convex mixture of the
+two terminal-inclusive two-rates round losses of the pure trajectories, and the own reference is
+minus the binary logarithm of that mixture (`stockOwnLoss_eq_roundLossThrough_mix`,
+`stockOwnRef_eq_roundLossThrough_mix`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
