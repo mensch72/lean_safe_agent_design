@@ -1831,7 +1831,18 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   (`powerFamilyAxioms_iff`); and `BirthsCountedTime.lean` shows that over time
   evaluation-independence holds exactly when every normalised weight `w s h u / n s u` is
   independent of the evaluation `s` (`lowFrom_evalIndependent_iff_normalized`). The general
-  over-time list with a varying divisor remains open.
+  over-time list with a varying divisor remains open. `BirthsCountedTimeDivisor.lean`: with a
+  divisor `n s u = d (∑ h, w s h u)` of the total weight and evaluation-independent raw weights
+  the axioms CutOwn and SameOrder hold (`cutOwn_and_sameOrder_of_totalWeightDivisor`), while a
+  four-state fork with `n = 4` at one situation and `1` elsewhere breaks SameOrder
+  (`not_sameOrder_forkDivisor`) and is no function of the total weight
+  (`forkDivisor_not_totalWeightDivisor`); `BirthsCountedAggTime.lean` characterises
+  evaluation-independence for an arbitrary present aggregate and the divided aggregate
+  (`lowFrom_divided_evalIndependent_iff_divNormalized`); `BirthsCountedExtension.lean` adds a
+  zero-weight dead coordinate without changing the values (`absentInvariance_of_divisor_eq`) and
+  shows the birth/death axiom `dummyInvariance` fails for this extension
+  (`dead_zero_weight_divisor_counterexample`, `not_dummyInvariance_unit`). The general over-time
+  list with a varying divisor remains open.
 * What a person can reach while others act (Section 7.3): whole plays of three sides or more;
   infinitely many options; plays that need not end.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,

@@ -170,6 +170,8 @@ relationship between the two gammas narrowly?"
   effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
   `BirthsCountedMean.lean`, `BirthsCountedLevel.lean`, `BirthsCountedDemands.lean`,
   `BirthsCountedTime.lean`: the mean, level, divisor and over-time lists for `countedLow`.
+  `BirthsCountedTimeDivisor.lean`, `BirthsCountedAggTime.lean`, `BirthsCountedExtension.lean`:
+  divisor steps over time, aggregate over time, zero-weight extension.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
