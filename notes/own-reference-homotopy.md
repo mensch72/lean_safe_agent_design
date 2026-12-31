@@ -2436,6 +2436,28 @@ the lower-Möbius remainder is bounded uniformly over `q, q₀ ∈ [qmin, qmax]`
 uniformly on the one-sided range `q ≤ q₀` with `qmin > 0` and `qmax < 1`
 (`abs_foldUpperMobius_secondOrder_remainder_le_uniform_box`).
 
+`StockOwnMiddleCubicTotalGapCurvature.lean` (namespace `…MiddleCubicTotalGapCurvature`): curvature
+of the total spread of ordered monic-cubic roots in the constant term. The total spread `w - u`
+is the sum of the two adjacent gaps (`totalRootGap_eq_adjacent_gaps`) and, by the merged outer-root
+chord inequalities, is strictly concave: at a strict convex combination of two constant terms the
+spread of the interpolated triple exceeds the combination of the endpoint spreads
+(`totalRootGap_chord_lt`), without any inflection-side hypothesis on the middle root; hence the
+spread branch is strictly concave on any convex parameter set carrying ordered root triples
+(`strictConcaveOn_totalRootGap`), with the midpoint second-difference form
+(`totalRootGap_midpoint_second_order_lt`).
+
+`LossRatioExplicitSharpnessFiveEighths.lean` (namespace `…ExplicitLossRatioSharpnessFiveEighths`):
+a finite-attainment sharpness witness for the uniform loss ratio at `S = 1/4`, `c = 5/8`. The
+positive stationary point is exactly `γ = 1` (`lossPeakGamma_one_quarter_five_eighths`), the
+optimal and uniform loss ratios are both one (`optimalLossRatio_one_quarter_five_eighths`,
+`uniformLossRatio_one_quarter_five_eighths`), the quadratic loss ratio attains one at the peak
+(`quadraticLossRatio_one_quarter_five_eighths_one`), the exact square defect is
+`(1/4)(γ − 1)^2` (`optimalLossRatio_sub_gap_one_quarter_five_eighths`), giving the unit bound
+(`loss_gap_le_one_one_quarter_five_eighths`), equality exactly at `γ = 1`
+(`loss_gap_eq_one_iff_one_quarter_five_eighths`), strictness away from it
+(`loss_gap_lt_one_of_ne_one_one_quarter_five_eighths`), and no smaller uniform constant
+(`one_le_of_forall_loss_gap_bound_one_quarter_five_eighths`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

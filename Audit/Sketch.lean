@@ -399,6 +399,7 @@ import Trial.Power.Axioms.FirstPRound
 import Trial.Power.Axioms.FirstPRoundPaper
 import Trial.Power.Axioms.FirstTRound
 import Trial.Power.Axioms.FirstTheorems
+import Trial.Power.Axioms.FixedStateValueScale
 import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
@@ -512,6 +513,7 @@ import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.LossRatioExplicitSharpness
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessEight
+import Trial.Power.OwnReference.LossRatioExplicitSharpnessFiveEighths
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParBranchCollapseRefinements
@@ -664,6 +666,7 @@ import Trial.Power.OwnReference.StockOwnMiddleCubicRootRegimes
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootSecondOrder
 import Trial.Power.OwnReference.StockOwnMiddleCubicSecondOrderStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicSeparation
+import Trial.Power.OwnReference.StockOwnMiddleCubicTotalGapCurvature
 import Trial.Power.OwnReference.StockOwnMiddleCubicVieta
 import Trial.Power.OwnReference.StockOwnMultiplicity
 import Trial.Power.OwnReference.StockOwnMultiplicityTransitions

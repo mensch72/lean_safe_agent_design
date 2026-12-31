@@ -1310,6 +1310,13 @@ minimiser on `(0, R)` (`roundFixedStateValue_two_isMinOn_critical`); otherwise t
 minimiser is the regime crossing `a R` (`roundFixedStateValue_two_isMinOn_cross`), with the
 supporting brackets `twoRoundStockLoss_sub_stockLoss` and `twoRoundCrossBracket_nonneg`.
 
+`FixedStateValueScale.lean` (namespace `SafeAgents.TwoRates`): scale and one-round formulas at
+the level of the fixed-state value. Simultaneously scaling the stock bound and the fixed initial
+count by `c > 0` scales the value by `c^(-θ)` (`roundFixedStateValue_roundScale`), scaling both by
+a factor greater than one strictly decreases it (`roundFixedStateValue_lt_of_one_lt_scale`), and in
+one round every feasible plan is optimal and the value is exactly `x^(-θ)`
+(`roundFixedStateValue_one`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
