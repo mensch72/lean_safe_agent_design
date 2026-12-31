@@ -3065,6 +3065,36 @@ millionth bound after twenty and a residual certificate
 (`uniformBoxContractionFactor_one_eighth_one_lt_eighth`) with a millionth bound after seven steps
 (`explicitEighthBox_dist_lt_millionth_of_seven`).
 
+`ParRayLimits.lean` (namespace `SafeAgents.Constrained.ParRayLimits`): limits of the strength-dependent
+`Par` law along rays in the strength plane. On a fixed-ratio ray `(u t, v t)` the constrained law is
+an affine-score Boltzmann law with slope `parRaySlope` and fixed residual score `parRayResidual`
+(`law_withStrengths_ray_eq_boltz`), with the diagonal `beta_A = beta_P = t` as the unit ray whose
+slope is the reference-weighted sum of assistance and power (`parDiagonalSlope_eq`,
+`law_withStrengths_diagonal_eq_boltz`). Along a positive ray the law converges to the residual-score
+Boltzmann law over the slope maximisers and a strict maximiser attracts probability one
+(`tendsto_law_withStrengths_ray_atTop`, `tendsto_law_withStrengths_ray_atTop_of_strict`); along a
+negative ray to the residual-score factory over the slope minimisers, likewise with a strict
+minimiser (`tendsto_law_withStrengths_ray_atBot`,
+`tendsto_law_withStrengths_ray_atBot_of_strict`); on the diagonal the ties of the weighted score are
+resolved by the residual score (`tendsto_law_withStrengths_diagonal_atTop`,
+`tendsto_law_withStrengths_diagonal_atTop_of_strict`).
+
+`MiddleCubicFourthOrderStatics.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicFourthOrderStatics`): fourth-order statics of the
+middle-cubic critical points. With `A^2 - 3 B > 0`, the fourth derivative of the square-root
+critical discriminant in `B` is `-1215/16 * (A^2 - 3B)^(-7/2)`
+(`hasDerivAt_criticalDiscriminant_rpow`, `iteratedDeriv_four_sqrt_criticalDiscriminant`); the lower
+critical point has fourth derivative `405/16 * (A^2 - 3B)^(-7/2)`, strictly positive, and the upper
+critical point the negative of that, strictly negative
+(`iteratedDeriv_four_monicCubicLowerCriticalPoint`,
+`iteratedDeriv_four_monicCubicUpperCriticalPoint`,
+`iteratedDeriv_four_monicCubicLowerCriticalPoint_pos`,
+`iteratedDeriv_four_monicCubicUpperCriticalPoint_neg`). The critical-point gap is `2/3` of the
+square-root discriminant (`monicCubicCriticalPointGap`, `monicCubicCriticalPointGap_eq`), with fourth
+derivative `-405/8 * (A^2 - 3B)^(-7/2)`, strictly negative
+(`iteratedDeriv_four_monicCubicCriticalPointGap`,
+`iteratedDeriv_four_monicCubicCriticalPointGap_neg`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

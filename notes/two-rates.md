@@ -1837,6 +1837,26 @@ wait-weight factorisation and ratio limits. For all real rates `(a - g) w(K) = a
 (`waitWeight_ratio_defect_diag`), so successive wait-weight ratios converge to `max a g`
 (`tendsto_waitWeight_succ_div`).
 
+`PlanPrefixAccounting.lean` (namespace `SafeAgents.TwoRates.PlanPrefixAccounting`): exact
+single-tuple accounting identities for the canonical round plan in count form. A positive-length
+prefix has an exact count form with the terminal factor (`roundPrefixUse_eq_count_form`), the total
+use of a suffix has an exact count form (`roundTotalUse_roundSuffix_eq_count_form`), total use minus
+prefix use is the count-form remaining use
+(`roundTotalUse_sub_roundPrefixUse_eq_count_form`), and the canonical-plan stock after the first `n`
+steps equals the count form (`roundStock_sub_roundPrefixUse_eq_count_form`).
+
+`WaitWeightHorizonMonotonicity.lean` (namespace `SafeAgents.TwoRates.WaitWeightHorizonMonotonicity`):
+horizon monotonicity of wait weights corrected and refuted. Nonnegative rates give nonnegative wait
+weights (`waitWeight_nonneg_of_nonneg`); under `a + g ≤ 1` the wait weights decrease from every index
+onward and form an antitone sequence
+(`waitWeight_succ_succ_le_of_sum_le_one`, `waitWeight_succ_le_of_sum_le_one`,
+`antitone_waitWeight_of_sum_le_one`). At `a = g = 3/4` the values `w(0)`, `w(1)`, `w(3)`, `w(4)` are
+explicit and show `w(0) < w(1)` and `w(4) < w(3)`, so the sequence is neither monotone nor antitone
+(`waitWeight_threeQuarters_zero`, `waitWeight_threeQuarters_one`,
+`waitWeight_threeQuarters_three`, `waitWeight_threeQuarters_four`,
+`waitWeight_threeQuarters_zero_lt_one`, `waitWeight_threeQuarters_four_lt_three`,
+`not_monotone_waitWeight_threeQuarters`, `not_antitone_waitWeight_threeQuarters`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
