@@ -872,6 +872,17 @@ and a Boolean recording whether the asset is available, waiting preserves it and
 `policy_spec`, `value_succ_eq_actionCost_policy`), the policy is feasible and optimal
 (`actions_feasible`, `pathCost_actions`, `value_le_pathCost`, `length_actions`).
 
+Wait dominance in the finite-horizon release/wait recursion (`TwoRatesReleaseWaitDominance.lean`):
+the value at an unavailable state equals the value at the successor state
+(`value_unavailable_succ`), the available value is at most the unavailable one and is (strictly)
+antitone in the count (`value_available_le_unavailable`, `value_antitone_count`,
+`value_strictAnti_count`); waiting is (strictly) better than releasing
+(`actionCost_wait_le_release`, `actionCost_wait_lt_release`), so the optimal policy is all-wait
+(`policy_unavailable_eq_wait`, `policy_available_eq_wait`, `policy_eq_wait`,
+`actions_eq_replicate_wait`), with an explicit geometric value (`value_eq_geomSum_mul`) and the
+matching feasibility and path-cost comparisons (`feasible_replicate_wait`,
+`pathCost_replicate_wait_le`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

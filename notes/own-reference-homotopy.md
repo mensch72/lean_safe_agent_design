@@ -1875,6 +1875,33 @@ and the critical interval is nested in both cases
 (`monicCubicCriticalInterval_subset_of_useLoss_le`,
 `monicCubicCriticalInterval_subset_of_useTail_sq_le`).
 
+`StockOwnLargeStrengthRates.lean` (namespace `…OwnFixedPoint.BetaBoundary`): explicit
+exponential rates at large own-reference strength. With the large-strength gap
+`stockOwnLargeStrengthGap` and the logistic complement bounds (`one_sub_stockLogistic_eq`,
+`one_sub_stockLogistic_le_exp_neg`, `exp_neg_div_two_le_one_sub_stockLogistic`), every
+fixed point, the least and the greatest satisfy two-sided exponential bounds on `1 − x`
+(`one_sub_stockOwnFixedPoint_le_exp_neg`, `exp_neg_div_two_le_one_sub_stockOwnFixedPoint`,
+`stockOwnFixedPoint_exp_bounds`, `stockOwnLeast_exp_bounds`, `stockOwnGreatest_exp_bounds`).
+
+`ParPenaltyBranchFineStructure.lean` (namespace `…Constrained.ParOwnBranch`): first- and
+second-order structure of the logistic sigmoid. The derivatives of `σ` and `σ(1 − σ)`
+(`hasDerivAt_sigmoid_deriv`, `deriv_deriv_sigmoid`), the inflection point at `0`
+(`sigmoid_eq_half_iff`, `deriv_deriv_sigmoid_eq_zero_iff`), the bound `deriv σ ≤ 1/4` with
+equality exactly at `0` (`deriv_sigmoid_le_quarter`, `deriv_sigmoid_eq_quarter_iff`), the sign
+of the second derivative (`deriv_deriv_sigmoid_pos_iff`, `deriv_deriv_sigmoid_neg_iff`), and
+strict convexity on `Iic 0` and strict concavity on `Ici 0`
+(`strictConvexOn_sigmoid_Iic_zero`, `strictConcaveOn_sigmoid_Ici_zero`).
+
+`AggregationComparativeStatics.lean` (namespace `…SwitchOwnTopological.ComparativeStatics`):
+pointwise comparison of monotone self-maps compares their least and greatest fixed points
+(`lfp_eq_iff_of_le`, `lfp_lt_iff_of_le`, `gfp_eq_iff_of_le`, `gfp_lt_iff_of_le`); for the
+scalar own-reference equation it defines the unit next map and its least and greatest fixed
+points (`unitNext`, `least`, `greatest`) and proves exact equality and strict-inequality
+criteria for the induced comparison of softmax maps, plus order-preservation under measure and
+continuation comparisons (`least_lt_iff_of_next_le`, `greatest_lt_iff_of_next_le`,
+`least_le_least_of_measure_le_of_continuation_le`,
+`least_le_least_of_measure_le_of_continuation_ge`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
