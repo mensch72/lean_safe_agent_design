@@ -131,6 +131,10 @@ relationship between the two gammas narrowly?"
   (`notes/weighted-metric.md`, Section 7.5); two swarms (`smybpt5zg`, `smybq8lwv`) left neither a
   proof nor a counterexample, the note records the reduction to the scalar integral
   `c q * ∫ A + ∫ B` and the measurability dichotomy.
+  `Trial/Power/WideGridNoZero.lean` drops zero-uniformity of densities within a cell
+  (`WideModel.VariesNoZero`): at `ζ = 1` with one way to aim and `next` constant on cells the grid
+  count equals the continuum count (`gridV_eq_wideV`), with the exact cell-mean identity
+  `integral_gridDens_mul_eq`.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

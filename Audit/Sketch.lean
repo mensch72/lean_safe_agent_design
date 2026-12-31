@@ -1350,6 +1350,7 @@ import Trial.Power.WideFix
 import Trial.Power.WideGrid
 import Trial.Power.WideGridLimit
 import Trial.Power.WideGridLow
+import Trial.Power.WideGridNoZero
 import Trial.Power.WideKeep
 import Trial.Power.WideLoop
 import Trial.Power.WideLoopLimit
