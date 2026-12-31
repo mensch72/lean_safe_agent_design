@@ -791,6 +791,15 @@ Short-stay optimal release time (`TwoRatesReleaseTime.lean`): for `B = ωr − r
 (`shortStayReleaseValue_lt_of_ne`, `isGreatest_range_shortStayReleaseValue`,
 `shortStayBestReleaseTime_eq`, `shortStayRateValue_le`).
 
+The canonical optimal plan in the general-horizon choice rule (`TwoRatesOptimalPolicy.lean`):
+for a two-action Boltzmann law, preferring `true` to `false` is equivalent to giving `true`
+probability at least `1/2` (`law_bool_add`, `half_le_law_true_iff`, `half_lt_law_true_iff`).
+Consequently the canonical least-loss plan has probability at least `1/2` against every
+feasible alternative at every reference above both powers and at every residual date
+(`roundOptimalPlan_choice_half_le`, `roundOptimalPlan_choiceAt_half_le`,
+`roundOptimalPlan_softPolicy_half_le`, `roundOptimalPlan_softPolicyAt_half_le`, and their
+strict/iff forms), and it dominates the soft-maximum comparison (`roundPlanChoice_true_le_softMax`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

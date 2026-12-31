@@ -1669,6 +1669,38 @@ least and greatest fixed points (`dualLeast_fixedPoint`, `dualGreatest_fixedPoin
 equal-endpoint values (`dualFixedPoint_zero_iff`, `dualFixedPoint_iff_half_of_eq`) and the
 strength comparisons.
 
+`StockOwnFoldThresholdQuantitative.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+explicit Lipschitz estimates for the fold thresholds from their Möbius ratio forms. Difference
+formulas for the lower and upper Möbius functions (`foldLowerMobius_sub_eq`,
+`foldUpperMobius_sub_eq`), an absolute bound for the lower one on the whole nonnegative
+half-line (`abs_foldLowerMobius_sub_le`), an upper bound on a compact bound away from ratio one
+(`abs_foldUpperMobius_sub_le`), the square-root Lipschitz estimate
+`abs_sqrt_sub_le_div_two_sqrt`, and the resulting bounds for the thresholds in the square root
+of the loss ratio (`abs_stockOwnFoldLowerStrengthThreshold_sub_le_sqrt_lossRatio`,
+`abs_stockOwnFoldStrengthThreshold_sub_le_sqrt_lossRatio`) and in the loss ratio itself
+(`abs_stockOwnFoldLowerStrengthThreshold_sub_le_lossRatio`,
+`abs_stockOwnFoldStrengthThreshold_sub_le_lossRatio`).
+
+`StockOwnMiddleCubicSeparation.lean` (namespace `…OwnFixedPoint.MiddleCubicDiscriminant`):
+quantitative separation of the middle-regime cubic roots. A monic cubic with three ordered
+roots has fixed derivative signs (`monicCubic_deriv_signs_of_three_ordered_roots`); its
+discriminant is at most either adjacent gap squared times the fourth power of the interval
+length (`monicCubicDiscriminant_le_adjacent_gap_sq_mul_interval_length_pow_four`), giving an
+explicit lower bound on both adjacent gaps (`sqrt_monicCubicDiscriminant_div_interval_length_sq_le_adjacent_gaps`),
+specialised to the own-loss cubic (`stockMiddleFixedPoint_sqrt_discriminant_div_le_min_loss_gap`)
+and transported to the hold probabilities
+(`stockMiddleFixedPoint_sqrt_discriminant_div_le_min_probability_gap`).
+
+`DualAggregationBranches.lean` (namespace `…Constrained.SwitchOwn.Aggregations`): graphs and
+connected branches for the dual aggregation. Both bounded dual graphs equal the graphs of the
+general-stop equation for `dualStop` (`dualGraph_eq_general_dualStop`,
+`dualLowerGraph_eq_general_dualStop`); the general connected-branch theorem gives a connected
+component through `(0, 1/2)` projecting onto `Ici 0` (`dual_connectedBranch`, with the
+orientation-specific component projections), and the fibre classification and equal-endpoint
+constant-strength consequences follow through `dualLeast`/`dualGreatest`
+(`dual_fst_connectedComponentIn_graph_of_false_true`, `half_le_of_dualFixedPoint_of_false_true`,
+`dualFixedPoint_le_half_of_true_false`, `existsUnique_dualFixedPoint_of_eq`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
