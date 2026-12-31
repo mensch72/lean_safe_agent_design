@@ -2661,6 +2661,24 @@ criteria (`integrableOn_lossIntegrand_of_lower_bound`, `integrableOn_lossIntegra
 monotonicity of loss in the tail value (`loss_le_loss_of_value_le`). The full variational
 optimality theorem combining these with the marginal-price certificate is not yet assembled.
 
+**The continuous-stock plan: least-loss assembly pieces** [Lean].
+`TwoRatesContinuousLeastLoss.lean` (namespace `SafeAgents.TwoRates.ContinuousLeastLoss`):
+bridges `value_eq_planValue`, `loss_eq_planLoss`, `value_use_eq_count`, `loss_use_eq`,
+`loss_use_eq_original_rates`, `loss_use_eq_totalUseIntegral_div`, integrability of the explicit
+loss integrand and the claim predicates `PlanLossLeastLossClaim`, `AnalyticLeastLossClaim`.
+`TwoRatesContinuousLeastLossAux.lean` (same namespace): `variationWeight_count_eq_after`,
+`variationWeight_count_le`, `isPlan_use`, `integral_use_eq_totalUseIntegral`, tail integrability
+`integrableOn_use_tailIntegrand`, `integrableOn_plan_tailIntegrand`, continuity and integrability
+of the triangular kernels (`integrable_triangular_exp_mul_add`,
+`integrable_triangular_variationKernel`). `TwoRatesContinuousLeastLossBounds.lean` (same
+namespace): measurability and bounds for the variation weight, integrals
+`integral_exp_neg_mul_sub`, and `integrable_triangular_mul_exp_of_bounded`.
+`TwoRatesContinuousLeastLossAudit.lean` (namespace `.Audit`): down-scalings of the explicit plan
+satisfy the analytic hypotheses and have strictly larger loss
+(`scaled_use_satisfies_leastLoss_hypotheses`, `loss_use_lt_loss_scaled_use`,
+`planLoss_use_lt_planLoss_scaled_use`, `planLoss_use_le_planLoss_scaled_use`). The general
+least-loss inequality for an arbitrary admissible plan is still not assembled.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

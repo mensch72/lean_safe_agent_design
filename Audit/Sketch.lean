@@ -478,6 +478,10 @@ import Trial.Power.Axioms.TwoRatesDateStatics
 import Trial.Power.Axioms.TwoRatesDiscountLimits
 import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesContinuousCertificate
+import Trial.Power.Axioms.TwoRatesContinuousLeastLoss
+import Trial.Power.Axioms.TwoRatesContinuousLeastLossAudit
+import Trial.Power.Axioms.TwoRatesContinuousLeastLossAux
+import Trial.Power.Axioms.TwoRatesContinuousLeastLossBounds
 import Trial.Power.Axioms.TwoRatesContinuousMarginal
 import Trial.Power.Axioms.TwoRatesContinuousOptimality
 import Trial.Power.Axioms.TwoRatesContinuousOptimalityAnalytic

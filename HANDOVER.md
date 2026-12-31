@@ -85,7 +85,9 @@ relationship between the two gammas narrowly?"
   the continuous-stock identities in `ByHandChecksStock.lean`; only the continuous T0 formula
   remains by hand. Variational preliminaries for that plan (value/loss definitions, closed-form
   loss, convexity, first-variation identity) are in `TwoRatesContinuousOptimality.lean` and
-  `TwoRatesContinuousOptimalityAnalytic.lean`; the assembled least-loss theorem is not yet proved.
+  `TwoRatesContinuousOptimalityAnalytic.lean`; plan/loss bridges, triangular-kernel integrability
+  and a scaled-plan audit are in `TwoRatesContinuousLeastLoss*.lean`; the general least-loss
+  inequality is still not proved.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
