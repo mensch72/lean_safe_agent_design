@@ -403,6 +403,7 @@ import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.PlanHorizonMonotonicity
+import Trial.Power.Axioms.PlanValueMonotonicity
 import Trial.Power.Axioms.ReciprocalGeomSum
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
@@ -504,6 +505,7 @@ import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.LossRatioExplicitSharpness
+import Trial.Power.OwnReference.LossRatioExplicitSharpnessEight
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParBranchCollapseRefinements
@@ -547,6 +549,7 @@ import Trial.Power.OwnReference.SmallStrengthEquality
 import Trial.Power.OwnReference.SoftmaxHomotopy
 import Trial.Power.OwnReference.StockChain
 import Trial.Power.OwnReference.StockOwn
+import Trial.Power.OwnReference.StockOwnBasinComparativeStatics
 import Trial.Power.OwnReference.StockOwnBetaBoundary
 import Trial.Power.OwnReference.StockOwnBetaGeneralProjection
 import Trial.Power.OwnReference.StockOwnBetaSlice
@@ -645,6 +648,7 @@ import Trial.Power.OwnReference.StockOwnMiddleCubicComparativeStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicDiscriminant
 import Trial.Power.OwnReference.StockOwnMiddleCubicLocalisation
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootComparativeStatics
+import Trial.Power.OwnReference.StockOwnMiddleCubicRootCurvature
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootRegimes
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootSecondOrder
 import Trial.Power.OwnReference.StockOwnMiddleCubicSecondOrderStatics
