@@ -2113,6 +2113,11 @@ cross-theta-stock boundary and reversal witnesses
 `CrossThetaFreshThreeRoundSlice.lean` adds further dated-use values at exponents one and three so
 that every dated use of the three plans is explicit.
 
+`WaitWeightNinthMoment.lean` (namespace `SafeAgents.TwoRates.WaitWeightNinthMoment`): the exact
+ninth-moment identity for wait weights, valid for all real rates and every horizon without
+denominator hypotheses, with the diagonal Faulhaber closed form (`waitWeight_ninthMoment`,
+`waitWeight_ninthMoment_diag`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

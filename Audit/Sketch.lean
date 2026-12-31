@@ -546,6 +546,7 @@ import Trial.Power.Axioms.WaitWeightHorizonMonotonicity
 import Trial.Power.Axioms.WaitWeightMinMax
 import Trial.Power.Axioms.WaitWeightMomentsAndProduct
 import Trial.Power.Axioms.WaitWeightNewIdentities
+import Trial.Power.Axioms.WaitWeightNinthMoment
 import Trial.Power.Axioms.WaitWeightRatioAudit
 import Trial.Power.Axioms.WaitWeightRatioLimits
 import Trial.Power.Axioms.WaitWeightResidualIdentities
@@ -603,6 +604,7 @@ import Trial.Power.OwnReference.MiddleCubicNearUpperFamilyCertificates
 import Trial.Power.OwnReference.MiddleCubicThirdOrderStatics
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.OwnReferencePlateauExactOnset
+import Trial.Power.OwnReference.OwnReferenceLowerPlateauExact
 import Trial.Power.OwnReference.OwnReferencePlanBridge
 import Trial.Power.OwnReference.OwnReferencePlateauAudit
 import Trial.Power.OwnReference.OwnReferencePlateauCurvatureAudit
@@ -621,6 +623,7 @@ import Trial.Power.OwnReference.ParContinuity
 import Trial.Power.OwnReference.ParCrossBranchFalseLaws
 import Trial.Power.OwnReference.ParCrossBranchSymmetry
 import Trial.Power.OwnReference.ParCrossLawPositiveStrength
+import Trial.Power.OwnReference.ParCurvedSecondOrderDefectRates
 import Trial.Power.OwnReference.ParDriftedCurvedRefinements
 import Trial.Power.OwnReference.ParFiniteComponentBase
 import Trial.Power.OwnReference.ParFiniteComponentExample
@@ -861,6 +864,7 @@ import Trial.Power.OwnReference.TwoRatesBridge
 import Trial.Power.OwnReference.UniformBoxFiveSixthsSixtyFourthCubicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxLogTwoQuarterCertificates
 import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily
+import Trial.Power.OwnReference.UniformBoxOneTwentyEighthQuarticCertificates
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
 import Trial.Power.OwnReference.UniformBoxQuarticThetaNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates

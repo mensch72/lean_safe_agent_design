@@ -3953,6 +3953,54 @@ box (`uniformContractionBox_subset_of_caps`,
 `stockOwnContractionConstant_oneOneSixtyFourthTuple_three_halves`,
 `stockOwnContractionConstant_oneOneSixtyFourthTuple_three_halves_window`).
 
+`OwnReferenceLowerPlateauExact.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.LowerPlateauExactAudit`): the exact lower-plateau structure at
+`(γh, ζ, γr, η) = (1, 1, 3/2, 1)`. The own loss is the affine function `17/4 - (15/8) x`
+(`stockOwnLoss_lowerPlateau_example`, positive on the unit interval
+`stockOwnLoss_lowerPlateau_example_pos`), the lower-regime membership is an exact iff
+(`stockOwnRef_lowerPlateau_example_le_use_iff`) with the exact boundary root `14/15`
+(`stockOwnRef_lowerPlateau_example_root`), the middle regime holds on `(14/15, 1]`
+(`stockOwnRef_lowerPlateau_example_middle_on_Ioc`), the update equals `1/2` on the whole lower
+plateau `[0, 14/15]` for every strength
+(`stockOwnNext_lowerPlateau_example_eq_half_on_Icc`), positive strength gives strict monotonicity on
+`(14/15, 1]` (`stockOwnNext_lowerPlateau_example_strictMonoOn_after`), the root is strictly below one
+(`stockOwnNext_lowerPlateau_example_root_lt_one`), strict monotonicity on the whole unit interval
+fails (`not_strictMonoOn_stockOwnNext_lowerPlateau_example`), `1/2` is a fixed point and any other
+fixed point lies strictly below the root, while the root itself is not a fixed point
+(`stockOwnFixedPoint_lowerPlateau_example_half`,
+`stockOwnFixedPoint_lowerPlateau_example_eq_half_or_root_lt`,
+`not_stockOwnFixedPoint_lowerPlateau_example_root`).
+
+`ParCurvedSecondOrderDefectRates.lean` (namespace
+`SafeAgents.Constrained.ParCurvedSecondOrderDefectRates`): second-order defect rates along curved
+`Par` paths. The curved sigmoid defect, the curved two-action ray defect and the explicit high-point
+curved defect each have an exact second-order limit
+(`tendsto_curved_sigmoid_defect_second_order`,
+`tendsto_curve_one_sub_law_defect_second_order`,
+`tendsto_high_law_curved_defect_second_order`).
+
+`UniformBoxOneTwentyEighthQuarticCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxOneTwentyEighthQuarticCertificates`): certificates on
+the box `B = 2`, `ρ = 1/128`, `Θ = 4` and its boundary tuple `(1, 1, 1/128, 4, 2)`. Exact losses and
+linear pointwise constant `1935 β / (66052 log 2)`
+(`stockHoldLoss_oneOneOneTwentyEighthQuarticTuple`,
+`stockUseLoss_oneOneOneTwentyEighthQuarticTuple`,
+`stockOwnContractionConstant_oneOneOneTwentyEighthQuarticTuple`,
+`stockOwnContractionConstant_oneOneOneTwentyEighthQuarticTuple_two`), box membership and uniform
+factor `1/(16 log 2)` (`oneOneOneTwentyEighthQuarticTuple_mem_uniformBox`,
+`uniformBoxContractionFactor_oneOneOneTwentyEighthQuarticBox`), rational windows for `log 2`, the
+box factor and the strength-two constant
+(`log_two_oneTwentyEighthQuartic_window`,
+`uniformBoxContractionFactor_oneOneOneTwentyEighthQuarticBox_window`,
+`stockOwnContractionConstant_oneOneOneTwentyEighthQuarticTuple_two_window`), every box member has
+pointwise constant below `1/11` and no uniform bound at most `1/12` holds
+(`oneOneOneTwentyEighthQuarticBox_stockOwnContractionConstant_lt_eleventh`,
+`not_oneOneOneTwentyEighthQuarticBox_uniform_bound_twelfth`); the exact linear contraction threshold,
+the endpoint ratio `15480/16513`, strict endpoint non-attainment, unique fixed points and the
+certificates and sharpness statements of the file follow
+(`stockOwnContractionConstant_oneOneOneTwentyEighthQuarticTuple_ratio` and the remaining
+theorems).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
