@@ -130,7 +130,12 @@ account is at most `horizonBound M R N = M ∑_{i<N+1} R^i` (`FinitePlay.account
 `accountAlong_closed`, `accountAlong_prefix_formula_not_valid`, `accountAlong_le_of_periodic`,
 `accountAlong_unbounded_of_periodic_one_le`, `twoCycleAccount_bounded`); finite acyclic graphs:
 `TwoRatesAccountAcyclic.lean` (`pathAccount_bound`, `follows_length_le_card_of_acyclic`,
-`pathAccount_bound_of_acyclic`, `pathAccount_bound_of_acyclic_simple`, `acyclic_of_rank`). Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
+`pathAccount_bound_of_acyclic`, `pathAccount_bound_of_acyclic_simple`, `acyclic_of_rank`). With
+cycles: `TwoRatesCycleAccount.lean` and `TwoRatesCycleAccountUnbounded.lean` (unboundedness from a
+reachable cycle of product above one, or product one with positive gain), `TwoRatesCycleErasure.lean`
+(cycle-erasure decomposition, uniform simple-cycle maximum) and `TwoRatesCycleAccountBellman.lean`
+(Bellman potential and finite-horizon values); the bounded case under cycle products below one is
+still open. Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
 exchange bracket under shifting use between neighbouring dates (`roundExchange_nonneg`,
 `roundExchange_nonpos`), the ban at the first date (`roundBan_first`:
 `1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`), the geometric counts

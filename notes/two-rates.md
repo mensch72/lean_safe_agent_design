@@ -673,7 +673,11 @@ and the geometric sums (`Trial/Power/Axioms/TwoRatesDiscountLimits.lean`:
 the mixed plan differs on the relevant dates) and the feasible set is convex under mixing
 (`Trial/Power/Axioms/TwoRatesConvexity.lean`: `rpow_neg_strictConvexOn`, `roundPlan_roundMix`,
 `roundLoss_roundMix_le`, `roundLoss_roundMix_lt`). The own-reference fixed point, its branches and its
-parameter homotopies are in `notes/own-reference-homotopy.md`.
+parameter homotopies are in `notes/own-reference-homotopy.md`. On a finite graph with cycles
+the unbounded side of the account is proved and the ingredients of the bounded side are in place
+(`TwoRatesCycleAccount.lean`, `TwoRatesCycleAccountUnbounded.lean`, `TwoRatesCycleErasure.lean`,
+`TwoRatesCycleAccountBellman.lean`); the bounded case under reachable cycle products below one
+is not yet closed in Lean.
 
 Scale invariance: multiplying every count by a positive constant scales total use by that
 constant, the loss by `c^(−θ)`, and the feasible set accordingly; least-loss plans are exactly
@@ -2539,6 +2543,43 @@ dated, prefix and suffix forms, strict prefix decrease and suffix increase at ev
 stock, all exact prefix and suffix specialisations, four exact cross-theta-stock
 if-and-only-if thresholds, positive boundary stocks and reversal witnesses are proved under the
 `nb1718s_` prefix (106 declarations).
+
+**The account on finite graphs with cycles** [Lean]. `TwoRatesCycleAccount.lean` (namespace
+`SafeAgents.TwoRates.CycleAccount`): `playProd`, `playTransfer`, `playAppend` and `playOffset`
+with the affine law `playTransfer_eq_offset_add_mul`
+(`playTransfer u ρ p m = playOffset u ρ p + playProd ρ p * m`, hence `account_eq_offset_add_prod`),
+the monoid action `playTransfer_playAppend`, associativity `playAppend_assoc`, nonnegativity and
+monotonicity (`playProd_nonneg`, `playOffset_nonneg`, `playTransfer_mono`), and the repetition
+`playRepeat` with `playProd_playRepeat`, the iterate identity `playTransfer_playRepeat` and the
+linear-growth lemma `playTransfer_playRepeat_ge_linear` (for product at least one,
+`m + n * playOffset c ≤ playTransfer (playRepeat c n) m`); hence unboundedness from a reachable
+cycle of positive length, product at least one and positive offset
+(`unbounded_of_reachable_cycle_pos_offset`), positive account
+(`unbounded_of_reachable_cycle_pos_account`) or positive terminal increment
+(`unbounded_of_reachable_cycle_endpoint_pos`).
+
+`TwoRatesCycleAccountUnbounded.lean` (namespace `SafeAgents.TwoRates.CycleAccountUnbounded`):
+`prod`, `append`, `transfer` and the cycle gain `cycleGain u ρ c = account c − prod c * u v`
+with the affine law `account_append_cycle` (`account (append p c) = prod c * account p +
+cycleGain c`); exact linear growth at product one (`account_repeatCycle_of_prod_eq_one`), the
+exponential lower bound `pow_mul_account_one_le_account_repeatCycle` and the two unboundedness
+theorems `unbounded_of_one_lt_prod` and `unbounded_of_prod_eq_one`, with reachable-cycle wrappers
+and corollaries when a visited vertex has positive increment and the cycle factors are positive
+(`cycleGain_pos_of_visits`, `unbounded_of_one_lt_prod_of_visits`,
+`unbounded_of_reachable_cycle_prod_eq_one_of_visits`).
+
+`TwoRatesCycleErasure.lean` (namespace `SafeAgents.TwoRates.CycleErasure`): every finite walk in
+a finite graph decomposes into a nodup residual path and simple cycles with the exact edge-product
+and length identities (`edgeProd`, `closeCycle`, `IsSimpleCycle`, `PreDecomposition`,
+`Decomposition`, `exists_decomposition`), and when every reachable simple cycle has product below
+one the reachable simple-cycle products have a uniform bound `q < 1`
+(`exists_reachable_cycle_max`); `exists_nodup_edgeProd_max` bounds products of nodup paths.
+
+`TwoRatesCycleAccountBellman.lean` (namespace `SafeAgents.TwoRates.CycleAccountBellman`): a
+nonnegative vertex potential satisfying the one-step Bellman inequality bounds the account of
+every finite play (`Potential`, `account_le_of_potential`, `account_bounded_of_potential`) and
+every finite-horizon value `horizonValue` (`account_le_horizonValue`,
+`horizonValue_le_of_potential`), with no acyclicity assumption.
 
 ## References
 
