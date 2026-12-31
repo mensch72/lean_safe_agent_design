@@ -2050,6 +2050,34 @@ and refinements given an error in the ratio
 (`abs_foldLowerMobius_secondOrder_remainder_le_of_error`,
 `abs_foldUpperMobius_secondOrder_remainder_le_of_error`).
 
+`ParStrictFixedPointSeparation.lean` (namespace `…SwitchOwn.Aggregations`): strict separation of
+fixed-point fibres at the middle `Par` reference. Equal second-overseer endpoint capabilities give
+the fixed point `1/2` only (`secondFixedPoint_iff_half_of_secondCan_eq`); at the middle `Par`
+power reference and positive strength, strict endpoint dominance makes the general and
+second-overseer fibres disjoint
+(`not_generalFixedPoint_and_secondFixedPoint_at_parMidPowerOnly_of_endpoint_lt`), and with the
+aggregation collapses the same holds for general and maximum, minimum-dual and second, and
+minimum-dual and maximum (`not_generalFixedPoint_and_anyFixedPoint_at_parMidPowerOnly_of_endpoint_lt`,
+`not_dualFixedPoint_and_secondFixedPoint_at_parMidPowerOnly_of_endpoint_lt`,
+`not_dualFixedPoint_and_anyFixedPoint_at_parMidPowerOnly_of_endpoint_lt`).
+
+`StockOwnFoldThresholdGammaRSecondOrder.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+second-order expansion of the pure-loss ratio at the large-`γr` boundary,
+`foldLossRatio S c r = c + (S − c)/r + (c (1 − S) r − S (S − c))/(r (S + r + r²))`
+(`foldLossRatio_gammaR_secondOrder`), with explicit quadratic remainder bound
+`|foldLossRatio S c r − c − (S − c)/r| ≤ (c (1 − S) + S |S − c|)/r²`
+(`abs_foldLossRatio_gammaR_secondOrder_remainder_le`), together with two-sided upper-Möbius
+quadratic remainder bounds on `q ≤ q₁ < 1`
+(`abs_foldUpperMobius_secondOrder_remainder_le_of_le`,
+`abs_foldUpperMobius_secondOrder_remainder_le_of_le_of_error`).
+
+`StockOwnOrbitCauchyRates.lean` (namespace `…OwnFixedPoint.Contraction`): quantitative comparison
+of own-reference orbits. Two unit-interval orbits separate at most geometrically
+(`dist_stockOwnIterFrom_pair_le`, `dist_stockOwnIterFrom_pair_le_pow`), consecutive displacements
+decay geometrically from the observable initial step (`dist_stockOwnIterFrom_succ_le`), and strict
+contraction makes every unit-interval orbit Cauchy without selecting a fixed point in advance
+(`cauchySeq_stockOwnIterFrom_of_contraction_lt_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

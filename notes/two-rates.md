@@ -989,6 +989,22 @@ release time (`independentBitReleaseTime_eq_expPairMinTime`, `independentBitRele
 rate form (`independentBitRateReleaseTime`, `independentBitRateReleaseTime_eq`,
 `independentBitRateReleaseTime_pos`).
 
+`TwoRatesBindingGain.lean` (namespace `SafeAgents.TwoRates`): a small later loss still makes a
+promise pay. The one-stay promise sum is strictly positive whenever the promised continuation
+count is strictly larger, with no ordering of `a` and `g` (`promiseSum_one_pos`); for constant
+continuations a promise pays in `V_L` exactly when the later-loss difference is below the promise
+sum (`waitHier_promise_pays_iff`); and for every finite-rate parameter tuple with `p₀ = 1` there
+are positive continuation losses giving a strict `V_L` decrease and strict long-term-power
+increase (`waitHier_exists_binding_gain_one`).
+
+`TwoRatesPlanTruncation.lean` (namespace `SafeAgents.TwoRates`): geometric truncation bounds for
+optimal plan coordinates. A coordinate-wise reciprocal-normalisation estimate
+(`dist_mul_div_le_normalisation_gap`), the common coordinate weight `roundBanPlanWeight` and the
+positive constant `roundBanPlanTruncationConst` give explicit geometric bounds for every in-horizon
+coordinate of the fixed-ban candidate (`dist_roundBanCandV_add_ban_le`, `dist_roundBanCandV_le`)
+and of the canonical optimal plan beyond the first negative crossing
+(`dist_roundOptimalPlan_le`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
