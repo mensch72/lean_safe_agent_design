@@ -416,6 +416,7 @@ import Trial.Power.Axioms.PlanCumulativeUse
 import Trial.Power.Axioms.PlanHorizonComparison
 import Trial.Power.Axioms.PlanHorizonGrowth
 import Trial.Power.Axioms.PlanHorizonMonotonicity
+import Trial.Power.Axioms.PlanLossAccounting
 import Trial.Power.Axioms.PlanPrefixAccounting
 import Trial.Power.Axioms.PlanResidualAccounting
 import Trial.Power.Axioms.PlanSuffixAccounting
@@ -572,6 +573,8 @@ import Trial.Power.OwnReference.LossRatioExplicitSharpnessFiveEighths
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoFifths
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoThirds
 import Trial.Power.OwnReference.MiddleCubicAllOrderStatics
+import Trial.Power.OwnReference.MiddleCubicCriticalGapBounds
+import Trial.Power.OwnReference.MiddleCubicCriticalPointSharpLocation
 import Trial.Power.OwnReference.MiddleCubicFourthOrderStatics
 import Trial.Power.OwnReference.MiddleCubicLinearCoefficientStatics
 import Trial.Power.OwnReference.MiddleCubicThirdOrderStatics
@@ -612,6 +615,7 @@ import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParRayLimits
 import Trial.Power.OwnReference.ParRayQuantitativeRates
+import Trial.Power.OwnReference.ParRaySecondOrderRates
 import Trial.Power.OwnReference.ParReferenceInflection
 import Trial.Power.OwnReference.ParReferenceInflectionMidpoint
 import Trial.Power.OwnReference.ParScaledOwnBranch
@@ -808,6 +812,7 @@ import Trial.Power.OwnReference.SwitchSteerBranch
 import Trial.Power.OwnReference.SwitchSteerOwn
 import Trial.Power.OwnReference.SwitchSteerOwnLimits
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
+import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
 import Trial.Power.OwnReference.ZeroSetProjection
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead

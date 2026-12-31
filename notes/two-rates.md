@@ -1895,6 +1895,24 @@ terminal-corrected count form, and equals total use minus prefix use
 (`roundResidualUse_eq_sum_Ico_roundUse`, `roundResidualUse_succ`,
 `roundResidualUse_eq_count_form_terminal`, `roundResidualUse_eq_totalUse_sub_prefixUse`).
 
+`PlanLossAccounting.lean` (namespace `SafeAgents.TwoRates.PlanLossAccounting`): loss accounting by
+dated use for the canonical round plan. The part of the loss attributed to stock used at date `s` is
+`roundMarginalLossContribution a g θ V s = roundMarginal a g θ V s * roundUse a V s`, and for every
+feasible plan the loss is the sum of these contributions (`roundLoss_eq_sum_roundMarginalLossContribution`,
+`roundLoss_eq_prefix_add_residual_roundMarginalLossContribution`). For a least-loss plan the
+pointwise complementary-slackness form holds, including zero-use dates: each contribution is the
+optimal price `roundLoss g θ K V / R` times the dated use
+(`roundMarginalLossContribution_eq_loss_div_mul_use_of_leastLoss`), so prefix and residual
+contributions are the price times prefix use, respectively residual stock
+(`roundPrefix_roundMarginalLossContribution_eq_loss_div_mul_prefixUse`,
+`roundResidual_roundMarginalLossContribution_eq_loss_div_mul_residualStock`). For the canonical plan
+this gives prefix and residual-stock accounting for marginal loss contributions and the canonical
+loss conservation law at an arbitrary stock-accounting cut: the optimal loss is the price times stock
+already used plus the price times stock still residual
+(`roundOptimalPlan_prefix_roundMarginalLossContribution_accounting`,
+`roundOptimalPlan_residual_roundMarginalLossContribution_accounting`,
+`roundOptimalLoss_eq_price_prefixUse_add_price_residualStock`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

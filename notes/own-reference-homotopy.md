@@ -3161,6 +3161,60 @@ explicitly (`iteratedDeriv_five_sqrt_criticalDiscriminant`,
 `iteratedDeriv_five_monicCubicUpperCriticalPoint`,
 `iteratedDeriv_five_monicCubicCriticalPointGap`).
 
+`UniformBoxUnitThetaThirdCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxUnitThetaThirdCertificates`): explicit certificates on
+the fresh unit-theta box `B = 1`, `ρ = 1/32`, `Θ = 1` and its rational member
+`(γh, ζ, γr, η, β) = (1/3, 2, 1/32, 2, 1)`. The start count is `10/9`, the hold loss `9509/10240`,
+the use loss `4773/5120`, the pointwise contraction constant `β/(1028 log 2)`
+(`stockStartCount_unitThetaThirdTuple`, `stockHoldLoss_unitThetaThirdTuple`,
+`stockUseLoss_unitThetaThirdTuple`, `stockOwnContractionConstant_unitThetaThirdTuple`); the tuple lies
+in the box (`unitThetaThirdTuple_mem_uniformBox`) whose uniform factor is below `1/32`
+(`uniformBoxContractionFactor_unitThetaThirdBox_lt_thirtysecond`); strict contraction at the tuple
+holds exactly below the linear strength threshold `1028 log 2`
+(`unitThetaThird_contraction_lt_one_iff`), the unit-strength constant is below `1/512`
+(`stockOwnContractionConstant_unitThetaThirdTuple_unit_lt_512th`), the tuple has a unique fixed point
+and four steps give a millionth certificate on the box and, at the tuple, three steps
+(`unitThetaThirdTuple_existsUnique_fixedPoint`,
+`dist_stockOwnIterFrom_unitThetaThirdBox_lt_millionth_of_four_le`).
+
+`MiddleCubicCriticalGapBounds.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicCriticalGapBounds`): sharp bounds on the middle-cubic
+critical-point gap. The critical discriminant is the sum of the two adjacent root-gap products
+(`monicCubic_criticalDiscriminant_eq_adjacentGaps`) and is bounded above and below in terms of the
+largest and sum of the root gaps (`monicCubic_criticalDiscriminant_bounds`), giving sharp
+quantitative separation bounds for the two critical points (`monicCubicCriticalPointGap_bounds`).
+Equally spaced roots attain the lower constant and a double-root boundary case the upper constant
+(`monicCubicEval_equallySpaced_factor`, `monicCubicCriticalPointGap_eq_lower_of_equallySpaced`,
+`monicCubicEval_doubleRoot_factor`, `monicCubicCriticalPointGap_eq_upper_of_doubleRoot`).
+
+`MiddleCubicCriticalPointSharpLocation.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicCriticalPointSharpLocation`): sharp four-sided
+location of the critical points from three ordered roots. For a monic cubic with ordered roots
+`u < v < w`, the lower critical point lies strictly between `(2u+v)/3` and `(u+v)/2`, and the upper
+strictly between `(v+w)/2` and `(v+2w)/3` (`monicCubicCriticalPoints_sharp_bracket_of_three_ordered_roots`,
+using the root-product derivative factorisation `monicCubic_deriv_eq_roots_product`); the normalized
+outer distances lie strictly between one third and one half of the adjacent root gap, and the
+complementary normalized brackets from the middle root also hold
+(`monicCubic_criticalPoint_normalized_bracket_of_three_ordered_roots`,
+`monicCubic_criticalPoint_middleGap_bracket_of_three_ordered_roots`). The polynomial `t(t-3)(t-8)`
+has critical points `4/3` and `6` with normalized positions `4/9` and `3/5`
+(`monicCubic_criticalPoints_rational_witness`).
+
+`ParRaySecondOrderRates.lean` (namespace `SafeAgents.Constrained.ParRaySecondOrderRates`):
+second-order refinement of the ray rates of `ParRayQuantitativeRates`. For the affine gap
+(`parRayAffineGap`), the exact sigmoid defect expands as `e^{-x} - e^{-2x} + e^{-3x}/3`
+(`one_sub_sigmoid_eq_exp_sub_sq_add_cube_div`), giving two-sided second-order bounds in `x` and in
+exponentials (`one_sub_sigmoid_second_order_bounds`, `one_sub_sigmoid_second_order_exp_bounds`); the
+normalized second-order coefficient of the defect tends to `-1`
+(`tendsto_one_sub_sigmoid_sub_exp_div_exp_sq_atTop`). On any two-action `Par` ray the same
+second-order exponential bounds hold, and with a strictly positive slope gap the normalized
+second-order defect coefficient tends to `-1`, the residual score affecting only the constant
+(`one_sub_law_withStrengths_ray_two_second_order_exp_bounds`,
+`tendsto_one_sub_law_withStrengths_ray_two_sub_exp_div_exp_sq_atTop`); the explicit high-point
+diagonal has the same bounds and limit
+(`one_sub_high_law_diagonal_second_order_exp_bounds`,
+`tendsto_one_sub_high_law_diagonal_sub_exp_div_exp_sq_atTop`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
