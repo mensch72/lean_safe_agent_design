@@ -2249,6 +2249,39 @@ if-and-only-if thresholds and positive boundary and reversal witnesses
 `nb7_prefix_two_boundary_and_reversal`, `nb7_suffix_one_boundary_and_reversal`,
 `nb7_suffix_two_boundary_and_reversal`).
 
+
+`WaitWeightFourteenthMomentAndFifthBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightFourteenthMomentAndFifthBinomialIndexMoments`): the exact
+fourteenth wait-weight moment with correction polynomial `waitWeightFourteenthQ` and recursion
+`waitWeightFourteenthQ_rec`, the division-free identity `waitWeight_fourteenthMoment` for
+arbitrary real rates and every horizon, its diagonal Faulhaber form
+`waitWeight_fourteenthMoment_diag`, and the all-order division-free binomial transforms weighted by
+the fifth power of the index for a single wait-weight sequence and for cross-convolutions, with
+their `x = 1` specialisations (`waitWeight_binomial_quintic_index_generating`,
+`waitWeight_binomial_quintic_index_sum`, `waitWeight_binomial_cross_quintic_index_generating`,
+`waitWeight_binomial_cross_quintic_index_sum`).
+
+`CrossThetaThreeQuartersSixteenthGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaThreeQuartersSixteenthGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 3/4`, `g = 1/16`, keeping
+`theta > 0` arbitrary. The first-interior base is `1/4` and the geometric ratio
+`k = (1/16)^(1/(theta+1))`, both strictly increasing in `theta` (`nb34s_roundK_strictMono`,
+`nb34s_roundC0_strictMono`, `nb34s_roundD_strictMono`), the no-ban regime holds for every
+`theta > 0` (`nb34s_threshold`, `nb34s_ban_eq_zero`, `nb34s_plan_eq_cand`), and both proper
+prefixes strictly decrease and both proper suffixes strictly increase between arbitrary
+`0 < theta < theta'` at every positive stock (`nb34s_prefix_one_strictAnti`,
+`nb34s_prefix_two_strictAnti`, `nb34s_suffix_one_strictMono`, `nb34s_suffix_two_strictMono`,
+`nb34s_prefix_full`). With `s = sqrt 2`, the exact values at `theta = 1` are `k = 1/4`,
+`c0 = 1/2`, `D = 37/32`, and at `theta = 3` are `k = 1/2`, `c0 = s/2`, `D = (16 + 3 s)/16`
+(`nb34s_k_one`, `nb34s_c0_one`, `nb34s_D_one`, `nb34s_k_three`, `nb34s_c0_three`, `nb34s_D_three`),
+with exact algebraic cross-theta-stock if-and-only-if thresholds and boundary and reversal witnesses
+(`nb34s_crossThetaStock_prefix_one_three_one_iff`,
+`nb34s_crossThetaStock_prefix_two_three_one_iff`,
+`nb34s_crossThetaStock_suffix_one_one_three_iff`,
+`nb34s_crossThetaStock_suffix_two_one_three_iff`, `nb34s_prefix_one_boundary_and_reversal`,
+`nb34s_prefix_two_boundary_and_reversal`, `nb34s_suffix_one_boundary_and_reversal`,
+`nb34s_suffix_two_boundary_and_reversal`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

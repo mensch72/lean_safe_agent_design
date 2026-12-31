@@ -4396,6 +4396,139 @@ the corrected conditional characterisations are proved
 `stockOwnFoldDiscriminant_neg_three_one_half_eta_three_one`,
 `stockOwnFoldDiscriminant_pos_iff_upper_lt_of_log_two_lt_three_one_half_eta_three`).
 
+
+`ParCurvedSeventhOrderRates.lean` (namespace `SafeAgents.Constrained.ParCurvedSeventhOrderRates`):
+seventh-order defect rates along curved two-action `Par` paths. The quantitative septic exponential
+Taylor remainder bound `mul_pow7_exp_div_taylor_error_bound` (constant `(1/35840) |a|^8 / t`), its
+limit form `tendsto_mul_pow7_exp_div_sub_one_sub_sub_sub_sub_sub_sub`, the exact seventh-order
+alternating sigmoid expansion `one_sub_sigmoid_eq_seventh_sum_add_remainder` and two-sided bounds
+`one_sub_sigmoid_seventh_order_bounds`, the normalized curved sigmoid defect limit
+`tendsto_curved_sigmoid_defect_seventh_order` (gap `t S + R + C / t`, `S > 0`, limit `-C^7/5040`),
+the lift to every two-action curved strength path `tendsto_curve_one_sub_law_defect_seventh_order`,
+the high-point specialization `tendsto_high_law_curved_defect_seventh_order`, its exact
+specialisations at `1`, `2`, `1/2`, `3/2`, `4/3` and `3/4`
+(`tendsto_high_law_curved_defect_seventh_order_one`, `..._two`, `..._half`, `..._three_halves`,
+`..._four_thirds`, `..._three_quarters`) and the two-sided path bounds
+`one_sub_law_withStrengths_curve_seventh_order_bounds`.
+
+`UniformBoxOcticThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxOcticThetaCertificates`): the fresh uniform
+contraction box `B = 2`, `rho = 1/2048`, `Theta = 8` and tuple `(1, 1, 1/2048, 8, 2)`. Exact losses
+(`stockHoldLoss_octicTuple` = `4196353/1073741824`, `stockUseLoss_octicTuple` = `18433/4194304`),
+pointwise constant (`stockOwnContractionConstant_octicTuple` = `522495 beta / (16785412 log 2)`, at
+`beta = 2` equal to `522495/(8392706 log 2)`), uniform factor `uniformBoxContractionFactor_octicBox`
+= `1/(16 log 2)` with window `(9/100, 1/11)` (`uniformBoxContractionFactor_octicBox_window`,
+`log_two_octic_window`), pointwise constant below `1/11` on the box
+(`octicBox_stockOwnContractionConstant_lt_eleventh`), the sharpness witness
+`not_octicBox_uniform_bound_four_forty_fifths`, the ratio `4179960/4196353` with window
+`(254/255, 255/256)` (`stockOwnContractionConstant_octicTuple_ratio`, `octicTuple_ratio_window`),
+the contraction threshold `beta < 16785412 log 2 / 522495`
+(`octicTuple_contraction_lt_one_iff`) and the exact gap `16393/(67141648 log 2)`
+(`uniformBoxContractionFactor_sub_octicTuple`). The halve-rate/shift-Theta law identifies the
+uniform factor with the septic box (`uniformBoxContractionFactor_octicBox_eq_septicBox`), doubling
+the stock rate preserves box membership (`octicBox_subset_rateDoubledBox`,
+`uniformBoxContractionFactor_octicBox_rateDoubled`), and unique fixed points and six-step
+millionth certificates and the majorant `(1/11)^n` are recorded
+(`octicTuple_existsUnique_fixedPoint`, `existsUnique_stockOwnFixedPoint_octicBox`,
+`dist_stockOwnIterFrom_octicBox_lt_millionth_of_six_le`,
+`dist_stockOwnIterFrom_succ_octicBox_lt_millionth_of_six_le`,
+`stockOwnIterOne_sub_half_octicBox_lt_millionth_of_six_le`,
+`dist_stockOwnIterFrom_octicTuple_le_eleventh_pow`,
+`dist_stockOwnIterFrom_octicTuple_lt_millionth_of_six_le`).
+
+`TwoOneOneSliceCounterexamples.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.TwoOneOneConditionalCounterexamples`): fresh rational
+fold-threshold counterexamples on the slice `(gamma_h, zeta, eta) = (2, 1, 1)`, with `S = 1/3` and
+`c = 1/2`. The pure-loss ratio `(3 gamma_r^2 + 2 gamma_r + 2)/(6 gamma_r^2 + 6 gamma_r + 2)` has
+fibres described exactly by `r1 = r2` or `(r1 - 1)(r2 - 1) = 7/3`
+(`stockOwnLossRatio_two_one_one_eq_iff`, `stockOwnLossRatio_two_one_one_partner`); the distinct
+discounts `2` and `10/3` share ratio `9/19` and both thresholds
+(`stockOwnLossRatio_two_one_one_two`, `stockOwnLossRatio_two_one_one_ten_thirds`,
+`stockOwnFoldStrengthThreshold_two_one_one_two_eq_ten_thirds`), while `1` has ratio `1/2` and `10`
+has ratio `161/331`, refuting the unconditional equality and strict laws and showing both
+thresholds are monotone in neither direction (`not_unconditional_stockOwnFoldStrengthThreshold_eq_iff_gammaR_two_one_one`,
+`not_monotone_stockOwnFoldStrengthThreshold_gammaR_two_one_one`,
+`not_antitone_stockOwnFoldStrengthThreshold_gammaR_two_one_one` and the lower analogues). The ratio
+has its unique minimum on `(0, infinity)` at `1 + sqrt 21 / 3` with value `2 - sqrt 21 / 3`
+(`twoOneOneCritical_root`, `stockOwnLossRatio_two_one_one_critical_value`), and exact radical
+threshold values at `gamma_r = 1` are `log 2 * (3 +- 2 sqrt 2)`
+(`stockOwnFoldStrengthThreshold_two_one_one_one_value`,
+`stockOwnFoldLowerStrengthThreshold_two_one_one_one_value`); rational discriminant witnesses and the
+corrected conditional discriminant laws close the file
+(`not_discriminant_pos_imp_log_two_lt_two_one_one_one`,
+`not_log_two_lt_imp_discriminant_nonneg_two_one_one_one`).
+
+`FoldMobiusSixThirtyFifthsFourTwentyFirsts.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FoldMobiusSixThirtyFifthsFourTwentyFirsts`): exact iterates of
+the fold argument maps at `L = 6/35` (upper) and `L = 4/21` (lower). The upper map gives
+`6 (21^n - 20^n)/(15 * 21^n - 14 * 20^n)` from zero and
+`(16 * 21^n - 15 * 20^n)/(40 * 21^n - 35 * 20^n)` from `1/5`, with fixed points `2/5` and `3/7`;
+the lower map gives `4 (24^n - (-7)^n)/(28 * 24^n + 3 * (-7)^n)` from zero and
+`(11 * 24^n + 20 * (-7)^n)/(77 * 24^n - 15 * (-7)^n)` from `1/2`, with fixed points `1/7` and
+`-4/3`. Denominator positivity, displacement from the attracting fixed point, confinement and
+parity-oscillation certificates and exact early values are recorded
+(`foldUpperArgMap_sixThirtyFifths_iterate_zero`,
+`foldUpperArgMap_sixThirtyFifths_iterate_oneFifth`,
+`foldLowerArgMap_fourTwentyFirsts_iterate_zero`,
+`foldLowerArgMap_fourTwentyFirsts_iterate_half` and the remaining lemmas).
+
+`FiveFortyFirstsBridge.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FiveFortyFirstsBridge`): the fresh rational bridge at
+`(3, 1, 5/41, 1)`: conic `2 r^2 + r + 1 = (44/41)^2`, wait weights `46/41`, `1911/1681` and
+`78476/68921`, hold and use losses `484/1681 = (22/41)^2` and `2601/6724 = (51/82)^2`, ratio
+`1936/2601 = (44/51)^2` with square root `44/51`, upper threshold `(95/7) log 2`, lower threshold
+`(7/95) log 2`, gap exceeding `13 log 2`, threshold product, discriminant factorisation and
+double-root quadratics, the own-reference/`Par` law and odds, and the separated-thresholds law
+(`waitWeight_five_fortyfirsts_one`, `waitWeight_five_fortyfirsts_two`,
+`waitWeight_five_fortyfirsts_three`,
+`stockHoldLoss_three_one_five_fortyfirsts_one_eq_sq`,
+`stockUseLoss_three_one_five_fortyfirsts_one_eq_sq`,
+`stockOwnLossRatio_three_one_five_fortyfirsts_one_eq_sq`,
+`sqrt_stockOwnLossRatio_three_one_five_fortyfirsts_one`,
+`stockOwnFoldStrengthThreshold_three_one_five_fortyfirsts_one`,
+`stockOwnFoldLowerStrengthThreshold_three_one_five_fortyfirsts_one`,
+`stockOwnFoldThresholdGap_three_one_five_fortyfirsts_one`,
+`stockOwnFoldThresholds_three_one_five_fortyfirsts_one_product`,
+`thirteen_log_two_lt_stockOwnFoldThresholdGap_three_one_five_fortyfirsts_one` and the remaining
+theorems).
+
+`FoldMobiusSixThirtyFifthsIterates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FoldMobiusSixThirtyFifthsIterates`): the exact orbit of the
+upper map at `L = 6/35` from `1/4`,
+`(foldUpperArgMap (6/35))^[n] (1/4) = (10 * 21^n - 9 * 20^n)/(25 * 21^n - 21 * 20^n)`, with
+positive denominator, fixed points `2/5` and `3/7`, displacement
+`x_n - 2/5 = -3 * 20^n/(5 (25 * 21^n - 21 * 20^n))`, positivity and confinement below `2/5`,
+strict successor increase, `StrictMono` of the orbit, a geometric shortfall bound and exact
+values `x_1`, `x_2`, `x_3` (`foldUpperArgMap_sixThirtyFifths_iterate_quarter`,
+`sixThirtyFifthsQuarterDenominator_pos`,
+`foldUpperArgMap_sixThirtyFifths_iterate_quarter_sub_twoFifths`,
+`foldUpperArgMap_sixThirtyFifths_iterate_quarter_strictMono`,
+`foldUpperArgMap_sixThirtyFifths_iterate_quarter_twoFifths_sub_le`,
+`foldUpperArgMap_sixThirtyFifths_iterate_quarter_one`,
+`foldUpperArgMap_sixThirtyFifths_iterate_quarter_two`,
+`foldUpperArgMap_sixThirtyFifths_iterate_quarter_three`).
+
+`MiddleCubicGapRatioNinthDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioNinthDerivatives`): the explicit ninth
+derivative `middleCubicNormalizedGapNinthDeriv` with its derivative chain
+(`hasDerivAt_middleCubicNormalizedGapEighthDeriv`,
+`deriv_middleCubicNormalizedGapEighthDeriv`,
+`hasDerivAt_deriv_deriv_deriv_deriv_deriv_deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`,
+`deriv_deriv_deriv_deriv_deriv_deriv_deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`), sign
+certificates (`middleCubicNormalizedGapNinthDeriv_neg_of_le_17_2`,
+`middleCubicNormalizedGapNinthDeriv_pos_of_ge_35_4`), shape consequences
+(`middleCubicNormalizedGapEighthDeriv_strictAntiOn_Icc_zero_17_2`,
+`middleCubicNormalizedGapEighthDeriv_strictMonoOn_Ici_35_4`,
+`middleCubicNormalizedGapSeventhDeriv_concaveOn_Icc_zero_17_2`,
+`middleCubicNormalizedGapSeventhDeriv_convexOn_Ici_35_4`), the unique zero bracket in `(17/2, 35/4)`
+(`existsUnique_middleCubicNormalizedGapNinthDeriv_eq_zero`) and the exact values at `0`, `1`,
+`9/56`, `56/9`, `32/45`, `45/32` (`middleCubicNormalizedGapNinthDeriv_zero`,
+`middleCubicNormalizedGapNinthDeriv_one`,
+`middleCubicNormalizedGapNinthDeriv_nine_fiftysixths`,
+`middleCubicNormalizedGapNinthDeriv_fiftysix_ninths`,
+`middleCubicNormalizedGapNinthDeriv_thirtytwo_fortyfifths`,
+`middleCubicNormalizedGapNinthDeriv_fortyfive_thirtytwos`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
