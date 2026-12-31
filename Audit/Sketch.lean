@@ -423,6 +423,7 @@ import Trial.Power.Axioms.TwoRatesChoiceWait
 import Trial.Power.Axioms.TwoRatesDateStatics
 import Trial.Power.Axioms.TwoRatesDiscountLimits
 import Trial.Power.Axioms.TwoRatesChoices
+import Trial.Power.Axioms.TwoRatesContinuousMarginal
 import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesGeneralAccount
@@ -433,6 +434,7 @@ import Trial.Power.Axioms.TwoRatesHoldFirst
 import Trial.Power.Axioms.TwoRatesHoldFirstFeasibility
 import Trial.Power.Axioms.TwoRatesHorizonAsymptotics
 import Trial.Power.Axioms.TwoRatesHorizonTail
+import Trial.Power.Axioms.TwoRatesHorizonTruncation
 import Trial.Power.Axioms.TwoRatesIndependentBits
 import Trial.Power.Axioms.TwoRatesInfMarginal
 import Trial.Power.Axioms.TwoRatesLaws
@@ -475,6 +477,7 @@ import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParBranchOrder
+import Trial.Power.OwnReference.ParBranchOrderRefinements
 import Trial.Power.OwnReference.ParContinuity
 import Trial.Power.OwnReference.ParCrossLawPositiveStrength
 import Trial.Power.OwnReference.ParFiniteComponentBase
