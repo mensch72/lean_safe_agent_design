@@ -945,8 +945,10 @@ Whether a varying-power model admits such a `W₀` — or two steady policies �
 situations have different fixed powers (`poweredData`, `waypoints`, `goalCount`,
 `counts_eq_goalCount`, `powerOf_upper`, `powerOf_lower`), proves the powered room equation has a
 unique positive root (`poweredRoom_ratio_unique`) and computes the rule ratios at both situations
-(`rule_upper_ratio`, `rule_lower_ratio`); the backward uniqueness theorem for this chain is not yet
-proved.
+(`rule_upper_ratio`, `rule_lower_ratio`). `Trial/Rules/EndlessPoweredUnique.lean` proves the
+backward uniqueness for this chain: any two steady policies agree (`steady_policy_unique`,
+`steady_exactly_one_of_positiveDurations`) for `0 ≤ β ≤ η`, `ξ ≠ 0`, `p₀ > 0`, `v > 0` and
+positive durations, without `SameTime`.
 
 ### 7.2 When it is uncertain which of several models holds
 
