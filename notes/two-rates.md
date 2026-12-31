@@ -891,6 +891,27 @@ certificate for its tail through the whole horizon (`roundBellmanFrom_zero_iff`,
 (`roundBellmanFrom_roundCons`, `roundLeastLossFrom_roundCons_iff`) and with tail optimality
 (`roundBellmanFrom_tail_and_least`).
 
+Discount endpoints and round-optimum statics (`TwoRatesOptimalDiscountEndpoints.lean`, namespace
+`SafeAgents.TwoRates`): on a fixed finite horizon the optimal ban is monotone in the discount and
+bounded by `K − 1`, so it is eventually constant at the unit-discount endpoint
+(`roundOptimalBanLeftOne`, `eventually_roundOptimalBan_eq_leftOne`,
+`roundOptimalBanLeftOne_lt`), while at zero discount the strict no-ban threshold holds eventually
+(`eventually_round_noBan_threshold_zero`, `eventually_roundOptimalBan_eq_zero`). These observations
+transfer the fixed-candidate boundary limits to the canonical optimal value and plan
+(`tendsto_roundOptimalLoss_zero`, `tendsto_roundOptimalL_zero`, `tendsto_roundOptimalLoss_one`,
+`tendsto_roundOptimalL_one`, `tendsto_roundOptimalPlan_zero_date`,
+`tendsto_roundOptimalPlan_one_date`), with strict comparisons in the discount and in `a`
+(`roundOptimalLoss_lt_of_discount_lt`, `roundOptimalL_lt_of_discount_lt`,
+`roundOptimalLoss_lt_of_a_lt`, `roundOptimalL_lt_of_a_lt`).
+
+The piecewise-exponential plan of the continuous-stock model (`TwoRatesContinuousTheoremC.lean`,
+namespace `SafeAgents.TwoRates.ContinuousStock`): the combined discount rate `rateSum`, the initial
+ban `ban`, the tail rate `tailRate`, the count `count` and use rate `use`, the integrand
+`integrand`, the cumulative marginal value `marginal` and the constant price `price`, with their
+elementary properties (`ban_pos`, `ban_exp`, `ban_exp_alt`, `tailRate_mul_succ`, `count_pos`,
+`count_eq_before`, `count_eq_after`) and two calculus lemmas used in the marginal calculation
+(`exp_sub_one_le_mul_exp`, `integral_exp_mul`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

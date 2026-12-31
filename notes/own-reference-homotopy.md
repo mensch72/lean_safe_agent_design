@@ -1923,6 +1923,38 @@ irrelevant strength (`high_own_law_betaP_independent`, `low_own_law_betaA_indepe
 low, middle and high reference branches are uniformly separated
 (`high_own_law_true_lt_penaltyHigh_own_law_true_iff`).
 
+`StockOwnFoldThresholdEtaInfinityRates.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+explicit large-`η` convergence rates for both fold thresholds. The stock loss ratio is bounded by
+the sum of two powers with exponent `−η / ζ`
+(`foldLossRatio_le_stockEtaLossRatioBound`, the explicit bounds `stockEtaLossRatioBound` and
+its square root `stockEtaSqrtRatioBound` with `sqrt_foldLossRatio_stock_le_stockEtaSqrtRatioBound`
+and `tendsto_stockEtaSqrtRatioBound_eta_atTop`, eventually at most `1 / 2`:
+`eventually_stockEtaSqrtRatioBound_le_half`). The Möbius bounds then give
+`|lower threshold − log 2| ≤ 2 (log 2) · stockEtaSqrtRatioBound`
+(`abs_stockOwnFoldLowerStrengthThreshold_eta_atTop_sub_log_two_le`) and, once the bound is at most
+`1 / 2`, `|upper threshold − log 2| ≤ 8 (log 2) · stockEtaSqrtRatioBound`
+(`abs_stockOwnFoldStrengthThreshold_eta_atTop_sub_log_two_le_of_le_half`,
+`eventually_abs_stockOwnFoldStrengthThreshold_eta_atTop_sub_log_two_le`).
+
+`StrictAggregationDominance.lean` (namespace `…SwitchOwn.Aggregations`): strict separation and
+uniqueness for dominated aggregations. On `Ioo 0 1`, componentwise endpoint dominance gives strict
+capability separation exactly when an endpoint inequality is strict
+(`capability_lt_secondCapability_iff_of_endpoint_le`,
+`dualCapability_lt_anyCapability_iff_of_endpoint_le`); for `κ ≠ 0` and a capability above the floor
+`ε`, strict capability order reverses into strict measure order
+(`scalarMeasure_lt_of_capability_lt`, `secondMeasure_lt_measure_of_endpoint_lt`,
+`anyMeasure_lt_dualMeasure_of_endpoint_lt`); the fixed-point collapses transport uniqueness in both
+directions (`existsUnique_anyFixedPoint_iff_existsUnique_secondFixedPoint_of_endpoint_le`,
+`existsUnique_dualFixedPoint_iff_existsUnique_general_of_endpoint_le`) and at nonnegative strength
+uniqueness is equivalent to coincidence of the least and greatest fixed points
+(`existsUnique_anyFixedPoint_iff_anyLeast_eq_anyGreatest`,
+`existsUnique_dualFixedPoint_iff_dualLeast_eq_dualGreatest`); all of this is specialised to strict
+cross-law inequalities at the middle `Par` pure-power reference
+(`dualCapability_lt_anyCapability_at_parMidPowerOnly_iff`,
+`secondMeasure_lt_measure_at_parMidPowerOnly_of_endpoint_lt`,
+`anyMeasure_lt_dualMeasure_at_parMidPowerOnly_of_endpoint_lt`,
+`anyMeasure_lt_measure_at_parMidPowerOnly_of_endpoint_lt`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

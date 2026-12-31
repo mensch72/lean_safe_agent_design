@@ -2,13 +2,16 @@ import Trial.Power.Axioms.TwoRates
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
-# The marginal certificate for the continuous-stock plan
+# The piecewise-exponential plan of the continuous-stock model
 
-This file formalises the explicit piecewise-exponential plan in Section 6 of
-`notes/two-rates.md` and evaluates the marginal integral `M` from that section.
-The main results show that `M` is strictly below its price before the initial
-ban and equals the price throughout the active tail.  This is the marginal
-calculation that the note previously checked only numerically.
+This file sets up the explicit piecewise-exponential plan of Section 6 of
+`notes/two-rates.md`: the combined discount rate `rateSum`, the initial ban `ban`,
+the tail rate `tailRate`, the count `count` and use rate `use`, the integrand and
+cumulative marginal value `marginal`, and the constant price `price`, together with
+their elementary properties (`ban_pos`, `ban_exp`, `ban_exp_alt`, `tailRate_mul_succ`,
+`count_pos`, `count_eq_before`, `count_eq_after`).  Two calculus lemmas used in the
+marginal calculation are proved here: `exp_sub_one_le_mul_exp` and
+`integral_exp_mul`.
 -/
 
 namespace SafeAgents.TwoRates.ContinuousStock
