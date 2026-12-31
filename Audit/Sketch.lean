@@ -1348,6 +1348,7 @@ import Trial.Power.WholeMetricTop
 import Trial.Power.WideError
 import Trial.Power.WideFix
 import Trial.Power.WideGrid
+import Trial.Power.WideGridCounter
 import Trial.Power.WideGridLimit
 import Trial.Power.WideGridLow
 import Trial.Power.WideGridNoZero

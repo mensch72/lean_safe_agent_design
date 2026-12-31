@@ -1547,10 +1547,11 @@ constant on cells is the continuum integral (`integral_gridDens_mul_eq`), and if
 (`gridV_eq_wideV`, `gridV_eq_wideV_of_variesNoZero`), with no condition on zeros. In the other
 direction, a finite one-move model with `ζ = 1/2`, one cell of `N + 1` points and a density that
 is `1` at one point and `0` elsewhere has `countDens = 1` at that point and `0` elsewhere and
-`gridDens = (N + 1)^(−1/2)` everywhere (`.ultramath/smybqjm9u/m7/Counterexample.lean`, computes
-the model, `counterModel_ok`, `counterGridDens`, `counterCountDens`): the grid count would be
-`1 + √(N + 1)` against the continuum count `2`, so no relative bound holds without `land`; the
-last comparison is not yet a merged theorem.
+`gridDens = (N + 1)^(−1/2)` everywhere (`Trial/Power/WideGridCounter.lean`: `counterModel_ok`,
+`counterGridDens`, `counterCountDens`). There the grid count is `1 + √(N + 1)`
+(`counterGridV_false`) against the continuum count `2` (`counterWideV_false`), so for every `T`
+there is `N` with `gridV > 2 ^ T * wideV` (`counter_gap`): no relative bound holds without the
+zero-uniformity of `land`.
 
 *An example* (`WideKeep.lean`). The person drives along the track of the last example, but the
 steering can be in order or worn. The greatest density of the error is `G₁` if it is in order and

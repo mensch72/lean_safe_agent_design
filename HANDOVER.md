@@ -134,7 +134,9 @@ relationship between the two gammas narrowly?"
   `Trial/Power/WideGridNoZero.lean` drops zero-uniformity of densities within a cell
   (`WideModel.VariesNoZero`): at `ζ = 1` with one way to aim and `next` constant on cells the grid
   count equals the continuum count (`gridV_eq_wideV`), with the exact cell-mean identity
-  `integral_gridDens_mul_eq`.
+  `integral_gridDens_mul_eq`. `Trial/Power/WideGridCounter.lean` shows the relative bound fails
+  without zero-uniformity (`counter_gap`: for every `T` a finite one-move model with
+  `gridV > 2 ^ T * wideV`, `ζ = 1/2`, `counterGridV_false`, `counterWideV_false`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
