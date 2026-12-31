@@ -81,8 +81,9 @@ relationship between the two gammas narrowly?"
   those two notes and in the commit messages on `main`; the list is not repeated here (removed
   on 31 December 2026 to keep this file short: it had grown to a single 43 000-character line).
 - Concrete numbers marked by hand in the paper: `Trial/Power/ByHandChecks*.lean` check the numbers
-  behind X273, X265, X109 (corrected from 0.76 to 0.77), X178, X250 and X121; X179, X196 and the
-  continuous T0 formula remain by hand.
+  behind X273, X265, X109 (corrected from 0.76 to 0.77), X178, X250, X121, X179 and X196, with
+  the continuous-stock identities in `ByHandChecksStock.lean`; only the continuous T0 formula
+  remains by hand.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
