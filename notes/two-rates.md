@@ -1118,6 +1118,29 @@ homogeneity and strict loss decrease along positive scaling rays
 `roundLoss_roundFixedTwo`, `roundLeastLossFrom_two_date_one_eq`, `roundLeastLossFrom_two_loss_eq`)
 closed forms are recorded.
 
+`TwoRatesFixedStateRegimes.lean` (namespace `SafeAgents.TwoRates`): the two regimes of the two-round
+fixed-state optimum. The largest feasible date-one count `roundFixedTwoNext` is the minimum of the
+step bound `x/a` and the stock bound `(R − x)/(1 − a)`, which cross at `x = a·R`
+(`roundFixedTwo_div_le_iff`, `roundFixedTwoNext_eq_div_of_le`,
+`roundFixedTwoNext_eq_stock_div_of_ge`, `roundFixedTwoNext_eq_of_eq`); the tight constraint is
+identified on each side (`roundFixedTwo_step_eq_of_le`, `roundFixedTwo_stock_eq_of_ge`,
+`roundTotalUse_roundFixedTwo_lt_of_lt`, `roundFixedTwo_step_lt_of_gt`,
+`roundFixedTwo_boundary_tight`), and the optimal two-round loss has closed forms in both regimes
+(`roundLoss_roundFixedTwo_of_le`, `roundLoss_roundFixedTwo_of_ge`). Two numerical instances are
+evaluated exactly (step-limited loss `9/4`, stock-limited loss `11/12`, with tight constraints).
+
+`TwoRatesFixedStateValueConvexity.lean` (namespace `SafeAgents.TwoRates`): regularity of the
+fixed-state least-loss value in the initial count. It defines `roundFixedStateValue`
+(`roundFixedStateValue_eq`) and proves mixing convexity (`roundFixedStateValue_mix_le`) and strict
+convexity (`roundFixedStateValue_mix_lt`) in the initial count, positivity
+(`roundFixedStateValue_pos`), convexity and strict convexity on any convex feasible domain
+(`convexOn_roundFixedStateValue_of_feasible`, `strictConvexOn_roundFixedStateValue_of_feasible`),
+local Lipschitzness and continuity on open convex feasible domains
+(`locallyLipschitzOn_roundFixedStateValue_of_feasible`,
+`continuousOn_roundFixedStateValue_of_feasible`, `continuousAt_roundFixedStateValue_of_feasible`),
+and continuity on `Ioo 0 R` for `a < 1` and `K ≥ 2`
+(`continuousOn_roundFixedStateValue_Ioo_of_lt_one`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

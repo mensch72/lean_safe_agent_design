@@ -2181,6 +2181,26 @@ penalty-high/middle, middle/low and middle/penalty-low differences cross `1` in 
 `midRef_sub_penaltyLowRef_lt_one_iff`, `midRef_sub_penaltyLowRef_eq_one_iff`,
 `one_lt_midRef_sub_penaltyLowRef_iff`).
 
+`ParStrictFixedPointSeparationBelowHalf.lean` (namespace `…SwitchOwn.Aggregations`): strict
+aggregation separation at every `x < 1/2`, generalising the `midRef`-only results. In the
+increasing orientation no positive-strength general fixed point lies below `1/2`, with unit-interval
+bounds taken from the fixed point itself (`not_generalFixedPoint_of_lt_half_of_increasing`), and
+endpoint-dominance collapses give the four pairwise separation theorems
+(`not_generalFixedPoint_and_secondFixedPoint_of_lt_half_of_endpoint_lt`,
+`not_generalFixedPoint_and_anyFixedPoint_of_lt_half_of_endpoint_lt`,
+`not_dualFixedPoint_and_secondFixedPoint_of_lt_half_of_endpoint_lt`,
+`not_dualFixedPoint_and_anyFixedPoint_of_lt_half_of_endpoint_lt`) and the unified class-separation
+result (`not_generalOrDual_and_secondOrAny_of_lt_half_of_endpoint_lt`).
+
+`StockOwnFoldThresholdGammahInfinitySecondOrder.lean` (namespace
+`…OwnFixedPoint.FoldThresholdRates`): second-order fold-threshold expansions at large `γh`. The
+upper-Möbius bound on the fixed ratio box (`abs_foldUpperMobius_sub_linear_sub_le_of_le`) and the
+quadratic expansion of the loss ratio give explicit threshold-level expansions for the lower and
+upper fold thresholds as `γh → ∞`
+(`abs_stockOwnFoldLowerStrengthThreshold_gammah_atTop_secondOrder_le`,
+`abs_stockOwnFoldStrengthThreshold_gammah_atTop_secondOrder_le`), subtracting the `S = 0` limit and
+the exact first-order term in `stockLossS`, with remainder at most a constant times `γh^(−2η)`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
