@@ -1124,7 +1124,13 @@ summable (`summable_mul_likelihood_of_seenChanceTsum_pos`), the posterior is aga
 converges (`seen_mul_afterTsum_of_pos`). Without summability a `tsum` is zero
 (`Trial/Power/UncertainCountableObstruction.lean`: `normalization_collapse_of_not_summable`), and
 `Trial/Power/UncertainCountableExample.lean` evaluates a non-vacuous geometric example
-(`geometric_bayes_example`). The countable time rule itself is still open.
+(`geometric_bayes_example`). For countably many models the time rule holds too
+(`Trial/Power/UncertainCountableTime.lean`): with `IsLawTsum p`, each `T m s` a law and a common
+discount `a`, if in each model `TimeRule η κ a (T m) (levelP ξ w (I m ·)) (L m)` and the weighted
+series `∑' m, p m * lowOf η (L m s)` and `∑' m, p m * lowOf η (levelP ξ w (I m s))` are summable,
+then the order-η mean over the models `levelPCount η p f = levelL η (∑' m, p m * lowOf η (f m))`
+obeys the belief rule with `tsum` (`beliefs_timeRule_tsum`). The case `η = 0` and a
+model-dependent discount are not included.
 
 ### 7.3 Which chance counts if others act, too
 
@@ -1901,9 +1907,9 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   needed is settled where every play ends (Section 6); whether each of them is still needed if the
   limits of cut plays are asked as well is open, since a rival formula need not have such limits.
 * Models that are uncertain among several (Section 7.2): infinitely many models beyond a belief
-  supported on a finite set (the countable Bayes update is done, the countable time rule is not);
-  and the rule on a hierarchy follows only from a per-hierarchy rule that is assumed, not from
-  the counts of the hierarchy with a random wait.
+  supported on a finite set (the countable Bayes update and the time rule for `η ≠ 0` are done;
+  `η = 0` and model-dependent discounts are not); and the rule on a hierarchy follows only from a
+  per-hierarchy rule that is assumed, not from the counts of the hierarchy with a random wait.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly

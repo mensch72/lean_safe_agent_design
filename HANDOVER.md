@@ -264,6 +264,8 @@ relationship between the two gammas narrowly?"
   `Trial/Power/UncertainCountable.lean`: countable Bayes update with `tsum` (`beliefAfterTsum_law`,
   `seen_mul_afterTsum_of_pos`); `UncertainCountableExample.lean`: geometric example;
   `UncertainCountableObstruction.lean`: non-summability collapses the normalisation.
+  `Trial/Power/UncertainCountableTime.lean`: the countable belief time rule (`levelPCount`,
+  `beliefs_timeRule_tsum`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
