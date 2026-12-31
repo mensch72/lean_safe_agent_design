@@ -1049,6 +1049,28 @@ say-sum surplus. On the side with ratio at least one the linear summand gives
 `g/a` reads `K + max (a/g) (g/a) ≤ max (geomSum (a/g) (K + 1)) (geomSum (g/a) (K + 1))`
 (`geomSum_ratio_max_ge_nat_add_max`).
 
+`TwoRatesFixedStateExistence.lean` (namespace `SafeAgents.TwoRates`): existence of a fixed-state
+least-loss plan, the construction missing from the certificate predicate. Clipping to the horizon
+(`roundClip`) preserves feasibility and loss; the feasible set is cut out by the compact box
+`roundFixedBox` and the closed step constraints `roundStepConstraints`
+(`isCompact_roundFixedBox`, `isClosed_roundStepConstraints`, `isCompact_roundFixedCompactSet`), loss
+is continuous on the positive orthant (`continuousOn_roundLoss_of_pos`) and blows up near zero
+(`roundLossFloor`), so the extreme value theorem gives
+`exists_roundLeastLossFrom_of_feasible_pos` and `exists_roundLeastLossFrom_of_feasible`: from any
+feasible fixed-state plan a least-loss plan exists. The constant plan is feasible when
+`0 < a ≤ 1`, `x > 0` and `K x ≤ R`, giving `exists_roundLeastLossFrom_of_large_stock`, and the
+zero horizon is `exists_roundLeastLossFrom_zero`. Every feasible fixed-state problem therefore has
+a recursively certified optimum (`exists_roundBellmanFrom_of_feasible`).
+
+`TwoRatesBindingGainGeneral.lean` (namespace `SafeAgents.TwoRates`): binding gain for a general unit
+volume and every positive horizon. For constant continuations and any unit volume `p₀ > 0` a
+promise pays in `V_L` exactly when the later-loss difference is below the `K`-stay promise sum
+(`waitHier_promise_pays_iff_gen`); every term of the promise sum is strictly positive when the
+promised continuation count is strictly larger (`promiseSum_pos_of_waitCount_lt`); raising the
+continuation count strictly lowers `V_L` and raises long-term power at every positive horizon
+(`waitHier_binding_gain_of_lt_gen`, `waitHier_binding_gain_gen`,
+`waitHier_exists_binding_gain_gen`, `waitHier_exists_binding_gain_small_loss_gen`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
