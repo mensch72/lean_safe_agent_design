@@ -1913,6 +1913,19 @@ already used plus the price times stock still residual
 `roundOptimalPlan_residual_roundMarginalLossContribution_accounting`,
 `roundOptimalLoss_eq_price_prefixUse_add_price_residualStock`).
 
+`PlanPriceCoordinateAccounting.lean` (namespace `SafeAgents.TwoRates.PlanPriceCoordinateAccounting`):
+price-coordinate accounting for the canonical round plan. The optimal loss is the cumulative marginal
+at the optimal ban date times the stock (`roundOptimalLoss_eq_optimalBan_marginal_mul_stock`). On
+every date after the canonical ban the discounted tail weight equals `(1 - a)` times the optimal
+price `loss / R` (`roundOptimalPlan_tail_weight_eq_price_mul_one_sub_a`), so the tail loss term is the
+price times the plan coordinate (`roundOptimalPlan_tail_loss_term_eq_price_mul_coordinate`) and the
+optimal loss decomposes as the prefix loss up to the first post-ban date plus `(1 - a) (loss / R)`
+times the sum of the remaining plan coordinates
+(`roundOptimalLoss_eq_prefix_add_price_mul_tail_coordinates`); in suffix form, restarting the
+discount clock at the first post-ban date multiplies the remaining loss by `g ^ (s + 1)` and that
+scaled suffix loss is the price-coordinate sum
+(`roundOptimalPlan_scaled_suffix_loss_eq_price_mul_tail_coordinates`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

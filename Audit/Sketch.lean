@@ -419,6 +419,7 @@ import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.PlanLossAccounting
 import Trial.Power.Axioms.PlanPrefixAccounting
 import Trial.Power.Axioms.PlanResidualAccounting
+import Trial.Power.Axioms.PlanPriceCoordinateAccounting
 import Trial.Power.Axioms.PlanSuffixAccounting
 import Trial.Power.Axioms.PlanSupportAndUseDynamics
 import Trial.Power.Axioms.PlanSupportDiscountStatics
@@ -577,8 +578,10 @@ import Trial.Power.OwnReference.MiddleCubicCriticalGapBounds
 import Trial.Power.OwnReference.MiddleCubicCriticalPointSharpLocation
 import Trial.Power.OwnReference.MiddleCubicFourthOrderStatics
 import Trial.Power.OwnReference.MiddleCubicLinearCoefficientStatics
+import Trial.Power.OwnReference.MiddleCubicNearUpperCertificates
 import Trial.Power.OwnReference.MiddleCubicThirdOrderStatics
 import Trial.Power.OwnReference.MonotoneParameterProjection
+import Trial.Power.OwnReference.OwnReferenceScaleComposition
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParAggregationCrossClassRegimes
 import Trial.Power.OwnReference.ParAggregationGlobalRegimes
@@ -616,6 +619,7 @@ import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParRayLimits
 import Trial.Power.OwnReference.ParRayQuantitativeRates
 import Trial.Power.OwnReference.ParRaySecondOrderRates
+import Trial.Power.OwnReference.ParRayThirdOrderRates
 import Trial.Power.OwnReference.ParReferenceInflection
 import Trial.Power.OwnReference.ParReferenceInflectionMidpoint
 import Trial.Power.OwnReference.ParScaledOwnBranch

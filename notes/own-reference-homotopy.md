@@ -3215,6 +3215,43 @@ diagonal has the same bounds and limit
 (`one_sub_high_law_diagonal_second_order_exp_bounds`,
 `tendsto_one_sub_high_law_diagonal_sub_exp_div_exp_sq_atTop`).
 
+`MiddleCubicNearUpperCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicNearUpperCertificates`): a rational near-upper
+sharpness certificate for the middle-cubic bounds. The cubic with roots `0`, `59`, `2640`
+(`A = -2699`, `B = 155760`) factors as `t (t - 59) (t - 2640)`
+(`monicCubicEval_nearUpperWitness_factor`) and has critical discriminant `2611^2`, hence rational
+critical points `88/3` and `1770` (`monicCubic_criticalPoints_nearUpperWitness`). The normalized
+locations `88/177` and `30/89` satisfy all strict sharp-location brackets with defects below `1/100`
+from the respective constants `1/2` and `1/3` (`monicCubic_nearUpperWitness_normalized_location`),
+and the critical gap is `5222/3`, normalized gap `2611/3960`, strictly below the sharp upper constant
+`2/3` with exact defect `29/3960 < 1/100` (`monicCubicCriticalPointGap_nearUpperWitness`).
+
+`ParRayThirdOrderRates.lean` (namespace `SafeAgents.Constrained.ParRayThirdOrderRates`): scalar
+third-order expansions of the sigmoid defect. The defect is a single quotient in `exp (-x)`
+(`one_sub_sigmoid_eq_exp_div`), has the exact finite alternating expansion of every order with
+remainder (`one_sub_sigmoid_eq_alt_sum_add_remainder`), and in particular the exact third-order
+expansion `e^{-x} - e^{-2x} + e^{-3x} - e^{-4x}/(1 + e^{-x})`
+(`one_sub_sigmoid_eq_exp_sub_sq_add_cube_sub_fourth_div`), giving two-sided third-order bounds
+(`one_sub_sigmoid_third_order_bounds`). The sigmoid itself has the mirror expansion and the same
+two-sided bounds (`sigmoid_eq_exp_sub_sq_add_cube_sub_fourth_div`, `sigmoid_third_order_bounds`).
+
+`OwnReferenceScaleComposition.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.ScaleComposition`):
+rescaling-composition and fold-invariance laws. The one-parameter rescaling of the three
+own-reference coordinates (`stockOwnParameterScale`) has identity, multiplicative composition and two
+inverse laws (`stockOwnParameterScale_comp`, `stockOwnParameterScale_inv_left`,
+`stockOwnParameterScale_inv_right`); the unit triple is fixed by every rescaling and the zero triple
+by every nonzero rescaling, and for positive `γh` and `c ∉ {0, 1}` the fixed locus is exactly
+`(1, 0, 0)` (`stockOwnParameterScale_eq_self_iff`). Under rescaling the pure hold-to-use loss ratio,
+the fold quadratic and its denominator, the fold discriminant, the middle-regime derivative, both
+explicit roots of the fold quadratic, both zero-discriminant strength thresholds, the threshold gap,
+the root offset, and the strict middle-fixed-point, middle-fold and derivative fold predicates are
+all invariant (`stockOwnLossRatio_scale`, `stockOwnFoldQuad_scale`, `stockOwnFoldQuadDen_scale`,
+`stockOwnFoldDiscriminant_scale`, `stockOwnMiddlePhiDeriv_scale`, `stockOwnFoldLowerRoot_scale`,
+`stockOwnFoldUpperRoot_scale`, `stockOwnFoldStrengthThreshold_scale`,
+`stockOwnFoldLowerStrengthThreshold_scale`, `stockOwnFoldThresholdGap_scale`,
+`stockOwnFoldRootOffset_scale`, `stockOwnMiddleFixedPoint_scale`, `stockOwnMiddleFold_scale`,
+`stockOwnFold_scale`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
