@@ -162,6 +162,8 @@ relationship between the two gammas narrowly?"
   `Trial/GoalFree/RevealCherry.lean`, `RevealCompare.lean`: the RevealingGoals power equals `log₂`
   of the path count on the stochastic cherry, and the optimized power is `ζ` times the prospect
   power without disjointness.
+  `Trial/Rules/LedgerTwoPersonOffers.lean`, `LedgerFairOwn.lean`: the exact one-step two-person
+  value `G/2`, offer classes separated, and a `cosh` bound for fair offers.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

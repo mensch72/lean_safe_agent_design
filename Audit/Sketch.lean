@@ -1540,10 +1540,12 @@ import Trial.Rules.LedgerAhead
 import Trial.Rules.LedgerAheadLimits
 import Trial.Rules.LedgerAheadShare
 import Trial.Rules.LedgerEven
+import Trial.Rules.LedgerFairOwn
 import Trial.Rules.LedgerLimits
 import Trial.Rules.LedgerMany
 import Trial.Rules.LedgerSharp
 import Trial.Rules.LedgerSoft
+import Trial.Rules.LedgerTwoPersonOffers
 import Trial.Rules.Losses
 import Trial.Rules.OverseerPlans
 import Trial.Rules.OverseerPlansExample

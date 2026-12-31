@@ -1124,7 +1124,15 @@ smaller step for this, so the sum falls by at most 1 in each choice.
 
 For a fixed number of persons the least loss is smaller, and its constant is not known here. For two
 persons `ledger_loss` gives `0.589 G √n`. A recursion over the choices finds offers with which
-somebody lacks at least `0.306 G √n` for `n = 800` **[numerically]**.
+somebody lacks at least `0.306 G √n` for `n = 800` **[numerically]**. New on main:
+`Trial/Rules/LedgerTwoPersonOffers.lean` shows that for two persons and any finite menu and lot
+law every offer has an action with both shortfalls at most `G/2` and the symmetric `own` offer
+attains it, so the one-step value is `G/2` (`oneStepValue_le_half`, `oneStepValue_extreme`);
+`own` updates have opposite-sign coordinates, and a valid two-action offer with a strictly
+positive update is not an `own` offer (`bothOffer_not_own`). `Trial/Rules/LedgerFairOwn.lean`
+gives, for fair one-person-help offers, the record rule a `cosh` bound (`fair_ledger_loss_cosh`)
+strictly below `G √(n ln 2 / 2)` at the strength of `ledger_loss` (`fair_ledger_loss_lt_generic`),
+and the one-step value `1/2` (`fairValue_one`). The two-person constant remains open.
 
 *The same with probabilities.* `softLedger` draws the action, with probabilities proportional to
 `lot(a) · after(a)^(−γ)`. Here `after(a)` is the sum above after the action `a`. For `γ = 0` this is
