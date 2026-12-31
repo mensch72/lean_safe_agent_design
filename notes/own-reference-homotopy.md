@@ -2025,6 +2025,31 @@ and between an orbit and a fixed point (`dist_stockOwnIterFrom_le_endpointEnvelo
 fixed-point gap (`tendsto_endpointEnvelope_width`), hence to `0` in the unique-fixed-point regime
 without any contraction hypothesis (`tendsto_endpointEnvelope_width_of_unique`).
 
+`ParBranchCollapseRefinements.lean` (namespaces `…Constrained.ParOwnBranch` and
+`…SwitchOwn.Aggregations`): penalty-branch gaps and uniqueness after aggregation collapse.
+Penalised high exceeds middle and middle exceeds penalised low by more than `1/2`
+(`one_half_lt_penaltyHighRef_sub_midRef`, `one_half_lt_midRef_sub_penaltyLowRef`), the mixed
+gaps `highRef − penaltyLowRef` and `penaltyHighRef − lowRef` exceed `3/2`
+(`three_halves_lt_highRef_sub_penaltyLowRef`, `three_halves_lt_penaltyHighRef_sub_lowRef`), and
+the penalised opposite-parameter sum signs hold
+(`penaltyHighRef_add_penaltyLowRef_lt_half_iff`, `penaltyHighRef_add_penaltyLowRef_eq_half_iff`,
+`half_lt_penaltyHighRef_add_penaltyLowRef_iff`). At nonnegative strength uniqueness is equivalent
+to coincidence of the least and greatest fixed points for the general, second-overseer,
+maximum-aggregation and minimum-dual equations
+(`existsUnique_generalFixedPoint_iff_generalLeast_eq_generalGreatest`,
+`existsUnique_secondFixedPoint_iff_generalLeast_secondStop_eq_generalGreatest_secondStop`,
+`existsUnique_anyFixedPoint_iff_generalLeast_secondStop_eq_generalGreatest_secondStop`,
+`existsUnique_dualFixedPoint_iff_generalLeast_eq_generalGreatest`).
+
+`StockOwnFoldThresholdSecondOrder.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`): exact
+second-order expansions of the two Möbius threshold maps in the loss ratio, with the displayed
+quadratic remainders (`foldLowerMobius_sub_eq_linear_add_quadratic`,
+`foldUpperMobius_sub_eq_linear_add_quadratic`), explicit remainder bounds
+(`abs_foldLowerMobius_secondOrder_remainder_le`, `abs_foldUpperMobius_secondOrder_remainder_le`)
+and refinements given an error in the ratio
+(`abs_foldLowerMobius_secondOrder_remainder_le_of_error`,
+`abs_foldUpperMobius_secondOrder_remainder_le_of_error`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

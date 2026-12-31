@@ -963,6 +963,32 @@ positive denominator (`zero_lt_two_rpow_zeta_mul_beta_sub_one`,
 `gamma_range_iff_ratio_range_of_pos`), and the range is nonempty exactly above the Section 7
 threshold (`gamma_range_nonempty_iff`).
 
+`TwoRatesSharpTruncation.lean` (namespace `SafeAgents.TwoRates`): sharp and uniform truncation
+asymptotics of the canonical optimal value. The normalised gap of the infinite and finite
+normalisation powers converges to the derivative term times the exact tail coefficient
+(`tendsto_roundPeakDInf_rpow_sub_div_roundK_pow`); the exact canonical error divided by the
+geometric tail is computed (`roundOptimalLossInf_sub_roundOptimalLoss_div_pow_add_firstBanCrossing`)
+and its limit is the explicit positive constant `roundOptimalLossTruncationAsymptoticConst`
+(`tendsto_roundOptimalLossInf_sub_div_roundK_pow_add_firstBanCrossing`,
+`roundOptimalLossTruncationAsymptoticConst_pos`). A single explicit positive constant
+`roundOptimalLossUniformTruncationConst` yields a geometric bound on every positive horizon,
+including those before the first negative crossing
+(`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_geometric`,
+`dist_roundOptimalLoss_le_uniform_geometric`,
+`roundOptimalLossUniformTruncationConst_pos`).
+
+`IndependentBitReleaseTime.lean` (namespace `SafeAgents.TwoRates`): the large-bit short-stay
+release time as the unique global minimiser of the explicit short-stay objective. For
+`expPairObjective C p D r t = C exp(p t) + D exp(−r t)` (`expPair_ratio_pos`,
+`exp_expPairMinTime`, `expPair_critical`), the critical time `expPairMinTime` is the unique
+global minimiser (`expPairObjective_lt_of_ne`, `expPairObjective_min`, `expPairObjective_eq_iff`);
+specialised to the short-stay loss (`independentBitShortStayLoss_eq`), this gives the explicit
+release time (`independentBitReleaseTime_eq_expPairMinTime`, `independentBitReleaseTime_pos`,
+`independentBitShortStayLoss_min`, `independentBitShortStayLoss_lt_of_ne`,
+`independentBitShortStayLoss_eq_iff`, `isLeast_range_independentBitShortStayLoss`) and its
+rate form (`independentBitRateReleaseTime`, `independentBitRateReleaseTime_eq`,
+`independentBitRateReleaseTime_pos`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
