@@ -1436,7 +1436,11 @@ positive-duration model with no humans (`MoveExample.model_fits`, `movePower_eq_
 own-reference rules: the `WideRule` `rule` (`D = Unit`, `E = Empty`, `I = Bool × Ar` for the stay
 and its continuation) and the `WideOwn` `own` (present lack from the levels, criterion the power
 of all), with `widePiMove_eq_expLaw`, `mean_false_eq_stayPart`, `own_eq_lowFor`, `numbers_inl`.
-The rule that
+`Trial/Power/WideMoveDirect.lean` instantiates `Constrained.StepRule` with a total rule whose score
+is zero at terminal states (`moveTotalStepRule`, laws exactly global behaviours
+`totalLaws_iff_isBehaviour`) and proves existence by rank induction once the action values are
+continuous in the present law (`moveTotalStepRule_ok`, `exists_followsMove_of_continuous`);
+discharging that continuity from `O.Ok` is still open. The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 

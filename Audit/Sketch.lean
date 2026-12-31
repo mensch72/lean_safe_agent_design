@@ -1358,6 +1358,7 @@ import Trial.Power.WideModel
 import Trial.Power.WideMoveAlgebra
 import Trial.Power.WideMoveBridge
 import Trial.Power.WideMoveCongr
+import Trial.Power.WideMoveDirect
 import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveStruct
 import Trial.Power.WideOwnError

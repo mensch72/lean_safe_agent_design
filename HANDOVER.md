@@ -96,7 +96,9 @@ relationship between the two gammas narrowly?"
   `Trial/Power/WideMoveAlgebra.lean` writes the rule as `moveRuleFor` and unpacks `PickedMove`
   (`pickedMove_iff_max_movePower`); `Trial/Power/WideMoveExample.lean` is a checked example with a
   following and a picked behaviour (`exists_followsMove_example`); `Trial/Power/WideMoveBridge.lean`
-  gives the `WideRule`/`WideOwn` instance for `exists_picksOwn`. Existence for general durations is
+  gives the `WideRule`/`WideOwn` instance for `exists_picksOwn`; `Trial/Power/WideMoveDirect.lean`
+  reduces existence to continuity of the action values in the present law
+  (`exists_followsMove_of_continuous`, `moveTotalStepRule_ok`). Existence for general durations is
   open (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
