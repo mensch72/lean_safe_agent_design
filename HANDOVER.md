@@ -98,8 +98,10 @@ relationship between the two gammas narrowly?"
   following and a picked behaviour (`exists_followsMove_example`); `Trial/Power/WideMoveBridge.lean`
   gives the `WideRule`/`WideOwn` instance for `exists_picksOwn`; `Trial/Power/WideMoveDirect.lean`
   reduces existence to continuity of the action values in the present law
-  (`exists_followsMove_of_continuous`, `moveTotalStepRule_ok`). Existence for general durations is
-  open (`notes/weighted-metric.md`, Section 7.5).
+  (`exists_followsMove_of_continuous`, `moveTotalStepRule_ok`); `Trial/Power/WideMoveContinuity.lean`
+  gives a trivial `WideRule` with `model = O` (`continuityRule_ok`, `sound_numbers_of_measurable`)
+  and `Trial/Power/WideMoveGrid.lean` proves positivity on a grid (`gridVL_pos`). Existence for
+  general durations is open (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

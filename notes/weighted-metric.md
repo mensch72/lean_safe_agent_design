@@ -1440,7 +1440,13 @@ of all), with `widePiMove_eq_expLaw`, `mean_false_eq_stayPart`, `own_eq_lowFor`,
 is zero at terminal states (`moveTotalStepRule`, laws exactly global behaviours
 `totalLaws_iff_isBehaviour`) and proves existence by rank induction once the action values are
 continuous in the present law (`moveTotalStepRule_ok`, `exists_followsMove_of_continuous`);
-discharging that continuity from `O.Ok` is still open. The rule that
+discharging that continuity from `O.Ok` is still open. `Trial/Power/WideMoveContinuity.lean`
+builds a trivial `WideRule` with `model = O` (`continuityRule`, `continuityRule_ok`), identifies
+`lawsOn` on the full menu with `probs` (`lawsOn_univ_eq_probs`), shows that a full-menu law updates
+a behaviour to a behaviour (`isBehaviour_update_of_lawsOn`), and derives `Sound` of the metric
+numbers for a measurable behaviour (`sound_numbers_of_measurable`). `Trial/Power/WideMoveGrid.lean`
+proves positivity of the grid stay and of the grid long-term count without a measurability
+assumption (`gridStay_pos`, `gridLow_pos`, `gridVL_pos`). The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 
