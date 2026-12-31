@@ -5362,6 +5362,131 @@ non-strict monotonicity and antitonicity
 polynomial-sign strict-comparison iff laws and four conditional discriminant-sign laws complete
 the file (50 declarations).
 
+`MiddleCubicGapRatioEighteenthDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioEighteenthDerivatives`): the explicit
+eighteenth derivative `32564156625 N(r)/(131072 (1+r)^19 (r^2+r+1)^17 sqrt(r^2+r+1))` with
+primitive degree-thirty-five numerator `N`, its derivative chain and iterated-derivative
+theorems. Two Bernstein certificates show `N > 0` on `[0, 17]`, and the shifted expansion shows
+`-N' > 0` on `[17, infinity)`. Exact signs at the fresh thresholds `859/50` and `1719/100` give
+the unique zero bracket `(859/50, 1719/100)`, alongside the wider bracket `(17, 18)`.
+Consequently the seventeenth derivative is strictly increasing on `[0, 17]` and `[0, 859/50]`
+and strictly decreasing on `[18, infinity)` and `[1719/100, infinity)`, the sixteenth derivative
+is convex or concave on those intervals, and exact values are recorded at `0`
+(`555855986780359390125/131072`) and at the fresh Eisenstein ratios `23/120`, `120/23`,
+`32/175` and `175/32` (`middleCubicNormalizedGapEighteenthDeriv_pos_of_le_17`,
+`middleCubicNormalizedGapEighteenthDeriv_pos_of_le_859_50`,
+`middleCubicNormalizedGapEighteenthDeriv_neg_of_ge_18`,
+`middleCubicNormalizedGapEighteenthDeriv_neg_of_ge_1719_100`,
+`existsUnique_middleCubicNormalizedGapEighteenthDeriv_eq_zero_bracket`,
+`middleCubicNormalizedGapSeventeenthDeriv_strictMonoOn_Icc_zero_17`,
+`middleCubicNormalizedGapSeventeenthDeriv_strictAntiOn_Ici_18`,
+`middleCubicNormalizedGapSixteenthDeriv_convexOn_Icc_zero_17`,
+`middleCubicNormalizedGapSixteenthDeriv_concaveOn_Ici_18`,
+`middleCubicNormalizedGapEighteenthDeriv_zero`,
+`middleCubicNormalizedGapEighteenthDeriv_twentythree_onehundredtwentieths`,
+`middleCubicNormalizedGapEighteenthDeriv_onehundredtwenty_twentythirds`,
+`middleCubicNormalizedGapEighteenthDeriv_thirtytwo_onehundredseventyfifths`,
+`middleCubicNormalizedGapEighteenthDeriv_onehundredseventyfive_thirtyseconds`).
+
+`ParCurvedSixteenthOrderRates.lean` (namespace
+`SafeAgents.Constrained.ParCurvedSixteenthOrderRates`): sixteenth-order defect rates along
+curved two-action `Par` paths, extending `ParCurvedFifteenthOrderRates`. The quantitative
+sexdecic exponential Taylor remainder bound `mul_pow16_exp_div_taylor_error_bound` with constant
+`1/335927015424000` and remainder order `|a|^17/t`, its limit form
+`tendsto_mul_pow16_exp_div_sixteenth_order` (limit `a^16/20922789888000`), the exact alternating
+sigmoid expansion `one_sub_sigmoid_eq_sixteenth_sum_add_remainder` and two-sided bounds
+`one_sub_sigmoid_sixteenth_order_bounds`, the normalized curved sigmoid defect limit
+`tendsto_curved_sigmoid_defect_sixteenth_order` (gap `t S + R + C / t`, `S > 0`, limit
+`C^16/20922789888000`), the lift to every two-action curved strength path
+`tendsto_curve_one_sub_law_defect_sixteenth_order`, the path expansion
+`one_sub_law_withStrengths_curve_sixteenth_order_expansion`, the high-point specialization
+`tendsto_high_law_curved_defect_sixteenth_order` with fresh specialisations at `C = 5/6`, `-7/4`
+and `11/9`, the mixed scalar limits at `(6, -2, 5/6)`, `(11, 7, -7/4)` and `(13, -4, 11/9)`, and
+the two-sided path bounds `one_sub_law_withStrengths_curve_sixteenth_order_bounds` (15
+declarations).
+
+`UniformBoxSeptendecicThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxSeptendecicThetaCertificates`): the fresh uniform
+contraction box `B = 2`, `rho = 1/1048576`, `Theta = 17` and tuple `(1, 1, 1/1048576, 17, 2)`.
+Exact losses (`stockHoldLoss_septendecicTuple` = `1099512676353/144115188075855872`,
+`stockUseLoss_septendecicTuple` = `9437185/1099511627776`), tail losses `1048577/137438953472`
+and `1048577/1048576`, pointwise constant (`stockOwnContractionConstant_septendecicTuple` =
+`137438035967 beta/(4398050705412 log 2)`, at `beta = 2` equal to
+`137438035967/(2199025352706 log 2)`), uniform factor `uniformBoxContractionFactor_septendecicBox`
+= `1/(16 log 2)`, sharpness witnesses refuting `901677/10000000`, `90167/1000000`,
+`9016/100000` and `9/100`, endpoint ratio `1099504287736/1099512676353` with its window, exact
+gap `8388617/(17592202821648 log 2)` and gap ratio `8388617/1099512676353`, the contraction
+threshold (`septendecicTuple_contraction_lt_one_iff`, window `(221808/10000, 221809/10000)`),
+the halve-rate/shift-Theta laws to the sexdecic and quindecic boxes, the scaled and rate-doubled
+laws, the unique fixed point, six-step millionth certificates and the `(1/11)^n` majorant (38
+declarations).
+
+`FoldMobiusSixNinetyFirsts.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FoldMobiusSixNinetyFirsts`): fresh fold-Mobius iterates at
+`L = 6/91` for the upper fold argument map, importing only `FoldThresholdMobiusAlgebra`.
+Discriminant `(71/91)^2`, fixed points `1/13` and `6/7`, multipliers `13/84` and `84/13`. The
+closed-form orbits are `6(84^n - 13^n)/(78*84^n - 7*13^n)` from `0` (first values `6/91`,
+`582/7735`, `49902/650923`) and `(13*84^n + 342*13^n)/(169*84^n + 399*13^n)` from `5/8`, with
+positive denominators, displacement factorisations, range, monotonicity and geometric bounds.
+
+`FortyOneHundredFiftyFirstsBridge.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FortyOneHundredFiftyFirstsBridge`): a fresh rational
+wait-weight/plan/fold/Par bridge at `(3, 1, 40/151, 1)`. The conic is
+`2 L^2 + L + 1 = (179/151)^2`, the wait weights are `191/151`, `30441/22801`, `4660591/3442951`
+and `706309241/519885601`, the hold and use losses are `(179/302)^2 = 32041/91204` and
+`(231/302)^2 = 53361/91204`, the ratio is `(179/231)^2 = 32041/53361` with square root `179/231`,
+the thresholds are `(205/26) log 2` and `(26/205) log 2`, and the gap `(41349/5330) log 2` lies
+between `7 log 2` and `8 log 2`. The file also records the mixed loss, own-reference/Par law,
+odds, discriminant factorisation, double-root quadratics, middle-fold locations and uniqueness
+below the upper threshold (50 declarations).
+
+`ThreeOneTenSliceCounterexamples.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.ThreeOneTenSliceConditionalCounterexamples`): a fresh
+rational fold-threshold counterexample development on the slice `(3, 1, 10)`. There
+`S = 1/1048576`, `c = 1/1024` and
+`q(r) = (1024 r^2 + r + 1)/(1048576 r^2 + 1048576 r + 1)`; the equality fibre for the ratio and
+both fold thresholds is `r1 = r2` or
+`1048576 r1 r2 - 1024 r1 - 1024 r2 - 1025 = 0`
+(`stockOwnLossRatio_three_one_ten_slice_eq_iff`,
+`stockOwnFoldStrengthThreshold_three_one_ten_slice_eq_iff`,
+`stockOwnFoldLowerStrengthThreshold_three_one_ten_slice_eq_iff`). The distinct positive discounts
+`1/32` and `1057/31744` share ratio `65/1081376` and both thresholds; the values at `1/32`,
+`1/64` and `1/16` are `65/1081376`, `9/118336` and `3/41264`, giving order reversals and
+refuting injectivity, strict or non-strict monotonicity and antitonicity. The corrected
+polynomial-sign comparison laws and four conditional discriminant laws complete the file (50
+declarations).
+
+`ThreeOneElevenSliceCounterexamples.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.ThreeOneElevenSliceConditionalCounterexamples`): a fresh
+rational fold-threshold counterexample development on the slice `(3, 1, 11)`. There
+`S = 1/4194304`, `c = 1/2048` and
+`q(r) = (2048 r^2 + r + 1)/(4194304 r^2 + 4194304 r + 1)`; the equality fibre for the ratio and
+both fold thresholds is `r1 = r2` or
+`4194304 r1 r2 - 2048 r1 - 2048 r2 - 2049 = 0`
+(`stockOwnLossRatio_three_one_eleven_slice_eq_iff` and the two threshold versions). The distinct
+positive discounts `1/256` and `2057/14336` share ratio `265/4210944` and both thresholds; the
+values at `1/64`, `1/32` and `1/16` are `97/4259904`, `97/4325408` and `145/4456464`, giving
+order reversals and refuting injectivity, strict or non-strict monotonicity and antitonicity
+(`not_monotone_stockOwnFoldStrengthThreshold_gammaR_three_one_eleven_slice`,
+`not_monotone_stockOwnFoldLowerStrengthThreshold_gammaR_three_one_eleven_slice`,
+`not_monotone_stockOwnLossRatio_gammaR_three_one_eleven_slice`). The corrected polynomial-sign
+comparison laws and four conditional discriminant laws complete the file (53 declarations).
+
+`UniformBoxSeptendecicFreshRhoThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxSeptendecicFreshRhoThetaCertificates`): an
+independent septendecic uniform-box development at the fresh parameter `B = 2`, `rho = 1/2097152`,
+`Theta = 17` and tuple `(1, 1, 1/2097152, 17, 2)`, distinct from the `rho = 1/1048576` box.
+Exact hold and use losses (`4398048608257/576460752303423488` and `35651585/4398046511104`),
+pointwise constant `274875940863 beta/(17592194433028 log 2)`, uniform factor
+`1/(32 log 2)` identified with half the sexdecic and quindecic uniform factors
+(`uniformBoxContractionFactor_septendecicFreshRhoBox_eq_half_sexdecicBox`,
+`_half_quindecicBox`), sharpness witnesses refuting `45083/1000000`, `4508/100000` and `9/100`,
+endpoint ratio `4398015053808/4398048608257` within `(131070/131071, 131071/131072)`, exact gap
+`33554449/(140737555464224 log 2)` and gap ratio `33554449/4398048608257`, the contraction
+threshold (`septendecicFreshRhoTuple_contraction_lt_one_iff`, window `(44361/1000, 44362/1000)`),
+the scaled and rate-doubled laws, the unique fixed point, six-step millionth certificates and
+the `(1/11)^n` majorant (37 declarations).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
