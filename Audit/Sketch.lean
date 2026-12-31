@@ -1582,6 +1582,7 @@ import Trial.Rules.Promise
 import Trial.Rules.PromiseBest
 import Trial.Rules.PromiseLuck
 import Trial.Rules.PromiseLuckLevel
+import Trial.Rules.ProposalBoundary
 import Trial.Rules.ProposalBoundsSteer
 import Trial.Rules.ProposalBoundsTail
 import Trial.Rules.ProposalDegree
@@ -1598,6 +1599,8 @@ import Trial.Rules.ProposalExampleTable
 import Trial.Rules.ProposalExampleTwo
 import Trial.Rules.ProposalHarmLate
 import Trial.Rules.ProposalHarmReadings
+import Trial.Rules.ProposalInvarianceRelabel
+import Trial.Rules.ProposalJump
 import Trial.Rules.ProposalKnownRule
 import Trial.Rules.ProposalNetLoss
 import Trial.Rules.ProposalOneChoice

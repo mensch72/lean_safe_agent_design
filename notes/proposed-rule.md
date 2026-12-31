@@ -2283,3 +2283,11 @@ prevention capability and switching probability `1/2` for every `B` (`transfer_o
 `Trial/Rules/ProposalBoundsTail.lean` transfers the tail bound from the unprevented deficit to the
 prevention capabilities of the listed cells (`preventionFailure_le_deficitTail`,
 `Held.play_steer_prevention_tail`, `Held.play_steer_prevention_probability`).
+Further still (same day): `Trial/Rules/ProposalBoundary.lean` gives the complementary zero
+condition for the strict-causation backward degree of one harm (`strict_eq_zero_iff`,
+`strict_zero_one_boundary`, beside `strict_iff`), and `Trial/Rules/ProposalJump.lean` a one-parameter
+family where the strict degree jumps from zero to one as the harmful predicate changes
+(`homeParam_strict_zero`, `homeParam_strict_one`, `homeParam_strict_degree`).
+`Trial/Rules/ProposalInvarianceRelabel.lean` transports all four backward degrees along a tree
+isomorphism and shows they are unchanged by adjoining an unused agent
+(`backward_degrees_relabel`, `backward_degrees_dummy_agent`).

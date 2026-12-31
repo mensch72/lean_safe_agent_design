@@ -170,6 +170,8 @@ relationship between the two gammas narrowly?"
   bound from the rule's steer budget; a corridor where the harm readings separate.
   `ProposalHarmReadings.lean`, `ProposalNetLoss.lean`, `ProposalBoundsTail.lean`: degree bounds
   for one harm, a zero-charge net loss transfer and the prevention tail.
+  `ProposalBoundary.lean`, `ProposalJump.lean`, `ProposalInvarianceRelabel.lean`: zero/one
+  boundary of the strict degree, a zero-to-one jump family, relabelling and dummy-agent invariance.
   `Trial/Power/BirthsCountedAgg.lean`: aggregate-power axiom lists for situation-dependent
   effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
   `BirthsCountedMean.lean`, `BirthsCountedLevel.lean`, `BirthsCountedDemands.lean`,
