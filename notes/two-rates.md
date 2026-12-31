@@ -2118,6 +2118,43 @@ ninth-moment identity for wait weights, valid for all real rates and every horiz
 denominator hypotheses, with the diagonal Faulhaber closed form (`waitWeight_ninthMoment`,
 `waitWeight_ninthMoment_diag`).
 
+`WaitWeightWeightedSelfConvolution.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightNinthMomentAndWeightedConvolutions`): two further weighted identities
+of wait weights: the closed form of the first index-weighted geometric mixed sum
+`(A - B) * sum_{k ≤ K} k A^k B^(K-k) = (K+1) A^(K+1) - A w_{A,B}(K)`
+(`waitWeight_mixed_weighted_sum_mul_sub`) and the second index-weighted self-convolution, cleared of
+denominators by a fourth power of `a - g` (`waitWeight_weighted_self_convolution_sq`).
+
+`WaitWeightBinomialConvolutions.lean` (namespace `SafeAgents.TwoRates.WaitWeightBinomialConvolutions`):
+all-order binomial generating identities for wait weights. The binomial generating transform, its
+values at `x = 1` and `x = -1`, the binomial cross-generating identity for two independent rate
+pairs, its `x = 1` and `x = -1` specialisations, the binomial self-convolution, the power and
+binomial moments with their recurrences, the shifted generating identity, the double-rate sum
+identity and the zero-rate law are proved (`waitWeight_binomial_generating`,
+`waitWeight_binomial_sum`, `waitWeight_alt_binomial_sum`,
+`waitWeight_binomial_cross_generating`, `waitWeight_binomial_cross_convolution`,
+`waitWeight_alt_binomial_cross_convolution`, `waitWeight_binomial_self_convolution`,
+`waitWeight_binomial_self_convolution_one`, `waitWeightPowerMoment`,
+`waitWeightBinomialMoment`, `waitWeight_shift_eq_binomialMoment`,
+`waitWeight_double_rate_eq_sum_binomialMoment`, `waitWeight_zero_rate` and the remaining lemmas of
+the file).
+
+`CrossThetaFreshFiveRoundSlice.lean` (namespace `SafeAgents.TwoRates.CrossThetaFreshFiveRoundSlice`):
+a fresh five-round rational slice `a = 255/256`, `g = 1/256`, `K = 5` with exponents
+`θ ∈ {1, 3, 7}`. The three plans have explicit ratios `1/16`, `1/4`, `1/2`, normalisations, bans,
+dated, prefix and suffix uses at every date; strict cross-exponent prefix and suffix chains and gaps
+hold at every proper prefix and suffix, the initial dated uses strictly decrease and the last three
+strictly increase along the chain, the full prefix comparison holds, and the cross-theta-stock
+prefix and suffix comparisons have sharp iff thresholds with boundary and reversal witnesses
+(`k5_one`, `k5_three`, `k5_seven`, `c0_5_one`, `c0_5_three`, `c0_5_seven`, `D5_one`, `D5_three`,
+`D5_seven`, `fresh5_crossTheta_prefix_chains`, `fresh5_crossTheta_suffix_chains`,
+`fresh5_prefix_full`, `fresh5_initial_datedUse_chain`, `fresh5_later_datedUse_chains`,
+`fresh5_prefix_gaps`, `fresh5_suffix_gaps`, `fresh5_crossThetaStock_prefix_one_three_one_iff`,
+`fresh5_crossThetaStock_prefix_one_seven_three_iff`,
+`fresh5_crossThetaStock_suffix_four_one_three_iff`,
+`fresh5_crossThetaStock_prefix_one_boundary_and_reversal`,
+`fresh5_crossThetaStock_suffix_four_boundary_and_reversal` and the remaining lemmas).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

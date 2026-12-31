@@ -4001,6 +4001,29 @@ certificates and sharpness statements of the file follow
 (`stockOwnContractionConstant_oneOneOneTwentyEighthQuarticTuple_ratio` and the remaining
 theorems).
 
+`MiddleCubicGapRatioFifthDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioFifthDerivatives`): fifth-order derivative
+statics of the normalized middle-cubic critical gap. The explicit fifth derivative
+`middleCubicNormalizedGapFifthDeriv` has
+`hasDerivAt_middleCubicNormalizedGapFourthDeriv`,
+`deriv_middleCubicNormalizedGapFourthDeriv`,
+`hasDerivAt_deriv_deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`,
+`deriv_deriv_deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`; it is negative on `[0, 24/5]` and
+positive on `[29/6, ∞)` (`middleCubicNormalizedGapFifthDeriv_neg_of_le_24_5`,
+`middleCubicNormalizedGapFifthDeriv_pos_of_ge_29_6`), so the fourth derivative is strictly decreasing
+on `[0, 24/5]` and strictly increasing on `[29/6, ∞)`, the third derivative is concave on
+`[0, 24/5]` and convex on `[29/6, ∞)`, and the fourth derivative has a unique zero bracketed by
+`(387/100, 97/25)` (`middleCubicNormalizedGapFourthDeriv_strictAntiOn_Icc_zero_24_5`,
+`middleCubicNormalizedGapFourthDeriv_strictMonoOn_Ici_29_6`,
+`middleCubicNormalizedGapThirdDeriv_concaveOn_Icc_zero_24_5`,
+`middleCubicNormalizedGapThirdDeriv_convexOn_Ici_29_6`,
+`existsUnique_middleCubicNormalizedGapFourthDeriv_eq_zero`), with exact fifth-derivative values at
+`3/5`, `5/3`, `13/35`, `17/63` and `1` (`middleCubicNormalizedGapFifthDeriv_three_fifths`,
+`middleCubicNormalizedGapFifthDeriv_five_thirds`,
+`middleCubicNormalizedGapFifthDeriv_thirteen_thirtyfifths`,
+`middleCubicNormalizedGapFifthDeriv_seventeen_sixtythirds`,
+`middleCubicNormalizedGapFifthDeriv_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

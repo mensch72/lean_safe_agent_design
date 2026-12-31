@@ -384,6 +384,7 @@ import Trial.Power.Axioms.ContinuousStockQuadrature
 import Trial.Power.Axioms.ContinuousStockInfiniteHorizon
 import Trial.Power.Axioms.Counters
 import Trial.Power.Axioms.CrossThetaFixedStock
+import Trial.Power.Axioms.CrossThetaFreshFiveRoundSlice
 import Trial.Power.Axioms.CrossThetaFreshFourRoundSlice
 import Trial.Power.Axioms.CrossThetaFreshThreeRoundSlice
 import Trial.Power.Axioms.CrossThetaSuffixUse
@@ -533,6 +534,7 @@ import Trial.Power.Axioms.UniformBanBox
 import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformDiscountStockTruncation
 import Trial.Power.Axioms.UniformNoBanBox
+import Trial.Power.Axioms.WaitWeightBinomialConvolutions
 import Trial.Power.Axioms.WaitWeightCasoratian
 import Trial.Power.Axioms.WaitWeightConvexityAudit
 import Trial.Power.Axioms.WaitWeightCrossConvolution
@@ -555,6 +557,7 @@ import Trial.Power.Axioms.WaitWeightSeventhMoment
 import Trial.Power.Axioms.WaitWeightSixthMoment
 import Trial.Power.Axioms.WaitWeightSumConvolution
 import Trial.Power.Axioms.WaitWeightThirdMoment
+import Trial.Power.Axioms.WaitWeightWeightedSelfConvolution
 import Trial.Power.Axioms.WorkedGeneralNoBanFiftyFiveSixtyFourths
 import Trial.Power.Axioms.WorkedGeneralThetaMinimiser
 import Trial.Power.Axioms.WorkedSharpTruncation
@@ -594,6 +597,7 @@ import Trial.Power.OwnReference.MiddleCubicCriticalGapBounds
 import Trial.Power.OwnReference.MiddleCubicCriticalPointSharpLocation
 import Trial.Power.OwnReference.MiddleCubicFourthOrderStatics
 import Trial.Power.OwnReference.MiddleCubicGapRatioDerivatives
+import Trial.Power.OwnReference.MiddleCubicGapRatioFifthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioFourthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioHigherDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioMonotonicity
