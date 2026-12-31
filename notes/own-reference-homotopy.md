@@ -2675,6 +2675,69 @@ and transport to the stock fold thresholds at `L = log 2`
 (`abs_stockOwnFoldStrengthThreshold_thirdOrder_remainder_le_uniform_box`,
 `abs_stockOwnFoldLowerStrengthThreshold_thirdOrder_remainder_le_uniform_box`).
 
+`ExplicitLossRatioSharpnessOneThirdThirteenTwentyFourths.lean` (namespace
+`…ExplicitLossRatioSharpnessOneThirdThirteenTwentyFourths`): a rational sharpness witness at
+`S = 1/3`, `c = 13/24`. The positive stationary point is `γ = 2`
+(`lossPeakGamma_one_third_thirteen_twentyfourths`), the optimal and uniform loss ratios are one
+(`optimalLossRatio_one_third_thirteen_twentyfourths`,
+`uniformLossRatio_one_third_thirteen_twentyfourths`), the quadratic loss ratio attains one at the
+peak (`quadraticLossRatio_one_third_thirteen_twentyfourths_two`), the square defect is explicit
+(`optimalLossRatio_sub_gap_one_third_thirteen_twentyfourths`), giving the unit bound and its
+equality case, strictness away from `γ = 2`, the direct quadratic-ratio forms and sharpness of
+`1` (`loss_gap_le_one_one_third_thirteen_twentyfourths`,
+`loss_gap_eq_one_iff_one_third_thirteen_twentyfourths`,
+`loss_gap_lt_one_of_ne_two_one_third_thirteen_twentyfourths`,
+`quadraticLossRatio_le_one_one_third_thirteen_twentyfourths`,
+`quadraticLossRatio_eq_one_iff_one_third_thirteen_twentyfourths`,
+`quadraticLossRatio_lt_one_of_ne_two_one_third_thirteen_twentyfourths`,
+`one_le_of_forall_loss_gap_bound_one_third_thirteen_twentyfourths`,
+`one_le_of_forall_quadraticLossRatio_bound_one_third_thirteen_twentyfourths`).
+
+`ExplicitStockLossRatioSharpnessTwoThree.lean` (namespace
+`…ExplicitStockLossRatioSharpnessTwoThree`): an actual stock-slice sharpness witness at
+`γh = 2`, `ζ = η = 3`, where `S = 1/9`, `c = 1/2`
+(`stockLossS_two_three_three`, `stockLossC_three_three`) and the sharp ratio peak is at
+`γr = 2/3` with value `2` (`stockOwnLossRatio_two_three_three`,
+`stockHoldLoss_two_three_two_thirds_three`, `stockUseLoss_two_three_two_thirds_three`). The stock
+loss gap is at most `2` (`stockUseLoss_sub_stockHoldLoss_le_two_two_three_three`), equals `2`
+exactly at `2/3` (`stockUseLoss_sub_stockHoldLoss_eq_two_two_three_two_thirds`,
+`stockUseLoss_sub_stockHoldLoss_eq_two_iff_two_three_three`), strictly below away from it
+(`stockUseLoss_sub_stockHoldLoss_lt_two_two_three_three`), the stock ratio has the same peak,
+bound, equality and strictness laws and `2` is the least uniform constant
+(`stockOwnLossRatio_le_two_two_three_three`, `stockOwnLossRatio_eq_two_iff_two_three_three`,
+`stockOwnLossRatio_lt_two_of_ne_two_three_three`,
+`two_le_of_forall_stockLoss_bound_two_three_three`,
+`two_le_of_forall_stockOwnLossRatio_bound_two_three_three`), with the small-strength criterion and
+endpoint uniqueness at `β = 2 log 2` and the connected `γr` component projection
+(`smallBeta_uniform_criterion_iff_two_three_three`,
+`existsUnique_stockOwnFixedPoint_two_three_two_log_two`,
+`fst_connectedComponentIn_stockOwnSγr_two_three_two_log_two`).
+
+`FoldThresholdUniformParameterBox.lean` (namespace `…FoldThresholdRates`): uniform second-order
+fold bounds on a box of the two negative powers `S`, `c` at fixed positive robot discount `r`.
+Using the endpoint loss ratios `foldLossRatio_mem_box` and the joint Lipschitz estimate for
+`foldLossRatio`, one second-order constant works for the whole parameter box for the lower Möbius
+map and (two-sided) for the upper map
+(`abs_foldLowerMobius_foldLossRatio_secondOrder_remainder_le_uniform_parameter_box`,
+`abs_foldUpperMobius_foldLossRatio_secondOrder_remainder_le_uniform_parameter_box_twoSided`), with
+error forms eliminating the ratio error
+(`abs_foldLowerMobius_foldLossRatio_secondOrder_remainder_le_uniform_parameter_box_of_error`,
+`abs_foldUpperMobius_foldLossRatio_secondOrder_remainder_le_uniform_parameter_box_twoSided_of_error`),
+and transport to the stock fold thresholds
+(`abs_stockOwnFoldLowerStrengthThreshold_secondOrder_remainder_le_uniform_box`,
+`abs_stockOwnFoldStrengthThreshold_secondOrder_remainder_le_uniform_box_twoSided`).
+
+`ParOwnLawSumComparison.lean` (namespace `SafeAgents.Constrained.ParOwnBranch`): sum-versus-one
+comparisons for own-reference laws on the explicit `Par` branches. For logistic own-law
+probabilities the threshold of `σ x + σ y` against `1` is exactly `x + y` against `0`, and the
+complementary inequalities reverse (`sigmoid_add_compare_one_aux`), giving general Boolean-choice
+criteria for own-law probabilities and their complements (`own_law_true_add_compare_one`,
+`own_law_false_add_compare_one`), instantiated on the unpenalised and penalised branches
+(`high_own_law_true_add_low_own_law_true_compare_one`,
+`high_own_law_false_add_low_own_law_false_compare_one`,
+`high_own_law_true_add_penaltyLow_own_law_true_compare_one`,
+`high_own_law_false_add_penaltyLow_own_law_false_compare_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

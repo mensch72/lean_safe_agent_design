@@ -411,6 +411,7 @@ import Trial.Power.Axioms.PlanCumulativeUse
 import Trial.Power.Axioms.PlanHorizonComparison
 import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.PlanSupportAndUseDynamics
+import Trial.Power.Axioms.PlanSupportDiscountStatics
 import Trial.Power.Axioms.PlanTruncationSharpness
 import Trial.Power.Axioms.PlanUseDynamics
 import Trial.Power.Axioms.PlanUseHorizonMonotonicity
@@ -524,6 +525,8 @@ import Trial.Power.OwnReference.DualAggregationBranches
 import Trial.Power.OwnReference.DualAggregationContinuity
 import Trial.Power.OwnReference.ExplicitBoundaryLossRatioSharpness
 import Trial.Power.OwnReference.ExplicitLossRatioSharpnessOneThird
+import Trial.Power.OwnReference.ExplicitLossRatioSharpnessOneThirdThirteenTwentyFourths
+import Trial.Power.OwnReference.ExplicitStockLossRatioSharpnessTwoThree
 import Trial.Power.OwnReference.ExplicitLossRatioTightness
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
@@ -561,6 +564,7 @@ import Trial.Power.OwnReference.ParMiddleOwnBranch
 import Trial.Power.OwnReference.ParMonotonicity
 import Trial.Power.OwnReference.ParNegativeLimits
 import Trial.Power.OwnReference.ParOwnBranch
+import Trial.Power.OwnReference.ParOwnLawSumComparison
 import Trial.Power.OwnReference.ParPenaltyBranchFineStructure
 import Trial.Power.OwnReference.ParPenaltyBranchStrengthStatics
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
@@ -655,6 +659,7 @@ import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
 import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
+import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength

@@ -1519,6 +1519,18 @@ every `a` in the box on horizon `N + 1`
 `4 (1/4)^K` (`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_box_geometric`) and the
 absolute-distance form (`dist_roundOptimalLoss_le_uniform_box_geometric`).
 
+`PlanSupportDiscountStatics.lean` (namespace `SafeAgents.TwoRates`): discount statics of the
+canonical active support. Increasing the discount (`g ≤ h < 1`) moves the canonical ban later and
+contains the active support in the smaller-discount one
+(`roundUse_roundOptimalPlan_support_subset_of_discount_le`), strictly when the ban moves strictly
+(`roundUse_roundOptimalPlan_support_ssubset_of_optimalBan_lt`); the support cardinality is antitone
+in the discount and strictly smaller exactly under the same strict ban condition
+(`roundUse_roundOptimalPlan_support_card_le_of_discount_le`,
+`roundUse_roundOptimalPlan_support_card_lt_of_optimalBan_lt`,
+`roundUse_roundOptimalPlan_support_card_lt_iff_of_discount`), with the rational example at
+discounts `4/5` and `9/10` in five rounds
+(`roundUse_roundOptimalPlan_support_card_discount_lt_example`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
