@@ -2455,6 +2455,35 @@ and the four exact cross-theta-stock if-and-only-if thresholds with boundary sto
 witnesses are proved under the `nb910s_` prefix (98 theorems; m7's parallel `M7` file was left
 out).
 
+`WaitWeightTwentiethMomentAndEleventhBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightTwentiethMomentAndEleventhBinomialIndexMoments`): the exact
+twentieth wait-weight moment with explicit Eulerian polynomial `waitWeightTwentiethP(a, g)` and
+correction polynomial `waitWeightTwentiethQ` built from nineteen homogeneous `(a - g)^j` blocks,
+with recursion `waitWeightTwentiethQ_rec`, the division-free identity `waitWeight_twentiethMoment`
+for arbitrary real rates and every horizon and its diagonal Faulhaber form
+`waitWeight_twentiethMoment_diag` (denominator `6930`, leading polynomial
+`165 K^18 + 1485 K^17 + 3465 K^16` and lower terms). The eleventh-index-weighted binomial
+development uses the Stirling coefficients `1, 1023, 28501, 145750, 246730, 179487, 63987, 11880,
+1155, 55, 1` and the shifted falling-factorial sums `binomial_eleventh_pow_sum` and
+`binomial_eleventh_mul_pow_sum`, giving the single-sequence and cross-convolution generating
+identities and their values at `x = 1` (`waitWeight_binomial_eleventh_index_generating`,
+`waitWeight_binomial_eleventh_index_sum`,
+`waitWeight_binomial_cross_eleventh_index_generating`,
+`waitWeight_binomial_cross_eleventh_index_sum`).
+
+`CrossThetaElevenTwelfthsTwentyFourthGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaElevenTwelfthsTwentyFourthGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 11/12`, `g = 1/24`, `K = 3`, keeping
+`theta > 0` arbitrary. The first-interior base is `1/2`; with `S = sqrt 2`, `T = sqrt 6`,
+`Q = 2^(1/4)` and `U = (1/24)^(1/4)`, at `theta = 1` the values are `k = T/12`, `c0 = S/2`,
+`D = (288 + 12 S + S T)/288`, and at `theta = 3` they are `k = U`, `c0 = Q^3/2`,
+`D = (24 + Q^3 + Q^3 U)/24` (`nb1112s_k_one`, `nb1112s_c0_one`, `nb1112s_D_one`,
+`nb1112s_k_three`, `nb1112s_c0_three`, `nb1112s_D_three`). The strict no-ban regime, closed forms
+for dated, prefix and suffix use, strict prefix decrease and suffix increase at every positive
+stock, all eight exact prefix and suffix specialisations, four exact cross-theta-stock
+if-and-only-if thresholds, positive boundary stocks and reversal witnesses are proved under the
+`nb1112s_` prefix (98 theorems).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
