@@ -409,6 +409,7 @@ import Trial.Power.Axioms.TwoRates
 import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesAccountAcyclic
 import Trial.Power.Axioms.TwoRatesAccountFinite
+import Trial.Power.Axioms.TwoRatesAccountFiniteSharpness
 import Trial.Power.Axioms.TwoRatesAccountRegimes
 import Trial.Power.Axioms.TwoRatesAStatics
 import Trial.Power.Axioms.TwoRatesAssetMarginal
@@ -432,6 +433,7 @@ import Trial.Power.Axioms.TwoRatesContinuousMarginal
 import Trial.Power.Axioms.TwoRatesContinuousStatics
 import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
+import Trial.Power.Axioms.TwoRatesFixedStateBoundary
 import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
 import Trial.Power.Axioms.TwoRatesFixedStateGrowing
@@ -525,6 +527,7 @@ import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParScaledOwnBranch
 import Trial.Power.OwnReference.ParStrictFixedPointSeparation
+import Trial.Power.OwnReference.ParStrictFixedPointSeparationAboveHalf
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationBelowHalf
 import Trial.Power.OwnReference.ParThresholdOwnBranch
 import Trial.Power.OwnReference.ParZeroStrength
@@ -661,6 +664,7 @@ import Trial.Power.OwnReference.StockOwnStrictParameterStatics
 import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnTotalCardinality
+import Trial.Power.OwnReference.StockOwnTrappingRefinements
 import Trial.Power.OwnReference.StockOwnUniformDynamics
 import Trial.Power.OwnReference.StockOwnUniformThreshold
 import Trial.Power.OwnReference.StockOwnUniqueCardinality
