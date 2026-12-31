@@ -166,6 +166,8 @@ relationship between the two gammas narrowly?"
   power without disjointness.
   `Trial/GoalFree/RevealTrajEmbedding.lean`, `RevealTrajCherry.lean`, `RevealTrajVariational.lean`:
   comparisons with `HumanModel.trajCount` (embedding bound, cherry, variational).
+  `Trial/Power/Axioms/TwoRatesStepAccount.lean`, `TwoRatesInitialAccount.lean`: the step-by-step
+  account of two-rates §9 (bounded iff Axiom A; initial account).
   `Trial/Rules/LedgerTwoPersonOffers.lean`, `LedgerFairOwn.lean`: the exact one-step two-person
   value `G/2`, offer classes separated, and a `cosh` bound for fair offers.
   `Trial/Rules/ProposalBoundsSteer.lean`, `ProposalDegreeCorridor.lean`: tail bound and prevention

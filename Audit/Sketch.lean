@@ -544,6 +544,7 @@ import Trial.Power.Axioms.TwoRatesHorizonTail
 import Trial.Power.Axioms.TwoRatesHorizonTruncation
 import Trial.Power.Axioms.TwoRatesIndependentBits
 import Trial.Power.Axioms.TwoRatesInfMarginal
+import Trial.Power.Axioms.TwoRatesInitialAccount
 import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesOptimalBan
@@ -570,6 +571,7 @@ import Trial.Power.Axioms.TwoRatesRoundSuffixChoice
 import Trial.Power.Axioms.TwoRatesRounds
 import Trial.Power.Axioms.TwoRatesScaleInvariance
 import Trial.Power.Axioms.TwoRatesSharpTruncation
+import Trial.Power.Axioms.TwoRatesStepAccount
 import Trial.Power.Axioms.TwoRatesSuffixDP
 import Trial.Power.Axioms.TwoRatesSuffixDPConverse
 import Trial.Power.Axioms.TwoRatesThetaStatics

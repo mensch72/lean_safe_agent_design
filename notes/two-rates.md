@@ -316,6 +316,15 @@ that opens options at `s′` gets the credit `m(s′)` for each of them, and not
 
 A simpler way is one more limit in the rule within limits, on the loss of the *present* power `P`.
 
+On main (31 December 2026): `Trial/Power/Axioms/TwoRatesStepAccount.lean` formalises the account
+for a one-option-per-step mere wait (`stepFactor`, `mereWaitFactor`, `constantAccount`):
+`m_n = u ∑_{k≤n} r^k` (`constantAccount_eq_geomSum`), bounded exactly for `r < 1`
+(`constantAccount_boundedAbove_iff`), and the mere-wait factor is below one exactly when
+`γ_h^ζ < γ_r` iff `ωr < ζ ω_H` (Axiom A; `mereWaitFactor_lt_one_iff_axiomA`), with exact matches
+to `promiseSum_bounded_iff` and `waitB_iff`. `Trial/Power/Axioms/TwoRatesInitialAccount.lean`
+formalises the initial account `requiredInitial` and the recursion `accountFrom`
+(`requiredInitial_succ`, `feasible_iff_requiredInitial_le`, `accountFrom_requiredInitial`).
+
 ## 10. What could be done in Lean
 
 What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/` (the own-reference fixed-point and homotopy files under `Trial/Power/OwnReference/`).
