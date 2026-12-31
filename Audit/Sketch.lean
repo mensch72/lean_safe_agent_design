@@ -429,9 +429,11 @@ import Trial.Power.Axioms.TwoRatesDiscountLimits
 import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesContinuousCertificate
 import Trial.Power.Axioms.TwoRatesContinuousMarginal
+import Trial.Power.Axioms.TwoRatesContinuousStatics
 import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesFixedStateExistence
+import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
 import Trial.Power.Axioms.TwoRatesGammaRange
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
@@ -493,6 +495,7 @@ import Trial.Power.OwnReference.ParBranchCollapseRefinements
 import Trial.Power.OwnReference.ParBranchOrder
 import Trial.Power.OwnReference.ParBranchOrderRefinements
 import Trial.Power.OwnReference.ParContinuity
+import Trial.Power.OwnReference.ParCrossBranchSymmetry
 import Trial.Power.OwnReference.ParCrossLawPositiveStrength
 import Trial.Power.OwnReference.ParFiniteComponentBase
 import Trial.Power.OwnReference.ParFiniteComponentExample
