@@ -407,6 +407,7 @@ import Trial.Power.Axioms.TwoRates
 import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesAccountAcyclic
 import Trial.Power.Axioms.TwoRatesAccountFinite
+import Trial.Power.Axioms.TwoRatesAccountRegimes
 import Trial.Power.Axioms.TwoRatesAStatics
 import Trial.Power.Axioms.TwoRatesAssetMarginal
 import Trial.Power.Axioms.TwoRatesAssetValue
@@ -548,9 +549,11 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdEtaInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdEtaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammahInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
+import Trial.Power.OwnReference.StockOwnFoldThresholdLogarithmicRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdQuantitative
 import Trial.Power.OwnReference.StockOwnFoldThresholdRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdSharpenedRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
@@ -577,6 +580,7 @@ import Trial.Power.OwnReference.StockOwnIntermediate
 import Trial.Power.OwnReference.StockOwnIntermediateExample
 import Trial.Power.OwnReference.StockOwnIntermediateSharpness
 import Trial.Power.OwnReference.StockOwnInvariantRegions
+import Trial.Power.OwnReference.StockOwnInvariantTails
 import Trial.Power.OwnReference.StockOwnIterationRates
 import Trial.Power.OwnReference.StockOwnJointContinuity
 import Trial.Power.OwnReference.StockOwnJointSelection
