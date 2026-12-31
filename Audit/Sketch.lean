@@ -548,6 +548,7 @@ import Trial.Power.OwnReference.ParStrictFixedPointSeparationAboveHalf
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationBelowHalf
 import Trial.Power.OwnReference.ParThresholdOwnBranch
 import Trial.Power.OwnReference.ParTotalAggregationCollapse
+import Trial.Power.OwnReference.ParTotalAggregationLocalization
 import Trial.Power.OwnReference.ParTotalAggregationOffHalf
 import Trial.Power.OwnReference.ParTotalAggregationSeparation
 import Trial.Power.OwnReference.ParZeroStrength

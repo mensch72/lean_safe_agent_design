@@ -2458,6 +2458,15 @@ optimal and uniform loss ratios are both one (`optimalLossRatio_one_quarter_five
 (`loss_gap_lt_one_of_ne_one_one_quarter_five_eighths`), and no smaller uniform constant
 (`one_le_of_forall_loss_gap_bound_one_quarter_five_eighths`).
 
+`ParTotalAggregationLocalization.lean` (namespace `SafeAgents.Constrained.SwitchOwn.Aggregations`):
+all-strength localisation of the totalised extrema at the explicit `Par` references. At every real
+strength, if any of the eight totalised extrema equals one of the five explicit references then that
+reference is the middle one (`explicitParRef_totalisedExtremum_localization`): for nonnegative
+strength the merged fixed-point localisation is transported through the `*_of_nonneg` and
+`*_fixedPoint` lemmas, and for negative strength all totalised extrema default to `1/2`; in
+particular no totalised extremum equals any of the four outer, including the two penalised,
+references at any real strength (`totalisedExtrema_ne_outerParRef`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
