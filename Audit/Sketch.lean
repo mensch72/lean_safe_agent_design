@@ -1582,7 +1582,9 @@ import Trial.Rules.Promise
 import Trial.Rules.PromiseBest
 import Trial.Rules.PromiseLuck
 import Trial.Rules.PromiseLuckLevel
+import Trial.Rules.ProposalBoundsSteer
 import Trial.Rules.ProposalDegree
+import Trial.Rules.ProposalDegreeCorridor
 import Trial.Rules.ProposalEval
 import Trial.Rules.ProposalExample
 import Trial.Rules.ProposalExampleChoice

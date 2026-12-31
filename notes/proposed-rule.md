@@ -2263,3 +2263,13 @@ What this means for the other parts of the rule:
   an action is compared with (`OpenHier.change`, `Tally.costs`, `.savings`, `OpenHier.own`,
   `.ownGap`, `HierProposal.refPlan`, `.capPlan`, `.harmPlan`; a series of plays and what is counted
   over it (`Series`, `Series.count`, `.never`)).
+
+**Question 10: steerability and responsibility in the rule** (31 December 2026).
+`Trial/Rules/ProposalBoundsSteer.lean` derives from `Proposal.Held.play_steer` a tail bound on the
+expected unprevented deficit (`laterOf_markov`, `Held.play_steer_tail`) and a lower bound on every
+listed prevention capability at thresholds above the floor `ε`
+(`canPrevent_ge_of_unprevented_le`), with an overseer plan that attains it
+(`exists_overseer_plan_prevention_ge`). `Trial/Rules/ProposalDegreeCorridor.lean` shows that the
+readings can separate for one harm: in the corridor of `RemarksWays.lean` the risk reading and its
+matching backward degree (variant 3) are `1`, while the helped, worst-case and negligence readings
+and their degrees (variants 1, 2 and 4) are `0` (`corridor_readings_separate`).
