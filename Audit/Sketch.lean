@@ -379,6 +379,7 @@ import Trial.Parallel.TickProduct
 import Trial.Parallel.UnitDiscount
 import Trial.Power.AdversaryPlayers
 import Trial.Power.Axioms.AccountFactorComparison
+import Trial.Power.Axioms.AccountScaleComparison
 import Trial.Power.Axioms.ContinuousStockQuadrature
 import Trial.Power.Axioms.ContinuousStockInfiniteHorizon
 import Trial.Power.Axioms.Counters
@@ -402,6 +403,7 @@ import Trial.Power.Axioms.FirstPRoundPaper
 import Trial.Power.Axioms.FirstTRound
 import Trial.Power.Axioms.FirstTheorems
 import Trial.Power.Axioms.FixedStateValueScale
+import Trial.Power.Axioms.GeneralNoBanBoxTruncation
 import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
@@ -511,6 +513,7 @@ import Trial.Power.Axioms.TwoRatesThetaStatics
 import Trial.Power.Axioms.TwoRatesUniformStockTruncation
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Axioms.TwoRatesWorkedProbabilities
+import Trial.Power.Axioms.TwoRoundBoundaryDerivatives
 import Trial.Power.Axioms.TwoRoundMinimizerStatics
 import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
 import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
@@ -522,7 +525,9 @@ import Trial.Power.Axioms.WaitWeightCasoratian
 import Trial.Power.Axioms.WaitWeightDecomposition
 import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightMinMax
+import Trial.Power.Axioms.WaitWeightRatioAudit
 import Trial.Power.Axioms.WaitWeightSecondOrder
+import Trial.Power.Axioms.WorkedGeneralThetaMinimiser
 import Trial.Power.Axioms.WorkedSharpTruncation
 import Trial.Power.Axioms.WorkedSharpTruncationEightNinths
 import Trial.Power.Axioms.WorkedSharpTruncationFifteenSixteenths
@@ -562,6 +567,7 @@ import Trial.Power.OwnReference.ParAggregationCrossClassRegimes
 import Trial.Power.OwnReference.ParAggregationGlobalRegimes
 import Trial.Power.OwnReference.ParAggregationGlobalSeparation
 import Trial.Power.OwnReference.ParAggregationRigidity
+import Trial.Power.OwnReference.ParAggregationSigmoidSumLaws
 import Trial.Power.OwnReference.ParBranchCollapseRefinements
 import Trial.Power.OwnReference.ParBranchDifferenceRefinements
 import Trial.Power.OwnReference.ParBranchOrder
@@ -645,6 +651,7 @@ import Trial.Power.OwnReference.StockOwnEtaZetaGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnEtaZetaSmallStrength
 import Trial.Power.OwnReference.StockOwnExactThreshold
 import Trial.Power.OwnReference.StockOwnExplicitCrossTuple
+import Trial.Power.OwnReference.StockOwnExplicitParameterCrossTuple
 import Trial.Power.OwnReference.StockOwnFilledGraph
 import Trial.Power.OwnReference.StockOwnFixedPointCorrespondence
 import Trial.Power.OwnReference.StockOwnFoldCalculus
@@ -754,6 +761,7 @@ import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnTotalCardinality
 import Trial.Power.OwnReference.StockOwnTrappingRefinements
+import Trial.Power.OwnReference.StockOwnUniformContractionBox
 import Trial.Power.OwnReference.StockOwnUniformDynamics
 import Trial.Power.OwnReference.StockOwnUniformThreshold
 import Trial.Power.OwnReference.StockOwnUniqueCardinality

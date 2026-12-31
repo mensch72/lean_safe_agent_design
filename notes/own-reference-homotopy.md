@@ -2881,6 +2881,57 @@ high/middle true/false and any/dual fixed-point comparisons follow
 `high_own_law_true_add_mid_own_law_false_compare_one`,
 `anyFixedPoint_add_dualFixedPoint_compare_one`).
 
+`ParAggregationSigmoidSumLaws.lean` (namespace `SafeAgents.Constrained.SwitchOwn.Aggregations`):
+sigmoid-sum laws transported to the totalised extrema and to explicit `Par` laws. The any/dual
+fixed-point sum criterion is lifted to the least totalised extrema at nonnegative strengths
+(`anyLeastTotal_add_dualLeastTotal_compare_one`), and an explicit `Par` true- or false-probability
+added to a logistic aggregated value compares with one according to the sum, respectively the
+order, of the two logistic arguments (`add_parOwnLaw_true_compare_one_of_eq_sigmoid`,
+`add_parOwnLaw_false_compare_one_of_eq_sigmoid`). Equal first-overseer endpoints put the general and
+minimum-dual extrema at `1/2` under endpoint dominance, equal second-overseer endpoints put the
+maximum-aggregation and second-overseer extrema at `1/2`, and the cross-class sums are one
+(`generalDualExtremaTotal_eq_half_of_firstCan_eq_of_endpoint_le`,
+`anySecondExtremaTotal_eq_half_of_secondCan_eq_of_endpoint_le`,
+`generalDualTotal_add_eq_one_of_firstCan_eq_of_endpoint_le`,
+`anySecondTotal_add_eq_one_of_secondCan_eq_of_endpoint_le`); strict endpoint dominance selects one of
+the two families (`generalDualOrAnySecondTotal_add_eq_one_of_endpoint_lt`). In the constant regimes
+the sums of an extremum with the middle, penalised-high, respectively penalised-low `Par` law
+compare with one at the thresholds `t = 0`, `β_A = -1` and `β_P = -1`
+(`generalLeastTotal_add_mid_own_law_true_compare_one_of_firstCan_eq`,
+`generalGreatestTotal_add_penaltyHigh_own_law_true_compare_one_of_firstCan_eq`,
+`dualLeastTotal_add_penaltyLow_own_law_false_compare_one_of_firstCan_eq_of_endpoint_le`,
+`anyLeastTotal_add_mid_own_law_false_compare_one_of_secondCan_eq_of_endpoint_le`).
+
+`StockOwnUniformContractionBox.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.Contraction`): a
+single contraction constant on a parameter box. On `γh ∈ (0,1]`, `ζ > 0`, `η/ζ ∈ (0,Θ]`,
+`γr ∈ [0,ρ]`, `β ∈ [0,B]` (`UniformContractionBox`) the pointwise contraction constant is bounded by
+the box factor `B * ρ * 2 ^ Θ / (4 log 2)` (`stockOwnContractionConstant_le_uniform_box`,
+`uniformBoxContractionFactor`, `uniformBoxContractionFactor_nonneg`,
+`uniformBoxContractionFactor_lt_one`).
+
+`StockOwnExplicitParameterCrossTuple.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.ExplicitParameterCrossTuple`): an explicit parameter cross-tuple.
+Two explicit tuples `A = (1/16, 1, 2, 1)` and `B = (1/8, 1, 1, 1)` have closed hold and use losses
+(`stockHoldLoss_lower_explicit`, `stockUseLoss_lower_explicit`, `stockHoldLoss_upper_explicit`,
+`stockUseLoss_upper_explicit`) and linear-in-strength contraction constants
+(`stockOwnContractionConstant_lower_explicit`, `stockOwnContractionConstant_upper_explicit`) with
+power bounds certifying the unique-half regime (`lower_powerBound`, `upper_powerBound`); at both
+tuples `1/2` is the only fixed point at every real strength (`lower_fixedPoint_iff_half`,
+`upper_fixedPoint_iff_half`, `lower_extremes_eq_half`, `upper_extremes_eq_half`,
+`stockOwnIterHalf_eq_half_of_unique_half`) and the endpoint orbits are constant
+(`stockOwnIterHalf_lower_explicit`, `stockOwnIterHalf_upper_explicit`). Comparative statics order the
+two maps (`stockOwnNext_lower_le_upper_explicit`, `stockOwnNext_lower_le_upper_of_strength_le`); both
+physical orbits lie in the common explicit envelope `[1/2, stockOwnIterOne B b n]`
+(`stockOwnIterFrom_mem_explicit_parameter_crossEnvelope`,
+`stockOwnIterFrom_mem_explicit_parameter_crossEnvelope_of_le`), whose width is governed by the upper
+contraction constant (`stockOwnIterOne_upper_explicit_sub_half_le`,
+`dist_stockOwnIterFrom_explicit_parameter_le_half`,
+`dist_stockOwnIterFrom_explicit_parameter_cross_le`). At unit upper strength the contraction constant
+is below one (`stockOwnContractionConstant_upper_unit_lt_one`) and the cross-parameter distance tends
+to zero with that explicit geometric majorant
+(`tendsto_dist_stockOwnIterFrom_explicit_parameter_cross_zero`,
+`dist_explicit_parameter_crossTuple_le`, `tendsto_dist_explicit_parameter_crossTuple_zero`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

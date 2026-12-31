@@ -1695,6 +1695,51 @@ multiplier at most `1/2` (`tailMultiplier_le_half_of_mem_box`),
 `roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_discountStock_box` gives one explicit
 geometric truncation bound uniform over the whole box.
 
+`WaitWeightRatioAudit.lean` (namespace `SafeAgents.TwoRates.WaitWeightRatioAudit`): exact one-step
+residuals and successive ratios of the wait weights. With no sign hypothesis
+`w(K+1) - max a g * w K = (min a g)^(K+1)` (`waitWeight_sub_max_mul`); for nonnegative rates the
+larger rate times a wait weight is at most the next wait weight (`max_mul_waitWeight_le`), strictly
+so for positive rates (`max_mul_waitWeight_lt`). The residual divided by the current wait weight is
+the exact ratio defect (`waitWeight_succ_div_sub_max`), so every successive ratio exceeds `max a g`
+(`max_lt_waitWeight_succ_div`) and the ratios strictly decrease (`waitWeight_succ_div_lt`).
+
+`AccountScaleComparison.lean` (namespace `SafeAgents.TwoRates`): gauge scaling of step-by-step
+accounts. Scaling every step factor by `c` and the increment at time `n` by `c^n` scales the suffix
+weight by `c^(N-k)` and both the `accountAlong` and `playAccount` accounts by `c^N`
+(`accountWeight_scale`, `accountAlong_scale`, `playAccount_scale`); positive increments make the
+account positive (`accountAlong_pos_of_pos`), and the scaled accounts compare weakly, and strictly at
+positive horizon, according to the gauge parameter (`accountAlong_scale_le_of_le`,
+`accountAlong_scale_lt_of_lt`, `playAccount_scale_lt_of_lt`).
+
+`TwoRoundBoundaryDerivatives.lean` (namespace `SafeAgents.TwoRates`): the two-round minimiser at a
+regime boundary `a * (1 + d) = 1`. The critical denominator is `1/a`, the critical point coincides
+with the crossing point `a * R` and the packaged minimiser equals `a * R` there
+(`boundary_one_add_twoRoundStockRoot_eq_div`, `boundary_criticalPoint_eq_cross`,
+`twoRoundMinimizer_eq_cross_at_boundary`); the critical root `x ↦ twoRoundStockRoot θ (x * (1-a)^θ)`
+has derivative `twoRoundStockRoot θ (g * (1-a)^θ) / ((θ+1) * g)` at `g`
+(`hasDerivAt_twoRoundStockRoot_mul_rpow`).
+
+`WorkedGeneralThetaMinimiser.lean` (namespace `SafeAgents.TwoRates.WorkedThetaThree`): two worked
+`θ = 3` instances of the general minimiser. At `a = 1/2`, `g = 8/81`, `θ = 3`, `R = 1` the critical
+regime holds strictly and the minimiser is `3/4`, with minimum value and canonical two-round optimal
+loss `256/81` (`twoRoundStockRoot_three_oneOverEightyOne`, `critical_C`, `critical_root`,
+`critical_condition`, `critical_point`, `critical_value`, `critical_isMinOn`, `critical_eq_iff`,
+`critical_minimiser`, `critical_minimumValue`, `critical_roundOptimalLoss`); at `a = 4/5`,
+`g = 125/81` the crossing regime holds, the minimiser is `4/5` with value `18125/5184`, and the
+universal lower bound is strict there (`cross_C`, `cross_root`, `cross_condition`,
+`cross_not_condition`, `cross_value`, `cross_isMinOn`, `cross_eq_iff`, `cross_minimiser`,
+`cross_minimumValue`, `cross_lower_bound_strict`).
+
+`GeneralNoBanBoxTruncation.lean` (namespace `SafeAgents.TwoRates.GeneralNoBanBox`): uniform sharp-rate
+truncation throughout the whole strict no-ban region. The cap `a ≤ 3/4` and the lower exponent bound
+`θ ≥ 1/2` of the discount-and-stock box are both dropped: for `0 < a < 1`, `0 < g ≤ 1/16`,
+`0 < θ ≤ 1`, `R ≥ 1` with `a + g * a^(θ+1) < 1`, the horizon-`N` truncation error is at most
+`(8/9) * (1/4)^N` (`roundOptimalLossInf_sub_roundOptimalLoss_le_general_noBan_box`), and
+`dist_roundOptimalLoss_le_general_noBan_box` gives the same bound on the absolute distance. Auxiliary
+lemmas: the sharp Lipschitz estimate `rpow_sub_le_mul_rpow_of_one_le`,
+`lt_one_of_strict_noBan_general`, the tail-multiplier bound `(1-a) * c₀ ≤ k = g^(1/(θ+1))`
+(`tailMultiplier_le_roundK`) and `(1-a) * c₀ ≤ 1/4` (`tailMultiplier_le_quarter_general`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
