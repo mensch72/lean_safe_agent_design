@@ -1446,7 +1446,15 @@ builds a trivial `WideRule` with `model = O` (`continuityRule`, `continuityRule_
 a behaviour to a behaviour (`isBehaviour_update_of_lawsOn`), and derives `Sound` of the metric
 numbers for a measurable behaviour (`sound_numbers_of_measurable`). `Trial/Power/WideMoveGrid.lean`
 proves positivity of the grid stay and of the grid long-term count without a measurability
-assumption (`gridStay_pos`, `gridLow_pos`, `gridVL_pos`). The rule that
+assumption (`gridStay_pos`, `gridLow_pos`, `gridVL_pos`). `Trial/Power/WideMovePicked.lean`
+proves that a picked behaviour of the total Move rule is a `PickedMove`
+(`pickedMove_of_totalPicked`) and gives picked existence under continuity of the action values
+and of the present power (`exists_pickedMove_of_continuous`). `Trial/Power/WideMoveMeasurable.lean`
+relates a change of a behaviour at one state to `WideRule.numbers_change` and `numbers_lower`
+(`wideV_update_eq_countAt`, `wideVL_update_eq_of_rank_lt`). `Trial/Power/WideMoveAudit.lean` shows
+that the bridge score of `WideMoveBridge.lean` is not globally continuous in its means
+(`not_continuous_levelL`, `not_continuous_rule_score`, `not_rule_ok_of_ne_zero`), so
+`WideRule.Ok` of that rule fails at zero. The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 
