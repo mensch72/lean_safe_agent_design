@@ -128,7 +128,9 @@ relationship between the two gammas narrowly?"
   simplex of laws is not discrete and limits of rules: `tendsto_wideQMove_seq_of_continuousOn`)
   and `WideMoveCountContinuity.lean` (the count at a state is continuous in the law:
   `continuous_countAt_of_measurable_bounded`). Still open: arbitrary (non-measurable) behaviours
-  (`notes/weighted-metric.md`, Section 7.5).
+  (`notes/weighted-metric.md`, Section 7.5); two swarms (`smybpt5zg`, `smybq8lwv`) left neither a
+  proof nor a counterexample, the note records the reduction to the scalar integral
+  `c q * ∫ A + ∫ B` and the measurability dichotomy.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

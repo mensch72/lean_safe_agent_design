@@ -1515,6 +1515,29 @@ rule is the ordinary rule (`wideQMove_eq_wideQ_of_omegaR_eq_zero`,
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 
+**The arbitrary-behaviour case of the present-stay rule** (31 December 2026). Two swarms
+(`smybpt5zg`, `smybq8lwv`) attacked the remaining hypothesis `hcont` of
+`exists_followsMove_of_continuous`,
+`hcont : ∀ p : S → Ar → ℝ, IsBehaviour p → ∀ x ∉ O.terminal, ∀ b, ContinuousOn (fun q => (O.under (Function.update p x q)).wideQMove m Vbar VLbar x b) (lawsOn Finset.univ.toList)`,
+and left neither a proof nor a counterexample. [by hand] For an arbitrary (non-measurable)
+behaviour `p`, with `W_q = O.under (Function.update p x q)`, no `Sound` is needed for
+`(W_q).wideQMove m Vbar VLbar x b = levelL m.η (∫ y, A y * c q + B y ∂O.vol x)`, where
+`A y = O.move b x y * stayExp m.ωr (O.dur b x y)` is measurable and bounded,
+`c q = O.lowFor m (fun h => O.countAt (O.densAt m) id Vbar q h x (O.numbers m Vbar VLbar p))` is
+the present lack (`wideLow_update_eq_lowFor`), and
+`B y = O.move b x y * expFactor m.ωr (O.dur b x y) * (O.under p).wideVL m Vbar VLbar (O.next x y)`
+does not depend on `q` (`wideVL_update_eq_of_rank_lt`, `move_rank`). Since `A` is measurable, the
+integrand is `AEStronglyMeasurable` for one `q` exactly when it is for all `q`. If `B` is not
+`AEStronglyMeasurable`, the Bochner integral is 0 for every `q`, so the value is constant (0). If
+`B` is `AEStronglyMeasurable` but not integrable, the integral is again 0 for every `q`. If `B` is
+integrable, the value is `c q * ∫ A + ∫ B` with both summands `≥ 0` (`withStay_nonneg_of_fits`,
+`wideVL_nonneg_of_fits`), so it vanishes only where `∫ A = 0` and `∫ B = 0`, which makes it
+constant there (`levelL m.η 0 = 0`); otherwise `levelL` is continuous at the value. What remains is
+continuity of `q ↦ c q` for arbitrary `p` — a tower over the ranks of the same question for
+`countAt`, because `densAt m q` can have different supports on the faces of the simplex. Unfinished
+scratch of the swarm: `m9/Explore2.lean` (a compact pseudo-metric space with a non-measurable
+singleton), `m10/Counterexample.lean` (states with two tags at distance 0).
+
 *An example* (`WideKeep.lean`). The person drives along the track of the last example, but the
 steering can be in order or worn. The greatest density of the error is `G₁` if it is in order and
 `G₀ < G₁` if it is worn. During each move the robot can service the steering; then it is in order at
