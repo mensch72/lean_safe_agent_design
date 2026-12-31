@@ -83,7 +83,9 @@ relationship between the two gammas narrowly?"
 - Concrete numbers marked by hand in the paper: `Trial/Power/ByHandChecks*.lean` check the numbers
   behind X273, X265, X109 (corrected from 0.76 to 0.77), X178, X250, X121, X179 and X196, with
   the continuous-stock identities in `ByHandChecksStock.lean`; only the continuous T0 formula
-  remains by hand.
+  remains by hand. Variational preliminaries for that plan (value/loss definitions, closed-form
+  loss, convexity, first-variation identity) are in `TwoRatesContinuousOptimality.lean` and
+  `TwoRatesContinuousOptimalityAnalytic.lean`; the assembled least-loss theorem is not yet proved.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

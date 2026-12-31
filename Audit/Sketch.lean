@@ -479,6 +479,8 @@ import Trial.Power.Axioms.TwoRatesDiscountLimits
 import Trial.Power.Axioms.TwoRatesChoices
 import Trial.Power.Axioms.TwoRatesContinuousCertificate
 import Trial.Power.Axioms.TwoRatesContinuousMarginal
+import Trial.Power.Axioms.TwoRatesContinuousOptimality
+import Trial.Power.Axioms.TwoRatesContinuousOptimalityAnalytic
 import Trial.Power.Axioms.TwoRatesContinuousStatics
 import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity

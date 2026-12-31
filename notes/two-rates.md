@@ -2645,6 +2645,22 @@ at most `q` (`edgeProd_closed_le_of_increment_pos`), bounds each vertex contribu
 last-occurrence geometric recurrence (`contrib_end_le`, `contrib_le`), and sums
 `∑ w, D * (u w / (1 − q))` using `account_eq_listAccount` and `listAccount_eq_sum_contrib`.
 
+**The continuous-stock plan: variational preliminaries** [Lean].
+`TwoRatesContinuousOptimality.lean` (namespace `SafeAgents.TwoRates.ContinuousOptimality`):
+`planValue A n t = ∫ s in Ioi t, exp(−A(s−t)) n s`, `planLoss A ωr θ n =
+∫ t in Ioi 0, exp(−ωr t) (planValue A n t)^(−θ)`, finite-horizon `planLossTo`;
+`convexOn_rpow_neg`, `rpow_neg_tangent`; `planValue_use` equals `count`
+(`planValue_use_of_ban_le`, `planValue_use_of_lt_ban`, `planValue_use_pos`); the closed forms
+`planLoss_use_eq`, `planLoss_use_eq_original_rates`, `planLoss_use_eq_totalUseIntegral_div`;
+`integral_triangular_swap` and the first-variation identity `first_variation_identity`
+(`∫ exp(−ωr t) θ count^(−θ−1) (planValue use − planValue n') = ∫ (use − n') marginal` under
+integrability). `TwoRatesContinuousOptimalityAnalytic.lean` (same namespace): `IsPlan`, `value`,
+`lossIntegrand`, `loss`, linearity and measurability (`value_add`, `value_const_mul`,
+`continuousOn_value`, `aestronglyMeasurable_value`), `value_pos_iff_support_pos`, integrability
+criteria (`integrableOn_lossIntegrand_of_lower_bound`, `integrableOn_lossIntegrand_of_plan`),
+monotonicity of loss in the tail value (`loss_le_loss_of_value_le`). The full variational
+optimality theorem combining these with the marginal-price certificate is not yet assembled.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
