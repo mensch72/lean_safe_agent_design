@@ -1149,7 +1149,19 @@ where the count rule `lowRuleUnit` gives `lowOf 1 correlatedL = 1 − q/4` with
 so `TimeRule 1 1` with `a = E[e^{−D}]` fails (`correlated_meanDiscount_not_timeRule`).
 `Trial/Power/UncertainRandomCountBridge.lean` gives finite multiset laws `pairsLaw` with their
 probability and support lemmas, and the independent random-wait move `independentRandMove` with
-its expectation formula (`expect_independentRandMove`).
+its expectation formula (`expect_independentRandMove`). For independent waits the rule does follow
+from the counts: `Trial/Power/UncertainIndependentWait.lean` factors the product expectation
+(`expect_independentRandMove_kernel`), identifies `meanDiscount ω D = E[RandTime.disc ω]`
+(`meanDiscount_eq_expect_waitRand`) and proves `TimeRule η κ (fun s => meanDiscount ω (D s)) T P L`
+from the count step alone (`timeRule_of_independentCountStep`, converse
+`timeRule_iff_independentCountStep`), unique solution `exists_unique_independentCountStep`, and the
+belief rule with model-dependent discounts (`beliefs_timeRule_modelDiscount_of_independentCountStep`).
+`Trial/Power/UncertainIndependentHierarchy.lean`: on the random-duration `Hierarchy`, when the next
+law off the edge is the product of a wait law and a landing law, the count-derived metric `randomL`
+obeys `TimeRule n.η n.κ (meanWaitDiscount n.ωr W) (transitionOf N)` (`timeRule_randomL_of_independent`,
+edge-free `timeRule_randomL_of_independent_noEdge`). `Trial/Power/UncertainIndependentWaitCap.lean`:
+the event/cap route (`expect_independentRandMove_lowRuleUnit`,
+`lowOf_lowRuleUnit_independentRandMove_eq_eventRule`).
 
 **Infinitely many models.** The statements above ask for finitely many models. The model type may
 be any type, even infinite, if its belief is supported on a finite set `S` of models (`IsLawOn S
@@ -1988,8 +2000,10 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   `η = 0`, model-dependent discounts, and the summability obstructions); and the rule on a
   hierarchy: the model-dependent discounts lift (`UncertainHierarchyModelDiscount`), the
   factorized `TimeRule` has a unique fixed point for any finite state space (`UncertainTimeRuleFixedPoint`),
-  and the mean-discount step from counts fails for a correlated wait and landing
-  (`UncertainCorrelatedWait`); the count bridge `UncertainRandomCountBridge` is begun.
+  the mean-discount step from counts fails for a correlated wait and landing
+  (`UncertainCorrelatedWait`), and it follows from the counts when the wait and the next situation
+  are independent (`UncertainIndependentWait`, `UncertainIndependentHierarchy`,
+  `UncertainIndependentWaitCap`).
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly

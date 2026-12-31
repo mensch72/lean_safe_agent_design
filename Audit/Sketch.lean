@@ -1346,6 +1346,9 @@ import Trial.Power.UncertainCountableZero
 import Trial.Power.UncertainGoals
 import Trial.Power.UncertainHierarchies
 import Trial.Power.UncertainHierarchyModelDiscount
+import Trial.Power.UncertainIndependentHierarchy
+import Trial.Power.UncertainIndependentWait
+import Trial.Power.UncertainIndependentWaitCap
 import Trial.Power.UncertainLearning
 import Trial.Power.UncertainLeast
 import Trial.Power.UncertainLook

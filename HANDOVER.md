@@ -219,6 +219,11 @@ relationship between the two gammas narrowly?"
   `UncertainCorrelatedWait.lean`: mean-discount `TimeRule` fails for a correlated wait and landing
   (`correlated_meanDiscount_not_timeRule`). `UncertainRandomCountBridge.lean`: finite multiset
   laws and independent random-wait moves (`independentRandMove`, `expect_independentRandMove`).
+  `UncertainIndependentWait.lean`: product-law count step gives `TimeRule` (`timeRule_of_independentCountStep`,
+  `exists_unique_independentCountStep`, `beliefs_timeRule_modelDiscount_of_independentCountStep`).
+  `UncertainIndependentHierarchy.lean`: product next law gives `TimeRule` for the random-duration
+  hierarchy (`timeRule_randomL_of_independent`). `UncertainIndependentWaitCap.lean`: event/cap
+  route (`lowOf_lowRuleUnit_independentRandMove_eq_eventRule`).
   `Trial/Rules/WideOwnNearTie.lean`: a one-state near-tie reverses the own-levels pick
   (`exists_near_tie_pick_flip`: level error at most `δ` but the picks at distance `1/4`).
   `WideOwnHelped.lean`: some people's answer attains the finite helped harm minimum
