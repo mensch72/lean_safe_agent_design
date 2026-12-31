@@ -930,8 +930,11 @@ the room to a stay action and finitely many leave actions, each with its own dur
 equation keeps its form with its coefficients divided by the number of actions
 (`multiRoomEquation_exists_root`, `multiRoom_ratio_unique`), and the policy is unique
 (`steady_policy_unique_on`, `steady_exactly_one_of_positiveDurations`), with a three-action
-instance of pairwise different durations (`numericRoom_open_case`). Models with power during the
-moves and feedback remain open.
+instance of pairwise different durations (`numericRoom_open_case`). `Trial/Rules/EndlessConstantPower.lean`
+extends the constant baseline from zero to any constant power `P`: if every policy and every count
+solution gives the same `P` at every situation of `F`, the long-term value is `2^(−η P)/ωr` and
+the consistent policy unique (`ConstantPowerBaseline.steady_exactly_one`), feedback and unequal
+durations included. Models with power that varies from situation to situation remain open.
 
 ### 7.2 When it is uncertain which of several models holds
 
