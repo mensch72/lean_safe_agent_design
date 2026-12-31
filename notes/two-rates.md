@@ -1600,6 +1600,27 @@ second-order recurrence for wait weights, with characteristic roots `a` and `g`
 (`waitWeight_succ_succ`), and the uniqueness theorem that this recurrence together with its first
 two values determines the wait-weight sequence (`eq_waitWeight_of_succ_succ`).
 
+`WaitWeightMinMax.lean` (namespace `SafeAgents.TwoRates.WaitWeightMinMax`): min–max envelopes for
+wait weights. Any common nonnegative lower rate gives a termwise lower bound
+(`waitWeight_ge_of_ge`), hence the order-free sandwich
+`(K + 1) min(a,g)^K ≤ waitWeight a g K ≤ (K + 1) max(a,g)^K`
+(`waitWeight_min_le`, `waitWeight_min_max_sandwich`); at a positive index distinct rates make both
+bounds strict (`waitWeight_min_lt_of_ne`, `waitWeight_lt_max_of_ne`,
+`waitWeight_strict_min_max_sandwich_of_ne`).
+
+`WorkedSharpTruncationEightNinths.lean` (namespace `SafeAgents.TwoRates.WorkedEightNinths`): a
+third rational worked instance of sharp plan truncation, at `a = 8/9`, `g = 1/16`, `θ = 1`,
+`R = 1`. The geometric ratio is `1/4` (`eightNinths_roundK`), the tail ratio `3/4`
+(`eightNinths_roundBanRho_zero`), the instance is in the no-ban regime
+(`eightNinths_roundFirstBanCrossing`), the peak normalisations are `10/9`
+(`eightNinths_roundPeakDInf`) and `10/9 − (1/9) 4^(−N)` (`eightNinths_roundPeakD`), the infinite
+and finite optimal losses are `100/81` and `(10/9 − (1/9) 4^(−N))^2`
+(`eightNinths_roundOptimalLossInf`, `eightNinths_roundOptimalLoss`), and the normalised truncation
+error equals `20/81 − (1/81) 4^(−N)` (`eightNinths_roundOptimalLoss_error_div`), tends to `20/81`
+(`tendsto_eightNinths_roundOptimalLoss_error_div`), which is the evaluated general asymptotic
+constant (`eightNinths_roundOptimalLossTruncationAsymptoticConst`) and is sharp
+(`eightNinths_roundOptimalLossTruncationAsymptoticConst_sharp`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

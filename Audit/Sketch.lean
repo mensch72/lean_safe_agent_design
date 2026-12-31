@@ -514,8 +514,10 @@ import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
 import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WaitWeightGapAudit
+import Trial.Power.Axioms.WaitWeightMinMax
 import Trial.Power.Axioms.WaitWeightSecondOrder
 import Trial.Power.Axioms.WorkedSharpTruncation
+import Trial.Power.Axioms.WorkedSharpTruncationEightNinths
 import Trial.Power.Axioms.WorkedSharpTruncationFifteenSixteenths
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
