@@ -614,6 +614,7 @@ import Trial.Power.OwnReference.StockOwnContinuation
 import Trial.Power.OwnReference.StockOwnContinuity
 import Trial.Power.OwnReference.StockOwnContraction
 import Trial.Power.OwnReference.StockOwnCrossing
+import Trial.Power.OwnReference.StockOwnCrossTupleContraction
 import Trial.Power.OwnReference.StockOwnCrossTupleDynamics
 import Trial.Power.OwnReference.StockOwnCrossTupleEnvelope
 import Trial.Power.OwnReference.StockOwnDisplacementInterlacing

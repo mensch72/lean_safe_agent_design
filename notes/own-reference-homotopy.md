@@ -2776,6 +2776,15 @@ envelope width bounds the distance of any two physical orbits with independent i
 lower tuple's least fixed point to the upper tuple's greatest fixed point
 (`tendsto_crossEndpointEnvelope_width_across`).
 
+`StockOwnCrossTupleContraction.lean` (namespace `…CrossTupleContraction`): quantitative geometric
+rates for cross-tuple endpoint envelopes. The least-to-greatest fixed-point gap is a lower bound
+for every finite-time envelope width (`gap_le_crossEndpointEnvelope_width`); the excess over that
+gap is at most half the sum of the two endpoint contraction powers
+(`crossEndpointEnvelope_width_le_gap_add_geometric`), giving a two-sided geometric sandwich
+(`crossEndpointEnvelope_width_geometric_sandwich`), and any two physical orbits with different
+parameter tuples and independent initial points are separated by at most the gap plus half that
+sum (`dist_stockOwnIterFrom_le_gap_add_geometric_across`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
