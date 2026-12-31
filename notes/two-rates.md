@@ -674,8 +674,8 @@ the mixed plan differs on the relevant dates) and the feasible set is convex und
 (`Trial/Power/Axioms/TwoRatesConvexity.lean`: `rpow_neg_strictConvexOn`, `roundPlan_roundMix`,
 `roundLoss_roundMix_le`, `roundLoss_roundMix_lt`). The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`. On a finite graph with cycles
-the account is characterised: if every reachable simple cycle has product below one the accounts
-of all plays from the start are uniformly bounded (`TwoRatesCycleAccountBounded.lean`), and if
+the account has boundedness and unboundedness criteria: if every reachable simple cycle has
+product below one the accounts of all plays from the start are uniformly bounded (`TwoRatesCycleAccountBounded.lean`), and if
 every reachable simple cycle has product at most one and every reachable positive-length cycle of
 product one has zero gain, they are bounded too (`TwoRatesCycleAccountCriticalBounded.lean`,
 `account_bounded_of_reachable_simpleCycles_le_one_of_cycleGain_eq_zero`); a reachable cycle of
