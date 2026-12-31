@@ -398,6 +398,7 @@ import Trial.Power.Axioms.FirstPRound
 import Trial.Power.Axioms.FirstPRoundPaper
 import Trial.Power.Axioms.FirstTRound
 import Trial.Power.Axioms.FirstTheorems
+import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
@@ -459,6 +460,7 @@ import Trial.Power.Axioms.TwoRatesRoundKChoice
 import Trial.Power.Axioms.TwoRatesRoundSuffixChoice
 import Trial.Power.Axioms.TwoRatesRounds
 import Trial.Power.Axioms.TwoRatesScaleInvariance
+import Trial.Power.Axioms.TwoRatesSharpTruncation
 import Trial.Power.Axioms.TwoRatesSuffixDP
 import Trial.Power.Axioms.TwoRatesSuffixDPConverse
 import Trial.Power.Axioms.TwoRatesWait
@@ -478,6 +480,7 @@ import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.MonotoneParameterProjection
+import Trial.Power.OwnReference.ParBranchCollapseRefinements
 import Trial.Power.OwnReference.ParBranchOrder
 import Trial.Power.OwnReference.ParBranchOrderRefinements
 import Trial.Power.OwnReference.ParContinuity
@@ -558,6 +561,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdLogarithmicRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdQuantitative
 import Trial.Power.OwnReference.StockOwnFoldThresholdRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdSharpenedRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
