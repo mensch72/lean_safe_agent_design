@@ -768,6 +768,22 @@ plan uses zero stock before the optimal ban, positive use at the first active da
 after the optimal ban (`roundUse_optimalBan_eq_zero_of_lt`,
 `roundUse_eq_optimalBan_of_leastLoss`, `roundUse_roundBanCandV_pos_of_terminal`).
 
+Converse Bellman splice (`TwoRatesSuffixDPConverse.lean`): if a replacement suffix matches the
+boundary count, fits the residual budget and is least-loss among admissible replacement suffixes,
+then the spliced plan is feasible and least-loss among full plans with the same prefix
+(`roundPlan_replaceSuffix_of_suffix_leastLoss`, with `roundReplaceSuffix_roundSuffix_of_prefix`
+and `roundPlan_roundSuffix_exactBudget`). Canonical infinite-horizon optimum
+(`TwoRatesOptimalHorizonStatics.lean`): names the canonical finite and infinite optimal plans
+and values (`roundOptimalPlan`, `roundOptimalLoss`, `roundOptimalL`, `roundOptimalPlanInf`,
+`roundOptimalLossInf`, `roundOptimalLInf`), removes the shift from the convergence statements
+(`tendsto_roundOptimalLoss`, `tendsto_roundOptimalL`, `tendsto_roundOptimalPlan_date`,
+`tendsto_leastLoss_roundPlan_date`), and gives their statics: monotone in the horizon and
+bounded by the infinite value (`roundOptimalLoss_le_roundOptimalLossInf`,
+`roundOptimalLoss_lt_roundOptimalLossInf`), antitone in the discount and in `a`, scale
+invariant, and strictly decreasing in stock (`roundOptimalLossInf_le_of_discount_le`,
+`roundOptimalLossInf_anti_of_a_le`, `roundOptimalLossInf_scale`,
+`roundOptimalLossInf_lt_of_stock_lt`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

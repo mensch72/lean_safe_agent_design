@@ -1618,6 +1618,25 @@ reference and connected graph/projection results (`penaltyHigh_ownLeast_iff`,
 `fst_penaltyLowGraph`), and `own_iff_pair_affine` reduces the two-action equation to a scalar
 logistic equation.
 
+`StockOwnFoldThresholdRates.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`): ratio forms
+of the thresholds. With the pure-loss ratio `q = stockHoldLoss / stockUseLoss`, the upper and
+lower thresholds are the Möbius functions `log 2 * (1 ± √q)/(1 ∓ √q)`
+(`stockOwnLossRatio`, `foldUpperRatio_eq_sqrt_ratio`, `foldLowerRatio_eq_sqrt_ratio`,
+`stockOwnFoldStrengthThreshold_eq_lossRatio`, `stockOwnFoldLowerStrengthThreshold_eq_lossRatio`).
+
+`ParPowerLawComparison.lean` (namespace `…Constrained.ParOwnBranch`): finite-strength comparison
+of the pure-power Boltzmann law `powerChoice` with the constrained `Par` law on the high and low
+two-action choice points: exact and strict comparisons of the probabilities and reference
+fibres at every real strength (`highRef_powerOnly_compare`, `high_law_powerChoice_compare`,
+`high_own_law_eq_powerChoice_iff`, `low_own_law_eq_powerChoice_true`).
+
+`AnyAggregationExtrema.lean` (namespace `…Constrained.SwitchOwn.Aggregations`): extremal fixed
+points for the max-of-two-affines aggregation: its fixed-point equation reduces to the
+general-stop equation with the disjunction of the two endpoints
+(`anyFixedPoint_iff_general_anyStop`), and the general-stop least and greatest fixed points
+give `anyLeast`, `anyGreatest`, their monotonicity in strength and the value `1/2` when the
+endpoints agree (`anyLeast_zero`, `anyLeast_eq_half_of_eq`, `anyLeast_mono_strength_of_false_true`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

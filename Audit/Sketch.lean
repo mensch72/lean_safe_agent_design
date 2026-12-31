@@ -429,6 +429,7 @@ import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
 import Trial.Power.Axioms.TwoRatesOptimalBan
 import Trial.Power.Axioms.TwoRatesOptimalHorizon
+import Trial.Power.Axioms.TwoRatesOptimalHorizonStatics
 import Trial.Power.Axioms.TwoRatesOptimalStatics
 import Trial.Power.Axioms.TwoRatesPlanStatics
 import Trial.Power.Axioms.TwoRatesPlayAccount
@@ -439,11 +440,13 @@ import Trial.Power.Axioms.TwoRatesRoundSuffixChoice
 import Trial.Power.Axioms.TwoRatesRounds
 import Trial.Power.Axioms.TwoRatesScaleInvariance
 import Trial.Power.Axioms.TwoRatesSuffixDP
+import Trial.Power.Axioms.TwoRatesSuffixDPConverse
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AntitoneParameterProjection
 import Trial.Power.OwnReference.AnyAggregationBranch
 import Trial.Power.OwnReference.AnyAggregationFibres
+import Trial.Power.OwnReference.AnyAggregationExtrema
 import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.CompactExhaustion
 import Trial.Power.OwnReference.FunctionalRules
@@ -464,6 +467,7 @@ import Trial.Power.OwnReference.ParMiddleOwnBranch
 import Trial.Power.OwnReference.ParMonotonicity
 import Trial.Power.OwnReference.ParNegativeLimits
 import Trial.Power.OwnReference.ParOwnBranch
+import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParScaledOwnBranch
 import Trial.Power.OwnReference.ParThresholdOwnBranch
 import Trial.Power.OwnReference.ParameterHomotopyEngine
@@ -511,6 +515,7 @@ import Trial.Power.OwnReference.StockOwnFoldSensitivity
 import Trial.Power.OwnReference.StockOwnFoldThresholdBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
 import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
+import Trial.Power.OwnReference.StockOwnFoldThresholdRates
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
