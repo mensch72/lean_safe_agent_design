@@ -324,6 +324,15 @@ for a one-option-per-step mere wait (`stepFactor`, `mereWaitFactor`, `constantAc
 to `promiseSum_bounded_iff` and `waitB_iff`. `Trial/Power/Axioms/TwoRatesInitialAccount.lean`
 formalises the initial account `requiredInitial` and the recursion `accountFrom`
 (`requiredInitial_succ`, `feasible_iff_requiredInitial_le`, `accountFrom_requiredInitial`).
+Further: `Trial/Power/Axioms/TwoRatesVaryingAccount.lean` — arbitrary sequences `r_k`, `u_k`:
+product-sum solution of `m_{n+1} = u_{n+1} + m_n r_n`, a uniform contraction bound for
+`0 ≤ r_k ≤ ρ < 1`, `0 ≤ u_k ≤ M`, and divergence at `r_k = 1` with positive `u`;
+`TwoRatesRequiredFloor.lean` — finite-horizon required-floor duality for arbitrary positive factors
+and date-dependent lower bounds, the infinite-horizon requirement as the supremum;
+`TwoRatesStatePath.lean` — the account along paths, well-defined on trees, a diamond obstruction
+and a finite-DAG criterion; `TwoRatesStoppingChoice.lean` — the finite-horizon Bellman choice
+`V_n = max(u_n, r_n V_{n+1})` equals the best stopping-plan value; `TwoRatesStepRule.lean` — a
+local-to-global telescoping principle for the step account rule.
 
 ## 10. What could be done in Lean
 

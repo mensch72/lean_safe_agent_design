@@ -168,6 +168,9 @@ relationship between the two gammas narrowly?"
   comparisons with `HumanModel.trajCount` (embedding bound, cherry, variational).
   `Trial/Power/Axioms/TwoRatesStepAccount.lean`, `TwoRatesInitialAccount.lean`: the step-by-step
   account of two-rates §9 (bounded iff Axiom A; initial account).
+  `TwoRatesVaryingAccount.lean`, `TwoRatesRequiredFloor.lean`, `TwoRatesStatePath.lean`,
+  `TwoRatesStoppingChoice.lean`, `TwoRatesStepRule.lean`: varying factors, required floor,
+  state-versus-path, Bellman stopping and the telescoping rule.
   `Trial/Rules/LedgerTwoPersonOffers.lean`, `LedgerFairOwn.lean`: the exact one-step two-person
   value `G/2`, offer classes separated, and a `cosh` bound for fair offers.
   `Trial/Rules/ProposalBoundsSteer.lean`, `ProposalDegreeCorridor.lean`: tail bound and prevention
