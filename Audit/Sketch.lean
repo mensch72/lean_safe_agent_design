@@ -408,6 +408,8 @@ import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.PlanSupportAndUseDynamics
+import Trial.Power.Axioms.PlanTruncationSharpness
+import Trial.Power.Axioms.PlanUseDynamics
 import Trial.Power.Axioms.PlanUseHorizonMonotonicity
 import Trial.Power.Axioms.PlanUseStatics
 import Trial.Power.Axioms.PlanValueMonotonicity
@@ -500,6 +502,7 @@ import Trial.Power.Axioms.TwoRatesSuffixDPConverse
 import Trial.Power.Axioms.TwoRatesUniformStockTruncation
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Axioms.TwoRatesWorkedProbabilities
+import Trial.Power.Axioms.TwoRoundMinimizerStatics
 import Trial.Power.Axioms.WorkedSharpTruncation
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
@@ -523,6 +526,7 @@ import Trial.Power.OwnReference.LossRatioExplicitSharpnessEight
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessFiveEighths
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoFifths
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoThirds
+import Trial.Power.OwnReference.MiddleCubicThirdOrderStatics
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParAggregationCrossClassRegimes

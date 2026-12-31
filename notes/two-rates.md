@@ -1417,6 +1417,43 @@ its infinite-horizon limit on the active dates and weakly above it everywhere
 the dated-use truncation error strictly decreases with the horizon
 (`dist_roundUse_roundOptimalPlan_lt_of_horizon_lt`).
 
+`PlanUseDynamics.lean` (namespace `SafeAgents.TwoRates`): sharp first-order geometric truncation
+asymptotics of dated use. With `roundUseTruncationAsymptoticConst` the difference of the adjacent
+coordinate asymptotic constants, the dated-use error divided by `roundK ^ N` along horizons
+`N + s₀ + 1` converges to that constant
+(`tendsto_roundUse_roundOptimalPlan_sub_roundOptimalPlanInf_div_pow_add_firstBanCrossing`); the
+file also records the exact tail recurrences for dated use of the finite and infinite plans
+(`roundUse_roundOptimalPlan_succ_eq_tail`, `roundUse_roundOptimalPlanInf_succ_eq_tail`,
+`roundUse_roundOptimalPlan_mul_roundPeakD_eq_of_stable`), the positivity and vanishing criteria for
+the dated-use asymptotic constant (`roundUseTruncationAsymptoticConst_pos_of_active`,
+`roundUseTruncationAsymptoticConst_eq_zero_of_lt`, `roundBanPlanWeight_sub_a_succ_pos`,
+`roundBanPlanWeight_sub_a_succ_eq_zero_of_lt`).
+
+`TwoRoundMinimizerStatics.lean` (namespace `SafeAgents.TwoRates`): comparative statics of the
+explicit two-round fixed-stock minimiser. The minimiser and its value are defined piecewise by the
+regime condition (`twoRoundMinimizer`, `twoRoundMinimumValue`), which is independent of the stock
+`R`; they realise the fixed-state value (`twoRoundMinimizer_isMinOn`,
+`roundFixedStateValue_two_minimizer`), lie in `(0, R)` and scale linearly with `R`
+(`twoRoundMinimizer_pos`, `twoRoundMinimizer_lt_stock`, `twoRoundMinimizer_scale`), and are strictly
+increasing in the stock (`twoRoundMinimizer_lt_of_stock_lt`,
+`twoRoundMinimumValue_lt_of_stock_lt`). The minimiser strictly decreases in `a`
+(`twoRoundMinimizer_lt_of_a_lt`), is monotone in `g` and strictly increases inside the critical
+regime (`twoRoundMinimizer_le_of_g_le`, `twoRoundMinimizer_lt_of_g_lt_of_critical`), while the
+critical value, the crossing value and the minimum value strictly increase in `g`
+(`twoRoundCriticalValue_lt_of_g_lt`, `twoRoundCrossValue_lt_of_g_lt`,
+`twoRoundMinimumValue_lt_of_g_lt`), with the root comparisons `twoRoundStockRoot_le_of_le`,
+`twoRoundStockRoot_lt_of_lt`, `twoRoundStockRoot_lt_of_a_lt`, `twoRoundStockRoot_lt_of_g_lt`,
+`twoRoundStockRoot_le_of_g_le`.
+
+`PlanTruncationSharpness.lean` (namespace `SafeAgents.TwoRates`): sharpness of the plan-coordinate
+truncation asymptotic constant as a lower bound. Every finite-horizon normalised coordinate error
+of a fixed-ban plan is strictly larger than its asymptotic constant
+(`roundBanPlanTruncationAsymptoticConst_lt_error_div`), and a constant bounds every normalised
+error from below exactly when it is at most the asymptotic constant
+(`roundBanPlanTruncationAsymptoticConst_le_iff_forall_le`); the asymptotic constant is strictly
+smaller than the geometric upper-bound constant
+(`roundBanPlanTruncationAsymptoticConst_lt_truncationConst`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

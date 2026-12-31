@@ -2568,6 +2568,20 @@ second-overseer collapse identities gives that at least one whole cross-class fa
 extrema — general and minimum-dual, or maximum-aggregation and second-overseer — is constant at
 `1/2` at every real strength (`generalDualOrAnySecondExtremaTotal_eq_half_of_endpoint_lt`).
 
+`MiddleCubicThirdOrderStatics.lean` (namespace `…MiddleCubicThirdOrderStatics`): third-order
+statics of the middle-cubic critical points in the linear coefficient. On the positive
+critical-discriminant domain the critical points are smooth
+(`contDiffAt_monicCubicLowerCriticalPoint`, `contDiffAt_monicCubicUpperCriticalPoint`), and the
+iterated-derivative chain rule applied to the affine discriminant gives closed-form third
+derivatives (`deriv_criticalDiscriminant`, `iteratedDeriv_two_criticalDiscriminant`,
+`iteratedDeriv_three_criticalDiscriminant`, `iteratedDeriv_three_rpow_half`,
+`iteratedDeriv_three_sqrt_criticalDiscriminant`,
+`iteratedDeriv_three_monicCubicLowerCriticalPoint`,
+`iteratedDeriv_three_monicCubicUpperCriticalPoint`); the lower critical point has strictly positive
+third derivative and the upper strictly negative one
+(`iteratedDeriv_three_monicCubicLowerCriticalPoint_pos`,
+`iteratedDeriv_three_monicCubicUpperCriticalPoint_neg`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
