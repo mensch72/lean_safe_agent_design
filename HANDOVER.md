@@ -157,6 +157,8 @@ relationship between the two gammas narrowly?"
   durations has a unique consistent policy.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
+  `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
+  consistent policy is unique under `TimeRuns`.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

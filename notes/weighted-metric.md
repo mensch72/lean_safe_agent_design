@@ -934,7 +934,13 @@ instance of pairwise different durations (`numericRoom_open_case`). `Trial/Rules
 extends the constant baseline from zero to any constant power `P`: if every policy and every count
 solution gives the same `P` at every situation of `F`, the long-term value is `2^(−η P)/ωr` and
 the consistent policy unique (`ConstantPowerBaseline.steady_exactly_one`), feedback and unequal
-durations included. Models with power that varies from situation to situation remain open.
+durations included. `Trial/Rules/EndlessCommonValue.lean` gives a general criterion under
+`TimeRuns`: if one function `W₀` solves the long-term recursion `LowsOn` for every lawful policy
+and every solution of its count recursion, then all steady values agree
+(`CommonValueUnique.steady_values_unique`) and the consistent policy is unique
+(`CommonValueUnique.steady_exactly_one`), with no `SameTime`, `NoHand` or `β ≤ η` condition; the
+file also builds a three-state model whose power depends on the situation (`VaryingPowerChain`).
+Whether a varying-power model admits such a `W₀` — or two steady policies — remains open.
 
 ### 7.2 When it is uncertain which of several models holds
 

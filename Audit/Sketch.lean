@@ -1453,6 +1453,7 @@ import Trial.Rules.DamageExample
 import Trial.Rules.DamageRule
 import Trial.Rules.DamageSeveral
 import Trial.Rules.EndlessChain
+import Trial.Rules.EndlessCommonValue
 import Trial.Rules.EndlessConstantBaseline
 import Trial.Rules.EndlessConstantPower
 import Trial.Rules.EndlessMultiRoom
