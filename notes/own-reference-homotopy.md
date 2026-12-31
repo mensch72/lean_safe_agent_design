@@ -2144,6 +2144,17 @@ with `−1/2` (`midRef_add_lowRef_lt_neg_half_iff`, `midRef_add_lowRef_eq_neg_ha
 `neg_half_lt_midRef_add_lowRef_iff`, `midRef_add_penaltyLowRef_lt_neg_half_iff`,
 `midRef_add_penaltyLowRef_eq_neg_half_iff`, `neg_half_lt_midRef_add_penaltyLowRef_iff`).
 
+`StockOwnFoldThresholdGammahZeroSecondOrder.lean` (namespace
+`…OwnFixedPoint.FoldThresholdRates`): second-order fold-threshold expansions at the small `γh`
+boundary. The exact expansion of the pure-loss ratio in its first stock power
+(`foldLossRatio_sub_eq_linear_sub_quadratic`), its quadratic remainder bound
+(`abs_foldLossRatio_secondOrder_remainder_le_of_left`) and the quadratic Möbius bounds
+(`abs_foldLowerMobius_sub_linear_sub_le`, `abs_foldUpperMobius_sub_linear_sub_le`) compose to
+explicit bounds on both fold thresholds after subtracting their first-order terms in the stock-power
+defect `stockLossS − 1`, with the remaining error at most a constant times `(γh^ζ)^2`
+(`abs_stockOwnFoldLowerStrengthThreshold_gammah_zero_right_secondOrder_le`,
+`abs_stockOwnFoldStrengthThreshold_gammah_zero_right_secondOrder_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
