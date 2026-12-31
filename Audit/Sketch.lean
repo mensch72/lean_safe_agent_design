@@ -478,6 +478,7 @@ import Trial.Power.Axioms.TwoRatesSuffixDP
 import Trial.Power.Axioms.TwoRatesSuffixDPConverse
 import Trial.Power.Axioms.TwoRatesUniformStockTruncation
 import Trial.Power.Axioms.TwoRatesWait
+import Trial.Power.Axioms.TwoRatesWorkedProbabilities
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
 import Trial.Power.OwnReference.AggregationDominance
@@ -575,6 +576,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdContinuity
 import Trial.Power.OwnReference.StockOwnFoldThresholdEndpointRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdEtaInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdEtaZeroRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdExplicitNineFourteenths
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammaRSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammaRThresholdSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdGammahInfinityRates
@@ -586,6 +588,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdQuantitative
 import Trial.Power.OwnReference.StockOwnFoldThresholdRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdSharpenedRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdZetaInfinitySecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
