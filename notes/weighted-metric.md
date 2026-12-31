@@ -1092,6 +1092,17 @@ set of observations, then their mean of the order `η` obeys it on beliefs
 (`beliefs_hierarchy_timeRule`, `Trial/Power/UncertainHierarchies.lean`). The rule in each
 hierarchy is assumed there; whether the counts of a hierarchy with a random wait give it is open.
 
+**Infinitely many models.** The statements above ask for finitely many models. The model type may
+be any type, even infinite, if its belief is supported on a finite set `S` of models (`IsLawOn S
+p`; `Trial/Power/UncertainSupport.lean`): every sum over the models is taken over `S`, the
+probabilities of the observations (`seenChanceFin`) and the belief after one (`beliefAfterFin`)
+are laws on `S` again (`seenChanceFin_law`, `beliefAfterFin_law`), a look leaves the lack of
+power unchanged on average (`modelsLast_learnFin`) and long-term power on beliefs obeys the same
+rule (`beliefs_timeRule_fin`, also with `(Function.support p).Finite`,
+`beliefs_timeRule_support`). With `S` all of a finite model type this is the theorem above
+(`beliefs_timeRule_fin_univ`); a belief on `ℕ` supported on two models is a worked example
+(`isLawOn_nat_pair`).
+
 ### 7.3 Which chance counts if others act, too
 
 The metric reads, for each waypoint, the chance to reach it when aiming at it, discounted by the
@@ -1835,9 +1846,9 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   Durations with any law and plays that may never end are covered (Section 2). Which axioms are
   needed is settled where every play ends (Section 6); whether each of them is still needed if the
   limits of cut plays are asked as well is open, since a rival formula need not have such limits.
-* Models that are uncertain among several (Section 7.2): infinitely many models; and the rule on
-  a hierarchy follows only from a per-hierarchy rule that is assumed, not from the counts of the
-  hierarchy with a random wait.
+* Models that are uncertain among several (Section 7.2): infinitely many models beyond a belief
+  supported on a finite set; and the rule on a hierarchy follows only from a per-hierarchy rule
+  that is assumed, not from the counts of the hierarchy with a random wait.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly

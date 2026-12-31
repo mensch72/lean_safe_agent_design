@@ -209,7 +209,10 @@ relationship between the two gammas narrowly?"
   `UncertainSequentialLooks.lean`: successive observations compose (`beliefAfter_seq`,
   `seenChance_seq`, `seqLikelihood_law`). `UncertainHierarchies.lean`:
   `beliefs_hierarchy_timeRule` applies the belief rule to a finite family of whole hierarchies of
-  the same shape, from a per-hierarchy `TimeRule` assumed there.
+  the same shape, from a per-hierarchy `TimeRule` assumed there. `UncertainSupport.lean`:
+  arbitrary model types with a belief supported on a finite set (`IsLawOn`, `levelPFin`,
+  `modelsLastFin`, `beliefs_timeRule_fin`, `beliefs_timeRule_support`, reductions to the finite
+  case).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

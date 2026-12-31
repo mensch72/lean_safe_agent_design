@@ -1322,6 +1322,7 @@ import Trial.Power.UncertainMean
 import Trial.Power.UncertainModelDiscount
 import Trial.Power.UncertainModels
 import Trial.Power.UncertainSequentialLooks
+import Trial.Power.UncertainSupport
 import Trial.Power.VersionsAdversary
 import Trial.Power.VersionsAdversaryHier
 import Trial.Power.VersionsCutTime
