@@ -2223,6 +2223,41 @@ computed (`stockOwnFoldDiscriminant_three_one_nine_fourteenths_one_upper`,
 `stockOwnFold_roots_three_one_nine_fourteenths_one_upper`), and no middle fold exists below the
 threshold (`not_exists_stockOwnMiddleFold_three_one_nine_fourteenths_one_of_lt`).
 
+`DualAggregationContinuity.lean` (namespace `…SwitchOwn.Aggregations`): one-sided continuity of
+extreme fixed points for the min-of-two-affines dual aggregation. The least/greatest dual fixed
+points are totalised by `1/2` at negative strength (`dualLeastTotal`, `dualGreatestTotal`,
+`dualLeastTotal_of_nonneg`, `dualGreatestTotal_of_nonneg`), the dual stop signs are
+`dualStop_delta_nonpos_of_false_true` and `dualStop_delta_nonneg_of_true_false`, and the
+one-sided selection regularity transports: `continuousWithinAt_dualLeastTotal_left_of_false_true`,
+`continuousWithinAt_dualGreatestTotal_right_of_false_true`,
+`continuousWithinAt_dualLeastTotal_right_of_true_false`,
+`continuousWithinAt_dualGreatestTotal_left_of_true_false`, with equality at equal endpoints
+(`dualLeastTotal_eq_half_of_eq`, `dualGreatestTotal_eq_half_of_eq`) and continuity there
+(`continuousAt_dualLeastTotal_of_eq`, `continuousAt_dualGreatestTotal_of_eq`).
+
+`LossRatioExplicitSharpness.lean` (namespace `…ExplicitLossRatioSharpness`): an explicit tightness
+witness for the exact uniform loss-ratio bound. At `S = 1/2`, `c = 7/8` the loss-ratio peak is
+exactly at `γ = 1` (`lossPeakGamma_one_half_seven_eighths`), the optimal and uniform loss ratios are
+both `1/3` (`optimalLossRatio_one_half_seven_eighths`, `uniformLossRatio_one_half_seven_eighths`,
+`quadraticLossRatio_one_half_seven_eighths_one`), the loss gap is at most `1/3` with equality
+exactly at `γ = 1` (`optimalLossRatio_sub_gap_one_half_seven_eighths`,
+`loss_gap_le_one_third_one_half_seven_eighths`,
+`loss_gap_eq_one_third_iff_one_half_seven_eighths`), and `1/3` is the least constant valid for all
+`γ` (`one_third_le_of_forall_loss_gap_bound_one_half_seven_eighths`).
+
+`StockOwnFoldThresholdGammaRZeroSecondOrder.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+second-order fold-threshold expansions at the small `γr` boundary. The pure-loss ratio has an exact
+second-order expansion about `r = 0` (`foldLossRatio_gammaR_zero_secondOrder`) with explicit
+remainder (`abs_foldLossRatio_gammaR_zero_secondOrder_remainder_le`,
+`abs_foldLossRatio_sub_one_gammaR_zero_le`), composed with the Möbius maps
+(`abs_foldLowerMobius_gammaR_zero_secondOrder_le`, `foldUpperMobius_gammaR_zero_reciprocal_eq`,
+`abs_mul_foldUpperMobius_gammaR_zero_sub_le`,
+`abs_mul_foldUpperMobius_foldLossRatio_gammaR_zero_sub_le`,
+`abs_mul_foldUpperMobius_foldLossRatio_gammaR_zero_sub_le_simplified`) to give threshold-level
+bounds: the lower threshold has a second-order expansion
+(`abs_stockOwnFoldLowerStrengthThreshold_gammaR_zero_secondOrder_le`) and the product `γr` times the
+upper threshold does too (`abs_mul_stockOwnFoldStrengthThreshold_gammaR_zero_secondOrder_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

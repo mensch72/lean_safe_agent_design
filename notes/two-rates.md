@@ -1152,6 +1152,18 @@ no-ban soft maxima are negative (`workedPar_softMax_roundChoice_neg_of_two_lt_lo
 `workedBan_softMax_neg`, `workedNoBan_softMax_neg`), with exact closed forms for the use
 probabilities (`worked_ban_use_probability`, `worked_noBan_use_probability`).
 
+`TwoRatesFixedStateGrowing.lean` (namespace `SafeAgents.TwoRates`): fixed-state plans with a growing
+count-discount factor `a ≥ 1`. The profile saturating every one-step constraint is
+`roundDecayPlan` (`x / a^t`), with total use `roundTotalUse_roundDecayPlan` and feasibility
+`roundPlanFrom_roundDecayPlan`. Every plan has total use at least `x / a^(K−1)`
+(`roundPlanFrom_totalUse_ge_div_pow_of_one_le`), so on a positive horizon feasibility is exactly
+`0 < x ∧ x / a^(K−1) ≤ R` (`exists_roundPlanFrom_iff_of_one_le`, `exists_roundPlanFrom_iff_of_one_lt`).
+Whenever feasible, the decay profile is globally least-loss
+(`roundLeastLossFrom_roundDecayPlan`, `roundLeastLossFrom_roundDecayPlan_of_one_le`,
+`roundLeastLossFrom_eq_roundDecayPlan`, `roundLeastLossFrom_loss_eq_roundDecayPlan`), with explicit
+two-round loss formulas (`roundLoss_roundDecayPlan_two`, `roundLoss_roundDecayPlan_two_eq`,
+`roundLeastLossFrom_two_loss_eq_of_one_lt`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
