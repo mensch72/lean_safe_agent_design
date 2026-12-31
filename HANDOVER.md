@@ -153,6 +153,8 @@ relationship between the two gammas narrowly?"
   `EndlessTripleChain.lean`: three-room one-way chain uniqueness; `EndlessConstantBaseline.lean`:
   uniqueness for any finite model with zero power during moves and edge value `1/ωr`
   (`ConstantBaseline.steady_exactly_one`, feedback cycle `numericCycle_open_case`).
+  `EndlessMultiRoom.lean`: a room with a stay action and finitely many leave actions of their own
+  durations has a unique consistent policy.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

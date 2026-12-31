@@ -925,8 +925,13 @@ no `SameTime`); `Trial/Rules/EndlessConstantBaseline.lean` drops both `SameTime`
 general finite `OpenHier`: if every policy gives zero power during the moves and the edge value is
 `1/ωr`, the long-term value is the constant `1/ωr` and the consistent policy unique
 (`ConstantBaseline.steady_exactly_one`), non-vacuously on an explicit two-room feedback cycle with
-four different durations (`numericCycle_open_case`). Models with power during the moves and
-feedback remain open.
+four different durations (`numericCycle_open_case`). `Trial/Rules/EndlessMultiRoom.lean` extends
+the room to a stay action and finitely many leave actions, each with its own duration: the room
+equation keeps its form with its coefficients divided by the number of actions
+(`multiRoomEquation_exists_root`, `multiRoom_ratio_unique`), and the policy is unique
+(`steady_policy_unique_on`, `steady_exactly_one_of_positiveDurations`), with a three-action
+instance of pairwise different durations (`numericRoom_open_case`). Models with power during the
+moves and feedback remain open.
 
 ### 7.2 When it is uncertain which of several models holds
 
