@@ -1361,6 +1361,36 @@ critical-point value is `(1 + d)^(θ+1) / R^θ` with `d = (g (1 − a)^θ)^(1/(�
 the global minimiser on `(0, R)` (`roundFixedStateValue_two_isMinOn_critical_rpow`); otherwise the
 regime crossing `a R` is the global minimiser (`roundFixedStateValue_two_isMinOn_cross_rpow`).
 
+`ContinuousStockInfiniteHorizon.lean` (namespace `SafeAgents.TwoRates.ContinuousStock`):
+infinite-horizon quadrature and conservation for the continuous-stock plan. The infinite-horizon
+integrals of the normalised count and of stock use are `totalCountIntegral` and `totalUseIntegral`;
+the count vanishes along the active tail (`tendsto_count_atTop`,
+`tendsto_exp_neg_mul_sub_atTop`) and the finite-horizon integrals converge to the infinite-horizon
+values (`tendsto_integral_count_to_atTop`, `tendsto_integral_use_to_atTop`). After the ban the
+missing integrals are explicit geometric tails
+(`totalCountIntegral_sub_integral_count_to`, `totalUseIntegral_sub_integral_use_to`), so every
+finite active-tail horizon uses strictly less than the infinite-horizon stock integral
+(`integral_use_to_lt_totalUseIntegral`); in the original rates the stock integral is
+`1 + A (1 + θ) / ωr` (`totalUseIntegral_eq_one_add`) and infinite-horizon stock conservation is
+`totalUseIntegral = A * totalCountIntegral + count 0` (`totalUseIntegral_conservation`).
+
+`TwoRatesGeneralMinimizerGlobal.lean` (namespace `SafeAgents.TwoRates`): completion of the
+general-`θ` fixed-stock minimiser. The stock-limited value is rewritten as the abstract real-power
+loss (`roundFixedStateValue_two_eq_of_ge_rpow`), the critical point lies in the stock-limited
+regime exactly under the stated threshold (`twoRoundStockCriticalPoint_regime_iff`), and the
+critical value and crossing value are explicit (`roundFixedStateValue_two_critical_eq_rpow`,
+`roundFixedStateValue_two_cross_value`). The critical value bounds the two-round value on all of
+`(0, R)`, strictly away from the critical point
+(`roundFixedStateValue_two_lower_bound_rpow`,
+`roundFixedStateValue_two_lower_bound_lt_rpow`), with strict monotonicity of the stock-limited
+loss (`twoRoundStockLoss_rpow_monotoneOn_lt`) and the step-limited comparisons against the crossing
+(`roundFixedStateValue_two_step_ge_cross`, `roundFixedStateValue_two_step_lt_cross`,
+`roundFixedStateValue_two_stock_ge_cross_rpow`, `roundFixedStateValue_two_stock_lt_cross_rpow`).
+Minimiser uniqueness is recorded in both regimes
+(`roundFixedStateValue_two_eq_critical_iff`, `roundFixedStateValue_two_eq_cross_iff`); the two
+`IsMinOn` statements themselves are those of `TwoRatesFixedStateGeneralGlobal.lean` and are not
+duplicated here.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

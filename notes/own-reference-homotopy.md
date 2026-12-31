@@ -2526,6 +2526,25 @@ quadratic loss ratio attains `1/4` at `γ = 2`
 (`loss_gap_lt_one_quarter_of_ne_two_two_thirds_five_sixths`) and sharpness of `1/4`
 (`one_quarter_le_of_forall_loss_gap_bound_two_thirds_five_sixths`).
 
+`ParAggregationCrossClassRegimes.lean` (namespace `SafeAgents.Constrained.SwitchOwn.Aggregations`):
+cross-class constant regimes at the middle `Par` reference. At positive strength, under strict
+endpoint dominance, a general fixed point at `midRef t` forces the maximum aggregation and the
+second overseer into their constant regime, so both pairs of extrema equal `1/2`
+(`anyExtrema_eq_half_of_generalFixedPoint_at_parMidPowerOnly_of_endpoint_lt`,
+`anyExtremaTotal_eq_half_of_generalFixedPoint_at_parMidPowerOnly_of_endpoint_lt`); dually a
+second-overseer, maximum-aggregation or minimum-dual fixed point at `midRef t` forces the general
+and minimum-dual extrema to `1/2`
+(`generalExtrema_eq_half_of_secondFixedPoint_at_parMidPowerOnly_of_endpoint_lt`,
+`generalExtremaTotal_eq_half_of_secondFixedPoint_at_parMidPowerOnly_of_endpoint_lt`,
+`generalExtrema_eq_half_of_anyFixedPoint_at_parMidPowerOnly_of_endpoint_lt`,
+`generalExtremaTotal_eq_half_of_anyFixedPoint_at_parMidPowerOnly_of_endpoint_lt`,
+`anyExtrema_eq_half_of_dualFixedPoint_at_parMidPowerOnly_of_endpoint_lt`,
+`anyExtremaTotal_eq_half_of_dualFixedPoint_at_parMidPowerOnly_of_endpoint_lt`). Hence a general
+fixed point at `midRef t` puts every maximum/second totalised extremum strictly above that
+reference (`midRef_lt_anyExtremaTotal_of_generalFixedPoint_at_parMidPowerOnly_of_endpoint_lt`) and
+a second-overseer fixed point puts every general/dual totalised extremum strictly above it
+(`midRef_lt_generalExtremaTotal_of_secondFixedPoint_at_parMidPowerOnly_of_endpoint_lt`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
