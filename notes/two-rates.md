@@ -1958,6 +1958,13 @@ positive rates (`waitWeight_le_mul_shift`, `waitWeight_lt_mul_shift`). The exact
 identity and its diagonal closed form are `waitWeight_secondMoment` and
 `waitWeight_secondMoment_diag`.
 
+`WaitWeightThirdMoment.lean` (namespace `SafeAgents.TwoRates.WaitWeightThirdMoment`): exact
+third-moment identities for wait weights. For all real `a, g` and every `K`,
+`(a - g)^3 * sum_{t ≤ K} t^3 g^t a^(K-t)` equals `g (a^2 + 4 a g + g^2) w(K)` minus an explicit
+top-power polynomial correction (`waitWeight_thirdMoment`, proven by induction without any
+nonzero-denominator hypothesis), and on the diagonal the third moment is the square of the
+triangular number times `a^K` (`waitWeight_thirdMoment_diag`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

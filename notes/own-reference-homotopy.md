@@ -3415,6 +3415,58 @@ two terminal-inclusive two-rates round losses of the pure trajectories, and the 
 minus the binary logarithm of that mixture (`stockOwnLoss_eq_roundLossThrough_mix`,
 `stockOwnRef_eq_roundLossThrough_mix`).
 
+`OwnReferencePlateauCurvatureAudit.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.PlateauCurvatureAudit`): the upper plateau refutes strict
+convexity and strict concavity. At `(γh, ζ, γr, η) = (2, 1, 1/16, 1)` every point from `7/8` to `1`
+lies in the upper reference regime (`stockOwnRef_plateau_example_upper_on_Icc`), the update is
+exactly constant on the whole plateau (`stockOwnNext_plateau_example_eq_on_upper_Icc`), and so
+neither strict convexity nor strict concavity holds on the unit interval
+(`not_strictConvexOn_stockOwnNext_plateau_example`,
+`not_strictConcaveOn_stockOwnNext_plateau_example`).
+
+`ParRayTwoActionAllOrderRates.lean` (namespace
+`SafeAgents.Constrained.ParRayTwoActionAllOrderRates`): all-order bounds for the two-action `Par`
+ray. The probability defect on a two-action ray has the exact all-order alternating expansion with
+remainder (`one_sub_law_withStrengths_ray_two_eq_alt_sum_add_remainder`) and, at every order, lies
+between two consecutive alternating partial sums (`one_sub_law_withStrengths_ray_two_alt_bounds`);
+the mirror bounds hold for the action probability itself
+(`law_withStrengths_ray_two_sigmoid_alt_bounds`). With a strictly positive slope gap the normalized
+`n`-th defect remainder tends to its limit at `+∞` (`tendsto_one_sub_law_withStrengths_ray_two_alt_remainder_atTop`),
+with a strictly negative slope gap the normalized remainder of the action tends to its limit
+(`tendsto_law_withStrengths_ray_two_alt_remainder_atTop_of_neg`), and the explicit high-point
+diagonal inherits the normalized all-order defect limit
+(`tendsto_one_sub_high_law_diagonal_alt_remainder`).
+
+`UniformBoxQuarticThetaNonUnitCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxQuarticThetaNonUnitCertificates`): a non-unit-strength
+certificate on the quartic-theta box `B = 2`, `ρ = 1/32`, `Θ = 4` and its boundary tuple
+`(1, 1, 1/32, 4)`. The start count, hold and use losses and linear-in-strength contraction constant
+are explicit (`stockStartCount_quarticThetaNonUnitTuple`, `stockHoldLoss_quarticThetaNonUnitTuple`,
+`stockUseLoss_quarticThetaNonUnitTuple`, `stockOwnContractionConstant_quarticThetaNonUnitTuple`,
+`stockOwnContractionConstant_quarticThetaNonUnitTuple_two`), the tuple lies in the box and the box
+factor is exactly `1/(4 log 2)` (`quarticThetaNonUnitTuple_mem_uniformBox`,
+`uniformBoxContractionFactor_quarticThetaNonUnitBox`). At simultaneous strength, discount and stock
+the ratio to the uniform factor is exact, with exact gap
+(`stockOwnContractionConstant_quarticThetaNonUnitTuple_ratio`,
+`uniformBoxContractionFactor_sub_quarticThetaNonUnitTuple`), and even with `β = B`, `γr = ρ` the
+pointwise constant stays strictly below the factor (`stockOwnContractionConstant_quarticThetaNonUnitTuple_lt_uniformBox`).
+Using `69/100 < log 2 < 7/10` (`log_two_quarticThetaNonUnit_window`), the box factor lies between
+`1/3` and `2/5`, every member has pointwise constant below `2/5`, no constant at most `1/3` bounds
+the box pointwise (`uniformBoxContractionFactor_quarticThetaNonUnitBox_window`,
+`stockOwnContractionConstant_quarticThetaNonUnitTuple_two_window`,
+`quarticThetaNonUnitBox_stockOwnContractionConstant_lt_two_fifths`,
+`not_quarticThetaNonUnitBox_uniform_bound_third`), strict contraction at the tuple holds exactly
+below a linear strength threshold, the tuple has a unique fixed point with explicit geometric
+majorant `(17/50)^n`, and sixteen steps give millionth certificates on the box and thirteen at the
+tuple (`quarticThetaNonUnitTuple_contraction_lt_one_iff`,
+`quarticThetaNonUnitTuple_existsUnique_fixedPoint`,
+`dist_stockOwnIterFrom_quarticThetaNonUnitTuple_le_17_50_pow`,
+`existsUnique_stockOwnFixedPoint_quarticThetaNonUnitBox`,
+`dist_stockOwnIterFrom_quarticThetaNonUnitBox_lt_millionth_of_sixteen_le`,
+`dist_stockOwnIterFrom_succ_quarticThetaNonUnitBox_lt_millionth_of_sixteen_le`,
+`stockOwnIterOne_sub_half_quarticThetaNonUnitBox_lt_millionth_of_sixteen_le`,
+`dist_stockOwnIterFrom_quarticThetaNonUnitTuple_lt_millionth_of_thirteen_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

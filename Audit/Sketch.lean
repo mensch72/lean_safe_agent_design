@@ -542,6 +542,7 @@ import Trial.Power.Axioms.WaitWeightRatioAudit
 import Trial.Power.Axioms.WaitWeightRatioLimits
 import Trial.Power.Axioms.WaitWeightResidualIdentities
 import Trial.Power.Axioms.WaitWeightSecondOrder
+import Trial.Power.Axioms.WaitWeightThirdMoment
 import Trial.Power.Axioms.WorkedGeneralNoBanFiftyFiveSixtyFourths
 import Trial.Power.Axioms.WorkedGeneralThetaMinimiser
 import Trial.Power.Axioms.WorkedSharpTruncation
@@ -587,6 +588,7 @@ import Trial.Power.OwnReference.MiddleCubicNearUpperFamilyCertificates
 import Trial.Power.OwnReference.MiddleCubicThirdOrderStatics
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.OwnReferencePlateauAudit
+import Trial.Power.OwnReference.OwnReferencePlateauCurvatureAudit
 import Trial.Power.OwnReference.OwnReferenceScaleComposition
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParAggregationCrossClassRegimes
@@ -628,6 +630,7 @@ import Trial.Power.OwnReference.ParRayLimits
 import Trial.Power.OwnReference.ParRayQuantitativeRates
 import Trial.Power.OwnReference.ParRaySecondOrderRates
 import Trial.Power.OwnReference.ParRayThirdOrderRates
+import Trial.Power.OwnReference.ParRayTwoActionAllOrderRates
 import Trial.Power.OwnReference.ParReferenceInflection
 import Trial.Power.OwnReference.ParReferenceInflectionMidpoint
 import Trial.Power.OwnReference.ParScaledOwnBranch
@@ -828,6 +831,7 @@ import Trial.Power.OwnReference.SwitchSteerOwnLimits
 import Trial.Power.OwnReference.TwoRatesBridge
 import Trial.Power.OwnReference.UniformBoxLogTwoQuarterCertificates
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
+import Trial.Power.OwnReference.UniformBoxQuarticThetaNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
 import Trial.Power.OwnReference.ZeroSetProjection
