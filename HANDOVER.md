@@ -168,6 +168,8 @@ relationship between the two gammas narrowly?"
   value `G/2`, offer classes separated, and a `cosh` bound for fair offers.
   `Trial/Power/BirthsCountedAgg.lean`: aggregate-power axiom lists for situation-dependent
   effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
+  `BirthsCountedMean.lean`, `BirthsCountedLevel.lean`, `BirthsCountedDemands.lean`,
+  `BirthsCountedTime.lean`: the mean, level, divisor and over-time lists for `countedLow`.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

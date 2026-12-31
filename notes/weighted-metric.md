@@ -1821,7 +1821,17 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   function common to all evaluations and situations the axioms hold exactly for a sum with one
   exponent `ξ` (`Counted.axioms_iff`), the number-list version for a divisor of the total weight
   (`Counted.numbersAxioms_iff`), and with divisor one `countedLow` is `2 ^ (−η P)` of this profile
-  power (`Counted.countedLow_eq_lowOf_openHierPower`). The levels and long-term power remain open.
+  power (`Counted.countedLow_eq_lowOf_openHierPower`). `Trial/Power/BirthsCountedMean.lean`
+  lifts the mean list `Births.mean_iff` to situation-dependent weights (`meanAxioms_iff`: one
+  `ξ > 0`, the weighted sum divided by `∑ h, w s h u`), with the bridge
+  `countedLow_eq_lowOf_openHierMean`; `BirthsCountedLevel.lean` lifts the critical-level list
+  (`levelAxioms_iff`, bridging to `OpenHier.countingLevel`); `BirthsCountedDemands.lean` treats the
+  divisor `N ^ θ` (`countedLow_eq_lowOf_openHierDividedPower`,
+  `countedLow_eq_lowOf_openHierPowerDivisor`) and the five-axiom ranking family
+  (`powerFamilyAxioms_iff`); and `BirthsCountedTime.lean` shows that over time
+  evaluation-independence holds exactly when every normalised weight `w s h u / n s u` is
+  independent of the evaluation `s` (`lowFrom_evalIndependent_iff_normalized`). The general
+  over-time list with a varying divisor remains open.
 * What a person can reach while others act (Section 7.3): whole plays of three sides or more;
   infinitely many options; plays that need not end.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
