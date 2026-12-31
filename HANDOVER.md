@@ -166,6 +166,8 @@ relationship between the two gammas narrowly?"
   power without disjointness.
   `Trial/Rules/LedgerTwoPersonOffers.lean`, `LedgerFairOwn.lean`: the exact one-step two-person
   value `G/2`, offer classes separated, and a `cosh` bound for fair offers.
+  `Trial/Power/BirthsCountedAgg.lean`: aggregate-power axiom lists for situation-dependent
+  effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

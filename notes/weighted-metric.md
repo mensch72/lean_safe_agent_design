@@ -1816,7 +1816,12 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   given, not computed from goals. In the metric of Section 6 every player counts in every situation
   of a hierarchy and for the same number of humans, so a group that grows or shrinks has to be split
   into several players; `countedLow` of batch 122 takes numbers that depend on the situation, but
-  the lists of axioms are not proved for it.
+  the lists of axioms are not proved for it. `Trial/Power/BirthsCountedAgg.lean` proves the
+  aggregate-power lists for situation-dependent effective weights `w s h u`: with one profile
+  function common to all evaluations and situations the axioms hold exactly for a sum with one
+  exponent `ξ` (`Counted.axioms_iff`), the number-list version for a divisor of the total weight
+  (`Counted.numbersAxioms_iff`), and with divisor one `countedLow` is `2 ^ (−η P)` of this profile
+  power (`Counted.countedLow_eq_lowOf_openHierPower`). The levels and long-term power remain open.
 * What a person can reach while others act (Section 7.3): whole plays of three sides or more;
   infinitely many options; plays that need not end.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,

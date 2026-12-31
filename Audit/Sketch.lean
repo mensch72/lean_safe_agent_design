@@ -1031,6 +1031,7 @@ import Trial.Power.BirthsAnyLists
 import Trial.Power.BirthsAnyOrder
 import Trial.Power.BirthsAnyWhole
 import Trial.Power.BirthsConflicts
+import Trial.Power.BirthsCountedAgg
 import Trial.Power.BirthsCritical
 import Trial.Power.BirthsCriticalTime
 import Trial.Power.BirthsCriticalTimeDemands
