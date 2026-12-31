@@ -2856,6 +2856,20 @@ rational-box specialisations (`foldLowerThirdOrderBoxConst_rational_box`,
 `abs_foldUpperMobius_foldLossRatio_sub_le_uniform_rational_box`, with the slice values
 `foldLossRatio_zero_one_half_one`, `foldLossRatio_one_half_three_fifths_one`).
 
+`StockOwnPositiveStrengthCrossTuple.lean` (namespace `…PositiveStrengthCrossTuple`): positive-strength
+cross-tuple dynamics in the unique-half slice `γh = ζ = η = 1`, `γr = 2`. For every nonnegative
+strength the unique fixed point is `1/2` (`stockOwnExtremes_eq_half_unique_half_slice`,
+`stockOwnIterHalf_eq_half_unique_half_slice`), the strength-two contraction constant is explicit and
+below one (`stockOwnContractionConstant_strength_two_unique_half_slice`,
+`stockOwnContractionConstant_strength_two_unique_half_slice_lt_one`), the lower endpoint orbit is
+constant so ordered strengths share the envelope `[1/2, upper orbit]`
+(`stockOwnIterFrom_mem_unique_half_crossEnvelope`,
+`stockOwnIterFrom_mem_unique_half_crossEnvelope_of_le`) with an orbit-distance bound governed by the
+upper strength alone (`dist_stockOwnIterFrom_unique_half_cross_le`,
+`dist_explicit_positive_strength_crossTuple_le`) and convergence to zero
+(`tendsto_dist_stockOwnIterFrom_unique_half_cross_zero`,
+`tendsto_dist_explicit_positive_strength_crossTuple_zero`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

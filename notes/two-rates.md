@@ -1641,6 +1641,30 @@ two-block decomposition of a wait weight at an arbitrary split,
 (`waitWeight_add_add_one`), and its symmetric odd-index factorisation
 `w(2K+1) = (a^(K+1) + g^(K+1)) w(K)` (`waitWeight_two_mul_add_one`).
 
+`TwoRatesFixedStateValueNotMonotone.lean` (namespace `SafeAgents.TwoRates`): an explicit
+counterexample to global monotonicity of the fixed-stock two-round value in the initial count. At
+`a = 1/2`, `R = 2`, `g = 1/4`, `θ = 1` the values at `x = 1/2`, `3/2`, `7/4` are `9/4`, `11/12`,
+`15/14` (`roundFixedStateValue_two_stepLimited_half_value`,
+`roundFixedStateValue_two_stockLimited_threeHalves_value`,
+`roundFixedStateValue_two_stockLimited_sevenQuarters_value`), so the value strictly increases
+between `3/2` and `7/4` (`roundFixedStateValue_two_stockLimited_explicit_increase`); hence the value
+on `(0, 2)` is neither monotone nor antitone
+(`not_monotoneOn_roundFixedStateValue_two_fixed_stock`,
+`not_antitoneOn_roundFixedStateValue_two_fixed_stock`).
+
+`UniformBanBox.lean` (namespace `SafeAgents.TwoRates.UniformBanBox`): a uniform truncation bound on
+a compact strict-ban box (`a ∈ [3/4, 4/5]`, `g = 1/2`, `θ = 1`, `R = 1`). On this slice the
+geometric ratio has square `1/2` and lies between `1/2` and `3/4` (`roundK_mul_self`,
+`roundK_bounds`), the first negative crossing is always index one (`roundBanD_zero_pos`,
+`roundBanD_one_neg`, `roundFirstBanCrossing_eq_one`), so every horizon `K ≥ 2` is strictly banning
+(`strictBan_of_mem_box`, `roundOptimalBan_eq_one`), and the first tail ratio, peaks and truncation
+constants are explicitly bounded (`roundBanRho_one_bounds`, `roundPeakDInf_one_le_two`,
+`roundBanInfWeight_one_le_four`, `roundBanTailNormCoeff_one_le_one`,
+`roundBanTruncationConst_one_le_twelve`); hence one uniform bound holds for the canonical optimal
+loss on every horizon `K ≥ 2` and every `a` in the box
+(`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_strictBan_box`,
+`dist_roundOptimalLoss_le_uniform_strictBan_box`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

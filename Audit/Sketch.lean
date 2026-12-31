@@ -465,6 +465,7 @@ import Trial.Power.Axioms.TwoRatesFixedStateStockValue
 import Trial.Power.Axioms.TwoRatesFixedStateStructure
 import Trial.Power.Axioms.TwoRatesFixedStateValueConvexity
 import Trial.Power.Axioms.TwoRatesFixedStateValueGeometry
+import Trial.Power.Axioms.TwoRatesFixedStateValueNotMonotone
 import Trial.Power.Axioms.TwoRatesGammaRange
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
@@ -512,6 +513,7 @@ import Trial.Power.Axioms.TwoRatesWorkedProbabilities
 import Trial.Power.Axioms.TwoRoundMinimizerStatics
 import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
 import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
+import Trial.Power.Axioms.UniformBanBox
 import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WaitWeightCasoratian
@@ -730,6 +732,7 @@ import Trial.Power.OwnReference.StockOwnOrder
 import Trial.Power.OwnReference.StockOwnOrbitCauchyRates
 import Trial.Power.OwnReference.StockOwnParameterEndpoints
 import Trial.Power.OwnReference.StockOwnParameterInfrastructure
+import Trial.Power.OwnReference.StockOwnPositiveStrengthCrossTuple
 import Trial.Power.OwnReference.StockOwnRegularity
 import Trial.Power.OwnReference.StockOwnRemainingDynamics
 import Trial.Power.OwnReference.StockOwnRoot
