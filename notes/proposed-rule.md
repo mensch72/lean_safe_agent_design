@@ -1722,6 +1722,17 @@ for long-term power and for the overseer (`Team.carefulBy_le` is general, `Team.
 the chance of an outcome); the same on a continuum of states. Robots with different models that keep
 accounts: Section 9.9.
 
+**New on main.** With finitely many robots and finite menus, a continuum of states needs no extra
+hypothesis: `Trial/Rules/RoughContinuumTables.lean` gives the arranged common-table bound along a
+`WideOpen` play (`common_table_along_le`, via `along_le_of_rank_pos`), where `O.along` is the
+expected terminal value by rank with integrals over landings. For long-term power with common
+tables, `Trial/Rules/RoughPowerTables.lean` bounds the expected shortfall `lo + R − L`
+(`power_tables`): the error term is `R` times the chance term of `Team.harm_tables`. With own
+tables the linear error bound fails: `Trial/Rules/RoughOwnTablesLinear.lean` proves
+`Pile.own_tables_linear_bound_fail` (for `0 < D ≤ 1` and `h < 1` with `6D < h`, there are `n` and
+`ε` with `nε = D` and a strength `B` such that every careful behaviour's actual harm exceeds the
+own-table risk plus the budget plus `5D`).
+
 ### 9.9 Promises for any number of choices
 
 Files: `Trial/Rules/HierMemory.lean`, `HierAccount.lean`, `HierAccountDegree.lean`,

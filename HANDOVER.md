@@ -250,6 +250,10 @@ relationship between the two gammas narrowly?"
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper
   bound. `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
+  `Trial/Rules/RoughPowerTables.lean`: common-table bound for long-term power (`power_tables`).
+  `RoughOwnTablesLinear.lean`: own tables defeat the linear error bound
+  (`Pile.own_tables_linear_bound_fail`). `RoughContinuumTables.lean`: common tables along a
+  continuum play (`common_table_along_le`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

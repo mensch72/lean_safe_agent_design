@@ -1701,6 +1701,7 @@ import Trial.Rules.RoughAccount
 import Trial.Rules.RoughApart
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
+import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenGrows
 import Trial.Rules.RoughFixed
@@ -1716,6 +1717,8 @@ import Trial.Rules.RoughHier
 import Trial.Rules.RoughLimits
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
+import Trial.Rules.RoughOwnTablesLinear
+import Trial.Rules.RoughPowerTables
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughSharp
 import Trial.Rules.RoughSteps
