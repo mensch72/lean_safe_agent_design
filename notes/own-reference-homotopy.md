@@ -2128,6 +2128,22 @@ bound the remainder is at most a constant times `(3/2)^(−η/ζ)`
 (`abs_stockOwnFoldLowerStrengthThreshold_zeta_zero_right_secondOrder_le`,
 `abs_stockOwnFoldStrengthThreshold_zeta_zero_right_secondOrder_le`).
 
+`ParCrossBranchSymmetry.lean` (namespace `…Constrained.ParOwnBranch`): mixed-branch symmetry laws
+for the explicit `Par` references. For the mixed high/low pair the sum is below, equal to or above
+`1/2` according as the shifted parameter sum `a + b + 1` is negative, zero or positive
+(`highRef_add_penaltyLowRef_lt_half_iff`, `highRef_add_penaltyLowRef_eq_half_iff`,
+`half_lt_highRef_add_penaltyLowRef_iff`); for the mixed penalty-high/low pair the same threshold
+holds with `a + b` (`penaltyHighRef_add_lowRef_lt_half_iff`,
+`penaltyHighRef_add_lowRef_eq_half_iff`, `half_lt_penaltyHighRef_add_lowRef_iff`). The high/middle
+and penalty-high/middle sums are compared with `3/2`
+(`highRef_add_midRef_lt_three_halves_iff`, `highRef_add_midRef_eq_three_halves_iff`,
+`three_halves_lt_highRef_add_midRef_iff`, `penaltyHighRef_add_midRef_lt_three_halves_iff`,
+`penaltyHighRef_add_midRef_eq_three_halves_iff`,
+`three_halves_lt_penaltyHighRef_add_midRef_iff`), and the middle/low and middle/penalty-low sums
+with `−1/2` (`midRef_add_lowRef_lt_neg_half_iff`, `midRef_add_lowRef_eq_neg_half_iff`,
+`neg_half_lt_midRef_add_lowRef_iff`, `midRef_add_penaltyLowRef_lt_neg_half_iff`,
+`midRef_add_penaltyLowRef_eq_neg_half_iff`, `neg_half_lt_midRef_add_penaltyLowRef_iff`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

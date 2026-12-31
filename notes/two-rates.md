@@ -1071,6 +1071,25 @@ continuation count strictly lowers `V_L` and raises long-term power at every pos
 (`waitHier_binding_gain_of_lt_gen`, `waitHier_binding_gain_gen`,
 `waitHier_exists_binding_gain_gen`, `waitHier_exists_binding_gain_small_loss_gen`).
 
+`TwoRatesFixedStateFeasibility.lean` (namespace `SafeAgents.TwoRates`): sharp feasibility
+boundaries for fixed-state round plans. The explicit two-level witness `roundTwoLevelPlan` has
+total use `roundTotalUse_twoLevelPlan` and is feasible whenever
+(`roundPlanFrom_twoLevelPlan`); a plan with initial count `x` and a later positive count has total
+use strictly above `x` when `a < 1` (`roundPlanFrom_totalUse_gt`). Hence for `K ≥ 2` and `a < 1`
+feasibility is exactly `0 < x ∧ x < R` (`exists_roundPlanFrom_ge_two_iff_of_lt_one`); for one round
+or `a = 1` the boundary is non-strict `0 < x ∧ x ≤ R` (`exists_roundPlanFrom_one_iff`,
+`exists_roundPlanFrom_iff_of_eq_one`), and the zero horizon is handled by
+`exists_roundPlanFrom_zero_iff`. Feasibility is monotone in the stock bound
+(`roundPlanFrom_mono_stock`) and the least-loss value is antitone in it
+(`roundLeastLossFrom_loss_le_of_stock_le`).
+
+`TwoRatesContinuousStatics.lean` (namespace `SafeAgents.TwoRates.ContinuousStock`): comparative
+statics of the continuous-stock threshold. The marginal price is positive for positive parameters
+(`price_pos`); writing `x = 1 + θ + ωr/A`, the initial ban is `log x/(x − 1)`
+(`ban_eq_log_div_sub_one`), where `log x/(x − 1)` is strictly decreasing for `x > 1`
+(`log_div_sub_one_strictAnti`); hence the initial ban is strictly decreasing in `A`, in `ωr` and
+in `θ` (`ban_strictAnti_in_A`, `ban_strictAnti_in_ωr`, `ban_strictAnti_in_θ`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
