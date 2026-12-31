@@ -1211,6 +1211,18 @@ accordingly (`roundBanPlanTruncationConst_scale`,
 (`dist_roundOptimalPlan_div_inf_eq_of_pos`) and obeys a bound uniform over all positive stock levels
 (`dist_roundOptimalPlan_div_inf_le_uniform_geometric_of_pos`).
 
+`PlanHorizonMonotonicity.lean` (namespace `SafeAgents.TwoRates`): strict horizon monotonicity of
+the canonical two-rates plan. Geometric-sum and peak monotonicity
+(`geomSum_lt_of_pos_of_lt`, `roundPeakD_lt_of_horizon_lt`, `one_lt_roundPeakD_of_stable`,
+`roundPeakD_lt_roundPeakDInf_of_stable`) and the explicit plan formulas
+(`roundOptimalPlan_eq_cap`, `roundOptimalPlan_eq_stable`) give that each fixed date of the canonical
+optimal plan is strictly decreasing as the horizon grows (`roundOptimalPlan_lt_of_horizon_lt`,
+`roundOptimalPlan_le_of_horizon_le`, `roundOptimalPlan_succ_lt`), that the same holds for every
+pair of least-loss plans (`leastLoss_roundPlan_lt_of_horizon_lt`), that every finite-horizon value
+lies strictly above its infinite-horizon limit (`roundOptimalPlanInf_lt_roundOptimalPlan_of_lt`),
+and hence that the absolute truncation error at a fixed date is strictly decreasing in the horizon
+(`dist_roundOptimalPlan_lt_of_horizon_lt`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

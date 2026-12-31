@@ -2317,6 +2317,30 @@ the slice `γh = ζ = η = 1` (`stockLossS_one_one_one`, `stockLossC_one_one_bou
 `stockOwnLossRatio_one_one_one`, `stockOwnLossRatio_one_one_one_lt_one`,
 `exists_stockOwnLossRatio_one_one_one_gt`, `one_le_of_forall_stockLoss_bound_one_one_one`).
 
+`StockOwnFoldLowerSensitivity.lean` (namespace `…FoldLowerSensitivity`): comparative statics of
+the lower own-reference fold threshold. Since the upper and lower thresholds have product
+`(log 2)²`, every upper comparison reverses to a lower one
+(`stockOwnFoldLowerStrengthThreshold_le_of_upper_le_general`,
+`stockOwnFoldLowerStrengthThreshold_lt_of_upper_lt_general`,
+`stockOwnFoldLowerStrengthThreshold_le_of_lossRatio_le`,
+`stockOwnFoldLowerStrengthThreshold_lt_of_lossRatio_lt`,
+`stockOwnFoldLowerStrengthThreshold_le_of_powers_le`), giving lower-threshold statics in `γh`, `η`
+and `ζ` (`stockOwnFoldLowerStrengthThreshold_le_of_gammah_le`,
+`stockOwnFoldLowerStrengthThreshold_le_of_eta_le`,
+`stockOwnFoldLowerStrengthThreshold_le_of_zeta_le`) and strict/equality/iff refinements in `γr`
+under `c ≤ S` (`stockOwnFoldLowerStrengthThreshold_le_of_gammar_le_of_lossC_le_lossS`,
+`stockOwnFoldLowerStrengthThreshold_lt_of_gammar_lt_of_lossC_le_lossS`,
+`stockOwnFoldLowerStrengthThreshold_eq_iff_of_gammar_le_of_lossC_le_lossS`,
+`stockOwnFoldLowerStrengthThreshold_lt_iff_of_gammar_le_of_lossC_le_lossS`).
+
+`StockOwnMiddleCubicRootSecondOrder.lean` (namespace `…MiddleCubicRootSecondOrder`): algebraic tools
+for second-order root statics of the monic cubic: the fixed part `monicCubicFixedPart` and its chord
+identity (`monicCubicEval_eq_fixedPart_add`, `monicCubicFixedPart_eq_neg_of_eval_eq_zero`,
+`monicCubicFixedPart_chord`, `monicCubicEval_chord`), the critical-point sums
+(`three_mul_monicCubicLowerCriticalPoint_add`, `three_mul_monicCubicUpperCriticalPoint_add`) and
+sign-based root-ordering lemmas (`leastRoot_lt_of_eval_pos`, `greatestRoot_gt_of_eval_neg`,
+`middleRoot_gt_of_eval_pos`, `middleRoot_lt_of_eval_neg`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
