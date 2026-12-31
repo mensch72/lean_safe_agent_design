@@ -1464,7 +1464,12 @@ proves that the present power is continuous in a one-state update when the old n
 and positivity hypotheses (`movePower_contOn_of_measurable`). `Trial/Power/WideMoveEmpty.lean`
 treats the case of no human players: present power vanishes (`wideP_eq_zero`, `wideLow_eq_one`),
 and the behaviour built by rank recursion follows the rule and gives existence
-(`behaviour_eq_step`, `followsMove_behaviour`, `exists_followsMove_of_empty`). The rule that
+(`behaviour_eq_step`, `followsMove_behaviour`, `exists_followsMove_of_empty`).
+`Trial/Power/WideMoveLocal.lean` proves the two missing bridge identities on sound numbers: the
+continuation mean is `laterPart` (`mean_true_eq_laterPart`) and the score scalar of `own` equals
+the stay-inclusive integral (`scoreMean_eq_integral`). `Trial/Power/WideMoveScoreContinuity.lean`
+proves continuity in the present law of the stay/later split of `levelL` on sound numbers
+(`continuous_levelL_staySplit_of_sound`). The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 

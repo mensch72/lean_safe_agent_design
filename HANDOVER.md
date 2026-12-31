@@ -107,8 +107,11 @@ relationship between the two gammas narrowly?"
   (`not_rule_ok_of_ne_zero`), `Trial/Power/WideMovePick.lean` proves the general conditions for
   the score-zero copy of the bridge rule (`baseRule_ok`) and for `own` (`own_ok`),
   `Trial/Power/WideMovePickedContinuity.lean` proves continuity of the present power
-  (`movePower_contOn_of_measurable`) and `Trial/Power/WideMoveEmpty.lean` existence with no human
-  players (`exists_followsMove_of_empty`). Existence for general durations is open
+  (`movePower_contOn_of_measurable`), `Trial/Power/WideMoveEmpty.lean` existence with no human
+  players (`exists_followsMove_of_empty`), `Trial/Power/WideMoveLocal.lean` the bridge identities
+  `mean_true_eq_laterPart`, `scoreMean_eq_integral`, and
+  `Trial/Power/WideMoveScoreContinuity.lean` continuity of the stay/later split on sound numbers
+  (`continuous_levelL_staySplit_of_sound`). Existence for general durations is open
   (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
