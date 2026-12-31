@@ -699,6 +699,7 @@ import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
 import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
+import Trial.Power.OwnReference.FoldSensitivityDerivativeBounds
 import Trial.Power.OwnReference.FoldThresholdLipschitzBox
 import Trial.Power.OwnReference.FoldThresholdQuarter
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
@@ -771,6 +772,7 @@ import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnTotalCardinality
 import Trial.Power.OwnReference.StockOwnTrappingRefinements
+import Trial.Power.OwnReference.StockOwnUniformBoxDynamics
 import Trial.Power.OwnReference.StockOwnUniformBoxResidual
 import Trial.Power.OwnReference.StockOwnUniformContractionBox
 import Trial.Power.OwnReference.StockOwnUniformDynamics

@@ -3009,6 +3009,62 @@ for the observable residual simultaneously over the whole box
 iterations make the consecutive displacement smaller than one millionth
 (`dist_stockOwnIterFrom_succ_lt_millionth_of_seven_le_uniformBox`).
 
+`FoldSensitivityDerivativeBounds.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldSensitivityDerivatives`):
+uniform derivative bounds for the fold thresholds. Derivatives of the upper and lower Möbius fold
+maps in the loss ratio (`hasDerivAt_foldUpperMobius`, `hasDerivAt_foldLowerMobius`), of the two-power
+loss ratio in each negative power (`hasDerivAt_foldLossRatio_left`,
+`hasDerivAt_foldLossRatio_right`) and of the composed fold thresholds in each power
+(`hasDerivAt_foldUpperMobius_foldLossRatio_left`, `hasDerivAt_foldUpperMobius_foldLossRatio_right`,
+`hasDerivAt_foldLowerMobius_foldLossRatio_left`, `hasDerivAt_foldLowerMobius_foldLossRatio_right`)
+are bounded uniformly on ratio boxes (`abs_deriv_foldUpperMobius_le_of_mem_Icc`,
+`abs_deriv_foldLowerMobius_le_of_mem_Icc`) and by explicit reciprocals of `S + r + r^2` on the
+negative-power domain (`abs_foldLossRatio_deriv_left_le`, `abs_foldLossRatio_deriv_right_le`), giving
+uniform derivative bounds in `S` and in `c` for both thresholds
+(`abs_deriv_foldUpperMobius_foldLossRatio_left_le`, `abs_deriv_foldUpperMobius_foldLossRatio_right_le`,
+`abs_deriv_foldLowerMobius_foldLossRatio_left_le`, `abs_deriv_foldLowerMobius_foldLossRatio_right_le`).
+On the rational ratio box `[1/4, 16/25]` (`foldLossRatio_mem_rational_box`,
+`sqrt_one_quarter_rational_box`, `sqrt_sixteen_twentyfifths_rational_box`) the Möbius derivatives are
+bounded by `50 |L|` and `|L|` (`abs_deriv_foldUpperMobius_le_rational_ratio_box`,
+`abs_deriv_foldLowerMobius_le_rational_ratio_box`), and explicit uniform derivative bounds in `S` and
+`c` follow for both thresholds on the rational box
+(`abs_deriv_foldUpperMobius_foldLossRatio_left_le_rational_box`,
+`abs_deriv_foldUpperMobius_foldLossRatio_right_le_rational_box`,
+`abs_deriv_foldLowerMobius_foldLossRatio_left_le_rational_box`,
+`abs_deriv_foldLowerMobius_foldLossRatio_right_le_rational_box`).
+
+`StockOwnUniformBoxDynamics.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.UniformBoxDynamics`):
+uniform dynamics on the contraction box. On the box the box factor is nonnegative
+(`uniformBoxContractionFactor_nonneg_of_box`), the pointwise contraction constant is nonnegative and
+below one when the box factor is (`stockOwnContractionConstant_nonneg_of_uniformBox`,
+`stockOwnContractionConstant_lt_one_of_uniformBox`), and one-step distances contract with the
+parameter-free factor (`dist_stockOwnNext_le_uniformBox`). Orbits separate at most by the `n`-th power
+of the box factor, with a sharper `[1/2,1]` start (`dist_stockOwnIterFrom_pair_le_uniformBox_boxPow`,
+`dist_stockOwnIterFrom_pair_physical_le_uniformBox`), the distance to any fixed point is bounded by
+the same geometric majorant (`dist_stockOwnIterFrom_fixedPoint_le_uniformBox`,
+`dist_stockOwnIterFrom_fixedPoint_physical_le_uniformBox`,
+`dist_stockOwnIterFrom_fixedPoint_le_step_div_uniformBox`,
+`dist_stockOwnIterFrom_fixedPoint_le_uniformBox_initialStepDiv`), consecutive displacements decay
+uniformly (`dist_stockOwnIterFrom_succ_le_uniformBox_boxPow`,
+`dist_stockOwnIterFrom_succ_physical_le_uniformBox`) and a small observed residual implies an
+explicit distance bound (`dist_stockOwnIterFrom_fixedPoint_lt_of_step_lt_uniformBox`). Under the box
+contraction hypothesis the fixed point is unique and the least and greatest fixed points agree
+(`stockOwnFixedPoint_eq_of_uniformBox`, `existsUnique_stockOwnFixedPoint_of_uniformBox`,
+`stockOwnExtremes_eq_of_uniformBox`), the finite-time endpoint envelope shrinks with the box factor
+(`stockOwnIterOne_sub_half_le_uniformBox`, `stockOwnIterFrom_mem_uniformBox_shrinkingEnvelope`), and
+one stopping time works for every parameter tuple in the box and every unit-interval start, also for
+the distance to the canonical least fixed point and for Cauchy tails and two-time separation
+(`exists_uniformBox_stopping_time`, `exists_uniformBox_stopping_time_of_factor_mul`,
+`exists_uniformBox_dist_least_lt`, `exists_uniformBox_cauchy_tail`,
+`dist_stockOwnIterFrom_pair_times_le_uniformBox`, `exists_uniformBox_physical_stopping_time`). Two
+explicit boxes are worked: `B = 2`, `ρ = 1/4`, `Θ = 1` has factor below `1/2`
+(`uniformBoxContractionFactor_two_quarter_one_lt_half`,
+`stockOwnContractionConstant_lt_half_of_explicitBox`) with a thousandth bound after ten steps, a
+millionth bound after twenty and a residual certificate
+(`explicitBox_dist_lt_thousandth_of_ten`, `explicitBox_dist_lt_millionth_of_twenty`,
+`explicitBox_dist_lt_of_step_lt_half`); `B = 1`, `ρ = 1/8`, `Θ = 1` has factor below `1/8`
+(`uniformBoxContractionFactor_one_eighth_one_lt_eighth`) with a millionth bound after seven steps
+(`explicitEighthBox_dist_lt_millionth_of_seven`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
