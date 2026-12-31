@@ -230,6 +230,13 @@ relationship between the two gammas narrowly?"
   near-tie family with vanishing level error (`gridPick_not_tendsto_continuumPick`,
   `no_vanishing_level_error_bound`). `WideOwnHelpedResponse.lean`: whole-play harm bound for a
   helped response with own levels (`ObeysOwn.play_helped_response`).
+  `Trial/Rules/WideOwnRisk.lean`: finite risk table with negligence (`harmNegligence_le_harmRisk`).
+  `WideOwnPathReadings.lean`: response-dependent wide risk and negligence
+  (`responseAfter_eq_add_responseRise`, `harmNegligence_le_harmRiskAfter`).
+  `WideOwnCountableRisk.lean`: countable response families measurable and integrable
+  (`integrable_supReading`, `integral_negReading_eq`). `WideOwnRiskGrid.lean` and
+  `WideOwnGridRiskError.lean`: grid errors for risk and negligence (`negligence_grid_error`,
+  `abs_negligence_sub_grid_le`).
   `Trial/Power/BirthsCountedScaled.lean`: `CutOwn` and `SameOrder` from evaluation-scaled
   normalised coefficients (`cutOwn_and_sameOrder_of_evalScaled`, separated divisors), strictly
   weaker than evaluation-independence. `BirthsCountedMeanDivisor.lean`: the mean list for a

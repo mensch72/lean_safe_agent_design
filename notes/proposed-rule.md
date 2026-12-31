@@ -657,8 +657,27 @@ universal bound `dist qg qc ≤ B δ` with `B δ → 0` holds (`no_vanishing_lev
 whole-play harm at most the backward number plus `rank x · (α U + log |Ar|) / b_R`
 (`harm_helped_response_of`, `ObeysOwn.play_helped_response`); in the crate example the constant
 response is helped (`crate_helpedResponse`, `crate_ownHelpedResponse`, `crate_helped_integral`).
-Still open: the readings by risk and by negligence on the own-level rule, and a general error bound
-for a given grid beyond the near-tie equation.
+Still open: a play bound for the risk reading of a behaviour obeying the own-level rule directly,
+and a general error bound for a given grid beyond the near-tie equation.
+
+**New on main (risk and negligence).** `Trial/Rules/WideOwnRisk.lean`: a finite risk table
+(`RiskTable`) with `harmRisk`, `leastRisk`, `harmNegligence`, `harmWorst`, `harmLeast`, the
+pointwise `harmNegligence_le_harmRisk`, `harmNegligence_eq`, `harmNegligence_nonneg`,
+`exists_harmNegligence_eq_zero`. `Trial/Rules/WideOwnPathReadings.lean`: on the wide model, the
+response-dependent harm `responseHarm`, rise `responseRise`, the risk `harmRiskAfter` as the
+supremum over responses, `leastRisk` and `harmNegligence`, with `responseAfter_eq_add_responseRise`,
+`responseHarm_step`, `harmNegligence_eq`, `harmNegligence_nonneg`, `harmNegligence_le_harmRiskAfter`.
+`Trial/Rules/WideOwnCountableRisk.lean`: countable response families; `supReading` is measurable and
+integrable under a uniform bound (`measurable_supReading`, `integrable_supReading`), so is
+`negReading` (`measurable_negReading`, `integrable_negReading`), with `integral_negReading_le`,
+`integral_negReading_eq` and the wide `harmRisk`, `harmNegligence`, `fixedHarmRise_le_harmRisk`,
+`harmRisk_le`, `harmNegligence_nonneg`. `Trial/Rules/WideOwnRiskGrid.lean`: grid approximation of
+the response supremum and its error (`gridRisk_le_responseRisk`, `responseRisk_gridRisk_error`,
+`responseRisk_gridRisk_error_of_lipschitz`), the negligence error `negligence_grid_error` and the
+wide `harmRiskAfter_le_harmRisk`, `harmNegligence_le_harmRisk`,
+`harmNegligence_grid_error_of_lipschitz`. `Trial/Rules/WideOwnGridRiskError.lean`: `fullRisk` and
+`gridRisk` errors (`fullRisk_sub_gridRisk_le`, `abs_fullRisk_sub_gridRisk_le`, the Lipschitz form),
+`riskNegligence_le_risk` and `abs_negligence_sub_grid_le`.
 
 ## 9. Several harms, several overseers, several principals
 
@@ -2341,7 +2360,8 @@ What this means for the other parts of the rule:
   and `m = M(s)`, the readings by risk and by negligence, and how far off a given grid is (end of
   Section 8). Partly on main: the grid rule with uniqueness (`WideOwnGrid`), the scalar gap bounds
   and the sharp `1/4` near-tie family (`WideOwnLevelGap`, `WideOwnGridSharp`), the helped response
-  (`WideOwnHelpedResponse`).
+  (`WideOwnHelpedResponse`), the risk and negligence readings (`WideOwnRisk`, `WideOwnPathReadings`,
+  `WideOwnCountableRisk`) and their grid errors (`WideOwnRiskGrid`, `WideOwnGridRiskError`).
 * The rule in rounds is **not** simply the rule on a hierarchy with one model, even if every move
   takes one round. In rounds the rule reads the mean of the level, `E[L(s') | s, a]`; on a hierarchy
   it reads the level that belongs to the mean of `V_L`, as the published note does. A goal is a set
