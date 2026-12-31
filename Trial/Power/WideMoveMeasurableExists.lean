@@ -208,4 +208,83 @@ theorem exists_picksOwn_bridge (hO : O.Ok) (hζ : 0 < m.ζ) (hp : 0 < m.p₀)
     (fun _ => (continuous_apply b).comp continuous_subtype_val)
     (fun _ => measurable_const) hpick
 
+/-- On sound old numbers, the bridge own law after a one-state update is exactly the
+continuum `widePiMove` of the updated behaviour. -/
+theorem ownLaw_update_eq_widePiMove [DecidableEq S] (hO : O.Ok) (hζ : 0 < m.ζ)
+    {p : S → Ar → ℝ} (hp : IsBehaviour p)
+    (hu : Sound ((rule O m).numbers m Vbar VLbar p)) {x : S} (hx : x ∉ O.terminal)
+    {q : Ar → ℝ} (hq : q ∈ lawsOn (Finset.univ.toList : List Ar)) :
+    (rule O m).ownLaw (own O m) m
+      (WideRule.levels m ((rule O m).present m Vbar VLbar q
+        ((rule O m).numbers m Vbar VLbar p)) x)
+      ((rule O m).numbers m Vbar VLbar p) x =
+    (O.under (Function.update p x q)).widePiMove m Vbar VLbar x := by
+  classical
+  let R := baseRule O m
+  have hR : R.Ok := baseRule_ok hO m
+  let v := (rule O m).numbers m Vbar VLbar p
+  let ψ := Function.update p x q
+  let low : ℝ := O.lowFor m (fun h => O.countAt (O.densAt m) id Vbar q h x (ofMetric v))
+  let arg : Ar → ℝ := fun b => (own O m).own x
+    (WideRule.levels m ((rule O m).present m Vbar VLbar q v) x) () *
+      (rule O m).mean m id v x (false, b) + (rule O m).mean m id v x (true, b)
+  let split : Ar → ℝ := fun b => low * R.stayPart m x b + R.laterPart m v x b
+  have hmetric : ofMetric v = O.numbers m Vbar VLbar p := by
+    funext y
+    rcases y with ⟨k, y⟩
+    exact WideMoveBridge.numbers_inl O m Vbar VLbar p k y
+  have hnumbers : v = (continuityRule O).numbers m Vbar VLbar p :=
+    WideMoveSufficiencyAudit.bridge_numbers_eq_continuityRule O m Vbar VLbar p
+  have huC : Sound ((continuityRule O).numbers m Vbar VLbar p) := by
+    rw [← hnumbers]
+    exact hu
+  have hQ : ∀ b, (O.under ψ).wideQMove m Vbar VLbar x b = levelL m.η (split b) := by
+    intro b
+    have h := WideOpen.MoveSound.wideQMove_update_eq_levelL_staySplit
+      (O := O) (m := m) (Vbar := Vbar) (VLbar := VLbar) hO hζ hp hq hx huC b
+    rw [← hnumbers] at h
+    change (O.under ψ).wideQMove m Vbar VLbar x b = levelL m.η (split b) at h
+    exact h
+  by_cases hη : m.η = 0
+  · rw [WideMoveBridge.widePiMove_eq_expLaw]
+    unfold WideRule.ownLaw
+    congr 1
+    funext b
+    simp [WideMoveBridge.rule, WideModel.wideQMove, levelL, hη]
+  · have harg : ∀ b, arg b = split b := by
+      intro b
+      dsimp [arg, split, low]
+      rw [WideMoveLocal.scoreMean_eq_integral hO hη hu q x b]
+      exact WideRule.stay_split hR hu x b _
+    rw [WideMoveBridge.widePiMove_eq_expLaw]
+    unfold WideRule.ownLaw
+    congr 1
+    funext b
+    change Real.log 2 * (m.β * levelL m.η (arg b)) =
+      Real.log 2 * (m.β * (O.under ψ).wideQMove m Vbar VLbar x b)
+    rw [show levelL m.η (arg b) = (O.under ψ).wideQMove m Vbar VLbar x b from
+      (congrArg (levelL m.η) (harg b)).trans (hQ b).symm]
+
+/-- Existence of a measurable behaviour following the continuum present-stay rule. -/
+theorem exists_followsMove_measurable (hO : O.Ok) (hζ : 0 < m.ζ) (hp₀ : 0 < m.p₀)
+    (hωr : 0 < m.ωr) (hV : ∀ h, Continuous (Vbar h)) (h1 : ∀ h x, 1 ≤ Vbar h x)
+    (hVL : Continuous VLbar) (h0 : ∀ x, 0 < VLbar x) :
+    ∃ φ : S → Ar → ℝ, O.FollowsMove m Vbar VLbar φ ∧
+      ∀ b, Measurable fun x => φ x b := by
+  classical
+  obtain ⟨φ, hpick, hmeas, hs⟩ := exists_picksOwn_bridge (O := O) (m := m)
+    (Vbar := Vbar) (VLbar := VLbar) hO hζ hp₀ hωr hV h1 hVL h0
+  refine ⟨φ, ?_, hmeas⟩
+  rw [O.followsMove_iff_moveRuleFor]
+  refine ⟨hpick.1, fun x hx => ?_⟩
+  have hsolve := (hpick.2 x hx).1
+  have hq : φ x ∈ lawsOn (Finset.univ.toList : List Ar) := by
+    rw [WideOpen.lawsOn_univ_eq_probs]
+    exact hsolve.prob
+  have hown := ownLaw_update_eq_widePiMove (O := O) (m := m) (Vbar := Vbar)
+    (VLbar := VLbar) hO hζ hpick.1 hs hx hq
+  rw [Function.update_eq_self] at hown
+  rw [O.moveRuleFor_numbers m Vbar VLbar hx]
+  exact hsolve.trans hown
+
 end SafeAgents.WideMoveMeasurableExists

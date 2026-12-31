@@ -118,9 +118,9 @@ relationship between the two gammas narrowly?"
   `Trial/Power/WideMoveLocalSound.lean` local continuity on sound numbers
   (`exists_pickedAt_of_sound`), `Trial/Power/WideMoveSufficiency.lean` the bridge numbers and
   local pick step for measurable behaviours (`bridge_pickStep_local`), and
-  `WideMoveMeasurableExists.lean` + `WideMoveTransport.lean` + `WideMoveExists.lean` **existence of
-  a measurable following behaviour** for `η ≠ 0` (`exists_followsMove_measurable`). Still open:
-  arbitrary (non-measurable) behaviours and `η = 0` for general models (`notes/weighted-metric.md`,
+  `WideMoveMeasurableExists.lean` **existence of a measurable following behaviour**
+  (`exists_followsMove_measurable`, all `η`) and `WideMoveTransport.lean` its transport to
+  `FollowsMove`. Still open: arbitrary (non-measurable) behaviours (`notes/weighted-metric.md`,
   Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**

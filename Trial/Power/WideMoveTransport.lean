@@ -110,6 +110,29 @@ theorem moveSolvesAt_iff_widePiMove (ψ : S → Ar → ℝ) (x : S) :
     exact (WideOpen.softRule_iff_lawsOn (Finset.univ_nonempty) m.β
       ((O.under ψ).wideQMove m Vbar VLbar x) (ψ x)).1 hsoft
 
+/-- The bridge picking criterion at a changed present choice is the continuum present power. -/
+theorem bridge_crit_eq_movePower (hO : O.Ok) (hζ : 0 < m.ζ)
+    {ψ : S → Ar → ℝ} (hφ : IsBehaviour φ) (hψ : IsBehaviour ψ)
+    {x : S} (hlower : ∀ y, O.rank y < O.rank x → ψ y = φ y) :
+    levelP m.ξ O.humans (fun h => levels m
+      ((rule O m).present m Vbar VLbar (ψ x)
+        ((rule O m).numbers m Vbar VLbar φ)) x (.inl (some h))) =
+      O.movePower m Vbar ψ x := by
+  have hR : (rule O m).Lowers id := bridge_lowers O m hO
+  have hchange := WideRule.numbers_change (R := rule O m)
+    (Vbar := Vbar) (VLbar := VLbar) (φ := φ) (φ' := ψ) (x := x)
+    hO.fits hR hζ hφ hψ hlower
+  have hlevels : levels m ((rule O m).present m Vbar VLbar (ψ x)
+      ((rule O m).numbers m Vbar VLbar φ)) x =
+      levels m ((rule O m).numbers m Vbar VLbar ψ) x :=
+    WideRule.levels_congr fun k => (hchange k).symm
+  rw [hlevels, WideOpen.movePower_eq_levelP_numbers O m Vbar VLbar (φ := ψ) x]
+  apply congrArg (levelP m.ξ O.humans)
+  funext h
+  change levelI m.ζ ((rule O m).numbers m Vbar VLbar ψ (.inl (some h), x)) =
+    levelI m.ζ (O.numbers m Vbar VLbar ψ (some h, x))
+  exact congrArg (levelI m.ζ) (WideMoveBridge.numbers_inl O m Vbar VLbar ψ (some h) x)
+
 /-- A behaviour following the bridge own-rule follows the continuum Move rule. -/
 theorem followsMove_of_followsOwn (hO : O.Ok) (hζ : 0 < m.ζ) (hη : m.η ≠ 0)
     (hφ : IsBehaviour φ)

@@ -1476,13 +1476,15 @@ at each state some probabilities are picked using only this local continuity
 (`exists_pickedAt_of_sound`). `Trial/Power/WideMoveMeasurableExists.lean` builds the rank fixed
 point of the bridge picked step: a measurable picked own-behaviour with sound numbers exists
 (`exists_picksOwn_bridge`, with `sound_pickStep_any`, `continuous_ownLaw_of_sound_any`,
-`exists_pickedAt_of_sound_any`, `measurable_own_of_sound_any`). `Trial/Power/WideMoveTransport.lean`
-shows that a behaviour following the bridge own-rule (with sound numbers and `η ≠ 0`) follows the
+`exists_pickedAt_of_sound_any`, `measurable_own_of_sound_any`), and proves that on sound numbers
+the bridge own law after a one-state update is the continuum `widePiMove`
+(`ownLaw_update_eq_widePiMove`). **Consequence** (`exists_followsMove_measurable` in the same file):
+under `O.Ok`, `0 < m.ζ`, `0 < m.p₀`, `0 < m.ωr`, continuity of `Vbar`/`VLbar`, `1 ≤ Vbar`,
+`0 < VLbar`, `Nonempty H`, `Nonempty Ar`, there is a measurable behaviour with
+`O.FollowsMove m Vbar VLbar φ` (all `η`). `Trial/Power/WideMoveTransport.lean` shows that a
+behaviour following the bridge own-rule (with sound numbers and `η ≠ 0`) follows the
 stay-inclusive rule (`followsMove_of_followsOwn`, `ownLaw_eq_widePiMove`,
-`bridge_score_eq_wideQMove`). **Consequence** (`Trial/Power/WideMoveExists.lean`):
-`exists_followsMove_measurable` — for `η ≠ 0` and the usual continuity and positivity hypotheses
-there is a measurable behaviour with `O.FollowsMove m Vbar VLbar φ`. The case `η = 0` and arbitrary
-behaviour `p` are settled by `WideMoveDirectChoice` and `WideMoveEmpty`. `Trial/Power/WideMoveSufficiency.lean` checks the bridge numbers
+`bridge_score_eq_wideQMove`, `bridge_crit_eq_movePower`). `Trial/Power/WideMoveSufficiency.lean` checks the bridge numbers
 against the sound numbers of a measurable behaviour (`bridge_numbers_eq_continuityRule`,
 `sound_bridge_numbers_of_measurable`), gives the local pick step
 (`exists_pickedAt_bridge_numbers_of_measurable`, `pickStep_local_of_fits_lowers`,
