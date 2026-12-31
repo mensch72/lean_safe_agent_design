@@ -436,6 +436,7 @@ import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
 import Trial.Power.Axioms.TwoRatesFixedStateRegimes
 import Trial.Power.Axioms.TwoRatesFixedStateStructure
+import Trial.Power.Axioms.TwoRatesFixedStateValueConvexity
 import Trial.Power.Axioms.TwoRatesGammaRange
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
