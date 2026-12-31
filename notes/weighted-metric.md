@@ -1473,7 +1473,12 @@ proves continuity in the present law of the stay/later split of `levelL` on soun
 sound numbers the score is measurable and continuous (`measurable_score`, `continuous_score_of_sound`)
 and so is the bridge own law (`continuous_ownLaw_of_sound`, `measurable_ownLaw_of_sound`), and that
 at each state some probabilities are picked using only this local continuity
-(`exists_pickedAt_of_sound`). `Trial/Power/WideMoveSound.lean` turns this into
+(`exists_pickedAt_of_sound`). `Trial/Power/WideMoveSufficiency.lean` checks the bridge numbers
+against the sound numbers of a measurable behaviour (`bridge_numbers_eq_continuityRule`,
+`sound_bridge_numbers_of_measurable`), gives the local pick step
+(`exists_pickedAt_bridge_numbers_of_measurable`, `pickStep_local_of_fits_lowers`,
+`bridge_pickStep_local`) and measurability of a one-state update
+(`measurable_update_of_measurable`). `Trial/Power/WideMoveSound.lean` turns this into
 continuity of the Move value in a one-state update when the old numbers are sound
 (`wideLow_update_eq_lowFor`, `wideQMove_update_eq_levelL_staySplit`, `wideQMove_contOn_of_sound`),
 and hence for every measurable behaviour under the usual continuity and positivity hypotheses

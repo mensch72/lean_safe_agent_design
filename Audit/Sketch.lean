@@ -1375,6 +1375,7 @@ import Trial.Power.WideMovePickedContinuity
 import Trial.Power.WideMoveScoreContinuity
 import Trial.Power.WideMoveSound
 import Trial.Power.WideMoveStruct
+import Trial.Power.WideMoveSufficiency
 import Trial.Power.WideOwnError
 import Trial.Power.WideOwnRule
 import Trial.Power.WideSteer
