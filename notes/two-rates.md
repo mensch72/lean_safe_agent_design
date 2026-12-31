@@ -2381,6 +2381,30 @@ identities `waitWeight_binomial_septic_index_generating`,
 `waitWeight_binomial_cross_septic_index_generating` and
 `waitWeight_binomial_cross_septic_index_sum`.
 
+
+`CrossThetaFiveSixthsSixteenthGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaFiveSixthsSixteenthGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 5/6`, `g = 1/16`, keeping
+`theta > 0` arbitrary. The first-interior base is `3/8` and the geometric base `1/16`; with
+`s = sqrt 6` and `q = sqrt s`, at `theta = 1` the values are `k = 1/4`, `c0 = s/4`,
+`D = (96 + 5 s)/96`, and at `theta = 3` they are `k = 1/2`, `c0 = q/2`, `D = (24 + 3 q)/24`
+(`nb56s_k_one`, `nb56s_k_three`, `nb56s_c0_one`, `nb56s_c0_three`, `nb56s_D_one`, `nb56s_D_three`).
+The strict no-ban regime, closed forms for every theta, strict prefix decrease and suffix increase
+at every positive stock, and the exact cross-theta-stock if-and-only-if thresholds are proved under
+the `nb56s_` prefix.
+
+`WaitWeightSeventeenthMomentAndEighthBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightSeventeenthMomentAndEighthBinomialIndexMoments`): the exact
+seventeenth wait-weight moment with its Eulerian and correction polynomials and recursion
+`waitWeightSeventeenthQ_rec`, the division-free identity `waitWeight_seventeenthMoment` for
+arbitrary real rates and every horizon and its diagonal Faulhaber form
+`waitWeight_seventeenthMoment_diag`. The eighth-index-weighted binomial development uses the
+shifted falling-factorial sums `binomial_eighth_pow_sum` and `binomial_eighth_mul_pow_sum`, giving
+the all-order generating identities `waitWeight_binomial_octic_index_generating`,
+`waitWeight_binomial_octic_index_sum`, `waitWeight_binomial_cross_octic_index_generating` and
+`waitWeight_binomial_cross_octic_index_sum` (a parallel file with the same nine declarations in a
+different namespace was left out).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
