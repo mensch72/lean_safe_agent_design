@@ -1421,7 +1421,16 @@ durations are zero (`exists_followsMove_of_dur_eq_zero`, `exists_followsOnMove_o
 no behaviour is found for general durations yet. `Trial/Power/WideMoveCongr.lean` proves that two
 behaviours that agree at a state and at every state of lower rank give the same numbers there
 (`wideV_congr_now`, `wideP_congr_now`, `wideVL_congr_now`) and the same Move value of each action
-(`wideQMove_congr_now`), by induction on the rank. The rule that
+(`wideQMove_congr_now`), by induction on the rank; the versions `wideV_congr_later`,
+`wideP_congr_later`, `wideVL_congr_later` and `wideQMove_congr_later` ignore what the robot does
+where the model ends. `Trial/Power/WideMoveAlgebra.lean` writes the Move rule with the same
+families of numbers as `Follows` (`moveMeanAt`, `moveRuleFor`, `followsMove_iff_moveRuleFor`,
+`moveRuleFor_numbers`, `wideQMove_eq_levelL_moveMeanAt_numbers`) and unpacks `PickedMove` as the
+greatest present power among the one-state changes that solve the rule
+(`pickedMove_iff_max_movePower`), with the grid versions (`followsOnMove_iff_moveRuleFor`,
+`pickedOnMove_iff_max_gridMovePower`). `Trial/Power/WideMoveExample.lean` is a checked
+positive-duration model with no humans (`MoveExample.model_fits`, `movePower_eq_zero`,
+`wideLow_eq_one`). The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 

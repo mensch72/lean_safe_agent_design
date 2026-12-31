@@ -1355,7 +1355,9 @@ import Trial.Power.WideLoop
 import Trial.Power.WideLoopLimit
 import Trial.Power.WideMeasurable
 import Trial.Power.WideModel
+import Trial.Power.WideMoveAlgebra
 import Trial.Power.WideMoveCongr
+import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveStruct
 import Trial.Power.WideOwnError
 import Trial.Power.WideOwnRule
