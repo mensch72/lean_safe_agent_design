@@ -3252,6 +3252,58 @@ all invariant (`stockOwnLossRatio_scale`, `stockOwnFoldQuad_scale`, `stockOwnFol
 `stockOwnFoldRootOffset_scale`, `stockOwnMiddleFixedPoint_scale`, `stockOwnMiddleFold_scale`,
 `stockOwnFold_scale`).
 
+`OwnReferencePlateauAudit.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.PlateauAudit`): strict
+middle-regime dynamics and a rational plateau. The three reference regimes are characterised exactly
+by loss inequalities for positive losses and tails
+(`stockHoldAfter_le_stockOwnRef_iff`, `stockOwnRef_lt_stockHoldAfter_iff`,
+`stockUseAfter_lt_stockOwnRef_iff`); on the upper plateau the update equals the soft benchmark and is
+constant (`stockOwnNext_eq_softBenchmark_of_hold_le_ref`, `stockOwnNext_eq_of_hold_le_ref`), while on
+a set whose references all lie strictly between the use and hold continuation powers positive
+strength makes the update strictly monotone (`stockOwnNext_strictMonoOn_of_middle`). At the rational
+tuple `(γh, ζ, γr, η, β) = (2, 1, 1/16, 1, 1)` the own loss is the affine function
+`307/768 - (67/1536) x` (`stockOwnLoss_plateau_example`), the tails are `35/96` and `17/16`
+(`stockHoldTailLoss_plateau_example`, `stockUseTailLoss_plateau_example`), `3/4` is strictly in the
+middle regime, `7/8` and `1` lie on the upper plateau
+(`stockOwnRef_plateau_example_middle`, `stockOwnRef_plateau_example_upper`), and the update strictly
+increases from `3/4` to `7/8` and is exactly flat from `7/8` to `1`
+(`stockOwnNext_plateau_example_comparison`), so it is not strictly monotone on the unit interval
+(`not_strictMonoOn_stockOwnNext_plateau_example`).
+
+`ParScoreSpaceRegularity.lean` (namespace `SafeAgents.Constrained.ParScoreSpaceRegularity`): global
+regularity of the two-action `Par` law on score space. The probability at a two-action menu changes
+by at most `1/4` times the change of the net-score gap, with the two parameter tuples and references
+varying independently (`abs_law_pair_sub_le_quarter_netGap`); along a differentiable reference path
+the directional derivative is the sigmoid derivative times the gap derivative
+(`hasDerivAt_law_pair_of_hasDerivAt_netGap`) with coefficient bounded by `1/4` times the absolute gap
+derivative (`abs_law_pair_directionalDeriv_le_quarter`). Every global Lipschitz constant for the real
+sigmoid is at least `1/4` (`quarter_le_of_lipschitzWith_sigmoid`,
+`quarter_le_of_abs_sigmoid_sub_le`), and on the explicit high-point `Par` family the assistance
+strength realises the constant `1/4`, which is therefore optimal
+(`abs_high_law_sub_le_quarter`, `quarter_le_of_abs_high_law_sub_le`).
+
+`MiddleCubicGapRatioRefinements.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioRefinements`): gap-ratio formulae for the
+middle-cubic critical points. With ordered roots `u < v < w` and gap ratio `r = (w - v)/(v - u)`,
+the normalized lower critical position `q = (l - u)/(v - u)` satisfies the exact formula
+`q = (2 + r - sqrt (r^2 + r + 1)) / 3`
+(`monicCubicNormalizedLowerCriticalPosition`, `monicCubicRootGapRatio`,
+`monicCubic_criticalPoints_gapRatio_formula`) and the inverse relation
+`r = (3 q - 1)(1 - q)/(1 - 2 q)`
+(`monicCubic_rootGapRatio_eq_of_normalizedLowerCriticalPosition`).
+
+`MiddleCubicNearUpperFamilyCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicNearUpperFamilyCertificates`): the near-upper
+rational family of middle-cubic cubics. The member with parameter `n` factors with roots `0`,
+`4 n`, `3 n^2 + 2 n - 1`, and its critical points and critical-point gap are explicit rational
+functions of `n` (`monicCubicEval_nearUpperFamily_factor`,
+`monicCubic_criticalPoints_nearUpperFamily`, `monicCubicCriticalPointGap_nearUpperFamily`); for
+`n > 1` the roots are strict and ordered, the normalized locations and their defects are explicit
+(`monicCubic_nearUpperFamily_isOrderedRootTriple`,
+`monicCubic_nearUpperFamily_normalized_location`,
+`monicCubic_nearUpperFamily_location_defects`), and the normalized critical-gap defect is
+`4 (n - 1)/(3 (3 n^2 + 2 n - 1))`, positive and below `1/n`, so the gap is strictly below the sharp
+upper constant `2/3` (`monicCubicCriticalPointGap_nearUpperFamily_defect`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

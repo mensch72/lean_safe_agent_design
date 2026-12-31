@@ -1926,6 +1926,20 @@ discount clock at the first post-ban date multiplies the remaining loss by `g ^ 
 scaled suffix loss is the price-coordinate sum
 (`roundOptimalPlan_scaled_suffix_loss_eq_price_mul_tail_coordinates`).
 
+`PlanHorizonExchangePrice.lean` (namespace `SafeAgents.TwoRates.PlanHorizonExchangePrice`): exact
+exchange-bracket and price-extension identities for the canonical round plan. On a prefix before the
+ban, the exchange bracket of a ban candidate has the exact value
+`(a^s (R / roundPeakD K a g θ s))^(-(θ+1)) * (a^t roundBanD a g θ t)`, not merely a sign
+(`roundBracket_roundBanCandV_prefix_eq`), and normalizing by the initial count to the power `θ + 1`
+removes the stock normalization (`roundBanCandV_prefix_bracket_mul_initial_pow`,
+`roundOptimalPlan_prefix_bracket_mul_initial_pow`). The optimal price `loss / R` times the initial
+coordinate to the power `θ + 1` equals the ban-prefix cumulative weight `roundBanH` at the canonical
+ban (`roundOptimalLoss_div_stock_mul_initial_coordinate_pow`). On stable horizons (first crossing
+before `K`), a one-step horizon extension leaves both the normalized prefix bracket and the
+normalized optimal price unchanged
+(`roundOptimalPlan_prefix_bracket_mul_initial_pow_succ_eq_of_stable`,
+`roundOptimalLoss_div_stock_mul_initial_coordinate_pow_succ_eq_of_stable`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
