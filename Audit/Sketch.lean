@@ -484,6 +484,9 @@ import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesCycleAccount
 import Trial.Power.Axioms.TwoRatesCycleAccountBellman
+import Trial.Power.Axioms.TwoRatesCycleAccountBounded
+import Trial.Power.Axioms.TwoRatesCycleAccountBoundedAux
+import Trial.Power.Axioms.TwoRatesCycleAccountBoundedPaths
 import Trial.Power.Axioms.TwoRatesCycleAccountUnbounded
 import Trial.Power.Axioms.TwoRatesCycleErasure
 import Trial.Power.Axioms.TwoRatesFixedStateBoundary

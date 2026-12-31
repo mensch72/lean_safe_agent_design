@@ -674,10 +674,14 @@ the mixed plan differs on the relevant dates) and the feasible set is convex und
 (`Trial/Power/Axioms/TwoRatesConvexity.lean`: `rpow_neg_strictConvexOn`, `roundPlan_roundMix`,
 `roundLoss_roundMix_le`, `roundLoss_roundMix_lt`). The own-reference fixed point, its branches and its
 parameter homotopies are in `notes/own-reference-homotopy.md`. On a finite graph with cycles
-the unbounded side of the account is proved and the ingredients of the bounded side are in place
-(`TwoRatesCycleAccount.lean`, `TwoRatesCycleAccountUnbounded.lean`, `TwoRatesCycleErasure.lean`,
-`TwoRatesCycleAccountBellman.lean`); the bounded case under reachable cycle products below one
-is not yet closed in Lean.
+the account is characterised in the strict-contraction and unbounded cases: if every reachable
+simple cycle has product below one the accounts of all plays from the start are uniformly bounded
+(`TwoRatesCycleAccountBounded.lean`), while a reachable cycle of product above one with positive
+account, or product one with positive gain, makes them unbounded
+(`TwoRatesCycleAccount.lean`, `TwoRatesCycleAccountUnbounded.lean`). The cycle-erasure
+decomposition, the uniform simple-cycle maximum and the Bellman potential are in
+`TwoRatesCycleErasure.lean` and `TwoRatesCycleAccountBellman.lean`. The critical case
+(reachable cycle products at most one with zero-gain product-one cycles) is not yet closed in Lean.
 
 Scale invariance: multiplying every count by a positive constant scales total use by that
 constant, the loss by `c^(−θ)`, and the feasible set accordingly; least-loss plans are exactly
@@ -2580,6 +2584,28 @@ nonnegative vertex potential satisfying the one-step Bellman inequality bounds t
 every finite play (`Potential`, `account_le_of_potential`, `account_bounded_of_potential`) and
 every finite-horizon value `horizonValue` (`account_le_horizonValue`,
 `horizonValue_le_of_potential`), with no acyclicity assumption.
+
+**The account on finite graphs with cycles: boundedness** [Lean]. `TwoRatesCycleAccountBounded.lean`
+(namespace `SafeAgents.TwoRates.CycleAccountBounded`): target lists `targets`, `endpoint`,
+`transfer`, `factorProd` and the identity `account_eq_transfer_targets`; a block contraction
+`exists_long_block_contraction` (some uniform block length `L` has every block product at most
+`Q < 1` when every reachable simple cycle has product below one) and `transfer_le_of_block_contraction`
+give the affine recurrence bound; hence `account_bounded_of_reachable_simpleCycles_lt_one`:
+for a finite vertex type, nonnegative `u ≤ M` and `ρ ≤ R`, if every reachable simple cycle has
+`edgeProd ρ (closeCycle c) < 1` then there is `C` with `p.account u ρ ≤ C` for every play from `s₀`.
+
+`TwoRatesCycleAccountBoundedAux.lean` (same namespace): a closed play acts as multiplication by
+its product plus its gain (`transfer_cycle_eq_prod_mul_add_cycleGain`); a product-one zero-gain
+cycle is the identity transfer (`transfer_cycle_eq_id_of_prod_eq_one_of_cycleGain_eq_zero`) and
+has zero increments at every visited vertex (`increment_eq_zero_of_unit_cycle_of_cycleGain_eq_zero`,
+`increment_eq_zero_of_visits_of_unit_cycle_of_cycleGain_eq_zero`); a product-one cycle has
+positive factors on every edge (`edgeFactorsPos_of_prod_eq_one`).
+
+`TwoRatesCycleAccountBoundedPaths.lean` (same namespace): a Quiver-path foundation for a
+Floyd–Warshall closure: `pathProd`, `pathTransfer`, `pathOffset`, `pathAccount` with the affine
+and composition laws (`pathTransfer_eq_offset_add_prod`, `pathOffset_comp`), target and internal
+vertex lists (`pathTargets`, `pathInternal`, `PathInternalSubset`) and their composition and
+insertion lemmas (`mem_pathInternal_comp_left`, `pathInternalSubset_insert_of_notMem`).
 
 ## References
 
