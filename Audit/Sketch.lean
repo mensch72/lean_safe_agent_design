@@ -430,6 +430,7 @@ import Trial.Power.Axioms.TwoRatesHoldFirst
 import Trial.Power.Axioms.TwoRatesHoldFirstFeasibility
 import Trial.Power.Axioms.TwoRatesHorizonAsymptotics
 import Trial.Power.Axioms.TwoRatesHorizonTail
+import Trial.Power.Axioms.TwoRatesIndependentBits
 import Trial.Power.Axioms.TwoRatesInfMarginal
 import Trial.Power.Axioms.TwoRatesLaws
 import Trial.Power.Axioms.TwoRatesMetric
@@ -442,6 +443,7 @@ import Trial.Power.Axioms.TwoRatesOptimalStatics
 import Trial.Power.Axioms.TwoRatesPlanStatics
 import Trial.Power.Axioms.TwoRatesPlayAccount
 import Trial.Power.Axioms.TwoRatesPolicy
+import Trial.Power.Axioms.TwoRatesReleaseBackward
 import Trial.Power.Axioms.TwoRatesReleaseTime
 import Trial.Power.Axioms.TwoRatesRoundClosedForms
 import Trial.Power.Axioms.TwoRatesRoundKChoice
@@ -540,6 +542,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdGammahInfinityRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdJointBoundaries
 import Trial.Power.OwnReference.StockOwnFoldThresholdQuantitative
 import Trial.Power.OwnReference.StockOwnFoldThresholdRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdSharpenedRates
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
@@ -572,6 +575,7 @@ import Trial.Power.OwnReference.StockOwnJointSlice
 import Trial.Power.OwnReference.StockOwnJumps
 import Trial.Power.OwnReference.StockOwnLimit
 import Trial.Power.OwnReference.StockOwnLocalFoldCalculus
+import Trial.Power.OwnReference.StockOwnMiddleCubicComparativeStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicDiscriminant
 import Trial.Power.OwnReference.StockOwnMiddleCubicLocalisation
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootRegimes

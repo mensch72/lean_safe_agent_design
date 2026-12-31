@@ -857,6 +857,21 @@ prefix and tail weights (`roundBanPrefixWeight`, `roundBanTailWeight`,
 `roundOptimalLossInf_sub_roundOptimalLoss`), giving the first-order asymptotic constant and an
 explicit geometric error bound.
 
+Independent bits under delay and growth (`TwoRatesIndependentBits.lean`): a count of `b`
+independent bits is `2^b`, and after `K` stays of length `d` the discount multiplies it by
+`exp(−ζ ω_H d K)`, so every stay costs the same number of bits independently of `b`
+(`independentBitCount`, `independentBits`, `independentBits_eq`,
+`independentBitCount_one_delayCost`). The growth comparison is explicit
+(`independentBits_add_growth`, `independentBits_growth_gt_initial_iff`,
+`one_lt_independentBitGrowthRatio_iff`, `independentBitGrowthRatio`) with the thousand-bit
+example (`independentBits_thousand_example`) and the two-percent threshold between 1.4 and 1.5
+bits (`independentBitGrowthRatio_threshold_two_percent`). Backward induction for a
+finite-horizon release/wait asset (`TwoRatesReleaseBackward.lean`): the state is a positive count
+and a Boolean recording whether the asset is available, waiting preserves it and releasing adds
+`Δ` once; the value recursion is the maximum over the menu (`value`, `menu`, `bestTagged`,
+`policy_spec`, `value_succ_eq_actionCost_policy`), the policy is feasible and optimal
+(`actions_feasible`, `pathCost_actions`, `value_le_pathCost`, `length_actions`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

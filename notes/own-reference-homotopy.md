@@ -1855,6 +1855,26 @@ signs (`stockMiddleLossCubic_three_ordered_roots_iff`,
 `stockMiddleLossCubicDiscriminant_pos_iff_three_ordered_roots`,
 `monicCubic_criticalValues_signs_of_discriminant_pos`).
 
+`StockOwnFoldThresholdSharpenedRates.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+sharpened boundary rates that retain the exact denominator factors discarded by the earlier
+Möbius bounds (`foldLowerMobius_sub_ratio_eq`, `abs_foldLowerMobius_sub_le_of_right_pos_sharpened`,
+`foldUpperMobius_sub_ratio_eq`, `abs_foldUpperMobius_sub_le_of_left_le_sharpened`), propagated to
+the large-ζ and small-γh threshold rates
+(`abs_stockOwnFoldLowerStrengthThreshold_zeta_atTop_sub_limit_le_sharpened`,
+`abs_stockOwnFoldLowerStrengthThreshold_gammah_zero_right_sub_limit_le_sharpened`,
+`abs_stockOwnFoldStrengthThreshold_zeta_atTop_sub_limit_le_of_one_lt_sharpened`,
+`abs_stockOwnFoldStrengthThreshold_gammah_zero_right_sub_limit_le_sharpened`).
+
+`StockOwnMiddleCubicComparativeStatics.lean` (namespace
+`…OwnFixedPoint.MiddleCubicComparativeStatics`): comparative statics of the middle-cubic critical
+points. They depend only on the pure use loss `U` and the tail loss `V`; increasing `U` moves the
+lower critical point down and the upper one up (`monicCubicCriticalPoints_le_of_useLoss_le`,
+`monicCubicCriticalPoints_lt_of_useLoss_lt`), increasing `V²` moves them towards each other
+(`monicCubicCriticalPoints_le_of_useTail_sq_le`, `monicCubicCriticalPoints_lt_of_useTail_sq_lt`),
+and the critical interval is nested in both cases
+(`monicCubicCriticalInterval_subset_of_useLoss_le`,
+`monicCubicCriticalInterval_subset_of_useTail_sq_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
