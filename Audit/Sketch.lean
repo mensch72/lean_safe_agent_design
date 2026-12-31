@@ -1750,10 +1750,14 @@ import Trial.Rules.SeveralRepeat
 import Trial.Rules.SideEffects
 import Trial.Rules.Solo
 import Trial.Rules.TeamContinuum
+import Trial.Rules.TeamContinuumUnique
 import Trial.Rules.TeamExamples
 import Trial.Rules.TeamExcuse
 import Trial.Rules.TeamHarm
 import Trial.Rules.TeamJoint
+import Trial.Rules.TeamPlansAheadObeys
+import Trial.Rules.TeamPlansAheadTie
+import Trial.Rules.TeamPlansAheadUnique
 import Trial.Rules.TeamPresentWeak
 import Trial.Rules.TeamRule
 import Trial.Rules.TeamTieBreak

@@ -1617,6 +1617,27 @@ rule to the least total payment among all best pairs (`PlansLeast`): two such ch
 same total payment (`paymentTotal_unique`), and `exists_plansAheadLeast` proves existence under
 the hypotheses of `Team.exists_plansAhead`.
 
+**New on main.** Uniqueness for the same rules also needs no finiteness of the state space.
+`Trial/Rules/TeamContinuumUnique.lean`: if against every lawful continuation and moving state the
+local solution is unique, any two following behaviours agree at every state with a move
+(`follows_unique_of_unique_solves`, `exactly_one_of_unique_solves`,
+`continuum_exactly_one_of_unique_solves`), and weak interplay gives the hypothesis
+(`continuum_exactly_one_of_weak`). `Trial/Rules/TeamPlansAheadObeys.lean`: a plans-ahead behaviour
+whose selected payment makes every lottery affordable reads at one account vector as a one-shot
+team behaviour whose wish is the one-shot score (`obeys_of_plansAhead_of_all_affordable`); so
+uniqueness of the one-shot rule gives uniqueness of the lottery projections
+(`lotteryAt_unique_of_obeys_unique`), and converse if each one-shot behaviour lifts
+(`obeys_unique_of_plansAhead_lotteryAt_unique`). `Trial/Rules/TeamPlansAheadUnique.lean`:
+uniqueness on moves when each robot has at most one optimal affordable pair
+(`plans_unique_on_moves`, `plansAhead_unique_on_moves`); strictly concave worth on convex
+fixed-payment affordable sets cuts that to uniqueness of the payment vector
+(`plansAheadBestPair_eq_of_convex`, `plansAhead_unique_on_moves_of_convex`,
+`exists_plansAhead_exactly_one_on_moves`, `existsUnique_plansAhead_of_all_moves` for all moves).
+`Trial/Rules/TeamPlansAheadTie.lean`: with zero weights, costs and values and a nonempty account,
+two plans-ahead behaviours share the lotteries but not the payments
+(`exists_two_plansAhead_zero`, `two_plansAhead_different_payments`), so uniqueness needs a
+tie-break such as in `TeamTieBreak.lean`.
+
 ### 9.8 If the model is only roughly right
 
 The bounds of the sections before are means in the robot's own model. This section says what is left

@@ -236,6 +236,15 @@ relationship between the two gammas narrowly?"
   references reading the present choice (`once_unique_of_presentRefs`,
   `TeamRule.exactly_one_of_presentRefs`). `TeamTieBreak.lean`: least-total-payment tie-break for
   the complete team rule (`PlansLeast`, `exists_plansAheadLeast`).
+  `Trial/Rules/TeamContinuumUnique.lean`: uniqueness of following team behaviours on any state
+  type (`follows_unique_of_unique_solves`, `continuum_exactly_one_of_weak`).
+  `TeamPlansAheadObeys.lean`: a plans-ahead behaviour reads as a one-shot team behaviour at one
+  account vector (`obeys_of_plansAhead_of_all_affordable`), and uniqueness transfers both ways
+  (`lotteryAt_unique_of_obeys_unique`, `obeys_unique_of_plansAhead_lotteryAt_unique`).
+  `TeamPlansAheadUnique.lean`: uniqueness on moves from unique best pairs, and from convex
+  affordable sets plus unique payment (`plansAhead_unique_on_moves_of_convex`,
+  `existsUnique_plansAhead_of_all_moves`). `TeamPlansAheadTie.lean`: two plans-ahead behaviours
+  with different payments (`exists_two_plansAhead_zero`).
   `Trial/AxiomPool/OthersTrioPlay.lean`: three-sided whole plays (`sureIn_guaranteed`, `gap_main`:
   greatest independent guarantee 1/2, no saddle value). `OthersThreeSides.lean`: one move with
   three independent sides (`independent_minimax_eq_three_quarters`, `no_three_sided_value`).
