@@ -254,6 +254,13 @@ relationship between the two gammas narrowly?"
   `RoughOwnTablesLinear.lean`: own tables defeat the linear error bound
   (`Pile.own_tables_linear_bound_fail`). `RoughContinuumTables.lean`: common tables along a
   continuum play (`common_table_along_le`).
+  `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
+  and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
+  `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks
+  (`present_le_iff_cross_mul`, `lowAt_le_lowAt_of_cross_mul_on_reach`).
+  `BirthsCountedLifeVerdicts.lean`: absent, dead and unborn verdicts under a zero-weight added
+  coordinate (`absent_dead_unborn_of_reachable_zero_divisor_eq`). `BirthsCountedSeenDeath.lean`:
+  population form and the `deathSame` line with a divisor (`populationLowAt_deathSame_of_table`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

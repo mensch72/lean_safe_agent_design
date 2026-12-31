@@ -1940,7 +1940,22 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   edge-only flow, the zero-weight extension keeps its value at `s` for all profiles exactly when
   the divisor agrees at `s` or every old weight at `s` is zero (`dummyInvarianceStays_iff`; fixed
   profile `lowAt_stays_extend_iff_divisor_eq_of_pos`), and for an arbitrary flow agreement of the
-  divisor on every reachable situation suffices (`dummyInvariance_of_divisor_eq_on_reach`). The
+  divisor on every reachable situation suffices (`dummyInvariance_of_divisor_eq_on_reach`).
+  `BirthsCountedDivisorScale.lean`: multiplying the divisor by a positive factor `c s` read only
+  at the evaluation leaves `CutOwn` and `SameOrder` unchanged in both directions
+  (`cutOwn_and_sameOrder_scaleDivisor_iff`, and `cutOwn_and_sameOrder_totalWeight_evalFactor_iff`
+  for `c s * d (∑ h, w s h u)`), with the exact scaling laws for counted sums and long-term
+  values; the fork divisor is not such a scaling (`forkDivisor_not_evalOnlyScale_unitDivisor`).
+  `BirthsCountedComparison.lean`: comparison of counted lacks with different weights and divisors
+  is cross-multiplication of numerators (`present_le_iff_cross_mul`, `countedLow_le_iff_cross_mul`,
+  `lowAt_le_lowAt_of_cross_mul_on_reach`). `BirthsCountedLifeVerdicts.lean`: adding a human of
+  effective weight `a s u` with its own divisor `n'` keeps the absent, dead and unborn verdicts
+  when `a` vanishes and the divisor agrees on every reachable situation
+  (`absent_dead_unborn_of_reachable_zero_divisor_eq`), with an exact edge criterion
+  (`lowAt_edge_extendWeight_iff`). `BirthsCountedSeenDeath.lean`: the population form of
+  `countedLow` with a divisor, its bridge to the seen table (`populationPresent_one_eq_seen`,
+  `populationLowAt_one_eq_seen`) and the `deathSame` line with an evaluation-only scaled divisor
+  (`populationLowAt_deathSame_of_table`). The
   general over-time list with a varying divisor remains open beyond these cases (the other axioms
   and a classification of all divisors).
 * What a person can reach while others act (Section 7.3): whole plays of more than three sides
