@@ -623,6 +623,20 @@ belongs to the mean of `V_L` is at most the mean of the levels (`WideOpen.levelL
 the pick on a grid may be the other one; so it is not clear whether the picked behaviours tend to
 the one on the continuum. The readings by risk and by negligence. An error bound for a given grid.
 
+**A near-tie can reverse the pick** (`Trial/Rules/WideOwnNearTie.lean`). At one state with two
+actions let the own-level equation be `p ↦ −p³ + (7/4)p² + 3/16`, which has exactly two solutions,
+`1/2` and `3/4` (`solution_iff`). If the first picking level is `ε p + δ (1 − 2p)` and the second
+is constant, the continuum (`δ = 0`) picks `3/4` (`picked_continuum`) and, as soon as `ε < 2δ`, the
+perturbed problem picks `1/2` (`picked_grid`), while the level differs by at most `δ` everywhere
+(`level_error`) and the two picks lie at distance `1/4` (`dist_picks`). So for every `η > 0` there
+are `ε, δ < η` with a level error of at most `δ` that turns the unique pick into the other one
+(`exists_near_tie_pick_flip`). Without a gap between the best and the next solution, a bound on the
+error of the levels alone does not bound the error of the picked behaviour.
+
+**A helped response** (`Trial/Rules/WideOwnHelped.lean`). With finitely many things the people may
+do and at least one, at every state and action some answer attains the finite minimum of the chance
+of harm in the reading `helped` (`exists_helpedResponse`).
+
 ## 9. Several harms, several overseers, several principals
 
 The model is the one in rounds of Section 3; Section 9.4 is about hierarchies of models.

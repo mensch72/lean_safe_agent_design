@@ -213,6 +213,10 @@ relationship between the two gammas narrowly?"
   arbitrary model types with a belief supported on a finite set (`IsLawOn`, `levelPFin`,
   `modelsLastFin`, `beliefs_timeRule_fin`, `beliefs_timeRule_support`, reductions to the finite
   case).
+  `Trial/Rules/WideOwnNearTie.lean`: a one-state near-tie reverses the own-levels pick
+  (`exists_near_tie_pick_flip`: level error at most `δ` but the picks at distance `1/4`).
+  `WideOwnHelped.lean`: some people's answer attains the finite helped harm minimum
+  (`exists_helpedResponse`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

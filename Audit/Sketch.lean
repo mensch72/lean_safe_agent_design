@@ -1778,6 +1778,8 @@ import Trial.Rules.VersionsTailHier
 import Trial.Rules.VersionsThreshold
 import Trial.Rules.WideAlong
 import Trial.Rules.WideOwn
+import Trial.Rules.WideOwnHelped
+import Trial.Rules.WideOwnNearTie
 import Trial.Rules.WideOwnNumbers
 import Trial.Rules.WideOwnPick
 import Trial.Rules.WideOwnPlay
