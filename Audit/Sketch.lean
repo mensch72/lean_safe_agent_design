@@ -415,6 +415,7 @@ import Trial.Power.Axioms.TwoRatesBanned
 import Trial.Power.Axioms.TwoRatesCandFeasibility
 import Trial.Power.Axioms.TwoRatesCandidateStatics
 import Trial.Power.Axioms.TwoRatesChoice
+import Trial.Power.Axioms.TwoRatesChoiceBounded
 import Trial.Power.Axioms.TwoRatesChoiceWait
 import Trial.Power.Axioms.TwoRatesDateStatics
 import Trial.Power.Axioms.TwoRatesDiscountLimits
@@ -445,6 +446,7 @@ import Trial.Power.Axioms.TwoRatesSuffixDP
 import Trial.Power.Axioms.TwoRatesSuffixDPConverse
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.OwnReference.AbstractFixedPointSelection
+import Trial.Power.OwnReference.AggregationDominance
 import Trial.Power.OwnReference.AntitoneParameterProjection
 import Trial.Power.OwnReference.AnyAggregationBranch
 import Trial.Power.OwnReference.AnyAggregationFibres
@@ -475,6 +477,7 @@ import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParScaledOwnBranch
 import Trial.Power.OwnReference.ParThresholdOwnBranch
 import Trial.Power.OwnReference.ParZeroStrength
+import Trial.Power.OwnReference.ParZeroStrengthBridge
 import Trial.Power.OwnReference.ParameterHomotopyEngine
 import Trial.Power.OwnReference.RoundChoiceLimits
 import Trial.Power.OwnReference.RoundChoiceStrengthHomotopy
@@ -555,6 +558,7 @@ import Trial.Power.OwnReference.StockOwnJumps
 import Trial.Power.OwnReference.StockOwnLimit
 import Trial.Power.OwnReference.StockOwnLocalFoldCalculus
 import Trial.Power.OwnReference.StockOwnMiddleCubicDiscriminant
+import Trial.Power.OwnReference.StockOwnMiddleCubicLocalisation
 import Trial.Power.OwnReference.StockOwnMiddleCubicSeparation
 import Trial.Power.OwnReference.StockOwnMiddleCubicVieta
 import Trial.Power.OwnReference.StockOwnMultiplicity

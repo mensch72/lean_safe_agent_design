@@ -1701,6 +1701,38 @@ constant-strength consequences follow through `dualLeast`/`dualGreatest`
 (`dual_fst_connectedComponentIn_graph_of_false_true`, `half_le_of_dualFixedPoint_of_false_true`,
 `dualFixedPoint_le_half_of_true_false`, `existsUnique_dualFixedPoint_of_eq`).
 
+`ParZeroStrengthBridge.lean` (namespace `…Constrained.ParOwnBranch`): exact bridges between the
+two zero-strength operations. A vanishing residual penalty makes `parScale 0` agree with
+`withStrengthScale 0` (`parScale_zero_law_eq_of_penalty_eq_zero`,
+`own_parScale_zero_iff_of_penalty_eq_zero`), and on an affine-present two-action menu the
+converse criterion at a fully zeroed own reference is explicit: the residual-penalty fibre
+agrees exactly when the penalty vanishes or the two shortfalls agree
+(`own_parScale_zero_pair_affine_iff_of_full_zero`,
+`own_parScale_zero_pair_affine_iff_of_full_zero_of_penalty_ne_zero`).
+
+`AggregationDominance.lean` (namespace `…Constrained.SwitchOwn.Aggregations`): dominated
+overseers collapse the max and min aggregations. If the first overseer's endpoint prevention
+implies the second's at both actions, the first affine capability is at most the second on the
+unit interval (`capability_le_secondCapability_of_endpoint_le`), the maximum aggregation
+reduces to the second overseer and its minimum dual to the first
+(`anyCapability_eq_secondCapability_of_endpoint_le`, `dualCapability_eq_capability_of_endpoint_le`,
+with the measure identities), giving exact fixed-point and least/greatest identities
+(`anyFixedPoint_iff_secondFixedPoint_of_endpoint_le`, `dualFixedPoint_iff_general_of_endpoint_le`,
+`anyLeast_eq_generalLeast_secondStop_of_endpoint_le`,
+`dualLeast_eq_generalLeast_of_endpoint_le`).
+
+`StockOwnMiddleCubicLocalisation.lean` (namespace `…OwnFixedPoint.MiddleCubicLocalisation`):
+critical-point localisation of the middle-regime cubic roots. The two critical points of a
+monic cubic interlace its three ordered roots (`monicCubic_criticalPoints_interlace_of_three_ordered_roots`)
+with fixed critical-value signs (`monicCubic_criticalValues_signs_of_three_ordered_roots`); at
+strength `2 log 2` this yields explicit sign-change brackets in the own loss
+(`stockMiddleFixedPoint_loss_critical_brackets`,
+`stockMiddleFixedPoint_loss_signChange_brackets`, `stockMiddleFixedPoint_loss_signs_alternate`)
+and, under the strictly antitone loss-to-probability map, in the hold probabilities
+(`stockMiddleFixedPoint_probability_criticalPoints_interlace`,
+`stockMiddleFixedPoint_probability_signChange_brackets`,
+`stockMiddleFixedPoint_probability_middle_brackets`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

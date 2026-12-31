@@ -800,6 +800,12 @@ feasible alternative at every reference above both powers and at every residual 
 `roundOptimalPlan_softPolicy_half_le`, `roundOptimalPlan_softPolicyAt_half_le`, and their
 strict/iff forms), and it dominates the soft-maximum comparison (`roundPlanChoice_true_le_softMax`).
 
+Bounded promise sums for contracting choice counts (`TwoRatesChoiceBounded.lean`): for
+`0 < A < 1` the wait counts are uniformly bounded (`promiseSum_waitCount_le_of_lt_of_lt_one`,
+`tendsto_promiseSum_waitCount_atTop_of_le_of_lt_one`), and the promise sum is bounded exactly
+when `A < g`, independently of `θ` (`promiseSum_waitCount_bounded_iff_of_lt_one`,
+`choiceWait_promiseSum_bounded_iff_of_count_lt_one`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
