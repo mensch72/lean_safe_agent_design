@@ -1068,6 +1068,10 @@ import Trial.Power.BirthsWhole
 import Trial.Power.BirthsWholeAxioms
 import Trial.Power.BirthsWholeLists
 import Trial.Power.BirthsWholeTable
+import Trial.Power.ByHandChecksAnalytic
+import Trial.Power.ByHandChecksDiscrepancies
+import Trial.Power.ByHandChecksNumeric
+import Trial.Power.ByHandChecksVolume
 import Trial.Power.CertEquivClosed
 import Trial.Power.CertEquivConsistent
 import Trial.Power.CertEquivLimits

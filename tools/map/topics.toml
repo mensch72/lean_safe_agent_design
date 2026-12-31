@@ -630,3 +630,13 @@ main = []
 also = []
 order = "`Axiomatics/Classical` states the theorems with their sources; the files `Axiomatics/ClassicalProofs…` prove them."
 modules = ["Axiomatics/*", "Bridges/*"]
+
+[[topic]]
+part = "The metric of the published note"
+name = "Concrete numbers marked by hand in the paper"
+notes = ["weighted-metric"]
+ask = "Do the rounded numbers and example values marked by hand in the paper agree with the theorems?"
+main = []
+also = []
+order = "`ByHandChecksAnalytic` (logarithm and exponential certificates), `ByHandChecksDiscrepancies` (the 0.76 round-off for X109 and the X121 number), `ByHandChecksNumeric` (root-mean-square and soft-rule numbers), `ByHandChecksVolume` (the door volume count, the exponential bound and a base-two logarithm bound)."
+modules = ["Power/ByHandChecks*"]
