@@ -406,6 +406,7 @@ import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
+import Trial.Power.Axioms.PlanCumulativeStockStatics
 import Trial.Power.Axioms.PlanCumulativeUse
 import Trial.Power.Axioms.PlanHorizonComparison
 import Trial.Power.Axioms.PlanHorizonMonotonicity
@@ -506,6 +507,7 @@ import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Axioms.TwoRatesWorkedProbabilities
 import Trial.Power.Axioms.TwoRoundMinimizerStatics
 import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
+import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.WorkedSharpTruncation
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
@@ -536,6 +538,7 @@ import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParAggregationCrossClassRegimes
 import Trial.Power.OwnReference.ParAggregationGlobalRegimes
+import Trial.Power.OwnReference.ParAggregationGlobalSeparation
 import Trial.Power.OwnReference.ParAggregationRigidity
 import Trial.Power.OwnReference.ParBranchCollapseRefinements
 import Trial.Power.OwnReference.ParBranchDifferenceRefinements
@@ -642,6 +645,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdSharpenedRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdUniformBoxHigherOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdUniformBoxSecondOrder
+import Trial.Power.OwnReference.StockOwnFoldThresholdUniformBoxThirdOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaInfinitySecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroSecondOrder

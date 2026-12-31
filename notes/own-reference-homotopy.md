@@ -2650,6 +2650,31 @@ within `ε` of one at the explicit discount `1 + 3/ε`
 with sharp unit bound, small-strength criterion `β ≤ 4 log 2` and endpoint uniqueness
 (`smallBeta_uniform_criterion_iff_one_half`, `existsUnique_stockOwnFixedPoint_one_half_four_log_two`).
 
+`ParAggregationGlobalSeparation.lean` (namespaces `SafeAgents.Constrained.SwitchOwn.Aggregations`
+and `SafeAgents.Constrained.ParOwnBranch`): uniform strict separation from the middle `Par`
+reference under strict endpoint dominance. Either the general and minimum-dual totalised extrema
+are strictly above `midRef t` for every strength `b` and parameter `t`, or the
+maximum-aggregation and second-overseer extrema are
+(`midRef_lt_generalDualOrAnySecondExtremaTotal_of_endpoint_lt`,
+`midRef_lt_extremaTotal_at_of_endpoint_lt`), obtained by applying the merged global
+constant-regime alternative and `midRef_lt_half`; the exact identity
+`1/2 − midRef t = midRef (−t)` (`half_sub_midRef_eq_midRef_neg`) follows from the merged
+`midRef_add_midRef_neg`.
+
+`StockOwnFoldThresholdUniformBoxThirdOrder.lean` (namespace `…FoldThresholdRates`, with the
+imports and opens for `StockOwnFoldQuadratic` and `FoldNormalForm` added by hand): uniform
+third-order box bounds for the fold-threshold Möbius maps. With the shared numerator bound
+`foldThirdOrderNumeratorBound` and the box constants `foldLowerThirdOrderBoxConst` and
+`foldUpperThirdOrderBoxConst` (depending only on `|L|`, `qmin`, `qmax`), the cubic remainder of the
+lower Möbius map is uniformly bounded on a ratio box with `qmin > 0`, and that of the upper map on
+a box with `qmin > 0` and `qmax < 1`
+(`abs_foldLowerMobius_thirdOrder_remainder_le_uniform_box`,
+`abs_foldUpperMobius_thirdOrder_remainder_le_uniform_box`), with error-form variants replacing
+`|q − q₀|^3` by `E^3` when `|q − q₀| ≤ E` (the `_of_error` lemmas), nonnegativity of the constants
+and transport to the stock fold thresholds at `L = log 2`
+(`abs_stockOwnFoldStrengthThreshold_thirdOrder_remainder_le_uniform_box`,
+`abs_stockOwnFoldLowerStrengthThreshold_thirdOrder_remainder_le_uniform_box`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

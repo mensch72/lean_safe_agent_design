@@ -1495,6 +1495,30 @@ decreasing exactly when the prefix contains an active date of the shorter plan
 (`roundPrefixUseTruncationError_nonneg`, `roundPrefixUseTruncationError_le_of_horizon_lt`,
 `roundPrefixUseTruncationError_lt_of_horizon_lt_iff`).
 
+`PlanCumulativeStockStatics.lean` (namespace `SafeAgents.TwoRates`): stock statics of cumulative
+canonical-plan use. Prefix use and the prefix truncation error scale linearly in the stock bound
+(`roundPrefixUse_roundOptimalPlan_scale`, `roundPrefixUse_roundOptimalPlanInf_scale`,
+`roundPrefixUseTruncationError_scale`); before the canonical ban every prefix use and every
+finite-minus-infinite prefix truncation error vanishes, and after it the prefix use is positive
+(`roundPrefixUse_roundOptimalPlan_eq_zero_of_le_optimalBan`,
+`roundPrefixUse_roundOptimalPlan_pos_of_optimalBan_lt`); increasing the stock strictly increases a
+finite prefix exactly when the prefix contains an active date
+(`roundPrefixUse_lt_of_stock_lt_iff`), and the prefix truncation error is positive and strictly
+increased by a stock increase exactly under the same condition
+(`roundPrefixUseTruncationError_pos_iff`, `roundPrefixUseTruncationError_lt_of_stock_lt_iff`).
+
+`UniformBoxTruncation.lean` (namespace `SafeAgents.TwoRates.UniformBox`): a uniform truncation
+bound on the explicit box `a ∈ [1/2, 3/4]` with `g = 1/16`, `θ = 1`, `R = 1`. On the whole box the
+geometric ratio is `1/4` (`roundK_eq`), the first negative crossing is zero
+(`roundFirstBanCrossing_eq_zero`), the no-ban first ratio is at most `1/2`
+(`roundC0_le_half`), and the infinite and finite optimal losses are the squares of their
+normalisations (`roundOptimalLossInf_eq_sq`, `roundOptimalLoss_eq_sq`) with the explicit
+normalisation gap (`roundDInf_sub_roundD_eq`, `roundDInf_eq`). Hence one bound `(1/4)^N` works for
+every `a` in the box on horizon `N + 1`
+(`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_box`), with the geometric horizon form
+`4 (1/4)^K` (`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_box_geometric`) and the
+absolute-distance form (`dist_roundOptimalLoss_le_uniform_box_geometric`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
