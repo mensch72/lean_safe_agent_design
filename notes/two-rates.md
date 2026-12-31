@@ -2607,6 +2607,20 @@ and composition laws (`pathTransfer_eq_offset_add_prod`, `pathOffset_comp`), tar
 vertex lists (`pathTargets`, `pathInternal`, `PathInternalSubset`) and their composition and
 insertion lemmas (`mem_pathInternal_comp_left`, `pathInternalSubset_insert_of_notMem`).
 
+**The account on finite graphs with cycles: partial critical case** [Lean].
+`TwoRatesCycleAccountCritical.lean` (namespace `SafeAgents.TwoRates.CycleAccountCritical`): a
+reachable-edge Bellman certificate `account_le_of_reachable_potential`,
+`account_bounded_of_reachable_potential`; closed walks `IsClosedWalk`, duplicate splitting
+`duplicate_exists_split`, `isChain_erase_middle`, `edgeProd_erase_middle`, and the factorisation
+of a closed walk into simple cycles (`exists_simpleCycle_factors`).
+`TwoRatesCycleAccountCriticalAux.lean` (same namespace): list-account algebra (`contrib_nonneg`,
+`contrib_eq_zero_of_not_mem`, `contrib_eq_zero_of_increment_eq_zero`, `exists_first_split`,
+`contrib_append_of_not_mem`, `listAccount_eq_sum_contrib`, `listAccount_cons_eq_transfer`,
+`account_eq_listAccount`), duplication splitting `duplicate_split` (its copy of the erase identity
+is `edgeProd_erase_middle'`), the closed-residual
+representation `closed_residual_rep`, and product bounds on closed walks from reachable simple
+cycles (`edgeProd_closed_le_one`, `edgeProd_closed_le_of_lt_one`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

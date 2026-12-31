@@ -137,8 +137,9 @@ reachable cycle of product above one, or product one with positive gain), `TwoRa
 (Bellman potential and finite-horizon values) and `TwoRatesCycleAccountBounded.lean`
 (`account_bounded_of_reachable_simpleCycles_lt_one`: every reachable simple cycle of product below
 one bounds all accounts), with `TwoRatesCycleAccountBoundedAux.lean` and
-`TwoRatesCycleAccountBoundedPaths.lean`; the critical case with product-one cycles is still open.
-Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
+`TwoRatesCycleAccountBoundedPaths.lean`; partial critical-case lemmas are in
+`TwoRatesCycleAccountCritical.lean` and `TwoRatesCycleAccountCriticalAux.lean`, and the critical
+boundedness theorem is still open. Theorem C in rounds is in `Trial/Power/Axioms/TwoRatesRounds.lean`: the
 exchange bracket under shifting use between neighbouring dates (`roundExchange_nonneg`,
 `roundExchange_nonpos`), the ban at the first date (`roundBan_first`:
 `1 ≤ a + g a^(θ+1)`, i.e. `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`), the geometric counts
