@@ -531,8 +531,10 @@ import Trial.Power.Axioms.UniformDiscountStockTruncation
 import Trial.Power.Axioms.UniformNoBanBox
 import Trial.Power.Axioms.WaitWeightCasoratian
 import Trial.Power.Axioms.WaitWeightConvexityAudit
+import Trial.Power.Axioms.WaitWeightCrossConvolution
 import Trial.Power.Axioms.WaitWeightCrossRatio
 import Trial.Power.Axioms.WaitWeightDecomposition
+import Trial.Power.Axioms.WaitWeightFoldBridge
 import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightHorizonMonotonicity
 import Trial.Power.Axioms.WaitWeightMinMax
@@ -635,6 +637,7 @@ import Trial.Power.OwnReference.ParRayQuantitativeRates
 import Trial.Power.OwnReference.ParRaySecondOrderRates
 import Trial.Power.OwnReference.ParRayThirdOrderRates
 import Trial.Power.OwnReference.ParRayTwoActionAllOrderRates
+import Trial.Power.OwnReference.ParRayVariableDirectionBounds
 import Trial.Power.OwnReference.ParReferenceInflection
 import Trial.Power.OwnReference.ParReferenceInflectionMidpoint
 import Trial.Power.OwnReference.ParScaledOwnBranch
@@ -834,6 +837,7 @@ import Trial.Power.OwnReference.SwitchSteerOwn
 import Trial.Power.OwnReference.SwitchSteerOwnLimits
 import Trial.Power.OwnReference.TwoRatesBridge
 import Trial.Power.OwnReference.UniformBoxLogTwoQuarterCertificates
+import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
 import Trial.Power.OwnReference.UniformBoxQuarticThetaNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates

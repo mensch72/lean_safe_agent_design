@@ -1976,6 +1976,34 @@ self-convolution is `waitWeight_convolution_sum`, and for nonnegative rates the 
 two-sided AM-GM bounds, strict at positive distinct rates (`waitWeight_amgm_le`,
 `waitWeight_amgm_lt_of_ne`).
 
+`WaitWeightFoldBridge.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.WaitWeightFoldBridge`):
+the fold thresholds in wait-weight coordinates. Pure-hold and pure-use losses are expressed through
+the unit-rate wait weights `w(1, g; 1)` and `w(1, g; 2)`
+(`waitWeight_unit_left_one`, `waitWeight_unit_left_two`,
+`stockHoldLoss_eq_waitWeight_coordinates`, `stockUseLoss_eq_waitWeight_coordinates`,
+`stockOwnLoss_eq_waitWeight_coordinates`), and the loss ratio driving the fold thresholds is
+expressed entirely through them (`stockOwnLossRatio_eq_waitWeight_coordinates`). At the rational
+wait-weight tuple `(3, 1, 8/23?, 1)` the coordinates are explicit, the pure losses are `(29/46)^2` and
+`(39/46)^2`, the loss ratio is explicit, and the upper and lower fold thresholds and their gap are
+exact (`waitWeight_eight_twentythirds_one`, `waitWeight_eight_twentythirds_two`,
+`stockHoldLoss_three_one_eight_twentythirds_one`,
+`stockUseLoss_three_one_eight_twentythirds_one`,
+`stockOwnLossRatio_three_one_eight_twentythirds_one`,
+`sqrt_stockHoldLoss_three_one_eight_twentythirds_one`,
+`sqrt_stockUseLoss_three_one_eight_twentythirds_one`,
+`stockOwnFoldStrengthThreshold_three_one_eight_twentythirds_one`,
+`stockOwnFoldLowerStrengthThreshold_three_one_eight_twentythirds_one`,
+`stockOwnFoldThresholdGap_three_one_eight_twentythirds_one`).
+
+`WaitWeightCrossConvolution.lean` (namespace `SafeAgents.TwoRates.WaitWeightCrossConvolution`):
+cross and alternating convolutions of wait weights. For two independent rate pairs the convolution
+expands exactly (`waitWeight_cross_convolution`); negating one rate pair turns it into the
+alternating convolution (`waitWeight_alternating_convolution`), on the signed diagonal even-indexed
+wait weights are pure powers (`waitWeight_neg_self_even`), swapping and negating rates gives the sign
+parity law (`waitWeight_swap_neg`), the even-order alternating self-convolution has a one-signed
+closed form (`waitWeight_alternating_convolution_even`) and every odd-order alternating
+self-convolution vanishes, including on the diagonal (`waitWeight_alternating_convolution_odd`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

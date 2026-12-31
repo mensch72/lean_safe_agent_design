@@ -3530,6 +3530,38 @@ gap and its second-order normalized refinement
 (`tendsto_one_sub_law_withStrengths_ray_two_alt_remainder_div_exp`,
 `tendsto_one_sub_law_withStrengths_ray_two_alt_remainder_second_order`).
 
+`ParRayVariableDirectionBounds.lean` (namespace `SafeAgents.Constrained.ParRayVariableDirectionBounds`):
+variable-direction bounds for two-action `Par` rays. The difference of two affine ray gaps with
+different directions is independent of the residual score (`parRayAffineGap_sub_direction`), and
+two-action laws on rays with different directions satisfy the global quarter-Lipschitz bound in the
+affine-gap difference (`abs_law_withStrengths_ray_two_sub_le_quarter_affineGap`) and an explicit
+variable-direction quarter-Lipschitz bound in the direction coordinates
+(`abs_law_withStrengths_ray_two_sub_le_quarter_direction`).
+
+`UniformBoxLogTwoStrengthFamily.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxLogTwoStrengthFamily`): a symbolic strength family for
+the log-2 quarter box. At the log-two quarter tuple the pointwise contraction constant is linear in
+strength (`stockOwnContractionConstant_logTwoQuarterTuple_of_strength`) and the uniform factor of the
+box `B`, `ρ = 1/4`? — precisely the box with variable strength `B` and the quarter stock and unit
+discount is explicit (`uniformBoxContractionFactor_logTwoQuarterStrengthBox`). At the simultaneous
+strength endpoint `β = B` the tuple lies in the box (`logTwoQuarterStrengthTuple_mem_uniformBox`),
+the pointwise constant has an exact ratio and exact gap to the uniform factor and stays strictly
+below it (`stockOwnContractionConstant_logTwoQuarterStrengthTuple_ratio`,
+`uniformBoxContractionFactor_sub_logTwoQuarterStrengthTuple`,
+`stockOwnContractionConstant_logTwoQuarterStrengthTuple_lt_uniformBox`). Strict contraction at the
+tuple and the uniform factor below one are equivalent to explicit linear strength thresholds
+(`stockOwnContractionConstant_logTwoQuarterStrengthTuple_lt_one_iff`,
+`uniformBoxContractionFactor_logTwoQuarterStrengthBox_lt_one_iff`), below which every member of the
+box has a unique fixed point (`existsUnique_stockOwnFixedPoint_logTwoQuarterStrengthBox`); at the
+critical strength the uniform factor equals one while the simultaneous endpoint is still a strict
+pointwise contraction with a unique fixed point, explicit geometric majorant and a five-step
+millionth certificate (`uniformBoxContractionFactor_logTwoQuarterStrengthBox_critical`,
+`stockOwnContractionConstant_logTwoQuarterStrengthTuple_critical`,
+`stockOwnContractionConstant_logTwoQuarterStrengthTuple_critical_lt_one`,
+`logTwoQuarterStrengthTuple_critical_existsUnique_fixedPoint`,
+`dist_stockOwnIterFrom_logTwoQuarterStrengthTuple_critical_le_pow`,
+`dist_stockOwnIterFrom_logTwoQuarterStrengthTuple_critical_lt_millionth_of_five_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
