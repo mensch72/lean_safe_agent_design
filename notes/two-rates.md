@@ -833,6 +833,23 @@ date 0 and at a residual date (`roundOptimalPlan_choice_law_true_eq_sigmoid`,
 `roundOptimalPlan_choice_eq_half_iff`, `roundOptimalPlan_choiceAt_law_true_eq_sigmoid`,
 `roundOptimalPlan_softPolicyAt_eq_half_iff`), giving the general-`K` policy characterisation.
 
+State-based Bellman recursion (`TwoRatesGeneralHorizonBellman.lean`): prepending an arbitrary
+initial count `roundCons` splits loss and total use (`roundLoss_roundCons`,
+`roundTotalUse_roundCons`, `roundCons_plan_iff`), `RoundPlanFrom`, `RoundContinuation` and
+`RoundLeastLossFrom` record the state and the residual stock budget, and a least-loss plan from a
+fixed state is characterised by optimality of its date-one tail over all admissible
+continuations (`roundPlanFrom_succ_iff`, `roundLeastLossFrom_succ_iff`,
+`roundLoss_continuation_le_of_leastLossFrom`, `roundLeastLossFrom_of_continuation_le`,
+`roundPlanChoice_continuation_le_of_leastLossFrom`). Terminal-inclusive losses
+(`StockChainTerminalLoss.lean`): `roundLossThrough` adds the terminal term
+(`roundLossThrough_eq_roundLoss_succ`, `roundLossThrough_eq_roundLoss_add_terminal`), the two
+pure stock-chain profiles `stockChainHoldProfile` and `stockChainUseProfile` have
+terminal-inclusive losses equal to the discounted sums of the chain
+(`roundLossThrough_stockChainHoldProfile`, `roundLossThrough_stockChainUseProfile`,
+`stockOwn_discSum_s0_hold_eq_roundLossThrough`, `stockOwn_discSum_s0_use_eq_roundLossThrough`),
+and with terminal counts `2` and `1` they are not `RoundPlan 2` profiles
+(`not_roundPlan_stockChainHoldProfile`, `not_roundPlan_stockChainUseProfile`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

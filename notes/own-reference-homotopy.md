@@ -1795,6 +1795,27 @@ collapse (`anyCapability_eq_parMidPowerOnly_of_endpoint_le`,
 `dualCapability_eq_parMidPowerOnly_of_endpoint_le`,
 `parMidPowerOnly_aggregation_fixedPoint_collapse`).
 
+`StockOwnFoldThresholdGammahInfinityRates.lean` (namespace
+`…OwnFixedPoint.FoldThresholdRates`): explicit large-γh convergence rates for both fold
+thresholds. For `γh ≥ 1` one has `S ≤ γh^(−η)` (`stockLossS_le_gammah_rpow_neg_eta_of_one_le`),
+the loss-ratio error is at most `γh^(−η)/γr` (`abs_foldLossRatio_stock_gammah_atTop_le`), the
+Möbius–radical identities hold at the large-γh limit (`foldLowerMobius_gammah_atTop_eq_radical`,
+`foldUpperMobius_gammah_atTop_eq_radical`), and the two rate theorems are
+`abs_stockOwnFoldLowerStrengthThreshold_gammah_atTop_sub_limit_le` and
+`abs_stockOwnFoldStrengthThreshold_gammah_atTop_sub_limit_le`.
+
+`ParCrossLawPositiveStrength.lean` (namespaces `SafeAgents.SwitchOwnTopological` and
+`…Constrained.SwitchOwn.Aggregations`): positive-strength cross-law consequences at the middle
+`Par` pure-power branch. At a fixed point strictly below `1/2` the exponent gap is positive
+(`delta_pos_of_fixedPoint_of_lt_half`), hence it is positive for the general, second-overseer,
+maximum and dual equations at `midRef t` (`general_delta_pos_at_parMidPowerOnly`,
+`second_delta_pos_at_parMidPowerOnly`, `any_delta_pos_at_parMidPowerOnly`,
+`dual_delta_pos_at_parMidPowerOnly`), with the resulting brackets and the obstruction to
+increasing-orientation or `false_true` fixed points at the middle reference
+(`parMidPowerOnly_dual_bracket_of_generalFixedPoint`,
+`not_generalFixedPoint_at_parMidPowerOnly_of_increasing`,
+`not_anyFixedPoint_at_parMidPowerOnly_of_false_true`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
