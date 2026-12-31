@@ -529,6 +529,7 @@ import Trial.Power.OwnReference.AnyAggregationFibres
 import Trial.Power.OwnReference.AnyAggregationExtrema
 import Trial.Power.OwnReference.CandidatePolicyHomotopy
 import Trial.Power.OwnReference.CompactExhaustion
+import Trial.Power.OwnReference.CrossTupleFixedPointEnvelopeInter
 import Trial.Power.OwnReference.DualAggregation
 import Trial.Power.OwnReference.DualAggregationBranches
 import Trial.Power.OwnReference.DualAggregationContinuity

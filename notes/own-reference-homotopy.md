@@ -2819,6 +2819,15 @@ is no middle fold and exactly one own-reference fixed point for every nonnegativ
 (`not_exists_stockOwnMiddleFold_quarter_one_seven_twentyfourths_two_of_lt`,
 `existsUnique_stockOwnFixedPoint_quarter_one_seven_twentyfourths_two_of_lt`).
 
+`CrossTupleFixedPointEnvelopeInter.lean` (namespace `…CrossTupleTrappingRefinements`): refined
+cross-tuple trapping intervals. For two pointwise ordered stock own-reference maps with a fixed
+point `a` of the lower map and a fixed point `b ≥ a` of the upper map, the intersection
+`[max a (lower endpoint orbit), min b (upper endpoint orbit)]` of the common fixed-point box with
+the `n`th finite-time cross-tuple endpoint envelope is positively invariant under both maps
+(`stockOwnNext_mapsTo_crossFixedPoint_endpointEnvelope_inter`), so two orbits started in it stay
+there forever (`stockOwnIterFrom_mem_crossFixedPoint_endpointEnvelope_inter`,
+`stockOwnIterFrom_mem_crossFixedPoint_endpointEnvelope_inter_of_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
