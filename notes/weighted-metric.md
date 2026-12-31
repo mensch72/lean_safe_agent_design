@@ -898,7 +898,18 @@ showing that `d true ≠ d false` is incompatible with `SameTime`; in its one-ro
 fixed-point equation `u^(b+1) + A u − D u^b − C = 0` has at most one positive root for `0 ≤ b ≤ 1`
 (`normalizedRoomEquation_root_unique`). `Trial/Rules/EndlessRuleContinuation.lean` proves the base
 case `β = 0` under `TimeRuns` alone: exactly one consistent policy (`steady_exactly_one_of_beta_eq_zero`).
-The case `0 < β ≤ η` with moves of different times remains open.
+The case `0 < β ≤ η` with moves of different times remains open. Further: `EndlessRuleZeroBeta.lean`
+writes the rule at `β = 0` as the uniform law on the menu (`ruleOf_eq_uniform_of_beta_eq_zero`);
+`EndlessRoomRoots.lean` ties steady policies of the action-dependent-duration room to the one-room
+equation (a steady policy gives a positive root, `roomEquation_of_steady`, and a positive root
+gives a steady policy, `steady_of_roomEquation`; a root exists for `0 < β/η ≤ 1`,
+`normalizedRoomEquation_exists_root`); `EndlessRoomReduction.lean` shows that no zero-exponent
+model reproduces the room's rule for all values by transforming only the value argument
+(`no_zero_beta_value_only_reduction`); and `EndlessRuleObstruction.lean` shows that the helper
+`rule_step_lt` of the equal-time proof fails under `TimeRuns`: at `β = η` with discounts `1/10`
+and `9/10`, two value functions with `W' ≤ 2 W` give a move step that is not at most twice the
+other (`moveStep_ratio_counterexample`, `rule_step_lt_timeRuns_counterexample`). That refutes the
+proof step, not uniqueness.
 
 ### 7.2 When it is uncertain which of several models holds
 

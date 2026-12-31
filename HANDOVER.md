@@ -143,7 +143,10 @@ relationship between the two gammas narrowly?"
   fails for it (`not_trioRobot_cautiousBlind_uniform`).
   `Trial/Rules/EndlessRoomDifferent.lean` and `EndlessRuleContinuation.lean`: an
   action-dependent-duration room (`normalizedRoomEquation_root_unique` for `0 ≤ β/η ≤ 1`) and the
-  zero-exponent base case `steady_exactly_one_of_beta_eq_zero` under `TimeRuns`.
+  zero-exponent base case `steady_exactly_one_of_beta_eq_zero` under `TimeRuns`, with
+  `EndlessRoomRoots.lean` (steady policies ↔ positive roots of the one-room equation),
+  `EndlessRoomReduction.lean` and `EndlessRuleObstruction.lean` (the equal-time helper lemma fails
+  under `TimeRuns` at `β = η`, but uniqueness stays open).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
