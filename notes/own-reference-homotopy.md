@@ -2201,6 +2201,28 @@ upper fold thresholds as `γh → ∞`
 `abs_stockOwnFoldStrengthThreshold_gammah_atTop_secondOrder_le`), subtracting the `S = 0` limit and
 the exact first-order term in `stockLossS`, with remainder at most a constant times `γh^(−2η)`.
 
+`StockOwnFoldThresholdZetaInfinitySecondOrder.lean` (namespace
+`…OwnFixedPoint.FoldThresholdRates`): threshold-level second-order expansions at large `ζ`. After
+subtracting the linear term in the exact pure-loss-ratio defect, the remaining error of both fold
+thresholds is bounded by an explicit constant times
+`((1/γr + γr/(1 + γr)) · (η/ζ))²`: for the lower threshold in all positive parameters
+(`abs_stockOwnFoldLowerStrengthThreshold_zeta_atTop_secondOrder_le`) and for the upper threshold in
+the nondegenerate regime `1 < γh` (`abs_stockOwnFoldStrengthThreshold_zeta_atTop_secondOrder_le_of_one_lt`).
+
+`StockOwnFoldThresholdExplicitNineFourteenths.lean` (namespace `…FoldExplicitInstances`): an
+explicit rational fold-threshold instance. In the slice `γh = 3`, `ζ = η = 1`, `γr = 9/14` both
+pure losses are rational squares (`stockHoldLoss_three_one_nine_fourteenths_one`,
+`stockUseLoss_three_one_nine_fourteenths_one` and their square roots), the upper and lower
+zero-discriminant strengths have exact closed forms
+(`stockOwnFoldStrengthThreshold_three_one_nine_fourteenths_one`,
+`stockOwnFoldLowerStrengthThreshold_three_one_nine_fourteenths_one`), the fold quadratic factors as
+explicit double-root quadratics (`stockOwnFoldQuad_three_one_nine_fourteenths_one_upper`,
+`stockOwnFoldQuad_three_one_nine_fourteenths_one_lower`), the discriminants and roots are
+computed (`stockOwnFoldDiscriminant_three_one_nine_fourteenths_one_upper`,
+`stockOwnFoldDiscriminant_three_one_nine_fourteenths_one_lower`,
+`stockOwnFold_roots_three_one_nine_fourteenths_one_upper`), and no middle fold exists below the
+threshold (`not_exists_stockOwnMiddleFold_three_one_nine_fourteenths_one_of_lt`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

@@ -1141,6 +1141,17 @@ local Lipschitzness and continuity on open convex feasible domains
 and continuity on `Ioo 0 R` for `a < 1` and `K ≥ 2`
 (`continuousOn_roundFixedStateValue_Ioo_of_lt_one`).
 
+`TwoRatesWorkedProbabilities.lean` (namespace `SafeAgents.TwoRates`): exact probabilities for the
+two worked two-rates choices. A loss above two gives long-term power below `−1`
+(`roundL_lt_neg_one_of_two_lt_loss`), a soft maximum below `−1` is negative
+(`softMax_two_neg_of_lt_neg_one`), the worked Par weight vanishes for nonpositive parameter
+(`workedPar_weight_eq_zero_of_nonpos`) and its penalty is one there
+(`workedPar_penalty_eq_one_of_nonpos`), giving that the soft policy picks use
+(`roundSoftPolicy_workedPar_use_of_softMax_nonpos`) and the worked Par, worked ban and worked
+no-ban soft maxima are negative (`workedPar_softMax_roundChoice_neg_of_two_lt_loss`,
+`workedBan_softMax_neg`, `workedNoBan_softMax_neg`), with exact closed forms for the use
+probabilities (`worked_ban_use_probability`, `worked_noBan_use_probability`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
