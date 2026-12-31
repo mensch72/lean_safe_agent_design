@@ -434,6 +434,7 @@ import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
 import Trial.Power.Axioms.TwoRatesFixedStateExistence
 import Trial.Power.Axioms.TwoRatesFixedStateFeasibility
+import Trial.Power.Axioms.TwoRatesFixedStateStructure
 import Trial.Power.Axioms.TwoRatesGammaRange
 import Trial.Power.Axioms.TwoRatesGeneralAccount
 import Trial.Power.Axioms.TwoRatesGeneralHorizonBellman
@@ -473,6 +474,7 @@ import Trial.Power.Axioms.TwoRatesScaleInvariance
 import Trial.Power.Axioms.TwoRatesSharpTruncation
 import Trial.Power.Axioms.TwoRatesSuffixDP
 import Trial.Power.Axioms.TwoRatesSuffixDPConverse
+import Trial.Power.Axioms.TwoRatesUniformStockTruncation
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
@@ -492,6 +494,7 @@ import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParBranchCollapseRefinements
+import Trial.Power.OwnReference.ParBranchDifferenceRefinements
 import Trial.Power.OwnReference.ParBranchOrder
 import Trial.Power.OwnReference.ParBranchOrderRefinements
 import Trial.Power.OwnReference.ParContinuity
@@ -619,6 +622,7 @@ import Trial.Power.OwnReference.StockOwnLocalFoldCalculus
 import Trial.Power.OwnReference.StockOwnMiddleCubicComparativeStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicDiscriminant
 import Trial.Power.OwnReference.StockOwnMiddleCubicLocalisation
+import Trial.Power.OwnReference.StockOwnMiddleCubicRootComparativeStatics
 import Trial.Power.OwnReference.StockOwnMiddleCubicRootRegimes
 import Trial.Power.OwnReference.StockOwnMiddleCubicSeparation
 import Trial.Power.OwnReference.StockOwnMiddleCubicVieta
