@@ -1,4 +1,5 @@
 import Trial.Power.WideMoveStruct
+import Trial.Power.WideMoveAlgebra
 
 /-!
 # A fully explicit positive-duration Move example
@@ -96,5 +97,61 @@ theorem movePower_eq_zero (φ : Bool → Bool → ℝ) (x : Bool) :
 theorem wideLow_eq_one (φ : Bool → Bool → ℝ) (x : Bool) :
     (model.under φ).wideLow params Vbar x = 1 := by
   simp [WideModel.wideLow, WideModel.wideP, WideModel.wideI, levelP, Real.logb]
+
+/-- At the terminal state the long-term count is the prescribed terminal value. -/
+theorem wideVL_terminal (φ : Bool → Bool → ℝ) (hφ : IsBehaviour φ) :
+    (model.under φ).wideVL params Vbar VLbar true = VLbar true := by
+  apply WideModel.wideVL_end (model_fits φ hφ) Vbar VLbar
+  simp [model, WideOpen.under]
+
+/-- The explicit action value is the actual stay-inclusive Move value at the unique
+nonterminal state. -/
+theorem actionValue_eq_wideQMove (φ : Bool → Bool → ℝ) (hφ : IsBehaviour φ) (b : Bool) :
+    actionValue b = (model.under φ).wideQMove params Vbar VLbar false b := by
+  rw [WideModel.wideQMove, wideLow_eq_one]
+  unfold actionValue WideModel.withStay
+  have hnext (y : Unit) : (model.under φ).next false y = true := rfl
+  have hdur (y : Unit) : (model.under φ).dur b false y = model.dur b false () := by
+    cases y
+    rfl
+  have hmove (y : Unit) : (model.under φ).move b false y = 1 := rfl
+  rw [show (model.under φ).vol false = Measure.dirac () from rfl]
+  simp only [hnext, hdur, hmove]
+  rw [wideVL_terminal φ hφ]
+  simp [model, VLbar]
+
+/-- The explicit behaviour is a behaviour of the robot. -/
+theorem behaviour_isBehaviour : IsBehaviour behaviour :=
+  ⟨fun _ b => softRule_nonneg _ _ _ b, fun _ => softRule_sum Finset.univ_nonempty _ _⟩
+
+/-- **The explicit positive-duration example has a following behaviour** for the stay-inclusive
+rule. -/
+theorem followsMove_behaviour : model.FollowsMove params Vbar VLbar behaviour := by
+  refine ⟨behaviour_isBehaviour, fun x hx b => ?_⟩
+  have hx' : x = false := by
+    cases x
+    · rfl
+    · exact absurd (by simp [model]) hx
+  subst hx'
+  have hfun : actionValue = (model.under behaviour).wideQMove params Vbar VLbar false :=
+    funext fun c => actionValue_eq_wideQMove behaviour behaviour_isBehaviour c
+  show softRule Finset.univ params.β actionValue b =
+    (model.under behaviour).widePiMove params Vbar VLbar false b
+  rw [WideModel.widePiMove, hfun]
+
+/-- The explicit behaviour is the picked one (all present powers are equal, all zero). -/
+theorem pickedMove_behaviour : model.PickedMove params Vbar VLbar behaviour := by
+  classical
+  rw [model.pickedMove_iff_max_movePower params Vbar VLbar]
+  exact ⟨followsMove_behaviour, fun x _ q _ => by
+    rw [movePower_eq_zero, movePower_eq_zero]⟩
+
+/-- Some behaviour follows the stay-inclusive rule in the positive-duration example. -/
+theorem exists_followsMove_example : ∃ φ, model.FollowsMove params Vbar VLbar φ :=
+  ⟨behaviour, followsMove_behaviour⟩
+
+/-- Some picked behaviour exists in the positive-duration example. -/
+theorem exists_pickedMove_example : ∃ φ, model.PickedMove params Vbar VLbar φ :=
+  ⟨behaviour, pickedMove_behaviour⟩
 
 end SafeAgents.WideOpen.MoveExample

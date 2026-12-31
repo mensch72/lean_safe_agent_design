@@ -94,8 +94,10 @@ relationship between the two gammas narrowly?"
   reduction to `Follows`/`FollowsOn`; `Trial/Power/WideMoveCongr.lean` proves the lower-rank
   congruence (`wideV_congr_now`, `wideVL_congr_now`, `wideQMove_congr_now`, and `_later` versions);
   `Trial/Power/WideMoveAlgebra.lean` writes the rule as `moveRuleFor` and unpacks `PickedMove`
-  (`pickedMove_iff_max_movePower`); `Trial/Power/WideMoveExample.lean` is a checked example.
-  Existence for general durations is open (`notes/weighted-metric.md`, Section 7.5).
+  (`pickedMove_iff_max_movePower`); `Trial/Power/WideMoveExample.lean` is a checked example with a
+  following and a picked behaviour (`exists_followsMove_example`); `Trial/Power/WideMoveBridge.lean`
+  gives the `WideRule`/`WideOwn` instance for `exists_picksOwn`. Existence for general durations is
+  open (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

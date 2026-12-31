@@ -1430,7 +1430,13 @@ greatest present power among the one-state changes that solve the rule
 (`pickedMove_iff_max_movePower`), with the grid versions (`followsOnMove_iff_moveRuleFor`,
 `pickedOnMove_iff_max_gridMovePower`). `Trial/Power/WideMoveExample.lean` is a checked
 positive-duration model with no humans (`MoveExample.model_fits`, `movePower_eq_zero`,
-`wideLow_eq_one`). The rule that
+`wideLow_eq_one`) in which the explicit behaviour follows the Move rule
+(`followsMove_behaviour`, `exists_followsMove_example`, `exists_pickedMove_example`).
+`Trial/Power/WideMoveBridge.lean` writes the Move rule in the notation of the general
+own-reference rules: the `WideRule` `rule` (`D = Unit`, `E = Empty`, `I = Bool × Ar` for the stay
+and its continuation) and the `WideOwn` `own` (present lack from the levels, criterion the power
+of all), with `widePiMove_eq_expLaw`, `mean_false_eq_stayPart`, `own_eq_lowFor`, `numbers_inl`.
+The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 
