@@ -321,6 +321,10 @@ relationship between the two gammas narrowly?"
   `rare_accumulated`). `RoughLatentApart.lean`: finite mixture of independent conditional models
   (`LatentApart.square_drawn`, `rare_drawn`). `RoughCommonShock.lean`: `n`-step common shock with
   mean square `n²/4` and exceedance chance `1/2` (`mean_square`, `rare_beats_independent`).
+  `RoughRangeVariance.lean`: dependence-robust range bound `(∑ c_j)²/4`
+  (`drawMean_variance_le_sum_coordinateInfluence`, `apart_square_drawn_range`).
+  `RoughSharpVariance.lean`: sharp `1/4` on independent fair coordinates
+  (`fairSignedSum_variance`, `oneBernoulli_variance`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

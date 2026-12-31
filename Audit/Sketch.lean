@@ -1766,8 +1766,10 @@ import Trial.Rules.RoughOverseerSteering
 import Trial.Rules.RoughOverseerTables
 import Trial.Rules.RoughOwnTablesLinear
 import Trial.Rules.RoughPowerTables
+import Trial.Rules.RoughRangeVariance
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughSharp
+import Trial.Rules.RoughSharpVariance
 import Trial.Rules.RoughSteps
 import Trial.Rules.RoughTables
 import Trial.Rules.RoughTeam

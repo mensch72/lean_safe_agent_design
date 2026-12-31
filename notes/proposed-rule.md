@@ -1858,8 +1858,20 @@ of `Apart` models conditioned on a latent value (`LatentApart`) has `LatentApart
 the `n`-step common shock (`world`, `model`) is right on average at every step with per-step
 discrepancy `1/2`, yet `mean_square` is `n²/4` and at excess `n/2` the chance is `1/2`
 (`rare_at_half`), while the independent bound is `1/n` (`rare_beats_independent`,
-`independent_square_too_small`). Still open: blocks of size `B` and the Efron–Stein
-bounded-difference bound.
+`independent_square_too_small`). Still open: blocks of size `B` and the Efron–Stein bound
+`(1/4) ∑ c_j²` for independent draws; a dependence-robust range bound and sharpness of the constant
+`1/4` are on main.
+
+**New on main (range bound).** `Trial/Rules/RoughRangeVariance.lean`: Popoviciu's range bound for
+a finite law (`expect_variance_le_range`), the product law `drawLaw` and
+`drawMean_variance_le_range`; with the coordinate influence `CoordinateInfluence f c`, telescoping
+gives the dependence-robust bound `drawMean_variance_le_sum_coordinateInfluence`
+(`Var ≤ (∑ c_j)² / 4`), applied to a single world (`apart_square_drawn_range`,
+`apart_rare_drawn_range`) under the explicit terminal-influence hypothesis.
+`Trial/Rules/RoughSharpVariance.lean`: for independent fair coordinates the fair signed sum has
+variance exactly `(1/4) ∑ c_j²` (`fairSignedSum_variance`, `fairSignedSum_secondMoment`), with
+influences `|c j|` (`fairSignedSum_influence`), so the constant `1/4` is sharp
+(`oneBernoulli_variance`, `oneBernoulli_influence`).
 
 ### 9.9 Promises for any number of choices
 
