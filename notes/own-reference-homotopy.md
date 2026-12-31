@@ -2297,6 +2297,26 @@ upper one strictly concave in the linear coefficient
 midpoint second-order inequalities (`monicCubicLowerCriticalPoint_midpoint_second_order_lt`,
 `monicCubicUpperCriticalPoint_midpoint_second_order_lt`).
 
+`ParTotalAggregationCollapse.lean` (namespace `…SwitchOwn.Aggregations`): endpoint-dominance collapse
+of the totalised aggregation extrema for every real strength. Under endpoint dominance the totalised
+least and greatest maximum-aggregation fixed points equal those of the second overseer
+(`anyLeastTotal_eq_generalLeastTotal_secondStop_of_endpoint_le`,
+`anyGreatestTotal_eq_generalGreatestTotal_secondStop_of_endpoint_le`) and the totalised dual extrema
+equal the general ones (`dualLeastTotal_eq_generalLeastTotal_of_endpoint_le`,
+`dualGreatestTotal_eq_generalGreatestTotal_of_endpoint_le`); below zero both sides reduce to `1/2`.
+
+`ExplicitBoundaryLossRatioSharpness.lean` (namespace `…ExplicitBoundaryLossRatioSharpness`): an
+explicit asymptotic sharpness witness on the loss-ratio boundary. At `S = c = 1/2` the limit and
+uniform loss ratios are both `1` (`limitLossRatio_one_half`, `uniformLossRatio_half_half`), the
+quadratic loss ratio is strictly below `1` at every finite nonnegative `γ` and comes arbitrarily
+close (`quadraticLossRatio_half_half`, `one_sub_quadraticLossRatio_half_half`,
+`quadraticLossRatio_half_half_lt_one`, `exists_quadraticLossRatio_half_half_gt`), so `1` is the
+least constant valid for all `γ` (`loss_gap_lt_one_half_half`,
+`one_le_of_forall_loss_gap_bound_half_half`); the same calculation applies to the stock losses in
+the slice `γh = ζ = η = 1` (`stockLossS_one_one_one`, `stockLossC_one_one_boundary`,
+`stockOwnLossRatio_one_one_one`, `stockOwnLossRatio_one_one_one_lt_one`,
+`exists_stockOwnLossRatio_one_one_one_gt`, `one_le_of_forall_stockLoss_bound_one_one_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

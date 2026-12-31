@@ -1202,6 +1202,15 @@ locally Lipschitz and continuous (`locallyLipschitzOn_roundFixedStateValue_stock
 `antitoneOn_roundFixedStateValue_stock_Ioi_of_lt_one`,
 `continuousOn_roundFixedStateValue_stock_Ioi_of_lt_one`).
 
+`TwoRatesPlanScaleTruncation.lean` (namespace `SafeAgents.TwoRates`): stock-scale invariance of
+optimal-plan truncation. The finite and infinite canonical optimal plan coordinates are linear in the
+stock (`roundOptimalPlan_sub_roundOptimalPlanInf_scale`, `dist_roundOptimalPlan_scale`,
+`dist_roundOptimalPlan_div_inf_scale`), the plan truncation constants and asymptotic constant scale
+accordingly (`roundBanPlanTruncationConst_scale`,
+`roundBanPlanTruncationAsymptoticConst_scale`), and the relative coordinate error is scale invariant
+(`dist_roundOptimalPlan_div_inf_eq_of_pos`) and obeys a bound uniform over all positive stock levels
+(`dist_roundOptimalPlan_div_inf_le_uniform_geometric_of_pos`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
