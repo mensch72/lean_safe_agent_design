@@ -1237,6 +1237,37 @@ monotone in the entries and lies in `[0, 1]` on tables of chances, with one robo
 `believed` (`cautiousBlind_no_robot`), with no other people it is `sureShown`
 (`cautiousBlind_no_people`).
 
+**Several sides, infinitely many options, plays that need not end.**
+`Trial/AxiomPool/OthersTrioPlay.lean` adds a third side to a finite play (`TrioContest`): the
+backward value `sureIn`, which treats the other two sides as one, is still guaranteed by one plan
+of the first side against all independent plans of the two others (`sureIn_guaranteed`), and in an
+explicit one-move example the greatest independent guarantee is `1/2` (`gap_greatest`), while
+every independent pair of opponent plans permits a response worth at least `3/4` (`gap_response`),
+so no saddle value exists with independent opponents (`gap_no_value`, `gap_main`).
+`OthersThreeSides.lean` treats one simultaneous move with three independent sides on the table
+that is `1` unless all three agree: the independent minimax value is `3/4`, different from the
+two-sided value with a joint opponent (`no_three_sided_value`,
+`independent_minimax_eq_three_quarters`). `OthersVoteWholePlay.lean` lifts the three-person vote
+of this section to whole plays of any finite number of rounds (`tallyTree`, `votePlay`).
+
+With infinitely many options, the finite attainment of the least chance can fail:
+`OthersInfiniteOptions.lean` gives the table `1 − 1/(n+1)` whose guaranteed values have least
+upper bound `1` but no greatest element (`infinite_shown_counterexample`). With compact option
+spaces and joint continuity the extrema are attained, agree with the finite values on finite
+discrete spaces and are stable under small changes of the table
+(`OthersInfiniteOptionsCompact.lean`: `sureShownInf_spec`, `sureSeeingInf_spec`,
+`sureShownInf_eq_finite`, `abs_sureShownInf_sub_le`).
+
+For plays that need not end, `OthersDiscountedContest.lean` defines a finite-state stochastic game
+with a discount `δ`; its one-step Shapley operator is a `δ`-contraction for `0 ≤ δ < 1`
+(`bellman_contracting`), so there is exactly one value (`exists_unique_value`), the finite-horizon
+values converge to it (`tendsto_iterate_bellman`), and at `δ = 1` the zero-reward self-loop has
+every constant as a fixed point (`constantLoop_one_zero_not_unique`). `OthersInfiniteReach.lean`
+treats an undiscounted reachability arena: the attractor with its rank is exactly the set of
+states from which a memoryless plan forces the target against all independent responses
+(`winning_iff_forcing_strategy`), and the two-state self-loop has a play that never ends and never
+reaches its target (`loopArena.false_never_target`).
+
 ### 7.4 A model that is only roughly right
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
@@ -1912,8 +1943,11 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   divisor on every reachable situation suffices (`dummyInvariance_of_divisor_eq_on_reach`). The
   general over-time list with a varying divisor remains open beyond these cases (the other axioms
   and a classification of all divisors).
-* What a person can reach while others act (Section 7.3): whole plays of three sides or more;
-  infinitely many options; plays that need not end.
+* What a person can reach while others act (Section 7.3): whole plays of more than three sides
+  (three are settled: a greatest independent guarantee exists, no saddle value holds in general,
+  and the vote example lifts to whole plays); infinitely many options beyond finite or compact
+  option spaces; plays that need not end beyond the discounted finite-state game and the attractor
+  of a reachability arena.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot

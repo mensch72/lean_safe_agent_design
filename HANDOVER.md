@@ -236,6 +236,15 @@ relationship between the two gammas narrowly?"
   references reading the present choice (`once_unique_of_presentRefs`,
   `TeamRule.exactly_one_of_presentRefs`). `TeamTieBreak.lean`: least-total-payment tie-break for
   the complete team rule (`PlansLeast`, `exists_plansAheadLeast`).
+  `Trial/AxiomPool/OthersTrioPlay.lean`: three-sided whole plays (`sureIn_guaranteed`, `gap_main`:
+  greatest independent guarantee 1/2, no saddle value). `OthersThreeSides.lean`: one move with
+  three independent sides (`independent_minimax_eq_three_quarters`, `no_three_sided_value`).
+  `OthersVoteWholePlay.lean`: the vote example over whole plays (`tallyTree`, `votePlay`).
+  `OthersInfiniteOptions.lean`: infinite table with unattained supremum
+  (`infinite_shown_counterexample`); `OthersInfiniteOptionsCompact.lean`: compact option spaces
+  (`sureShownInf_spec`, `sureSeeingInf_spec`). `OthersDiscountedContest.lean`: discounted infinite
+  contest (`exists_unique_value`, `bellman_contracting`, `constantLoop_one_zero_not_unique`).
+  `OthersInfiniteReach.lean`: reachability arena attractor (`winning_iff_forcing_strategy`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
