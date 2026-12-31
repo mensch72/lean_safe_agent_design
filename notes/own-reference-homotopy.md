@@ -4099,6 +4099,87 @@ at rate `1/128`
 `twoTwoFiftySixthQuinticBox_subset_rateDoubledBox`,
 `uniformBoxContractionFactor_twoTwoFiftySixthQuinticBox_rateDoubled` and the remaining theorems).
 
+
+`MiddleCubicGapRatioSixthDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioSixthDerivatives`): the explicit sixth
+derivative `middleCubicNormalizedGapSixthDeriv` of the normalized middle-cubic critical gap and its
+chain of derivatives (`hasDerivAt_middleCubicNormalizedGapFifthDeriv`,
+`deriv_middleCubicNormalizedGapFifthDeriv`,
+`hasDerivAt_deriv_deriv_deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`,
+`deriv_deriv_deriv_deriv_deriv_deriv_middleCubicNormalizedGapOfRatio`); sign certificates of the
+degree-eleven numerator (`middleCubicNormalizedGapSixthDeriv_pos_of_le_23_4`,
+`middleCubicNormalizedGapSixthDeriv_neg_of_ge_29_5`); the resulting shape laws
+(`middleCubicNormalizedGapFifthDeriv_strictMonoOn_Icc_zero_23_4`,
+`middleCubicNormalizedGapFifthDeriv_strictAntiOn_Ici_29_5`,
+`middleCubicNormalizedGapFourthDeriv_convexOn_Icc_zero_23_4`,
+`middleCubicNormalizedGapFourthDeriv_concaveOn_Ici_29_5`); the unique zero bracket
+`existsUnique_middleCubicNormalizedGapFifthDeriv_eq_zero` for the fifth derivative in
+`(24/5, 29/6)`; and exact sixth-derivative values at `0`, `1`, `3/5`, `5/3`, `7/8`, `8/7`, `7/33`
+and `33/7` (`middleCubicNormalizedGapSixthDeriv_zero`, `middleCubicNormalizedGapSixthDeriv_one`,
+`middleCubicNormalizedGapSixthDeriv_three_fifths`,
+`middleCubicNormalizedGapSixthDeriv_five_thirds`,
+`middleCubicNormalizedGapSixthDeriv_seven_eighths`,
+`middleCubicNormalizedGapSixthDeriv_eight_sevenths`,
+`middleCubicNormalizedGapSixthDeriv_seven_thirtythirds`,
+`middleCubicNormalizedGapSixthDeriv_thirtythree_sevenths`).
+
+`WaitWeightPlanFoldThirteenThirtyFourthsBridge.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.ThirteenThirtyFourthsWaitWeightPlanFoldBridge`): general
+rational-parametrisation laws on the slice `γh = 3`, `ζ = η = 1`. The conic and square identities
+`stockHoldLoss_three_one_eq_conic`, `stockUseLoss_three_one_eq_square`,
+`two_mul_sq_add_add_one_of_param` give the parametrised losses
+`stockHoldLoss_three_one_of_param`, `stockUseLoss_three_one_of_param`, the square-root forms
+`sqrt_sq_div`, `sqrt_stockHoldLoss_three_one_of_param`, `sqrt_stockUseLoss_three_one_of_param`, the
+ratio law `stockOwnLossRatio_three_one_of_param` and the absolute-value comparison
+`abs_lt_abs_of_param`. The fold thresholds follow in parametric form
+(`stockOwnFoldStrengthThreshold_three_one_of_param`,
+`stockOwnFoldLowerStrengthThreshold_three_one_of_param`,
+`stockOwnFoldThresholdGap_three_one_of_param`), and at the fresh tuple `(3, 1, 13/34, 1)` (the
+instance `(m, n) = (10, 13)`) the exact values are `121/289`, `225/289`, ratio `121/225`, upper
+threshold `(13/2) log 2`, lower threshold `(2/13) log 2` and gap `(165/26) log 2`
+(`stockHoldLoss_three_one_thirteen_thirtyfourths`,
+`stockUseLoss_three_one_thirteen_thirtyfourths`,
+`stockOwnLossRatio_three_one_thirteen_thirtyfourths`,
+`stockOwnFoldStrengthThreshold_three_one_thirteen_thirtyfourths`,
+`stockOwnFoldLowerStrengthThreshold_three_one_thirteen_thirtyfourths`,
+`stockOwnFoldThresholdGap_three_one_thirteen_thirtyfourths`).
+
+`ParCurvedFourthOrderDefectRates.lean` (namespace
+`SafeAgents.Constrained.ParCurvedFourthOrderDefectRates`): fourth-order defect rates along curved
+two-action `Par` paths. It proves the quantitative scalar exponential Taylor bound
+`mul_pow4_exp_div_taylor_error_bound` (the quartic remainder of `exp(a/t)` is at most
+`(1/100)|a|^5/t` eventually), its limit form
+`tendsto_mul_pow4_exp_div_sub_one_sub_sub_sub`, the normalized curved sigmoid defect limit
+`tendsto_curved_sigmoid_defect_fourth_order` (gap `t S + R + C / t`, `S > 0`, limit `C^4/24`), the
+lift to every two-action curved `Par` strength path
+`tendsto_curve_one_sub_law_defect_fourth_order`, the explicit high-point specialization
+`tendsto_high_law_curved_defect_fourth_order`, and fourth-order two-sided exponential bounds
+`one_sub_law_withStrengths_curve_fourth_order_bounds`.
+
+`UniformBoxSexticThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxSexticThetaCertificates`): the fresh uniform
+contraction box `B = 2`, `ρ = 1/512`, `Θ = 6` and its simultaneous-endpoint member
+`(1, 1, 1/512, 6, 2)`. Exact losses and constants (`stockHoldLoss_sexticTuple` = `262657/16777216`,
+`stockUseLoss_sexticTuple` = `4609/262144`, `stockOwnContractionConstant_sexticTuple` =
+`32319 β / (1050628 log 2)`), box membership `sexticTuple_mem_uniformBox` and uniform factor
+`uniformBoxContractionFactor_sexticBox` = `1/(16 log 2)`, with window `(9/100, 1/11)`
+(`uniformBoxContractionFactor_sexticBox_window`), pointwise constant below `1/11` on the box
+(`sexticBox_stockOwnContractionConstant_lt_eleventh`), the sharpness witness
+`not_sexticBox_uniform_bound_seven_eightieths` (no uniform bound `7/80`), the ratio `258552/262657`
+with window `(125/127, 63/64)` (`stockOwnContractionConstant_sexticTuple_ratio`,
+`sexticTuple_ratio_window`), the exact threshold `β < 1050628 log 2 / 32319`
+(`sexticTuple_contraction_lt_one_iff`) and exact gap `4105/(4202512 log 2)`
+(`uniformBoxContractionFactor_sub_sexticTuple`). The halve-rate/shift-Θ law identifies the uniform
+factor with the merged quintic box (`uniformBoxContractionFactor_sexticBox_eq_quinticBox`),
+doubling the stock rate preserves box membership (`sexticBox_subset_rateDoubledBox`,
+`uniformBoxContractionFactor_sexticBox_rateDoubled`), and unique fixed points, the six-step
+millionth certificates and the `(1/11)^n` majorant are recorded (`sexticTuple_existsUnique_fixedPoint`,
+`existsUnique_stockOwnFixedPoint_sexticBox`,
+`dist_stockOwnIterFrom_sexticBox_lt_millionth_of_six_le`,
+`dist_stockOwnIterFrom_succ_sexticBox_lt_millionth_of_six_le`,
+`stockOwnIterOne_sub_half_sexticBox_lt_millionth_of_six_le`,
+`dist_stockOwnIterFrom_sexticTuple_le_eleventh_pow`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

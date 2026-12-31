@@ -2162,6 +2162,29 @@ binomial-index generating and convolution laws:
 `waitWeight_binomial_cross_index_generating`, `waitWeight_binomial_index_generating`,
 `waitWeight_binomial_index_sum` and `waitWeight_binomial_cross_index_sum`.
 
+
+`WaitWeightEleventhMoment.lean` (namespace `SafeAgents.TwoRates.WaitWeightEleventhMoment`): the
+exact eleventh wait-weight moment with its correction polynomial `waitWeightEleventhQ` and
+recursion `waitWeightEleventhQ_rec`, the division-free identity for arbitrary real rates
+`waitWeight_eleventhMoment`, and its diagonal Faulhaber form `waitWeight_eleventhMoment_diag`.
+
+`WaitWeightSecondBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightSecondBinomialIndexMoments`): all-order division-free binomial
+transform identities weighted by the square of the index, for a single wait-weight sequence
+(`waitWeight_binomial_sq_index_generating`, `waitWeight_binomial_sq_index_sum`) and for
+cross-convolutions of two independent rate pairs
+(`waitWeight_binomial_cross_sq_index_generating`, `waitWeight_binomial_cross_sq_index_sum`).
+
+`CrossThetaBalancedGeneral.lean` (namespace `SafeAgents.TwoRates.CrossThetaBalancedGeneral`): on
+every balanced three-round slice `a + g = 1` with `0 < a < 1`, `0 < g` and any exponent `θ > -1`,
+the first interior ratio is one (`balanced_roundC0_eq_one`), the strict no-ban regime holds
+(`balanced_threshold`, `balanced_ban_eq_zero`, `balanced_plan_eq_roundCandV`), the normalisation is
+`1 + g (1 + g^(1/(θ+1)))` (`balanced_roundD_three`), initial use is `g R / roundD 3 a g θ`
+(`balanced_use_zero`, `balanced_prefixOne_eq_use_zero`), and for `0 < θ < θ'` initial and
+first-prefix use strictly decrease (`balanced_use_zero_strictAnti`,
+`balanced_prefixOne_strictAnti`) while the suffix strictly increases
+(`balanced_suffixOne_strictMono`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
