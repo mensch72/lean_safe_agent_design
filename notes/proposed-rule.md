@@ -1588,7 +1588,21 @@ does, limits that are strong enough to prevent the harm are too strong for it. O
 `b < 4`, and then the bound `(u + ln 2)/b` on the harm says little.
 
 **[open]** The same on a continuum of states; a condition for references that read the present
-choice, such as the present levels.
+choice, such as the present levels. Part is settled below.
+
+**New on main.** Existence of a team behaviour needs no finiteness of the state space:
+`Trial/Rules/TeamContinuum.lean` proves `exists_follows_of_rank` for a `TeamRule` on an arbitrary
+state type (only the finitely many robots and their menus are finite), and on `ℝ` also
+nonemptiness and compactness of every local solution set (`continuum_local_and_global_existence`).
+A weak interplay condition also covers references that read the present choice
+(`Trial/Rules/TeamPresentWeak.lean`): if the power reference `r` and the overseer cap `m` have
+sways `Kr`, `Km` and the action values `L`, `M` have sways `KL`, `KM`, the score answers by
+`Kw + b (2 (Kr + KL)) + c (2 (KM + Km))` (`presentScore_answers`), so the weighted row bound `< 4`
+gives one behaviour (`once_unique_of_presentRefs`, `TeamRule.exactly_one_of_presentRefs`) without
+`LaterOnly`. For two equally good payments, `Trial/Rules/TeamTieBreak.lean` refines the complete
+rule to the least total payment among all best pairs (`PlansLeast`): two such choices have the
+same total payment (`paymentTotal_unique`), and `exists_plansAheadLeast` proves existence under
+the hypotheses of `Team.exists_plansAhead`.
 
 ### 9.8 If the model is only roughly right
 
@@ -2211,11 +2225,14 @@ What this means for the other parts of the rule:
   waypoints, and its chance also counts the discount of the present move. The other quantities have
   the same form; assistance differs by the factor of one round's discount
   (`HierProposal.assist_unit` **[Lean]**; `Trial/Rules/RemarksRounds.lean`).
-* **[open]** Several robots: a continuum, and when exactly one behaviour fits if the references read
-  the present choice (end of Section 9.7). Models that are only roughly right: single worlds if the
-  errors hang together a little, and common tables for long-term power and the overseer (end of
-  Section 9.8). Allowances and default plans: when exactly one behaviour follows the complete rule
-  of a team, a continuum (end of Section 9.9).
+* **[open]** Several robots: when exactly one behaviour fits if the references read the present
+  choice, on a continuum (existence there is `TeamRule.exists_follows_of_rank`, and a weak
+  condition for present-choice references is `TeamRule.exactly_one_of_presentRefs`), and which of
+  two equally good payments a robot takes (`TeamTieBreak.exists_plansAheadLeast` picks the least
+  total). Models that are only roughly right: single worlds if the errors hang together a little,
+  and common tables for long-term power and the overseer (end of Section 9.8). Allowances and
+  default plans: when exactly one behaviour follows the complete rule of a team, a continuum (end
+  of Section 9.9).
 * The belief is a function of the state. That it follows Bayes' rule is not demanded in Lean, except
   in the plays of Section 9.6.
 * Definitions that carry meaning (`notes/readings.md`, Section 5, says of the main ones what each

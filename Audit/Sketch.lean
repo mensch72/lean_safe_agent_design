@@ -1720,11 +1720,14 @@ import Trial.Rules.SeveralPriority
 import Trial.Rules.SeveralRepeat
 import Trial.Rules.SideEffects
 import Trial.Rules.Solo
+import Trial.Rules.TeamContinuum
 import Trial.Rules.TeamExamples
 import Trial.Rules.TeamExcuse
 import Trial.Rules.TeamHarm
 import Trial.Rules.TeamJoint
+import Trial.Rules.TeamPresentWeak
 import Trial.Rules.TeamRule
+import Trial.Rules.TeamTieBreak
 import Trial.Rules.TeamWeak
 import Trial.Rules.VersionsBestChance
 import Trial.Rules.VersionsBestChanceExample

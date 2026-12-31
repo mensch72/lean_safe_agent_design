@@ -230,6 +230,12 @@ relationship between the two gammas narrowly?"
   policy without a common `W₀` (`steady_unique_varyingPower_without_common`).
   `EndlessCountPowerInvariance.lean`: counts and present power depend on the policy only through
   the waypoint terms (`powerOf_eq_of_wayTermsOn`, `powerOf_eq_of_noHand`).
+  `Trial/Rules/TeamContinuum.lean`: existence of a following team behaviour on an arbitrary state
+  type (`exists_follows_of_rank`) and its ℝ instance with compact local solution sets
+  (`continuum_local_and_global_existence`). `TeamPresentWeak.lean`: weak interplay with
+  references reading the present choice (`once_unique_of_presentRefs`,
+  `TeamRule.exactly_one_of_presentRefs`). `TeamTieBreak.lean`: least-total-payment tie-break for
+  the complete team rule (`PlansLeast`, `exists_plansAheadLeast`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
