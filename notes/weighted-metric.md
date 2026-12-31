@@ -1117,7 +1117,14 @@ power unchanged on average (`modelsLast_learnFin`) and long-term power on belief
 rule (`beliefs_timeRule_fin`, also with `(Function.support p).Finite`,
 `beliefs_timeRule_support`). With `S` all of a finite model type this is the theorem above
 (`beliefs_timeRule_fin_univ`); a belief on `ℕ` supported on two models is a worked example
-(`isLawOn_nat_pair`).
+(`isLawOn_nat_pair`). Countably many models use `tsum` (`Trial/Power/UncertainCountable.lean`):
+with a summable law `p` (`IsLawTsum`), positivity of the seen chance makes `p m * l m o`
+summable (`summable_mul_likelihood_of_seenChanceTsum_pos`), the posterior is again a summable law
+(`beliefAfterTsum_law`), and the weighted Bayes identity holds when `∑' m, p m * l m o * f m`
+converges (`seen_mul_afterTsum_of_pos`). Without summability a `tsum` is zero
+(`Trial/Power/UncertainCountableObstruction.lean`: `normalization_collapse_of_not_summable`), and
+`Trial/Power/UncertainCountableExample.lean` evaluates a non-vacuous geometric example
+(`geometric_bayes_example`). The countable time rule itself is still open.
 
 ### 7.3 Which chance counts if others act, too
 
@@ -1894,8 +1901,9 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   needed is settled where every play ends (Section 6); whether each of them is still needed if the
   limits of cut plays are asked as well is open, since a rival formula need not have such limits.
 * Models that are uncertain among several (Section 7.2): infinitely many models beyond a belief
-  supported on a finite set; and the rule on a hierarchy follows only from a per-hierarchy rule
-  that is assumed, not from the counts of the hierarchy with a random wait.
+  supported on a finite set (the countable Bayes update is done, the countable time rule is not);
+  and the rule on a hierarchy follows only from a per-hierarchy rule that is assumed, not from
+  the counts of the hierarchy with a random wait.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly

@@ -261,6 +261,9 @@ relationship between the two gammas narrowly?"
   `BirthsCountedLifeVerdicts.lean`: absent, dead and unborn verdicts under a zero-weight added
   coordinate (`absent_dead_unborn_of_reachable_zero_divisor_eq`). `BirthsCountedSeenDeath.lean`:
   population form and the `deathSame` line with a divisor (`populationLowAt_deathSame_of_table`).
+  `Trial/Power/UncertainCountable.lean`: countable Bayes update with `tsum` (`beliefAfterTsum_law`,
+  `seen_mul_afterTsum_of_pos`); `UncertainCountableExample.lean`: geometric example;
+  `UncertainCountableObstruction.lean`: non-summability collapses the normalisation.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

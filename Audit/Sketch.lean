@@ -1326,6 +1326,9 @@ import Trial.Power.TrajCountSmallTrees
 import Trial.Power.TrajCountTree
 import Trial.Power.TrajCountTreeModel
 import Trial.Power.UncertainClash
+import Trial.Power.UncertainCountable
+import Trial.Power.UncertainCountableExample
+import Trial.Power.UncertainCountableObstruction
 import Trial.Power.UncertainGoals
 import Trial.Power.UncertainHierarchies
 import Trial.Power.UncertainLearning
