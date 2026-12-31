@@ -141,6 +141,9 @@ relationship between the two gammas narrowly?"
   the people's choice, `cautiousBlind β M = max_a min_r ∑_p β_p M a p r`, is characterised by seven
   axioms (`cautiousBlind_iff`), `cautious ≤ cautiousBlind` with the reverse false, and `TrioRobot`
   fails for it (`not_trioRobot_cautiousBlind_uniform`).
+  `Trial/Rules/EndlessRoomDifferent.lean` and `EndlessRuleContinuation.lean`: an
+  action-dependent-duration room (`normalizedRoomEquation_root_unique` for `0 ≤ β/η ≤ 1`) and the
+  zero-exponent base case `steady_exactly_one_of_beta_eq_zero` under `TimeRuns`.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

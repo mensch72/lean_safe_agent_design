@@ -891,6 +891,15 @@ out. With infinitely many situations there may be none at all. Open: whether `st
 holds when moves from a situation take different times. Section 8 of `notes/proposed-rule.md` has
 the same questions for the rule there.
 
+For that question (31 December 2026): `Trial/Rules/EndlessRoomDifferent.lean` is the
+action-dependent-duration counterpart of `EndlessRoom.lean` (`d : Bool → ℝ`), with `sound`,
+`staysIn`, `timeRuns`, `noHand_empty`, `menu`, `countsOn_exists`, `steady_mk` and `not_sameTime`
+showing that `d true ≠ d false` is incompatible with `SameTime`; in its one-room model the
+fixed-point equation `u^(b+1) + A u − D u^b − C = 0` has at most one positive root for `0 ≤ b ≤ 1`
+(`normalizedRoomEquation_root_unique`). `Trial/Rules/EndlessRuleContinuation.lean` proves the base
+case `β = 0` under `TimeRuns` alone: exactly one consistent policy (`steady_exactly_one_of_beta_eq_zero`).
+The case `0 < β ≤ η` with moves of different times remains open.
+
 ### 7.2 When it is uncertain which of several models holds
 
 Let there be finitely many models, and let `p(m)` be the probability that the model `m` holds. In

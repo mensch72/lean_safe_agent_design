@@ -1453,6 +1453,8 @@ import Trial.Rules.DamageExample
 import Trial.Rules.DamageRule
 import Trial.Rules.DamageSeveral
 import Trial.Rules.EndlessRoom
+import Trial.Rules.EndlessRoomDifferent
+import Trial.Rules.EndlessRuleContinuation
 import Trial.Rules.EndlessRuleCut
 import Trial.Rules.EndlessRuleEnds
 import Trial.Rules.EndlessRuleExample
