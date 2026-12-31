@@ -254,6 +254,10 @@ relationship between the two gammas narrowly?"
   `RoughOwnTablesLinear.lean`: own tables defeat the linear error bound
   (`Pile.own_tables_linear_bound_fail`). `RoughContinuumTables.lean`: common tables along a
   continuum play (`common_table_along_le`).
+  `Trial/Rules/RoughOverseerTables.lean`: common-table bound for a terminal value in `[0, D]`
+  (`Team.common_tables_range`); `RoughOverseerSteering.lean`: one-step move bound for the shifted
+  overseer deficit; `RoughOverseerDeficit.lean`: plan-wise characterisation of the deficit;
+  `RoughOverseerCounterexample.lean`: the reverse inequality fails (`overseer_reverse_bound_fails`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

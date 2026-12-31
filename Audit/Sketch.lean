@@ -1729,6 +1729,10 @@ import Trial.Rules.RoughHier
 import Trial.Rules.RoughLimits
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
+import Trial.Rules.RoughOverseerCounterexample
+import Trial.Rules.RoughOverseerDeficit
+import Trial.Rules.RoughOverseerSteering
+import Trial.Rules.RoughOverseerTables
 import Trial.Rules.RoughOwnTablesLinear
 import Trial.Rules.RoughPowerTables
 import Trial.Rules.RoughRule

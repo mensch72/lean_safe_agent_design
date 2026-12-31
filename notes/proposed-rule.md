@@ -1731,7 +1731,16 @@ tables, `Trial/Rules/RoughPowerTables.lean` bounds the expected shortfall `lo + 
 tables the linear error bound fails: `Trial/Rules/RoughOwnTablesLinear.lean` proves
 `Pile.own_tables_linear_bound_fail` (for `0 < D ≤ 1` and `h < 1` with `6D < h`, there are `n` and
 `ε` with `nε = D` and a strength `B` such that every careful behaviour's actual harm exceeds the
-own-table risk plus the budget plus `5D`).
+own-table risk plus the budget plus `5D`). For the overseer's deficit,
+`Trial/Rules/RoughOverseerTables.lean` proves the general common-table estimate for a terminal
+value in `[0, D]` (`Team.common_tables_range`: the error term is `len · D · (2∑ d_i + d')`);
+`RoughOverseerSteering.lean` gives the one-step move bound for the shifted deficit
+`unprevented + cells.length`, which lies in `[0, cells.length · ε⁻¹^κ]`
+(`shiftedUnprevented_range`, `overseer_move_with_drift_le`); `RoughOverseerDeficit.lean`
+characterises the deficit through a fixed overseer plan (`unprevented_le_planDeficit`,
+`unprevented_plan_characterization`); and `RoughOverseerCounterexample.lean` shows that the reverse
+inequality needed to read `M` directly as a `riskBy` table fails in the matching example
+(`overseer_reverse_bound_fails`).
 
 ### 9.9 Promises for any number of choices
 
