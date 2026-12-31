@@ -1469,7 +1469,13 @@ and the behaviour built by rank recursion follows the rule and gives existence
 continuation mean is `laterPart` (`mean_true_eq_laterPart`) and the score scalar of `own` equals
 the stay-inclusive integral (`scoreMean_eq_integral`). `Trial/Power/WideMoveScoreContinuity.lean`
 proves continuity in the present law of the stay/later split of `levelL` on sound numbers
-(`continuous_levelL_staySplit_of_sound`). The rule that
+(`continuous_levelL_staySplit_of_sound`). `Trial/Power/WideMoveSound.lean` turns this into
+continuity of the Move value in a one-state update when the old numbers are sound
+(`wideLow_update_eq_lowFor`, `wideQMove_update_eq_levelL_staySplit`, `wideQMove_contOn_of_sound`),
+and hence for every measurable behaviour under the usual continuity and positivity hypotheses
+(`wideQMove_contOn_of_measurable`): that is the hypothesis `hcont` for measurable behaviours.
+`Trial/Power/WideMoveDirectChoice.lean` settles two degenerate cases of existence
+(`exists_followsMove_of_beta_eq_zero`, `exists_followsMove_of_eta_eq_zero`). The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 
