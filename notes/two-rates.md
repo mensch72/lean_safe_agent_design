@@ -2679,6 +2679,20 @@ satisfy the analytic hypotheses and have strictly larger loss
 `planLoss_use_lt_planLoss_scaled_use`, `planLoss_use_le_planLoss_scaled_use`). The general
 least-loss inequality for an arbitrary admissible plan is still not assembled.
 
+**The continuous-stock plan: least-loss optimality** [Lean].
+`TwoRatesContinuousLeastLossFinal.lean` (namespace `SafeAgents.TwoRates.ContinuousLeastLossFinal`):
+the pointwise tangent bound `lossIntegrand_use_add_variation_le`, integrability of the variation
+weight times the value difference (`integrableOn_variationWeight_value_sub`), the marginal
+integral lower bound `integral_use_sub_mul_marginal_nonneg`, and the least-loss theorems
+`loss_use_le_loss` and `planLoss_use_le_planLoss`: for `A, ωr, θ > 0`, an admissible plan `n'`
+(`IsPlan`), total use at most `totalUseIntegral A ωr θ`, positive tail values and integrable loss,
+the explicit plan `use A ωr θ` has least loss.
+`TwoRatesContinuousLeastLossFinalExplicit.lean` (namespace
+`SafeAgents.TwoRates.ContinuousLeastLossFinal.ExplicitPlan`): explicit-plan consequences
+(`explicit_isPlan_use`, `explicit_loss_use_eq`, `explicit_loss_use_eq_original_rates`,
+`explicit_loss_use_eq_totalUseIntegral_div`, `use_mul_marginal_eq_price_mul_use`,
+`integrableOn_use_mul_marginal`, `integral_use_mul_marginal_eq`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

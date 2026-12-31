@@ -482,6 +482,8 @@ import Trial.Power.Axioms.TwoRatesContinuousLeastLoss
 import Trial.Power.Axioms.TwoRatesContinuousLeastLossAudit
 import Trial.Power.Axioms.TwoRatesContinuousLeastLossAux
 import Trial.Power.Axioms.TwoRatesContinuousLeastLossBounds
+import Trial.Power.Axioms.TwoRatesContinuousLeastLossFinal
+import Trial.Power.Axioms.TwoRatesContinuousLeastLossFinalExplicit
 import Trial.Power.Axioms.TwoRatesContinuousMarginal
 import Trial.Power.Axioms.TwoRatesContinuousOptimality
 import Trial.Power.Axioms.TwoRatesContinuousOptimalityAnalytic

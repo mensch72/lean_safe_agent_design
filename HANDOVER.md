@@ -86,8 +86,8 @@ relationship between the two gammas narrowly?"
   remains by hand. Variational preliminaries for that plan (value/loss definitions, closed-form
   loss, convexity, first-variation identity) are in `TwoRatesContinuousOptimality.lean` and
   `TwoRatesContinuousOptimalityAnalytic.lean`; plan/loss bridges, triangular-kernel integrability
-  and a scaled-plan audit are in `TwoRatesContinuousLeastLoss*.lean`; the general least-loss
-  inequality is still not proved.
+  and a scaled-plan audit are in `TwoRatesContinuousLeastLoss*.lean`; the least-loss inequality is
+  `loss_use_le_loss` / `planLoss_use_le_planLoss` in `TwoRatesContinuousLeastLossFinal.lean`.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
