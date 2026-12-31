@@ -1955,6 +1955,47 @@ cross-law inequalities at the middle `Par` pure-power reference
 `anyMeasure_lt_dualMeasure_at_parMidPowerOnly_of_endpoint_lt`,
 `anyMeasure_lt_measure_at_parMidPowerOnly_of_endpoint_lt`).
 
+`StockOwnFoldThresholdLogarithmicRates.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`):
+sharper large-`ζ` boundary rates with the logarithmic constant instead of `A − 1`. For `A ≥ 1`,
+`0 ≤ θ` one has `1 − A^(−θ) ≤ θ log A` (`one_sub_rpow_neg_le_mul_log`), with the matching quotient
+bound (`mul_log_div_one_add_mul_log_le_one_sub_rpow_neg`), applied to `stockLossC` and `stockLossS`
+(`one_sub_stockLossC_le_log`, `abs_stockLossC_sub_one_le_log`, `one_sub_stockLossS_le_log`,
+`abs_stockLossS_sub_stockZetaInfPower_le_log`), giving the large-`ζ` loss-ratio bound with constant
+`log 2` (`abs_foldLossRatio_stock_zeta_atTop_le_log`) and sharper error bounds for the lower
+threshold and, in the regime `1 < γh`, the upper threshold
+(`abs_stockOwnFoldLowerStrengthThreshold_zeta_atTop_sub_limit_le_log`,
+`abs_stockOwnFoldStrengthThreshold_zeta_atTop_sub_limit_le_of_one_lt_log`). The second-order
+normalised bound `|(1 − A^(−θ))/θ − log A| ≤ θ (log A)²`
+(`abs_one_sub_rpow_neg_div_sub_log_le`), the exact first-order limit
+(`tendsto_one_sub_rpow_neg_div_log`), and `log 2 < 1` (`foldRates_log_two_lt_one`) show that the
+new constant is exact and strictly better than the earlier `1`.
+
+`StockOwnFoldThresholdZetaZeroRates.lean` (namespace `…OwnFixedPoint.FoldThresholdRates`): explicit
+`ζ → 0⁺` convergence rates for both fold thresholds. With the small-`ζ` ratio constant
+`foldZetaZeroRatioBound γr = (1 + γr + γr²)/(γr + γr²)` (`foldZetaZeroRatioBound_pos`), when
+`stockStartCount γh ζ ≥ 3/2` both pure powers are at most `(3/2)^(−η/ζ)`
+(`stockLossS_le_three_halves_of_startCount_ge`, `stockLossC_le_three_halves`) so the loss ratio is
+at most `foldZetaZeroRatioBound γr · (3/2)^(−η/ζ)` (`foldLossRatio_le_of_powers_le`,
+`foldLossRatio_stock_zeta_zero_right_le`). The Möbius expressions at ratio zero are within
+`2 L √q` and `4 L √q` of `L` (`abs_foldLowerMobius_sub_self_le`,
+`abs_foldUpperMobius_sub_self_le`), giving explicit bounds on `|lower − log 2|` and (once the ratio
+bound is at most `1/4`) `|upper − log 2|`
+(`abs_stockOwnFoldLowerStrengthThreshold_zeta_zero_right_sub_log_two_le`,
+`abs_stockOwnFoldStrengthThreshold_zeta_zero_right_sub_log_two_le`), and since
+`(3/2)^(−η/ζ) → 0` (`tendsto_three_halves_rpow_neg_eta_div_zero_right`) the bounds hold eventually
+in `ζ → 0⁺` (`eventually_abs_stockOwnFoldLowerStrengthThreshold_zeta_zero_right_sub_log_two_le`,
+`eventually_abs_stockOwnFoldStrengthThreshold_zeta_zero_right_sub_log_two_le`).
+
+`StockOwnInvariantTails.lean` (namespace `…OwnFixedPoint.InvariantTails`): tail invariance for the
+stock own-reference iteration. Iterating `m + n` steps is iterating the `m`-step iterate for `n`
+more (`stockOwnIterFrom_add`); once an orbit is in the closed interval between two fixed points it
+stays there for all later times (`stockOwnIterFrom_mem_Icc_of_le_of_mem_fixedPoints`), so the
+least-to-greatest interval traps every orbit started in it (`stockOwnIterFrom_mem_Icc_extremes`),
+and in the three-middle-fixed-point regime the strict sides of the middle fixed point remain
+strictly invariant after any entrance time
+(`stockOwnIterFrom_lt_middle_of_le_of_lt_of_three_ordered_middleFixedPoint`,
+`stockOwnIterFrom_gt_middle_of_le_of_gt_of_three_ordered_middleFixedPoint`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

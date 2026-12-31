@@ -912,6 +912,19 @@ elementary properties (`ban_pos`, `ban_exp`, `ban_exp_alt`, `tailRate_mul_succ`,
 `count_eq_before`, `count_eq_after`) and two calculus lemmas used in the marginal calculation
 (`exp_sub_one_le_mul_exp`, `integral_exp_mul`).
 
+Constant-increment accounts (`TwoRatesAccountRegimes.lean`, namespace
+`SafeAgents.TwoRates.AccountConstant`): for a constant increment `c` the account is
+`c · geomSum r (K + 1)` (`account_const_eq_geomSum`), with the rational closed form away from
+`r = 1` (`account_const_eq_div`) and the exact residual `c r^(K+1)/(1 − r)` from the infinite sum
+(`account_const_limit_sub`). The account tends to `c/(1 − r)` for `0 ≤ r < 1`
+(`tendsto_account_const_of_lt_one`), is exactly linear `c(K + 1)` at ratio one
+(`account_const_one`) and tends to infinity for `r ≥ 1` and `c > 0`
+(`tendsto_account_const_of_one_le`); for a mere wait the ratio is one exactly at `ζ ω_H = ω_r`
+(`mereWaitRatio_eq_one_iff`), giving the explicit linear law at rate equality
+(`account_mereWait_const_eq_linear_of_rate_eq`), the finite limit for `ω_r < ζ ω_H`
+(`tendsto_account_mereWait_const_of_rate_lt`) and divergence for `ζ ω_H ≤ ω_r`
+(`tendsto_account_mereWait_const_atTop_of_rate_le`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
