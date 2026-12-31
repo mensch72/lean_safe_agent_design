@@ -402,6 +402,7 @@ import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
+import Trial.Power.Axioms.ReciprocalGeomSum
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
 import Trial.Power.Axioms.TwoRates
@@ -459,6 +460,7 @@ import Trial.Power.Axioms.TwoRatesPolicy
 import Trial.Power.Axioms.TwoRatesReleaseBackward
 import Trial.Power.Axioms.TwoRatesReleaseTime
 import Trial.Power.Axioms.TwoRatesReleaseWaitDominance
+import Trial.Power.Axioms.TwoRatesReleaseWaitStrict
 import Trial.Power.Axioms.TwoRatesRoundClosedForms
 import Trial.Power.Axioms.TwoRatesRoundKChoice
 import Trial.Power.Axioms.TwoRatesRoundSuffixChoice
@@ -572,6 +574,7 @@ import Trial.Power.OwnReference.StockOwnFoldThresholdRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldThresholdSharpenedRates
 import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroRates
+import Trial.Power.OwnReference.StockOwnFoldThresholdZetaZeroSecondOrder
 import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
