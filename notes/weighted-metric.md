@@ -918,7 +918,15 @@ staying or moving downstream and the downstream room staying or leaving (`steady
 `steady_values_unique`); and `Trial/Rules/EndlessRuleStrictObstruction.lean` with
 `EndlessRuleGeneralObstruction.lean` show that the failing helper step `rule_step_lt` fails for
 every `0 < β/η < 1`, not only at `β = η` (a uniform family with discounts `1/8`, `7/8` and scale
-`100^(1/b)`). General finite `F` with arbitrary coupling remains open.
+`100^(1/b)`). General finite `F` with arbitrary coupling remains open. Further:
+`Trial/Rules/EndlessTripleChain.lean` proves the like for the three-room one-way chain
+`upper → middle → lower → edge` (`steady_policy_unique`, `steady_exactly_one_of_positiveDurations`,
+no `SameTime`); `Trial/Rules/EndlessConstantBaseline.lean` drops both `SameTime` and `β ≤ η` in a
+general finite `OpenHier`: if every policy gives zero power during the moves and the edge value is
+`1/ωr`, the long-term value is the constant `1/ωr` and the consistent policy unique
+(`ConstantBaseline.steady_exactly_one`), non-vacuously on an explicit two-room feedback cycle with
+four different durations (`numericCycle_open_case`). Models with power during the moves and
+feedback remain open.
 
 ### 7.2 When it is uncertain which of several models holds
 

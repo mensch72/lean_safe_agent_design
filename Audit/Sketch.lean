@@ -1453,6 +1453,7 @@ import Trial.Rules.DamageExample
 import Trial.Rules.DamageRule
 import Trial.Rules.DamageSeveral
 import Trial.Rules.EndlessChain
+import Trial.Rules.EndlessConstantBaseline
 import Trial.Rules.EndlessRoom
 import Trial.Rules.EndlessRoomDifferent
 import Trial.Rules.EndlessRoomReduction
@@ -1471,6 +1472,7 @@ import Trial.Rules.EndlessRuleStrictObstruction
 import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
 import Trial.Rules.EndlessRuleZeroBeta
+import Trial.Rules.EndlessTripleChain
 import Trial.Rules.FinestState
 import Trial.Rules.HierAccount
 import Trial.Rules.HierAccountDegree
