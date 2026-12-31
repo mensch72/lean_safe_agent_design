@@ -1484,7 +1484,12 @@ under `O.Ok`, `0 < m.ζ`, `0 < m.p₀`, `0 < m.ωr`, continuity of `Vbar`/`VLbar
 `O.FollowsMove m Vbar VLbar φ` (all `η`). `Trial/Power/WideMoveTransport.lean` shows that a
 behaviour following the bridge own-rule (with sound numbers and `η ≠ 0`) follows the
 stay-inclusive rule (`followsMove_of_followsOwn`, `ownLaw_eq_widePiMove`,
-`bridge_score_eq_wideQMove`, `bridge_crit_eq_movePower`). `Trial/Power/WideMoveSufficiency.lean` checks the bridge numbers
+`bridge_score_eq_wideQMove`, `bridge_crit_eq_movePower`). `Trial/Power/WideMovePickedMeasurable.lean`
+adds the picked version: a measurable behaviour picked by greatest present power exists
+(`exists_pickedMove_measurable`) and two measurable picked behaviours agree at every nonterminal
+state (`pickedMove_measurable_unique`). `Trial/Power/WideMoveCongrPower.lean` has the congruence
+lemmas specialised to `movePower` (`movePower_congr_now_m10`, `movePower_congr_later_m10`,
+`followsMove_congr_terminal_m10`, ...). `Trial/Power/WideMoveSufficiency.lean` checks the bridge numbers
 against the sound numbers of a measurable behaviour (`bridge_numbers_eq_continuityRule`,
 `sound_bridge_numbers_of_measurable`), gives the local pick step
 (`exists_pickedAt_bridge_numbers_of_measurable`, `pickStep_local_of_fits_lowers`,

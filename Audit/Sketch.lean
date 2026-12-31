@@ -1359,6 +1359,7 @@ import Trial.Power.WideMoveAlgebra
 import Trial.Power.WideMoveAudit
 import Trial.Power.WideMoveBridge
 import Trial.Power.WideMoveCongr
+import Trial.Power.WideMoveCongrPower
 import Trial.Power.WideMoveContinuity
 import Trial.Power.WideMoveDirect
 import Trial.Power.WideMoveDirectChoice
@@ -1373,6 +1374,7 @@ import Trial.Power.WideMoveMeasurableExists
 import Trial.Power.WideMovePick
 import Trial.Power.WideMovePicked
 import Trial.Power.WideMovePickedContinuity
+import Trial.Power.WideMovePickedMeasurable
 import Trial.Power.WideMoveScoreContinuity
 import Trial.Power.WideMoveSound
 import Trial.Power.WideMoveStruct
