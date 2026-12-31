@@ -3696,6 +3696,39 @@ separation is strictly larger than at the peak
 antitone in the robot discount (`not_monotone_stockOwnFoldThresholdGap_gammaR_eight_one_one`,
 `not_antitone_stockOwnFoldThresholdGap_gammaR_eight_one_one`).
 
+`UniformBoxTwoThirdsFortyEighthNonUnitCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxTwoThirdsFortyEighthNonUnitCertificates`): explicit
+non-unit-strength certificates on the box `B = 3/2`, `ρ = 1/48`, `Θ = 2` and its boundary tuple
+`(2/3, 2, 1/48, 4)`. The start count, hold and use tails and losses and the linear-in-strength
+contraction constant `17403 β / (3048868 log 2)` are explicit
+(`stockStartCount_twoThirdsFortyEighthNonUnitTuple`,
+`stockHoldTailLoss_twoThirdsFortyEighthNonUnitTuple`,
+`stockHoldLoss_twoThirdsFortyEighthNonUnitTuple`,
+`stockUseLoss_twoThirdsFortyEighthNonUnitTuple`,
+`stockOwnContractionConstant_twoThirdsFortyEighthNonUnitTuple`,
+`stockOwnContractionConstant_twoThirdsFortyEighthNonUnitTuple_three_halves`); the tuple lies in the
+box whose uniform factor is exactly `1/(32 log 2)` and below `1/16`
+(`twoThirdsFortyEighthNonUnitTuple_mem_uniformBox`,
+`uniformBoxContractionFactor_twoThirdsFortyEighthNonUnitBox`,
+`uniformBoxContractionFactor_twoThirdsFortyEighthNonUnitBox_lt_sixteenth`), the simultaneous-endpoint
+constant lies strictly between `1/100` and `1/80`, every box member has pointwise constant below
+`1/16`, and no constant at most `1/100` bounds the box
+(`stockOwnContractionConstant_twoThirdsFortyEighthNonUnitTuple_window`,
+`twoThirdsFortyEighthNonUnitBox_stockOwnContractionConstant_lt_sixteenth`,
+`not_twoThirdsFortyEighthNonUnitBox_uniform_bound_hundredth`). Strict contraction at the tuple is
+equivalent to an explicit linear strength threshold
+(`twoThirdsFortyEighthNonUnitTuple_contraction_lt_one_iff`); at the simultaneous endpoints the
+pointwise constant has an exact ratio `208836/762217` and gap to the uniform factor and stays
+strictly below it (`stockOwnContractionConstant_twoThirdsFortyEighthNonUnitTuple_ratio`,
+`uniformBoxContractionFactor_sub_twoThirdsFortyEighthNonUnitTuple`,
+`stockOwnContractionConstant_twoThirdsFortyEighthNonUnitTuple_lt_uniformBox`); the tuple and every box
+member have a unique fixed point and five steps give millionth certificates
+(`twoThirdsFortyEighthNonUnitTuple_existsUnique_fixedPoint`,
+`existsUnique_stockOwnFixedPoint_twoThirdsFortyEighthNonUnitBox`,
+`dist_stockOwnIterFrom_twoThirdsFortyEighthNonUnitBox_lt_millionth_of_five_le`,
+`dist_stockOwnIterFrom_succ_twoThirdsFortyEighthNonUnitBox_lt_millionth_of_five_le`, plus the
+envelope-width statement in the file).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

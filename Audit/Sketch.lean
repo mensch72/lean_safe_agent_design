@@ -384,6 +384,7 @@ import Trial.Power.Axioms.ContinuousStockQuadrature
 import Trial.Power.Axioms.ContinuousStockInfiniteHorizon
 import Trial.Power.Axioms.Counters
 import Trial.Power.Axioms.CrossThetaFixedStock
+import Trial.Power.Axioms.CrossThetaSuffixUse
 import Trial.Power.Axioms.CrossTupleCumulativeUse
 import Trial.Power.Axioms.Findings
 import Trial.Power.Axioms.FirstIP34E
@@ -852,6 +853,7 @@ import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
 import Trial.Power.OwnReference.UniformBoxQuarticThetaNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates
+import Trial.Power.OwnReference.UniformBoxTwoThirdsFortyEighthNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxTwoThirdsSixtyFourthCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
 import Trial.Power.OwnReference.ZeroSetProjection

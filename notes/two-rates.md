@@ -2040,6 +2040,26 @@ seventh-moment identity for wait weights, valid for all real rates and every hor
 denominator hypotheses (Eulerian coefficients `1, 120, 1191, 2416, 1191, 120, 1`), with the diagonal
 Faulhaber closed form (`waitWeight_seventhMoment`, `waitWeight_seventhMoment_diag`).
 
+`CrossThetaSuffixUse.lean` (namespace `SafeAgents.TwoRates.CrossThetaSuffixUse`): suffix use of the
+canonical round plan and cross-discount comparisons on the worked slice. With `suffixUse a V n K`
+the dated stock use on `[n, K)`, suffix use scales linearly with stock, equals stock minus prefix
+use for positive stock (`suffixUse_scale`, `suffixUse_eq_stock_sub_prefix`), and its values at
+exponents `1/3`, `1`, `3` on the worked three-round slice are explicit at both proper suffixes,
+with their stock-scaled forms and cross-theta gap identities
+(`suffixUse_theta_one_third_one`, `suffixUse_theta_one_third_two`, `suffixUse_theta_one_one`,
+`suffixUse_theta_one_two`, `suffixUse_theta_three_one`, `suffixUse_theta_three_two`,
+`suffixUse_theta_one_third_one_mul`, `suffixUse_theta_one_third_two_mul`,
+`suffixUse_theta_one_one_mul`, `suffixUse_theta_one_two_mul`,
+`suffixUse_theta_three_one_mul`, `suffixUse_theta_three_two_mul`,
+`crossTheta_suffix_prefix_one_gap_one_third`, `crossTheta_suffix_prefix_one_gap_three_one`,
+`crossTheta_suffix_prefix_two_gap_one_third`, `crossTheta_suffix_prefix_two_gap_three_one`). At
+every positive fixed stock both proper suffixes strictly increase along the exponent chain
+(`crossTheta_suffix_chains_of_stock_pos`); the cross-theta-stock suffix comparisons have explicit
+rational thresholds at suffixes one and two, with a sharp first-suffix boundary and reversal
+(`crossThetaStock_suffix_prefix_one_one_third_iff`,
+`crossThetaStock_suffix_prefix_two_third_one_iff`,
+`crossThetaStock_suffix_prefix_one_boundary_and_reversal`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
