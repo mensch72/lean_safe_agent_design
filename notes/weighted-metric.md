@@ -1117,7 +1117,10 @@ characterise it (`cautiousBlind_iff`). The seeing robot prevents at least as muc
 the matching table with `A = Unit`, `P = R = Bool` and the uniform belief its value is `1/2`
 against `0`. The axiom `TrioRobot` of `OthersRobot.lean`, whose restriction may depend on the
 people's action, fails for it (`not_trioRobot_cautiousBlind_uniform`); `TrioReply` holds
-(`cautiousBlind_reply`).
+(`cautiousBlind_reply`). Its basic facts are there too: a constant table gives the constant, it is
+monotone in the entries and lies in `[0, 1]` on tables of chances, with one robot action it is
+`believed` (`cautiousBlind_no_robot`), with no other people it is `sureShown`
+(`cautiousBlind_no_people`).
 
 ### 7.4 A model that is only roughly right
 

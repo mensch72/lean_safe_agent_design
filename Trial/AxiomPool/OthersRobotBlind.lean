@@ -414,4 +414,98 @@ theorem exists_okBelief_not_trioRobot_cautiousBlind :
     ∃ β : Belief, β.Ok ∧ ¬ TrioRobot (cautiousBlind β) :=
   ⟨uniformBelief, uniformBelief_ok, not_trioRobot_cautiousBlind_uniform⟩
 
+/-! ## Basic facts and reductions -/
+
+section More
+
+variable {A P R : Type} [Fintype A] [Nonempty A] [Fintype P] [Nonempty P]
+  [Fintype R] [Nonempty R]
+
+/-- A constant table has its constant as its blind cautious value. -/
+theorem cautiousBlind_const {β : Belief} (hβ : β.Ok) (c : ℝ) :
+    cautiousBlind β A P R (fun _ _ _ => c) = c := by
+  have hrow : ∀ a : A, blindRow (A := A) (P := P) (R := R) (β P) (fun _ _ _ => c) a = c := by
+    intro a
+    obtain ⟨r, hr⟩ := (blindRow_spec (A := A) (P := P) (R := R) (β P) (fun _ _ _ => c) a).2
+    rw [hr, ← Finset.sum_mul, (hβ P).2, one_mul]
+  unfold cautiousBlind blindBest
+  simp only [hrow]
+  exact Finset.sup'_const (s := (Finset.univ : Finset A)) (H := Finset.univ_nonempty) c
+
+/-- The blind cautious reading is monotone in every entry of the table. -/
+theorem cautiousBlind_mono {β : Belief} (hβ : β.Ok) {M N : A → P → R → ℝ}
+    (h : ∀ a p r, M a p r ≤ N a p r) :
+    cautiousBlind β A P R M ≤ cautiousBlind β A P R N := by
+  unfold cautiousBlind blindBest
+  apply Finset.sup'_mono_fun
+  intro a _
+  obtain ⟨r, hr⟩ := (blindRow_spec (β P) N a).2
+  rw [hr]
+  exact ((blindRow_spec (β P) M a).1 r).trans
+    (Finset.sum_le_sum fun p _ => mul_le_mul_of_nonneg_left (h a p r) ((hβ P).1 p))
+
+/-- On a table of chances, the blind cautious value lies between zero and one. -/
+theorem cautiousBlind_bounds {β : Belief} (hβ : β.Ok) {M : A → P → R → ℝ}
+    (hM : TrioChances M) :
+    0 ≤ cautiousBlind β A P R M ∧ cautiousBlind β A P R M ≤ 1 := by
+  have h0 := cautiousBlind_mono (A := A) (P := P) (R := R) hβ
+    (M := fun _ _ _ => (0 : ℝ)) (N := M) (fun a p r => (hM a p r).1)
+  have h1 := cautiousBlind_mono (A := A) (P := P) (R := R) hβ
+    (M := M) (N := fun _ _ _ => (1 : ℝ)) (fun a p r => (hM a p r).2)
+  rw [cautiousBlind_const (A := A) (P := P) (R := R) hβ 0] at h0
+  rw [cautiousBlind_const (A := A) (P := P) (R := R) hβ 1] at h1
+  exact ⟨h0, h1⟩
+
+/-- If the robot has only one action up to equality, the blind reading is the
+believed reading at any chosen robot action `r₀`. -/
+theorem cautiousBlind_of_subsingleton [Subsingleton R] (β : Belief)
+    (M : A → P → R → ℝ) (r₀ : R) :
+    cautiousBlind β A P R M = believed β A P (fun a p => M a p r₀) := by
+  have hrow : ∀ a, blindRow (β P) M a = ∑ p, β P p * M a p r₀ := by
+    intro a
+    apply le_antisymm
+    · exact (blindRow_spec (β P) M a).1 r₀
+    · obtain ⟨r, hr⟩ := (blindRow_spec (β P) M a).2
+      rw [hr]
+      have h : r = r₀ := Subsingleton.elim _ _
+      subst r
+      exact le_rfl
+  unfold cautiousBlind blindBest believed bestMean otherMix
+  congr 1
+  funext a
+  exact hrow a
+
+/-- If the robot has no choice, the blind cautious reading is the reading for
+a belief about the other people. -/
+theorem cautiousBlind_no_robot (β : Belief) {A P : Type} [Fintype A] [Nonempty A]
+    [Fintype P] [Nonempty P] (M : A → P → ℝ) :
+    cautiousBlind β A P Unit (fun a p _ => M a p) = believed β A P M := by
+  simpa using cautiousBlind_of_subsingleton (A := A) (P := P) (R := Unit) β
+    (fun a p _ => M a p) ()
+
+/-- If there are no other people who have a choice, the blind reading is what
+the person can make sure of against the robot. -/
+theorem cautiousBlind_no_people {β : Belief} (hβ : β.Ok) {A R : Type}
+    [Fintype A] [Nonempty A] [Fintype R] [Nonempty R] (M : A → R → ℝ) :
+    cautiousBlind β A Unit R (fun a _ r => M a r) = sureShown M := by
+  have h := (hβ Unit).2
+  simp only [Fintype.sum_unique] at h
+  unfold cautiousBlind blindBest blindRow sureShown
+  congr 1
+  funext a
+  simp only [Fintype.sum_unique]
+  rw [show β Unit default = 1 from h]
+  simp only [one_mul]
+
+/-- With one own option, the blind reading is that option's row. -/
+theorem cautiousBlind_unit_left (β : Belief) {P R : Type} [Fintype P] [Nonempty P]
+    [Fintype R] [Nonempty R] (M : Unit → P → R → ℝ) :
+    cautiousBlind β Unit P R M = blindRow (β P) M () := by
+  show blindBest (β P) M = blindRow (β P) M ()
+  obtain ⟨a, ha⟩ := (blindBest_spec (β P) M).2
+  rw [Subsingleton.elim a ()] at ha
+  exact ha
+
+end More
+
 end SafeAgents.Others.Blind
