@@ -325,6 +325,10 @@ relationship between the two gammas narrowly?"
   `3 + k` fitting behaviours with unique least pick (`extended_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmBoundary.lean`: failures without compactness or continuity. `TeamLeastPaymentSelection.lean`:
   least payment with plans-ahead uniqueness (`existsUnique_plansAheadLeast_of_all_moves_of_convex`).
+  `EndlessHarmLeastValue.lean`: finite least-value API (`leastValueSet`, `exists_unique_picksLeastValue`).
+  `EndlessHarmSymmetry.lean`: equivariance and tie symmetry obstructions
+  (`not_existsUnique_picksLeast_of_tie_symmetry`). `EndlessHarmChoice.lean`: rational choice rules
+  and lexicographic tie-break (`harmLeastChoice_rational`, `leastTieChoice_rational`).
   `Trial/Rules/RoughPowerTables.lean`: common-table bound for long-term power (`power_tables`).
   `RoughOwnTablesLinear.lean`: own tables defeat the linear error bound
   (`Pile.own_tables_linear_bound_fail`). `RoughContinuumTables.lean`: common tables along a

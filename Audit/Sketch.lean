@@ -1546,9 +1546,12 @@ import Trial.Rules.EndlessConstantPower
 import Trial.Rules.EndlessCountPowerInvariance
 import Trial.Rules.EndlessHarm
 import Trial.Rules.EndlessHarmBoundary
+import Trial.Rules.EndlessHarmChoice
 import Trial.Rules.EndlessHarmCompact
 import Trial.Rules.EndlessHarmFamily
+import Trial.Rules.EndlessHarmLeastValue
 import Trial.Rules.EndlessHarmSelection
+import Trial.Rules.EndlessHarmSymmetry
 import Trial.Rules.EndlessMultiRoom
 import Trial.Rules.EndlessPoweredChain
 import Trial.Rules.EndlessPoweredRoomConstant

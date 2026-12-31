@@ -1332,6 +1332,17 @@ plus lower semicontinuity (`exists_pick_of_compact_lowerSemicontinuousOn`).
 uniqueness (`BestPairLeast`, `PlansAheadBestPairLeast`, `plansLeast_iff_bestPairLeast`,
 `bestPairLeast_paymentTotal_unique`, `plansLeast_unique_on_moves`,
 `plansAheadLeast_unique_on_moves_of_convex`, `existsUnique_plansAheadLeast_of_all_moves_of_convex`).
+`Trial/Rules/EndlessHarmLeastValue.lean`: a finite `Finset` least-value API (`PicksLeastOn`,
+`leastOn`, `exists_picksLeastOn`, `picksLeastOn_iff`, `exists_unique_picksLeastOn_of_injOn`) and
+the finite-type version (`leastValue`, `leastValueSet`, `exists_unique_picksLeastValue`,
+`card_leastValueSet_eq_one_iff`). `Trial/Rules/EndlessHarmSymmetry.lean`: equivariance under
+fit/value symmetries (`picksLeast_equivariant`, `picksLeast_equivariant_iff`), impossibility of a
+unique pick under a nontrivial tie symmetry (`not_existsUnique_picksLeast_of_tie_symmetry`,
+`not_existsUnique_of_nontrivial_symmetry`) and the behaviour of symmetric selectors
+(`symmetricSelector_selects_tied`). `Trial/Rules/EndlessHarmChoice.lean`: rational choice rules
+(`ChoiceRule`, `Feasible`, `HarmMinimal`, `Rational`, `harmLeastChoice_rational`,
+`exists_rational_choice`), agreement where the least fit is unique (`rational_eq_of_existsUnique`),
+and the lexicographic tie-break (`leastTiePick`, `leastTieChoice_rational`, `TieRespects`).
 
 ### 9.4 On a hierarchy of models
 
