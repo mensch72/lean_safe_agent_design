@@ -164,6 +164,7 @@ import Trial.GoalFree.OnlyPossibleBelow
 import Trial.GoalFree.OnlyPossibleBinary
 import Trial.GoalFree.OnlyPossibleBlocks
 import Trial.GoalFree.OnlyPossibleBoundary
+import Trial.GoalFree.OnlyPossibleComparisons
 import Trial.GoalFree.OnlyPossibleCosts
 import Trial.GoalFree.OnlyPossibleDiffer
 import Trial.GoalFree.OnlyPossibleDouble

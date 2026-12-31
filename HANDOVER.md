@@ -183,6 +183,7 @@ relationship between the two gammas narrowly?"
   closure, binary rigidity and delay normalisation.
   `OnlyPossibleMono.lean`, `OnlyPossibleBlocks.lean`: monotonicity of the mixed family; blocks of
   the three-outcome three-plan example.
+  `OnlyPossibleComparisons.lean`: on `threeWays` the two families reach opposite endpoints.
   `Trial/Power/BirthsCountedAgg.lean`: aggregate-power axiom lists for situation-dependent
   effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
   `BirthsCountedMean.lean`, `BirthsCountedLevel.lean`, `BirthsCountedDemands.lean`,

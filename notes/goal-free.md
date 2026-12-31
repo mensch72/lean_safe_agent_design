@@ -390,6 +390,12 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
     `weightPower_plan_le_mixedWeights_block`, `weightPower_mixedWeights_block_le_plan`);
     `OnlyPossibleBlocks.lean` — the blocks of `threeWays` are the sets of at least two outcomes
     (`blocks_threeWays_iff_two_le_card`, `blockWeights_threeWays_iff`, `rootWeights_block_threeWays_iff`).
+    `OnlyPossibleComparisons.lean` — on `threeWays` the two families reach opposite endpoints: the
+    exact losses are `3·(1/2)^(1+ρ)` for `CostWeights 2` and `3·(2/3)^(1+ρ)` for `MixedWeights
+    BlockWeights 2`, so `betweenPossible 2 = mostPossible` (`betweenPossible_two_threeWays`),
+    `mixedPossible 2 = leastPossible` (`mixedPossible_two_threeWays`), strictly
+    `mixedPossible 2 < betweenPossible 2` (`mixedPossible_two_lt_betweenPossible_two_threeWays`),
+    and `betweenPossible 1 < mixedPossible (3/2) ≤ betweenPossible 2`.
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
