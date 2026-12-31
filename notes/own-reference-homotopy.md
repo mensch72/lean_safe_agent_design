@@ -3638,6 +3638,25 @@ orbit at the tuple has the explicit majorant `(1/160)^n`
 `stockOwnIterOne_sub_half_twoThirdsSixtyFourthBox_lt_millionth_of_four_le`,
 `dist_stockOwnIterFrom_twoThirdsSixtyFourthTuple_unit_le_160th_pow`).
 
+`MiddleCubicGapRatioDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioDerivatives`): derivative statics of the
+normalized middle-cubic critical gap. The explicit first and second derivative functions are
+`middleCubicNormalizedGapDeriv` and `middleCubicNormalizedGapSecondDeriv`, with
+`hasDerivAt_middleCubicNormalizedGapOfRatio`, `deriv_middleCubicNormalizedGapOfRatio`,
+`deriv_middleCubicNormalizedGapDeriv`, `hasDerivAt_deriv_middleCubicNormalizedGapOfRatio` and the
+genuine second derivative `deriv_deriv_middleCubicNormalizedGapOfRatio`. The second derivative is
+positive for `0 < r ≤ 3/2` and negative for `r ≥ 2`
+(`middleCubicNormalizedGapSecondDeriv_pos_of_le_three_halves`,
+`middleCubicNormalizedGapSecondDeriv_neg_of_two_le`), so the normalized gap is convex on
+`[0, 3/2]` and concave on `[2, ∞)`
+(`middleCubicNormalizedGapOfRatio_convexOn_Icc_zero_three_halves`,
+`middleCubicNormalizedGapOfRatio_concaveOn_Ici_two`). The exact first and second derivatives at the
+fresh rational ratios `3/5` and `5/3` are recorded
+(`middleCubicNormalizedGapDeriv_three_fifths`,
+`middleCubicNormalizedGapSecondDeriv_three_fifths`,
+`middleCubicNormalizedGapDeriv_five_thirds`,
+`middleCubicNormalizedGapSecondDeriv_five_thirds`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

@@ -585,6 +585,7 @@ import Trial.Power.OwnReference.MiddleCubicAllOrderStatics
 import Trial.Power.OwnReference.MiddleCubicCriticalGapBounds
 import Trial.Power.OwnReference.MiddleCubicCriticalPointSharpLocation
 import Trial.Power.OwnReference.MiddleCubicFourthOrderStatics
+import Trial.Power.OwnReference.MiddleCubicGapRatioDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioMonotonicity
 import Trial.Power.OwnReference.MiddleCubicGapRatioRefinements
 import Trial.Power.OwnReference.MiddleCubicLinearCoefficientStatics
