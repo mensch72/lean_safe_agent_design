@@ -88,6 +88,11 @@ relationship between the two gammas narrowly?"
   `TwoRatesContinuousOptimalityAnalytic.lean`; plan/loss bridges, triangular-kernel integrability
   and a scaled-plan audit are in `TwoRatesContinuousLeastLoss*.lean`; the least-loss inequality is
   `loss_use_le_loss` / `planLoss_use_le_planLoss` in `TwoRatesContinuousLeastLossFinal.lean`.
+- The continuum robot rule whose action value counts the present stay (`widePiMove`):
+  `Trial/Power/WideMoveStruct.lean` defines the predicates (`FollowsMove`, `PickedMove`,
+  `FollowsOnMove`, `PickedOnMove`), writes them as `StepRule`s and proves the zero-duration
+  reduction to `Follows`/`FollowsOn`; existence for general durations is open
+  (`notes/weighted-metric.md`, Section 7.5).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

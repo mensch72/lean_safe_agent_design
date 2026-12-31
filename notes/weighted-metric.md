@@ -1413,7 +1413,12 @@ rule at a state reads the numbers `V_L` after the move only, and these belong to
 rank. So the rule and the metric can be computed together from the end backwards, and each step of
 this computation is continuous. If the value of an action also counts the present stay
 (`widePiMove`), the rule at a state reads the power of people at the same state, which depends on
-this very choice (`notes/proposed-rule.md`, Section 8). That form is not treated here. The rule that
+this very choice (`notes/proposed-rule.md`, Section 8). That form is not treated here.
+`Trial/Power/WideMoveStruct.lean` defines its own-rule predicates (`WideOpen.FollowsMove`,
+`PickedMove`, `FollowsOnMove`, `PickedOnMove`), writes them as `Constrained.StepRule`s
+(`followsMove_iff_stepRule`), and shows that they reduce to `Follows` and `FollowsOn` when all
+durations are zero (`exists_followsMove_of_dur_eq_zero`, `exists_followsOnMove_of_dur_eq_zero`);
+no behaviour is found for general durations yet. The rule that
 assists within limits reads more than the metric, and the same results hold for it (batch 130; the
 same section).
 
@@ -1589,7 +1594,9 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   for places at several levels, but no characterisation by axioms in several rounds. What there is
   instead: given the metric of finite models, it is the only one that is a limit of those on ever
   finer grids. The bound does not cover densities that are 0 in a part of a cell. The durations are
-  fixed there, and the rule whose value counts the present stay is left out. That a hierarchy with a
+  fixed there, and the rule whose value counts the present stay is left out (its predicates are
+  defined in `Trial/Power/WideMoveStruct.lean`; the zero-duration case reduces to the treated
+  rule). That a hierarchy with a
   continuum at some of its levels is a model of this kind is shown by an example only.
   Durations with any law and plays that may never end are covered (Section 2). Which axioms are
   needed is settled where every play ends (Section 6); whether each of them is still needed if the
