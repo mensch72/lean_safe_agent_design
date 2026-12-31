@@ -2467,6 +2467,49 @@ strength the merged fixed-point localisation is transported through the `*_of_no
 particular no totalised extremum equals any of the four outer, including the two penalised,
 references at any real strength (`totalisedExtrema_ne_outerParRef`).
 
+`ParAggregationRigidity.lean` (namespaces `SafeAgents.Constrained.SwitchOwn.Aggregations` and
+`SafeAgents.Constrained.ParOwnBranch`): totalised aggregation rigidity and remaining `Par`
+cross-branch comparisons. At nonpositive strength each of the six totalised extrema is `1/2`
+(`generalLeastTotal_eq_half_of_nonpos`, `generalGreatestTotal_eq_half_of_nonpos`,
+`anyLeastTotal_eq_half_of_nonpos`, `anyGreatestTotal_eq_half_of_nonpos`,
+`dualLeastTotal_eq_half_of_nonpos`, `dualGreatestTotal_eq_half_of_nonpos`,
+`allTotalisedExtrema_eq_half_of_nonpos`). Under strict endpoint dominance any equality between a
+totalised general (or minimum-dual) extremum and a totalised maximum-aggregation (or
+second-overseer) extremum forces the common value to be `1/2`, at every real strength
+(`generalExtremumTotal_eq_anyExtremumTotal_imp_eq_half_of_endpoint_lt`,
+`dualExtremumTotal_eq_anyExtremumTotal_imp_eq_half_of_endpoint_lt`,
+`generalExtremumTotal_eq_secondExtremumTotal_imp_eq_half_of_endpoint_lt`,
+`dualExtremumTotal_eq_secondExtremumTotal_imp_eq_half_of_endpoint_lt`). The file also records the
+sigmoid-sum comparisons (`sigmoid_add_lt_one_iff`, `sigmoid_add_eq_one_iff`,
+`one_lt_sigmoid_add_iff`), the same-sign reference sum signs
+(`highRef_add_highRef_lt_five_halves_iff`, `highRef_add_highRef_eq_five_halves_iff`,
+`five_halves_lt_highRef_add_highRef_iff`, the penalised and mixed partners, and the low-sum
+negative counterparts around `−3/2`), and the exact strength thresholds comparing the
+own-reference law of `true` across the five explicit branches
+(`high_own_law_true_lt_low_own_law_true_iff`,
+`high_own_law_true_lt_mid_own_law_true_iff`,
+`high_own_law_true_lt_penaltyLow_own_law_true_iff`,
+`low_own_law_true_lt_mid_own_law_true_iff`,
+`low_own_law_true_lt_penaltyHigh_own_law_true_iff`,
+`mid_own_law_true_lt_penaltyHigh_own_law_true_iff`,
+`mid_own_law_true_lt_penaltyLow_own_law_true_iff`,
+`penaltyHigh_own_law_true_lt_penaltyLow_own_law_true_iff`).
+
+`StockOwnFoldThresholdUniformBoxHigherOrder.lean` (namespace `…FoldThresholdRates`): higher-order
+and two-sided uniform bounds on the fold-threshold Möbius maps. The difference of each Möbius map
+is split into its linear and quadratic terms plus an explicit cubic remainder
+(`foldLowerMobius_sub_eq_linear_quadratic_add_cubic`,
+`foldUpperMobius_sub_eq_linear_quadratic_add_cubic`); the box constants are nonnegative
+(`foldLowerSecondOrderBoxConst_nonneg`, `foldUpperSecondOrderBoxConst_nonneg`,
+`foldUpperTwoSidedSecondOrderBoxConst_nonneg`), and the one-sided hypothesis `q ≤ q₀` of the
+upper-map box estimate is removed at the cost of the larger explicit constant
+`foldUpperTwoSidedSecondOrderBoxConst`
+(`abs_foldUpperMobius_secondOrder_remainder_le_uniform_box_twoSided`), with error-form variants of
+the lower, upper and two-sided estimates
+(`abs_foldLowerMobius_secondOrder_remainder_le_uniform_box_of_error`,
+`abs_foldUpperMobius_secondOrder_remainder_le_uniform_box_of_error`,
+`abs_foldUpperMobius_secondOrder_remainder_le_uniform_box_twoSided_of_error`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

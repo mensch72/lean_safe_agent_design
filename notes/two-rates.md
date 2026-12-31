@@ -1317,6 +1317,42 @@ a factor greater than one strictly decreases it (`roundFixedStateValue_lt_of_one
 one round every feasible plan is optimal and the value is exactly `x^(-θ)`
 (`roundFixedStateValue_one`).
 
+`PlanSupportAndUseDynamics.lean` (namespace `SafeAgents.TwoRates`): active support and dated-use
+dynamics of the canonical plan. On a positive horizon the dates with positive dated use are
+exactly the interval `[roundOptimalBan, K − 1]` (`roundUse_roundOptimalPlan_support_eq_Icc`),
+which is the singleton `{K − 1}` before the first negative crossing
+(`roundUse_roundOptimalPlan_support_eq_singleton_of_cap`) and the interval `[s₀, K − 1]` after it
+(`roundUse_roundOptimalPlan_support_eq_Icc_of_stable`). Its cardinality is `K − ban`
+(`roundUse_roundOptimalPlan_support_card`) and `max 1 (K − s₀)`
+(`roundUse_roundOptimalPlan_support_card_eq_max`), is nondecreasing in the horizon
+(`roundUse_roundOptimalPlan_support_card_le`), and grows strictly between horizons `K < L`
+exactly when `s₀ + 2 ≤ L` (`roundUse_roundOptimalPlan_support_card_lt_iff`,
+`roundUse_roundOptimalPlan_support_card_succ_lt_iff`). Dated use is positive exactly on the
+active dates (`roundUse_roundOptimalPlan_pos_iff`, `roundUse_roundOptimalPlan_pos_of_le`,
+`roundUse_roundOptimalPlan_eq_zero_of_lt`), strictly increases in the stock bound on the support
+(`roundUse_roundOptimalPlan_lt_of_stock_lt`), and every least-loss plan is the canonical plan
+scaled by the stock ratio (`leastLoss_eq_scaled_roundOptimalPlan`). Supporting lemmas give the
+peak comparisons and ban bounds (`one_le_roundPeakD`, `roundPeakD_eq_one_of_ge`,
+`roundPeakD_cap_eq_one`, `one_lt_roundPeakDInf`, `one_sub_a_mul_roundBanRho_pos_of_firstCrossing`,
+`one_sub_a_mul_roundK_pos`, `roundOptimalBan_le_pred`, `roundOptimalBan_lt_of_pos`).
+
+`TwoRatesFixedStateGeneralMinimizer.lean` (namespace `SafeAgents.TwoRates`): the stock-limited
+two-round loss for every `θ > 0`. Weighted-AM-GM gives the tangent bounds at `1` for `z ↦ z^θ`
+and `z ↦ z^(−θ)` (`rpow_mul_one_sub_mul_le`, `rpow_mul_one_sub_mul_lt`,
+`one_sub_mul_le_rpow_neg`, `one_sub_mul_lt_rpow_neg`, and the comparison forms
+`rpow_neg_sub_ge`, `rpow_neg_sub_gt`). With `C = g (1−a)^θ` and `d = C^(1/(θ+1))`
+(`twoRoundStockRoot`, `twoRoundStockCriticalPoint`), the unconstrained critical point `R/(1+d)`
+lies in `(0, R)`, satisfies the critical-point equation and has the critical value
+`(1+d)^(θ+1)/R^θ` (`twoRoundStockRoot_pos`, `twoRoundStockRoot_pow`,
+`twoRoundStockCriticalPoint_pos`, `twoRoundStockCriticalPoint_lt`,
+`twoRoundStockCriticalPoint_sub`, `twoRoundStockCriticalPoint_crit`,
+`twoRoundStockCriticalPoint_value`). The stock-limited loss `x^(−θ) + C (R−x)^(θ̂−θ)` (with
+`C = g(1−a)^θ`) is bounded below by the critical value
+(`twoRoundStockLoss_rpow_lower_bound`, `twoRoundStockLoss_rpow_lower_bound_lt`), the coefficient
+of its derivative on the right of the critical point is nonnegative
+(`twoRoundStockCoef_nonneg`), and the loss is strictly monotone on `[R/(1+d), R)`
+(`twoRoundStockLoss_rpow_monotoneOn`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
