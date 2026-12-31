@@ -269,6 +269,12 @@ relationship between the two gammas narrowly?"
   (`sureShownInf_spec`, `sureSeeingInf_spec`). `OthersDiscountedContest.lean`: discounted infinite
   contest (`exists_unique_value`, `bellman_contracting`, `constantLoop_one_zero_not_unique`).
   `OthersInfiniteReach.lean`: reachability arena attractor (`winning_iff_forcing_strategy`).
+  `Trial/AxiomPool/OthersManyPlay.lean`: `ManyContest k Ω` and `sureIn_guaranteed` for arbitrary
+  finite sides. `OthersInfiniteOptionsMany.lean`: no greatest independent guarantee with
+  infinitely many options (`no_greatest_independent_guarantee`). `OthersManyInfiniteReach.lean`:
+  many-sided reachability arena (`winning_iff_forcing_strategy`,
+  `not_winning_iff_independent_avoidance`). `OthersManyVotePlay.lean`: `VoteContestK` for `k`
+  sides.
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

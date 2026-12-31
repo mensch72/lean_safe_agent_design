@@ -73,8 +73,12 @@ import Trial.AxiomPool.OthersCount
 import Trial.AxiomPool.OthersDiscountedContest
 import Trial.AxiomPool.OthersInfiniteOptions
 import Trial.AxiomPool.OthersInfiniteOptionsCompact
+import Trial.AxiomPool.OthersInfiniteOptionsMany
 import Trial.AxiomPool.OthersInfiniteReach
 import Trial.AxiomPool.OthersJoined
+import Trial.AxiomPool.OthersManyInfiniteReach
+import Trial.AxiomPool.OthersManyPlay
+import Trial.AxiomPool.OthersManyVotePlay
 import Trial.AxiomPool.OthersNeeded
 import Trial.AxiomPool.OthersPlay
 import Trial.AxiomPool.OthersReadings

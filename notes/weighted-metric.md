@@ -1319,6 +1319,27 @@ states from which a memoryless plan forces the target against all independent re
 (`winning_iff_forcing_strategy`), and the two-state self-loop has a play that never ends and never
 reaches its target (`loopArena.false_never_target`).
 
+**New on main.** `Trial/AxiomPool/OthersManyPlay.lean`: `ManyContest k Ω` with `k` independently
+acting sides whose finite action types depend on the side; `piLot` and `piLot_law` build the
+independent product lot; `sureIn` on `k + 1` sides is the coalition backward value of side `0`
+against the other `k`, and `sureIn_guaranteed` proves that one behavioural plan of side 0
+guarantees it against every independent profile of plans (`sureIn_guaranteed_four` for four
+sides), generalising `TrioContest.sureIn_guaranteed`. `Trial/AxiomPool/OthersInfiniteOptionsMany.lean`:
+with infinitely many options of side 0 and `k + 2` independent binary opponents, the table is
+`quality n = 1 − 1/(n+1)` when all opponents agree and `1` otherwise; every pure `n` guarantees
+`quality n` (`pure_guarantees`) while all-`false` opponents keep every finitely supported mixture
+below `1` (`guaranteed_lt_one`), so there is no greatest independent guarantee
+(`no_greatest_independent_guarantee`, four sides `no_greatest_independent_guarantee_four_sides`).
+`Trial/AxiomPool/OthersManyInfiniteReach.lean`: a many-sided reachability arena (`ManyArena`,
+distinguished side and `k` independent opponents, public-history strategies); the attractor
+`Winning` is the least fixed point of the one-step controllable predecessor (`winning_iff_pre`,
+`winning_least`), and side 0 reaches the target from the attractor and only from there against
+independent opponent strategies (`winning_iff_forcing_strategy`,
+`not_winning_iff_independent_avoidance`), with a four-side example
+(`FourSideExample.oneStep_winning`, `locked_not_winning`). `Trial/AxiomPool/OthersManyVotePlay.lean`:
+the vote game over `k` sides and arbitrary finite rounds (`VoteContestK`, `tallyK`, `votePlayK`,
+coalition plans `CoalitionPlan`, `reachSplit`, pure plans `purePlan_ok`).
+
 ### 7.4 A model that is only roughly right
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
@@ -2044,7 +2065,9 @@ show separation is not necessary for `SameOrder`) and the over-time death-same c
   (three are settled: a greatest independent guarantee exists, no saddle value holds in general,
   and the vote example lifts to whole plays); infinitely many options beyond finite or compact
   option spaces; plays that need not end beyond the discounted finite-state game and the attractor
-  of a reachability arena.
+  of a reachability arena. Part on main: `OthersManyPlay`, `OthersInfiniteOptionsMany`,
+  `OthersManyInfiniteReach`, `OthersManyVotePlay`; still open are exact `k`-sided tables and the
+  infinite undiscounted game beyond reachability.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot
