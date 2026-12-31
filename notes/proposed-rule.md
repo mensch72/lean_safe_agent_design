@@ -2291,3 +2291,13 @@ family where the strict degree jumps from zero to one as the harmful predicate c
 `Trial/Rules/ProposalInvarianceRelabel.lean` transports all four backward degrees along a tree
 isomorphism and shows they are unchanged by adjoining an unused agent
 (`backward_degrees_relabel`, `backward_degrees_dummy_agent`).
+`Trial/Rules/ProposalBoundsStatics.lean` compares the steerability certificates: the allowance in
+`Held.play_steer_tail` grows with the budget and the number of steps and shrinks with the steer
+strength (`steer_tail_allowance_mono_budget`, `steer_tail_allowance_antitone_strength`,
+`steer_tail_allowance_mono_steps`), giving one certificate for every strength above a floor
+(`Held.play_steer_tail_of_strength_ge`, `Held.play_steer_prevention_probability_of_strength_ge`)
+and bounds on the good event (`Held.play_steer_prevention_probability_capped`,
+`Held.play_steer_guarantee_probability_bounds`). `Trial/Rules/ProposalInvarianceReach.lean`
+transports sums of per-step readings (`contributionSum_relabel`) and scenario/plan reachability
+(`reachable_relabel`, `planReachable_relabel`), hence the corridor's separation pattern
+(`twoChoice_relabel_worked_example`).
