@@ -2010,6 +2010,21 @@ according as the parameter sum is negative, zero or positive (`highRef_add_lowRe
 `midRef_add_midRef_lt_half_iff`, `midRef_add_midRef_eq_half_iff`,
 `half_lt_midRef_add_midRef_iff`).
 
+`StockOwnEnvelopeIntervals.lean` (namespace `…OwnFixedPoint.EnvelopeIntervals`): finite-time endpoint
+envelopes for the stock own-reference iteration. At every finite time the iterations from `1/2`
+and `1` bracket the iteration from any physical initial point
+(`stockOwnIterFrom_mem_endpointEnvelope`), with the lower endpoint never exceeding the upper
+(`stockOwnIterHalf_le_stockOwnIterOne`). Every endpoint-envelope interval is positively invariant
+(`stockOwnNext_mapsTo_endpointEnvelope`), so an orbit entering it remains there forever
+(`stockOwnIterFrom_mem_endpointEnvelope_of_mem`) and every physical orbit enters the `n`th envelope
+at time `n` (`stockOwnIterFrom_mem_endpointEnvelope_of_le`); the envelopes are nested
+(`endpointEnvelope_subset_of_le`) and every fixed point lies in every envelope
+(`fixedPoint_mem_endpointEnvelope`). The width bounds the distance between any two physical orbits
+and between an orbit and a fixed point (`dist_stockOwnIterFrom_le_endpointEnvelope_width`,
+`dist_stockOwnIterFrom_fixedPoint_le_endpointEnvelope_width`), and tends to the greatest-minus-least
+fixed-point gap (`tendsto_endpointEnvelope_width`), hence to `0` in the unique-fixed-point regime
+without any contraction hypothesis (`tendsto_endpointEnvelope_width_of_unique`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

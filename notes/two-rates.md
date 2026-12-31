@@ -944,6 +944,25 @@ active tail are evaluated (`integral_integrand_before`, `integral_integrand_afte
 the cumulative marginal value equals the constant price at the ban (`marginal_ban_eq_price`) and on
 the initial ban is an explicit difference of two exponentials (`marginal_eq_before`).
 
+`TwoRatesOptimalHorizonTruncation.lean` (namespace `SafeAgents.TwoRates`): geometric truncation for
+the canonical optimal value and plan. On positive horizons the canonical optimal loss is monotone
+in the horizon and converges to the explicit infinite-horizon optimal loss
+(`monotone_roundOptimalLoss_succ_and_tendsto`). Beyond the first negative crossing (with
+`s₀ = roundFirstBanCrossing`), the canonical optimal value equals the fixed-ban candidate at `s₀`,
+so the merged fixed-ban estimate gives the same explicit geometric bound
+(`roundOptimalLossInf_sub_roundOptimalLoss_add_firstBanCrossing_le`,
+`roundOptimalLossInf_sub_roundOptimalLoss_le_geometric`, `dist_roundOptimalLoss_le_geometric`).
+For every positive tolerance there is a finite-horizon plan that is exactly optimal on its horizon
+and within that tolerance of the infinite-horizon optimum (`exists_epsilon_optimal_roundPlan`).
+
+`TwoRatesGammaRange.lean` (namespace `SafeAgents.TwoRates`): the A–C range in discount factors and
+in the ratio `ωH / ωr`. For `ζ, η, ωr > 0` and `q = 2^(ζβ) − 1 > 0` the discount-factor upper
+inequality is equivalent to `ωH / ωr ≤ q/(ζ + η)` (`gamma_upper_range_iff_ratio_upper`), hence
+the two forms of the A–C range agree (`gamma_range_iff_ratio_range`); positive strength gives the
+positive denominator (`zero_lt_two_rpow_zeta_mul_beta_sub_one`,
+`gamma_range_iff_ratio_range_of_pos`), and the range is nonempty exactly above the Section 7
+threshold (`gamma_range_nonempty_iff`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
