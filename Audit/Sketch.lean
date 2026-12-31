@@ -407,6 +407,7 @@ import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.PlanCumulativeDiscountStatics
+import Trial.Power.Axioms.PlanCumulativeGainStatics
 import Trial.Power.Axioms.PlanCumulativeStockStatics
 import Trial.Power.Axioms.PlanCumulativeUse
 import Trial.Power.Axioms.PlanHorizonComparison
@@ -513,6 +514,7 @@ import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
 import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
 import Trial.Power.Axioms.UniformBoxTruncation
 import Trial.Power.Axioms.UniformNoBanBox
+import Trial.Power.Axioms.WaitWeightCasoratian
 import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightMinMax
 import Trial.Power.Axioms.WaitWeightSecondOrder
@@ -636,6 +638,7 @@ import Trial.Power.OwnReference.StockOwnEtaSlice
 import Trial.Power.OwnReference.StockOwnEtaZetaGeneralBetaCompactness
 import Trial.Power.OwnReference.StockOwnEtaZetaSmallStrength
 import Trial.Power.OwnReference.StockOwnExactThreshold
+import Trial.Power.OwnReference.StockOwnExplicitCrossTuple
 import Trial.Power.OwnReference.StockOwnFilledGraph
 import Trial.Power.OwnReference.StockOwnFixedPointCorrespondence
 import Trial.Power.OwnReference.StockOwnFoldCalculus
@@ -676,6 +679,7 @@ import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
 import Trial.Power.OwnReference.FoldThresholdQuarter
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
+import Trial.Power.OwnReference.FoldThresholdUniformParameterBoxRates
 import Trial.Power.OwnReference.StockOwnGammaR
 import Trial.Power.OwnReference.StockOwnGammaRBranchContinuity
 import Trial.Power.OwnReference.StockOwnGammaRSmallStrength

@@ -1621,6 +1621,20 @@ error equals `20/81 − (1/81) 4^(−N)` (`eightNinths_roundOptimalLoss_error_di
 constant (`eightNinths_roundOptimalLossTruncationAsymptoticConst`) and is sharp
 (`eightNinths_roundOptimalLossTruncationAsymptoticConst_sharp`).
 
+`WaitWeightCasoratian.lean` (namespace `SafeAgents.TwoRates.WaitWeightCasoratian`): the exact
+Casoratian of the wait-weight recurrence,
+`w(K+1)^2 − w(K) w(K+2) = (a g)^(K+1)` for all real `a, g` (`waitWeight_casoratian`), via the
+merged second-order recurrence `waitWeight_succ_succ`; for nonnegative rates this is the
+log-concavity inequality (`waitWeight_mul_add_two_le_sq`) and for positive rates it is strict at
+every index (`waitWeight_mul_add_two_lt_sq`).
+
+`PlanCumulativeGainStatics.lean` (namespace `SafeAgents.TwoRates.CumulativeGainExample`):
+cumulative stock use across two gain parameters on a three-round rational slice. The larger-gain
+canonical plan has zero optimal ban (`roundOptimalBan_highGain`), explicit peak and prefix uses
+(`roundPeakD_highGain_three`, the `roundPrefixUse_highGain_{one,two,three}` evaluations), and every
+proper nonempty prefix uses strictly less stock at the larger gain while both plans consume the
+whole stock over all three rounds (`roundPrefixUse_gain_lt_example`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

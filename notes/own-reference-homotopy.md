@@ -2828,6 +2828,34 @@ the `n`th finite-time cross-tuple endpoint envelope is positively invariant unde
 there forever (`stockOwnIterFrom_mem_crossFixedPoint_endpointEnvelope_inter`,
 `stockOwnIterFrom_mem_crossFixedPoint_endpointEnvelope_inter_of_le`).
 
+`StockOwnExplicitCrossTuple.lean` (namespace `…ExplicitCrossTuple`): an explicit zero-gap
+cross-tuple orbit comparison at `γh = ζ = η = 1`, `γr = 2`. The unit-strength map has explicit
+losses, contraction constant `3/(14 log 2)` and unique fixed point `1/2`
+(`stockHoldLoss_two_numeric`, `stockUseLoss_two_numeric`,
+`stockOwnContractionConstant_two_numeric`, `stockOwnContractionConstant_two_numeric_lt_one`,
+`stockOwnExtremes_two_numeric`), the zero-strength map lies below it on the unit interval with
+explicit iterates (`stockOwnNext_zero_le_one_two_numeric`, `stockOwnIterHalf_zero_two_numeric`,
+`stockOwnIterFrom_zero_two_numeric_succ`), and the general cross-tuple envelope estimate becomes a
+geometric synchronisation bound with zero limiting gap
+(`stockOwnIterFrom_mem_explicit_crossEnvelope`, `dist_explicit_crossTuple_succ_le`,
+`dist_explicit_crossTuple_le`, `dist_explicit_unit_orbit_le_half`,
+`tendsto_dist_explicit_crossTuple_zero`).
+
+`FoldThresholdUniformParameterBoxRates.lean` (namespace `…FoldThresholdRates`): uniform
+first-order fold-threshold rates on a parameter box. With the parameter error `foldParameterError`
+and the joint Lipschitz estimate for `foldLossRatio`
+(`abs_foldLossRatio_sub_le_foldParameterError`), one constant works for the whole negative-power
+parameter box directly in the two parameter errors
+(`abs_foldLowerMobius_foldLossRatio_sub_le_uniform_parameter_box`,
+`abs_foldUpperMobius_foldLossRatio_sub_le_uniform_parameter_box`), with third-order error forms
+(`abs_foldLowerMobius_foldLossRatio_thirdOrder_remainder_le_uniform_parameter_box_of_error`,
+`abs_foldUpperMobius_foldLossRatio_thirdOrder_remainder_le_uniform_parameter_box_of_error`) and
+rational-box specialisations (`foldLowerThirdOrderBoxConst_rational_box`,
+`foldUpperThirdOrderBoxConst_rational_box`,
+`abs_foldLowerMobius_foldLossRatio_sub_le_uniform_rational_box`,
+`abs_foldUpperMobius_foldLossRatio_sub_le_uniform_rational_box`, with the slice values
+`foldLossRatio_zero_one_half_one`, `foldLossRatio_one_half_three_fifths_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
