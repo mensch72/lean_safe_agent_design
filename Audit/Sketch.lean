@@ -556,6 +556,7 @@ import Trial.Power.Axioms.WaitWeightSecondOrder
 import Trial.Power.Axioms.WaitWeightSeventhMoment
 import Trial.Power.Axioms.WaitWeightSixthMoment
 import Trial.Power.Axioms.WaitWeightSumConvolution
+import Trial.Power.Axioms.WaitWeightTenthMomentAndWeightedBinomials
 import Trial.Power.Axioms.WaitWeightThirdMoment
 import Trial.Power.Axioms.WaitWeightWeightedSelfConvolution
 import Trial.Power.Axioms.WorkedGeneralNoBanFiftyFiveSixtyFourths
@@ -628,6 +629,7 @@ import Trial.Power.OwnReference.ParCrossBranchFalseLaws
 import Trial.Power.OwnReference.ParCrossBranchSymmetry
 import Trial.Power.OwnReference.ParCrossLawPositiveStrength
 import Trial.Power.OwnReference.ParCurvedSecondOrderDefectRates
+import Trial.Power.OwnReference.ParCurvedThirdOrderDefectRates
 import Trial.Power.OwnReference.ParDriftedCurvedRefinements
 import Trial.Power.OwnReference.ParFiniteComponentBase
 import Trial.Power.OwnReference.ParFiniteComponentExample
@@ -758,12 +760,14 @@ import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
 import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
 import Trial.Power.OwnReference.FoldMobiusConjugacy
 import Trial.Power.OwnReference.FoldMobiusCrossRatio
+import Trial.Power.OwnReference.FoldMobiusExactIterates
 import Trial.Power.OwnReference.FoldMobiusLoci
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
 import Trial.Power.OwnReference.FoldSensitivityDerivativeBounds
 import Trial.Power.OwnReference.FoldThresholdGapBounds
 import Trial.Power.OwnReference.FoldThresholdGapPeakAudit
+import Trial.Power.OwnReference.FoldThresholdGapThreePeakAudit
 import Trial.Power.OwnReference.FoldThresholdLipschitzBox
 import Trial.Power.OwnReference.FoldThresholdMobiusAlgebra
 import Trial.Power.OwnReference.FoldThresholdMobiusComposition
@@ -871,11 +875,13 @@ import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily
 import Trial.Power.OwnReference.UniformBoxOneTwentyEighthQuarticCertificates
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
 import Trial.Power.OwnReference.UniformBoxQuarticThetaNonUnitCertificates
+import Trial.Power.OwnReference.UniformBoxQuinticThetaCertificates
 import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates
 import Trial.Power.OwnReference.UniformBoxThreeQuartersSixtyFourthCubicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxTwoThirdsFortyEighthNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxTwoThirdsSixtyFourthCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
+import Trial.Power.OwnReference.WaitWeightPlanFoldElevenTwentyThirdsBridge
 import Trial.Power.OwnReference.WaitWeightPlanFoldFreshBridge
 import Trial.Power.OwnReference.ZeroSetProjection
 import Trial.Power.Bases

@@ -2155,6 +2155,13 @@ prefix and suffix comparisons have sharp iff thresholds with boundary and revers
 `fresh5_crossThetaStock_prefix_one_boundary_and_reversal`,
 `fresh5_crossThetaStock_suffix_four_boundary_and_reversal` and the remaining lemmas).
 
+`WaitWeightTenthMomentAndWeightedBinomials.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightTenthMomentAndWeightedBinomials`): the exact tenth wait-weight moment
+with its diagonal form (`waitWeight_tenthMoment`, `waitWeight_tenthMoment_diag`) and four
+binomial-index generating and convolution laws:
+`waitWeight_binomial_cross_index_generating`, `waitWeight_binomial_index_generating`,
+`waitWeight_binomial_index_sum` and `waitWeight_binomial_cross_index_sum`.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

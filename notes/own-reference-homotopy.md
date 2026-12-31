@@ -4024,6 +4024,81 @@ on `[0, 24/5]` and strictly increasing on `[29/6, ∞)`, the third derivative is
 `middleCubicNormalizedGapFifthDeriv_seventeen_sixtythirds`,
 `middleCubicNormalizedGapFifthDeriv_one`).
 
+`FoldThresholdGapThreePeakAudit.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldGapThreePeakAudit`
+or the file's namespace): the three-peak audit of the fold-threshold separation at `γh = 3`,
+`ζ = η = 1`: `stockLossS_lt_stockLossC_three_gap_audit`, the peak `lossPeakGamma_three_gap_audit`
+(`3/2`), the peak value strictly smaller than at any other positive discount
+(`stockOwnFoldThresholdGap_three_three_halves_lt_of_ne`), strict antitonicity on the left and strict
+monotonicity on the right (`stockOwnFoldThresholdGap_three_strictAntiOn_left`,
+`stockOwnFoldThresholdGap_three_strictMonoOn_right`), the peak value as `IsLeast` over all positive
+discounts (`stockOwnFoldThresholdGap_three_isLeast_on_positive`) and explicit rational witnesses
+refuting global monotonicity and antitonicity, including on the positive discounts only
+(`not_monotone_stockOwnFoldThresholdGap_gammaR_three_one_one`,
+`not_antitone_stockOwnFoldThresholdGap_gammaR_three_one_one`,
+`not_monotoneOn_stockOwnFoldThresholdGap_gammaR_three_one_one_positive`,
+`not_antitoneOn_stockOwnFoldThresholdGap_gammaR_three_one_one_positive`).
+
+`FoldMobiusExactIterates.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldMobiusExactIterates`):
+closed-form iterates of the fold argument maps. With explicit denominator positivity
+(`upperIterateDenominator_pos`, `lowerIterateDenominator_pos`), the upper map at `L = 1/6` and the
+lower map at `L = 2/3` satisfy
+`(foldUpperArgMap (1/6))^[n] 0 = (4^n - 3^n)/(3 * 4^n - 2 * 3^n)` and
+`(foldLowerArgMap (2/3))^[n] 0 = 2 (4^n - (-3)^n)/(6 * 4^n + (-3)^n)`
+(`foldUpperArgMap_oneSixth_iterate_zero`, `foldLowerArgMap_twoThirds_iterate_zero`).
+
+`ParCurvedThirdOrderDefectRates.lean` (namespace `SafeAgents.Constrained.ParCurvedThirdOrderDefectRates`):
+third-order defect rates along curved `Par` paths. The cubic exponential Taylor limit
+`t^3 (exp (a/t) - 1 - a/t - (a/t)^2/2) -> a^3/6` (`tendsto_mul_cube_exp_div_sub_one_sub_sub`); for
+`S > 0`, `t^3 ((1 - sigmoid (t S + R + C/t)) / exp (-(t S + R)) - 1 + C/t - (C/t)^2/2) -> -C^3/6`
+(`tendsto_curved_sigmoid_defect_third_order`), lifted to every two-action curved `Par` strength path
+(`tendsto_curve_one_sub_law_defect_third_order`) and to the explicit high-point path
+(`tendsto_high_law_curved_defect_third_order`).
+
+`WaitWeightPlanFoldElevenTwentyThirdsBridge.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FreshWaitWeightPlanFoldBridge` or the file namespace): a further
+fresh rational bridge at `(3, 1, 11/23, 1)`. Unit-rate wait weights `34/23` and `903/529`
+(`waitWeight_eleven_twentythirds_one`, `waitWeight_eleven_twentythirds_two`), pure and
+terminal-inclusive round losses `256/529 = (16/23)^2` and `2025/2116 = (45/46)^2`
+(`stockHoldLoss_three_one_eleven_twentythirds_one`,
+`stockUseLoss_three_one_eleven_twentythirds_one`,
+`roundLossThrough_hold_three_one_eleven_twentythirds_one`,
+`roundLossThrough_use_three_one_eleven_twentythirds_one`), the closed mixed own loss and reference
+(`stockOwnLoss_three_one_eleven_twentythirds_one`,
+`stockOwnLoss_three_one_eleven_twentythirds_one_closed`,
+`stockOwnRef_three_one_eleven_twentythirds_one`), the loss ratio `1024/2025`
+(`stockOwnLossRatio_three_one_eleven_twentythirds_one`) with its rational square roots, and the exact
+upper and lower fold thresholds (`(77/13) log 2` among them) and their gap (the remaining theorems of
+the file).
+
+`UniformBoxQuinticThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxQuinticThetaCertificates`): certificates on the
+quintic-`Θ` box `B = 2`, `ρ = 1/256`, `Θ = 5` and its endpoint tuple `(1, 1, 1/256, 5, 2)`. Exact
+losses and linear pointwise constant `7967 β/(263172 log 2)`
+(`stockHoldLoss_oneOneTwoFiftySixthQuinticTuple`,
+`stockUseLoss_oneOneTwoFiftySixthQuinticTuple`,
+`stockOwnContractionConstant_oneOneTwoFiftySixthQuinticTuple`,
+`stockOwnContractionConstant_oneOneTwoFiftySixthQuinticTuple_two`), box membership and uniform factor
+`1/(16 log 2)` (`oneOneTwoFiftySixthQuinticTuple_mem_uniformBox`,
+`uniformBoxContractionFactor_twoTwoFiftySixthQuinticBox`), rational windows for `log 2`, the box
+factor and the endpoint constant (`log_two_quintic_window`,
+`uniformBoxContractionFactor_twoTwoFiftySixthQuinticBox_window` and the remaining windows), all box
+members have pointwise constant below `1/11`, no uniform bound at most `87/1000` holds, the endpoint
+ratio is `63736/65793` with exact gap and strict non-attainment
+(`twoTwoFiftySixthQuinticBox_stockOwnContractionConstant_lt_eleventh`,
+`not_twoTwoFiftySixthQuinticBox_uniform_bound_87_1000`,
+`stockOwnContractionConstant_oneOneTwoFiftySixthQuinticTuple_ratio`,
+`uniformBoxContractionFactor_sub_oneOneTwoFiftySixthQuinticTuple`,
+`stockOwnContractionConstant_oneOneTwoFiftySixthQuinticTuple_lt_uniformBox`), the linear contraction
+threshold, unique fixed points, six-step millionth certificates and the explicit majorant
+`(1/11)^n` are recorded, and a new algebraic law shows that halving the stock rate while raising the
+discount cap by one leaves the uniform factor unchanged, relating this box to the merged quartic box
+at rate `1/128`
+(`uniformBoxContractionFactor_halve_rate_succ_theta`,
+`uniformBoxContractionFactor_twoTwoFiftySixthQuinticBox_eq_oneTwentyEighthQuarticBox`,
+`uniformBoxContractionFactor_twoTwoFiftySixthQuinticBox_eq_thetaThreeBox`,
+`twoTwoFiftySixthQuinticBox_subset_rateDoubledBox`,
+`uniformBoxContractionFactor_twoTwoFiftySixthQuinticBox_rateDoubled` and the remaining theorems).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
