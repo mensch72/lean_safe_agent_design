@@ -2217,6 +2217,38 @@ wait-weight sequence and for cross-convolutions, with their `x = 1` specialisati
 `waitWeight_binomial_cross_cube_index_generating`,
 `waitWeight_binomial_cross_cube_index_sum`).
 
+
+`WaitWeightThirteenthMomentAndFourthBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightThirteenthMomentAndFourthBinomialIndexMoments`): the exact
+thirteenth wait-weight moment with correction polynomial `waitWeightThirteenthQ` and recursion
+`waitWeightThirteenthQ_rec`, the division-free identity `waitWeight_thirteenthMoment` for arbitrary
+real rates and every horizon, its diagonal Faulhaber form `waitWeight_thirteenthMoment_diag`, and
+the all-order division-free binomial transforms weighted by the fourth power of the index for a
+single wait-weight sequence and for cross-convolutions, with their `x = 1` specialisations
+(`waitWeight_binomial_quartic_index_generating`, `waitWeight_binomial_quartic_index_sum`,
+`waitWeight_binomial_cross_quartic_index_generating`,
+`waitWeight_binomial_cross_quartic_index_sum`).
+
+`CrossThetaSevenEighthsGeneral.lean` (namespace `SafeAgents.TwoRates.CrossThetaSevenEighthsGeneral`):
+general-exponent cross-discount comparisons on the fresh non-balanced three-round slice `a = 7/8`,
+`g = 1/64`, keeping `theta > 0` arbitrary. The first-interior base is `1/8` and the geometric ratio
+`k = (1/64)^(1/(theta+1))`, both strictly increasing in `theta` (`nb7_roundK_strictMono`,
+`nb7_roundC0_strictMono`, `nb7_roundD_strictMono`), the no-ban regime holds for every `theta > 0`
+(`nb7_threshold`, `nb7_ban_eq_zero`, `nb7_plan_eq_cand`), and both proper prefixes strictly decrease
+and both proper suffixes strictly increase between arbitrary `0 < theta < theta'` at every positive
+stock (`nb7_prefix_one_strictAnti`, `nb7_prefix_two_strictAnti`, `nb7_suffix_one_strictMono`,
+`nb7_suffix_two_strictMono`, `nb7_prefix_full`). With `s = sqrt 2` and `t = sqrt s`, the exact
+values at `theta = 1` are `k = 1/8`, `c0 = s/4`, `D = (256 + 9 s)/256`, and at `theta = 3` are
+`k = s/4`, `c0 = t/2`, `D = (64 + 4 t + s t)/64` (`nb7_k_one`, `nb7_c0_one`, `nb7_D_one`,
+`nb7_k_three`, `nb7_c0_three`, `nb7_D_three`), with exact algebraic cross-theta-stock
+if-and-only-if thresholds and positive boundary and reversal witnesses
+(`nb7_crossThetaStock_prefix_one_three_one_iff`,
+`nb7_crossThetaStock_prefix_two_three_one_iff`,
+`nb7_crossThetaStock_suffix_one_one_three_iff`,
+`nb7_crossThetaStock_suffix_two_one_three_iff`, `nb7_prefix_one_boundary_and_reversal`,
+`nb7_prefix_two_boundary_and_reversal`, `nb7_suffix_one_boundary_and_reversal`,
+`nb7_suffix_two_boundary_and_reversal`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
