@@ -2278,6 +2278,25 @@ stays in it forever (`stockOwnIterFrom_mem_fixedPoint_endpointEnvelope_inter`,
 `stockOwnIterFrom_mem_fixedPoint_endpointEnvelope_inter_of_le`); in the unique-fixed-point regime
 every pair of physical orbits collapses uniformly (`exists_stockOwnIterFrom_pair_dist_lt_of_unique`).
 
+`ParReferenceInflection.lean` (namespace `…Constrained.ParOwnBranch`): inflection structure of the
+explicit `Par` reference branches. Transporting the sigmoid convexity/concavity through the affine
+changes of variable and value gives strict convexity on `Iic 0` and strict concavity on `Ici 0` for
+the unpenalised and middle branches (`strictConvexOn_highRef_Iic_zero`,
+`strictConcaveOn_highRef_Ici_zero`, `strictConvexOn_lowRef_Iic_zero`,
+`strictConcaveOn_lowRef_Ici_zero`, `strictConvexOn_midRef_Iic_zero`,
+`strictConcaveOn_midRef_Ici_zero`), with inflection at `−1` for the penalised branches
+(`strictConvexOn_penaltyHighRef_Iic_neg_one`, `strictConcaveOn_penaltyHighRef_Ici_neg_one`,
+`strictConvexOn_penaltyLowRef_Iic_neg_one`, `strictConcaveOn_penaltyLowRef_Ici_neg_one`).
+
+`StockOwnMiddleCubicSecondOrderStatics.lean` (namespace `…MiddleCubicSecondOrderStatics`):
+second-order statics of the middle-cubic critical points. On the nonnegative critical-discriminant
+branch (`criticalCoefficientDomain_eq_Iic`) the lower critical point is strictly convex and the
+upper one strictly concave in the linear coefficient
+(`strictConvexOn_monicCubicLowerCriticalPoint`, `strictConcaveOn_monicCubicUpperCriticalPoint`,
+`convexOn_monicCubicLowerCriticalPoint`, `concaveOn_monicCubicUpperCriticalPoint`), with explicit
+midpoint second-order inequalities (`monicCubicLowerCriticalPoint_midpoint_second_order_lt`,
+`monicCubicUpperCriticalPoint_midpoint_second_order_lt`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

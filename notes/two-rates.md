@@ -1182,6 +1182,26 @@ sharpness of the finite-play account bounds. The canonical chain `constantPlay` 
 constant valid for all chains and horizons (`mul_inv_le_of_forall_constantPlay_account_le`,
 `mul_inv_le_of_forall_chain_account_le`).
 
+`TwoRatesAccountComparison.lean` (namespace `SafeAgents.TwoRates`): comparison principles for the
+step-by-step account. The account is monotone in every new increment when the step factors are
+nonnegative (`accountAlong_le_of_increments_le`) and in every step factor when the original factors
+and increments are nonnegative (`accountAlong_le_of_factors_le`), and a strict increase at one
+increment with positive remaining weight makes the account strictly larger
+(`accountAlong_lt_of_increments_lt`).
+
+`TwoRatesFixedStateStockValue.lean` (namespace `SafeAgents.TwoRates`): the fixed-state least-loss
+value as a function of the stock bound. Mixing feasible plans across stock bounds
+(`roundPlanFrom_roundMix_stock`) gives value convexity in the stock
+(`roundFixedStateValue_stock_mix_le`, `convexOn_roundFixedStateValue_stock_of_feasible`), and
+enlarging the stock gives antitonicity (`roundFixedStateValue_le_of_stock_le`,
+`antitoneOn_roundFixedStateValue_stock_of_feasible`); on open feasible stock domains the value is
+locally Lipschitz and continuous (`locallyLipschitzOn_roundFixedStateValue_stock_of_feasible`,
+`continuousOn_roundFixedStateValue_stock_of_feasible`,
+`continuousAt_roundFixedStateValue_stock_of_feasible`), in particular on `Ioi (K x)` for `a < 1`
+(`convexOn_roundFixedStateValue_stock_Ioi_of_lt_one`,
+`antitoneOn_roundFixedStateValue_stock_Ioi_of_lt_one`,
+`continuousOn_roundFixedStateValue_stock_Ioi_of_lt_one`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
