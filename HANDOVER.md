@@ -230,6 +230,14 @@ relationship between the two gammas narrowly?"
   policy without a common `W₀` (`steady_unique_varyingPower_without_common`).
   `EndlessCountPowerInvariance.lean`: counts and present power depend on the policy only through
   the waypoint terms (`powerOf_eq_of_wayTermsOn`, `powerOf_eq_of_noHand`).
+  `Trial/Rules/EndlessVaryingPowerCriterion.lean`: common-value criterion for `VaryingPowerChain`
+  with arbitrary positive `ζ`, `p₀` (`commonValue_iff`: upper factor one or equal upper
+  durations; `commonValue_iff_upper_durations_eq`). `EndlessPoweredCommonCharacterization.lean`:
+  criterion for the self-loop/exit chain (`commonValue_iff_factors`, `commonValue_iff`: for `ζ > 0`
+  exactly `η = 0` and `v = 1 / ωr`; `no_common_of_eta_ne_zero`). `EndlessPoweredRoomConstant.lean`:
+  exact criterion when durations agree within each room (`common_low_iff_of_room_constant`).
+  `EndlessCommonValueAction.lean`: policy-free action-wise fixed-point criterion
+  (`common_iff_actionEquations`).
   `Trial/Rules/TeamContinuum.lean`: existence of a following team behaviour on an arbitrary state
   type (`exists_follows_of_rank`) and its ℝ instance with compact local solution sets
   (`continuum_local_and_global_existence`). `TeamPresentWeak.lean`: weak interplay with

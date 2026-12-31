@@ -1512,12 +1512,15 @@ import Trial.Rules.DamageRule
 import Trial.Rules.DamageSeveral
 import Trial.Rules.EndlessChain
 import Trial.Rules.EndlessCommonValue
+import Trial.Rules.EndlessCommonValueAction
 import Trial.Rules.EndlessConstantBaseline
 import Trial.Rules.EndlessConstantPower
 import Trial.Rules.EndlessCountPowerInvariance
 import Trial.Rules.EndlessHarm
 import Trial.Rules.EndlessMultiRoom
 import Trial.Rules.EndlessPoweredChain
+import Trial.Rules.EndlessPoweredRoomConstant
+import Trial.Rules.EndlessPoweredCommonCharacterization
 import Trial.Rules.EndlessPoweredSeparation
 import Trial.Rules.EndlessPoweredUnique
 import Trial.Rules.EndlessRoom
@@ -1541,6 +1544,7 @@ import Trial.Rules.EndlessRuleZeroBeta
 import Trial.Rules.EndlessTripleChain
 import Trial.Rules.EndlessVaryingPowerCommon
 import Trial.Rules.EndlessVaryingPowerCounterexample
+import Trial.Rules.EndlessVaryingPowerCriterion
 import Trial.Rules.FinestState
 import Trial.Rules.HierAccount
 import Trial.Rules.HierAccountDegree

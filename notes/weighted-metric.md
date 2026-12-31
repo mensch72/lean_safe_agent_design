@@ -956,15 +956,40 @@ no function solves the recursion for every lawful policy and count solution
 the count recursion reads the policy only through the waypoint terms (`CountsOn.of_wayTermsOn`,
 `CountsOn.unique_of_wayTermsOn`), so present power is independent of the lawful policy and of the
 chosen count solution under `NoHand` (`powerOf_eq_of_noHand`) while still varying by situation. A
-characterisation of when a varying-power model admits a common `W₀` remains open.
-`Trial/Rules/EndlessPoweredChain.lean` builds a one-way three-state chain whose two move
-situations have different fixed powers (`poweredData`, `waypoints`, `goalCount`,
+characterisation of when a varying-power model admits a common `W₀` was open; for the two
+three-state models it is settled below. `Trial/Rules/EndlessPoweredChain.lean` builds a one-way
+three-state chain whose two move situations have different fixed powers (`poweredData`, `waypoints`, `goalCount`,
 `counts_eq_goalCount`, `powerOf_upper`, `powerOf_lower`), proves the powered room equation has a
 unique positive root (`poweredRoom_ratio_unique`) and computes the rule ratios at both situations
 (`rule_upper_ratio`, `rule_lower_ratio`). `Trial/Rules/EndlessPoweredUnique.lean` proves the
 backward uniqueness for this chain: any two steady policies agree (`steady_policy_unique`,
 `steady_exactly_one_of_positiveDurations`) for `0 ≤ β ≤ η`, `ξ ≠ 0`, `p₀ > 0`, `v > 0` and
 positive durations, without `SameTime`.
+
+**New on main.** The common-value question is settled for both three-state models.
+`Trial/Rules/EndlessVaryingPowerCriterion.lean` treats the `VaryingPowerChain` of
+`EndlessVaryingPowerCommon.lean` at the edge baseline `1 / ωr` with arbitrary positive `ζ`, `p₀`
+and durations: the upstream count is `1 + (1 / p₀)^(1 − ζ)` (`upperCount`), and a common `W₀`
+exists exactly when the upstream power factor is one or the two upper durations agree
+(`commonValue_iff`); for positive `η` exactly when the upper durations agree
+(`commonValue_iff_upper_durations_eq`), at `η = 0` for all durations
+(`commonValue_of_eta_eq_zero`), with agreement of steady values and a unique steady policy
+(`steady_values_unique_general`, `steady_exactly_one_general`) and no comparison of `β` and `η`.
+`Trial/Rules/EndlessPoweredCommonCharacterization.lean` treats the self-loop/exit chain
+`poweredData` with arbitrary edge value `v`: a common `W₀` exists exactly when
+`upperFactor m = lowerFactor m` and `v = lowerFactor m / ωr` (`commonValue_iff_factors`), which
+for positive `ζ` says `η = 0` and `v = 1 / ωr` (`commonValue_iff`), so `η ≠ 0` obstructs a common
+value at every positive duration (`no_common_of_eta_ne_zero`); the zero-`η` case gives agreeing
+steady values and one steady policy (`steady_values_unique_of_eta_eq_zero`,
+`steady_exactly_one_of_eta_eq_zero`). `Trial/Rules/EndlessPoweredRoomConstant.lean`: if the two
+durations agree within each room (the rooms may differ), the exact condition is
+`upperFactor m = ωr · v` and `lowerFactor m = ωr · v` (`common_low_iff_of_room_constant`), with
+a no-common/uniqueness separation at durations 1 and 2 and an `η = 0`, `β = 2` example that has
+a common value and one steady policy. `Trial/Rules/EndlessCommonValueAction.lean`: when the
+present power does not depend on the lawful policy or the count solution, a common `W₀` is the
+same as a solution of the action-wise fixed-point equations (`ActionEquations`,
+`common_iff_actionEquations`, `common_iff_reference_actionEquations`), the same for action-wise
+menu independence (`common_of_moveLawsIndependent`).
 
 ### 7.2 When it is uncertain which of several models holds
 
