@@ -378,6 +378,7 @@ import Trial.Parallel.SubMoveWait
 import Trial.Parallel.TickProduct
 import Trial.Parallel.UnitDiscount
 import Trial.Power.AdversaryPlayers
+import Trial.Power.Axioms.AccountFactorComparison
 import Trial.Power.Axioms.ContinuousStockQuadrature
 import Trial.Power.Axioms.ContinuousStockInfiniteHorizon
 import Trial.Power.Axioms.Counters
@@ -407,6 +408,7 @@ import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.PlanSupportAndUseDynamics
+import Trial.Power.Axioms.PlanUseHorizonMonotonicity
 import Trial.Power.Axioms.PlanUseStatics
 import Trial.Power.Axioms.PlanValueMonotonicity
 import Trial.Power.Axioms.ReciprocalGeomSum
@@ -519,10 +521,12 @@ import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.LossRatioExplicitSharpness
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessEight
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessFiveEighths
+import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoFifths
 import Trial.Power.OwnReference.LossRatioExplicitSharpnessTwoThirds
 import Trial.Power.OwnReference.MonotoneParameterProjection
 import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParAggregationCrossClassRegimes
+import Trial.Power.OwnReference.ParAggregationGlobalRegimes
 import Trial.Power.OwnReference.ParAggregationRigidity
 import Trial.Power.OwnReference.ParBranchCollapseRefinements
 import Trial.Power.OwnReference.ParBranchDifferenceRefinements

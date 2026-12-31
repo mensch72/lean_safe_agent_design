@@ -1391,6 +1391,32 @@ Minimiser uniqueness is recorded in both regimes
 `IsMinOn` statements themselves are those of `TwoRatesFixedStateGeneralGlobal.lean` and are not
 duplicated here.
 
+`AccountFactorComparison.lean` (namespace `SafeAgents.TwoRates`): strict comparison of the
+step-by-step accounts in their step factors. Suffix products are monotone in the factors when the
+original factors are nonnegative (`accountWeight_le_of_factors_le`) and strictly increase when a
+factor inside the interval is strictly increased while all original factors are positive
+(`accountWeight_lt_of_factors_lt`); the account strictly increases when the changed factor belongs
+to the suffix weight of a positive increment, no factor decreases and all increments are
+nonnegative (`accountAlong_lt_of_factors_lt`). The two general-account recursions agree
+(`playAccount_eq_accountAlong`), with the weak and strict comparisons in the `playAccount`
+formulation (`playAccount_le_of_factors_le`, `playAccount_lt_of_factors_lt`).
+
+`PlanUseHorizonMonotonicity.lean` (namespace `SafeAgents.TwoRates`): horizon monotonicity of dated
+use. Exact formulas give dated use at the terminal date, before the first crossing, at the first
+active date after the crossing and strictly after it, for both the finite and infinite canonical
+plans (`roundUse_roundOptimalPlan_of_succ_eq`, `roundUse_roundOptimalPlan_cap_terminal`,
+`roundUse_roundOptimalPlan_at_firstCrossing`, `roundUse_roundOptimalPlan_of_tail`,
+`roundUse_roundOptimalPlanInf_at_firstCrossing`, `roundUse_roundOptimalPlanInf_of_tail`). If `t`
+is active in the shorter horizon then its dated use is strictly smaller on every longer horizon
+(`roundUse_roundOptimalPlan_lt_of_horizon_lt`, `roundUse_roundOptimalPlan_succ_lt`), assembled
+from the terminal and stable-tail cases (`roundUse_roundOptimalPlan_lt_of_horizon_lt_of_terminal`,
+`roundUse_roundOptimalPlan_lt_of_horizon_lt_of_stable`); finite-horizon dated use is strictly above
+its infinite-horizon limit on the active dates and weakly above it everywhere
+(`roundUse_roundOptimalPlanInf_lt_of_active`, `roundUse_roundOptimalPlanInf_le_of_lt`,
+`roundUse_roundOptimalPlanInf_lt_of_terminal`, `roundUse_roundOptimalPlanInf_lt_of_stable`), and
+the dated-use truncation error strictly decreases with the horizon
+(`dist_roundUse_roundOptimalPlan_lt_of_horizon_lt`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

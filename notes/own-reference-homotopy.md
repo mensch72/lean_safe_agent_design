@@ -2545,6 +2545,29 @@ reference (`midRef_lt_anyExtremaTotal_of_generalFixedPoint_at_parMidPowerOnly_of
 a second-overseer fixed point puts every general/dual totalised extremum strictly above it
 (`midRef_lt_generalExtremaTotal_of_secondFixedPoint_at_parMidPowerOnly_of_endpoint_lt`).
 
+`LossRatioExplicitSharpnessTwoFifths.lean` (namespace `…ExplicitLossRatioSharpnessTwoFifths`): a
+third rational sharpness witness for the uniform loss ratio, at `S = 2/5`, `c = 4/5`. The positive
+stationary point is `γ = 1` (`lossPeakGamma_two_fifths_four_fifths`), the optimal and uniform loss
+ratios are `1/2` (`optimalLossRatio_two_fifths_four_fifths`,
+`uniformLossRatio_two_fifths_four_fifths`), the quadratic loss ratio attains `1/2` at the peak
+(`quadraticLossRatio_two_fifths_four_fifths_one`), the exact defect is `(1/5)(γ − 1)^2`
+(`optimalLossRatio_sub_gap_two_fifths_four_fifths`), giving the half bound
+(`loss_gap_le_one_half_two_fifths_four_fifths`), equality exactly at `γ = 1`
+(`loss_gap_eq_one_half_iff_two_fifths_four_fifths`), strictness elsewhere
+(`loss_gap_lt_one_half_of_ne_one_two_fifths_four_fifths`) and sharpness of `1/2`
+(`one_half_le_of_forall_loss_gap_bound_two_fifths_four_fifths`).
+
+`ParAggregationGlobalRegimes.lean` (namespace `SafeAgents.Constrained.SwitchOwn.Aggregations`):
+the global constant-regime alternative under strict endpoint dominance. A finite Boolean argument
+shows that componentwise dominance with one strict inequality forces equal general endpoint
+capabilities or equal second-overseer endpoint capabilities
+(`firstCan_eq_or_secondCan_eq_of_endpoint_lt`); equal general endpoint capabilities make both
+totalised general extrema `1/2` at every real strength
+(`generalExtremaTotal_eq_half_of_firstCan_eq`), and transporting through the merged dual and
+second-overseer collapse identities gives that at least one whole cross-class family of totalised
+extrema — general and minimum-dual, or maximum-aggregation and second-overseer — is constant at
+`1/2` at every real strength (`generalDualOrAnySecondExtremaTotal_eq_half_of_endpoint_lt`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
