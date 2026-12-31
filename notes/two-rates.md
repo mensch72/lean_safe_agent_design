@@ -1164,6 +1164,24 @@ Whenever feasible, the decay profile is globally least-loss
 two-round loss formulas (`roundLoss_roundDecayPlan_two`, `roundLoss_roundDecayPlan_two_eq`,
 `roundLeastLossFrom_two_loss_eq_of_one_lt`).
 
+`TwoRatesFixedStateBoundary.lean` (namespace `SafeAgents.TwoRates`): behaviour of the fixed-state
+value at the feasibility boundary. On a positive horizon the value vanishes exactly outside the
+feasible set (`roundFixedStateValue_eq_zero_iff_not_feasible`,
+`roundFixedStateValue_eq_zero_iff_of_lt_one`); for two rounds the explicit regime formulas give
+strict comparative statics in the initial count and in the stock bound
+(`roundFixedStateValue_two_eq_of_le`, `roundFixedStateValue_two_eq_of_ge`,
+`roundFixedStateValue_two_lt_of_lt_of_le`, `roundFixedStateValue_two_lt_of_stock_lt_of_ge`,
+`roundFixedStateValue_two_eq_of_stock_le_of_le`) and divergence at the stock feasibility boundary
+(`tendsto_roundFixedStateValue_two_nhdsLT`).
+
+`TwoRatesAccountFiniteSharpness.lean` (namespace `SafeAgents.TwoRates.FiniteHeightAccount.Sharpness`):
+sharpness of the finite-play account bounds. The canonical chain `constantPlay` attains
+`horizonBound M R N` exactly (`constantPlay_account`) and no smaller `N`-edge bound suffices
+(`horizonBound_le_of_forall_account_le`); for `0 ≤ R < 1` its accounts converge
+(`tendsto_constantPlay_account`) and the contracting uniform bound `M/(1 − R)` is the least
+constant valid for all chains and horizons (`mul_inv_le_of_forall_constantPlay_account_le`,
+`mul_inv_le_of_forall_chain_account_le`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

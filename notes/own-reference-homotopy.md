@@ -2258,6 +2258,26 @@ bounds: the lower threshold has a second-order expansion
 (`abs_stockOwnFoldLowerStrengthThreshold_gammaR_zero_secondOrder_le`) and the product `γr` times the
 upper threshold does too (`abs_mul_stockOwnFoldStrengthThreshold_gammaR_zero_secondOrder_le`).
 
+`ParStrictFixedPointSeparationAboveHalf.lean` (namespaces `…SwitchOwnTopological` and
+`…SwitchOwn.Aggregations`): strict aggregation separation at every point above `1/2`. At positive
+strength a general fixed point strictly above `1/2` has strictly negative exponent gap
+(`delta_neg_of_fixedPoint_of_gt_half`), no such fixed point exists in the decreasing orientation
+(`not_generalFixedPoint_of_gt_half_of_decreasing`), and strict endpoint dominance separates the
+general/second, general/any, dual/second and dual/any fibres at every `x > 1/2`
+(`not_generalFixedPoint_and_secondFixedPoint_of_gt_half_of_endpoint_lt`,
+`not_generalFixedPoint_and_anyFixedPoint_of_gt_half_of_endpoint_lt`,
+`not_dualFixedPoint_and_secondFixedPoint_of_gt_half_of_endpoint_lt`,
+`not_dualFixedPoint_and_anyFixedPoint_of_gt_half_of_endpoint_lt`) with the unified class-separation
+statement `not_generalOrDual_and_secondOrAny_of_gt_half_of_endpoint_lt`.
+
+`StockOwnTrappingRefinements.lean` (namespace `…OwnFixedPoint.TrappingRefinements`): refined
+trapping regions for the stock own-reference iteration. The intersection of a fixed-point interval
+with a finite-time endpoint envelope is positively invariant
+(`stockOwnNext_mapsTo_fixedPoint_endpointEnvelope_inter`), so an orbit entering the intersection
+stays in it forever (`stockOwnIterFrom_mem_fixedPoint_endpointEnvelope_inter`,
+`stockOwnIterFrom_mem_fixedPoint_endpointEnvelope_inter_of_le`); in the unique-fixed-point regime
+every pair of physical orbits collapses uniformly (`exists_stockOwnIterFrom_pair_dist_lt_of_unique`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
