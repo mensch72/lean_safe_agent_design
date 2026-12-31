@@ -1503,6 +1503,7 @@ import Trial.Rules.EndlessCommonValue
 import Trial.Rules.EndlessConstantBaseline
 import Trial.Rules.EndlessConstantPower
 import Trial.Rules.EndlessCountPowerInvariance
+import Trial.Rules.EndlessHarm
 import Trial.Rules.EndlessMultiRoom
 import Trial.Rules.EndlessPoweredChain
 import Trial.Rules.EndlessPoweredSeparation
@@ -1596,6 +1597,8 @@ import Trial.Rules.LedgerMany
 import Trial.Rules.LedgerSharp
 import Trial.Rules.LedgerSoft
 import Trial.Rules.LedgerTwoPersonOffers
+import Trial.Rules.LedgerTwoPersonSynthesis
+import Trial.Rules.LedgerTwoPersonValue
 import Trial.Rules.Losses
 import Trial.Rules.OverseerPlans
 import Trial.Rules.OverseerPlansExample

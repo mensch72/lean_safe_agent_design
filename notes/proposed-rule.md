@@ -1146,7 +1146,20 @@ attains it, so the one-step value is `G/2` (`oneStepValue_le_half`, `oneStepValu
 positive update is not an `own` offer (`bothOffer_not_own`). `Trial/Rules/LedgerFairOwn.lean`
 gives, for fair one-person-help offers, the record rule a `cosh` bound (`fair_ledger_loss_cosh`)
 strictly below `G √(n ln 2 / 2)` at the strength of `ledger_loss` (`fair_ledger_loss_lt_generic`),
-and the one-step value `1/2` (`fairValue_one`). The two-person constant remains open.
+and the one-step value `1/2` (`fairValue_one`). `Trial/Rules/LedgerTwoPersonValue.lean` defines
+the finite-horizon two-person shortfall game value (the adversary chooses a valid two-action
+offer, the robot the better action, terminal cost the larger shortfall): one step at the origin is
+`G/2` (`value_one_origin`), the value is monotone in the state and the horizon (`value_mono`,
+`value_horizon_mono`), and the exponential potential gives `value G n (0,0) ≤ G √(n log 2 / 2)`
+(`exists_potential_le`, `value_le_log_potential`, `value_sqrt`).
+`Trial/Rules/LedgerTwoPersonSynthesis.lean` records the explicit two-person lower bounds that
+follow from `two_kinds`: `(1/8) G √n` and the sharper `1/(4√3) G √n`
+(`two_person_no_lot_lower_bound_eighth`, `two_person_no_lot_lower_bound_sharp_constant`), and the
+one-step upper bound in `due`/`got` form (`two_person_one_step_upper`). The two-person constant
+remains open. For recurring situations, `Trial/Rules/EndlessHarm.lean` gives a policy-dependent
+reading of the contribution to harm from the limit of finite cuts (`limitHarm`, `policyHarm`): in
+the three-policy room away is harmful and the reading picks exactly one of the three policies by
+least long-term value (`three_policyHarm_fits_and_unique_least_pick`).
 
 *The same with probabilities.* `softLedger` draws the action, with probabilities proportional to
 `lot(a) · after(a)^(−γ)`. Here `after(a)` is the sum above after the action `a`. For `γ = 0` this is
@@ -2213,8 +2226,13 @@ What this means for the other parts of the rule:
 * With the own values there may be several solutions. Several sentences pick one of them (Section
   6); they stand side by side, too.
 * **[open]** Several principals: with a record (Section 9.3), the least loss for a fixed number of
-  persons, for example two. Where situations recur (Section 8), a reading of the contribution to
-  harm that depends on the policy, and a sentence that picks one of several behaviours that fit.
+  persons: for two the finite-horizon value is defined and obeys `G √(n log 2 / 2)`
+  (`Trial/Rules/LedgerTwoPersonValue.lean`: `value_sqrt`), with the explicit lower bounds
+  `1/(4√3) G √n` and `1/8 G √n` (`LedgerTwoPersonSynthesis.lean`), while the least constant is
+  open. A policy-dependent reading of the contribution to harm where situations recur and a
+  least-value pick are in `Trial/Rules/EndlessHarm.lean`
+  (`three_policyHarm_fits_and_unique_least_pick`); a general sentence that picks one of several
+  behaviours that fit is open.
 * **[open]** Models whose states fill a continuum: grids for the rule with the own levels `r = L(s)`
   and `m = M(s)`, the readings by risk and by negligence, and how far off a given grid is (end of
   Section 8).
