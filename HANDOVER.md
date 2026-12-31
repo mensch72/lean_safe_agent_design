@@ -337,6 +337,12 @@ relationship between the two gammas narrowly?"
   `SameOrder` (`sameOrder_offDiagonal_iff`). `BirthsCountedAggTimeDivisor.lean`: situated divisor in
   the aggregate recursion (`lowFrom_dividedSituated`,
   `situationOnly_scaling_changes_recursion_not_present_now`).
+  `BirthsCountedSeenDeathVarying.lean`: varying-divisor death-same classification
+  (`populationDeathSame_iff_table_of_positive`). `BirthsCountedGeneralWeight.lean`:
+  evaluation-proportional weights (`cutOwn_and_sameOrder_of_separated_evalProportional`).
+  `BirthsCountedCutOwnClassification.lean`: `CutOwn` forces chain minors and separated divisors
+  (`cutOwn_tripleFlow_cross`, `separatedDivisor_of_tripleCross`). `BirthsCountedDiagonalCut.lean`:
+  `sameOrder_but_not_cutOwn_nowDiagonalDivisor`.
   `Trial/Power/UncertainCountable.lean`: countable Bayes update with `tsum` (`beliefAfterTsum_law`,
   `seen_mul_afterTsum_of_pos`); `UncertainCountableExample.lean`: geometric example;
   `UncertainCountableObstruction.lean`: non-summability collapses the normalisation.

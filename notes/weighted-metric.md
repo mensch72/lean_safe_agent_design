@@ -2092,9 +2092,30 @@ aggregate recursion with a situated divisor (`lowFrom_dividedSituated`,
 `lowFrom_dividedSituated_evalIndependent_iff_normalized`, `lowFrom_eq_iff_divisor_eq`), its scaling
 laws (`longPowerFrom_scaleDivisor`, `longPowerAt_scaleDivisor`, `longPowerFrom_separatedDivisor`)
 and an example where a situation-only scaling changes the recursion while the present value at
-`now` is unchanged (`situationOnly_scaling_changes_recursion_not_present_now`). Still open: a full
-characterisation of the divisors that preserve `CutOwn` (the fork divisor and the diagonal example
-show separation is not necessary for `SameOrder`) and the over-time death-same classification.
+`now` is unchanged (`situationOnly_scaling_changes_recursion_not_present_now`). The `CutOwn`
+classification for positive divisors and the varying-divisor `deathSame` classification are settled
+below; the diagonal example shows separation is not necessary for `SameOrder`.
+
+**New on main.** `Trial/Power/BirthsCountedSeenDeathVarying.lean`: for every pointwise positive
+divisor family `n : (S : Type) → S → S → ℝ` (varying arbitrarily in both situations),
+`populationDeathSame_iff_table_of_positive` gives `PopulationDeathSame p c n ↔ c (true, false) = 1 ∧
+c (false, true) = c (false, false)` under `0 ≤ c` and `c (true, true) = 1`; the table identities
+suffice for an arbitrary common divisor (`populationDeathSame_of_table_arbitraryDivisor`), while a
+zero divisor makes `present` zero (`populationPresent_zeroDivisor`,
+`populationDeathSame_zeroDivisor`, `zeroDivisor_deathSame_despite_bad_table`).
+`Trial/Power/BirthsCountedGeneralWeight.lean`: evaluation-proportional weights
+`EvalProportional` (`w s h u = a s · w₀ h u`) keep `CutOwn` and `SameOrder` for separated divisors
+and power-of-total-weight divisors (`cutOwn_and_sameOrder_of_separated_evalProportional`,
+`cutOwn_and_sameOrder_totalWeight_rpow_evalProportional`), both axioms depend only on the normalized
+weights (`cutOwn_congr_normalized`, `sameOrder_congr_normalized`) and weight-dependent
+counterexamples show the hypothesis cannot be dropped (`forkWeight`,
+`totalWeightDivisor_generalWeight_counterexample`). `Trial/Power/BirthsCountedCutOwnClassification.lean`:
+for a positive divisor on a situation type with a third state distinct from any two, `CutOwn` for
+the unit weight and `onePar` forces every chain minor `n r t · n t u = n r u · n t t`
+(`cutOwn_tripleFlow_cross`) and hence a separated divisor (`diagonal_minor_of_tripleCross`,
+`separatedDivisor_of_tripleCross`), the converse of `cutOwn_and_sameOrder_of_separated_evalIndependent`.
+`Trial/Power/BirthsCountedDiagonalCut.lean`: `nowDiagonalDivisor` satisfies `SameOrder` for
+evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDiagonalDivisor`).
 * What a person can reach while others act (Section 7.3): whole plays of more than three sides
   (three are settled: a greatest independent guarantee exists, no saddle value holds in general,
   and the vote example lifts to whole plays); infinitely many options beyond finite or compact

@@ -1067,12 +1067,15 @@ import Trial.Power.BirthsCountedAgg
 import Trial.Power.BirthsCountedAggTime
 import Trial.Power.BirthsCountedAggTimeDivisor
 import Trial.Power.BirthsCountedComparison
+import Trial.Power.BirthsCountedCutOwnClassification
 import Trial.Power.BirthsCountedDemands
+import Trial.Power.BirthsCountedDiagonalCut
 import Trial.Power.BirthsCountedDivisorClassification
 import Trial.Power.BirthsCountedDivisorScale
 import Trial.Power.BirthsCountedDummyClassification
 import Trial.Power.BirthsCountedExtension
 import Trial.Power.BirthsCountedExtensionDivisor
+import Trial.Power.BirthsCountedGeneralWeight
 import Trial.Power.BirthsCountedLevel
 import Trial.Power.BirthsCountedLifeClassification
 import Trial.Power.BirthsCountedLifeVerdicts
@@ -1080,6 +1083,7 @@ import Trial.Power.BirthsCountedMean
 import Trial.Power.BirthsCountedMeanDivisor
 import Trial.Power.BirthsCountedScaled
 import Trial.Power.BirthsCountedSeenDeath
+import Trial.Power.BirthsCountedSeenDeathVarying
 import Trial.Power.BirthsCountedTime
 import Trial.Power.BirthsCountedTimeDivisor
 import Trial.Power.BirthsCritical
