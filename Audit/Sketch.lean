@@ -194,6 +194,8 @@ import Trial.GoalFree.RegularisedMore
 import Trial.GoalFree.RemarksPlans
 import Trial.GoalFree.RemarksWide
 import Trial.GoalFree.RevealChain
+import Trial.GoalFree.RevealCherry
+import Trial.GoalFree.RevealCompare
 import Trial.GoalFree.RevealingPower
 import Trial.GoalFree.Revelation
 import Trial.GoalFree.Rough

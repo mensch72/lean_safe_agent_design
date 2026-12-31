@@ -1332,8 +1332,15 @@ strictly increasing function of the measure, and the fifth one also with the uni
   `1`, `γ`, `γ^2` on both sides (`chainGame_capability`, `chain_paperC`), and `n2Count γ ζ` is
   the sum of the `ζ`-th powers of the capabilities (`chain_n2Count_eq_capabilitySum`); the two
   individual powers agree (`chain_indPower_eq_paperIP`), and `paperIP` is `log₂` of the path count
-  (`chain_paperIP_eq_logb_n2Count`). A comparison on general plays is open, as is a comparison
-  with `HumanModel.trajCount`.
+  (`chain_paperIP_eq_logb_n2Count`). On the one-round stochastic cherry `0 → 1, 2` with
+  probabilities `1/2` (`Trial/GoalFree/RevealCherry.lean`) the same holds: path count equals the sum
+  of the `ζ`-th powers of the capabilities (`cherry_n2Count_eq_capabilitySum`,
+  `cherry_indPower_eq_logb_n2Count`). `Trial/GoalFree/RevealCompare.lean` compares the two counts
+  without disjointness of the goals: one policy per goal attains all the best discounted chances
+  (`exists_capability_eq_best_unrestricted`), the optimized individual power is `ζ` times the
+  prospect power (`exists_indPower_eq_unrestricted`) and `log₂` of the prospect value
+  (`exists_indPower_eq_logb_prospectValue`). A comparison on general plays is open, as is a
+  comparison with `HumanModel.trajCount`.
 * Any number of outcomes (Section 15): the axioms on groups and on long-term power there, where the
   power of a person may be `∞`; the axioms for several rounds with infinitely many waypoints (the
   metric itself, as a limit on ever finer grids, is in `notes/weighted-metric.md`, Section 7.5);
