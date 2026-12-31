@@ -384,6 +384,8 @@ import Trial.Power.Axioms.ContinuousStockQuadrature
 import Trial.Power.Axioms.ContinuousStockInfiniteHorizon
 import Trial.Power.Axioms.Counters
 import Trial.Power.Axioms.CrossThetaFixedStock
+import Trial.Power.Axioms.CrossThetaFreshFourRoundSlice
+import Trial.Power.Axioms.CrossThetaFreshThreeRoundSlice
 import Trial.Power.Axioms.CrossThetaSuffixUse
 import Trial.Power.Axioms.CrossTupleCumulativeUse
 import Trial.Power.Axioms.Findings
@@ -598,6 +600,7 @@ import Trial.Power.OwnReference.MiddleCubicNearUpperCertificates
 import Trial.Power.OwnReference.MiddleCubicNearUpperFamilyCertificates
 import Trial.Power.OwnReference.MiddleCubicThirdOrderStatics
 import Trial.Power.OwnReference.MonotoneParameterProjection
+import Trial.Power.OwnReference.OwnReferencePlateauExactOnset
 import Trial.Power.OwnReference.OwnReferencePlanBridge
 import Trial.Power.OwnReference.OwnReferencePlateauAudit
 import Trial.Power.OwnReference.OwnReferencePlateauCurvatureAudit
@@ -743,6 +746,7 @@ import Trial.Power.OwnReference.StockOwnFoldCharacterisation
 import Trial.Power.OwnReference.StockOwnFoldExistence
 import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
 import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
+import Trial.Power.OwnReference.FoldMobiusConjugacy
 import Trial.Power.OwnReference.FoldMobiusLoci
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
@@ -859,6 +863,7 @@ import Trial.Power.OwnReference.UniformBoxThreeQuartersSixtyFourthCubicThetaCert
 import Trial.Power.OwnReference.UniformBoxTwoThirdsFortyEighthNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxTwoThirdsSixtyFourthCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
+import Trial.Power.OwnReference.WaitWeightPlanFoldFreshBridge
 import Trial.Power.OwnReference.ZeroSetProjection
 import Trial.Power.Bases
 import Trial.Power.BirthsAhead

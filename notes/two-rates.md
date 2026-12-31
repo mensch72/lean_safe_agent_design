@@ -2060,6 +2060,40 @@ rational thresholds at suffixes one and two, with a sharp first-suffix boundary 
 `crossThetaStock_suffix_prefix_two_third_one_iff`,
 `crossThetaStock_suffix_prefix_one_boundary_and_reversal`).
 
+`CrossThetaFreshFourRoundSlice.lean` (namespace `SafeAgents.TwoRates.CrossThetaFreshSlice`): a fresh
+four-round rational slice for cross-exponent comparisons. On `a = 63/64`, `g = 1/64`, `K = 4` and
+exponents `θ ∈ {1, 2, 5}` (`1 - a = g`, so `roundC0 = 1` and the no-ban threshold is strict) the
+interior ratios are `1/8`, `1/4`, `1/2`, the three canonical plans have explicit values, bans,
+prefix, suffix and dated uses at every date, with stock-scaled forms, and the file proves the
+cross-exponent comparisons: proper prefix use strictly decreases and proper suffix use strictly
+increases along `1 → 2 → 5`, the dated-use order changes sign at the middle dates, and all
+stock-scaled comparison laws are recorded (`k_fresh_one`, `k_fresh_two`, `k_fresh_five`,
+`c0_fresh_one`, `c0_fresh_two`, `c0_fresh_five`, `D_fresh_one`, `D_fresh_two`, `D_fresh_five`,
+`threshold_fresh_one`, `threshold_fresh_two`, `threshold_fresh_five`, `ban_fresh_one`,
+`ban_fresh_two`, `ban_fresh_five`, `plan_fresh_one`, `plan_fresh_two`, `plan_fresh_five` and the
+`use_fresh_*`, `prefix_fresh_*`, `suffix_fresh_*`, `*_mul` families).
+
+`CrossThetaFreshThreeRoundSlice.lean` (namespace `SafeAgents.TwoRates.CrossThetaFreshSlice`): a fresh
+three-round rational slice `a = 65/81`, `g = 1/16` with exponents `1/3`, `1`, `3`. The three
+canonical plans, their ratios, normalisations, thresholds, bans, dated, prefix and suffix uses are
+explicit (`freshC0_one_third`, `freshC0_one`, `freshC0_three`, `freshD_one_third`, `freshD_one`,
+`freshD_three`, `fresh_threshold_one_third`, `fresh_threshold_one`, `fresh_threshold_three`,
+`fresh_ban_one_third`, `fresh_ban_one`, `fresh_ban_three`, `fresh_plan_one_third`,
+`fresh_plan_one`, `fresh_plan_three`, `fresh_use_*`, `fresh_prefix_*`, `fresh_suffix_*`), the
+cross-exponent strict prefix and suffix chains, gaps and full comparison laws hold at every positive
+stock (`fresh_crossTheta_prefix_chains`, `fresh_crossTheta_suffix_chains`,
+`fresh_crossTheta_prefix_gaps`, `fresh_crossTheta_suffix_gaps`, `fresh_crossTheta_prefix_full`),
+the initial and terminal dated-use chains and the rise-then-fall of the middle dated use show that
+the middle dated use is not monotone along the exponent chain
+(`fresh_initial_datedUse_chain`, `fresh_middle_datedUse_rise_then_fall`,
+`fresh_terminal_datedUse_chain`, `fresh_middle_datedUse_not_monotone`), and the cross-theta-stock
+prefix and suffix comparisons have sharp iff thresholds with a boundary and reversal witness
+(`fresh_crossThetaStock_prefix_one_three_one_iff`,
+`fresh_crossThetaStock_prefix_one_one_third_iff`,
+`fresh_crossThetaStock_suffix_one_one_three_iff`,
+`fresh_crossThetaStock_suffix_one_third_one_iff`,
+`fresh_crossThetaStock_prefix_one_boundary_and_reversal`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

@@ -3825,6 +3825,53 @@ cubic-`Θ` box (`uniformContractionBox_mono_theta`, `uniformContractionBox_mono_
 `uniformBoxContractionFactor_threeQuartersSixtyFourthCubicThetaBox_eq_twice_quadratic`,
 `twoThirdsSixtyFourthBox_subset_threeQuartersSixtyFourthCubicThetaBox`).
 
+`OwnReferencePlateauExactOnset.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.PlateauExactOnsetAudit`): the exact onset of the rational
+own-reference plateau. At `(γh, ζ, γr, η) = (2, 1, 1/16, 1)` the upper reference regime on the unit
+interval is exactly `x ≥ 54/67` (`stockOwnRef_plateau_example_upper_iff`); below the onset every
+point is strictly in the middle regime (`stockOwnRef_plateau_example_middle_on_Ico`), positive
+strength gives strict monotonicity on `[0, 54/67)`
+(`stockOwnNext_plateau_example_strictMonoOn_before_onset`), the update is constant on the whole
+sharp plateau `[54/67, 1]`
+(`stockOwnNext_plateau_example_eq_on_exact_upper_Icc`), and `17/21 < 7/8` is a fresh rational witness
+already on the plateau (`stockOwnNext_plateau_example_eq_seventeen_twentyfirsts_one`).
+
+`FoldMobiusConjugacy.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldMobiusConjugacy`):
+conjugacy laws for the fold argument maps. The lower argument map after the reciprocal involution
+unwinds it by multiplication, the upper argument map after the order-four map is the negated
+reciprocal; the two complementary upper compositions differ exactly by a sign, likewise for the
+lower (`foldLowerArgMap_comp_foldPhi`, `foldUpperArgMap_comp_foldTau`,
+`foldUpperArgMap_comp_foldTau_eq_neg_comp_foldPhi`,
+`foldLowerArgMap_comp_foldTau_eq_neg_comp_foldPhi`); two order-four steps interchange the upper map
+with the negated lower map and the lower with the negated upper
+(`foldUpperArgMap_comp_foldTau_foldTau`, `foldLowerArgMap_comp_foldTau_foldTau`); output scaling is
+linear in the parameter for both maps, commutes with the upper/lower negation conjugacy, and the
+negation conjugacy commutes with scaling
+(`foldUpperArgMap_scale`, `foldLowerArgMap_scale`, `foldUpperArgMap_scale_neg`,
+`foldLowerArgMap_scale_neg`).
+
+`WaitWeightPlanFoldFreshBridge.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FreshWaitWeightPlanFoldBridge`): a fresh rational bridge between
+wait weights, three-round plan losses and the fold thresholds. At `(3, 1, 15/34, 1)` the unit-rate
+wait weights are explicit (`waitWeight_fifteen_thirtyfourths_one`,
+`waitWeight_fifteen_thirtyfourths_two`), the pure hold and use stock losses equal the
+terminal-inclusive losses of their pure plans
+(`stockHoldLoss_three_one_fifteen_thirtyfourths_one`,
+`stockUseLoss_three_one_fifteen_thirtyfourths_one`,
+`roundLossThrough_hold_three_one_fifteen_thirtyfourths_one`,
+`roundLossThrough_use_three_one_fifteen_thirtyfourths_one`), the mixed own loss is the corresponding
+convex combination in closed form (`stockOwnLoss_three_one_fifteen_thirtyfourths_one`,
+`stockOwnLoss_three_one_fifteen_thirtyfourths_one_closed`), the loss ratio and threshold square roots
+are explicit (`stockOwnLossRatio_three_one_fifteen_thirtyfourths_one`,
+`sqrt_stockHoldLoss_three_one_fifteen_thirtyfourths_one`,
+`sqrt_stockUseLoss_three_one_fifteen_thirtyfourths_one`), the upper and lower fold thresholds and
+their gap are exact, the two thresholds straddle `log 2` and the gap exceeds `5 log 2`
+(`stockOwnFoldStrengthThreshold_three_one_fifteen_thirtyfourths_one`,
+`stockOwnFoldLowerStrengthThreshold_three_one_fifteen_thirtyfourths_one`,
+`stockOwnFoldThresholdGap_three_one_fifteen_thirtyfourths_one`,
+`stockOwnFoldThresholds_three_one_fifteen_thirtyfourths_one_separated`,
+`five_log_two_lt_stockOwnFoldThresholdGap_three_one_fifteen_thirtyfourths_one`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
