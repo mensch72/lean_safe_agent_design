@@ -425,6 +425,7 @@ import Trial.Power.Axioms.TwoRatesChoiceWait
 import Trial.Power.Axioms.TwoRatesDateStatics
 import Trial.Power.Axioms.TwoRatesDiscountLimits
 import Trial.Power.Axioms.TwoRatesChoices
+import Trial.Power.Axioms.TwoRatesContinuousCertificate
 import Trial.Power.Axioms.TwoRatesContinuousMarginal
 import Trial.Power.Axioms.TwoRatesContinuousTheoremC
 import Trial.Power.Axioms.TwoRatesConvexity
@@ -450,6 +451,7 @@ import Trial.Power.Axioms.TwoRatesOptimalHorizonTruncation
 import Trial.Power.Axioms.TwoRatesOptimalPolicy
 import Trial.Power.Axioms.TwoRatesOptimalPolicyMixing
 import Trial.Power.Axioms.TwoRatesOptimalStatics
+import Trial.Power.Axioms.TwoRatesPlanDynamics
 import Trial.Power.Axioms.TwoRatesPlanStatics
 import Trial.Power.Axioms.TwoRatesPlanTruncation
 import Trial.Power.Axioms.TwoRatesPlayAccount
@@ -482,6 +484,7 @@ import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
 import Trial.Power.OwnReference.MonotoneParameterProjection
+import Trial.Power.OwnReference.ParAggregationBranchConsequences
 import Trial.Power.OwnReference.ParBranchCollapseRefinements
 import Trial.Power.OwnReference.ParBranchOrder
 import Trial.Power.OwnReference.ParBranchOrderRefinements
@@ -633,6 +636,7 @@ import Trial.Power.OwnReference.StockOwnStrictParameterStatics
 import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnTotalCardinality
+import Trial.Power.OwnReference.StockOwnUniformDynamics
 import Trial.Power.OwnReference.StockOwnUniformThreshold
 import Trial.Power.OwnReference.StockOwnUniqueCardinality
 import Trial.Power.OwnReference.StockOwnZeroStrengthLimit
