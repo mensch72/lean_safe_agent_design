@@ -465,6 +465,7 @@ import Trial.Power.Axioms.TwoRatesOptimalPolicy
 import Trial.Power.Axioms.TwoRatesOptimalPolicyMixing
 import Trial.Power.Axioms.TwoRatesOptimalStatics
 import Trial.Power.Axioms.TwoRatesPlanDynamics
+import Trial.Power.Axioms.TwoRatesPlanScaleTruncation
 import Trial.Power.Axioms.TwoRatesPlanStatics
 import Trial.Power.Axioms.TwoRatesPlanTruncation
 import Trial.Power.Axioms.TwoRatesPlayAccount
@@ -497,6 +498,7 @@ import Trial.Power.OwnReference.CompactExhaustion
 import Trial.Power.OwnReference.DualAggregation
 import Trial.Power.OwnReference.DualAggregationBranches
 import Trial.Power.OwnReference.DualAggregationContinuity
+import Trial.Power.OwnReference.ExplicitBoundaryLossRatioSharpness
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
@@ -533,6 +535,7 @@ import Trial.Power.OwnReference.ParStrictFixedPointSeparation
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationAboveHalf
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationBelowHalf
 import Trial.Power.OwnReference.ParThresholdOwnBranch
+import Trial.Power.OwnReference.ParTotalAggregationCollapse
 import Trial.Power.OwnReference.ParZeroStrength
 import Trial.Power.OwnReference.ParZeroStrengthBridge
 import Trial.Power.OwnReference.ParameterHomotopyEngine
