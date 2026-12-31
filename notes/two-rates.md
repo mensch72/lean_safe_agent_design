@@ -1090,6 +1090,34 @@ statics of the continuous-stock threshold. The marginal price is positive for po
 (`log_div_sub_one_strictAnti`); hence the initial ban is strictly decreasing in `A`, in `ωr` and
 in `θ` (`ban_strictAnti_in_A`, `ban_strictAnti_in_ωr`, `ban_strictAnti_in_θ`).
 
+`TwoRatesUniformStockTruncation.lean` (namespace `SafeAgents.TwoRates`): uniform stock-scale
+truncation bounds. The canonical finite-horizon optimal loss has exact stock homogeneity
+(`roundOptimalLoss_scale`), the truncation constants scale accordingly
+(`roundBanTruncationConst_scale`, `roundOptimalLossUniformTruncationConst_scale`), and the uniform
+constant is antitone in the stock (`roundOptimalLossUniformTruncationConst_le_of_stock_le`). Hence
+a single geometric bound computed at a lower stock bound serves every larger stock
+(`roundOptimalLossInf_sub_roundOptimalLoss_le_uniform_geometric_of_stock_le`,
+`dist_roundOptimalLoss_le_uniform_geometric_of_stock_le`); the error scales
+(`roundOptimalLossInf_sub_roundOptimalLoss_scale`,
+`roundOptimalLossInf_sub_roundOptimalLoss_div_scale`) and the relative truncation error is
+independent of the stock scale (`roundOptimalLoss_relativeTruncation_eq_of_pos`,
+`roundOptimalLoss_relativeTruncation_le_uniform_geometric`).
+
+`TwoRatesFixedStateStructure.lean` (namespace `SafeAgents.TwoRates`): structure of least-loss plans
+with a fixed initial count. The fixed-state feasible set is convex (`roundPlanFrom_roundMix`), so
+strict convexity of the loss gives uniqueness through the terminal date
+(`roundLeastLossFrom_unique`, `roundLeastLossFrom_lt_of_ne`, `roundLeastLossFrom_loss_eq_iff`,
+`exists_roundLeastLossFrom_unique_of_feasible`). The feasible set and the least-loss property are
+preserved by simultaneously scaling the initial count and stock bound
+(`roundPlanFrom_roundScale`, `roundPlanFrom_of_roundScale`, `roundLeastLossFrom_roundScale`,
+`roundLeastLossFrom_roundScale_iff`, `roundLeastLossFrom_loss_roundScale`), giving exact value
+homogeneity and strict loss decrease along positive scaling rays
+(`roundLeastLossFrom_loss_lt_of_one_lt_scale`). One-round
+(`roundLoss_roundPlanFrom_one`, `roundLeastLossFrom_one_iff`) and two-round
+(`roundFixedTwoNext`, `roundLoss_two_of_initial`, `roundLeastLossFrom_two`,
+`roundLoss_roundFixedTwo`, `roundLeastLossFrom_two_date_one_eq`, `roundLeastLossFrom_two_loss_eq`)
+closed forms are recorded.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

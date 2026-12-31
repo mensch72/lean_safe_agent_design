@@ -2155,6 +2155,32 @@ defect `stockLossS − 1`, with the remaining error at most a constant times `(�
 (`abs_stockOwnFoldLowerStrengthThreshold_gammah_zero_right_secondOrder_le`,
 `abs_stockOwnFoldStrengthThreshold_gammah_zero_right_secondOrder_le`).
 
+`StockOwnMiddleCubicRootComparativeStatics.lean` (namespace
+`…OwnFixedPoint.MiddleCubicRootComparativeStatics`): comparative statics of the three roots in the
+constant term. Lowering the constant term of a monic cubic with three ordered real roots moves the
+smallest and largest roots strictly upward and the middle root strictly downward
+(`monicCubic_ordered_roots_lt_of_constantTerm_lt`), via root factorisation and critical-point
+interlacing. For the middle-regime loss cubic `L³ − U L² + V² L − H V²` increasing the hold loss
+`H` with `U` and `V` fixed moves the smallest and largest loss roots strictly upward and the middle
+loss root strictly downward (`middleLossCubic_ordered_roots_lt_of_holdLoss_lt`).
+
+`ParBranchDifferenceRefinements.lean` (namespace `…Constrained.ParOwnBranch`): exact difference
+thresholds for the explicit `Par` references. The high/low, penalty-high/penalty-low,
+high/penalty-low and penalty-high/low differences cross `2` exactly by the corresponding
+sigmoid-argument comparison (`highRef_sub_lowRef_lt_two_iff`, `highRef_sub_lowRef_eq_two_iff`,
+`two_lt_highRef_sub_lowRef_iff`, `penaltyHighRef_sub_penaltyLowRef_lt_two_iff`,
+`penaltyHighRef_sub_penaltyLowRef_eq_two_iff`, `two_lt_penaltyHighRef_sub_penaltyLowRef_iff`,
+`highRef_sub_penaltyLowRef_lt_two_iff`, `highRef_sub_penaltyLowRef_eq_two_iff`,
+`two_lt_highRef_sub_penaltyLowRef_iff`, `penaltyHighRef_sub_lowRef_lt_two_iff`,
+`penaltyHighRef_sub_lowRef_eq_two_iff`, `two_lt_penaltyHighRef_sub_lowRef_iff`); the high/middle,
+penalty-high/middle, middle/low and middle/penalty-low differences cross `1` in the same way
+(`highRef_sub_midRef_lt_one_iff`, `highRef_sub_midRef_eq_one_iff`, `one_lt_highRef_sub_midRef_iff`,
+`penaltyHighRef_sub_midRef_lt_one_iff`, `penaltyHighRef_sub_midRef_eq_one_iff`,
+`one_lt_penaltyHighRef_sub_midRef_iff`, `midRef_sub_lowRef_lt_one_iff`,
+`midRef_sub_lowRef_eq_one_iff`, `one_lt_midRef_sub_lowRef_iff`,
+`midRef_sub_penaltyLowRef_lt_one_iff`, `midRef_sub_penaltyLowRef_eq_one_iff`,
+`one_lt_midRef_sub_penaltyLowRef_iff`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
