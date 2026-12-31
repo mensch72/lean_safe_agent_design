@@ -146,7 +146,10 @@ relationship between the two gammas narrowly?"
   zero-exponent base case `steady_exactly_one_of_beta_eq_zero` under `TimeRuns`, with
   `EndlessRoomRoots.lean` (steady policies ↔ positive roots of the one-room equation),
   `EndlessRoomReduction.lean` and `EndlessRuleObstruction.lean` (the equal-time helper lemma fails
-  under `TimeRuns` at `β = η`, but uniqueness stays open).
+  under `TimeRuns` at `β = η`, but uniqueness stays open). `EndlessRoomUnique.lean`: uniqueness in
+  the no-waypoint room with positive action-dependent durations for `0 ≤ β ≤ η` without `SameTime`;
+  `EndlessChain.lean`: the like for two one-way coupled rooms; `EndlessRuleStrictObstruction.lean`,
+  `EndlessRuleGeneralObstruction.lean`: the helper step fails for every `0 < β/η < 1`.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

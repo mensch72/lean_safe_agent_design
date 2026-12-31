@@ -909,7 +909,16 @@ model reproduces the room's rule for all values by transforming only the value a
 `rule_step_lt` of the equal-time proof fails under `TimeRuns`: at `β = η` with discounts `1/10`
 and `9/10`, two value functions with `W' ≤ 2 W` give a move step that is not at most twice the
 other (`moveStep_ratio_counterexample`, `rule_step_lt_timeRuns_counterexample`). That refutes the
-proof step, not uniqueness.
+proof step, not uniqueness. Now on main: `Trial/Rules/EndlessRoomUnique.lean` proves that in the
+no-waypoint room with positive action-dependent durations the consistent policy is unique for
+`0 ≤ β ≤ η`, without `SameTime` (`steady_policy_unique_on`, `steady_exactly_one_of_positiveDurations`),
+with an explicit `β = η = 1` instance with durations `1` and `2` (`numericRoom_open_case`);
+`Trial/Rules/EndlessChain.lean` proves the like for two one-way coupled rooms, the upstream room
+staying or moving downstream and the downstream room staying or leaving (`steady_policy_unique`,
+`steady_values_unique`); and `Trial/Rules/EndlessRuleStrictObstruction.lean` with
+`EndlessRuleGeneralObstruction.lean` show that the failing helper step `rule_step_lt` fails for
+every `0 < β/η < 1`, not only at `β = η` (a uniform family with discounts `1/8`, `7/8` and scale
+`100^(1/b)`). General finite `F` with arbitrary coupling remains open.
 
 ### 7.2 When it is uncertain which of several models holds
 
