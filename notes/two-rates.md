@@ -1478,6 +1478,23 @@ degree `−θ` in the stock bound (`twoRoundMinimizer_scale`, `twoRoundMinimumVa
 `twoRoundCriticalValue_lt_of_stock_lt`, `twoRoundCrossValue_lt_of_stock_lt`,
 `twoRoundMinimumValue_lt_of_stock_lt`).
 
+`PlanCumulativeUse.lean` (namespace `SafeAgents.TwoRates`): cumulative stock use across horizons.
+With `roundPrefixUse` the sum of dated use over the first `n` dates, prefix use over a horizon is
+the total use (`roundPrefixUse_eq_roundTotalUse`) and a canonical plan uses the whole stock over its
+own horizon (`roundPrefixUse_roundOptimalPlan_self`). Lengthening the horizon weakly decreases every
+common prefix (`roundPrefixUse_le_of_horizon_lt`); the longer-horizon prefix is strictly smaller
+exactly when the prefix contains a date at or after the shorter ban
+(`roundPrefixUse_lt_of_horizon_lt_iff`), and equals it exactly before the shorter ban
+(`roundPrefixUse_eq_of_horizon_lt_iff`). Splitting at a date (`roundPrefixUse_add_sum_Ico`) shows
+that during the shorter horizon the longer plan uses strictly less than the whole stock
+(`roundPrefixUse_lt_stock_of_horizon_lt`), the stock left over is exactly its use on the additional
+dates (`roundStock_sub_roundPrefixUse_eq_sum_Ico`,
+`roundSum_Ico_roundUse_roundOptimalPlan_pos_of_horizon_lt`), and the prefix truncation error
+`roundPrefixUseTruncationError` is nonnegative, weakly decreasing with the horizon and strictly
+decreasing exactly when the prefix contains an active date of the shorter plan
+(`roundPrefixUseTruncationError_nonneg`, `roundPrefixUseTruncationError_le_of_horizon_lt`,
+`roundPrefixUseTruncationError_lt_of_horizon_lt_iff`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

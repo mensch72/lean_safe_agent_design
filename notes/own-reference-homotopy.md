@@ -2604,6 +2604,52 @@ the quadratic ones (`stockOwnLossRatio_one_third_one_one`,
 discount fibre in the slice has a unique own-reference fixed point
 (`existsUnique_stockOwnFixedPoint_one_third_four_log_two`).
 
+`ParCrossBranchFalseLaws.lean` (namespace `SafeAgents.Constrained.ParOwnBranch`): the ten
+complementary cross-branch laws for the probability of `false`. Since
+`1 − σ x < 1 − σ y ↔ y < x` (`one_sub_sigmoid_lt_one_sub_sigmoid_iff`), the merged false-probability
+formulas give the exact pairwise thresholds between the five explicit `Par` branches
+(`high_own_law_false_lt_low_own_law_false_iff`, `high_own_law_false_lt_mid_own_law_false_iff`,
+`high_own_law_false_lt_penaltyLow_own_law_false_iff`,
+`low_own_law_false_lt_mid_own_law_false_iff`,
+`low_own_law_false_lt_penaltyHigh_own_law_false_iff`,
+`mid_own_law_false_lt_penaltyHigh_own_law_false_iff`,
+`mid_own_law_false_lt_penaltyLow_own_law_false_iff`,
+`penaltyHigh_own_law_false_lt_penaltyLow_own_law_false_iff`,
+`high_own_law_false_lt_penaltyHigh_own_law_false_iff`,
+`low_own_law_false_lt_penaltyLow_own_law_false_iff`).
+
+`StockOwnBasinBoundaries.lean` (namespace `…BasinBoundaries`): exact own-reference basin
+boundaries across independent parameter tuples. In the three-middle-fixed-point regime with ordered
+middle fixed points `x < y < z`, the physical basins are exactly `Ico (1/2) y` for the left
+attractor, `{y}` for the repelling middle fixed point and `Ioc y 1` for the right attractor
+(`stockOwnBasin_left_eq_of_three_ordered_middleFixedPoint`,
+`stockOwnBasin_middle_eq_of_three_ordered_middleFixedPoint`,
+`stockOwnBasin_right_eq_of_three_ordered_middleFixedPoint`). For two completely independent
+parameter tuples, `y₂ ≤ y₁` gives the left-basin inclusion and right-basin reverse inclusion
+(`stockOwnBasin_subset_left_of_middle_ge`, `stockOwnBasin_subset_right_of_middle_ge`); strict
+`y₂ < y₁` gives strict inclusions with explicit boundary witnesses
+(`stockOwnBasin_ssubset_left_of_middle_lt`, `stockOwnBasin_ssubset_right_of_middle_lt`), and
+between ordered boundaries the old orbit converges to the old left attractor while the new orbit
+converges to the new middle boundary at its endpoint and otherwise to the new right attractor
+(`stockOwnIterFrom_tendsto_of_mem_middle_window_across`).
+
+`ExplicitLossRatioTightness.lean` (namespace `…ExplicitLossRatioTightness`): explicit tightness
+witnesses in the limiting loss-ratio regime `0 < c ≤ S < 1`. With the positive scale
+`lossRatioTightnessScale` and the explicit discount `lossRatioTightnessGamma S c ε`, the exact
+defect is `((1 − c) S + (S − c) γ) / (c (S(1 + γ) + c γ²))`
+(`limitLossRatio_sub_quadraticLossRatio_eq`), is at most `scale / γ` for `γ ≥ 1`
+(`limitLossRatio_sub_quadraticLossRatio_le_scale_div`), and the explicit discount comes within `ε`
+of the limiting ratio (`limitLossRatio_sub_eps_lt_quadraticLossRatio_tightnessGamma`). In the unit
+slice `γh = 1/2`, `ζ = η = 1` the losses are `S = 2/3`, `c = 1/2`
+(`stockLossS_one_half_one_one`, `stockLossC_one_one_one_half`), the ratio is
+`(2γ + 3γ²)/(4 + 4γ + 3γ²)` with defect `(4 + 2γ)/(4 + 4γ + 3γ²)`, strictly below one and reaching
+within `ε` of one at the explicit discount `1 + 3/ε`
+(`quadraticLossRatio_two_thirds_one_half`, `one_sub_quadraticLossRatio_two_thirds_one_half`,
+`quadraticLossRatio_two_thirds_one_half_explicit_tightness`, and the stock analogues
+`stockOwnLossRatio_one_half_one_one`, `stockOwnLossRatio_one_half_one_one_explicit_tightness`),
+with sharp unit bound, small-strength criterion `β ≤ 4 log 2` and endpoint uniqueness
+(`smallBeta_uniform_criterion_iff_one_half`, `existsUnique_stockOwnFixedPoint_one_half_four_log_two`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

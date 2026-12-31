@@ -406,6 +406,7 @@ import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
+import Trial.Power.Axioms.PlanCumulativeUse
 import Trial.Power.Axioms.PlanHorizonComparison
 import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.PlanSupportAndUseDynamics
@@ -521,6 +522,7 @@ import Trial.Power.OwnReference.DualAggregationBranches
 import Trial.Power.OwnReference.DualAggregationContinuity
 import Trial.Power.OwnReference.ExplicitBoundaryLossRatioSharpness
 import Trial.Power.OwnReference.ExplicitLossRatioSharpnessOneThird
+import Trial.Power.OwnReference.ExplicitLossRatioTightness
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
@@ -540,6 +542,7 @@ import Trial.Power.OwnReference.ParBranchDifferenceRefinements
 import Trial.Power.OwnReference.ParBranchOrder
 import Trial.Power.OwnReference.ParBranchOrderRefinements
 import Trial.Power.OwnReference.ParContinuity
+import Trial.Power.OwnReference.ParCrossBranchFalseLaws
 import Trial.Power.OwnReference.ParCrossBranchSymmetry
 import Trial.Power.OwnReference.ParCrossLawPositiveStrength
 import Trial.Power.OwnReference.ParFiniteComponentBase
@@ -580,6 +583,7 @@ import Trial.Power.OwnReference.SmallStrengthEquality
 import Trial.Power.OwnReference.SoftmaxHomotopy
 import Trial.Power.OwnReference.StockChain
 import Trial.Power.OwnReference.StockOwn
+import Trial.Power.OwnReference.StockOwnBasinBoundaries
 import Trial.Power.OwnReference.StockOwnBasinComparativeStatics
 import Trial.Power.OwnReference.StockOwnBetaBoundary
 import Trial.Power.OwnReference.StockOwnBetaGeneralProjection
