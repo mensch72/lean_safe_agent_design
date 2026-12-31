@@ -2429,6 +2429,32 @@ comparisons on the fresh non-balanced three-round slice `a = 8/9`, `g = 1/18`, k
 prefix decrease and suffix increase at every positive stock, and the exact cross-theta-stock
 if-and-only-if thresholds are proved under the `nb89s_` prefix (96 theorems).
 
+`WaitWeightNineteenthMomentAndTenthBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightNineteenthMomentAndTenthBinomialIndexMoments`): the exact
+nineteenth wait-weight moment with its Eulerian and correction polynomials and recursion
+`waitWeightNineteenthQ_rec`, the division-free identity `waitWeight_nineteenthMoment` for arbitrary
+real rates and every horizon and its diagonal Faulhaber form `waitWeight_nineteenthMoment_diag`.
+The tenth-index-weighted binomial development uses the shifted falling-factorial sums
+`binomial_tenth_pow_sum` and `binomial_tenth_mul_pow_sum`, giving the all-order generating
+identities `waitWeight_binomial_tenth_index_generating`,
+`waitWeight_binomial_tenth_index_sum`,
+`waitWeight_binomial_cross_tenth_index_generating` and
+`waitWeight_binomial_cross_tenth_index_sum`.
+
+`CrossThetaNineTenthsTwentiethGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaNineTenthsTwentiethGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 9/10`, `g = 1/20`, `K = 3`, keeping
+`theta > 0` arbitrary. The first-interior base is `g/(1-a) = 1/2`, so
+`c0 = (1/2)^(1/(theta+1))`, `k = (1/20)^(1/(theta+1))` and `D = 1 + (1/10) c0 (1+k)`; with
+`s = sqrt 2`, `t = sqrt 5`, `q = sqrt s = 2^(1/4)` and `u = (1/20)^(1/4)`, at `theta = 1` the
+values are `k = t/10`, `c0 = s/2`, `D = (200 + 10 s + s t)/200`, and at `theta = 3` they are
+`k = u`, `c0 = q^3/2`, `D = (20 + q^3 + q^3 u)/20` (`nb910s_k_one`, `nb910s_c0_one`,
+`nb910s_D_one`, `nb910s_k_three`, `nb910s_c0_three`, `nb910s_D_three`). The strict no-ban regime,
+closed forms for every theta, strict prefix decrease and suffix increase at every positive stock,
+and the four exact cross-theta-stock if-and-only-if thresholds with boundary stocks and reversal
+witnesses are proved under the `nb910s_` prefix (98 theorems; m7's parallel `M7` file was left
+out).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of
