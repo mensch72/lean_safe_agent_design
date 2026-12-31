@@ -2527,6 +2527,19 @@ suffix increase at every positive stock, all exact prefix and suffix specialisat
 exact cross-theta-stock if-and-only-if thresholds, positive boundary stocks and reversal
 witnesses are proved under the `nb1516s_` prefix (94 theorems).
 
+`CrossThetaSeventeenEighteenthsThirtySixthGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaSeventeenEighteenthsThirtySixthGeneral`): general-exponent
+cross-discount comparisons on the fresh non-balanced three-round slice `a = 17/18`, `g = 1/36`,
+`K = 3`, keeping `theta > 0` arbitrary. The first-interior base is `g/(1-a) = 1/2`; with
+`S = sqrt 2`, `T = sqrt 3` and `Q = 2^(1/4)`, at `theta = 1` the values are `k = 1/6`,
+`c0 = S/2`, `D = (216 + 7 S)/216`, and at `theta = 3` they are `k = Q^2 T/6`, `c0 = Q^3/2`,
+`D = (108 + 3 Q^3 + Q T)/108` (`nb1718s_k_one`, `nb1718s_c0_one`, `nb1718s_D_one`,
+`nb1718s_k_three`, `nb1718s_c0_three`, `nb1718s_D_three`). The strict no-ban regime, closed
+dated, prefix and suffix forms, strict prefix decrease and suffix increase at every positive
+stock, all exact prefix and suffix specialisations, four exact cross-theta-stock
+if-and-only-if thresholds, positive boundary stocks and reversal witnesses are proved under the
+`nb1718s_` prefix (106 declarations).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

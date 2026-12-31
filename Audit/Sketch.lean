@@ -397,6 +397,7 @@ import Trial.Power.Axioms.CrossThetaFreshThreeRoundSlice
 import Trial.Power.Axioms.CrossThetaNineTenthsTwentiethGeneral
 import Trial.Power.Axioms.CrossThetaNonBalancedGeneral
 import Trial.Power.Axioms.CrossThetaSevenEighthsGeneral
+import Trial.Power.Axioms.CrossThetaSeventeenEighteenthsThirtySixthGeneral
 import Trial.Power.Axioms.CrossThetaSuffixUse
 import Trial.Power.Axioms.CrossThetaThirteenFourteenthsTwentyEighthGeneral
 import Trial.Power.Axioms.CrossThetaThreeFifthsThirtySecondGeneral
@@ -634,6 +635,7 @@ import Trial.Power.OwnReference.MiddleCubicGapRatioFourteenthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioFourthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioHigherDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioMonotonicity
+import Trial.Power.OwnReference.MiddleCubicGapRatioNineteenthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioNinthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioRefinements
 import Trial.Power.OwnReference.MiddleCubicGapRatioSeventeenthDerivatives
@@ -678,6 +680,7 @@ import Trial.Power.OwnReference.ParCurvedFourteenthOrderRates
 import Trial.Power.OwnReference.ParCurvedFourthOrderDefectRates
 import Trial.Power.OwnReference.ParCurvedNinthOrderRates
 import Trial.Power.OwnReference.ParCurvedSecondOrderDefectRates
+import Trial.Power.OwnReference.ParCurvedSeventeenthOrderRates
 import Trial.Power.OwnReference.ParCurvedSeventhOrderRates
 import Trial.Power.OwnReference.ParCurvedSixteenthOrderRates
 import Trial.Power.OwnReference.ParCurvedSixthOrderDefectRates
@@ -826,6 +829,7 @@ import Trial.Power.OwnReference.FoldMobiusExactIterates
 import Trial.Power.OwnReference.FoldMobiusFifteenEightyEighthsFiveTwelfths
 import Trial.Power.OwnReference.FoldMobiusFiveFortySecondsSixFiftyFifths
 import Trial.Power.OwnReference.FoldMobiusFiveSixtySixths
+import Trial.Power.OwnReference.FoldMobiusFourteenNinetyNinths
 import Trial.Power.OwnReference.FoldMobiusFreshRationalExtras
 import Trial.Power.OwnReference.FoldMobiusFreshRationalIterates
 import Trial.Power.OwnReference.FoldMobiusLoci
@@ -835,6 +839,7 @@ import Trial.Power.OwnReference.FoldMobiusSixNinetyFirsts
 import Trial.Power.OwnReference.FoldMobiusSixThirtyFifthsFourTwentyFirsts
 import Trial.Power.OwnReference.FoldMobiusSixThirtyFifthsIterates
 import Trial.Power.OwnReference.FoldMobiusTenSixtyThirdsSixth
+import Trial.Power.OwnReference.FoldMobiusThirteenTwoHundredTenths
 import Trial.Power.OwnReference.FoldMobiusThreeTwentyEighthsThreeTenths
 import Trial.Power.OwnReference.FoldMobiusThreeTwentyEighthsTwoThirds
 import Trial.Power.OwnReference.FoldMobiusTwelveSeventySeventhsFourteenFifteenths
@@ -959,6 +964,8 @@ import Trial.Power.OwnReference.ThreeOneNineSliceCounterexamples
 import Trial.Power.OwnReference.ThreeOneSevenSliceCounterexamples
 import Trial.Power.OwnReference.ThreeOneSixSliceCounterexamples
 import Trial.Power.OwnReference.ThreeOneTenSliceCounterexamples
+import Trial.Power.OwnReference.ThreeOneTwelveSliceCounterexamples
+import Trial.Power.OwnReference.TwentyFourSeventeenthsBridge
 import Trial.Power.OwnReference.TwentyOneSeventyThirdsBridge
 import Trial.Power.OwnReference.TwoOneOneSliceCounterexamples
 import Trial.Power.OwnReference.TwoRatesBridge
@@ -969,6 +976,7 @@ import Trial.Power.OwnReference.UniformBoxLogTwoQuarterCertificates
 import Trial.Power.OwnReference.UniformBoxLogTwoStrengthFamily
 import Trial.Power.OwnReference.UniformBoxNonicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxOcticThetaCertificates
+import Trial.Power.OwnReference.UniformBoxOctodecicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxOneTwentyEighthQuarticCertificates
 import Trial.Power.OwnReference.UniformBoxQuadraticThetaCertificates
 import Trial.Power.OwnReference.UniformBoxQuarticThetaNonUnitCertificates
