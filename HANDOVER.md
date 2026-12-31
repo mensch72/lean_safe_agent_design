@@ -174,6 +174,8 @@ relationship between the two gammas narrowly?"
   boundary of the strict degree, a zero-to-one jump family, relabelling and dummy-agent invariance.
   `ProposalBoundsStatics.lean`, `ProposalInvarianceReach.lean`: comparative statics of the
   certificates; reachability and contribution sums under relabelling.
+  `ProposalMultiHarmBounds.lean`, `ProposalMultiHarmInvariance.lean`: sums and maxima over a family
+  of harms, and their invariance.
   `Trial/Power/BirthsCountedAgg.lean`: aggregate-power axiom lists for situation-dependent
   effective weights (`Counted.axioms_iff`, `numbersAxioms_iff`, bridge to `countedLow`).
   `BirthsCountedMean.lean`, `BirthsCountedLevel.lean`, `BirthsCountedDemands.lean`,

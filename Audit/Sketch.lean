@@ -1604,6 +1604,8 @@ import Trial.Rules.ProposalInvarianceReach
 import Trial.Rules.ProposalInvarianceRelabel
 import Trial.Rules.ProposalJump
 import Trial.Rules.ProposalKnownRule
+import Trial.Rules.ProposalMultiHarmBounds
+import Trial.Rules.ProposalMultiHarmInvariance
 import Trial.Rules.ProposalNetLoss
 import Trial.Rules.ProposalOneChoice
 import Trial.Rules.ProposalPick

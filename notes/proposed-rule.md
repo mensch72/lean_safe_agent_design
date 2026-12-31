@@ -2301,3 +2301,12 @@ and bounds on the good event (`Held.play_steer_prevention_probability_capped`,
 transports sums of per-step readings (`contributionSum_relabel`) and scenario/plan reachability
 (`reachable_relabel`, `planReachable_relabel`), hence the corridor's separation pattern
 (`twoChoice_relabel_worked_example`).
+`Trial/Rules/ProposalMultiHarmBounds.lean` aggregates over a finite family of harms (each equal to
+`D` except for `harmful`): `readingFamily`, `readingSum`, `readingMax`, `degreeSum`, `degreeMax`;
+the risk backward degrees summed over the family equal the path sum of the summed risk readings
+(`risk_degreeSum_eq_path_readingSum`), with monotonicity and unit-range bounds (`readingSum_mono`,
+`helped_readingSum_le_risk_readingSum`, `negligence_readingSum_le_risk_readingSum`,
+`path_readingSum_bounds`). `Trial/Rules/ProposalMultiHarmInvariance.lean` proves the summed degrees
+and path sums over a harm family are invariant under relabelling and adjoining a dummy agent
+(`backward_degreeSums_relabel`, `backward_degreeSums_dummy_agent`, `contributionSum_family_relabel`,
+`planReachable_family_relabel`).
