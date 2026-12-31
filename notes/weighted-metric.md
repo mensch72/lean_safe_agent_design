@@ -2009,8 +2009,37 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   `countedLow` with a divisor, its bridge to the seen table (`populationPresent_one_eq_seen`,
   `populationLowAt_one_eq_seen`) and the `deathSame` line with an evaluation-only scaled divisor
   (`populationLowAt_deathSame_of_table`). The
-  general over-time list with a varying divisor remains open beyond these cases (the other axioms
-  and a classification of all divisors).
+  general over-time list with a varying divisor is partly settled below.
+
+**New on main.** `Trial/Power/BirthsCountedDummyClassification.lean`: exact dummy-invariance
+classification (`dummyInvariance_iff`: for nonnegative weights and positive divisors, the extension
+preserves every long-term value iff at every `s, u` either `n' s u = n s u` or all old weights
+`w s h u` vanish), so for positive weights and `Nonempty H` `n' = n` pointwise
+(`dummyInvariance_iff_divisor_eq_of_pos`), the reachable-pair condition is necessary as well as
+sufficient (`dummyInvariance_iff_on_reach`), and over all evaluation-independent positive weights
+the axiom holds exactly when `n' = n` (`forall_evalIndependent_dummyInvariance_iff`).
+`Trial/Power/BirthsCountedLifeClassification.lean`: absent invariance is equivalent to
+`CompatibleAt`: the added weight is zero and either the divisors agree or all old weights vanish at
+every pair where neither situation is newly alive (`absentInvariance_iff_compatibleAt`); with
+positive old weights and zero added weight this is literal divisor equality
+(`absentInvariance_zeroWeight_pos_iff_divisor_eq`), a situation-only factor `d u` must be `1`
+everywhere (`absentInvariance_zeroWeight_situationOnly_iff`), and the same local condition suffices
+for dead and unborn invariance (`deadInvariance_of_compatibleAt`, `unbornInvariance_of_compatibleAt`);
+`fork_zeroWeight_value_ne` is a zero-weight counterexample. `Trial/Power/BirthsCountedDivisorClassification.lean`:
+separated divisors `n s u = c s · d u` satisfy `CutOwn` and `SameOrder` uniformly in all positive
+evaluation-independent weights (`cutOwn_and_sameOrder_of_separated_evalIndependent`); `SameOrder`
+depends only on off-diagonal entries (`sameOrder_offDiagonal_iff`), so off-diagonal separability
+suffices (`sameOrder_of_offDiagonalSeparated_evalIndependent`), and `diagonalDivisor` is not
+separated yet satisfies `SameOrder` (`sameOrder_diagonalDivisor_evalIndependent`,
+`lowAt_stays_diagonalDivisor_before_ne_unit`) while the fork divisor fails `CutOwn`
+(`not_cutOwn_forkDivisor`). `Trial/Power/BirthsCountedAggTimeDivisor.lean`: the over-time
+aggregate recursion with a situated divisor (`lowFrom_dividedSituated`,
+`lowFrom_dividedSituated_evalIndependent_iff_normalized`, `lowFrom_eq_iff_divisor_eq`), its scaling
+laws (`longPowerFrom_scaleDivisor`, `longPowerAt_scaleDivisor`, `longPowerFrom_separatedDivisor`)
+and an example where a situation-only scaling changes the recursion while the present value at
+`now` is unchanged (`situationOnly_scaling_changes_recursion_not_present_now`). Still open: a full
+characterisation of the divisors that preserve `CutOwn` (the fork divisor and the diagonal example
+show separation is not necessary for `SameOrder`) and the over-time death-same classification.
 * What a person can reach while others act (Section 7.3): whole plays of more than three sides
   (three are settled: a greatest independent guarantee exists, no saddle value holds in general,
   and the vote example lifts to whole plays); infinitely many options beyond finite or compact

@@ -1061,12 +1061,16 @@ import Trial.Power.BirthsAnyWhole
 import Trial.Power.BirthsConflicts
 import Trial.Power.BirthsCountedAgg
 import Trial.Power.BirthsCountedAggTime
+import Trial.Power.BirthsCountedAggTimeDivisor
 import Trial.Power.BirthsCountedComparison
 import Trial.Power.BirthsCountedDemands
+import Trial.Power.BirthsCountedDivisorClassification
 import Trial.Power.BirthsCountedDivisorScale
+import Trial.Power.BirthsCountedDummyClassification
 import Trial.Power.BirthsCountedExtension
 import Trial.Power.BirthsCountedExtensionDivisor
 import Trial.Power.BirthsCountedLevel
+import Trial.Power.BirthsCountedLifeClassification
 import Trial.Power.BirthsCountedLifeVerdicts
 import Trial.Power.BirthsCountedMean
 import Trial.Power.BirthsCountedMeanDivisor
