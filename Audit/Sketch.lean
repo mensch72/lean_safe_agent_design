@@ -1334,6 +1334,7 @@ import Trial.Power.TrajCountSmallTrees
 import Trial.Power.TrajCountTree
 import Trial.Power.TrajCountTreeModel
 import Trial.Power.UncertainClash
+import Trial.Power.UncertainCorrelatedWait
 import Trial.Power.UncertainCountable
 import Trial.Power.UncertainCountableExample
 import Trial.Power.UncertainCountableModelDiscount
@@ -1344,6 +1345,7 @@ import Trial.Power.UncertainCountableTimeCounterexample
 import Trial.Power.UncertainCountableZero
 import Trial.Power.UncertainGoals
 import Trial.Power.UncertainHierarchies
+import Trial.Power.UncertainHierarchyModelDiscount
 import Trial.Power.UncertainLearning
 import Trial.Power.UncertainLeast
 import Trial.Power.UncertainLook
@@ -1351,8 +1353,10 @@ import Trial.Power.UncertainLookLoss
 import Trial.Power.UncertainMean
 import Trial.Power.UncertainModelDiscount
 import Trial.Power.UncertainModels
+import Trial.Power.UncertainRandomCountBridge
 import Trial.Power.UncertainSequentialLooks
 import Trial.Power.UncertainSupport
+import Trial.Power.UncertainTimeRuleFixedPoint
 import Trial.Power.VersionsAdversary
 import Trial.Power.VersionsAdversaryHier
 import Trial.Power.VersionsCutTime

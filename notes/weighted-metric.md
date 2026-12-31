@@ -1133,6 +1133,24 @@ set of observations, then their mean of the order `η` obeys it on beliefs
 (`beliefs_hierarchy_timeRule`, `Trial/Power/UncertainHierarchies.lean`). The rule in each
 hierarchy is assumed there; whether the counts of a hierarchy with a random wait give it is open.
 
+**New on main.** The common-discount hypothesis is relaxed to model-dependent waits:
+`Trial/Power/UncertainHierarchyModelDiscount.lean` lifts `beliefs_timeRule_modelDiscount` to
+finitely many hierarchies of the same shape (`beliefs_hierarchy_timeRule_modelDiscount`), with the
+survival belief and the discount-weighted posterior at each transition. For one hierarchy,
+`Trial/Power/UncertainTimeRuleFixedPoint.lean` views `TimeRule` in powerlessness coordinates as
+the affine equation `V = b + A V` (`bellman`): if every discount is below one and each row is a
+law, the operator is a contraction in the sup metric (`bellman_contracting`) and has a unique
+nonnegative fixed point (`exists_pos_bellman_fixedPoint`, `exists_unique_timeRule`), with no
+acyclicity assumption. The mean-discount step fails for a correlated wait and landing:
+`Trial/Power/UncertainCorrelatedWait.lean` pairs `(D, L') = (0, 0)` and `(sure 1, 1)` equally,
+where the count rule `lowRuleUnit` gives `lowOf 1 correlatedL = 1 − q/4` with
+`q = RandTime.disc 1 (sure 1)`, a reversed pairing gives `3/4`, and the marginals agree
+(`same_meanDiscount`, `same_landingLowMean`) while the counts differ (`correlatedL_ne_oppositeL`),
+so `TimeRule 1 1` with `a = E[e^{−D}]` fails (`correlated_meanDiscount_not_timeRule`).
+`Trial/Power/UncertainRandomCountBridge.lean` gives finite multiset laws `pairsLaw` with their
+probability and support lemmas, and the independent random-wait move `independentRandMove` with
+its expectation formula (`expect_independentRandMove`).
+
 **Infinitely many models.** The statements above ask for finitely many models. The model type may
 be any type, even infinite, if its belief is supported on a finite set `S` of models (`IsLawOn S
 p`; `Trial/Power/UncertainSupport.lean`): every sum over the models is taken over `S`, the
@@ -1968,8 +1986,10 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
 * Models that are uncertain among several (Section 7.2): infinitely many models beyond a belief
   supported on a finite set — the countable case is done (Bayes update, time rule for `η ≠ 0` and
   `η = 0`, model-dependent discounts, and the summability obstructions); and the rule on a
-  hierarchy follows only from a per-hierarchy rule that is assumed, not from the counts of the
-  hierarchy with a random wait.
+  hierarchy: the model-dependent discounts lift (`UncertainHierarchyModelDiscount`), the
+  factorized `TimeRule` has a unique fixed point for any finite state space (`UncertainTimeRuleFixedPoint`),
+  and the mean-discount step from counts fails for a correlated wait and landing
+  (`UncertainCorrelatedWait`); the count bridge `UncertainRandomCountBridge` is begun.
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly

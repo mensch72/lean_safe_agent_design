@@ -213,6 +213,12 @@ relationship between the two gammas narrowly?"
   arbitrary model types with a belief supported on a finite set (`IsLawOn`, `levelPFin`,
   `modelsLastFin`, `beliefs_timeRule_fin`, `beliefs_timeRule_support`, reductions to the finite
   case).
+  `Trial/Power/UncertainHierarchyModelDiscount.lean`: model-dependent waits across hierarchies
+  (`beliefs_hierarchy_timeRule_modelDiscount`). `UncertainTimeRuleFixedPoint.lean`: unique fixed
+  point of the factorized `TimeRule` (`bellman_contracting`, `exists_unique_timeRule`).
+  `UncertainCorrelatedWait.lean`: mean-discount `TimeRule` fails for a correlated wait and landing
+  (`correlated_meanDiscount_not_timeRule`). `UncertainRandomCountBridge.lean`: finite multiset
+  laws and independent random-wait moves (`independentRandMove`, `expect_independentRandMove`).
   `Trial/Rules/WideOwnNearTie.lean`: a one-state near-tie reverses the own-levels pick
   (`exists_near_tie_pick_flip`: level error at most `δ` but the picks at distance `1/4`).
   `WideOwnHelped.lean`: some people's answer attains the finite helped harm minimum
