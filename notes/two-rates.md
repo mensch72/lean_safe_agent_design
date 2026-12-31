@@ -1454,6 +1454,30 @@ error from below exactly when it is at most the asymptotic constant
 smaller than the geometric upper-bound constant
 (`roundBanPlanTruncationAsymptoticConst_lt_truncationConst`).
 
+`PlanHorizonComparison.lean` (namespace `SafeAgents.TwoRates`): exact common-date comparisons of
+canonical plans across horizons. On stable horizons the coordinate normalisation and ratio laws
+(`roundOptimalPlan_mul_roundPeakD_eq_of_stable`,
+`roundOptimalPlan_div_roundOptimalPlan_eq_of_stable`) carry all horizon change in `roundPeakD`;
+at dates before the shorter ban dated use agrees across horizons
+(`roundUse_roundOptimalPlan_eq_of_horizon_lt_of_lt_optimalBan`), dated use is weakly decreasing
+with the horizon (`roundUse_roundOptimalPlan_le_of_horizon_lt`), strictly decreasing exactly on the
+shorter plan's active support (`roundUse_roundOptimalPlan_lt_of_horizon_lt_iff`) and equal exactly
+before the shorter ban (`roundUse_roundOptimalPlan_eq_of_horizon_lt_iff`); the active support and
+its cardinality are independent of the positive stock bound
+(`roundUse_roundOptimalPlan_support_eq_of_stock`,
+`roundUse_roundOptimalPlan_support_card_eq_of_stock`).
+
+`TwoRoundMinimizerStockStatics.lean` (namespace `SafeAgents.TwoRates.StockStatics`): stock
+comparative statics of the packaged two-round minimiser. The minimiser and the minimum value
+(`twoRoundMinimizer`, `twoRoundMinimumValue`) are feasible and globally optimal
+(`twoRoundMinimizer_mem`, `twoRoundMinimizer_isMinOn`), characterise the fixed-state value
+(`roundFixedStateValue_two_eq_twoRoundMinimumValue_iff`), are homogeneous of degree one and of
+degree `−θ` in the stock bound (`twoRoundMinimizer_scale`, `twoRoundMinimumValue_scale`,
+`twoRoundStockCriticalPoint_scale`), and strictly increase with the stock
+(`twoRoundStockCriticalPoint_lt_of_stock_lt`, `twoRoundMinimizer_lt_of_stock_lt`,
+`twoRoundCriticalValue_lt_of_stock_lt`, `twoRoundCrossValue_lt_of_stock_lt`,
+`twoRoundMinimumValue_lt_of_stock_lt`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

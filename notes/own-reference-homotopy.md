@@ -2582,6 +2582,28 @@ third derivative and the upper strictly negative one
 (`iteratedDeriv_three_monicCubicLowerCriticalPoint_pos`,
 `iteratedDeriv_three_monicCubicUpperCriticalPoint_neg`).
 
+`ExplicitLossRatioSharpnessOneThird.lean` (namespace `…ExplicitLossRatioSharpnessOneThird`): an
+explicit asymptotic sharpness witness in the strict `c < S` regime. In the slice `γh = 1/3`,
+`ζ = η = 1` the losses are `S = 3/4` and `c = 1/2`
+(`stockLossS_one_third_one_one`, `stockLossC_one_one_one_third`), the quadratic loss ratio is
+`(γ + 2γ²)/(3 + 3γ + 2γ²)` with defect `(3 + 2γ)/(3 + 3γ + 2γ²)`
+(`quadraticLossRatio_three_quarters_one_half`,
+`one_sub_quadraticLossRatio_three_quarters_one_half`), strictly below `1` at every finite
+nonnegative `γ` (`quadraticLossRatio_three_quarters_one_half_lt_one`), and the choice `γ = 1/ε`
+comes within `ε` of `1` (`exists_quadraticLossRatio_three_quarters_one_half_gt`). The limiting and
+uniform ratios are both `1` (`limitLossRatio_one_half_one_third`,
+`uniformLossRatio_three_quarters_one_half`), the unit bound is strict and sharp
+(`loss_gap_lt_one_three_quarters_one_half`,
+`one_le_of_forall_loss_gap_bound_three_quarters_one_half`); the stock losses in the slice reduce to
+the quadratic ones (`stockOwnLossRatio_one_third_one_one`,
+`stockOwnLossRatio_one_third_one_one_closed`, `stockOwnLossRatio_one_third_one_one_lt_one`,
+`exists_stockOwnLossRatio_one_third_one_one_gt`,
+`stockUseLoss_sub_stockHoldLoss_lt_one_third_one_one`,
+`one_le_of_forall_stockLoss_bound_one_third_one_one`), the small-strength criterion is
+`β ≤ 4 log 2` (`smallBeta_uniform_criterion_iff_one_third`), and at `β = 4 log 2` every nonnegative
+discount fibre in the slice has a unique own-reference fixed point
+(`existsUnique_stockOwnFixedPoint_one_third_four_log_two`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

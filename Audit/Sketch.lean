@@ -406,6 +406,7 @@ import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
+import Trial.Power.Axioms.PlanHorizonComparison
 import Trial.Power.Axioms.PlanHorizonMonotonicity
 import Trial.Power.Axioms.PlanSupportAndUseDynamics
 import Trial.Power.Axioms.PlanTruncationSharpness
@@ -503,6 +504,7 @@ import Trial.Power.Axioms.TwoRatesUniformStockTruncation
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Axioms.TwoRatesWorkedProbabilities
 import Trial.Power.Axioms.TwoRoundMinimizerStatics
+import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
 import Trial.Power.Axioms.WorkedSharpTruncation
 import Trial.Power.OwnReference.AbstractFixedPointSelection
 import Trial.Power.OwnReference.AggregationComparativeStatics
@@ -518,6 +520,7 @@ import Trial.Power.OwnReference.DualAggregation
 import Trial.Power.OwnReference.DualAggregationBranches
 import Trial.Power.OwnReference.DualAggregationContinuity
 import Trial.Power.OwnReference.ExplicitBoundaryLossRatioSharpness
+import Trial.Power.OwnReference.ExplicitLossRatioSharpnessOneThird
 import Trial.Power.OwnReference.FunctionalRules
 import Trial.Power.OwnReference.GeneralContinuation
 import Trial.Power.OwnReference.LossRatioEqualityRefinements
