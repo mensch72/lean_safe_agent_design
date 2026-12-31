@@ -1740,6 +1740,61 @@ lemmas: the sharp Lipschitz estimate `rpow_sub_le_mul_rpow_of_one_le`,
 `lt_one_of_strict_noBan_general`, the tail-multiplier bound `(1-a) * c₀ ≤ k = g^(1/(θ+1))`
 (`tailMultiplier_le_roundK`) and `(1-a) * c₀ ≤ 1/4` (`tailMultiplier_le_quarter_general`).
 
+`WaitWeightResidualIdentities.lean` (namespace `SafeAgents.TwoRates.WaitWeightResidualIdentities`):
+residual factorisations and lagged Casoratians for wait weights. The two ordered one-step residuals
+are `w(K+1) - a w(K) = g^(K+1)` and `w(K+1) - g w(K) = a^(K+1)`
+(`waitWeight_sub_mul_left`, `waitWeight_sub_mul_right`); the consecutive Casoratian factors as their
+product (`waitWeight_casoratian_factor`) and that product is `(a g)^(K+1)` (`waitWeight_residual_mul`).
+The Casoratian extends to an arbitrary lag,
+`w(K+1) w(K+n+1) - w(K) w(K+n+2) = (a g)^(K+1) w(n)` for all real rates
+(`waitWeight_casoratian_add`), and dividing gives the exact ratio drop
+(`waitWeight_ratio_sub_ratio_add`, `waitWeight_ratio_sub_ratio`: the drop between consecutive ratios
+is `(a g)^(K+1) / (w(K) w(K+1))` for positive rates).
+
+`TwoRoundBoundaryMinimizerOneSided.lean` (namespace `SafeAgents.TwoRates.BoundaryMinimizerOneSided`):
+one-sided derivatives of the packaged two-round minimiser at the regime boundary. In the discount
+variable the critical branch lies to the left and has derivative `-R d a^2 / ((θ+1) g)` while the
+constant crossing branch lies to the right with derivative zero
+(`hasDerivAt_twoRoundStockCriticalPoint_g`, `twoRoundMinimizer_eq_critical_on_left_g`,
+`twoRoundMinimizer_eq_cross_on_right_g`, `hasDerivWithinAt_twoRoundMinimizer_left_g`,
+`hasDerivWithinAt_twoRoundMinimizer_right_g`, `boundary_critical_g_deriv_neg`). In the exponent
+variable the root derivative is `d (log (1-a) - log g) / (θ+1)^2`
+(`twoRoundStockRoot_eq_exp_theta`, `hasDerivAt_twoRoundStockRoot_theta`,
+`hasDerivAt_twoRoundStockCriticalPoint_theta`, with root monotonicity in θ split by `g` against
+`1-a`: `twoRoundStockRoot_theta_lt_of_lt_of_g_lt`, `twoRoundStockRoot_theta_lt_of_lt_of_lt_g`,
+`twoRoundStockRoot_theta_le_of_le_of_g_lt`, `twoRoundStockRoot_theta_le_of_le_of_lt_g`); the critical
+branch occupies the left exponent ray when `g < 1-a` and the right ray when `1-a < g`, the crossing
+branch the other side (`twoRoundMinimizer_eq_critical_of_root_le_boundary`,
+`twoRoundMinimizer_eq_cross_of_boundary_root_lt`,
+`twoRoundMinimizer_eq_critical_on_left_theta_of_g_lt`,
+`twoRoundMinimizer_eq_cross_on_right_theta_of_g_lt`,
+`twoRoundMinimizer_eq_cross_on_left_theta_of_lt_g`,
+`twoRoundMinimizer_eq_critical_on_right_theta_of_lt_g`), and the exact one-sided exponent derivatives
+of the packaged minimiser are the critical one, `-R d a^2 (log (1-a) - log g) / (θ+1)^2`, on the
+critical side and zero on the crossing side (`boundary_critical_theta_deriv_eq`,
+`hasDerivWithinAt_twoRoundMinimizer_left_theta_of_g_lt`,
+`hasDerivWithinAt_twoRoundMinimizer_right_theta_of_g_lt`,
+`hasDerivWithinAt_twoRoundMinimizer_left_theta_of_lt_g`,
+`hasDerivWithinAt_twoRoundMinimizer_right_theta_of_lt_g`), strictly negative respectively positive at
+positive stock (`boundary_critical_theta_deriv_neg_of_g_lt`,
+`boundary_critical_theta_deriv_pos_of_lt_g`).
+
+`WorkedGeneralNoBanFiftyFiveSixtyFourths.lean` (namespace `SafeAgents.TwoRates.WorkedFiftyFiveSixtyFourths`):
+a rational worked instance in the general strict-no-ban box. At `a = 55/64`, `g = 1/16`, `θ = 1`,
+`R = 1` the geometric ratio is `1/4`, the first tail ratio is `2/3`, the instance is in the strict
+no-ban regime, the infinite-horizon normalisation is `9/8`, the finite-horizon one is
+`9/8 - (1/8) 4^(-N)`, the optimal losses are explicit squares, the sharp asymptotic constant of the
+normalised truncation error evaluates to `9/32` and is sharp, and the newest uniform general-no-ban
+bound specialises here (`fiftyFiveSixtyFourths_roundK`,
+`fiftyFiveSixtyFourths_roundBanRho_zero`, `fiftyFiveSixtyFourths_roundFirstBanCrossing`,
+`fiftyFiveSixtyFourths_roundPeakDInf`, `fiftyFiveSixtyFourths_roundPeakD`,
+`fiftyFiveSixtyFourths_roundOptimalLossInf`, `fiftyFiveSixtyFourths_roundOptimalLoss`,
+`fiftyFiveSixtyFourths_roundOptimalLoss_error_div`,
+`fiftyFiveSixtyFourths_roundOptimalLossTruncationAsymptoticConst`,
+`tendsto_fiftyFiveSixtyFourths_roundOptimalLoss_error_div`,
+`fiftyFiveSixtyFourths_roundOptimalLossTruncationAsymptoticConst_sharp`,
+`fiftyFiveSixtyFourths_roundOptimalLossInf_sub_roundOptimalLoss_le_general_noBan_box`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

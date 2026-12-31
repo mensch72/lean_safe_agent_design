@@ -2932,6 +2932,43 @@ to zero with that explicit geometric majorant
 (`tendsto_dist_stockOwnIterFrom_explicit_parameter_cross_zero`,
 `dist_explicit_parameter_crossTuple_le`, `tendsto_dist_explicit_parameter_crossTuple_zero`).
 
+`ParStrengthOwnContinuity.lean` (namespace `SafeAgents.Constrained.ParStrengthOwnContinuity`):
+continuity of own references under independent strength variation. The assistance and long-term
+power strengths vary independently: joint continuity of the present level in both strengths and the
+reference (`continuous_present_parStrength_law`) makes the own-reference graph closed
+(`isClosed_parStrengthOwnGraph`), and the graph is uniformly bounded in one compact interval
+(`parStrengthOwnGraph_subset_prod_Icc`). Fibre-wise uniqueness therefore gives a continuous selection
+on the whole strength plane (`continuous_parStrengthOwnUniqueSelection`,
+`parStrengthOwnUniqueSelection`, `parStrengthOwnUniqueSelection_isOwn`,
+`eq_parStrengthOwnUniqueSelection_of_isOwn`,
+`parStrengthOwnGraph_eq_graphOn_parStrengthOwnUniqueSelection`) and a jointly continuous induced law
+(`continuous_parStrengthOwnUniqueLaw`), with no compactness or boundedness hypothesis on the strength
+plane.
+
+`ExplicitParameterNonUnitTuples.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.ExplicitParameterNonUnitTuples`): explicit rational own-reference
+slices with non-unit exponents. Two further rational tuples: the boundary tuple `(1/2, 2, 1, 2)`, where
+the sufficient power bound for uniqueness of `1/2` is attained with equality, and the quadratic-theta
+tuple `(1/2, 3, 2, 6)` with `η/ζ = 2`. Both have explicit rational hold and use losses and
+linear-in-strength contraction constants `β/(12 log 2)` and `277β/(1092 log 2)`
+(`stockHoldLoss_boundary_explicit`, `stockUseLoss_boundary_explicit`,
+`stockOwnContractionConstant_boundary_explicit`, `stockHoldLoss_thetaTwo_explicit`,
+`stockUseLoss_thetaTwo_explicit`, `stockOwnContractionConstant_thetaTwo_explicit`), `1/2` is the only
+fixed point at every real strength (`boundary_fixedPoint_iff_half`, `thetaTwo_fixedPoint_iff_half`,
+power bounds `boundary_powerBound_eq`, `thetaTwo_powerBound`), the nonnegative-strength extrema are
+`1/2` and the lower endpoint orbits are constant (`boundary_extremes_eq_half`,
+`thetaTwo_extremes_eq_half`, `stockOwnIterHalf_boundary_explicit`,
+`stockOwnIterHalf_thetaTwo_explicit`), the contraction constant is below one exactly on explicit rays
+(`boundary_contraction_lt_one_iff`, `thetaTwo_contraction_lt_one_iff`) and every orbit in the unit
+interval converges geometrically to `1/2` with the stated majorants
+(`dist_stockOwnIterFrom_boundary_le_half`, `dist_stockOwnIterFrom_thetaTwo_le_half`,
+`tendsto_stockOwnIterFrom_boundary_unit_half`, `tendsto_stockOwnIterFrom_thetaTwo_unit_half`); at
+unit strength the rates are below `1/8` and `1/2`, with explicit finite stopping certificates
+(`boundary_contraction_unit_lt_eighth`, `thetaTwo_contraction_unit_lt_half`,
+`dist_stockOwnIterFrom_boundary_unit_le`, `dist_stockOwnIterFrom_thetaTwo_unit_le`,
+`dist_stockOwnIterFrom_boundary_unit_lt_millionth_of_seven_le`,
+`dist_stockOwnIterFrom_thetaTwo_unit_lt_millionth_of_twenty_le`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

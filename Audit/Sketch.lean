@@ -514,6 +514,7 @@ import Trial.Power.Axioms.TwoRatesUniformStockTruncation
 import Trial.Power.Axioms.TwoRatesWait
 import Trial.Power.Axioms.TwoRatesWorkedProbabilities
 import Trial.Power.Axioms.TwoRoundBoundaryDerivatives
+import Trial.Power.Axioms.TwoRoundBoundaryMinimizerOneSided
 import Trial.Power.Axioms.TwoRoundMinimizerStatics
 import Trial.Power.Axioms.TwoRoundMinimizerStockStatics
 import Trial.Power.Axioms.TwoRoundMinimumValueAStatics
@@ -526,7 +527,9 @@ import Trial.Power.Axioms.WaitWeightDecomposition
 import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightMinMax
 import Trial.Power.Axioms.WaitWeightRatioAudit
+import Trial.Power.Axioms.WaitWeightResidualIdentities
 import Trial.Power.Axioms.WaitWeightSecondOrder
+import Trial.Power.Axioms.WorkedGeneralNoBanFiftyFiveSixtyFourths
 import Trial.Power.Axioms.WorkedGeneralThetaMinimiser
 import Trial.Power.Axioms.WorkedSharpTruncation
 import Trial.Power.Axioms.WorkedSharpTruncationEightNinths
@@ -546,6 +549,7 @@ import Trial.Power.OwnReference.CrossTupleFixedPointEnvelopeInter
 import Trial.Power.OwnReference.DualAggregation
 import Trial.Power.OwnReference.DualAggregationBranches
 import Trial.Power.OwnReference.DualAggregationContinuity
+import Trial.Power.OwnReference.ExplicitParameterNonUnitTuples
 import Trial.Power.OwnReference.ExplicitBoundaryLossRatioSharpness
 import Trial.Power.OwnReference.ExplicitLossRatioSharpnessOneThird
 import Trial.Power.OwnReference.ExplicitLossRatioSharpnessOneThirdThirteenTwentyFourths
@@ -598,6 +602,7 @@ import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParReferenceInflection
 import Trial.Power.OwnReference.ParReferenceInflectionMidpoint
 import Trial.Power.OwnReference.ParScaledOwnBranch
+import Trial.Power.OwnReference.ParStrengthOwnContinuity
 import Trial.Power.OwnReference.ParStrictFixedPointSeparation
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationAboveHalf
 import Trial.Power.OwnReference.ParStrictFixedPointSeparationBelowHalf
