@@ -2969,6 +2969,46 @@ unit strength the rates are below `1/8` and `1/2`, with explicit finite stopping
 `dist_stockOwnIterFrom_boundary_unit_lt_millionth_of_seven_le`,
 `dist_stockOwnIterFrom_thetaTwo_unit_lt_millionth_of_twenty_le`).
 
+`ParPenaltyOwnContinuity.lean` (namespaces `SafeAgents.SoftmaxHomotopy`,
+`SafeAgents.Constrained.ParPenaltyOwnContinuity`, `SafeAgents.Constrained.ParHomotopy`): continuity of
+own references in the two penalty coefficients. An affine-score finite Boltzmann law is jointly
+continuous in its inverse temperature and scores (`continuous_boltz_affine`); the own-reference graph
+over the pair of penalty coefficients is closed (`isClosed_parPenaltyOwnGraph`,
+`parPenaltyOwnGraph`, `continuous_present_parPenalty_law`) and lies in one compact reference interval
+(`parPenaltyOwnGraph_subset_prod_Icc`), so fibre-wise uniqueness yields a continuous selection on the
+penalty plane (`continuous_parPenaltyOwnUniqueSelection`, `parPenaltyOwnUniqueSelection`,
+`parPenaltyOwnUniqueSelection_isOwn`, `eq_parPenaltyOwnUniqueSelection_of_isOwn`,
+`parPenaltyOwnGraph_eq_graphOn_parPenaltyOwnUniqueSelection`) and a jointly continuous induced law
+(`continuous_parPenaltyOwnUniqueLaw`). When assistance values all agree, varying `betaA` alone leaves
+the law unchanged (`law_withStrengths_eq_of_assist_const`), and a strict maximiser, respectively
+strict minimiser, of long-term power gives large-strength and small-strength limits of the law along
+the `betaP` direction (`tendsto_law_strengths_atTop_of_assist_const`,
+`tendsto_law_strengths_atBot_of_assist_const`).
+
+`FoldThresholdLipschitzBox.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.FoldThresholdLipschitzBox`):
+Lipschitz bounds on the rational fold-threshold box. On the compact rational parameter box
+(`rationalFoldParameterBox`, `isCompact_rationalFoldParameterBox`) the packaged parameter error is
+at most `3/2` times the product-metric distance (`foldParameterError_one_le_three_halves_mul_dist`),
+the pure-loss ratio is Lipschitz with an explicit constant
+(`lipschitzOnWith_foldLossRatio_rational_box`), the lower and upper Möbius fold maps are Lipschitz
+with explicit constants `L` (`lipschitzOnWith_foldLowerMobius_rational_box`,
+`lipschitzOnWith_foldUpperMobius_rational_box`), and all three are uniformly continuous on the box
+(`uniformContinuousOn_foldLossRatio_rational_box`,
+`uniformContinuousOn_foldLowerMobius_rational_box`,
+`uniformContinuousOn_foldUpperMobius_rational_box`).
+
+`StockOwnUniformBoxResidual.lean` (namespace `SafeAgents.StockChain.OwnFixedPoint.UniformBoxResidual`):
+finite-time dynamics certificates from the uniform box contraction constant. Two orbits separate at
+most with the single geometric factor (`dist_stockOwnIterFrom_pair_le_uniformBox`), the consecutive
+displacement is bounded by the same factor (`dist_stockOwnIterFrom_succ_le_uniformBox`,
+`dist_stockOwnIterFrom_succ_le_uniformBox_pow`), a step small enough at one iterate puts the orbit
+within the corresponding geometric remainder of any fixed point
+(`dist_stockOwnIterFrom_fixedPoint_lt_of_uniformBox_step_lt`), and one finite time threshold works
+for the observable residual simultaneously over the whole box
+(`exists_uniformBox_stockOwnIterFrom_succ_lt`); on the explicit box `B = 1`, `ρ = 1/8`, `Θ = 1`, seven
+iterations make the consecutive displacement smaller than one millionth
+(`dist_stockOwnIterFrom_succ_lt_millionth_of_seven_le_uniformBox`).
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength

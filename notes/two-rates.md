@@ -1830,6 +1830,13 @@ threshold, ban, plan and prefix values at exponents one and three (`k_theta_one`
 `1311 S < 1855 R`) and the stock-doubling reversal of the first-prefix comparison
 (`crossThetaStock_reversal`).
 
+`WaitWeightRatioLimits.lean` (namespace `SafeAgents.TwoRates.WaitWeightRatioLimits`): division-free
+wait-weight factorisation and ratio limits. For all real rates `(a - g) w(K) = a^(K+1) - g^(K+1)`
+(`waitWeight_mul_sub`), covering the diagonal; for positive rates the exact ratio excess over
+`max a g` is at most `min a g / (K+1)` (`waitWeight_ratio_defect_le`), an equality on the diagonal
+(`waitWeight_ratio_defect_diag`), so successive wait-weight ratios converge to `max a g`
+(`tendsto_waitWeight_succ_div`).
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

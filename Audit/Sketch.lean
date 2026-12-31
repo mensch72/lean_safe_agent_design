@@ -529,6 +529,7 @@ import Trial.Power.Axioms.WaitWeightGapAudit
 import Trial.Power.Axioms.WaitWeightMinMax
 import Trial.Power.Axioms.WaitWeightNewIdentities
 import Trial.Power.Axioms.WaitWeightRatioAudit
+import Trial.Power.Axioms.WaitWeightRatioLimits
 import Trial.Power.Axioms.WaitWeightResidualIdentities
 import Trial.Power.Axioms.WaitWeightSecondOrder
 import Trial.Power.Axioms.WorkedGeneralNoBanFiftyFiveSixtyFourths
@@ -599,6 +600,7 @@ import Trial.Power.OwnReference.ParOwnLawSumComparison
 import Trial.Power.OwnReference.ParPenalisedLawSumComparison
 import Trial.Power.OwnReference.ParPenaltyBranchFineStructure
 import Trial.Power.OwnReference.ParPenaltyBranchStrengthStatics
+import Trial.Power.OwnReference.ParPenaltyOwnContinuity
 import Trial.Power.OwnReference.ParPenaltyPowerComparison
 import Trial.Power.OwnReference.ParPowerLawComparison
 import Trial.Power.OwnReference.ParReferenceInflection
@@ -697,6 +699,7 @@ import Trial.Power.OwnReference.StockOwnFoldGammaRPeak
 import Trial.Power.OwnReference.StockOwnFoldLowerSensitivity
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
+import Trial.Power.OwnReference.FoldThresholdLipschitzBox
 import Trial.Power.OwnReference.FoldThresholdQuarter
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBoxRates
@@ -768,6 +771,7 @@ import Trial.Power.OwnReference.StockOwnTotalMultiplicity
 import Trial.Power.OwnReference.StockOwnTotalBoundary
 import Trial.Power.OwnReference.StockOwnTotalCardinality
 import Trial.Power.OwnReference.StockOwnTrappingRefinements
+import Trial.Power.OwnReference.StockOwnUniformBoxResidual
 import Trial.Power.OwnReference.StockOwnUniformContractionBox
 import Trial.Power.OwnReference.StockOwnUniformDynamics
 import Trial.Power.OwnReference.StockOwnUniformThreshold
