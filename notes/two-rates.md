@@ -2352,6 +2352,35 @@ generating identities `waitWeight_binomial_sextic_index_generating`,
 `waitWeight_binomial_cross_sextic_index_generating` and
 `waitWeight_binomial_cross_sextic_index_sum`.
 
+
+`CrossThetaFourFifthsThirtySecondGeneral.lean` (namespace
+`SafeAgents.TwoRates.CrossThetaFourFifthsThirtySecondGeneral`): general-exponent cross-discount
+comparisons on the fresh non-balanced three-round slice `a = 4/5`, `g = 1/32`, keeping
+`theta > 0` arbitrary. The first-interior base is `5/32` and the geometric base `1/32`; with
+`s = sqrt 5`, `r = sqrt 2`, `q = sqrt s` and `u = sqrt r`, at `theta = 1` the values are
+`k = r/8`, `c0 = s r/8`, `D = (160 + s + 4 s r)/160`, and at `theta = 3` they are `k = r u/4`,
+`c0 = q r u/4`, `D = (40 + q r + 2 q r u)/40` (`nb45s_k_one`, `nb45s_k_three`, `nb45s_c0_one`,
+`nb45s_c0_three`, `nb45s_D_one`, `nb45s_D_three`). The strict no-ban regime, closed forms for
+every dated use and for both prefixes and suffixes, strict prefix decrease and suffix increase
+between arbitrary `0 < theta < theta'` at every positive stock, the exact algebraic
+cross-theta-stock if-and-only-if thresholds and positive boundary stocks and reversal witnesses are
+proved (`nb45s_threshold`, `nb45s_ban_eq_zero`, `nb45s_plan_eq_cand`,
+`nb45s_prefix_one_strictAnti`, `nb45s_prefix_two_strictAnti`, `nb45s_suffix_one_strictMono`,
+`nb45s_suffix_two_strictMono`, `nb45s_prefix_full`,
+`nb45s_crossThetaStock_prefix_one_three_one_iff` and the remaining theorems).
+
+`WaitWeightSixteenthMomentAndSeventhBinomialIndexMoments.lean` (namespace
+`SafeAgents.TwoRates.WaitWeightSixteenthMomentAndSeventhBinomialIndexMoments`): the exact sixteenth
+wait-weight moment with its Eulerian and correction polynomials and recursion
+`waitWeightSixteenthQ_rec`, the division-free identity `waitWeight_sixteenthMoment` for arbitrary
+real rates and every horizon and its diagonal Faulhaber form `waitWeight_sixteenthMoment_diag`. The
+seventh-index-weighted binomial development uses the shifted falling-factorial power sums
+`binomial_seventh_pow_sum` and `binomial_seventh_mul_pow_sum`, giving the all-order generating
+identities `waitWeight_binomial_septic_index_generating`,
+`waitWeight_binomial_septic_index_sum`,
+`waitWeight_binomial_cross_septic_index_generating` and
+`waitWeight_binomial_cross_septic_index_sum`.
+
 ## References
 
 * Kydland, F. E. and Prescott, E. C. (1977) 'Rules Rather than Discretion: The Inconsistency of

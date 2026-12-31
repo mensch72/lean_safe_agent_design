@@ -386,6 +386,7 @@ import Trial.Power.Axioms.Counters
 import Trial.Power.Axioms.CrossThetaBalancedGeneral
 import Trial.Power.Axioms.CrossThetaFiveEighthsThirtySecondGeneral
 import Trial.Power.Axioms.CrossThetaFixedStock
+import Trial.Power.Axioms.CrossThetaFourFifthsThirtySecondGeneral
 import Trial.Power.Axioms.CrossThetaFreshFiveRoundSlice
 import Trial.Power.Axioms.CrossThetaFreshFourRoundSlice
 import Trial.Power.Axioms.CrossThetaFreshThreeRoundSlice
@@ -565,6 +566,7 @@ import Trial.Power.Axioms.WaitWeightResidualIdentities
 import Trial.Power.Axioms.WaitWeightSecondBinomialIndexMoments
 import Trial.Power.Axioms.WaitWeightSecondOrder
 import Trial.Power.Axioms.WaitWeightSeventhMoment
+import Trial.Power.Axioms.WaitWeightSixteenthMomentAndSeventhBinomialIndexMoments
 import Trial.Power.Axioms.WaitWeightSixthMoment
 import Trial.Power.Axioms.WaitWeightSumConvolution
 import Trial.Power.Axioms.WaitWeightTenthMomentAndWeightedBinomials
@@ -622,6 +624,7 @@ import Trial.Power.OwnReference.MiddleCubicGapRatioRefinements
 import Trial.Power.OwnReference.MiddleCubicGapRatioSeventhDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioSixthDerivatives
 import Trial.Power.OwnReference.MiddleCubicGapRatioTenthDerivatives
+import Trial.Power.OwnReference.MiddleCubicGapRatioTwelfthDerivatives
 import Trial.Power.OwnReference.MiddleCubicLinearCoefficientStatics
 import Trial.Power.OwnReference.MiddleCubicNearUpperCertificates
 import Trial.Power.OwnReference.MiddleCubicNearUpperFamilyCertificates
@@ -654,6 +657,7 @@ import Trial.Power.OwnReference.ParCurvedNinthOrderRates
 import Trial.Power.OwnReference.ParCurvedSecondOrderDefectRates
 import Trial.Power.OwnReference.ParCurvedSeventhOrderRates
 import Trial.Power.OwnReference.ParCurvedSixthOrderDefectRates
+import Trial.Power.OwnReference.ParCurvedTenthOrderRates
 import Trial.Power.OwnReference.ParCurvedThirdOrderDefectRates
 import Trial.Power.OwnReference.ParDriftedCurvedRefinements
 import Trial.Power.OwnReference.ParFiniteComponentBase
@@ -796,6 +800,8 @@ import Trial.Power.OwnReference.FoldMobiusFreshRationalIterates
 import Trial.Power.OwnReference.FoldMobiusLoci
 import Trial.Power.OwnReference.FoldMobiusSixThirtyFifthsFourTwentyFirsts
 import Trial.Power.OwnReference.FoldMobiusSixThirtyFifthsIterates
+import Trial.Power.OwnReference.FoldMobiusTenSixtyThirdsSixth
+import Trial.Power.OwnReference.FoldMobiusTwelveSeventySeventhsFourteenFifteenths
 import Trial.Power.OwnReference.FoldMobiusTwoFifteenthsIterates
 import Trial.Power.OwnReference.FoldNormalForm
 import Trial.Power.OwnReference.FoldEqualityRefinements
@@ -810,6 +816,7 @@ import Trial.Power.OwnReference.FoldThresholdQuarter
 import Trial.Power.OwnReference.FoldThresholdThreeFourteenths
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBox
 import Trial.Power.OwnReference.FoldThresholdUniformParameterBoxRates
+import Trial.Power.OwnReference.FortyEightSeventyNinthsBridge
 import Trial.Power.OwnReference.FreshFoldConditionalCounterexamples
 import Trial.Power.OwnReference.FreshEtaThreeFoldCounterexamples
 import Trial.Power.OwnReference.StockOwnGammaR
@@ -925,6 +932,7 @@ import Trial.Power.OwnReference.UniformBoxThetaThreeBoundaryCertificates
 import Trial.Power.OwnReference.UniformBoxThreeQuartersSixtyFourthCubicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxTwoThirdsFortyEighthNonUnitCertificates
 import Trial.Power.OwnReference.UniformBoxTwoThirdsSixtyFourthCertificates
+import Trial.Power.OwnReference.UniformBoxUndecicThetaCertificates
 import Trial.Power.OwnReference.UniformBoxUnitThetaThirdCertificates
 import Trial.Power.OwnReference.WaitWeightPlanFoldElevenTwentyThirdsBridge
 import Trial.Power.OwnReference.WaitWeightPlanFoldFreshBridge

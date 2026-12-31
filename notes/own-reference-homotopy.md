@@ -4733,6 +4733,95 @@ and `not_decicBox_uniform_bound_563_6250`, pointwise constant below `1/11` on th
 certificates (`existsUnique_stockOwnFixedPoint_decicBox`,
 `dist_stockOwnIterFrom_decicBox_lt_millionth_of_six_le` and the remaining iteration theorems).
 
+
+`FortyEightSeventyNinthsBridge.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FortyEightSeventyNinthsBridge`): the fresh rational bridge at
+`(3, 1, 48/79, 1)`: conic `2 r^2 + r + 1 = (121/79)^2`, wait weights `127/79`, `12337/6241`,
+`1085215/493039` and `91040401/38950081`, hold and use losses `14641/24964 = (121/158)^2` and
+`30625/24964 = (175/158)^2`, ratio `14641/30625` with square root `121/175`, upper threshold
+`(148/27) log 2`, lower threshold `(27/148) log 2`, gap `(21175/3996) log 2` lying strictly between
+`5 log 2` and `6 log 2`, plus the mixed loss, discriminant factorisation and double-root quadratics
+(`waitWeight_fortyeight_seventyninths_one`, `waitWeight_fortyeight_seventyninths_two`,
+`stockHoldLoss_three_one_fortyeight_seventyninths_one`,
+`stockUseLoss_three_one_fortyeight_seventyninths_one`,
+`stockOwnLossRatio_three_one_fortyeight_seventyninths_one`,
+`sqrt_stockOwnLossRatio_three_one_fortyeight_seventyninths_one`,
+`stockOwnFoldStrengthThreshold_three_one_fortyeight_seventyninths_one`,
+`stockOwnFoldLowerStrengthThreshold_three_one_fortyeight_seventyninths_one`,
+`stockOwnFoldThresholdGap_three_one_fortyeight_seventyninths_one`,
+`stockOwnFoldThresholdGap_three_one_fortyeight_seventyninths_one_window` and the remaining
+theorems).
+
+`FoldMobiusTenSixtyThirdsSixth.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FoldMobiusTenSixtyThirdsSixth`): exact iterates of the upper
+fold argument map at `L = 10/63`, whose fixed points are `2/7` (attracting) and `5/9`
+(discriminant square `(17/63)^2`). From zero the orbit is
+`10 (45^n - 28^n)/(35 * 45^n - 18 * 28^n)` and from `1/6` it is
+`(42 * 45^n - 25 * 28^n)/(147 * 45^n - 45 * 28^n)`
+(`foldUpperArgMap_tenSixtyThirds_iterate_zero`,
+`foldUpperArgMap_tenSixtyThirds_iterate_sixth`, `foldUpperArgMap_tenSixtyThirds_twoSevenths`,
+`foldUpperArgMap_tenSixtyThirds_fiveNinths`), with positive denominators, exact displacements from
+both fixed points, confinement, geometric shortfall bounds and exact early values.
+
+`FoldMobiusTwelveSeventySeventhsFourteenFifteenths.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.FoldMobiusTwelveSeventySeventhsFourteenFifteenths`): exact
+iterates of the upper fold argument map at `L = 12/77` and the lower map at `L = 14/15`. The upper
+map has fixed points `3/11` (attracting, multiplier `33/56`) and `4/7`, and gives
+`12 (56^n - 33^n)/(44 * 56^n - 21 * 33^n)` from zero and
+`(3 * 56^n + 20 * 33^n)/(11 * 56^n + 35 * 33^n)` from `1/2`
+(`foldUpperArgMap_twelveSeventySevenths_iterate_zero`,
+`foldUpperArgMap_twelveSeventySevenths_iterate_half`,
+`foldUpperArgMap_twelveSeventySevenths_threeElevenths`,
+`foldUpperArgMap_twelveSeventySevenths_fourSevenths`); the lower map has fixed points `2/5`
+(attracting, multiplier `-20/21`) and `-7/3`, and gives
+`14 (21^n - (-20)^n)/(35 * 21^n + 6 * (-20)^n)` from zero and
+`(34 * 21^n + 7 * (-20)^n)/(85 * 21^n - 3 * (-20)^n)` from `1/2`
+(`foldLowerArgMap_fourteenFifteenths_iterate_zero`,
+`foldLowerArgMap_fourteenFifteenths_iterate_half`). Denominator positivity, displacement from both
+fixed points, confinement, parity oscillation around `2/5`, geometric bounds and exact early
+values are recorded.
+
+`MiddleCubicGapRatioTwelfthDerivatives.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.MiddleCubicGapRatioTwelfthDerivatives`): the explicit twelfth
+derivative `155925 P(r)/(2048 (1+r)^13 (r^2+r+1)^11 sqrt(r^2+r+1))` with a primitive degree-23
+numerator `P`, the derivative chain for the eleventh derivative and for the iterated twelfth
+derivative, sign certificates (positive on `[0, 11]`, negative on `[12, infinity)`), the shape laws
+for the eleventh derivative (strictly increasing then strictly decreasing) and for the convexity and
+concavity of the tenth derivative, a unique zero of the twelfth derivative in `(11, 12)` from strict
+decrease of the numerator on `[11, infinity)`, and exact values at `0` and at the fresh Eisenstein
+ratios `55/57`, `57/55`, `65/88`, `88/65` (`middleCubicNormalizedGapTwelfthDeriv_zero`,
+`middleCubicNormalizedGapTwelfthDeriv_fiftyfive_fiftysevenths` and the analogous value lemmas).
+
+`UniformBoxUndecicThetaCertificates.lean` (namespace
+`SafeAgents.StockChain.OwnFixedPoint.UniformBoxUndecicThetaCertificates`): the fresh uniform
+contraction box `B = 2`, `rho = 1/16384`, `Theta = 11` and tuple `(1, 1, 1/16384, 11, 2)`. Exact
+losses (`stockHoldLoss_undecicTuple` = `268451841/549755813888`, `stockUseLoss_undecicTuple` =
+`147457/268435456`), pointwise constant (`stockOwnContractionConstant_undecicTuple` =
+`33540095 beta/(1073807364 log 2)`, at `beta = 2` equal to `33540095/(536903682 log 2)`), uniform
+factor `uniformBoxContractionFactor_undecicBox` = `1/(16 log 2)` in `(9/100, 1/11)`, pointwise
+window `(901/10000, 451/5000)`, sharpness witnesses `not_undecicBox_uniform_bound_563_6250`,
+`not_undecicBox_uniform_bound_901_10000` and `not_undecicBox_uniform_bound_nine_hundredths`, the
+ratio `268320760/268451841` with window `(2046/2047, 2047/2048)`
+(`stockOwnContractionConstant_undecicTuple_ratio`, `undecicTuple_ratio_window`), the contraction
+threshold `beta < 1073807364 log 2/33540095` (`undecicTuple_contraction_lt_one_iff`), the exact gap
+`131081/(4295229456 log 2)` (`uniformBoxContractionFactor_sub_undecicTuple`) and the
+halve-rate/shift-Theta law to the decic box (`uniformBoxContractionFactor_undecicBox_eq_decicBox`),
+with the uniform fixed-point and six-step millionth certificates and the `(1/11)^n` majorant.
+
+`ParCurvedTenthOrderRates.lean` (namespace `SafeAgents.Constrained.ParCurvedTenthOrderRates`):
+tenth-order defect rates along curved two-action `Par` paths. The quantitative tenth-order
+exponential Taylor remainder bound `mul_pow10_exp_div_taylor_error_bound`, its limit form
+`tendsto_mul_pow10_exp_div_tenth_order`, the exact tenth-order alternating sigmoid expansion
+`one_sub_sigmoid_eq_tenth_sum_add_remainder` and two-sided bounds
+`one_sub_sigmoid_tenth_order_bounds`, the normalized curved sigmoid defect limit
+`tendsto_curved_sigmoid_defect_tenth_order` (gap `t S + R + C / t`, `S > 0`, limit `C^10/3628800`),
+the lift to every two-action curved strength path `tendsto_curve_one_sub_law_defect_tenth_order`,
+the path expansion `one_sub_law_withStrengths_curve_tenth_order_expansion`, the high-point
+specialization `tendsto_high_law_curved_defect_tenth_order` with exact specialisations at `3`,
+`-1/2`, `4/3` and `-5/2`, a mixed-argument limit
+`tendsto_curved_sigmoid_defect_tenth_order_three_two_four` and the two-sided path bounds
+`one_sub_law_withStrengths_curve_tenth_order_bounds`.
+
 **What is not done.** The own-reference equation is explicit (`stockOwnFixedPoint`); its
 solution is in closed form only when `γr = 0`; for `γr > 0` its solutions are located and ordered
 but no closed form is known. The small-strength
