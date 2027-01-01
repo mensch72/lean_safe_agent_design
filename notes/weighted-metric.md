@@ -1821,6 +1821,10 @@ sandwich against the optimized four-entry witness and strict improvement below `
 `RoughCapFourChain.lean` proves monotonicity `sharpMenuConstant 3 s ≤ sharpMenuConstant 4 s ≤
 cardFactor 4 s`, evaluates the cardinality factors at exponents two and three, and gives explicit
 rational budget-four chains and separators.
+`Trial/Rules/RoughCapFourGeneral.lean` proves that on the fixed action type `Fin 4` the cap
+depends only on `min K 4` and saturates for `K ≥ 4` (`menuMeanBound_fin_four_min`,
+`menuMeanBound_fin_four_of_four_le`), evaluates `cardFactor 4 2 = 5/2` and `cardFactor 4 3 = 4`,
+and proves the limit/tendsto behaviour of `cardFactor` as the budget grows.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

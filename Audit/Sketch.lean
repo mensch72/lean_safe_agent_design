@@ -2011,6 +2011,7 @@ import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
+import Trial.Rules.RoughCapFourGeneral
 import Trial.Rules.RoughCapFourThreeCap
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
