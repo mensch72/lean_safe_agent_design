@@ -835,6 +835,8 @@ relationship between the two gammas narrowly?"
   and further improved no-lot lower bound.
   `LedgerTwoPersonWalkEight281873479524132006107.lean`: walk scale `281873479524132006107/257334859617992292384`
   and further improved no-lot lower bound.
+  `LedgerTwoPersonWalkEight751716214129557585538.lean`: walk scale `751716214129557585538/686275228028457134099`
+  and further improved no-lot lower bound.
   `RoughCapFourTwoActionFiveTight.lean`: unique two-action exponent-five maximizer and bracket
   width below `10⁻¹²`.
   `RoughCapFourTwoActionSevenTight.lean`: unique two-action exponent-seven maximizer and bracket
@@ -891,6 +893,8 @@ relationship between the two gammas narrowly?"
   and bracket width below `10⁻³²`.
   `RoughCapFourTwoActionThirtyThreeTight.lean`: unique two-action exponent-thirty-three maximizer
   and bracket width below `10⁻³³`.
+  `RoughCapFourTwoActionThirtyFourTight.lean`: unique two-action exponent-thirty-four maximizer
+  and bracket width below `10⁻³⁴`.
   `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
   `RoughCapFourTwelveTwoMerge.lean`: K=12 exponent-two cap and bracket below `10⁻²⁶`.
   `RoughCapFourThirteenTwoMerge.lean`: K=13 exponent-two cap and bracket below `10⁻³⁰`.
@@ -974,6 +978,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFiveFiveScalarNextM6.lean`: five-action exponent-five cap tightened to `75318239/50000000`.
   `RoughCapFiveFiveScalarSwarmM9.lean`: five-action exponent-five cap tightened to `1882955971/1250000000`.
   `RoughCapFiveFiveScalarDualM9.lean`: five-action exponent-five cap tightened to `376591173/250000000`.
+  `RoughCapFiveFiveScalarDualM2.lean`: five-action exponent-five cap tightened to `1506364689/1000000000`.
   `RoughCapSixFiveFirst.lean`: first six-action exponent-five cap `9/5` with symmetric witness
   `1207/777` and bracket width below `1/4`.
   `RoughCapSixFiveOrdered.lean`: six-action exponent-five cap tightened to `1033477/625000`,
@@ -992,6 +997,8 @@ relationship between the two gammas narrowly?"
   `RoughCapSixFiveRefinedM4.lean`: six-action exponent-five cap tightened to `82678035589/50000000000`.
   `RoughCapSixFiveJointM16.lean`: six-action exponent-five cap tightened to
   `826780355887/500000000000`.
+  `RoughCapSixFiveK2TightenM17.lean`: six-action exponent-five cap tightened to
+  `8267803558869/5000000000000`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.
@@ -1075,6 +1082,8 @@ relationship between the two gammas narrowly?"
   `2618713/1848703`, bracket width below `10⁻¹²`.
   `RoughCapFourFourFiveConvergentM15.lean`: four-action exponent-five cap refined to
   `7376363/5207407`, bracket width below `10⁻¹³`.
+  `RoughCapFourFourFiveConvergentM16.lean`: four-action exponent-five cap refined to
+  `17131551/12094166`, bracket width below `10⁻¹³`.
   `RoughCapFourFourSixCap.lean`: first four-action exponent-six cap `77/50`.
   `RoughCapFourFourSixGlobalMajorantM8.lean`: four-action exponent-six cap tightened to
   `38459/25000`.
@@ -1088,6 +1097,8 @@ relationship between the two gammas narrowly?"
   `36204299/25000000`.
   `RoughCapFourFourSixJointTightenM9.lean`: four-action exponent-six cap tightened to
   `36204298/25000000`.
+  `RoughCapFourFourSixJointRefineM6.lean`: four-action exponent-six cap tightened to
+  `7240859531/5000000000`.
   `RoughCapFourFourSixSymmetric.lean`: symmetric four-action exponent-six witness and bracket
   against `77/50` of width below `0.1215116`.
   `RoughCapFourFourSixSymmetricMax.lean`: unique symmetric four-action exponent-six maximizer on
