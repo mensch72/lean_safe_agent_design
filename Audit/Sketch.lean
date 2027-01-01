@@ -2020,6 +2020,8 @@ import Trial.Rules.RoughCapThreeExponentRegularity
 import Trial.Rules.RoughCapThreeFourThirds
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeHigherExponentWitness
+import Trial.Rules.RoughCapThreeMaxValueBounds
+import Trial.Rules.RoughCapThreeMediantLower
 import Trial.Rules.RoughCapThreeNegativeBound
 import Trial.Rules.RoughCapThreeNegativeMassLemmas
 import Trial.Rules.RoughCapThreeSecondOrder
@@ -2030,6 +2032,7 @@ import Trial.Rules.RoughCapThreeSingleNegativeSharp
 import Trial.Rules.RoughCapThreeStructure
 import Trial.Rules.RoughCapThreeSymmetry
 import Trial.Rules.RoughCapThreeThreeDistinctLower
+import Trial.Rules.RoughCapThreeThreeTwoNegative
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives

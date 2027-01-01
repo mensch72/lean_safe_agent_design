@@ -1667,6 +1667,21 @@ bound: sign/zero criteria `menuCoeff_two_neg_iff`, `menuCoeff_two_pos_iff`,
 estimates: rational polynomial positivity, normalized coefficient bounds `≤ 29/25`, power-mean
 ratio inequalities, the two-element sum-square/cube inequality and the normalized exponent-three
 coefficient formula, providing the foundation for a joint negative-mass cap.
+
+**New on main (three-action tilted mean: exponent-three cap `33/25`, mediant witness, sharp maximizer bounds).**
+`Trial/Rules/RoughCapThreeThreeTwoNegative.lean` completes the exponent-three joint negative-mass
+argument: every coefficient is at most `29/25`, in the two-negative case the total negative mass is
+at most `4/25`, and in the one-negative case at most `32/243`; hence
+`sum_abs_menuCoeff_three_le_33_25 : ∑ |menuCoeff t 3 q a| ≤ 33/25`,
+`menuMeanBound_fin_three_three_33_25 : MenuMeanBound (Fin 3) 3 3 (33/25)`,
+`universalMenuBound_three_three_33_25` and `sharpMenuConstant_three_three_le_33_25`, strictly
+below `371/243` (`sharpMenuConstant_three_three_lt_371_243`).
+`RoughCapThreeMediantLower.lean` certifies mediant and continued-fraction diagonal witnesses,
+including the diagonal value `1959175679946723191351849075/1491151894935844711644941471` and the
+pairwise-distinct mediant witness improving the previous three-distinct exponent-three lower
+bound. `RoughCapThreeMaxValueBounds.lean` localizes both the exponent-two and exponent-three
+two-level maximizers to intervals of width `10⁻¹⁴` and proves correspondingly sharper rational
+upper bounds for the maxima, with improved lower values via the upper root endpoints.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

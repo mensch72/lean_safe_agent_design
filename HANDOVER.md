@@ -591,6 +591,13 @@ relationship between the two gammas narrowly?"
   `≤ 4499/50000` at exponent two with witness `21/4`.
   `RoughCapThreeNegativeMassLemmas.lean`: exponent-three negative-mass polynomial, normalized
   coefficient and power-mean estimates.
+  `RoughCapThreeThreeTwoNegative.lean`: exponent-three joint negative-mass cap
+  `sum_abs_menuCoeff_three_le_33_25`, `MenuMeanBound (Fin 3) 3 3 (33/25)` and
+  `sharpMenuConstant 3 3 ≤ 33/25`.
+  `RoughCapThreeMediantLower.lean`: mediant and continued-fraction diagonal exponent-three
+  witnesses improving the lower bound.
+  `RoughCapThreeMaxValueBounds.lean`: width-`10⁻¹⁴` maximizer localization and sharp value bounds
+  at exponents two and three.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
