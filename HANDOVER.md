@@ -572,6 +572,14 @@ relationship between the two gammas narrowly?"
   `not_universal_interior_mass_lower_bound`.
   `Trial/Rules/RoughSharpJensenLevelITransfer.lean`: `levelI` gap scaling for all `ζ` signs and
   conditional variance-shaped level bounds.
+  `Trial/Rules/RoughSharpJensenVariance.lean`: pointwise quadratic supports and unconditional
+  variance bounds `SharpVariance.expect_log_gap_variance_bounds`
+  (`v / (2 M²) ≤ gap ≤ v / (2 m²)`), level-`I` variance bounds for both signs, strict positivity
+  and zero-gap iff variance-zero iff support-constant.
+  `Trial/Rules/RoughSharpJensenRemainder.lean`: Padé remainder bounds and
+  `SafeAgents.SharpVariance.pointwise_quadratic_bounds`.
+  `Trial/Rules/RoughSharpJensenEndpointRatio.lean`: endpoint gap/variance scaling and limit
+  `1/(2m²)` (`tendsto_endpointGap_div_endpointVariance`).
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,

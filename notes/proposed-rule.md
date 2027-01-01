@@ -2170,6 +2170,14 @@ bounds, and strict positivity from variance (`expect_log_gap_pos_of_variance_pos
 `Trial/Rules/RoughSharpJensenLevelITransfer.lean`: `levelI` gap scaling for every sign of `ζ`
 (`expect_levelI_gap_eq_levelScale_mul`, `levelI_gap_bounds_of_pos`, `levelI_gap_bounds_of_neg`)
 and variance-shaped level bounds conditional on log-gap bounds.
+`Trial/Rules/RoughSharpJensenVariance.lean`: the pointwise quadratic supports
+(`SharpVariance.log_le_tangent_sub_quadratic`, `tangent_sub_quadratic_le_log`) give the general
+finite-support variance bounds `v/(2 M²) ≤ log μ − E log X ≤ v/(2 m²)`
+(`expect_log_gap_variance_bounds`), unconditional `levelI` variance bounds for both signs of `ζ`,
+strict positivity from `v > 0`, and zero gap iff zero variance iff support-constant.
+`Trial/Rules/RoughSharpJensenRemainder.lean`: Padé bounds on the logarithmic remainder and
+`pointwise_quadratic_bounds`. `Trial/Rules/RoughSharpJensenEndpointRatio.lean`: endpoint
+gap/variance scaling and small-spread limit `tendsto_endpointGap_div_endpointVariance` (`1/(2 m²)`).
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
