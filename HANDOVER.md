@@ -946,6 +946,9 @@ relationship between the two gammas narrowly?"
   `capAt_six_div_five`, `scalarCap_six_div_five`, exact least two-action sequences for `β ≥ 1/10`
   (`leastInf_two_eq_selfPace_of_high_of_one_div_ten_le`) and the exact value `36/25 ε₀` at
   `β = 1/10, η = 1/100` (`leastInf_two_two_eq_36_div_25_example`).
+  `RoughStrictCap.lean`: strict logarithmic-mean bound (`sum_range_lt_log_div`,
+  `three_mul_one_sub_lt_logMeanUpper_mul_neg_log`), strict one-sided cap `pairU_lt_eleven_div_ten`
+  and strict scalar cap `pairValue_lt_six_div_five`.
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

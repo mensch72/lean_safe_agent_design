@@ -2267,6 +2267,12 @@ two-action level and power sequences `(1 + 2β)^n ε₀` follow for `β ≥ 1/10
 (`leastInf_two_eq_selfPace_of_high_of_one_div_ten_le`); at `β = 1/10, η = 1/100` the exact
 horizon-two value is `36/25 ε₀` for both (`leastInf_two_two_eq_36_div_25_example`).
 
+**New on main (strict `6/5` cap).** `Trial/Rules/RoughStrictCap.lean` proves the strict form of
+the logarithmic-mean bound for `0 < w < 1` (`three_mul_one_sub_lt_logMeanUpper_mul_neg_log`, via
+the strict partial-sum bound `sum_range_lt_log_div`) and makes the strip-certificate reduction
+strict: `pairU t w < 11/10` (`pairU_lt_eleven_div_ten`) and `pairValue t w < 6/5`
+(`pairValue_lt_six_div_five`) for every `t > 0`, `0 < w ≤ 1`, so the `6/5` cap is not attained.
+
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
 fixed-model bound (`unitSoftMissingBoundAt_iff`, `leastUnitSoftMissingBoundAt`); the least
