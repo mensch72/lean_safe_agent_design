@@ -793,6 +793,10 @@ relationship between the two gammas narrowly?"
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
   two-smaller-entry negative bound `9/100`.
+  `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
+  `6161023702/3981291587`, strict 5<6 separation.
+  `RoughCapThreeSeven.lean`: three-action exponent-seven cap `1325335033/1000000000`, unique
+  two-level maximizer and bracket width `10⁻⁹`.
   `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
   `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.
   `RoughCapFiveFourSymmetricTight.lean`: symmetric five-action exponent-four maximizer and
@@ -801,6 +805,8 @@ relationship between the two gammas narrowly?"
   bracket below `1/5000`, strict 3<4 separation at exponent four.
   `RoughCapFourFourSharpen.lean`: four-action exponent-four cap sharpened to `882887/625000`,
   bracket width below `10⁻⁷`.
+  `RoughCapFourFourRefine.lean`: four-action exponent-four cap refined to
+  `706309567156737/500000000000000`, bracket width below `10⁻¹⁵`.
   `RoughCapFourSeparateFourFour.lean`: unconditional four/five separation at exponent four with
   gap `7/100`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
