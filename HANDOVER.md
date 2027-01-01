@@ -838,6 +838,8 @@ relationship between the two gammas narrowly?"
   `3771/2500` via ordered negative mass `1271/5000`.
   `RoughCapFiveFiveShrink.lean`: five-action exponent-five cap tightened to `1507/1000` via
   ordered negative mass `507/2000`.
+  `RoughCapFiveFiveShrinkFloor.lean`: five-action exponent-five cap tightened to `1883/1250`
+  via ordered negative mass `633/2500`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.

@@ -2024,6 +2024,7 @@ import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapFiveFiveEightFifths
 import Trial.Rules.RoughCapFiveFiveRefined
 import Trial.Rules.RoughCapFiveFiveShrink
+import Trial.Rules.RoughCapFiveFiveShrinkFloor
 import Trial.Rules.RoughCapFiveFiveTightened
 import Trial.Rules.RoughCapFiveFourCap
 import Trial.Rules.RoughCapFiveFourSymmetricMax
