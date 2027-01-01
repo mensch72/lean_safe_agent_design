@@ -2082,6 +2082,14 @@ gives the same kind of start-versus-terminal bound through the terminal-risk ada
 `value_tables_of_start_eq` when the common terminal table agrees with the current shortfall at
 the start.
 
+`Trial/Rules/RoughPersonLevelTables.lean`: common tables for the person's level
+`I_h = levelI ζ V_h` with the two drift bounds `hIhand`, `hImove` kept explicit
+(`Team.person_level_tables`); Jensen gives the opposite direction for zero hand-over drift, but
+for every `1 ≤ r` the convex power `V_h ^ r` has zero hand-over and arranged-move drift
+(`Meas.expect_rpow_le`, `OpenHier.after_rpow_le`, `Team.person_rpow_tables`), and
+`V_h ^ r = 2 ^ (r * ζ * I_h)` (`SafeAgents.rpow_eq_two_rpow_levelI`), so exponential powers of
+the level have the common-table estimate without extra drift.
+
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
 `D` have mean square at most `n (D + 1) c²` (`Dependency.square_sum`) and excess `a` with chance at
@@ -2523,7 +2531,8 @@ several limits at once, on a hierarchy of models, and the link to degrees of res
 takes if two are equally good. (The orders of the overseer do not leave a convex set of
 lotteries: `HierOverseerConvexity`.) Common tables for a person's count are partly on main
 (`RoughPersonPowerTables`, `RoughPersonPowerAdapter`); the level `I_h`, long-term power and the
-overseer with different models, and a continuum of states, remain open.
+overseer with different models, zero-drift additive level tables, and a continuum of states,
+remain open.
 
 ### 9.10 Doing and allowing, and the known test cases for side effects
 

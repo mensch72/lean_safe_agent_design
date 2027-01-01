@@ -514,6 +514,8 @@ relationship between the two gammas narrowly?"
   `Trial/Rules/RoughPersonPowerTables.lean`: common tables for a bounded quantity with small drift
   (`bounded_shortfall_tables`) and for a person's count `V_h` (`person_count_tables`);
   `RoughPersonPowerAdapter.lean`: terminal-risk adapter (`value_tables_of_start_eq`).
+  `RoughPersonLevelTables.lean`: level tables with explicit drift (`person_level_tables`) and
+  zero-drift convex count-power tables (`person_rpow_tables`, `rpow_eq_two_rpow_levelI`).
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,
