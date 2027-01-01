@@ -2176,6 +2176,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFiveFiveScalarTightenM9.lean` sharpens the first ordered negative bound to `907217/10000000`, giving ordered sum `3164783/12500000`, yielding `MenuMeanBound (Fin 5) 5 5 (9414783/6250000)`, `UniversalMenuBound 5 5 (9414783/6250000)`, `sharpMenuConstant_five_five_lt_75318273_50000000`, and a bracket against the existing witness of width below `1/5`.
 **New on main (five-action exponent-five cap tightened to `75318239/50000000`).**
 `Trial/Rules/RoughCapFiveFiveScalarNextM6.lean` lowers all three ordered bounds, giving ordered sum `25318239/100000000`, yielding `MenuMeanBound (Fin 5) 5 5 (75318239/50000000)`, `UniversalMenuBound 5 5 (75318239/50000000)`, `sharpMenuConstant_five_five_lt_9414783_6250000`, and a bracket against the existing witness of width below `1/5`.
+**New on main (five-action exponent-five cap tightened to `1882955971/1250000000`).**
+`Trial/Rules/RoughCapFiveFiveScalarSwarmM9.lean` sharpens all three ordered negative bounds, giving ordered sum `632955971/2500000000`, yielding `MenuMeanBound (Fin 5) 5 5 (1882955971/1250000000)`, `UniversalMenuBound 5 5 (1882955971/1250000000)`, `sharpMenuConstant_five_five_lt_scalarNextM6`, and a bracket against the existing witness of width below `1/5`.
 **New on main (twenty-nine-entry exponent-two bracket below `10⁻⁴³`).**
 `Trial/Rules/RoughCapFourK29TwoMerge.lean` certifies the K=29 envelope `56/(28+X²)-1/(1+X)`, constructs the symmetric 29-entry witness, and packages `MenuMeanBound (Fin 29) 29 2` with a bracket below `10⁻⁴³`.
 **New on main (thirty-entry exponent-two bracket below `10⁻⁴³`).**

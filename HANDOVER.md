@@ -946,6 +946,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFiveFiveScalarTightenM9.lean`: five-action exponent-five cap tightened to
   `9414783/6250000`.
   `RoughCapFiveFiveScalarNextM6.lean`: five-action exponent-five cap tightened to `75318239/50000000`.
+  `RoughCapFiveFiveScalarSwarmM9.lean`: five-action exponent-five cap tightened to `1882955971/1250000000`.
   `RoughCapSixFiveFirst.lean`: first six-action exponent-five cap `9/5` with symmetric witness
   `1207/777` and bracket width below `1/4`.
   `RoughCapSixFiveOrdered.lean`: six-action exponent-five cap tightened to `1033477/625000`,
