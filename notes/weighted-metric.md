@@ -2114,6 +2114,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourFourSixTightenM6.lean` sharpens the scalar bounds to positive `2419/2000`, single-negative `487/4000`, and two-negative joint `9/40`, yielding `MenuMeanBound (Fin 4) 4 6 (29/20)`, `UniversalMenuBound 4 6 (29/20)`, and `sharpMenuConstant_four_six_lt_three_halves_m6`.
 **New on main (four-action exponent-six cap tightened to `7241/5000`).**
 `Trial/Rules/RoughCapFourFourSixNextM2.lean` sharpens the two-negative joint ratio to `2241/10000`, yielding `MenuMeanBound (Fin 4) 4 6 (7241/5000)`, `UniversalMenuBound 4 6 (7241/5000)`, and `sharpMenuConstant_four_six_lt_29_20_next`.
+**New on main (four-action exponent-six cap tightened to `362043/250000`).**
+`Trial/Rules/RoughCapFourFourSixJointTightenM7.lean` sharpens the two-negative joint ratio to `112043/500000`, yielding `MenuMeanBound (Fin 4) 4 6 (362043/250000)`, `UniversalMenuBound 4 6 (362043/250000)`, and `sharpMenuConstant_four_six_lt_7241_5000_jointM7`.
 **New on main (walk scale refined to `1238967036/1131108215`).**
 `Trial/Rules/LedgerTwoPersonWalkEight1238967036.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `1238967036/1131108215`, proves the walk constant `297082997292268738055484645531663879737252712153309307005552276/473760765495818237113845669028935937883381394142860404686046875` and policy constant `74270749323067184513871161382915969934313178038327326751388069/473760765495818237113845669028935937883381394142860404686046875`, and strictly improves the `1184396087/1081287964` no-lot lower bound.
 **New on main (twenty-four-entry exponent-two bracket below `10⁻³⁴`).**

@@ -2114,6 +2114,7 @@ import Trial.Rules.RoughCapFourFourSixCap
 import Trial.Rules.RoughCapFourFourSixExactNegativeM8
 import Trial.Rules.RoughCapFourFourSixGlobalMajorantM8
 import Trial.Rules.RoughCapFourFourSixJointNegativeM8
+import Trial.Rules.RoughCapFourFourSixJointTightenM7
 import Trial.Rules.RoughCapFourFourSixNextM2
 import Trial.Rules.RoughCapFourFourSixSymmetric
 import Trial.Rules.RoughCapFourFourSixSymmetricMax
