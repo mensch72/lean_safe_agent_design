@@ -1522,6 +1522,20 @@ the zero/one harmonic-space dimensions at discount `1/2` and `1`. `EndlessWeight
 proves the two-sided resolvent Lipschitz estimate `norm_discountValue_sub_discountValue_le`,
 continuity at unit discount under `‖A‖ < 1`, the zero homogeneous harmonic criterion, and explicit
 regular and singular two-cycle formulas and limits.
+
+**New on main (three-action tilted mean: improved `s = 2` bound, symmetry, endpoint structure).**
+`Trial/Rules/RoughCapThreeUpper.lean` improves the three-action coefficient estimate: it proves
+two-action and three-action absolute-coefficient sum bounds (`sum_abs_menuCoeff_two_le`,
+`sum_abs_menuCoeff_three_le`), rational witnesses, and packages the improved `s = 2` coefficient
+cap into a genuine menu-mean bound by the segment-derivative argument
+(`menuMeanBound_fin_three_two : MenuMeanBound (Fin 3) 3 2 (3 / 2)`,
+`universalMenuBound_three_two`, `sharpMenuConstant_three_two_le`), strictly below the old
+cardinality value `7/3`. `RoughCapThreeSymmetry.lean` proves common positive rescaling laws for
+softmax weights, menu coefficients and their absolute sums, existence of a minimum-normalized
+scaling, scale invariance of tilted-mean `Upto`, and explicit Fin 3 rational witnesses.
+`RoughCapThreeStructure.lean` compares budgets at exponent two (`sharpMenuConstant 2 2 < 5/4 <
+sharpMenuConstant K 2` for `K ≥ 3`), proves continuity of `cardFactor` at exponent one and
+right-continuity of `sharpMenuConstant K` at `s = 1`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

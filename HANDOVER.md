@@ -526,6 +526,12 @@ relationship between the two gammas narrowly?"
   constant and alternating modes, explicit numeric eigenchecks.
   `EndlessWeightedCyclicDiscountLimit.lean`: two-sided resolvent Lipschitz bound, continuity at
   unit discount and explicit regular/singular two-cycle limits.
+  `RoughCapThreeUpper.lean`: three-action absolute-coefficient bounds and the improved genuine
+  menu bound `MenuMeanBound (Fin 3) 3 2 (3 / 2)` (`sharpMenuConstant 3 2 ≤ 3/2`).
+  `RoughCapThreeSymmetry.lean`: common-rescaling laws for softmax weights/coefficients and
+  normalized/scaled/swapped Fin 3 witnesses.
+  `RoughCapThreeStructure.lean`: budget-two vs budget-three separation at exponent two and
+  right-continuity of `sharpMenuConstant` at exponent one.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

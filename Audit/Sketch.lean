@@ -2003,6 +2003,9 @@ import Trial.Rules.RoughCapThreeCoefficient
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSharpBudget
+import Trial.Rules.RoughCapThreeStructure
+import Trial.Rules.RoughCapThreeSymmetry
+import Trial.Rules.RoughCapThreeUpper
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughCoordinateBridge
