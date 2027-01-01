@@ -841,6 +841,8 @@ relationship between the two gammas narrowly?"
   bracket width below `10⁻²⁰`.
   `RoughCapFourTwoActionTwentyOneTight.lean`: unique two-action exponent-twenty-one maximizer and
   bracket width below `10⁻²¹`.
+  `RoughCapFourTwoActionTwentyTwoTight.lean`: unique two-action exponent-twenty-two maximizer and
+  bracket width below `10⁻²³`.
   `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
   `RoughCapFourTwelveTwoMerge.lean`: K=12 exponent-two cap and bracket below `10⁻²⁶`.
   `RoughCapFourThirteenTwoMerge.lean`: K=13 exponent-two cap and bracket below `10⁻³⁰`.
@@ -862,6 +864,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFourK29TwoMerge.lean`: K=29 exponent-two cap and bracket below `10⁻⁴³`.
   `RoughCapFourK30TwoMerge.lean`: K=30 exponent-two cap and bracket below `10⁻⁴³`.
   `RoughCapFourK31TwoMerge.lean`: K=31 exponent-two cap and bracket below `10⁻⁴³`.
+  `RoughCapFourK32TwoMerge.lean`: K=32 exponent-two cap and bracket below `10⁻⁴³`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
@@ -872,6 +875,8 @@ relationship between the two gammas narrowly?"
   positive cap `311/250` and ordered negative bounds `56/625`, `413/5000`, `48/625`.
   `RoughCapFiveFourTighterM2.lean`: five-action exponent-four cap tightened to `936/625`.
   `RoughCapFiveFourTighterM9.lean`: five-action exponent-four cap tightened to `859619/574000`.
+  `RoughCapFiveFourTighterM9Refined.lean`: five-action exponent-four cap tightened to
+  `442703211/295610000`.
   `RoughCapFiveFiveEightFifths.lean`: first five-action exponent-five cap `8/5`, bracket width
   below `3/10`.
   `RoughCapFiveFiveRefined.lean`: five-action exponent-five cap tightened to `151/100` via
@@ -893,6 +898,7 @@ relationship between the two gammas narrowly?"
   bracket width below `1/8`.
   `RoughCapSixFiveFurther.lean`: six-action exponent-five cap tightened to `41339021/25000000`.
   `RoughCapSixFiveTightM10.lean`: six-action exponent-five cap tightened to `2066951/1250000`.
+  `RoughCapSixFiveTightM12.lean`: six-action exponent-five cap tightened to `413390179/250000000`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.
