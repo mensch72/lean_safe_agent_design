@@ -2150,6 +2150,10 @@ two-point Dirac mixtures attaining the chord and optimal constants (`diracMixtur
 finite-pushforward corollaries. `Trial/Rules/RoughSharpJensenAdapter.lean`: finite
 `SafeAgents.Meas` interface for the arbitrary-measure theorems. `Trial/Rules/RoughSharpJensenScalar.lean`:
 scalar weighted-gap, uniqueness and base-conversion lemmas (`SafeAgents.SharpMeasureScalar`).
+`Trial/Rules/RoughSharpJensenApproximation.lean`: an independent approximation proof of the
+arbitrary-measure bounds by interval simple functions and dominated convergence
+(`SharpMeasureApprox.integral_log_gap_le_optimal_of_ae_mem_Icc`,
+`integral_log_gap_le_chord_of_ae_mem_Icc`) with level-`I` forms.
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most

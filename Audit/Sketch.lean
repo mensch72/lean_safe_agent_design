@@ -1976,6 +1976,7 @@ import Trial.Rules.RoughRule
 import Trial.Rules.RoughScaling
 import Trial.Rules.RoughSharp
 import Trial.Rules.RoughSharpJensenAdapter
+import Trial.Rules.RoughSharpJensenApproximation
 import Trial.Rules.RoughSharpJensenArbitraryMeasure
 import Trial.Rules.RoughSharpJensenEquality
 import Trial.Rules.RoughSharpJensenFixedMean
