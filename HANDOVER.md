@@ -963,6 +963,8 @@ relationship between the two gammas narrowly?"
   `14165137/10000000`, bracket width below `1/5000000`.
   `RoughCapFourFourFiveNextM11.lean`: four-action exponent-five cap refined to
   `35412841/25000000`, bracket width below `1/5000000`.
+  `RoughCapFourFourFiveStandaloneM8.lean`: four-action exponent-five cap refined to
+  `354128409/250000000`, bracket width below `1/5000000`.
   `RoughCapFourFourSixCap.lean`: first four-action exponent-six cap `77/50`.
   `RoughCapFourFourSixGlobalMajorantM8.lean`: four-action exponent-six cap tightened to
   `38459/25000`.

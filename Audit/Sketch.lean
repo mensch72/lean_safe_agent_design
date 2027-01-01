@@ -2078,6 +2078,7 @@ import Trial.Rules.RoughCapFourFourFiveCap
 import Trial.Rules.RoughCapFourFourFiveNextM11
 import Trial.Rules.RoughCapFourFourFivePositiveRefined
 import Trial.Rules.RoughCapFourFourFiveRefined
+import Trial.Rules.RoughCapFourFourFiveStandaloneM8
 import Trial.Rules.RoughCapFourFourFiveSymmetric
 import Trial.Rules.RoughCapFourFourFiveTighter
 import Trial.Rules.RoughCapFourFourOrdered
