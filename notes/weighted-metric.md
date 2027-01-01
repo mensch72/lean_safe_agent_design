@@ -1926,6 +1926,13 @@ sandwich against the optimized symmetric witness and strict improvement below `2
 `Trial/Rules/RoughCapFourTwoBracketUltra.lean` localizes the symmetric exponent-two maximizer to
 a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal cap, and packages
 `MenuMeanBound (Fin 4) 4 2`, universal and sharp constant bounds with these caps.
+**New on main (four-entry exponent-three cap `877/625`, four/five exponent-three separation, five-entry exponent-two cap `17939/12500`, six-entry witnesses and five/six separation).**
+`Trial/Rules/RoughCapFourThreeBelow877.lean` sharpens the four-entry exponent-three positive bound from `601/500` to `751/625` by an exact square certificate and the four-entry sign lemma, giving the cap `877/625 = 1.4032`, strictly below `351/250` by `1/1250`, packaged as `MenuMeanBound (Fin 4) 4 3 (877/625)` with a width-below-`10⁻⁵` bracket against the symmetric witness.
+`Trial/Rules/RoughCapFourThreeBracket.lean` records the previous `351/250` bracket with decimal-grid endpoints.
+`Trial/Rules/RoughCapFourSeparateFiveThree.lean` proves unconditional `sharpMenuConstant 4 3 < sharpMenuConstant K 3` for all `K ≥ 5`, with explicit gap `7/100`, using the `31553899/21405035` witness and its refined `1352/401` comparison.
+`Trial/Rules/RoughCapFourFiveTwoBelow17939.lean` sharpens the five-entry exponent-two negative envelope to `1813/25000` and the cap to `17939/12500 = 1.43512`, strictly below `35881/25000`, packaged as `MenuMeanBound (Fin 5) 5 2 (17939/12500)`.
+`Trial/Rules/RoughCapFourFiveSixTwoOptimized.lean` gives the optimized symmetric six-entry exponent-two witness `(1,218/25,...)` with value `25747357/17372607`, strictly above the five-entry cap, strengthening the unconditional five/six separation and its explicit gap.
+`Trial/Rules/RoughCapFourSixThreeWitness.lean` proves the symmetric six-entry exponent-three witness at `r = 174/49` with value `379597425899/247608909589`, and conditional five/six separation from any five-entry cap below it.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

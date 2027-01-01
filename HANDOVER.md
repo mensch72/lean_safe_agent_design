@@ -693,6 +693,16 @@ relationship between the two gammas narrowly?"
   `MenuMeanBound (Fin 4) 4 3 (351/250)`.
   `RoughCapFourTwoBracketUltra.lean`: width-`10⁻¹⁶` symmetric exponent-two maximizer interval and
   ultra/clean caps.
+  `RoughCapFourThreeBelow877.lean`: four-entry exponent-three cap `877/625`, strictly below
+  `351/250`, with packaged `MenuMeanBound (Fin 4) 4 3 (877/625)`.
+  `RoughCapFourSeparateFiveThree.lean`: unconditional four/five separation at exponent three with
+  gap `7/100`.
+  `RoughCapFourFiveTwoBelow17939.lean`: five-entry exponent-two cap `17939/12500`.
+  `RoughCapFourFiveSixTwoOptimized.lean`: optimized six-entry exponent-two witness
+  `25747357/17372607` and stronger five/six separation.
+  `RoughCapFourSixThreeWitness.lean`: six-entry exponent-three witness `379597425899/247608909589`,
+  conditional five/six separation.
+  `RoughCapFourThreeBracket.lean`: decimal-grid bracket for the former `351/250` four-entry cap.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
