@@ -1768,6 +1768,15 @@ to `5784668193/5000000000`, giving negative mass `784668193/5000000000`, coeffic
 exponent five: positive bound `581/500`, negative bound `3/20`, coefficient-sum cap `331/250`,
 `MenuMeanBound (Fin 3) 3 5 (331/250)`, strict comparison below `cardFactor 3 5`, and a bracket
 against the exact lower witness.
+
+**New on main (three-action tilted mean: exponent-four to six brackets and general power-mean propagation).**
+`Trial/Rules/RoughCapThreeBrackets456.lean` gives rational brackets for exponents four, five and
+six (widths `<1/200000`, `<1/1200`, `<19/250`), strict ordering
+`C₄ < C₅ < C₆` and the full strict exponent chain from two through six.
+`RoughCapThreePowerMeanPropagation.lean` isolates reusable general power-mean ratio propagation
+and sign-case absolute-sum lemmas (`ratio_pos_le_of_power_mean_general`,
+`normalized_pos_sum_le_of_power_mean_general`, `abs_sum_three_le_two_mul_sub_one`) and recovers
+the exponent-four/five/six positive-sum bounds.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

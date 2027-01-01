@@ -2024,6 +2024,7 @@ import Trial.Rules.RoughCapThreeBelowTenSevenths
 import Trial.Rules.RoughCapThreeBelowThirteenTenths
 import Trial.Rules.RoughCapThreeBetterLower
 import Trial.Rules.RoughCapThreeBetterLowerTwo
+import Trial.Rules.RoughCapThreeBrackets456
 import Trial.Rules.RoughCapThreeBridge
 import Trial.Rules.RoughCapThreeCoefficient
 import Trial.Rules.RoughCapThreeExactCaseCap
@@ -2047,6 +2048,7 @@ import Trial.Rules.RoughCapThreeMaxValueBounds
 import Trial.Rules.RoughCapThreeMediantLower
 import Trial.Rules.RoughCapThreeNegativeBound
 import Trial.Rules.RoughCapThreeNegativeMassLemmas
+import Trial.Rules.RoughCapThreePowerMeanPropagation
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSharpBudget
 import Trial.Rules.RoughCapThreeSignUpper
