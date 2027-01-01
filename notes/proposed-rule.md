@@ -1441,6 +1441,22 @@ explicit `unitOffsetOffer`, `1649/1600 ≤ radialValue 1 3 1`, `1 < radialValue 
 `radialValue_two_lt_radialValue_three_one`). The exact value at `h = 1/2` and the least constant
 `leastConstantFromTwo` remain open.
 
+**New on main (two-person values: three-coordinate normal form and a quadratic upper bound).**
+`Trial/Rules/LedgerTwoPersonReducedNormalForm.lean`: the five `ShiftVector` coordinates reduce to
+the three coordinates `(p, a, b)` (`ReducedVector`, `Valid`, `toData`, `ofData`, `vectorValue`),
+with validity a compact three-dimensional box (`isCompact_validVectors`,
+`exists_optimal_reducedVector`, `exists_optimal_reduced_three`), and the horizon-three objective
+is the explicit `radialThreeFormula` with a maximiser (`vectorValue_two_eq_radialThreeFormula`,
+`exists_maximal_radialThreeFormula`). `Trial/Rules/LedgerTwoPersonQuadraticThree.lean`: the exact
+horizon-two branch has the quadratic majorant `(4/9) t² + 9/16` (`radialTwoUnit_le_quadratic`,
+`radialTwoFormula_le_quadratic`), giving the horizon-three bound
+`radialValue 1 3 h ≤ (4/9) h² + 97/144` (`value_three_le_quadratic`,
+`radialValue_three_le_quadratic`); hence `(7 − √31)/2 ≤ radialValue 1 3 (1/2) ≤ 113/144 < 29/32`
+(`radialValue_three_half_le_113_144`, `radialValue_three_half_lt_29_32`,
+`radialValue_three_half_bounds_113_144`), and `radialValue 1 3 (11/16) ≤ 509/576`,
+`radialValue 1 3 1 ≤ 161/144` (`radialValue_three_eleven_sixteenths_le_509_576`,
+`radialValue_three_one_le_161_144`). The exact value at `h = 1/2` remains open.
+
 
 
 

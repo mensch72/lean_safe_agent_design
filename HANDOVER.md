@@ -473,6 +473,8 @@ relationship between the two gammas narrowly?"
   `value_three_half_scale`, `unit_upper_iff_scaled_upper`. `LedgerTwoPersonLargeOffsetExact.lean`:
   `radialValue_three_eq_of_largeOffset`. `LedgerTwoPersonDeficitThree.lean`:
   `radialValue_three_le_deficit_3_32`, `radialValue_three_half_bounds_3_32`.
+  `LedgerTwoPersonReducedNormalForm.lean`: `exists_maximal_radialThreeFormula`.
+  `LedgerTwoPersonQuadraticThree.lean`: `radialValue_three_half_bounds_113_144`.
   `LedgerTwoPersonJoinLower.lean`: `thirteen_sixteenths_le_radialValue_three_eleven_sixteenths`.
   `LedgerTwoPersonShiftFamilyLower.lean`: `unitOffset_lower`, `one_lt_radialValue_three_one`.
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs

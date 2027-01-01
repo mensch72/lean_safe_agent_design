@@ -1747,8 +1747,10 @@ import Trial.Rules.LedgerTwoPersonLimsup
 import Trial.Rules.LedgerTwoPersonMetric
 import Trial.Rules.LedgerTwoPersonNormalForm
 import Trial.Rules.LedgerTwoPersonOffers
+import Trial.Rules.LedgerTwoPersonQuadraticThree
 import Trial.Rules.LedgerTwoPersonRadialExact
 import Trial.Rules.LedgerTwoPersonRadialTwo
+import Trial.Rules.LedgerTwoPersonReducedNormalForm
 import Trial.Rules.LedgerTwoPersonShiftFamilyLower
 import Trial.Rules.LedgerTwoPersonSlack
 import Trial.Rules.LedgerTwoPersonSlackSharpness
