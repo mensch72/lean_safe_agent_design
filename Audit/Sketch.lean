@@ -93,6 +93,7 @@ import Trial.AxiomPool.OthersFourVoteAtOnce
 import Trial.AxiomPool.OthersFourVotePlay
 import Trial.AxiomPool.OthersGaugePotential
 import Trial.AxiomPool.OthersGeneralDummy
+import Trial.AxiomPool.OthersGlobalCertificateCharacterization
 import Trial.AxiomPool.OthersHistoryEnergy
 import Trial.AxiomPool.OthersHistoryMeanPayoff
 import Trial.AxiomPool.OthersHistoryOptimality

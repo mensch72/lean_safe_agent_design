@@ -684,7 +684,11 @@ relationship between the two gammas narrowly?"
   reward negation (`lowerPotential_negArena`, `maxMinValue_swapNegArena`) and explicit per-start
   certificates on strategy-reachable domains (`exists_maxLowerCertificate_fixedMaxReachable`,
   `exists_minUpperCertificate_fixedMinReachable`, `exists_maxLocalPotential_and_history_optimal`).
-  Still open: value-sensitive global single-μ certificates when `maxMinValue` is not constant.
+  `Trial/AxiomPool/OthersGlobalCertificateCharacterization.lean`: matching global certificates at
+  `μ` exist exactly when `maxMinValue` is constant `μ` on all states
+  (`exists_matching_certificates_iff_constant_maxMinValue`), and different state values exclude
+  any single mean (`not_exists_matching_certificates_of_value_ne`).
+  Still open: state-dependent global certificates on arenas with nonconstant `maxMinValue`.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

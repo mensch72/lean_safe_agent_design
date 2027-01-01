@@ -1718,9 +1718,13 @@ fixed-Min reachable restrictions carry bounded path potentials and certificates 
 reward negation (`lowerPotential_negArena`, `maxMinValue_swapNegArena`) and explicit per-start
 certificates on the fixed-Max and fixed-Min reachable domains
 (`exists_maxLowerCertificate_fixedMaxReachable`, `exists_minUpperCertificate_fixedMinReachable`,
-`exists_maxLocalPotential_and_history_optimal`). Still open: value-sensitive global single-μ
-certificates when `maxMinValue` is not constant; the per-start certificates live on
-strategy-reachable domains.
+`exists_maxLocalPotential_and_history_optimal`). `Trial/AxiomPool/OthersGlobalCertificateCharacterization.lean`:
+matching global lower and upper certificates at `μ` exist exactly when `maxMinValue` is constant
+`μ` on every state (`exists_matching_certificates_iff_constant_maxMinValue`), so the strongly
+connected obstruction is precisely the value gap (`not_exists_matching_certificates_of_value_ne`).
+Still open: a state-dependent global certificate notion (per-state thresholds) on arenas whose
+`maxMinValue` is not constant; the present per-start certificates live on strategy-reachable
+domains.
 
 **New on main (mean-payoff games: optimality against arbitrary history-dependent opponents).**
 `Trial/AxiomPool/OthersClosedWalkOptimality.lean`: if a memoryless lower value bound
@@ -3020,7 +3024,8 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   (`OthersMeanPayoffHistoryOptimality`, `OthersClosedWalkOptimality`, `OthersFixedReachable`,
   `OthersCesaroDual`, `OthersReachableDomainAudit`), global potentials on constant-value arenas,
   gauge invariance and per-start reachable-domain certificates (`OthersUniformPotential`,
-  `OthersGaugePotential`, `OthersReachablePathPotential`, `OthersLocalReachablePotentials`), and
+  `OthersGaugePotential`, `OthersReachablePathPotential`, `OthersLocalReachablePotentials`,
+  `OthersGlobalCertificateCharacterization`), and
   the two-player energy game is determined
   with memoryless strategies (`OthersEnergyHistoryDeterminacy`, `OthersEnergyHistoryMax`,
   `OthersEnergyPotentialHistory`, `OthersHistoryStrategySemantics`); further on main:
