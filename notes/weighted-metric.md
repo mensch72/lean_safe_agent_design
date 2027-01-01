@@ -2055,6 +2055,26 @@ certified two-action bound whenever the tilt exponent is at least one
 the least two-action high-β sequences equal `(1 + 2β)^n ε₀` or one of these upper bounds remains
 open.
 
+**New on main (two-action high-β bounds: rational cap, budget obstruction, tilt threshold, least sequences).**
+`Trial/Rules/RoughRationalTwoAction.lean`: the degree-five exponential truncation gives the
+rational cap `rationalCap = 39/25` (`rational_exponential_bound`,
+`abs_pairU_add_abs_one_sub_pairU_le_rational`, `twoCoeff_bound_rational`), with
+`rationalFactor s = min (min s 2) rationalCap`, `rationalPace`, and certified two-action bounds
+`rational_evenBoundsAtMost_two`, `rational_evenBoundsAtMost_two_of_high`.
+`Trial/Rules/RoughCopyingBudgetObstruction.lean`: the copying worlds have exact least menu budgets
+`copying_isLeast_menuCard` (`K + 1`) and `copyAt_isLeast_menuCard` (`j + 3`), and every copying
+approximant pair outgrows any fixed budget (`copies_grow_beyond_budget`,
+`copies_grow_beyond_two`, both `¬ MenuCardLe K`); hence the copying lower-bound family cannot
+refute fixed-budget upper bounds. `Trial/Rules/RoughTiltOnlyHigh.lean`: at fixed tilt `s > 1`,
+for the family `tiltPar s β` (`η = β/s`) the uniform high-regime exponential paces are exactly
+those `C ≥ 2s − 1` (`tiltOnlyHighBound_iff`, `strictTiltOnlyHighBound_iff`,
+`isLeast_tiltOnlyHighBound`), so any pointwise improvement must depend on `β` as well as `s`.
+`Trial/Rules/RoughLeastInfimum.lean`: the pointwise least valid two-action sequences are infima
+`leastLevelBound`, `leastPowerBound` (`isLeastEvenBoundsAtMost_inf`, `evenBoundsAtMost_iff_leastInf`,
+`leastInf_mono_budget`, `leastInf_two_sandwich_of_high`), and the least two-action power error at
+horizon one is exactly `(1 + 2β) ε₀` (`leastPowerBound_two_one_of_high`, beside the exact horizon
+zero `leastInf_two_zero`).
+
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
 fixed-model bound (`unitSoftMissingBoundAt_iff`, `leastUnitSoftMissingBoundAt`); the least

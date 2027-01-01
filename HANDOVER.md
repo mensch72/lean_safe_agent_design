@@ -746,6 +746,19 @@ relationship between the two gammas narrowly?"
   `RoughCoupledWay.lean`: `coupled_eq_way`.
   `RoughMisplacedInfimum.lean`: `leastSoftMisplacedBoundAt_two_powerRec_iff`.
   `RoughMisplacedGrove.lean`: `m8_share_swap_abs_le`.
+  `RoughRationalTwoAction.lean`: rational scalar cap `rationalCap = 39/25` from a degree-five
+  exponential truncation (`rational_exponential_bound`, `twoCoeff_bound_rational`), factor
+  `rationalFactor s = min (min s 2) rationalCap`, pace `rationalPace`, and two-action bounds
+  `rational_evenBoundsAtMost_two`, `rational_evenBoundsAtMost_two_of_high`.
+  `RoughCopyingBudgetObstruction.lean`: exact least menu budgets of the copying worlds
+  (`copying_isLeast_menuCard`, `copyAt_isLeast_menuCard`) and that the copying approximants
+  outgrow every fixed budget (`copies_grow_beyond_budget`, `copies_grow_beyond_two`).
+  `RoughTiltOnlyHigh.lean`: the least tilt-only high-regime pace is `2s−1`
+  (`tiltOnlyHighBound_iff`, `strictTiltOnlyHighBound_iff`, `isLeast_tiltOnlyHighBound`).
+  `RoughLeastInfimum.lean`: pointwise least two-action sequences `leastLevelBound`,
+  `leastPowerBound` via infima (`isLeastEvenBoundsAtMost_inf`, `evenBoundsAtMost_iff_leastInf`,
+  `leastInf_mono_budget`), high-β sandwich `leastInf_two_sandwich_of_high`, and exact horizon-one
+  power `leastPowerBound_two_one_of_high` = `(1 + 2β) ε₀`.
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

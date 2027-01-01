@@ -1909,6 +1909,7 @@ import Trial.Rules.RoughBothLeast
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
+import Trial.Rules.RoughCopyingBudgetObstruction
 import Trial.Rules.RoughCoupledWay
 import Trial.Rules.RoughDeltaLowerBounds
 import Trial.Rules.RoughDependency
@@ -1933,6 +1934,7 @@ import Trial.Rules.RoughHigherMoments
 import Trial.Rules.RoughHigherMomentsRefined
 import Trial.Rules.RoughHistoryErrors
 import Trial.Rules.RoughLatentApart
+import Trial.Rules.RoughLeastInfimum
 import Trial.Rules.RoughLimits
 import Trial.Rules.RoughMatchedMenus
 import Trial.Rules.RoughMcDiarmid
@@ -1979,6 +1981,7 @@ import Trial.Rules.RoughPowerTables
 import Trial.Rules.RoughPowerZeroBeta
 import Trial.Rules.RoughRandomBlocks
 import Trial.Rules.RoughRangeVariance
+import Trial.Rules.RoughRationalTwoAction
 import Trial.Rules.RoughRecurrenceCompare
 import Trial.Rules.RoughRecurrenceGap
 import Trial.Rules.RoughRecurrenceStrict
@@ -2036,6 +2039,7 @@ import Trial.Rules.RoughSymmetrisation
 import Trial.Rules.RoughTables
 import Trial.Rules.RoughTeam
 import Trial.Rules.RoughTightRecurrence
+import Trial.Rules.RoughTiltOnlyHigh
 import Trial.Rules.RoughTrees
 import Trial.Rules.RoughTwoActionScalar
 import Trial.Rules.RoughTwoActionTilted
