@@ -519,6 +519,9 @@ relationship between the two gammas narrowly?"
   `RoughPersonLevelJensen.lean`: strict Jensen gap at a nonconstant hand-over
   (`expect_levelI_lt_levelI_expect`, `not_levelI_hand_le_expect`,
   `TwoPointWitness.zero_drift_hand_over_fails`).
+  `RoughPersonLevelRange.lean`: unconditional range corollaries (`person_level_tables_range`,
+  `person_level_tables_count_range`); `RoughPersonLevelSharp.lean`: sharp two-point Jensen gap
+  (`weighted_log_gap_le_optimal`, `weighted_log_gap_optimalWeight`).
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,

@@ -1945,6 +1945,8 @@ import Trial.Rules.RoughPacedEven
 import Trial.Rules.RoughPacedTwoAction
 import Trial.Rules.RoughPairTilted
 import Trial.Rules.RoughPersonLevelJensen
+import Trial.Rules.RoughPersonLevelRange
+import Trial.Rules.RoughPersonLevelSharp
 import Trial.Rules.RoughPersonLevelTables
 import Trial.Rules.RoughPersonPowerAdapter
 import Trial.Rules.RoughPersonPowerTables

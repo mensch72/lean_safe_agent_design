@@ -2098,6 +2098,16 @@ finite witness `TwoPointWitness.zero_drift_hand_over_fails` (`(log₂ 3)/2 < 1` 
 `3` under the fair law). So zero-drift additive level tables are false in general and the drift
 hypotheses of `person_level_tables` cannot be dropped.
 
+`Trial/Rules/RoughPersonLevelRange.lean`: the additive level table becomes unconditional once the
+level lies in a uniform range: `person_level_tables_range` takes `ρ = R` from `lo ≤ I_h ≤ lo + R`
+via `Meas.self_le_expect_add_range` and `OpenHier.self_le_after_add_range`, and
+`person_level_tables_count_range` specialises this to `0 < m ≤ V_h ≤ M′` with drift
+`(1/ζ) log₂(M′/m)` (`levelI_sub_levelI_eq_logb_div`), with no abstract `hIhand`/`hImove`
+hypothesis. `Trial/Rules/RoughPersonLevelSharp.lean`: for a two-point count law on `m < M` the
+natural-log Jensen gap is at most `t − 1 − log t` with `x = (M − m)/log(M/m)`, `t = m/x`, with
+equality at the unique mean-optimal mixing weight (`weighted_log_gap_le_optimal`,
+`weighted_log_gap_eq_optimal_of_mean`, `weighted_log_gap_optimalWeight`, `expect_levelI_gap`).
+
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
 `D` have mean square at most `n (D + 1) c²` (`Dependency.square_sum`) and excess `a` with chance at
@@ -2537,10 +2547,11 @@ several limits at once, on a hierarchy of models, and the link to degrees of res
 
 **[open]** When exactly one behaviour follows the complete rule of a team, and which payment a robot
 takes if two are equally good. (The orders of the overseer do not leave a convex set of
-lotteries: `HierOverseerConvexity`.) Common tables for a person's count are partly on main
-(`RoughPersonPowerTables`, `RoughPersonPowerAdapter`); the level `I_h`, long-term power and the
-overseer with different models and a continuum of states remain open; zero-drift additive level
-tables fail by `RoughPersonLevelJensen`.
+lotteries: `HierOverseerConvexity`.) Common tables for a person's count and level are on main
+(`RoughPersonPowerTables`, `RoughPersonPowerAdapter`, `RoughPersonLevelTables`,
+`RoughPersonLevelRange`; zero-drift additive level tables fail by `RoughPersonLevelJensen`); the
+sharp universal Jensen drift, long-term power and the overseer with different models, and a
+continuum of states remain open.
 
 ### 9.10 Doing and allowing, and the known test cases for side effects
 
