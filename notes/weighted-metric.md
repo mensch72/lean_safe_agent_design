@@ -1354,6 +1354,29 @@ horizon-three objective collapses to `h + min ((1-p)a) (-(pa))`
 (`radialThreeFormula_largeOffset`), gives the universal upper bound
 `radialThreeFormula_le_largeOffset` and the exact equality/attaining classifications
 `radialThreeFormula_eq_largeOffset_iff`, `attaining_reducedThree_largeOffset_iff`.
+
+**New on main (weighted cyclic rooms: inverse realizability, operator/fundamental matrix, positive maximum principle, fixed-point lattice).**
+`Trial/Rules/EndlessWeightedCyclicInverse.lean` inverts the room equation for the forced outside
+value (`requiredOutsideValue`, `selfRoomMap_eq_iff_requiredOutsideValue`), characterizes weighted
+cyclic fixed points as exact stochastic realizations
+(`weightedCyclicFixedPoints_iff_requiredCyclicOutside`, `weightedCyclicRealization_iff`,
+`exists_weightedCyclicFixedPoints_realization_iff`), with explicit one/two-support row
+constructions and a deterministic single-successor criterion.
+`EndlessWeightedCyclicOperator.lean` proves substochastic matrix and fundamental-matrix identities
+(`fundamentalMatrix_eq_inv`, `one_sub_mul_fundamentalMatrix`, `fundamentalMatrix_mul_one_sub`,
+`fundamentalMatrix_eq_one_add_mul`), discounted harmonic characterizations
+(`discountedHarmonic_iff_eq_fundamentalMatrix`), occupation flow/leakage conservation
+(`discountedOccupation_flow`, `discountedOccupation_vecMul_one_sub`,
+`discountedOccupation_dotProduct_leakage`) and weighted cyclic operator lemmas.
+`EndlessWeightedCyclicPositiveMaximum.lean` proves the strictly positive harmonic maximum
+principle (`exists_eq_const_of_harmonic_of_strictlyPositive`), the affine slope-one
+classification (`weightedCyclicFixedPoints_affine_slope_one_iff_exists_const_of_strictlyPositive`)
+and zero-duration/identity examples including nonconstant solutions.
+`EndlessWeightedCyclicFixedLattice.lean` constructs the complete lattice of boxed fixed points
+(`weightedCyclicBoxOrderHom`, `weightedCyclicBoxFixedCompleteLattice`), least post-fixed and
+greatest pre-fixed fixed points (`exists_mem_fixedPoints_isLeast_postFixed_isGreatest_preFixed`),
+fixed-above/fixed-below extremals, the staying-equality monotone case and an absorbing-pair
+counterexample showing pointwise minima of fixed points need not be fixed.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

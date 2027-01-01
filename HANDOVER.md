@@ -448,6 +448,14 @@ relationship between the two gammas narrowly?"
   normalized horizon-four ratio `113/288`.
   `LedgerTwoPersonExtremalLargeOffset.lean`: exact large-offset reduced horizon-three formula,
   upper bound and equality/attaining classifications.
+  `EndlessWeightedCyclicInverse.lean`: forced outside value inversion, exact stochastic
+  realization criterion and constructive one/two-support rows.
+  `EndlessWeightedCyclicOperator.lean`: fundamental-matrix/Neumann identities, discounted harmonic
+  functions, occupation flow and leakage.
+  `EndlessWeightedCyclicPositiveMaximum.lean`: positive harmonic maximum principle, affine
+  slope-one classification and zero-duration examples.
+  `EndlessWeightedCyclicFixedLattice.lean`: complete lattice of boxed fixed points, extremal
+  post/pre-fixed fixed points and absorbing-pair lattice counterexample.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

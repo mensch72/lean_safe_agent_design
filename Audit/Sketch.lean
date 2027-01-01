@@ -1742,8 +1742,12 @@ import Trial.Rules.EndlessWeightedBranchingPerturbation
 import Trial.Rules.EndlessWeightedBranchingStability
 import Trial.Rules.EndlessWeightedBranchingSymmetry
 import Trial.Rules.EndlessWeightedCyclicCoupling
+import Trial.Rules.EndlessWeightedCyclicFixedLattice
+import Trial.Rules.EndlessWeightedCyclicInverse
 import Trial.Rules.EndlessWeightedCyclicKernel
+import Trial.Rules.EndlessWeightedCyclicOperator
 import Trial.Rules.EndlessWeightedCyclicOrder
+import Trial.Rules.EndlessWeightedCyclicPositiveMaximum
 import Trial.Rules.EndlessWeightedCyclicRotation
 import Trial.Rules.EndlessWeightedCyclicSharpness
 import Trial.Rules.EndlessWeightedCyclicTheory
