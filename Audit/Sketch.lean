@@ -1899,6 +1899,7 @@ import Trial.Rules.LedgerTwoPersonWalkEight118235
 import Trial.Rules.LedgerTwoPersonWalkEight1184396087
 import Trial.Rules.LedgerTwoPersonWalkEight1238967036
 import Trial.Rules.LedgerTwoPersonWalkEight134048965051
+import Trial.Rules.LedgerTwoPersonWalkEight1483677392581045
 import Trial.Rules.LedgerTwoPersonWalkEight16164791
 import Trial.Rules.LedgerTwoPersonWalkEight165501895433627
 import Trial.Rules.LedgerTwoPersonWalkEight1946702
@@ -2041,6 +2042,7 @@ import Trial.Rules.RoughCapFiveFiveFurtherTight
 import Trial.Rules.RoughCapFiveFiveM9Next
 import Trial.Rules.RoughCapFiveFiveM9Tighten
 import Trial.Rules.RoughCapFiveFiveRefined
+import Trial.Rules.RoughCapFiveFiveScalarNextM6
 import Trial.Rules.RoughCapFiveFiveScalarTightenM9
 import Trial.Rules.RoughCapFiveFiveShrink
 import Trial.Rules.RoughCapFiveFiveShrinkFloor
@@ -2178,6 +2180,7 @@ import Trial.Rules.RoughCapFourTwoActionTenTight
 import Trial.Rules.RoughCapFourTwoActionThirteenTight
 import Trial.Rules.RoughCapFourTwoActionThreeTight
 import Trial.Rules.RoughCapFourTwoActionTwelveTight
+import Trial.Rules.RoughCapFourTwoActionTwentyEightTight
 import Trial.Rules.RoughCapFourTwoActionTwentyFiveTight
 import Trial.Rules.RoughCapFourTwoActionTwentyFourTight
 import Trial.Rules.RoughCapFourTwoActionTwentyOneTight
