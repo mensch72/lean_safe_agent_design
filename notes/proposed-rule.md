@@ -2212,6 +2212,15 @@ universal Jensen-variance inequalities by a symmetric two-point Taylor limit
 `RoughSharpCurvatureTwoPoint.lean`: two-point hypotheses `UpperTwoPoint`/`LowerTwoPoint` equivalent
 to convexity of quadratic perturbations (`convexOn_add_quadratic_of_upperTwoPoint`) and
 `curvature_bounds_of_contDiffOn_twoPoint`.
+`Trial/Rules/RoughSharpCurvaturePeano.lean`: pointwise second-order Taylor interval identity
+`taylor_secondOrderRemainder_of_contDiffOn` and averaged Jensen representation
+`jensen_gap_eq_neg_integral_secondOrderRemainder_of_integrable` / `_of_ae`.
+`RoughSharpCurvatureIntegrability.lean`: integrability and Fubini/Tonelli swap of the remainder
+integrand. `RoughSharpCurvaturePeanoKernel.lean`: explicit Peano kernel `peanoKernel` with
+nonnegativity and total mass `variance/2` (`integral_peanoKernel_mean`).
+`RoughSharpCurvaturePeanoConverse.lean`: quadratic rigidity
+`exists_quadratic_eqOn_of_forall_probability_equal_constants` and symmetric-measure recovery
+limits.
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most

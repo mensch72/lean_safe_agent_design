@@ -605,6 +605,11 @@ relationship between the two gammas narrowly?"
   `RoughSharpCurvatureLogConverse.lean`: `log_upper_constant_necessary`,
   `log_lower_constant_necessary`. `RoughSharpCurvatureTwoPoint.lean`: two-point convexity
   equivalences and `curvature_bounds_of_contDiffOn_twoPoint`.
+  `Trial/Rules/RoughSharpCurvaturePeano.lean`: interval Taylor identity and averaged Jensen
+  representation (`jensen_gap_eq_neg_integral_secondOrderRemainder_of_ae`).
+  `RoughSharpCurvatureIntegrability.lean`: integrability/Fubini swap; `RoughSharpCurvaturePeanoKernel.lean`:
+  Peano kernel nonnegativity and total mass `variance/2`. `RoughSharpCurvaturePeanoConverse.lean`:
+  quadratic rigidity and symmetric-measure recovery limits.
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,

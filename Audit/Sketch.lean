@@ -1979,7 +1979,11 @@ import Trial.Rules.RoughSharpCurvatureConverse
 import Trial.Rules.RoughSharpCurvatureConvex
 import Trial.Rules.RoughSharpCurvatureGeneral
 import Trial.Rules.RoughSharpCurvatureHypotheses
+import Trial.Rules.RoughSharpCurvatureIntegrability
 import Trial.Rules.RoughSharpCurvatureLogConverse
+import Trial.Rules.RoughSharpCurvaturePeano
+import Trial.Rules.RoughSharpCurvaturePeanoConverse
+import Trial.Rules.RoughSharpCurvaturePeanoKernel
 import Trial.Rules.RoughSharpCurvatureSharpness
 import Trial.Rules.RoughSharpCurvatureTwoPoint
 import Trial.Rules.RoughSharpCurvatureVariance
