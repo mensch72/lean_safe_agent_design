@@ -2150,6 +2150,7 @@ import Trial.Rules.RoughCapFourTwoActionTenTight
 import Trial.Rules.RoughCapFourTwoActionThirteenTight
 import Trial.Rules.RoughCapFourTwoActionThreeTight
 import Trial.Rules.RoughCapFourTwoActionTwelveTight
+import Trial.Rules.RoughCapFourTwoActionTwentyOneTight
 import Trial.Rules.RoughCapFourTwoActionTwentyTight
 import Trial.Rules.RoughCapFourTwoBracketNew
 import Trial.Rules.RoughCapFourTwoBracketSharp
