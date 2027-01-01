@@ -1992,6 +1992,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 **New on main (three-action exponent-four bracket below `10⁻³⁸`; nine-entry exponent-two bracket below `10⁻³⁰`).**
 `Trial/Rules/RoughCapThreeFourUltra.lean` localizes the unique exponent-four two-level maximizer to a continued-fraction interval of width below `10⁻³⁶`, uses the strictly decreasing reduced value at a critical point for the upper bound and the upper root endpoint for the witness (bracket width below `10⁻³⁸`), then transfers the classified maximum through the normalized positive coefficient, the complementary-region bound `29/25`, the negative-part bound `3/28`, and power-mean/sign-case propagation to package near-exact `MenuMeanBound (Fin 3) 3 4` and sharp-constant bounds.
 `Trial/Rules/RoughCapFourNineTwoMerge.lean` extends the general merge to nine entries, certifies the scalar envelope `16/(8+X²)-1/(1+X)` by an exact square-plus-linear certificate, and packages the nine-entry cap with a symmetric witness bracket of width below `10⁻³⁰`.
+**New on main (ten-entry exponent-two bracket below `10⁻³⁰`).**
+`Trial/Rules/RoughCapFourTenTwoMerge.lean` certifies the scalar envelope `18/(9+X²)-1/(1+X)` by an exact square-plus-linear certificate and packages the ten-entry exponent-two cap with a matching symmetric witness bracket of width below `10⁻³⁰`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

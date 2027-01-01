@@ -2051,6 +2051,7 @@ import Trial.Rules.RoughCapFourSymmetric
 import Trial.Rules.RoughCapFourSymmetricMaxTwo
 import Trial.Rules.RoughCapFourSymmetricThreeMax
 import Trial.Rules.RoughCapFourSymmetricTwoSharp
+import Trial.Rules.RoughCapFourTenTwoMerge
 import Trial.Rules.RoughCapFourThree27_19
 import Trial.Rules.RoughCapFourThreeActionExact
 import Trial.Rules.RoughCapFourThreeActionFiveSix
