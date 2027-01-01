@@ -495,7 +495,15 @@ relationship between the two gammas narrowly?"
   (`missing_power_one_lt_ruleBound`). `RoughMissingSoft.lean`: one-sided soft-rule recurrence
   (`steps_rule_way`). `RoughZeroBetaMissing.lean`, `RoughSoftMissingZeroBeta.lean`: `β = 0` least
   bounds for missing waypoints and misplaced chance (`softMissingBound_iff_of_beta_eq_zero`,
-  `softMisplacedBound_iff_of_beta_eq_zero`).
+  `softMisplacedBound_iff_of_beta_eq_zero`). `RoughRecurrenceStrict.lean`: refined recurrences
+  strictly below `ruleBound` at every positive horizon (`missing_power_lt_ruleBound_of_pos`,
+  `longRec_lt_ruleBound_of_pos`). `RoughRecurrenceCompare.lean`: one-sided recurrence sharper from
+  two moves (`way_lt_tight_of_two_le`). `RoughRecurrenceGap.lean`: one- and two-move closed forms,
+  strict two-move gap and `powerRec_two_valid_but_not_least`. `RoughUnitSoftBounds.lean`:
+  one-action soft bounds equal fixed-model least bounds (`softMissingBound_unit_iff`).
+  `RoughSoftRuleSharp.lean`: exact uniform `2β` soft-rule bound (`universalSoftRuleBound_iff`).
+  `RoughSoftPolicyBounds.lean`: sharp additive policy error `1 − 2^(−E)`
+  (`policy_abs_le_of_upto`, `missing_policy_additive_one_lt_ruleBound`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

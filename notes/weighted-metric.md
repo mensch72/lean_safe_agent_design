@@ -1789,6 +1789,40 @@ under separate consistent policies are `n b/ζ` and `n b/min(ζ,1)`
 (`softMissingBound_iff_of_beta_eq_zero`, `softMisplacedBound_iff_of_beta_eq_zero`); the generic
 `ruleBound` is strictly improvable there too (`misplaced_ruleBound_improvable_of_beta_eq_zero`).
 
+**New on main (soft rule with missing waypoints or misplaced chance: strict recurrence improvements, sharp policy bound, one-action bounds).**
+`Trial/Rules/RoughRecurrenceStrict.lean`: the refined recurrences lie strictly below the generic
+`ruleBound` at every positive horizon (`powerRec_lt_ruleBound_of_pos`,
+`longRec_lt_ruleBound_of_pos`, `missing_power_lt_ruleBound_of_pos`,
+`missing_long_lt_ruleBound_of_pos`, `misplaced_power_lt_ruleBound_of_pos`,
+`misplaced_long_lt_ruleBound_of_pos`), from the one-move strict inequalities
+(`powerRec_lt_ruleBound_succ`, `longRec_lt_ruleBound_succ`).
+`Trial/Rules/RoughRecurrenceCompare.lean`: from two moves onward the one-sided `wayPower`/`wayLevel`
+recurrence is strictly sharper than the refined recurrence whose policy shift still uses
+`ruleBound` (`way_lt_tight_of_two_le`, `way_lt_tight_step_of_lt`,
+`way_lt_tight_step_of_half_lt`), with `powerRec_le_longRec`, `wayPower_le_wayLevel` and
+`wayHalf_le_ruleHalf`.
+`Trial/Rules/RoughRecurrenceGap.lean`: one- and two-move closed forms for the refined and
+one-sided recurrences (`powerRec_one_missing`, `wayPower_one_missing`, `wayLevel_one_missing`,
+`powerRec_two_missing`, `wayPower_two_missing`, `powerRec_two_sub_wayPower_two`), the strict
+two-move gap `wayPower_two_lt_powerRec_two`, and that the refined `powerRec` bound is valid but not
+least at two moves (`softMissingBoundAt_powerRec`, `softMissingBoundAt_wayPower`,
+`powerRec_two_valid_but_not_least`). `Trial/Rules/RoughUnitSoftBounds.lean`: on a one-action
+hierarchy every law is the soft rule for every `β` (`consistent_of_laws_unit`, `laws_unit_eq`), so
+the soft-rule missing and misplaced bounds agree with the fixed-model least bounds on this class
+(`softMissingBound_unit_iff`, `softMisplacedBound_unit_iff`, `softMissingBoundsAll_lower`,
+`softMisplacedBoundsAll_lower`). `Trial/Rules/RoughSoftRuleSharp.lean`: the factor `2β` in the
+uniform soft-rule probability estimate is exact over all finite menus
+(`universalSoftRuleBound_iff`, `two_mul_beta_mul_le_of_universalSoftRuleBound`,
+`universalSoftRuleBound_iff_of_beta_eq_zero`), with an explicit two-action family whose
+probability ratio tends to `2^(2βe)` (`probabilityRatio_eq`, `tendsto_probabilityRatio`).
+`Trial/Rules/RoughSoftPolicyBounds.lean`: an `E`-bit ratio error implies absolute probability error
+at most `1 − 2^(−E)`, which is sharp (`abs_sub_le_one_sub_two_rpow_neg_of_upto`,
+`upto_additive_bound_sharp`, `policy_abs_le_of_upto`), with policy bounds from the refined
+recurrences (`steps_rule_rec_policy_abs`, `steps_rule_way_policy_abs`,
+`otherWays_missing_policy_abs_way`, `otherChances_policy_abs_rec`) and strict one-move improvement
+(`missing_policy_additive_one_lt_ruleBound`, `misplaced_policy_additive_one_lt_ruleBound`).
+
+
 **The direction.** A model that only lacks waypoints shows too little power, for each person and for
 all together, now and in the long run (`lacking_fixed`). For example, let the waypoints that it
 lacks make up at most a tenth of the count in every situation, and let `ζ = 2`. Then with ten moves
@@ -2503,6 +2537,12 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   follows the soft rule: on main refined transfer recurrences strictly improve `ruleBound` at one
   move for `β > 0` (`RoughTightRecurrence`), a one-sided recurrence covers zero direct `VL` error
   (`RoughMissingSoft`), and the `β = 0` least bounds `n b/ζ` and `n b/min(ζ,1)` are proved
-  (`RoughZeroBetaMissing`, `RoughSoftMissingZeroBeta`); the general-least recurrence remains open.
+  (`RoughZeroBetaMissing`, `RoughSoftMissingZeroBeta`); the refined recurrences are strictly below
+  `ruleBound` at every positive horizon (`RoughRecurrenceStrict`), the one-sided recurrence is
+  sharper from two moves (`RoughRecurrenceCompare`), the refined bound is valid but not least at
+  two moves (`RoughRecurrenceGap`), on one-action hierarchies the soft bounds equal the fixed-model
+  least bounds (`RoughUnitSoftBounds`), and the `2β` uniform soft-rule constant and additive policy
+  error `1 − 2^(−E)` are exact (`RoughSoftRuleSharp`, `RoughSoftPolicyBounds`); the general-least
+  recurrence remains open.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).
