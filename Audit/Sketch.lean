@@ -1668,6 +1668,7 @@ import Trial.Rules.EndlessCoupledZeroEta
 import Trial.Rules.EndlessCyclicAffine
 import Trial.Rules.EndlessCyclicCut
 import Trial.Rules.EndlessCyclicLevelReadingKernel
+import Trial.Rules.EndlessCyclicRankedComparison
 import Trial.Rules.EndlessCyclicScalarFixedPoints
 import Trial.Rules.EndlessFixedPointInversion
 import Trial.Rules.EndlessHarm
@@ -1684,6 +1685,7 @@ import Trial.Rules.EndlessLevelReadingDiscontinuous
 import Trial.Rules.EndlessLevelReadingIteration
 import Trial.Rules.EndlessLevelReadingKernel
 import Trial.Rules.EndlessLogisticLevelContraction
+import Trial.Rules.EndlessMissingWaypointWeightedTarget
 import Trial.Rules.EndlessMultiRoom
 import Trial.Rules.EndlessParametricRoot
 import Trial.Rules.EndlessPoweredChain
@@ -1719,8 +1721,14 @@ import Trial.Rules.EndlessTwoFixedCompletion
 import Trial.Rules.EndlessVaryingPowerCommon
 import Trial.Rules.EndlessVaryingPowerCounterexample
 import Trial.Rules.EndlessVaryingPowerCriterion
+import Trial.Rules.EndlessWaypointTargetReading
 import Trial.Rules.EndlessWeightedBranching
 import Trial.Rules.EndlessWeightedBranchingBanach
+import Trial.Rules.EndlessWeightedBranchingOrderSharpness
+import Trial.Rules.EndlessWeightedBranchingPerturbation
+import Trial.Rules.EndlessWeightedBranchingStability
+import Trial.Rules.EndlessWeightedBranchingSymmetry
+import Trial.Rules.EndlessWeightedDeterministicBridge
 import Trial.Rules.EndlessWellFoundedRooms
 import Trial.Rules.FinestState
 import Trial.Rules.HierAccount

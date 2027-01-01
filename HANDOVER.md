@@ -379,6 +379,23 @@ relationship between the two gammas narrowly?"
   comparison with level reading and ranked target solutions with uniqueness.
   `EndlessBranchingSymmetryReduction.lean`: inverse relabelling and transport, layered star
   leaf-swap orbit constancy, symmetric scalar reduction and affine two-slope solution.
+  `EndlessWeightedBranchingSymmetry.lean`: equivariant weighted systems (`WeightedSystemIso`,
+  `branchMap_comp`, fixed-point/box transport, unique-fixed-point transport).
+  `EndlessWeightedDeterministicBridge.lean`: deterministic rows (`diracP`, `detP`), operator and
+  fixed-point correspondence with ranked rooms, Banach/Picard transfer and deterministic-weight
+  ranked extraction.
+  `EndlessWeightedBranchingOrderSharpness.lean`: Knaster–Tarski least/greatest fixed points and
+  explicit K = 1 non-unique one-room system.
+  `EndlessWeightedBranchingPerturbation.lean`: interval-box Lipschitz and fixed-point perturbation
+  bounds, edge-value and row-weight sensitivity, homogeneous affine sensitivity.
+  `EndlessWeightedBranchingStability.lean`: sharp perturbation bound, stochastic-row outside
+  identities and weight/edge-value stability bounds.
+  `EndlessCyclicRankedComparison.lean`: `Fin 4` two-cycle nonconstant positive solutions,
+  rotation equivariance and two coupled solutions.
+  `EndlessWaypointTargetReading.lean`: `WaypointBranchData` (self, target and missing waypoint),
+  coupled equivalence, ranked existence/uniqueness and Banach contraction.
+  `EndlessMissingWaypointWeightedTarget.lean`: weighted target reading with missing successors,
+  contraction existence, deterministic recovery and missing-chain example.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

@@ -1198,6 +1198,37 @@ constant weight, and ranked target solutions with uniqueness
 automorphism and orbit constancy, exact reduction of symmetric star solutions to two scalar
 equations, and the affine two-slope solution (`layeredStarAffineValue_isSolution`,
 `eq_layeredStarAffineValue_of_isSolution`, `layeredStarAffineValue_example`).
+
+**New on main (weighted branching extensions: symmetry, deterministic bridge, order sharpness, perturbation, cyclic comparison, waypoint target reading).**
+`Trial/Rules/EndlessWeightedBranchingSymmetry.lean` proves equivariance of the weighted update
+(`WeightedSystemIso.branchMap_comp`, `branchMap_apply_map`), fixed-point and box transport
+(`fixed_comp`, `fixed_map`, `mem_branchBox_comp`), unique-fixed-point transport and orbit
+constancy. `EndlessWeightedDeterministicBridge.lean` embeds ranked rooms as deterministic
+stochastic rows (`diracP`, `detP`, `stochasticWeights_det`), identifies the operators
+(`branchMap_dirac_apply`, `branchFixed_iff_roomFixed`), transfers Banach/Picard uniqueness to
+ranked rooms (`roomFixed_unique_of_branchLip`, `roomSolution_picard_of_branchLip`), and
+extracts a ranked graph from deterministic weights (`exists_roomGraph_of_deterministicWeights`).
+`EndlessWeightedBranchingOrderSharpness.lean` gives least/greatest fixed points by monotone
+iteration (Knaster–Tarski) and an explicit one-room unit-Lipschitz system with two fixed points
+(`identity_two_fixedPoints`, `identity_no_strict_contraction`).
+`EndlessWeightedBranchingPerturbation.lean` proves fixed-point perturbation bounds with moving
+interval boxes, edge-value and row-weight Lipschitz estimates, and homogeneous affine
+sensitivity. `EndlessWeightedBranchingStability.lean` proves the sharp metric perturbation bound
+`dist_fixedPoint_le_of_contraction_perturbation`, stochastic-row identities
+(`outside_eq_one_add_of_stochasticWeights`), weight dependence
+(`dist_branchMap_weights_le`, `dist_branchFixed_weights_le`) and homogeneous edge-value bounds.
+`EndlessCyclicRankedComparison.lean` gives the `Fin 4` two-cycle example: nonconstant alternating
+room values, no total ranked depth, rotational equivariance without invariance, and two distinct
+positive branching and coupled solutions (`pairBranchFixedPoints_positive_nonunique`,
+`pairMoveCoupledBranch_positive_nonunique`). `EndlessWaypointTargetReading.lean` introduces
+`WaypointBranchData` unifying self, target and missing-waypoint reading
+(`waypointBranchFixedPoints_self_iff`, `waypointBranchFixedPoints_target_iff`), the coupled
+correspondence (`moveCoupledWaypointBranch_fixedPoints`,
+`moveCoupledWaypointBranch_canonical_iff_fixedPoints`,
+`moveCoupledWaypointBranch_exists_iff_positive_fixedPoints`), ranked existence/uniqueness and
+Banach contraction bounds. `EndlessMissingWaypointWeightedTarget.lean` gives weighted target
+reading with missing successors (`weightedTargetMap`, `weightedTargetFixed`, contraction
+existence, deterministic recovery, and the two-room missing-chain example).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
