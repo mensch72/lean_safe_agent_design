@@ -564,7 +564,9 @@ relationship between the two gammas narrowly?"
   `evenBoundsAtMost_m10Pace`, `evenBoundsAtMost_high_m10_upper`. `RoughUniformTwoAction.lean`:
   `evenBoundsAtMost_two_uniform`, `evenBoundsAtMost_two_high_uniform`. `RoughDualScalar.lean`:
   `dualScalarCap`, `dualScalar_evenBoundsAtMost_two`,
-  `dualScalarPace_lt_m10Pace_of_cap_lt`.
+  `dualScalarPace_lt_m10Pace_of_cap_lt`. `RoughSoftStructural.lean`:
+  `leastSoftMissingBoundAt_one`, `leastSoftMissingBoundAt_of_beta_eq_zero`.
+  `RoughMisplacedCoupled.lean`: `steps_rule_coupled`, `coupled_le_tight`.
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

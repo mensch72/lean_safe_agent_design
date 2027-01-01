@@ -1898,6 +1898,7 @@ import Trial.Rules.RoughMenuMismatch
 import Trial.Rules.RoughMenuMismatchQuantitative
 import Trial.Rules.RoughMenuReachable
 import Trial.Rules.RoughMenuScaleSeparation
+import Trial.Rules.RoughMisplacedCoupled
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
 import Trial.Rules.RoughMissingSoft
@@ -1930,6 +1931,7 @@ import Trial.Rules.RoughSharpVariance
 import Trial.Rules.RoughSoftMissingZeroBeta
 import Trial.Rules.RoughSoftPolicyBounds
 import Trial.Rules.RoughSoftRuleSharp
+import Trial.Rules.RoughSoftStructural
 import Trial.Rules.RoughSteps
 import Trial.Rules.RoughSymmetrisation
 import Trial.Rules.RoughTables

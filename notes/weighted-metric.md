@@ -1882,6 +1882,21 @@ certified two-action bound whenever the tilt exponent is at least one
 the least two-action high-β sequences equal `(1 + 2β)^n ε₀` or one of these upper bounds remains
 open.
 
+**New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
+`Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
+fixed-model bound (`unitSoftMissingBoundAt_iff`, `leastUnitSoftMissingBoundAt`); the least
+soft-missing bound has the sandwich `leastSoftMissingBoundAt_sandwich`, is monotone in `δ`
+(`leastSoftMissingBoundAt_mono_delta`, `leastSoftMissingBoundAt_one_strictMono`), equals
+`bitsLost δ / ζ` at horizon one for every `β` (`leastSoftMissingBoundAt_one`,
+`leastSoftMissingBoundAt_one_beta_independent`) and equals `n · bitsLost δ / ζ` at every horizon
+when `β = 0` (`leastSoftMissingBoundAt_of_beta_eq_zero`,
+`recurrences_eq_linear_of_beta_eq_zero`), with uniqueness `leastSoftMissingBoundAt_unique`.
+`Trial/Rules/RoughMisplacedCoupled.lean`: a coupled power/long-term recurrence whose policy shift
+is computed from the coupled level bound itself (`coupledBounds`, `coupledPower`, `coupledLevel`,
+`coupledHalf`), with hierarchy interfaces `steps_policies_coupled`, `steps_rule_coupled`, and
+domination `coupledPower ≤ powerRec`, `coupledLevel ≤ longRec`, `coupledHalf ≤ ruleHalf`
+(`coupled_le_tight`, `coupledHalf_le_ruleHalf`). The exact two-move least bound remains open.
+
 
 **New on main (rough models with other robot actions).** `Trial/Rules/RoughMenuMismatch.lean`:
 `NearOtherActions` keeps every clause of `Near` except menu equality, comparing move and landing
