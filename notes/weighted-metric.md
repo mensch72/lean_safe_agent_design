@@ -1691,6 +1691,14 @@ explicit lower witness strictly below the cap. `RoughCapThreeLowerThreeBetter.le
 closer exponent-three two-level witness `257003/87597` with exact coefficient sum
 `1959175679946723191351849075/1491151894935844711644941471`, improving the previous three-distinct
 and two-level lower bounds.
+`Trial/Rules/RoughCapThreeFourEntryLower.lean` certifies the symmetric four-entry witness
+`(1, 19/6, 19/6, 19/6)` at exponent three with coefficient sum strictly above `7/5` and above the
+old budget-three upper bound `371/243`, proving a genuine budget separation
+(`sharpMenuConstant_three_three_lt_of_four_le`, `rational_separation_sharpMenuConstant_at_three`).
+`RoughCapThreeExponentFourSharp.lean` proves the joint exponent-four negative-part bound `≤ 1/9`
+via reciprocal-ratio certificates, yielding `sum_abs_menuCoeff_four_le_thirteen_ninths :
+∑ |menuCoeff| ≤ 13/9`, `MenuMeanBound (Fin 3) 3 4 (13/9)`, `universalMenuBound_three_four_thirteen_ninths`
+and `sharpMenuConstant_three_four_le_thirteen_ninths`, strictly below `6283/4096`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

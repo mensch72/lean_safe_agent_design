@@ -602,6 +602,10 @@ relationship between the two gammas narrowly?"
   `22901/20000`), packaged `MenuMeanBound (Fin 3) 3 2 (12901/10000)`.
   `RoughCapThreeLowerThreeBetter.lean`: closer exponent-three witness `257003/87597` improving the
   lower bound.
+  `RoughCapThreeFourEntryLower.lean`: four-entry exponent-three witness establishing budget
+  separation above `7/5` and above `371/243`.
+  `RoughCapThreeExponentFourSharp.lean`: exponent-four cap `13/9` and `MenuMeanBound (Fin 3) 3 4
+  (13/9)`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

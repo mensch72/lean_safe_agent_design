@@ -2015,9 +2015,11 @@ import Trial.Rules.RoughCapThreeBetterLowerTwo
 import Trial.Rules.RoughCapThreeBridge
 import Trial.Rules.RoughCapThreeCoefficient
 import Trial.Rules.RoughCapThreeExponentBounds
+import Trial.Rules.RoughCapThreeExponentFourSharp
 import Trial.Rules.RoughCapThreeExponentFourUpper
 import Trial.Rules.RoughCapThreeExponentLimit
 import Trial.Rules.RoughCapThreeExponentRegularity
+import Trial.Rules.RoughCapThreeFourEntryLower
 import Trial.Rules.RoughCapThreeFourThirds
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeHigherExponentWitness
