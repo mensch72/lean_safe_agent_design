@@ -510,6 +510,8 @@ relationship between the two gammas narrowly?"
   concavity at exponent one and exact three-action rational curvature witnesses.
   `RoughCapThreeSharpBudget.lean`: sharp universal menu constant as infimum, monotonicity, bounds,
   `K = 1`/exponent-one values, and lower bounds `yStar/2`, `5/4` for `K ≥ 3`.
+  `RoughCapThreeCoefficient.lean`: exact exponent-three coefficient ratio, minimum-entry scale
+  bound and negative-coefficient bound `32/243`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

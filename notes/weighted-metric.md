@@ -1485,6 +1485,10 @@ constant `sharpMenuConstant K s` as the infimum of admissible `MenuMeanBound` co
 action types, proves its equivalence, monotonicity in `K`, bounds `1 ≤ sharpMenuConstant K s ≤
 cardFactor K s`, exact values at `s = 1` and `K = 1`, the lower bounds `yStar/2` and `5/4` for
 `K ≥ 3`, and that uniform menus determine constant one.
+`Trial/Rules/RoughCapThreeCoefficient.lean` gives the exact ratio formula for `menuCoeff` at
+exponent three (`menuCoeff_three_eq_ratio`), proves the minimum-entry scale bound, the elementary
+polynomial inequality `x⁻³ (2x − 3) ≤ 32/243` for `x ≥ 3/2`, and bounds every negative coefficient
+by `−menuCoeff t 3 q a ≤ 32/243`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
