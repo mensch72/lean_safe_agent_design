@@ -396,6 +396,11 @@ relationship between the two gammas narrowly?"
   coupled equivalence, ranked existence/uniqueness and Banach contraction.
   `EndlessMissingWaypointWeightedTarget.lean`: weighted target reading with missing successors,
   contraction existence, deterministic recovery and missing-chain example.
+  `RoughCoupledStrict.lean`: exact gap identity, rank-two strict separation of the coupled
+  recurrence from the refined recurrence for `β > 0`, propagation to every horizon and
+  misplaced-chance consequences (`softMisplacedBoundInf_lt_powerRec_of_two_le`).
+  `RoughBoundaryContinuity.lean`: joint continuity of the missing-waypoint and coupled
+  recurrences in softness and error inputs (`m9_tendsto_wayBounds`, `m9_tendsto_coupledBounds`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

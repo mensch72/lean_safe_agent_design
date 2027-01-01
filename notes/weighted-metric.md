@@ -1229,6 +1229,19 @@ correspondence (`moveCoupledWaypointBranch_fixedPoints`,
 Banach contraction bounds. `EndlessMissingWaypointWeightedTarget.lean` gives weighted target
 reading with missing successors (`weightedTargetMap`, `weightedTargetFixed`, contraction
 existence, deterministic recovery, and the two-room missing-chain example).
+
+**New on main (coupled and refined recurrences: strict gaps at every horizon and boundary continuity).**
+`Trial/Rules/RoughCoupledStrict.lean` proves the exact one-step gap identity
+`powerRec_succ_sub_coupledPower_succ`, monotonicity of the gap
+`powerRec_sub_coupledPower_le_succ`, the strict rank-two separation
+`coupled_lt_tight_two_of_pos` (for `β > 0` and positive direct power error), its propagation
+to every horizon `coupled_lt_tight_of_two_le` and `coupledPower_lt_powerRec_of_two_le`, and
+the misplaced-chance consequences `misplaced_coupledPower_lt_powerRec_of_two_le`,
+`powerRec_valid_but_not_least_misplaced_of_two_le` and
+`softMisplacedBoundInf_lt_powerRec_of_two_le`. `Trial/Rules/RoughBoundaryContinuity.lean` proves
+joint continuity of the one-sided missing-waypoint and coupled recurrences in softness and
+all error inputs (`m9_tendsto_wayBounds`, `m9_tendsto_coupledBounds`), supporting the exact
+right-hand boundary values of the least bounds.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

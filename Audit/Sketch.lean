@@ -1949,6 +1949,7 @@ import Trial.Rules.RoughBernstein
 import Trial.Rules.RoughBlockCombinatorics
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
+import Trial.Rules.RoughBoundaryContinuity
 import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
@@ -1956,6 +1957,7 @@ import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughCoordinateBridge
 import Trial.Rules.RoughCopyingBudgetObstruction
+import Trial.Rules.RoughCoupledStrict
 import Trial.Rules.RoughCoupledWay
 import Trial.Rules.RoughCubicCap
 import Trial.Rules.RoughCubicCapCollapse
