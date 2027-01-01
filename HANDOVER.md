@@ -775,6 +775,19 @@ relationship between the two gammas narrowly?"
   low-softness regime (`leastInf_two_one_of_low`, `leastLevelBound_two_one_of_low`) and power in
   every regime (`leastPowerBound_two_one_all_regimes`), with rational pace comparisons and the
   high-regime level sandwich (`leastLevelBound_two_one_high_sandwich_of_factor_lt`).
+  `RoughSharpCollapse.lean`: the 9/7 sharp cap transferred to a menu-mean bound
+  (`sharpFactor`, `sharpPace`, `sharp_menuMeanBound`, `sharp_evenBoundsAtMost_two`), exact
+  least level and power sequences for β ≥ 1/7 in the high regime
+  (`leastInf_two_eq_selfPace_of_high_of_one_div_seven_le`,
+  `leastInf_two_two_of_high_of_one_div_seven_le`), exact horizon-two value `49/25 ε₀` at
+  β = 1/5, η = 1/100 (`leastLevelBound_two_eq_49_div_25_example`), and the β = 1/10 sandwich
+  with strict improvement over the rational upper bound (`leastLevelBound_two_sharp_sandwich_example`,
+  `leastLevelBound_two_lt_1521_div_625_example`).
+  `RoughExactSupremum.lean`: the root `yStar` in `(2, 12/5)` of `exp y * (y − 2) = y + 2`
+  (`exists_rootEq_eq_zero`, `rootEq_eq_zero_unique`, `yStar_half_lt_six_div_five`), the boundary
+  path `t_n → ∞, w_n = 1 − yStar/t_n` with `pairValue → yStar/2` (`tendsto_pairValue_seq`), and
+  the lower bound `yStar/2 ≤ sSup PairValueSet` (`yStar_half_le_sSup_pairValueSet`,
+  `yStar_half_le_sSup_twoCoeffValueSet`).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

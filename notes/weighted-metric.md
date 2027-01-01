@@ -2090,6 +2090,20 @@ transports bounds. `Trial/Rules/RoughHorizonOne.lean`: the exact least two-actio
 at horizon one in the low-softness regime (`leastInf_two_one_of_low`), the exact power in every
 regime (`leastPowerBound_two_one_all_regimes`), rational pace comparisons and the high-regime
 level sandwich (`leastLevelBound_two_one_high_sandwich_of_factor_lt`).
+**New on main (sharp cap propagation and exact supremum candidate).**
+`Trial/Rules/RoughSharpCollapse.lean` propagates the `9/7` scalar cap into a two-action
+`MenuMeanBound` (`sharpFactor`, `sharpPace`, `sharp_menuMeanBound`, `sharp_evenBoundsAtMost_two`)
+and gives exact least two-action sequences `(1 + 2β)^n ε₀` in the high regime for `β ≥ 1/7`
+(`leastInf_two_eq_selfPace_of_high_of_one_div_seven_le`), with exact horizon-two example
+`leastLevelBound_two_eq_49_div_25_example` at β = 1/5, η = 1/100, and the β = 1/10 sandwich
+`36/25 ε₀ ≤ leastLevelBound ≤ 81/49 ε₀` with strict improvement over the old rational upper bound
+(`leastLevelBound_two_sharp_sandwich_example`, `leastLevelBound_two_lt_1521_div_625_example`).
+`Trial/Rules/RoughExactSupremum.lean`: the unique root `yStar ∈ (2, 12/5)` of
+`exp y * (y − 2) = y + 2` (`exists_rootEq_eq_zero`, `rootEq_eq_zero_unique`), the boundary path
+`(t_n, w_n) = (n + 3, 1 − yStar/(n + 3))` with `pairValue (t_n) (w_n) → yStar/2`
+(`tendsto_pairValue_seq`), and the lower bound `yStar/2 ≤ sSup PairValueSet`
+(`yStar_half_le_sSup_pairValueSet`, `yStar_half_le_sSup_twoCoeffValueSet`), with
+`yStar/2 < 6/5`.
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the

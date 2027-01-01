@@ -1920,6 +1920,7 @@ import Trial.Rules.RoughErrorCalculus
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenBoundary
 import Trial.Rules.RoughEvenGrows
+import Trial.Rules.RoughExactSupremum
 import Trial.Rules.RoughFiniteMenu
 import Trial.Rules.RoughFixed
 import Trial.Rules.RoughFixedGrows
@@ -1993,6 +1994,7 @@ import Trial.Rules.RoughRule
 import Trial.Rules.RoughScaling
 import Trial.Rules.RoughSharp
 import Trial.Rules.RoughSharpCap
+import Trial.Rules.RoughSharpCollapse
 import Trial.Rules.RoughSharpCurvatureConverse
 import Trial.Rules.RoughSharpCurvatureConvex
 import Trial.Rules.RoughSharpCurvatureGeneral
