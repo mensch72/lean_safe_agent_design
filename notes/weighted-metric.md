@@ -1911,6 +1911,11 @@ with width `<1/50`. `RoughCapFourTwoBracketSharp.lean` certifies a rational brac
 `sharpMenuConstant 4 2` of width `<10⁻¹²`, proves comparison with the optimized five-entry witness
 `145071799/101351399`, and yields the separation
 `sharpMenuConstant_four_two_lt_sharpMenuConstant_five_two`.
+`Trial/Rules/RoughCapFourFiveTwoTight.lean` tightens the five-entry exponent-two cap: positive
+envelope `28/23`, negative two-smaller envelope `3627/50000`, common absolute-sum cap
+`35881/25000 = 1.43524`, strictly below `29/20`, packaged as `MenuMeanBound (Fin 5) 5 2
+(35881/25000)` and `sharpMenuConstant_five_two_le_35881_25000` with a bracket against the
+optimized five-entry witness.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
