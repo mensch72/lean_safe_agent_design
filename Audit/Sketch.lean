@@ -1894,6 +1894,7 @@ import Trial.Rules.LedgerTwoPersonThreeStep
 import Trial.Rules.LedgerTwoPersonUniformConstant
 import Trial.Rules.LedgerTwoPersonValue
 import Trial.Rules.LedgerTwoPersonWalkEight
+import Trial.Rules.LedgerTwoPersonWalkEightScaled
 import Trial.Rules.Losses
 import Trial.Rules.OverseerPlans
 import Trial.Rules.OverseerPlansExample
@@ -2054,6 +2055,7 @@ import Trial.Rules.RoughCapFourThreeOrder
 import Trial.Rules.RoughCapFourThreeSign
 import Trial.Rules.RoughCapFourThreeUltra2
 import Trial.Rules.RoughCapFourThreeUltra3
+import Trial.Rules.RoughCapFourTwoActionFixed
 import Trial.Rules.RoughCapFourTwoBracketSharp
 import Trial.Rules.RoughCapFourTwoBracketUltra
 import Trial.Rules.RoughCapFourTwoCap

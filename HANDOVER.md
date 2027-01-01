@@ -737,6 +737,10 @@ relationship between the two gammas narrowly?"
   `RoughCapFourSixThreeNearOptimal.lean`: six-entry exponent-three width-`≈1.54e-19` bracket.
   `RoughCapFourFiveTwoSymmetricMax.lean`: unique symmetric five-entry exponent-two maximizer,
   value bracket `<10⁻¹⁹` and sharp-constant bracket `<2·10⁻¹⁵`.
+  `LedgerTwoPersonWalkEightScaled.lean`: improved two-person no-lot lower bound
+  `1284200049/8192000000 > 3/20`.
+  `RoughCapFourTwoActionFixed.lean`: `sharpMenuConstant 2 s = sSup (fixedPairValueSet s)` and
+  fixed-exponent two-action MenuMeanBound characterization.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
