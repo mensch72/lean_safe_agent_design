@@ -2061,6 +2061,7 @@ import Trial.Rules.RoughCapFiveFourSymmetricMax
 import Trial.Rules.RoughCapFiveFourSymmetricTight
 import Trial.Rules.RoughCapFiveFourThreeHalves
 import Trial.Rules.RoughCapFiveFourTightenM10
+import Trial.Rules.RoughCapFiveFourTightenM11
 import Trial.Rules.RoughCapFiveFourTighter
 import Trial.Rules.RoughCapFiveFourTighterM2
 import Trial.Rules.RoughCapFiveFourTighterM9
@@ -2097,6 +2098,7 @@ import Trial.Rules.RoughCapFourFourFiveStandaloneM8
 import Trial.Rules.RoughCapFourFourFiveSymmetric
 import Trial.Rules.RoughCapFourFourFiveTighter
 import Trial.Rules.RoughCapFourFourFiveTighterM12
+import Trial.Rules.RoughCapFourFourFiveTighterM13
 import Trial.Rules.RoughCapFourFourFiveTighterM8
 import Trial.Rules.RoughCapFourFourFiveTighterM9
 import Trial.Rules.RoughCapFourFourOrdered
