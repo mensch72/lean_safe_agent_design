@@ -1333,6 +1333,16 @@ from any unforced coordinate (`infinite_fiber_of_unforced`, `infinite_levelFiber
 instances. `EndlessOpenLevelResidual.lean` proves residual-to-distance bounds for coupled home
 levels (`dist_moveCoupled_level_home_le_residual`,
 `dist_moveCoupled_level_home_iterate_le_residual`).
+
+**New on main (finite action budgets: horizon growth and three-action counterexample).**
+`Trial/Rules/RoughHorizonGrowth.lean` proves that a positive geometric majorant cannot have base
+below the base of a positive geometric lower bound (`le_of_forall_pow_mul_le_mul_pow`), gives
+two-sided geometric estimates for `pacedPower` and `evenPower`
+(`pacedPower_geometric_bounds`, `evenPower_geometric_bounds`) and lower-pace bounds for every
+fixed budget `K ≥ 3` (`lowerPace_le_of_geometric_upper_left`, `_right`).
+`Trial/Rules/RoughTripleMenu.lean` gives the explicit three-action menu `tripleQ`, `tripleQ'`
+(`tiltedMean` values `4/3` and `24/43`) and proves the exact two-action cap `yStar / 2` is not a
+uniform three-action menu bound (`not_menuMeanBound_three_exactCap`), using `2^(6/5) < 43/18`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

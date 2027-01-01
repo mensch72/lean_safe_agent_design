@@ -440,6 +440,10 @@ relationship between the two gammas narrowly?"
   fibers from unforced coordinates and zero-eta instances.
   `EndlessOpenLevelResidual.lean`: residual-to-distance bounds for coupled home levels and
   iterates.
+  `RoughHorizonGrowth.lean`: geometric comparison of paced/even powers, limits and lower-pace
+  bounds for every fixed budget K≥3.
+  `RoughTripleMenu.lean`: explicit three-action menu beyond the exact two-action cap
+  (`not_menuMeanBound_three_exactCap`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

@@ -2009,6 +2009,7 @@ import Trial.Rules.RoughHier
 import Trial.Rules.RoughHigherMoments
 import Trial.Rules.RoughHigherMomentsRefined
 import Trial.Rules.RoughHistoryErrors
+import Trial.Rules.RoughHorizonGrowth
 import Trial.Rules.RoughHorizonOne
 import Trial.Rules.RoughLatentApart
 import Trial.Rules.RoughLeastInfimum
@@ -2131,6 +2132,7 @@ import Trial.Rules.RoughTeam
 import Trial.Rules.RoughTightRecurrence
 import Trial.Rules.RoughTiltOnlyHigh
 import Trial.Rules.RoughTrees
+import Trial.Rules.RoughTripleMenu
 import Trial.Rules.RoughTwoActionScalar
 import Trial.Rules.RoughTwoActionTilted
 import Trial.Rules.RoughUniformTwoAction
