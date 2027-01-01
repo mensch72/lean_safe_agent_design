@@ -2127,6 +2127,18 @@ collapse when `exactFactor ≤ 1+2β`, the threshold `β ≥ (yStar − 2)/4`, a
 `Trial/Rules/RoughReductionCounterexamples.lean` and `RoughRelaxationCounterexample.lean` record
 that same-`y` boundary domination and the relaxation `0 < A ≤ exp(−y)` alone are false (an
 explicit `(t, w) = (2, 1/2)` counterexample and a rational relaxed triple).
+**New on main (generic cap transfer, root certificates, exp intervals, sharpness lower bounds).**
+`Trial/Rules/RoughGenericCollapse.lean` and `Trial/Rules/RoughGenericCapTransfer.lean` turn any
+proved scalar cap `C` (`ScalarCap C` or `CapUAt M` with `capAt_iff_capUAt`) into the
+`capFactor`/`capPace` derivative–menu–pace chain and exact least two-action sequences at
+`β ≥ (C − 1)/2`, with conditional `36/25 ε₀` at `β = 1/10, η = 1/100` from `C ≤ 6/5`.
+`Trial/Rules/RoughRootCertificates.lean`: `boundaryU yStar < 11/10`, `boundaryValue y ≤ 6/5`
+and conditional supremum equalities. `Trial/Rules/RoughExpInterval.lean`: certified Taylor
+intervals for `Real.exp` (`taylorLower_le_exp`, `exp_le_taylorUpper`,
+`exp_mem_scaled_taylor_Icc_of_mem_Icc`). `Trial/Rules/RoughPathDerivativeReduction.lean`:
+`pairValue_cap_of_pathDerivCap`, so uniform path-derivative caps reduce to the scalar cap.
+`Trial/Rules/RoughSharpnessLowerBound.lean` certifies `599839/500000 < sSup PairValueSet` and
+`< sSup TwoCoeffValueSet` at explicit rational points.
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the

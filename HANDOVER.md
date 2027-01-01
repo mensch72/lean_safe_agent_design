@@ -816,6 +816,20 @@ relationship between the two gammas narrowly?"
   `RoughReductionCounterexamples.lean`, `RoughRelaxationCounterexample.lean`: certified failures
   of naive reductions (`pairU_not_le_max_one_boundaryU_same_y`,
   `pairValue_not_le_max_one_boundaryValue_same_y`, relaxed quotient above `yStar/2`).
+  `RoughGenericCollapse.lean`: generic cap `ScalarCap C` with `capFactor`, `capPace`,
+  `cap_menuMeanBound`, `cap_evenBoundsAtMost_two`, `leastInf_two_eq_selfPace_of_threshold_le`
+  and the conditional `leastInf_two_two_eq_36_div_25_example_of_sixFifthsCap`.
+  `RoughGenericCapTransfer.lean`: pairU-cap form `CapUAt M`, `capAt_iff_capUAt`,
+  `capU_leastInf_two_eq_selfPace_of_high`,
+  `cap_leastInf_two_two_eq_36_div_25_example_of_capAt_le`.
+  `RoughRootCertificates.lean`: `boundaryU_yStar_lt_eleven_div_ten`, `boundaryValue_le_six_div_five`,
+  conditional supremum equalities `sSup_pairValueSet_eq_yStar_half_of_upper`.
+  `RoughExpInterval.lean`: Taylor interval kit for `Real.exp` (`taylorLower_le_exp`,
+  `exp_le_taylorUpper`, `exp_mem_scaled_taylor_Icc_of_mem_Icc`).
+  `RoughPathDerivativeReduction.lean`: every path-derivative cap implies the scalar cap
+  (`pairValue_cap_of_pathDerivCap`).
+  `RoughSharpnessLowerBound.lean`: explicit rational lower bounds `599839/500000 < sSup PairValueSet`
+  (`veryNear_lt_sSup_pairValueSet`, and the twoCoeff analogue).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.
