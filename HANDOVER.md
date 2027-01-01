@@ -1060,6 +1060,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFourFourSixTightenM6.lean`: four-action exponent-six cap tightened to `29/20`.
   `RoughCapFourFourSixNextM2.lean`: four-action exponent-six cap tightened to `7241/5000`.
   `RoughCapFourFourSixJointTightenM7.lean`: four-action exponent-six cap tightened to `362043/250000`.
+  `RoughCapFourFourSixJointTightenM15.lean`: four-action exponent-six cap tightened to
+  `36204299/25000000`.
   `RoughCapFourFourSixSymmetric.lean`: symmetric four-action exponent-six witness and bracket
   against `77/50` of width below `0.1215116`.
   `RoughCapFourFourSixSymmetricMax.lean`: unique symmetric four-action exponent-six maximizer on
