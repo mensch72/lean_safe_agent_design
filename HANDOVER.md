@@ -11,10 +11,14 @@ Two sessions push to `main`: fetch and merge before each batch, commit files by 
 - **The session that works on the two rates and the own reference** (commits as
   `mensch72_openmath_model`): `notes/two-rates.md`, `notes/own-reference-homotopy.md`,
   `Trial/Power/OwnReference/`, `Trial/Power/Axioms/`. The other session leaves these alone.
-- **The older session** (`session_01AJ71…`, new week since today): an independent build and
-  `scripts/gate.sh` of the current `main`, then the generated files (`MAP.md`, declaration
-  browser), which are at batch 156 and do not yet show the newer modules. It begins no new
-  mathematics in the folders above. If you plan to regenerate these files, write so here.
+- **The older session** (`session_01AJ71…`, new week since today). Done by 12:00 UTC: a full build
+  and `scripts/gate.sh` of `77de55c9` (**GATE-OK**, standard axioms only, 28031 declarations in
+  `SafeAgents`, 73754 in `Trial`); `MAP.md` and the declaration browser regenerated at that state
+  (`tools/browser/Dump.lean` now allows a deeper recursion, which newer terms need).
+- **Two standing rules have slipped since batch 156, for whoever writes Lean:** docstrings list
+  every argument and add a sentence on the result (ruling 102): 122606 of 358861 arguments now have
+  no entry (`python3 scripts/check_argdocs.py --counts`; at batch 156 none was missing); and 1143
+  modules of `Trial/` have no line in `tools/map/kinds.tsv`.
 
 ## For the session at work: axioms that tie the two rates (30 December 2026, 08:44 UTC)
 

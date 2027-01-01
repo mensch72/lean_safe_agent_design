@@ -689,9 +689,9 @@ unsafe def main (args : List String) : IO UInt32 := do
     if project.any (·.isPrefixOf m) then projectMods := projectMods.insert i
   let sc : Scope := { cfg, selected, projectMods }
   -- Names are printed relative to the root namespace; Lean keeps them unambiguous.
-  let options : Options := (({} : Options).setBool `pp.unicode.fun true).setBool `pp.deepTerms true
+  let options : Options := ((({} : Options).setBool `pp.unicode.fun true).setBool `pp.deepTerms true).insert `maxRecDepth (DataValue.ofNat 100000)
   let ctx : Core.Context :=
-    { fileName := "<dump>", fileMap := default, maxHeartbeats := 0, options,
+    { fileName := "<dump>", fileMap := default, maxHeartbeats := 0, maxRecDepth := 100000, options,
       currNamespace := cfg.root }
   let (listed, generated) := env.constants.fold (init := (#[], #[])) fun (ls, gs) n ci =>
     if !inSelection env sc n then (ls, gs)

@@ -3,9 +3,9 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 1105 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 2248 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
-The modules stand under 56 topics. The mark in front of a module:
+The modules stand under 58 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
@@ -17,27 +17,28 @@ The modules stand under 56 topics. The mark in front of a module:
   * **example**, 132: worked numbers, or a test that a definition can be computed
   * **tools**, 197: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
+  * no mark, 1143: not sorted yet
 
 ## Topics
 
 | topic | question | main theorems | library | trial |
 |---|---|---|---|---|
 | **The metric of the published note** | | | | |
-| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 51 |
+| [One model out of a hierarchy, and its count](#one-model-out-of-a-hierarchy-and-its-count) | How is the metric computed from a hierarchy of models that refine each other? |  | 16 | 106 |
 | [An example with three levels: two robots at a kerb ramp](#an-example-with-three-levels-two-robots-at-a-kerb-ramp) | What does a hierarchy of models show that one model does not? |  |  | 12 |
 | [Axioms on the count of one person](#axioms-on-the-count-of-one-person) | Which axioms force the sum of `v^(1−ζ) q^ζ` over the waypoints? |  | 15 | 33 |
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 8 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
-| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 9 |
-| [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 11 |
-| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 33 |
-| [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 58 |
+| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 42 |
+| [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 90 |
+| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 185 |
+| [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 82 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 10 |
 | [Klyubin's empowerment and its regularised version](#klyubins-empowerment-and-its-regularised-version) | Which axioms hold exactly for a channel capacity, and how does it compare with individual power? | 3 | 23 | 12 |
-| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 32 |
-| [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 8 |
+| [The family between the two metrics](#the-family-between-the-two-metrics) | What lies between the regularised version and individual power, and which list of axioms holds for all of it? | 1 | 17 | 43 |
+| [Several rounds, and how well a goal can be read from behaviour](#several-rounds-and-how-well-a-goal-can-be-read-from-behaviour) | How do the metrics of a whole play compare with the predictability of a goal? | 1 | 4 | 14 |
 | [Random times, plans that may fail, any number of plans](#random-times-plans-that-may-fail-any-number-of-plans) | Do the characterisations hold where outcomes come at random times or not at all? |  | 11 | 31 |
 | [Any set of outcomes](#any-set-of-outcomes) | What remains if the outcomes form any measurable space? |  |  | 15 |
 | [Several persons, hierarchies, the complete metric](#several-persons-hierarchies-the-complete-metric) | Do axioms that name no goal leave exactly the complete metric of the note, on every hierarchy? | 1 | 8 | 5 |
@@ -48,17 +49,18 @@ The modules stand under 56 topics. The mark in front of a module:
 | **Rules of the robot** | | | | |
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 17 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
-| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 55 |
-| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 47 |
+| [Own-reference fixed points and their homotopies](#own-reference-fixed-points-and-their-homotopies) | Where is the robot's own long-term power a fixed point of its choice, and how does that fixed point move with the strength and the parameters? |  |  | 410 |
+| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 96 |
+| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 86 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
-| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 70 |
-| [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 31 |
+| [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 74 |
+| [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 96 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 30 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
-| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 40 |
+| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 256 |
 | [Moves that take time: the SemiMarkov and the Tick domain](#moves-that-take-time-the-semimarkov-and-the-tick-domain) | The same where moves have durations. | 5 |  | 35 |
 | [Goals as trajectories: which count of possibilities](#goals-as-trajectories-which-count-of-possibilities) | If a goal is a course of events, which weighted count of courses do the axioms leave? | 3 | 12 | 38 |
 | [Renaming, and the order of simultaneous events](#renaming-and-the-order-of-simultaneous-events) | Do the metrics ignore names, and the order in which simultaneous moves are written? |  | 4 | 22 |
@@ -89,6 +91,8 @@ The modules stand under 56 topics. The mark in front of a module:
 | [The core](#the-core) | What is a model of a world with several players, chance and moves that take time? |  | 7 |  |
 | [Types of models, goals and people](#types-of-models-goals-and-people) | Which special models do the axioms speak of, and what is recorded of people's goals? |  | 29 | 2 |
 | [Classical theorems and bridges to Mathlib](#classical-theorems-and-bridges-to-mathlib) | Which known theorems on functional equations do the proofs use, and how do our finite laws relate to Mathlib's? |  | 14 |  |
+| **The metric of the published note** | | | | |
+| [Concrete numbers marked by hand in the paper](#concrete-numbers-marked-by-hand-in-the-paper) | Do the rounded numbers and example values marked by hand in the paper agree with the theorems? |  |  | 8 |
 
 ## The metric of the published note
 
@@ -174,6 +178,61 @@ How is the metric computed from a hierarchy of models that refine each other?
 | tools | [`Power/VolumeShares`](Trial/Power/VolumeShares.lean) | Volumes that depend on the state, and where a landing leads (volumes that depend on the state, and where a landing leads; for the files Wide*) |
 | tools | [`Power/WideLoopLimit`](Trial/Power/WideLoopLimit.lean) | One step of the loop on ever finer grids (one step of the loop between the rule and the metric, on ever finer grids; for WideOwnRule) |
 | tools | [`Power/WideMeasurable`](Trial/Power/WideMeasurable.lean) | Means over the landings of a function that is only measurable (means over the landings of a function that is only measurable; for WideOwnNumbers) |
+|  | [`Power/WideGridActionIndependent`](Trial/Power/WideGridActionIndependent.lean) | Own-rule grid errors when the action law is constant off terminal states |
+|  | [`Power/WideGridCounter`](Trial/Power/WideGridCounter.lean) |  |
+|  | [`Power/WideGridErrorSources`](Trial/Power/WideGridErrorSources.lean) | Separating grid error from rule-change error at zero softness |
+|  | [`Power/WideGridFeedComparison`](Trial/Power/WideGridFeedComparison.lean) |  |
+|  | [`Power/WideGridLError`](Trial/Power/WideGridLError.lean) | Long-term grid errors without rule-change feedback |
+|  | [`Power/WideGridNearConstant`](Trial/Power/WideGridNearConstant.lean) | Own-rule grid errors for a common near-constant action law |
+|  | [`Power/WideGridNoZero`](Trial/Power/WideGridNoZero.lean) | Grid error without zero-uniformity |
+|  | [`Power/WideGridProbabilityBand`](Trial/Power/WideGridProbabilityBand.lean) | Two-action grid errors with a positive probability floor |
+|  | [`Power/WideGridSharpCell`](Trial/Power/WideGridSharpCell.lean) |  |
+|  | [`Power/WideGridZeroBeta`](Trial/Power/WideGridZeroBeta.lean) | The zero-softness grid bound without the long-term variation term |
+|  | [`Power/WideMoveAlgebra`](Trial/Power/WideMoveAlgebra.lean) | Algebraic interface for the stay-inclusive Move rule |
+|  | [`Power/WideMoveAudit`](Trial/Power/WideMoveAudit.lean) | Audit: the unrestricted `levelL` continuity required by `WideRule.Ok` |
+|  | [`Power/WideMoveBoundary`](Trial/Power/WideMoveBoundary.lean) | The zero boundary of the stay-inclusive action value |
+|  | [`Power/WideMoveBridge`](Trial/Power/WideMoveBridge.lean) | A `WideRule` and a `WideOwn` for the stay-inclusive Move rule |
+|  | [`Power/WideMoveCongr`](Trial/Power/WideMoveCongr.lean) | The continuum metric and Move value depend only on lower ranks and the present choice |
+|  | [`Power/WideMoveCongrPower`](Trial/Power/WideMoveCongrPower.lean) | Congruence lemmas for the continuum Move criterion |
+|  | [`Power/WideMoveContinuity`](Trial/Power/WideMoveContinuity.lean) | Continuity of the stay-inclusive Move value under a measurable update |
+|  | [`Power/WideMoveCountContinuity`](Trial/Power/WideMoveCountContinuity.lean) | Scalar continuity of a one-step count |
+|  | [`Power/WideMoveCounter`](Trial/Power/WideMoveCounter.lean) | A positive-duration counterexample to arbitrary-behaviour present-stay continuity |
+|  | [`Power/WideMoveDegenerateCompare`](Trial/Power/WideMoveDegenerateCompare.lean) | Comparison and uniqueness for degenerate present-stay Move rules |
+|  | [`Power/WideMoveDirect`](Trial/Power/WideMoveDirect.lean) | Existence for the stay-inclusive Move rule by rank induction |
+|  | [`Power/WideMoveDirectChoice`](Trial/Power/WideMoveDirectChoice.lean) | Direct witnesses for degenerate stay-inclusive Move rules |
+|  | [`Power/WideMoveDurationZero`](Trial/Power/WideMoveDurationZero.lean) | The present-stay Move rule at zero robot discount rate |
+|  | [`Power/WideMoveEmpty`](Trial/Power/WideMoveEmpty.lean) | The stay-inclusive Move rule with no human players |
+|  | [`Power/WideMoveEmptyUnique`](Trial/Power/WideMoveEmptyUnique.lean) | Uniqueness of the present-stay Move rule with no human players |
+|  | [`Power/WideMoveExample`](Trial/Power/WideMoveExample.lean) | A fully explicit positive-duration Move example |
+|  | [`Power/WideMoveFiniteState`](Trial/Power/WideMoveFiniteState.lean) | Positive-duration Move behaviours on finite state spaces |
+|  | [`Power/WideMoveGrid`](Trial/Power/WideMoveGrid.lean) | Continuity and existence for the stay-inclusive rule on a fixed grid |
+|  | [`Power/WideMoveLandingIndependent`](Trial/Power/WideMoveLandingIndependent.lean) | The present-stay rule with landing-independent transitions |
+|  | [`Power/WideMoveLandingIndependentExists`](Trial/Power/WideMoveLandingIndependentExists.lean) | Existence for landing-independent transitions and arbitrary behaviours |
+|  | [`Power/WideMoveLawInvariant`](Trial/Power/WideMoveLawInvariant.lean) | Positive-duration Move behaviours when present power is law-invariant |
+|  | [`Power/WideMoveLawInvariantNoZeta`](Trial/Power/WideMoveLawInvariantNoZeta.lean) | Law-invariant present power without a positivity assumption on `ζ` |
+|  | [`Power/WideMoveLevelLCriteria`](Trial/Power/WideMoveLevelLCriteria.lean) |  |
+|  | [`Power/WideMoveLinearIntegrableExists`](Trial/Power/WideMoveLinearIntegrableExists.lean) | Existence from linear-integrable derived numbers |
+|  | [`Power/WideMoveLinearPresent`](Trial/Power/WideMoveLinearPresent.lean) | Present-lack continuity in the one-aim linear regime |
+|  | [`Power/WideMoveLinearity`](Trial/Power/WideMoveLinearity.lean) |  |
+|  | [`Power/WideMoveLocal`](Trial/Power/WideMoveLocal.lean) | Local score continuity for the stay-inclusive Move rule |
+|  | [`Power/WideMoveLocalSound`](Trial/Power/WideMoveLocalSound.lean) | Local fixed points for the stay-inclusive Move rule |
+|  | [`Power/WideMoveLowReduction`](Trial/Power/WideMoveLowReduction.lean) | Reduction of present-lack continuity to the one-step player counts |
+|  | [`Power/WideMoveMeasurable`](Trial/Power/WideMoveMeasurable.lean) | Continuity of the Move value after a measurable behaviour is changed at one state |
+|  | [`Power/WideMoveMeasurableExists`](Trial/Power/WideMoveMeasurableExists.lean) | Measurable picked behaviours for the continuum present-stay rule |
+|  | [`Power/WideMoveMeasurableModification`](Trial/Power/WideMoveMeasurableModification.lean) | Measurable modifications with the same metric numbers |
+|  | [`Power/WideMoveNonneg`](Trial/Power/WideMoveNonneg.lean) |  |
+|  | [`Power/WideMoveOneActionError`](Trial/Power/WideMoveOneActionError.lean) | Own-rule grid errors when the robot has only one action |
+|  | [`Power/WideMovePick`](Trial/Power/WideMovePick.lean) | Local continuity for the picked stay-inclusive Move rule |
+|  | [`Power/WideMovePicked`](Trial/Power/WideMovePicked.lean) | Picked stay-inclusive Move behaviours from the general step-rule theorem |
+|  | [`Power/WideMovePickedContinuity`](Trial/Power/WideMovePickedContinuity.lean) | Continuity of the picked Move criterion |
+|  | [`Power/WideMovePickedMeasurable`](Trial/Power/WideMovePickedMeasurable.lean) | Picked continuum Move behaviours through the measurable bridge |
+|  | [`Power/WideMoveScoreContinuity`](Trial/Power/WideMoveScoreContinuity.lean) |  |
+|  | [`Power/WideMoveSound`](Trial/Power/WideMoveSound.lean) | Continuity of the present-stay value on sound numbers |
+|  | [`Power/WideMoveStruct`](Trial/Power/WideMoveStruct.lean) | Structural facts for the continuum Move rule |
+|  | [`Power/WideMoveSufficiency`](Trial/Power/WideMoveSufficiency.lean) | Local sufficiency audit for the continuum present-stay rule |
+|  | [`Power/WideMoveTerminalLanding`](Trial/Power/WideMoveTerminalLanding.lean) | Present-stay continuity when every landing is terminal |
+|  | [`Power/WideMoveTopology`](Trial/Power/WideMoveTopology.lean) | The topology of the full-menu law domain |
+|  | [`Power/WideMoveTransport`](Trial/Power/WideMoveTransport.lean) | Transport from the bridge own-rule to the continuum Move rule |
 
 ### An example with three levels: two robots at a kerb ramp
 
@@ -426,6 +485,39 @@ What is the metric if it is not known which of several models holds?
 | example | [`Power/RemarksBeliefs`](Trial/Power/RemarksBeliefs.lean) | Small facts about beliefs: which model holds, and what others do (beliefs on models with the persons last, after a waypoint, and on new options of others) |
 | example | [`Power/RemarksUncertain`](Trial/Power/RemarksUncertain.lean) | Small facts about uncertain models and about the rates of time (two doors in two models, what has been seen as the situation, rates that add up) |
 | tools | [`Power/UncertainMean`](Trial/Power/UncertainMean.lean) | Only the mean does not see how two drawn numbers go together (for UncertainModels: only the mean does not see how two drawn numbers go together) |
+|  | [`Power/UncertainAggregateMeasure`](Trial/Power/UncertainAggregateMeasure.lean) | The models-last time rule on an arbitrary measure space |
+|  | [`Power/UncertainAggregateRandom`](Trial/Power/UncertainAggregateRandom.lean) | Aggregate count-derived hierarchy powers with independent random waits |
+|  | [`Power/UncertainAtomicMeasure`](Trial/Power/UncertainAtomicMeasure.lean) | Countable-support priors on a general measurable model space |
+|  | [`Power/UncertainAtomicTimeRule`](Trial/Power/UncertainAtomicTimeRule.lean) | Aggregate time rules for atomic priors on an arbitrary model space |
+|  | [`Power/UncertainCorrelatedWait`](Trial/Power/UncertainCorrelatedWait.lean) | A correlated random wait need not give the mean-discount `TimeRule` |
+|  | [`Power/UncertainCountable`](Trial/Power/UncertainCountable.lean) | Bayesian updating with countably many models |
+|  | [`Power/UncertainCountableExample`](Trial/Power/UncertainCountableExample.lean) | A non-vacuous countable Bayesian update |
+|  | [`Power/UncertainCountableModelDiscount`](Trial/Power/UncertainCountableModelDiscount.lean) | Countably many models with model-dependent discounts |
+|  | [`Power/UncertainCountableObstruction`](Trial/Power/UncertainCountableObstruction.lean) | An obstruction to countable Bayes normalization without summability |
+|  | [`Power/UncertainCountableSummability`](Trial/Power/UncertainCountableSummability.lean) | The weighted summability hypothesis in the countable Bayes rule is necessary |
+|  | [`Power/UncertainCountableTime`](Trial/Power/UncertainCountableTime.lean) | The belief time rule for countably many models |
+|  | [`Power/UncertainCountableTimeCounterexample`](Trial/Power/UncertainCountableTimeCounterexample.lean) | Summability is essential for the countable belief time rule |
+|  | [`Power/UncertainCountableZero`](Trial/Power/UncertainCountableZero.lean) | The boundary case `η = 0` of the countable belief rule |
+|  | [`Power/UncertainDegenerateWait`](Trial/Power/UncertainDegenerateWait.lean) | Mean-discount steps when the wait discount is degenerate |
+|  | [`Power/UncertainGeneralizedFixedPoint`](Trial/Power/UncertainGeneralizedFixedPoint.lean) | A non-factorized mean-discount fixed point |
+|  | [`Power/UncertainHierarchies`](Trial/Power/UncertainHierarchies.lean) | Uncertainty among whole hierarchies |
+|  | [`Power/UncertainHierarchyModelDiscount`](Trial/Power/UncertainHierarchyModelDiscount.lean) | Uncertainty among hierarchies with model-dependent waits |
+|  | [`Power/UncertainIndependentHierarchy`](Trial/Power/UncertainIndependentHierarchy.lean) | Independent random waits on finite hierarchies |
+|  | [`Power/UncertainIndependentWait`](Trial/Power/UncertainIndependentWait.lean) | Independent random waits and model-dependent discounts |
+|  | [`Power/UncertainIndependentWaitCap`](Trial/Power/UncertainIndependentWaitCap.lean) | Independent random waits through the exponent-one count rule |
+|  | [`Power/UncertainLookLoss`](Trial/Power/UncertainLookLoss.lean) | Looks and losses with observation-dependent post-act values |
+|  | [`Power/UncertainMeasure`](Trial/Power/UncertainMeasure.lean) | Bayesian updating on a general measurable model space |
+|  | [`Power/UncertainMeasureCounterexample`](Trial/Power/UncertainMeasureCounterexample.lean) |  |
+|  | [`Power/UncertainMeasureMetric`](Trial/Power/UncertainMeasureMetric.lean) | Integral models-last levels and weighted distances |
+|  | [`Power/UncertainMeasureModelDiscount`](Trial/Power/UncertainMeasureModelDiscount.lean) | Aggregate time rules with model-dependent discounts on a measure space |
+|  | [`Power/UncertainMeasureSharpness`](Trial/Power/UncertainMeasureSharpness.lean) | Sharpness of the general-measure aggregate time rule |
+|  | [`Power/UncertainModelDiscount`](Trial/Power/UncertainModelDiscount.lean) | Uncertain models with model-dependent waits |
+|  | [`Power/UncertainPosteriorTime`](Trial/Power/UncertainPosteriorTime.lean) | Aggregate time rules after Bayesian observations on a general model space |
+|  | [`Power/UncertainRandomCountBridge`](Trial/Power/UncertainRandomCountBridge.lean) | Finite independent waits: a bridge from `eventRule` to the random-wait metric |
+|  | [`Power/UncertainRandomWaitObserved`](Trial/Power/UncertainRandomWaitObserved.lean) | Observed random-wait hierarchy steps and the exact mean-discount condition |
+|  | [`Power/UncertainSequentialLooks`](Trial/Power/UncertainSequentialLooks.lean) | Successive looks under an uncertain model |
+|  | [`Power/UncertainSupport`](Trial/Power/UncertainSupport.lean) | Uncertain models with infinitely many models of finite support |
+|  | [`Power/UncertainTimeRuleFixedPoint`](Trial/Power/UncertainTimeRuleFixedPoint.lean) | The discounted `TimeRule` as a finite fixed-point equation |
 
 ### What a person can reach while others act, too
 
@@ -464,6 +556,85 @@ Which chance of a goal counts if it also depends on what the other people and th
 | verdicts | [`AxiomPool/OthersNeeded`](Trial/AxiomPool/OthersNeeded.lean) | No axiom in the lists can be left out (no axiom in the lists of the other files can be left out) |
 | verdicts | [`AxiomPool/OthersTable`](Trial/AxiomPool/OthersTable.lean) | The table of verdicts: four readings, fifteen axioms (fifteen axioms and four readings) |
 | tools | [`AxiomPool/OthersValue`](Trial/AxiomPool/OthersValue.lean) | What a person can make sure of, whatever the others do (the sure chance with secret lots (minimax theorem), and what the other files use of it) |
+|  | [`AxiomPool/OthersAbsorbingTotalReward`](Trial/AxiomPool/OthersAbsorbingTotalReward.lean) | Undiscounted total reward with absorption |
+|  | [`AxiomPool/OthersBlockSaddle`](Trial/AxiomPool/OthersBlockSaddle.lean) | The finite saddle structure of two-state cycle means |
+|  | [`AxiomPool/OthersCesaroDual`](Trial/AxiomPool/OthersCesaroDual.lean) | Cesàro and memoryless-profile algebra under reward negation |
+|  | [`AxiomPool/OthersClosedWalkOptimality`](Trial/AxiomPool/OthersClosedWalkOptimality.lean) | Memoryless responses to compatible finite walks |
+|  | [`AxiomPool/OthersCorrelatedMany`](Trial/AxiomPool/OthersCorrelatedMany.lean) | Correlated and independent opponents with arbitrarily many binary sides |
+|  | [`AxiomPool/OthersDiscountedContest`](Trial/AxiomPool/OthersDiscountedContest.lean) | Discounted contests that need not end |
+|  | [`AxiomPool/OthersDiscountedDeterminacy`](Trial/AxiomPool/OthersDiscountedDeterminacy.lean) | Vanishing-discount proof of finite memoryless determinacy |
+|  | [`AxiomPool/OthersDiscountedLimit`](Trial/AxiomPool/OthersDiscountedLimit.lean) | Discounted values at the undiscounted boundary |
+|  | [`AxiomPool/OthersDiscountedSaddle`](Trial/AxiomPool/OthersDiscountedSaddle.lean) | Vanishing-discount saddle extraction for finite mean-payoff arenas |
+|  | [`AxiomPool/OthersDummySides`](Trial/AxiomPool/OthersDummySides.lean) | Dummy independent sides do not change a binary projection game |
+|  | [`AxiomPool/OthersEnergyGames`](Trial/AxiomPool/OthersEnergyGames.lean) | Energy games on finite weighted turn-based arenas |
+|  | [`AxiomPool/OthersEnergyHistoryDeterminacy`](Trial/AxiomPool/OthersEnergyHistoryDeterminacy.lean) | Energy games with arbitrary history-dependent strategies |
+|  | [`AxiomPool/OthersEnergyHistoryMax`](Trial/AxiomPool/OthersEnergyHistoryMax.lean) | Memoryless sufficiency for energy games against history-dependent opponents |
+|  | [`AxiomPool/OthersEnergyPotential`](Trial/AxiomPool/OthersEnergyPotential.lean) | Energy potential certificate for Max on finite turn-based arenas |
+|  | [`AxiomPool/OthersEnergyPotentialHistory`](Trial/AxiomPool/OthersEnergyPotentialHistory.lean) | Energy potentials against history-dependent opponents |
+|  | [`AxiomPool/OthersFiniteHorizonMeanPayoff`](Trial/AxiomPool/OthersFiniteHorizonMeanPayoff.lean) | Finite-horizon backward induction on finite turn-based mean-payoff arenas |
+|  | [`AxiomPool/OthersFiniteMatrixObstruction`](Trial/AxiomPool/OthersFiniteMatrixObstruction.lean) | A finite-matrix obstruction |
+|  | [`AxiomPool/OthersFixedReachable`](Trial/AxiomPool/OthersFixedReachable.lean) | Fixed-strategy reachable domains for mean-payoff certificates |
+|  | [`AxiomPool/OthersFourSides`](Trial/AxiomPool/OthersFourSides.lean) | Four independent sides in one move |
+|  | [`AxiomPool/OthersFourVoteAtOnce`](Trial/AxiomPool/OthersFourVoteAtOnce.lean) | A correlated four-sided whole-play vote |
+|  | [`AxiomPool/OthersFourVotePlay`](Trial/AxiomPool/OthersFourVotePlay.lean) | Forcing results in the four-sided whole-play vote game |
+|  | [`AxiomPool/OthersGaugePotential`](Trial/AxiomPool/OthersGaugePotential.lean) | Gauge normalization of mean-payoff potentials |
+|  | [`AxiomPool/OthersGeneralDummy`](Trial/AxiomPool/OthersGeneralDummy.lean) | Arbitrary payoff-irrelevant sides in a finite one-move game |
+|  | [`AxiomPool/OthersGlobalCertificateCharacterization`](Trial/AxiomPool/OthersGlobalCertificateCharacterization.lean) | Constant-value arenas are exactly those with matching global certificates |
+|  | [`AxiomPool/OthersHistoryEnergy`](Trial/AxiomPool/OthersHistoryEnergy.lean) | Energy games against history-dependent opponents |
+|  | [`AxiomPool/OthersHistoryMeanPayoff`](Trial/AxiomPool/OthersHistoryMeanPayoff.lean) | Cesàro averages along history-dependent plays |
+|  | [`AxiomPool/OthersHistoryOptimality`](Trial/AxiomPool/OthersHistoryOptimality.lean) | History-independent optimality from finite memoryless determinacy |
+|  | [`AxiomPool/OthersHistoryStrategySemantics`](Trial/AxiomPool/OthersHistoryStrategySemantics.lean) | Arbitrary-history strategies and a closed-walk energy certificate |
+|  | [`AxiomPool/OthersIndependentVertex`](Trial/AxiomPool/OthersIndependentVertex.lean) | The pure-profile vertex principle for independent one-move opponents |
+|  | [`AxiomPool/OthersInfiniteOptions`](Trial/AxiomPool/OthersInfiniteOptions.lean) | Infinitely many options: the finite attainment theorem can fail |
+|  | [`AxiomPool/OthersInfiniteOptionsCompact`](Trial/AxiomPool/OthersInfiniteOptionsCompact.lean) | Infinite option sets for the readings of Section 7.3 |
+|  | [`AxiomPool/OthersInfiniteOptionsMany`](Trial/AxiomPool/OthersInfiniteOptionsMany.lean) | Infinite option spaces with independent sides |
+|  | [`AxiomPool/OthersInfiniteReach`](Trial/AxiomPool/OthersInfiniteReach.lean) | An infinite reachability contest |
+|  | [`AxiomPool/OthersInfiniteSafety`](Trial/AxiomPool/OthersInfiniteSafety.lean) | Safety objectives on an infinite arena |
+|  | [`AxiomPool/OthersIrrelevantOpponentMeanPayoff`](Trial/AxiomPool/OthersIrrelevantOpponentMeanPayoff.lean) | Mean-payoff determinacy with a payoff-and-transition-irrelevant opponent |
+|  | [`AxiomPool/OthersJointProfile`](Trial/AxiomPool/OthersJointProfile.lean) | The Cesàro limit of a joint optimal memoryless profile |
+|  | [`AxiomPool/OthersLocalReachablePotentials`](Trial/AxiomPool/OthersLocalReachablePotentials.lean) | Explicit one-sided path potentials on per-start strategy-reachable domains |
+|  | [`AxiomPool/OthersMajority`](Trial/AxiomPool/OthersMajority.lean) | Strict-majority tables with independent binary sides |
+|  | [`AxiomPool/OthersManyInfiniteReach`](Trial/AxiomPool/OthersManyInfiniteReach.lean) | Many independent sides in an infinite reachability play |
+|  | [`AxiomPool/OthersManyPlay`](Trial/AxiomPool/OthersManyPlay.lean) | Finite-depth simultaneous plays with arbitrarily many sides |
+|  | [`AxiomPool/OthersManySides`](Trial/AxiomPool/OthersManySides.lean) | Many independent sides in one move |
+|  | [`AxiomPool/OthersManyVotePlay`](Trial/AxiomPool/OthersManyVotePlay.lean) | Whole-play vote contests with arbitrarily many sides |
+|  | [`AxiomPool/OthersMeanPayoff`](Trial/AxiomPool/OthersMeanPayoff.lean) | Finite two-player mean-payoff games |
+|  | [`AxiomPool/OthersMeanPayoffDeterminacy`](Trial/AxiomPool/OthersMeanPayoffDeterminacy.lean) | Finite memoryless determinacy for general mean-payoff arenas |
+|  | [`AxiomPool/OthersMeanPayoffHistoryOptimality`](Trial/AxiomPool/OthersMeanPayoffHistoryOptimality.lean) |  |
+|  | [`AxiomPool/OthersMemorylessMeanPayoff`](Trial/AxiomPool/OthersMemorylessMeanPayoff.lean) | Finite memoryless enumeration for mean-payoff games |
+|  | [`AxiomPool/OthersOneControllerMeanPayoff`](Trial/AxiomPool/OthersOneControllerMeanPayoff.lean) | Memoryless determinacy on one-controller finite arenas |
+|  | [`AxiomPool/OthersOneExceptionalMeanPayoff`](Trial/AxiomPool/OthersOneExceptionalMeanPayoff.lean) | Mean-payoff determinacy with one exceptional state |
+|  | [`AxiomPool/OthersOneOwnerMeanPayoff`](Trial/AxiomPool/OthersOneOwnerMeanPayoff.lean) | One-owner finite mean-payoff arenas |
+|  | [`AxiomPool/OthersOnePlayerBuchi`](Trial/AxiomPool/OthersOnePlayerBuchi.lean) | One-player Büchi objectives |
+|  | [`AxiomPool/OthersOnePlayerEnergy`](Trial/AxiomPool/OthersOnePlayerEnergy.lean) | One-player energy games with memoryless strategies |
+|  | [`AxiomPool/OthersOnePlayerMeanPayoff`](Trial/AxiomPool/OthersOnePlayerMeanPayoff.lean) | One-player undiscounted mean payoff on finite arenas |
+|  | [`AxiomPool/OthersOneSidedCertificateCharacterization`](Trial/AxiomPool/OthersOneSidedCertificateCharacterization.lean) | One-sided global mean-payoff certificates at a threshold |
+|  | [`AxiomPool/OthersParityTables`](Trial/AxiomPool/OthersParityTables.lean) | General-`k` binary parity tables |
+|  | [`AxiomPool/OthersPathPotential`](Trial/AxiomPool/OthersPathPotential.lean) | Potential certificates from bounded finite-path totals |
+|  | [`AxiomPool/OthersPotentialDomainAudit`](Trial/AxiomPool/OthersPotentialDomainAudit.lean) | Domain audit and arbitrary-play corollaries for mean-payoff certificates |
+|  | [`AxiomPool/OthersPotentialMeanPayoff`](Trial/AxiomPool/OthersPotentialMeanPayoff.lean) | Potential certificates for undiscounted mean-payoff games |
+|  | [`AxiomPool/OthersProfileEnergy`](Trial/AxiomPool/OthersProfileEnergy.lean) | Energy games under finite memoryless strategy profiles |
+|  | [`AxiomPool/OthersReachableDomainAudit`](Trial/AxiomPool/OthersReachableDomainAudit.lean) | Audit: graph reachability is too large a certificate domain |
+|  | [`AxiomPool/OthersReachablePathPotential`](Trial/AxiomPool/OthersReachablePathPotential.lean) | Finite-path potentials on optimal strategy-reachable domains |
+|  | [`AxiomPool/OthersRestrictedArena`](Trial/AxiomPool/OthersRestrictedArena.lean) | Mean-payoff certificates on an explicitly restricted arena |
+|  | [`AxiomPool/OthersRewardOnlyMeanPayoff`](Trial/AxiomPool/OthersRewardOnlyMeanPayoff.lean) | Mean-payoff determinacy for reward-only arenas |
+|  | [`AxiomPool/OthersRobotBlind`](Trial/AxiomPool/OthersRobotBlind.lean) | The cautious reading when the robot does not see what the other people do |
+|  | [`AxiomPool/OthersTernarySides`](Trial/AxiomPool/OthersTernarySides.lean) | Ternary agreement tables beyond three sides |
+|  | [`AxiomPool/OthersThreeSides`](Trial/AxiomPool/OthersThreeSides.lean) | Three independent sides in one move |
+|  | [`AxiomPool/OthersTrioPlay`](Trial/AxiomPool/OthersTrioPlay.lean) | Three-sided whole plays |
+|  | [`AxiomPool/OthersTwoStateDeterminacy`](Trial/AxiomPool/OthersTwoStateDeterminacy.lean) |  |
+|  | [`AxiomPool/OthersTwoStateExamples`](Trial/AxiomPool/OthersTwoStateExamples.lean) | Checked two-state examples with non-binary values |
+|  | [`AxiomPool/OthersTwoStateFiniteEnumeration`](Trial/AxiomPool/OthersTwoStateFiniteEnumeration.lean) | Finite enumeration of memoryless profiles on the two-state arena |
+|  | [`AxiomPool/OthersTwoStateGeneral`](Trial/AxiomPool/OthersTwoStateGeneral.lean) | General finite two-state mean-payoff games |
+|  | [`AxiomPool/OthersTwoStateMeanPayoff`](Trial/AxiomPool/OthersTwoStateMeanPayoff.lean) | A two-state mean-payoff game solved by vanishing discount |
+|  | [`AxiomPool/OthersTwoStateSaddle`](Trial/AxiomPool/OthersTwoStateSaddle.lean) | Finite saddle-point proof of two-state mean-payoff determinacy |
+|  | [`AxiomPool/OthersUniformCycleMean`](Trial/AxiomPool/OthersUniformCycleMean.lean) | Mean-payoff games whose simple cycles have one common mean |
+|  | [`AxiomPool/OthersUniformPotential`](Trial/AxiomPool/OthersUniformPotential.lean) | Uniform discounted optimality and global potentials on constant-value arenas |
+|  | [`AxiomPool/OthersValueTightGlobal`](Trial/AxiomPool/OthersValueTightGlobal.lean) | State-dependent one-sided potentials on finite mean-payoff arenas |
+|  | [`AxiomPool/OthersValueTightSemantics`](Trial/AxiomPool/OthersValueTightSemantics.lean) | Value-tight certificates: telescoping and a semantic obstruction |
+|  | [`AxiomPool/OthersVanishingDiscount`](Trial/AxiomPool/OthersVanishingDiscount.lean) | Vanishing-discount determinacy for arbitrary finite turn-based arenas |
+|  | [`AxiomPool/OthersVoteMajorityK`](Trial/AxiomPool/OthersVoteMajorityK.lean) | Majority coalitions in the whole-play vote contest with `k` voters |
+|  | [`AxiomPool/OthersVoteWholePlay`](Trial/AxiomPool/OthersVoteWholePlay.lean) | Three sides in a whole play: a repeated majority vote |
 
 ### A model that is only roughly right
 
@@ -545,6 +716,158 @@ How far off are the metric and the robot's behaviour if the chances in the model
 | tools | [`Rules/RoughGrows`](Trial/Rules/RoughGrows.lean) | Limits for the example in which errors have to grow (limits for the example in which errors have to grow) |
 | tools | [`Rules/RoughHier`](Trial/Rules/RoughHier.lean) | Two hierarchies whose chances are nearly the same (two hierarchies whose chances are nearly the same: the error of each part of the metric) |
 | tools | [`Rules/RoughWorld`](Trial/Rules/RoughWorld.lean) | What happens in the world if the robot's model is only roughly right (a play in a world that the model describes only roughly: how the errors of single steps add up) |
+|  | [`Rules/RoughActionBudget`](Trial/Rules/RoughActionBudget.lean) | Action budgets for equal-length rough models |
+|  | [`Rules/RoughActionBudgetGap`](Trial/Rules/RoughActionBudgetGap.lean) | Structural lower and upper bounds for fixed action budgets |
+|  | [`Rules/RoughAdaptiveBlocks`](Trial/Rules/RoughAdaptiveBlocks.lean) | Adaptively sized blocks of history-dependent errors |
+|  | [`Rules/RoughAdditiveBlocks`](Trial/Rules/RoughAdditiveBlocks.lean) | Additive errors shared within independent blocks |
+|  | [`Rules/RoughApproxMenu`](Trial/Rules/RoughApproxMenu.lean) | Approximate action correspondence with an explicit mismatch |
+|  | [`Rules/RoughApproximateMenuCertificate`](Trial/Rules/RoughApproximateMenuCertificate.lean) | Executable menu certificates for approximate action correspondence |
+|  | [`Rules/RoughAzuma`](Trial/Rules/RoughAzuma.lean) | Azuma--Hoeffding for history-dependent finite errors |
+|  | [`Rules/RoughBernstein`](Trial/Rules/RoughBernstein.lean) | Variance-sensitive exponential concentration for independent finite draws |
+|  | [`Rules/RoughBlockCombinatorics`](Trial/Rules/RoughBlockCombinatorics.lean) | Finite block partitions: cardinalities, influences, and dependency rows |
+|  | [`Rules/RoughBoundaryLayer`](Trial/Rules/RoughBoundaryLayer.lean) | Boundary and piecewise lemmas for the two-action scalar value |
+|  | [`Rules/RoughBoundaryProfile`](Trial/Rules/RoughBoundaryProfile.lean) | Global maximum of the one-variable boundary profile |
+|  | [`Rules/RoughBoundedDifferences`](Trial/Rules/RoughBoundedDifferences.lean) | The sharp bounded-differences variance bound for independent finite draws |
+|  | [`Rules/RoughCommonShock`](Trial/Rules/RoughCommonShock.lean) | A common shock over an arbitrary finite number of steps |
+|  | [`Rules/RoughContinuumTables`](Trial/Rules/RoughContinuumTables.lean) | Common tables for finitely many robots on a continuum of states |
+|  | [`Rules/RoughCoordinateBridge`](Trial/Rules/RoughCoordinateBridge.lean) | Coordinate bridge for the two-action scalar quantities |
+|  | [`Rules/RoughCopyingBudgetObstruction`](Trial/Rules/RoughCopyingBudgetObstruction.lean) | The copying lower bounds need unbounded action menus |
+|  | [`Rules/RoughCoupledWay`](Trial/Rules/RoughCoupledWay.lean) | The coupled recurrence gives no new missing-waypoint bound |
+|  | [`Rules/RoughCubicCap`](Trial/Rules/RoughCubicCap.lean) | A cubic logarithmic-mean bound and the scalar cap `5 / 4` |
+|  | [`Rules/RoughCubicCapCollapse`](Trial/Rules/RoughCubicCapCollapse.lean) | Exact two-action collapse from the cubic cap `5 / 4` |
+|  | [`Rules/RoughDeltaLowerBounds`](Trial/Rules/RoughDeltaLowerBounds.lean) | Quantitative separation for a one-step mismatch |
+|  | [`Rules/RoughDependency`](Trial/Rules/RoughDependency.lean) | Errors with a bounded dependency graph |
+|  | [`Rules/RoughDualScalar`](Trial/Rules/RoughDualScalar.lean) | A dual-coefficient bound for two-action rough models |
+|  | [`Rules/RoughEqualityCases`](Trial/Rules/RoughEqualityCases.lean) | Equality cases for the finite-law range and Efron--Stein variance bounds |
+|  | [`Rules/RoughErrorCalculus`](Trial/Rules/RoughErrorCalculus.lean) | Composition and accumulation of rough-model errors |
+|  | [`Rules/RoughEvenBoundary`](Trial/Rules/RoughEvenBoundary.lean) | The critical line `β = η (1 + β)` and parameter monotonicity |
+|  | [`Rules/RoughExactCollapse`](Trial/Rules/RoughExactCollapse.lean) | Transfer of the exact two-action cap through the paced iteration |
+|  | [`Rules/RoughExactSupremum`](Trial/Rules/RoughExactSupremum.lean) | The exact two-action scalar supremum |
+|  | [`Rules/RoughExpInterval`](Trial/Rules/RoughExpInterval.lean) | Outward Taylor intervals for the real exponential |
+|  | [`Rules/RoughExponentialLib`](Trial/Rules/RoughExponentialLib.lean) | Equality-aware exponential and rational inequalities |
+|  | [`Rules/RoughFiniteMenu`](Trial/Rules/RoughFiniteMenu.lean) | Exact computations for the finite menu-mismatch hierarchy |
+|  | [`Rules/RoughGenericCapTransfer`](Trial/Rules/RoughGenericCapTransfer.lean) | Generic scalar-cap transfer to two-action collapse |
+|  | [`Rules/RoughGenericCollapse`](Trial/Rules/RoughGenericCollapse.lean) | Transfer of an arbitrary two-action scalar cap through the paced iteration |
+|  | [`Rules/RoughHigherMoments`](Trial/Rules/RoughHigherMoments.lean) | Higher moments of independent finite sums |
+|  | [`Rules/RoughHigherMomentsRefined`](Trial/Rules/RoughHigherMomentsRefined.lean) | Refined fourth moments of independent finite sums |
+|  | [`Rules/RoughHistoryErrors`](Trial/Rules/RoughHistoryErrors.lean) | History-dependent errors with conditional mean zero |
+|  | [`Rules/RoughHorizonOne`](Trial/Rules/RoughHorizonOne.lean) | The exact first-step two-action baseline |
+|  | [`Rules/RoughLatentApart`](Trial/Rules/RoughLatentApart.lean) | Independent errors conditional on a finite latent shock |
+|  | [`Rules/RoughLeastInfimum`](Trial/Rules/RoughLeastInfimum.lean) | Least equal-length error bounds as pointwise infima |
+|  | [`Rules/RoughLogMeanBound`](Trial/Rules/RoughLogMeanBound.lean) | A sharp elementary upper bound for the logarithmic mean |
+|  | [`Rules/RoughMatchedMenus`](Trial/Rules/RoughMatchedMenus.lean) | Approximate menu correspondence |
+|  | [`Rules/RoughMcDiarmid`](Trial/Rules/RoughMcDiarmid.lean) | The direct McDiarmid exponential-moment bound |
+|  | [`Rules/RoughMcDiarmidDirect`](Trial/Rules/RoughMcDiarmidDirect.lean) |  |
+|  | [`Rules/RoughMcDiarmidSharpness`](Trial/Rules/RoughMcDiarmidSharpness.lean) | Sharpness of the one-coordinate McDiarmid constant `1 / 8` |
+|  | [`Rules/RoughMenuCoeff`](Trial/Rules/RoughMenuCoeff.lean) |  |
+|  | [`Rules/RoughMenuConditions`](Trial/Rules/RoughMenuConditions.lean) | One-sided menu inclusion is not menu matching |
+|  | [`Rules/RoughMenuLeastBounds`](Trial/Rules/RoughMenuLeastBounds.lean) | Least rough bounds under menu mismatch |
+|  | [`Rules/RoughMenuMismatch`](Trial/Rules/RoughMenuMismatch.lean) | Rough hierarchies with different robot menus |
+|  | [`Rules/RoughMenuMismatchQuantitative`](Trial/Rules/RoughMenuMismatchQuantitative.lean) | Quantitative consequences of different robot menus |
+|  | [`Rules/RoughMenuReachable`](Trial/Rules/RoughMenuReachable.lean) | Robot menus that differ only above a rank horizon |
+|  | [`Rules/RoughMenuScaleSeparation`](Trial/Rules/RoughMenuScaleSeparation.lean) | Scaling edge values when the robot menus differ |
+|  | [`Rules/RoughMisplacedCoupled`](Trial/Rules/RoughMisplacedCoupled.lean) | A coupled recurrence for one-step power and long-term errors |
+|  | [`Rules/RoughMisplacedFixedHorizon`](Trial/Rules/RoughMisplacedFixedHorizon.lean) | Fixed-horizon soft bounds for misplaced chance |
+|  | [`Rules/RoughMisplacedGrove`](Trial/Rules/RoughMisplacedGrove.lean) | Grove witnesses for fixed-horizon misplaced-chance bounds |
+|  | [`Rules/RoughMisplacedInfimum`](Trial/Rules/RoughMisplacedInfimum.lean) | The least fixed-horizon soft misplaced-chance bound as an infimum |
+|  | [`Rules/RoughMissingSoft`](Trial/Rules/RoughMissingSoft.lean) | Missing waypoints and wrong volumes under the soft rule |
+|  | [`Rules/RoughNearPowerSharpness`](Trial/Rules/RoughNearPowerSharpness.lean) | `near_power` is not the least bound when chances and times can be wrong |
+|  | [`Rules/RoughNormalization`](Trial/Rules/RoughNormalization.lean) | Parameter normalizations for the fixed-horizon soft missing-waypoint problem |
+|  | [`Rules/RoughOneActionBounds`](Trial/Rules/RoughOneActionBounds.lean) | Exact error bounds for a one-action menu budget |
+|  | [`Rules/RoughOverlappingShocks`](Trial/Rules/RoughOverlappingShocks.lean) | Independent shocks on overlapping finite sets of parts |
+|  | [`Rules/RoughOverseerCounterexample`](Trial/Rules/RoughOverseerCounterexample.lean) | A small counterexample to the reverse overseer-table inequality |
+|  | [`Rules/RoughOverseerDeficit`](Trial/Rules/RoughOverseerDeficit.lean) | The overseer deficit under one plan, and cell by cell |
+|  | [`Rules/RoughOverseerSteering`](Trial/Rules/RoughOverseerSteering.lean) | One-step common-table bounds for the overseer |
+|  | [`Rules/RoughOverseerTables`](Trial/Rules/RoughOverseerTables.lean) | Common tables for the overseer's unprevented deficit |
+|  | [`Rules/RoughOwnTablesLinear`](Trial/Rules/RoughOwnTablesLinear.lean) | Own tables can defeat the linear common-table error bound |
+|  | [`Rules/RoughPaceCollapse`](Trial/Rules/RoughPaceCollapse.lean) | Exact two-action bounds when power feedback dominates the scalar factor |
+|  | [`Rules/RoughPacedEven`](Trial/Rules/RoughPacedEven.lean) | Equal-length error iteration with an explicit menu-wise mean bound |
+|  | [`Rules/RoughPacedTwoAction`](Trial/Rules/RoughPacedTwoAction.lean) |  |
+|  | [`Rules/RoughPairTilted`](Trial/Rules/RoughPairTilted.lean) | A uniform two-action estimate for the tilted mean |
+|  | [`Rules/RoughPathDerivativeReduction`](Trial/Rules/RoughPathDerivativeReduction.lean) | A uniform path-derivative cap reduces to the scalar cap |
+|  | [`Rules/RoughPersonLevelJensen`](Trial/Rules/RoughPersonLevelJensen.lean) | Strict Jensen gaps for the additive level |
+|  | [`Rules/RoughPersonLevelJensenTables`](Trial/Rules/RoughPersonLevelJensenTables.lean) | Jensen drift interfaces for person-level tables |
+|  | [`Rules/RoughPersonLevelRange`](Trial/Rules/RoughPersonLevelRange.lean) | Common level tables from a uniform range |
+|  | [`Rules/RoughPersonLevelSharp`](Trial/Rules/RoughPersonLevelSharp.lean) | The sharp Jensen gap for a two-point count law |
+|  | [`Rules/RoughPersonLevelTables`](Trial/Rules/RoughPersonLevelTables.lean) | Common tables for a person's level and convex power transforms |
+|  | [`Rules/RoughPersonPowerAdapter`](Trial/Rules/RoughPersonPowerAdapter.lean) | Person-power tables through the bounded-terminal-value adapter |
+|  | [`Rules/RoughPersonPowerTables`](Trial/Rules/RoughPersonPowerTables.lean) | Common tables for a person's count and level |
+|  | [`Rules/RoughPowerLeast`](Trial/Rules/RoughPowerLeast.lean) | The least power bound when chances and times are wrong |
+|  | [`Rules/RoughPowerLeastStrict`](Trial/Rules/RoughPowerLeastStrict.lean) | `powerSharp` is not the least bound for the power when chances and times are wrong |
+|  | [`Rules/RoughPowerSharpAudit`](Trial/Rules/RoughPowerSharpAudit.lean) | The algebraic gap between `powerSharp` and the least bound `ruleP` |
+|  | [`Rules/RoughPowerSharpCompare`](Trial/Rules/RoughPowerSharpCompare.lean) | Comparing `powerSharp` with the coupled `ruleP` bound |
+|  | [`Rules/RoughPowerTables`](Trial/Rules/RoughPowerTables.lean) | Common tables for long-term power |
+|  | [`Rules/RoughPowerZeroBeta`](Trial/Rules/RoughPowerZeroBeta.lean) | Sharpness of `near_power` for the uniform rule |
+|  | [`Rules/RoughRandomBlocks`](Trial/Rules/RoughRandomBlocks.lean) | Random finite block partitions |
+|  | [`Rules/RoughRangeVariance`](Trial/Rules/RoughRangeVariance.lean) | A dependence-robust bounded-differences range bound |
+|  | [`Rules/RoughRationalTwoAction`](Trial/Rules/RoughRationalTwoAction.lean) | A rational cap for the two-action scalar coefficients |
+|  | [`Rules/RoughRecurrenceCompare`](Trial/Rules/RoughRecurrenceCompare.lean) | Ordering the refined and one-sided soft-rule recurrences |
+|  | [`Rules/RoughRecurrenceGap`](Trial/Rules/RoughRecurrenceGap.lean) | A strict two-move gap between the refined recurrences for missing waypoints |
+|  | [`Rules/RoughRecurrenceStrict`](Trial/Rules/RoughRecurrenceStrict.lean) | Strict improvement of the refined recurrences at every positive horizon |
+|  | [`Rules/RoughReductionCounterexamples`](Trial/Rules/RoughReductionCounterexamples.lean) | Certified obstructions to simple boundary reductions |
+|  | [`Rules/RoughRelabel`](Trial/Rules/RoughRelabel.lean) | Relabelling the robot's action type |
+|  | [`Rules/RoughRelaxationCounterexample`](Trial/Rules/RoughRelaxationCounterexample.lean) | The exponential relaxation alone is too weak for the exact cap |
+|  | [`Rules/RoughRootArithmetic`](Trial/Rules/RoughRootArithmetic.lean) | Certified rational arithmetic around the exact scalar root |
+|  | [`Rules/RoughRootCertificates`](Trial/Rules/RoughRootCertificates.lean) | Numerical certificates for the exact boundary maximum |
+|  | [`Rules/RoughScaling`](Trial/Rules/RoughScaling.lean) | Scaling laws for the one-sided recurrence and the soft-rule scores |
+|  | [`Rules/RoughSharpCap`](Trial/Rules/RoughSharpCap.lean) | A sharp rational cap for the two-action scalar coefficients |
+|  | [`Rules/RoughSharpCollapse`](Trial/Rules/RoughSharpCollapse.lean) | The `9 / 7` two-action cap propagated through the paced iteration |
+|  | [`Rules/RoughSharpCurvatureConverse`](Trial/Rules/RoughSharpCurvatureConverse.lean) | Converse bounds for the curvature Jensen--variance inequalities |
+|  | [`Rules/RoughSharpCurvatureConvex`](Trial/Rules/RoughSharpCurvatureConvex.lean) | Quadratic perturbations with nonnegative second derivative |
+|  | [`Rules/RoughSharpCurvatureGeneral`](Trial/Rules/RoughSharpCurvatureGeneral.lean) | Second-order Jensen gaps for arbitrary probability measures |
+|  | [`Rules/RoughSharpCurvatureHypotheses`](Trial/Rules/RoughSharpCurvatureHypotheses.lean) | Hypothesis closure for second-order Jensen gaps |
+|  | [`Rules/RoughSharpCurvatureIntegrability`](Trial/Rules/RoughSharpCurvatureIntegrability.lean) | Integrability infrastructure for the second-order Taylor remainder |
+|  | [`Rules/RoughSharpCurvatureLogConverse`](Trial/Rules/RoughSharpCurvatureLogConverse.lean) | Necessity of the sharp logarithmic variance constants |
+|  | [`Rules/RoughSharpCurvaturePeano`](Trial/Rules/RoughSharpCurvaturePeano.lean) | Integral Taylor remainders for Jensen gaps |
+|  | [`Rules/RoughSharpCurvaturePeanoConverse`](Trial/Rules/RoughSharpCurvaturePeanoConverse.lean) | Recovery and quadratic rigidity for curvature Jensen gaps |
+|  | [`Rules/RoughSharpCurvaturePeanoKernel`](Trial/Rules/RoughSharpCurvaturePeanoKernel.lean) | Standalone Peano-kernel calculus |
+|  | [`Rules/RoughSharpCurvatureSharpness`](Trial/Rules/RoughSharpCurvatureSharpness.lean) | Sharpness of the logarithmic variance constants on two-point laws |
+|  | [`Rules/RoughSharpCurvatureTwoPoint`](Trial/Rules/RoughSharpCurvatureTwoPoint.lean) | Converse curvature bounds from Jensen--variance inequalities |
+|  | [`Rules/RoughSharpCurvatureVariance`](Trial/Rules/RoughSharpCurvatureVariance.lean) | Centered variance as a raw second moment |
+|  | [`Rules/RoughSharpJensenAdapter`](Trial/Rules/RoughSharpJensenAdapter.lean) | Finite-law adapters for arbitrary-measure Jensen theorems |
+|  | [`Rules/RoughSharpJensenApproximation`](Trial/Rules/RoughSharpJensenApproximation.lean) | Sharp logarithmic Jensen bounds by simple-function approximation |
+|  | [`Rules/RoughSharpJensenArbitraryMeasure`](Trial/Rules/RoughSharpJensenArbitraryMeasure.lean) | Sharp logarithmic Jensen bounds for arbitrary probability measures on `ℝ` |
+|  | [`Rules/RoughSharpJensenEndpointRatio`](Trial/Rules/RoughSharpJensenEndpointRatio.lean) | Exact ratio and small-spread asymptotics for endpoint laws |
+|  | [`Rules/RoughSharpJensenEquality`](Trial/Rules/RoughSharpJensenEquality.lean) | Equality and endpoint cases for the sharp logarithmic Jensen gap |
+|  | [`Rules/RoughSharpJensenFixedMean`](Trial/Rules/RoughSharpJensenFixedMean.lean) | The fixed-mean sharp logarithmic chord bound |
+|  | [`Rules/RoughSharpJensenFunctional`](Trial/Rules/RoughSharpJensenFunctional.lean) | Scaling, secant monotonicity, and the removable ratio singularity |
+|  | [`Rules/RoughSharpJensenLevelITransfer`](Trial/Rules/RoughSharpJensenLevelITransfer.lean) | Level-I transfer for every real scaling parameter |
+|  | [`Rules/RoughSharpJensenMeasure`](Trial/Rules/RoughSharpJensenMeasure.lean) | Finite-support laws as Mathlib probability measures |
+|  | [`Rules/RoughSharpJensenMeasureEquality`](Trial/Rules/RoughSharpJensenMeasureEquality.lean) | Equality and strictness in logarithmic Jensen's inequality |
+|  | [`Rules/RoughSharpJensenMeasureVariance`](Trial/Rules/RoughSharpJensenMeasureVariance.lean) | Variance bounds for the logarithmic Jensen gap of an arbitrary measure |
+|  | [`Rules/RoughSharpJensenMinimality`](Trial/Rules/RoughSharpJensenMinimality.lean) | Minimality of the sharp uniform drift constants |
+|  | [`Rules/RoughSharpJensenMixtureStability`](Trial/Rules/RoughSharpJensenMixtureStability.lean) | Mixture decomposition and a counterexample to interior-mass lower bounds |
+|  | [`Rules/RoughSharpJensenOneSided`](Trial/Rules/RoughSharpJensenOneSided.lean) | One-sided quantitative variance bounds for the logarithmic Jensen gap |
+|  | [`Rules/RoughSharpJensenOneSidedEquality`](Trial/Rules/RoughSharpJensenOneSidedEquality.lean) | One-sided equality and strictness for the logarithmic Jensen gap |
+|  | [`Rules/RoughSharpJensenRatio`](Trial/Rules/RoughSharpJensenRatio.lean) | Ratio normalization and signs for the sharp logarithmic Jensen gap |
+|  | [`Rules/RoughSharpJensenRemainder`](Trial/Rules/RoughSharpJensenRemainder.lean) |  |
+|  | [`Rules/RoughSharpJensenScalar`](Trial/Rules/RoughSharpJensenScalar.lean) | Scalar lemmas for the sharp logarithmic chord bound |
+|  | [`Rules/RoughSharpJensenStability`](Trial/Rules/RoughSharpJensenStability.lean) | Quantitative stability for arbitrary probability measures |
+|  | [`Rules/RoughSharpJensenTwoPointStability`](Trial/Rules/RoughSharpJensenTwoPointStability.lean) | Exact two-point stability for the logarithmic Jensen gap |
+|  | [`Rules/RoughSharpJensenUniformSharpness`](Trial/Rules/RoughSharpJensenUniformSharpness.lean) | Small-spread sharpness for non-atomic uniform laws |
+|  | [`Rules/RoughSharpJensenUniversal`](Trial/Rules/RoughSharpJensenUniversal.lean) | The sharp Jensen gap for an arbitrary finite-support law |
+|  | [`Rules/RoughSharpJensenVariance`](Trial/Rules/RoughSharpJensenVariance.lean) | Quantitative variance bounds for the logarithmic Jensen gap |
+|  | [`Rules/RoughSharpJensenVarianceApprox`](Trial/Rules/RoughSharpJensenVarianceApprox.lean) | Variance bounds by finite simple-function approximation |
+|  | [`Rules/RoughSharpJensenVarianceAudit`](Trial/Rules/RoughSharpJensenVarianceAudit.lean) | Audit helpers for variance bounds over arbitrary probability measures |
+|  | [`Rules/RoughSharpJensenVarianceBridge`](Trial/Rules/RoughSharpJensenVarianceBridge.lean) | Variance bounds through the finite-law measure bridge |
+|  | [`Rules/RoughSharpJensenZeroEndpoint`](Trial/Rules/RoughSharpJensenZeroEndpoint.lean) | Zero-endpoint counterexamples for one-sided logarithmic variance bounds |
+|  | [`Rules/RoughSharpVariance`](Trial/Rules/RoughSharpVariance.lean) | Sharpness and scope of bounded-differences variance bounds |
+|  | [`Rules/RoughSharpnessLowerBound`](Trial/Rules/RoughSharpnessLowerBound.lean) | Certified lower bounds for the two-action scalar supremum |
+|  | [`Rules/RoughSoftMissingInfimum`](Trial/Rules/RoughSoftMissingInfimum.lean) | The least fixed-horizon soft missing-waypoint bound as an infimum |
+|  | [`Rules/RoughSoftMissingZeroBeta`](Trial/Rules/RoughSoftMissingZeroBeta.lean) | Missing waypoints and misplaced chance under the uniform soft rule |
+|  | [`Rules/RoughSoftPolicyBounds`](Trial/Rules/RoughSoftPolicyBounds.lean) | Additive policy-error bounds from the refined soft-rule recurrences |
+|  | [`Rules/RoughSoftRuleSharp`](Trial/Rules/RoughSoftRuleSharp.lean) | The exact uniform soft-rule probability bound |
+|  | [`Rules/RoughSoftStructural`](Trial/Rules/RoughSoftStructural.lean) | Fixed-horizon soft missing-waypoint bounds: degenerate cases and comparative statics |
+|  | [`Rules/RoughStripCertificate`](Trial/Rules/RoughStripCertificate.lean) | A rational tangent/Bernstein certificate for the bounded strip |
+|  | [`Rules/RoughSupremumAssembly`](Trial/Rules/RoughSupremumAssembly.lean) | Set-level assembly of the exact two-action supremum |
+|  | [`Rules/RoughSymmetrisation`](Trial/Rules/RoughSymmetrisation.lean) | Symmetrisation by two independent finite draws |
+|  | [`Rules/RoughTightRecurrence`](Trial/Rules/RoughTightRecurrence.lean) | A tighter growth recurrence for the soft rule |
+|  | [`Rules/RoughTiltOnlyHigh`](Trial/Rules/RoughTiltOnlyHigh.lean) | The exact least high-regime pace depending only on the tilt |
+|  | [`Rules/RoughTwoActionScalar`](Trial/Rules/RoughTwoActionScalar.lean) | Two-action tilted means: a finite perturbation estimate |
+|  | [`Rules/RoughTwoActionTilted`](Trial/Rules/RoughTwoActionTilted.lean) |  |
+|  | [`Rules/RoughUniformTwoAction`](Trial/Rules/RoughUniformTwoAction.lean) | A uniform two-action bound from the paced iteration layer |
+|  | [`Rules/RoughUnitSoftBounds`](Trial/Rules/RoughUnitSoftBounds.lean) | Soft-rule bounds on one-action hierarchies, for arbitrary softness |
+|  | [`Rules/RoughZeroBetaMissing`](Trial/Rules/RoughZeroBetaMissing.lean) | Missing waypoints and misplaced chance under the uniform soft rule |
 
 ### Births, deaths, and which human lives which life
 
@@ -660,6 +983,30 @@ Who is counted if people are born or die, and does it matter which human lives w
 | tools | [`Power/BirthsKindsNumbersWeights`](Trial/Power/BirthsKindsNumbersWeights.lean) | Groups with players of several kinds, and a divisor: the weights and the divisor (for BirthsKindsNumbersForm) |
 | tools | [`Power/BirthsMeans`](Trial/Power/BirthsMeans.lean) | Means over groups of people (means over groups of people, first facts; for BirthsMeansForm) |
 | tools | [`Power/BirthsMeansScale`](Trial/Power/BirthsMeansScale.lean) | Only the shares of the numbers count (only the shares of the numbers count, without continuity; for BirthsMeansForm) |
+|  | [`Power/BirthsCountedAgg`](Trial/Power/BirthsCountedAgg.lean) | Aggregate power with situation-dependent effective weights |
+|  | [`Power/BirthsCountedAggTime`](Trial/Power/BirthsCountedAggTime.lean) | Over-time aggregate power with situation-dependent effective weights |
+|  | [`Power/BirthsCountedAggTimeDivisor`](Trial/Power/BirthsCountedAggTimeDivisor.lean) | Varying divisors in the aggregate and value-level over-time recursions |
+|  | [`Power/BirthsCountedComparison`](Trial/Power/BirthsCountedComparison.lean) | Comparing counted lacks with different weights and divisors |
+|  | [`Power/BirthsCountedCutOwnClassification`](Trial/Power/BirthsCountedCutOwnClassification.lean) | Exact `CutOwn` classification for one positive player |
+|  | [`Power/BirthsCountedDemands`](Trial/Power/BirthsCountedDemands.lean) | Situation-dependent counting with a power-of-numbers divisor |
+|  | [`Power/BirthsCountedDiagonalCut`](Trial/Power/BirthsCountedDiagonalCut.lean) | A diagonal divisor separating common order from the own-values cut |
+|  | [`Power/BirthsCountedDivisorClassification`](Trial/Power/BirthsCountedDivisorClassification.lean) | What the over-time order and cut axioms can classify |
+|  | [`Power/BirthsCountedDivisorScale`](Trial/Power/BirthsCountedDivisorScale.lean) | Evaluation-only divisor scaling with situation-dependent weights |
+|  | [`Power/BirthsCountedDummyClassification`](Trial/Power/BirthsCountedDummyClassification.lean) | Exact classification of dummy invariance under a varying divisor |
+|  | [`Power/BirthsCountedExtension`](Trial/Power/BirthsCountedExtension.lean) | Zero-weight extensions and the divisor |
+|  | [`Power/BirthsCountedExtensionDivisor`](Trial/Power/BirthsCountedExtensionDivisor.lean) | Dummy invariance after a zero-weight extension |
+|  | [`Power/BirthsCountedGeneralWeight`](Trial/Power/BirthsCountedGeneralWeight.lean) | Varying divisors with general effective weights |
+|  | [`Power/BirthsCountedLevel`](Trial/Power/BirthsCountedLevel.lean) | Critical levels with situation-dependent effective weights |
+|  | [`Power/BirthsCountedLifeClassification`](Trial/Power/BirthsCountedLifeClassification.lean) | Exact divisor criteria for life invariance over time |
+|  | [`Power/BirthsCountedLifeVerdicts`](Trial/Power/BirthsCountedLifeVerdicts.lean) | Absent, dead, and unborn humans with a varying divisor |
+|  | [`Power/BirthsCountedMean`](Trial/Power/BirthsCountedMean.lean) | The mean list for situation-dependent effective weights |
+|  | [`Power/BirthsCountedMeanDivisor`](Trial/Power/BirthsCountedMeanDivisor.lean) | The mean list with a situation-dependent divisor |
+|  | [`Power/BirthsCountedScaled`](Trial/Power/BirthsCountedScaled.lean) | Evaluation-scaled divisors in the over-time counting axioms |
+|  | [`Power/BirthsCountedSeenDeath`](Trial/Power/BirthsCountedSeenDeath.lean) | The `deathSame` seen-table line for counted power with a divisor |
+|  | [`Power/BirthsCountedSeenDeathVarying`](Trial/Power/BirthsCountedSeenDeathVarying.lean) | The counted `deathSame` axiom with a varying divisor |
+|  | [`Power/BirthsCountedTime`](Trial/Power/BirthsCountedTime.lean) | Long-term power with situation-dependent effective weights |
+|  | [`Power/BirthsCountedTimeDivisor`](Trial/Power/BirthsCountedTimeDivisor.lean) | Situation-dependent divisors in the over-time counting axioms |
+|  | [`Power/BirthsSignedBound`](Trial/Power/BirthsSignedBound.lean) | Bounds for the signed power when the numbers change by a factor |
 
 ## Power without goals
 
@@ -824,6 +1171,17 @@ What lies between the regularised version and individual power, and which list o
 | tools | [`GoalFree/OnlyPossibleTwo`](Trial/GoalFree/OnlyPossibleTwo.lean) | Metrics for which only counts what is possible: two rules for the weights (for OnlyPossibleIff: the two rules for the weights) |
 | tools | [`GoalFree/OrdersBelow`](Trial/GoalFree/OrdersBelow.lean) | Sums with a mean of an order below 1 over the plans (for LowPower) |
 | tools | [`GoalFree/VersionsMixLots`](Trial/GoalFree/VersionsMixLots.lean) | A lot between a free choice and one sure outcome (for VersionsMix) |
+|  | [`GoalFree/OnlyPossibleBinary`](Trial/GoalFree/OnlyPossibleBinary.lean) | Binary rigidity of the only-possible metrics |
+|  | [`GoalFree/OnlyPossibleBlocks`](Trial/GoalFree/OnlyPossibleBlocks.lean) | The blocks of the three-outcome, three-plan example |
+|  | [`GoalFree/OnlyPossibleBoundary`](Trial/GoalFree/OnlyPossibleBoundary.lean) | Direct substitution at the boundary of `lowPower` |
+|  | [`GoalFree/OnlyPossibleComparisons`](Trial/GoalFree/OnlyPossibleComparisons.lean) | Comparisons of the two only-possible families on `threeWays` |
+|  | [`GoalFree/OnlyPossibleDouble`](Trial/GoalFree/OnlyPossibleDouble.lean) | Invariance under doubling outcomes |
+|  | [`GoalFree/OnlyPossibleMixedEndpoint`](Trial/GoalFree/OnlyPossibleMixedEndpoint.lean) | The order-one mixed family is the greatest metric |
+|  | [`GoalFree/OnlyPossibleMono`](Trial/GoalFree/OnlyPossibleMono.lean) | Parameter monotonicity of the mixed only-possible family |
+|  | [`GoalFree/OnlyPossiblePlanBlock`](Trial/GoalFree/OnlyPossiblePlanBlock.lean) | Metrics for which only counts what is possible: the binary case is rigid |
+|  | [`GoalFree/OnlyPossibleTimeScale`](Trial/GoalFree/OnlyPossibleTimeScale.lean) | Normalising the delay rate of an only-possible metric |
+|  | [`GoalFree/OnlyPossibleUpward`](Trial/GoalFree/OnlyPossibleUpward.lean) | Upward closure of admissible-weight rules |
+|  | [`GoalFree/OnlyPossibleWeightAxioms`](Trial/GoalFree/OnlyPossibleWeightAxioms.lean) | Two weight axioms that select the endpoint metrics |
 
 ### Several rounds, and how well a goal can be read from behaviour
 
@@ -853,6 +1211,12 @@ How do the metrics of a whole play compare with the predictability of a goal?
 | example | [`GoalFree/RemarksPlans`](Trial/GoalFree/RemarksPlans.lean) | Small examples about plans, coins and states (two counts where chance decides, single states as goals, numbers of two examples) |
 | example | [`GoalFree/VersionsEndStateExamples`](Trial/GoalFree/VersionsEndStateExamples.lean) | Only the state at the end counts: two examples (for VersionsEndState) |
 | example | [`GoalFree/VersionsOverlapSharp`](Trial/GoalFree/VersionsOverlapSharp.lean) | Goals that may overlap: the bound is reached (the bound of VersionsOverlap is reached) |
+|  | [`GoalFree/RevealChain`](Trial/GoalFree/RevealChain.lean) | A deterministic play comparing the two counts |
+|  | [`GoalFree/RevealCherry`](Trial/GoalFree/RevealCherry.lean) |  |
+|  | [`GoalFree/RevealCompare`](Trial/GoalFree/RevealCompare.lean) | Comparing optimized RevealingGoals power with prospect and journey counts |
+|  | [`GoalFree/RevealTrajCherry`](Trial/GoalFree/RevealTrajCherry.lean) | `HumanModel.trajCount` and RevealingGoals on the stochastic cherry |
+|  | [`GoalFree/RevealTrajEmbedding`](Trial/GoalFree/RevealTrajEmbedding.lean) | Embedding RevealingGoals goals into the HumanModel trajectory count |
+|  | [`GoalFree/RevealTrajVariational`](Trial/GoalFree/RevealTrajVariational.lean) | Variational comparison of RevealingGoals power with a trajectory count |
 
 ### Random times, plans that may fail, any number of plans
 
@@ -1199,6 +1563,426 @@ A decline from which level: the present one, the one at the start, the greatest 
 | tools | [`Rules/RefAxiomsSoftMean`](Trial/Rules/RefAxiomsSoftMean.lean) | The soft mean and the plain mean as references (first part of the proof in RefAxiomsGroups; defines the soft mean for every sharpness) |
 | tools | [`Rules/ReferenceIdle`](Trial/Rules/ReferenceIdle.lean) | States at which the robot's action has no effect |
 
+### Own-reference fixed points and their homotopies
+
+Where is the robot's own long-term power a fixed point of its choice, and how does that fixed point move with the strength and the parameters?
+
+* **Read first**: The stock chain instance and its own-reference fixed point (`StockOwn*`, `StockChain`), the constrained family `Par` files, the steerability switch files (`Switch*`), the candidate policy files (`FunctionalRules`, `SoftmaxHomotopy`, `Round*`, `CandidatePolicyHomotopy`), and the abstract selection and completed-graph tools (`AbstractFixedPointSelection`, `ParameterHomotopyEngine`).
+* Notes: [`own-reference-homotopy`](notes/own-reference-homotopy.md).
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+|  | [`Power/OwnReference/AbstractFixedPointSelection`](Trial/Power/OwnReference/AbstractFixedPointSelection.lean) | Continuous selections of unique fixed points |
+|  | [`Power/OwnReference/AggregationComparativeStatics`](Trial/Power/OwnReference/AggregationComparativeStatics.lean) | Comparative statics for scalar own-reference aggregations |
+|  | [`Power/OwnReference/AggregationDominance`](Trial/Power/OwnReference/AggregationDominance.lean) | Dominated overseers collapse the max and min aggregations |
+|  | [`Power/OwnReference/AggregationSigmoidSumLaws`](Trial/Power/OwnReference/AggregationSigmoidSumLaws.lean) |  |
+|  | [`Power/OwnReference/AntitoneParameterProjection`](Trial/Power/OwnReference/AntitoneParameterProjection.lean) | Projection of an antitone-parameter zero set |
+|  | [`Power/OwnReference/AnyAggregationBranch`](Trial/Power/OwnReference/AnyAggregationBranch.lean) | Connected own-reference branch for the "one is enough" aggregation |
+|  | [`Power/OwnReference/AnyAggregationContinuity`](Trial/Power/OwnReference/AnyAggregationContinuity.lean) | One-sided continuity of extreme own-reference fixed points |
+|  | [`Power/OwnReference/AnyAggregationExtrema`](Trial/Power/OwnReference/AnyAggregationExtrema.lean) | Extremal fixed points for the "one is enough" aggregation |
+|  | [`Power/OwnReference/AnyAggregationFibres`](Trial/Power/OwnReference/AnyAggregationFibres.lean) | Fibre classification for the "one is enough" own-reference equation |
+|  | [`Power/OwnReference/CandidatePolicyHomotopy`](Trial/Power/OwnReference/CandidatePolicyHomotopy.lean) | Connected strength graphs of candidate policies |
+|  | [`Power/OwnReference/CompactExhaustion`](Trial/Power/OwnReference/CompactExhaustion.lean) | Compact exhaustion of connected fixed-point components |
+|  | [`Power/OwnReference/CrossTupleFixedPointEnvelopeInter`](Trial/Power/OwnReference/CrossTupleFixedPointEnvelopeInter.lean) | Refined cross-tuple trapping intervals |
+|  | [`Power/OwnReference/DualAggregation`](Trial/Power/OwnReference/DualAggregation.lean) | The min-of-two-affines dual of the "one is enough" aggregation |
+|  | [`Power/OwnReference/DualAggregationBranches`](Trial/Power/OwnReference/DualAggregationBranches.lean) | Fibres and connected branches for the min-of-two-affines dual |
+|  | [`Power/OwnReference/DualAggregationContinuity`](Trial/Power/OwnReference/DualAggregationContinuity.lean) | One-sided continuity of extreme fixed points for the dual aggregation |
+|  | [`Power/OwnReference/EightyOneHundredNineteenthsBridge`](Trial/Power/OwnReference/EightyOneHundredNineteenthsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `80/119` |
+|  | [`Power/OwnReference/ExplicitBoundaryLossRatioSharpness`](Trial/Power/OwnReference/ExplicitBoundaryLossRatioSharpness.lean) | An explicit asymptotic sharpness witness on the loss-ratio boundary |
+|  | [`Power/OwnReference/ExplicitLossRatioSharpnessOneThird`](Trial/Power/OwnReference/ExplicitLossRatioSharpnessOneThird.lean) | An explicit asymptotic sharpness witness in the strict `c < S` regime |
+|  | [`Power/OwnReference/ExplicitLossRatioSharpnessOneThirdThirteenTwentyFourths`](Trial/Power/OwnReference/ExplicitLossRatioSharpnessOneThirdThirteenTwentyFourths.lean) | A rational sharpness witness at `S = 1/3`, `c = 13/24` |
+|  | [`Power/OwnReference/ExplicitLossRatioTightness`](Trial/Power/OwnReference/ExplicitLossRatioTightness.lean) | Explicit tightness witnesses in the limiting loss-ratio regime |
+|  | [`Power/OwnReference/ExplicitParameterNonUnitTuples`](Trial/Power/OwnReference/ExplicitParameterNonUnitTuples.lean) | Explicit rational own-reference slices with non-unit exponents |
+|  | [`Power/OwnReference/ExplicitStockLossRatioSharpnessTwoThree`](Trial/Power/OwnReference/ExplicitStockLossRatioSharpnessTwoThree.lean) | An actual stock-slice sharpness witness at `γh = 2`, `ζ = η = 3` |
+|  | [`Power/OwnReference/FifteenFortySeventhsBridge`](Trial/Power/OwnReference/FifteenFortySeventhsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `15/47` |
+|  | [`Power/OwnReference/FiveFortyFirstsBridge`](Trial/Power/OwnReference/FiveFortyFirstsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `5/41` |
+|  | [`Power/OwnReference/FoldEqualityRefinements`](Trial/Power/OwnReference/FoldEqualityRefinements.lean) | Equality and sign refinements for the own-reference fold normal form |
+|  | [`Power/OwnReference/FoldMobiusConjugacy`](Trial/Power/OwnReference/FoldMobiusConjugacy.lean) | Complementary conjugacy and scaling laws for the fold argument maps |
+|  | [`Power/OwnReference/FoldMobiusCrossRatio`](Trial/Power/OwnReference/FoldMobiusCrossRatio.lean) | Cross-ratio conjugacy, reciprocal-parameter duality and exact iterates of the fold-threshold argument maps |
+|  | [`Power/OwnReference/FoldMobiusElevenOneHundredFiftySixths`](Trial/Power/OwnReference/FoldMobiusElevenOneHundredFiftySixths.lean) | Exact fold-Möbius iterates at `L = 11/156` |
+|  | [`Power/OwnReference/FoldMobiusExactIterates`](Trial/Power/OwnReference/FoldMobiusExactIterates.lean) | Exact iterates of two rational fold argument maps |
+|  | [`Power/OwnReference/FoldMobiusFifteenEightyEighthsFiveTwelfths`](Trial/Power/OwnReference/FoldMobiusFifteenEightyEighthsFiveTwelfths.lean) | Exact iterates of the fold argument maps at fresh rational parameters |
+|  | [`Power/OwnReference/FoldMobiusFiveFortySecondsSixFiftyFifths`](Trial/Power/OwnReference/FoldMobiusFiveFortySecondsSixFiftyFifths.lean) | Exact iterates of the fold argument maps at `L = 5/42` and `L = 6/55` |
+|  | [`Power/OwnReference/FoldMobiusFiveSixtySixths`](Trial/Power/OwnReference/FoldMobiusFiveSixtySixths.lean) | Exact iterates of the fold argument map at `L = 5/66` |
+|  | [`Power/OwnReference/FoldMobiusFourteenNinetyNinths`](Trial/Power/OwnReference/FoldMobiusFourteenNinetyNinths.lean) | Exact fold-Möbius iterates at `L = 14/99` |
+|  | [`Power/OwnReference/FoldMobiusFreshRationalExtras`](Trial/Power/OwnReference/FoldMobiusFreshRationalExtras.lean) | Further exact iterates of the fold argument maps |
+|  | [`Power/OwnReference/FoldMobiusFreshRationalIterates`](Trial/Power/OwnReference/FoldMobiusFreshRationalIterates.lean) | Exact iterates of the fold argument maps at fresh rational parameters |
+|  | [`Power/OwnReference/FoldMobiusLoci`](Trial/Power/OwnReference/FoldMobiusLoci.lean) | Composition, inversion and fixed-point loci of the fold-threshold argument maps |
+|  | [`Power/OwnReference/FoldMobiusNineOneHundredTenthsNineFiftySixths`](Trial/Power/OwnReference/FoldMobiusNineOneHundredTenthsNineFiftySixths.lean) | Exact fold-Möbius iterates at `L = 9/110` and `L = 9/56` |
+|  | [`Power/OwnReference/FoldMobiusSevenSeventySecondsEighteenThirtyFifths`](Trial/Power/OwnReference/FoldMobiusSevenSeventySecondsEighteenThirtyFifths.lean) | Exact iterates of the fold argument maps at `L = 7/72` and `L = 18/35` |
+|  | [`Power/OwnReference/FoldMobiusSixNinetyFirsts`](Trial/Power/OwnReference/FoldMobiusSixNinetyFirsts.lean) | Exact fold-Möbius iterates at `L = 6/91` |
+|  | [`Power/OwnReference/FoldMobiusSixThirtyFifthsFourTwentyFirsts`](Trial/Power/OwnReference/FoldMobiusSixThirtyFifthsFourTwentyFirsts.lean) | Fresh exact iterates of the fold argument maps at `L = 6/35` and `L = 4/21` |
+|  | [`Power/OwnReference/FoldMobiusSixThirtyFifthsIterates`](Trial/Power/OwnReference/FoldMobiusSixThirtyFifthsIterates.lean) | Exact iterates of the upper fold argument map at `L = 6/35` |
+|  | [`Power/OwnReference/FoldMobiusTenSixtyThirdsSixth`](Trial/Power/OwnReference/FoldMobiusTenSixtyThirdsSixth.lean) | Exact iterates of the upper fold argument map at `L = 10/63` |
+|  | [`Power/OwnReference/FoldMobiusThirteenTwoHundredTenths`](Trial/Power/OwnReference/FoldMobiusThirteenTwoHundredTenths.lean) | Exact fold-Möbius iterates at `L = 13/210` |
+|  | [`Power/OwnReference/FoldMobiusThreeTwentyEighthsThreeTenths`](Trial/Power/OwnReference/FoldMobiusThreeTwentyEighthsThreeTenths.lean) | Exact iterates of the fold argument maps at `L = 3/28` and `L = 3/10` |
+|  | [`Power/OwnReference/FoldMobiusThreeTwentyEighthsTwoThirds`](Trial/Power/OwnReference/FoldMobiusThreeTwentyEighthsTwoThirds.lean) | Exact iterates of the upper fold argument map at `L = 3/28` |
+|  | [`Power/OwnReference/FoldMobiusTwelveSeventySeventhsFourteenFifteenths`](Trial/Power/OwnReference/FoldMobiusTwelveSeventySeventhsFourteenFifteenths.lean) | Exact iterates of the fold argument maps at fresh rational parameters |
+|  | [`Power/OwnReference/FoldMobiusTwoFifteenthsIterates`](Trial/Power/OwnReference/FoldMobiusTwoFifteenthsIterates.lean) | Exact iterates of the upper fold argument map at `L = 2/15` |
+|  | [`Power/OwnReference/FoldNormalForm`](Trial/Power/OwnReference/FoldNormalForm.lean) | Local normal form of the own-reference fold quadratic |
+|  | [`Power/OwnReference/FoldSensitivityDerivativeBounds`](Trial/Power/OwnReference/FoldSensitivityDerivativeBounds.lean) | Derivative bounds for the fold-threshold characterisation |
+|  | [`Power/OwnReference/FoldThresholdGapBounds`](Trial/Power/OwnReference/FoldThresholdGapBounds.lean) | Quantitative gap comparison for the two fold thresholds |
+|  | [`Power/OwnReference/FoldThresholdGapPeakAudit`](Trial/Power/OwnReference/FoldThresholdGapPeakAudit.lean) | Peak laws and a rational counterexample for the fold-threshold separation |
+|  | [`Power/OwnReference/FoldThresholdGapThreePeakAudit`](Trial/Power/OwnReference/FoldThresholdGapThreePeakAudit.lean) | The fold-threshold gap at the rational peak `γh = 3` |
+|  | [`Power/OwnReference/FoldThresholdLipschitzBox`](Trial/Power/OwnReference/FoldThresholdLipschitzBox.lean) | Lipschitz fold-threshold maps on an explicit compact parameter box |
+|  | [`Power/OwnReference/FoldThresholdMobiusAlgebra`](Trial/Power/OwnReference/FoldThresholdMobiusAlgebra.lean) | Möbius algebra of the fold-threshold maps |
+|  | [`Power/OwnReference/FoldThresholdMobiusComposition`](Trial/Power/OwnReference/FoldThresholdMobiusComposition.lean) | Additional composition and fixed-locus laws for the fold Möbius maps |
+|  | [`Power/OwnReference/FoldThresholdQuarter`](Trial/Power/OwnReference/FoldThresholdQuarter.lean) | A rational fold-threshold witness at `γh = 1/4` |
+|  | [`Power/OwnReference/FoldThresholdThreeFourteenths`](Trial/Power/OwnReference/FoldThresholdThreeFourteenths.lean) | Exact fold-threshold separation on a rational parameter region |
+|  | [`Power/OwnReference/FoldThresholdUniformParameterBox`](Trial/Power/OwnReference/FoldThresholdUniformParameterBox.lean) | Uniform second-order fold bounds on a parameter box |
+|  | [`Power/OwnReference/FoldThresholdUniformParameterBoxRates`](Trial/Power/OwnReference/FoldThresholdUniformParameterBoxRates.lean) | Uniform first-order fold-threshold rates on a parameter box |
+|  | [`Power/OwnReference/FortyEightSeventyNinthsBridge`](Trial/Power/OwnReference/FortyEightSeventyNinthsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `48/79` |
+|  | [`Power/OwnReference/FortyOneHundredFiftyFirstsBridge`](Trial/Power/OwnReference/FortyOneHundredFiftyFirstsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `40/151` |
+|  | [`Power/OwnReference/FortySeventyThirdsBridge`](Trial/Power/OwnReference/FortySeventyThirdsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `40/73` |
+|  | [`Power/OwnReference/FreshEtaThreeFoldCounterexamples`](Trial/Power/OwnReference/FreshEtaThreeFoldCounterexamples.lean) | Fresh rational fold-threshold counterexamples at `η = 3` |
+|  | [`Power/OwnReference/FreshFoldConditionalCounterexamples`](Trial/Power/OwnReference/FreshFoldConditionalCounterexamples.lean) | Fresh conditional laws and rational counterexamples in fold-threshold dynamics |
+|  | [`Power/OwnReference/FunctionalRules`](Trial/Power/OwnReference/FunctionalRules.lean) | Homotopy of explicit two-action functional rules |
+|  | [`Power/OwnReference/GeneralContinuation`](Trial/Power/OwnReference/GeneralContinuation.lean) | General local continuation and branch regularity |
+|  | [`Power/OwnReference/LossRatioEqualityRefinements`](Trial/Power/OwnReference/LossRatioEqualityRefinements.lean) | Equality and strictness refinements for the own-reference loss ratio |
+|  | [`Power/OwnReference/LossRatioExplicitSharpness`](Trial/Power/OwnReference/LossRatioExplicitSharpness.lean) | An explicit tightness witness for the exact uniform loss-ratio bound |
+|  | [`Power/OwnReference/LossRatioExplicitSharpnessEight`](Trial/Power/OwnReference/LossRatioExplicitSharpnessEight.lean) | An explicit sharp loss-ratio witness in the `γh = 8` unit slice |
+|  | [`Power/OwnReference/LossRatioExplicitSharpnessFiveEighths`](Trial/Power/OwnReference/LossRatioExplicitSharpnessFiveEighths.lean) | A finite-attainment sharpness witness for the uniform loss ratio |
+|  | [`Power/OwnReference/LossRatioExplicitSharpnessTwoFifths`](Trial/Power/OwnReference/LossRatioExplicitSharpnessTwoFifths.lean) | A rational sharpness witness at `S = 2/5`, `c = 4/5` |
+|  | [`Power/OwnReference/LossRatioExplicitSharpnessTwoThirds`](Trial/Power/OwnReference/LossRatioExplicitSharpnessTwoThirds.lean) | Equality refinements and a rational sharpness witness for the loss ratio |
+|  | [`Power/OwnReference/MiddleCubicAllOrderStatics`](Trial/Power/OwnReference/MiddleCubicAllOrderStatics.lean) | All-order statics of the middle-cubic critical points |
+|  | [`Power/OwnReference/MiddleCubicCriticalGapBounds`](Trial/Power/OwnReference/MiddleCubicCriticalGapBounds.lean) | Quantitative critical-point gap bounds for a monic cubic |
+|  | [`Power/OwnReference/MiddleCubicCriticalPointSharpLocation`](Trial/Power/OwnReference/MiddleCubicCriticalPointSharpLocation.lean) | Sharp location of the critical points of a monic cubic |
+|  | [`Power/OwnReference/MiddleCubicFourthOrderStatics`](Trial/Power/OwnReference/MiddleCubicFourthOrderStatics.lean) | Fourth-order statics of the middle-cubic critical points |
+|  | [`Power/OwnReference/MiddleCubicGapRatioDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioDerivatives.lean) | Derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioEighteenthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioEighteenthDerivatives.lean) | Eighteenth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioEighthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioEighthDerivatives.lean) | Eighth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioEleventhDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioEleventhDerivatives.lean) | Eleventh-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioFifteenthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioFifteenthDerivatives.lean) | Fifteenth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioFifthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioFifthDerivatives.lean) | Fifth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioFourteenthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioFourteenthDerivatives.lean) | Fourteenth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioFourthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioFourthDerivatives.lean) | Fourth-order derivative statics and refined rational convexity intervals for the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioHigherDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioHigherDerivatives.lean) | Higher derivatives and refined convexity of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioMonotonicity`](Trial/Power/OwnReference/MiddleCubicGapRatioMonotonicity.lean) | Monotonicity, invariance and threshold laws for the middle-cubic gap ratio |
+|  | [`Power/OwnReference/MiddleCubicGapRatioNineteenthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioNineteenthDerivatives.lean) | Nineteenth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioNinthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioNinthDerivatives.lean) | Ninth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioRefinements`](Trial/Power/OwnReference/MiddleCubicGapRatioRefinements.lean) | Gap-ratio refinements and fresh rational witnesses for middle-cubic critical points |
+|  | [`Power/OwnReference/MiddleCubicGapRatioSeventeenthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioSeventeenthDerivatives.lean) | Seventeenth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioSeventhDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioSeventhDerivatives.lean) | Seventh-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioSixteenthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioSixteenthDerivatives.lean) | Sixteenth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioSixthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioSixthDerivatives.lean) | Sixth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioTenthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioTenthDerivatives.lean) | Tenth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioThirteenthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioThirteenthDerivatives.lean) | Thirteenth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicGapRatioTwelfthDerivatives`](Trial/Power/OwnReference/MiddleCubicGapRatioTwelfthDerivatives.lean) | Twelfth-order derivative statics of the normalized middle-cubic critical gap |
+|  | [`Power/OwnReference/MiddleCubicLinearCoefficientStatics`](Trial/Power/OwnReference/MiddleCubicLinearCoefficientStatics.lean) | Ordered-root statics in the linear coefficient |
+|  | [`Power/OwnReference/MiddleCubicNearUpperCertificates`](Trial/Power/OwnReference/MiddleCubicNearUpperCertificates.lean) | A rational near-upper sharpness certificate for middle-cubic bounds |
+|  | [`Power/OwnReference/MiddleCubicNearUpperFamilyCertificates`](Trial/Power/OwnReference/MiddleCubicNearUpperFamilyCertificates.lean) | A rational family approaching the upper middle-cubic sharpness bounds |
+|  | [`Power/OwnReference/MiddleCubicThirdOrderStatics`](Trial/Power/OwnReference/MiddleCubicThirdOrderStatics.lean) | Third-order statics of the middle-cubic critical points |
+|  | [`Power/OwnReference/MonotoneParameterProjection`](Trial/Power/OwnReference/MonotoneParameterProjection.lean) | Projection of a monotone-parameter zero set |
+|  | [`Power/OwnReference/NineOneHundredThirtySeventhsBridge`](Trial/Power/OwnReference/NineOneHundredThirtySeventhsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `9/137` |
+|  | [`Power/OwnReference/NineteenSeventyNinthsBridge`](Trial/Power/OwnReference/NineteenSeventyNinthsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `19/79` |
+|  | [`Power/OwnReference/OwnReferenceLowerPlateauExact`](Trial/Power/OwnReference/OwnReferenceLowerPlateauExact.lean) | The exact lower plateau of the own-reference update |
+|  | [`Power/OwnReference/OwnReferencePlanBridge`](Trial/Power/OwnReference/OwnReferencePlanBridge.lean) | Bridge from the stock own-reference to the two-rates optimal round plan |
+|  | [`Power/OwnReference/OwnReferencePlateauAudit`](Trial/Power/OwnReference/OwnReferencePlateauAudit.lean) | Strict middle-regime dynamics and an explicit rational plateau |
+|  | [`Power/OwnReference/OwnReferencePlateauCurvatureAudit`](Trial/Power/OwnReference/OwnReferencePlateauCurvatureAudit.lean) | Curvature counterexamples on the rational own-reference plateau |
+|  | [`Power/OwnReference/OwnReferencePlateauExactOnset`](Trial/Power/OwnReference/OwnReferencePlateauExactOnset.lean) | The exact onset of the rational own-reference plateau |
+|  | [`Power/OwnReference/OwnReferenceScaleComposition`](Trial/Power/OwnReference/OwnReferenceScaleComposition.lean) | Composition and fold invariance of the own-reference parameter rescaling |
+|  | [`Power/OwnReference/ParAggregationBranchConsequences`](Trial/Power/OwnReference/ParAggregationBranchConsequences.lean) | Fixed-point localization and strict extrema for the explicit `Par` branches |
+|  | [`Power/OwnReference/ParAggregationCrossClassRegimes`](Trial/Power/OwnReference/ParAggregationCrossClassRegimes.lean) | Cross-class constant regimes at the middle `Par` reference |
+|  | [`Power/OwnReference/ParAggregationGlobalRegimes`](Trial/Power/OwnReference/ParAggregationGlobalRegimes.lean) | Global constant regimes under strict endpoint dominance |
+|  | [`Power/OwnReference/ParAggregationGlobalSeparation`](Trial/Power/OwnReference/ParAggregationGlobalSeparation.lean) | Strict `Par`-reference separation from the global constant regime |
+|  | [`Power/OwnReference/ParAggregationRigidity`](Trial/Power/OwnReference/ParAggregationRigidity.lean) | Totalised aggregation rigidity and remaining `Par` cross-branch comparisons |
+|  | [`Power/OwnReference/ParAggregationSigmoidSumLaws`](Trial/Power/OwnReference/ParAggregationSigmoidSumLaws.lean) | Sigmoid-sum laws for totalised aggregations and explicit `Par` laws |
+|  | [`Power/OwnReference/ParBranchCollapseRefinements`](Trial/Power/OwnReference/ParBranchCollapseRefinements.lean) | Penalty-branch gaps and uniqueness after aggregation collapse |
+|  | [`Power/OwnReference/ParBranchDifferenceRefinements`](Trial/Power/OwnReference/ParBranchDifferenceRefinements.lean) | Exact difference thresholds for the explicit `Par` references |
+|  | [`Power/OwnReference/ParBranchOrder`](Trial/Power/OwnReference/ParBranchOrder.lean) | Ordering of the explicit constrained branches and residual zero-strength laws |
+|  | [`Power/OwnReference/ParBranchOrderRefinements`](Trial/Power/OwnReference/ParBranchOrderRefinements.lean) | Cross-branch order and symmetry refinements for the explicit `Par` references |
+|  | [`Power/OwnReference/ParContinuity`](Trial/Power/OwnReference/ParContinuity.lean) | Continuity of the constrained family `Par` in its numeric parameters |
+|  | [`Power/OwnReference/ParCrossBranchFalseLaws`](Trial/Power/OwnReference/ParCrossBranchFalseLaws.lean) | Complementary cross-branch laws for the explicit `Par` references |
+|  | [`Power/OwnReference/ParCrossBranchSymmetry`](Trial/Power/OwnReference/ParCrossBranchSymmetry.lean) | Mixed-branch symmetry laws for the explicit `Par` references |
+|  | [`Power/OwnReference/ParCrossLawPositiveStrength`](Trial/Power/OwnReference/ParCrossLawPositiveStrength.lean) | Positive-strength cross-law consequences at the middle Par power branch |
+|  | [`Power/OwnReference/ParCurvedEighthOrderRates`](Trial/Power/OwnReference/ParCurvedEighthOrderRates.lean) | Eighth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedEleventhOrderRates`](Trial/Power/OwnReference/ParCurvedEleventhOrderRates.lean) | Eleventh-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedFifteenthOrderRates`](Trial/Power/OwnReference/ParCurvedFifteenthOrderRates.lean) | Fifteenth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedFifthOrderDefectRates`](Trial/Power/OwnReference/ParCurvedFifthOrderDefectRates.lean) | Fifth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedFourteenthOrderRates`](Trial/Power/OwnReference/ParCurvedFourteenthOrderRates.lean) | Fourteenth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedFourthOrderDefectRates`](Trial/Power/OwnReference/ParCurvedFourthOrderDefectRates.lean) | Fourth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedNinthOrderRates`](Trial/Power/OwnReference/ParCurvedNinthOrderRates.lean) | Ninth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedSecondOrderDefectRates`](Trial/Power/OwnReference/ParCurvedSecondOrderDefectRates.lean) | Second-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedSeventeenthOrderRates`](Trial/Power/OwnReference/ParCurvedSeventeenthOrderRates.lean) | Seventeenth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedSeventhOrderRates`](Trial/Power/OwnReference/ParCurvedSeventhOrderRates.lean) | Seventh-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedSixteenthOrderRates`](Trial/Power/OwnReference/ParCurvedSixteenthOrderRates.lean) | Sixteenth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedSixthOrderDefectRates`](Trial/Power/OwnReference/ParCurvedSixthOrderDefectRates.lean) | Sixth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedTenthOrderRates`](Trial/Power/OwnReference/ParCurvedTenthOrderRates.lean) | Tenth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedThirdOrderDefectRates`](Trial/Power/OwnReference/ParCurvedThirdOrderDefectRates.lean) | Third-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedThirteenthOrderRates`](Trial/Power/OwnReference/ParCurvedThirteenthOrderRates.lean) | Thirteenth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParCurvedTwelfthOrderRates`](Trial/Power/OwnReference/ParCurvedTwelfthOrderRates.lean) | Twelfth-order defect rates along curved two-action `Par` paths |
+|  | [`Power/OwnReference/ParDriftedCurvedRefinements`](Trial/Power/OwnReference/ParDriftedCurvedRefinements.lean) | Drifted and curved two-action `Par` strength paths |
+|  | [`Power/OwnReference/ParFiniteComponentBase`](Trial/Power/OwnReference/ParFiniteComponentBase.lean) | A nondegenerate bounded component in an explicit `Par` family |
+|  | [`Power/OwnReference/ParFiniteComponentExample`](Trial/Power/OwnReference/ParFiniteComponentExample.lean) | A nondegenerate bounded zero-based component in an explicit `Par` family |
+|  | [`Power/OwnReference/ParGeneralOwnCompactness`](Trial/Power/OwnReference/ParGeneralOwnCompactness.lean) | Compact bounded own-reference graphs and the completed `jumpPar` component |
+|  | [`Power/OwnReference/ParGeneralOwnHomotopy`](Trial/Power/OwnReference/ParGeneralOwnHomotopy.lean) | General own-reference strength homotopies and a least-branch jump |
+|  | [`Power/OwnReference/ParGeneralOwnProjection`](Trial/Power/OwnReference/ParGeneralOwnProjection.lean) | Closed projections for general own-reference graphs |
+|  | [`Power/OwnReference/ParGeneralOwnSelection`](Trial/Power/OwnReference/ParGeneralOwnSelection.lean) | Connected branches and selection obstructions for general own-reference graphs |
+|  | [`Power/OwnReference/ParHomotopy`](Trial/Power/OwnReference/ParHomotopy.lean) | Homotopy facts for the constrained family `Par` |
+|  | [`Power/OwnReference/ParJumpLimits`](Trial/Power/OwnReference/ParJumpLimits.lean) | Large-scale limits in the explicit own-reference jump family |
+|  | [`Power/OwnReference/ParLimits`](Trial/Power/OwnReference/ParLimits.lean) | Limits of the constrained family `Par` |
+|  | [`Power/OwnReference/ParMiddleOwnBranch`](Trial/Power/OwnReference/ParMiddleOwnBranch.lean) | Further explicit OWN-reference branches for the constrained family |
+|  | [`Power/OwnReference/ParMonotonicity`](Trial/Power/OwnReference/ParMonotonicity.lean) | Comparative statics of the constrained family in the reference |
+|  | [`Power/OwnReference/ParNegativeLimits`](Trial/Power/OwnReference/ParNegativeLimits.lean) | Negative-infinite-strength limits of finite Boltzmann and constrained laws |
+|  | [`Power/OwnReference/ParOwnBranch`](Trial/Power/OwnReference/ParOwnBranch.lean) | Explicit OWN-reference branches for the constrained family |
+|  | [`Power/OwnReference/ParOwnLawSumComparison`](Trial/Power/OwnReference/ParOwnLawSumComparison.lean) | Sum comparisons for own-reference laws on the explicit `Par` branches |
+|  | [`Power/OwnReference/ParPenalisedLawSumComparison`](Trial/Power/OwnReference/ParPenalisedLawSumComparison.lean) | Further sum comparisons on the explicit `Par` branches |
+|  | [`Power/OwnReference/ParPenaltyBranchFineStructure`](Trial/Power/OwnReference/ParPenaltyBranchFineStructure.lean) | Fine structure of the explicit `Par` penalty branches |
+|  | [`Power/OwnReference/ParPenaltyBranchStrengthStatics`](Trial/Power/OwnReference/ParPenaltyBranchStrengthStatics.lean) | Strength statics and separation of the explicit `Par` branches |
+|  | [`Power/OwnReference/ParPenaltyOwnContinuity`](Trial/Power/OwnReference/ParPenaltyOwnContinuity.lean) | Continuity of finite Boltzmann laws and own references in penalty coefficients |
+|  | [`Power/OwnReference/ParPenaltyPowerComparison`](Trial/Power/OwnReference/ParPenaltyPowerComparison.lean) | Finite-strength power-law comparisons on the active-penalty branches |
+|  | [`Power/OwnReference/ParPowerLawComparison`](Trial/Power/OwnReference/ParPowerLawComparison.lean) | Finite-strength comparison of the pure-power and constrained laws |
+|  | [`Power/OwnReference/ParRayAllOrderRates`](Trial/Power/OwnReference/ParRayAllOrderRates.lean) | All-order asymptotics for the two-action constrained law |
+|  | [`Power/OwnReference/ParRayAllOrderRayBounds`](Trial/Power/OwnReference/ParRayAllOrderRayBounds.lean) | All-order exponential asymptotics on two-action constrained strength rays |
+|  | [`Power/OwnReference/ParRayCurvedRemainderRates`](Trial/Power/OwnReference/ParRayCurvedRemainderRates.lean) | Curved two-action `Par` remainder rates and all-order drift expansions |
+|  | [`Power/OwnReference/ParRayDriftedCurvedPaths`](Trial/Power/OwnReference/ParRayDriftedCurvedPaths.lean) | Drifted and curved two-action `Par` strength paths |
+|  | [`Power/OwnReference/ParRayFourthOrderRates`](Trial/Power/OwnReference/ParRayFourthOrderRates.lean) | Fourth-order defect asymptotics on constrained-family strength rays |
+|  | [`Power/OwnReference/ParRayLimits`](Trial/Power/OwnReference/ParRayLimits.lean) | Joint strength limits along fixed-ratio rays |
+|  | [`Power/OwnReference/ParRayQuantitativeRates`](Trial/Power/OwnReference/ParRayQuantitativeRates.lean) | Quantitative convergence rates along constrained-family strength rays |
+|  | [`Power/OwnReference/ParRaySecondOrderRates`](Trial/Power/OwnReference/ParRaySecondOrderRates.lean) | Second-order defect asymptotics on constrained-family strength rays |
+|  | [`Power/OwnReference/ParRayThirdOrderRates`](Trial/Power/OwnReference/ParRayThirdOrderRates.lean) | Third-order and all-order asymptotics on constrained-family strength rays |
+|  | [`Power/OwnReference/ParRayTwoActionAllOrderRates`](Trial/Power/OwnReference/ParRayTwoActionAllOrderRates.lean) | All-order asymptotics on two-action constrained-family strength rays |
+|  | [`Power/OwnReference/ParRayVariableDirectionBounds`](Trial/Power/OwnReference/ParRayVariableDirectionBounds.lean) | Variable-direction Lipschitz bounds on two-action Par rays |
+|  | [`Power/OwnReference/ParRayVariableDirectionPaths`](Trial/Power/OwnReference/ParRayVariableDirectionPaths.lean) | Variable-direction and variable-reference asymptotics for two-action `Par` laws |
+|  | [`Power/OwnReference/ParReferenceInflection`](Trial/Power/OwnReference/ParReferenceInflection.lean) | Inflection structure of the explicit `Par` reference branches |
+|  | [`Power/OwnReference/ParReferenceInflectionMidpoint`](Trial/Power/OwnReference/ParReferenceInflectionMidpoint.lean) | Midpoint Jensen bounds at the explicit `Par` reference inflections |
+|  | [`Power/OwnReference/ParScaledOwnBranch`](Trial/Power/OwnReference/ParScaledOwnBranch.lean) | Explicit OWN branches under simultaneous strength scaling |
+|  | [`Power/OwnReference/ParScoreSpaceRegularity`](Trial/Power/OwnReference/ParScoreSpaceRegularity.lean) | Variable-direction regularity of two-action constrained laws |
+|  | [`Power/OwnReference/ParStrengthOwnContinuity`](Trial/Power/OwnReference/ParStrengthOwnContinuity.lean) | Continuity of own references under independent strength variation |
+|  | [`Power/OwnReference/ParStrictFixedPointSeparation`](Trial/Power/OwnReference/ParStrictFixedPointSeparation.lean) | Strict separation of fixed-point fibres at the middle `Par` reference |
+|  | [`Power/OwnReference/ParStrictFixedPointSeparationAboveHalf`](Trial/Power/OwnReference/ParStrictFixedPointSeparationAboveHalf.lean) | Strict aggregation separation at every point above one half |
+|  | [`Power/OwnReference/ParStrictFixedPointSeparationBelowHalf`](Trial/Power/OwnReference/ParStrictFixedPointSeparationBelowHalf.lean) | Strict aggregation separation at every point below one half |
+|  | [`Power/OwnReference/ParThresholdOwnBranch`](Trial/Power/OwnReference/ParThresholdOwnBranch.lean) | OWN-reference homotopies in the threshold and band of the constrained family |
+|  | [`Power/OwnReference/ParTotalAggregationCollapse`](Trial/Power/OwnReference/ParTotalAggregationCollapse.lean) | Endpoint-dominance collapse of the totalised aggregation extrema |
+|  | [`Power/OwnReference/ParTotalAggregationLocalization`](Trial/Power/OwnReference/ParTotalAggregationLocalization.lean) | Totalised extremum localisation at the explicit `Par` references |
+|  | [`Power/OwnReference/ParTotalAggregationOffHalf`](Trial/Power/OwnReference/ParTotalAggregationOffHalf.lean) | Totalised aggregation separation away from one half |
+|  | [`Power/OwnReference/ParTotalAggregationSeparation`](Trial/Power/OwnReference/ParTotalAggregationSeparation.lean) | Totalised extremum separation at the middle `Par` reference |
+|  | [`Power/OwnReference/ParZeroStrength`](Trial/Power/OwnReference/ParZeroStrength.lean) | Zero-strength fibres of the constrained own-reference equation |
+|  | [`Power/OwnReference/ParZeroStrengthBridge`](Trial/Power/OwnReference/ParZeroStrengthBridge.lean) | Exact bridges between the two zero-strength operations |
+|  | [`Power/OwnReference/ParameterHomotopyEngine`](Trial/Power/OwnReference/ParameterHomotopyEngine.lean) | Projection and closedness engine for completed monotone graphs |
+|  | [`Power/OwnReference/RoundChoiceLimits`](Trial/Power/OwnReference/RoundChoiceLimits.lean) | Reference limits of the reduced two-round stock choice |
+|  | [`Power/OwnReference/RoundChoiceStrengthHomotopy`](Trial/Power/OwnReference/RoundChoiceStrengthHomotopy.lean) | Reference and strength homotopies for the reduced two-round choice |
+|  | [`Power/OwnReference/RoundSoftStrengthHomotopy`](Trial/Power/OwnReference/RoundSoftStrengthHomotopy.lean) | Strength homotopies of the finite-horizon soft candidate rule |
+|  | [`Power/OwnReference/SevenEightySecondsBridge`](Trial/Power/OwnReference/SevenEightySecondsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `7/82` |
+|  | [`Power/OwnReference/SeventeenSixtyTwosBridge`](Trial/Power/OwnReference/SeventeenSixtyTwosBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `17/62` |
+|  | [`Power/OwnReference/SixteenOneHundredThirdsBridge`](Trial/Power/OwnReference/SixteenOneHundredThirdsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `16/103` |
+|  | [`Power/OwnReference/SixtyNineEightySecondsBridge`](Trial/Power/OwnReference/SixtyNineEightySecondsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `69/82` |
+|  | [`Power/OwnReference/SmallStrengthEquality`](Trial/Power/OwnReference/SmallStrengthEquality.lean) | Equality cases for the small-strength loss-ratio bounds |
+|  | [`Power/OwnReference/SoftmaxHomotopy`](Trial/Power/OwnReference/SoftmaxHomotopy.lean) | Homotopy of a fixed-reference finite softmax rule |
+|  | [`Power/OwnReference/StockChain`](Trial/Power/OwnReference/StockChain.lean) | A concrete two-round stock chain for the proposed soft rule |
+|  | [`Power/OwnReference/StockOwn`](Trial/Power/OwnReference/StockOwn.lean) |  |
+|  | [`Power/OwnReference/StockOwnBasinBoundaries`](Trial/Power/OwnReference/StockOwnBasinBoundaries.lean) | Exact own-reference basin boundaries across parameter tuples |
+|  | [`Power/OwnReference/StockOwnBasinComparativeStatics`](Trial/Power/OwnReference/StockOwnBasinComparativeStatics.lean) | Comparative statics of own-reference basins |
+|  | [`Power/OwnReference/StockOwnBetaBoundary`](Trial/Power/OwnReference/StockOwnBetaBoundary.lean) | Completion of the large-strength boundary selection statements |
+|  | [`Power/OwnReference/StockOwnBetaGeneralProjection`](Trial/Power/OwnReference/StockOwnBetaGeneralProjection.lean) | Projection of the zero-strength component in the strength slice |
+|  | [`Power/OwnReference/StockOwnBetaSlice`](Trial/Power/OwnReference/StockOwnBetaSlice.lean) | The small-strength `β` homotopy of the stock own-reference fixed point |
+|  | [`Power/OwnReference/StockOwnBetaStatics`](Trial/Power/OwnReference/StockOwnBetaStatics.lean) | Comparative statics in the strength `β` and endpoint structure |
+|  | [`Power/OwnReference/StockOwnBoundarySelectionLimits`](Trial/Power/OwnReference/StockOwnBoundarySelectionLimits.lean) | Boundary limits of own-reference maps and fixed-point selections |
+|  | [`Power/OwnReference/StockOwnBranchContinuity`](Trial/Power/OwnReference/StockOwnBranchContinuity.lean) | Extreme fixed-point branches on general-strength parameter slices |
+|  | [`Power/OwnReference/StockOwnComparativeStatics`](Trial/Power/OwnReference/StockOwnComparativeStatics.lean) | Comparative statics of the own-reference stock map |
+|  | [`Power/OwnReference/StockOwnCompletedClosure`](Trial/Power/OwnReference/StockOwnCompletedClosure.lean) | Completed graphs need not lie in the closure of the original graph |
+|  | [`Power/OwnReference/StockOwnCompletedConnected`](Trial/Power/OwnReference/StockOwnCompletedConnected.lean) | Connectedness of the completed graph of a monotone function |
+|  | [`Power/OwnReference/StockOwnCompletedLimitPoints`](Trial/Power/OwnReference/StockOwnCompletedLimitPoints.lean) | Limit points of the graph and of the fixed-point set at the saddle node |
+|  | [`Power/OwnReference/StockOwnConnectedBranch`](Trial/Power/OwnReference/StockOwnConnectedBranch.lean) | The connected fixed-point component through `(0, 1 / 2)` |
+|  | [`Power/OwnReference/StockOwnConstants`](Trial/Power/OwnReference/StockOwnConstants.lean) | Closed forms for the stock chain's pure-trajectory losses |
+|  | [`Power/OwnReference/StockOwnContinuation`](Trial/Power/OwnReference/StockOwnContinuation.lean) | Local continuation of own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnContinuity`](Trial/Power/OwnReference/StockOwnContinuity.lean) | Continuity of the extreme own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnContraction`](Trial/Power/OwnReference/StockOwnContraction.lean) | Explicit contraction estimates for the own-reference stock map |
+|  | [`Power/OwnReference/StockOwnCrossTupleContraction`](Trial/Power/OwnReference/StockOwnCrossTupleContraction.lean) | Geometric rates for cross-tuple endpoint envelopes |
+|  | [`Power/OwnReference/StockOwnCrossTupleDynamics`](Trial/Power/OwnReference/StockOwnCrossTupleDynamics.lean) | Cross-tuple invariant boxes and endpoint orbit comparisons |
+|  | [`Power/OwnReference/StockOwnCrossTupleEnvelope`](Trial/Power/OwnReference/StockOwnCrossTupleEnvelope.lean) | Finite-time cross-tuple endpoint envelopes |
+|  | [`Power/OwnReference/StockOwnCrossing`](Trial/Power/OwnReference/StockOwnCrossing.lean) | Signs between consecutive own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnDisplacementInterlacing`](Trial/Power/OwnReference/StockOwnDisplacementInterlacing.lean) | Displacement signs and derivative roots between own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnDynamics`](Trial/Power/OwnReference/StockOwnDynamics.lean) | Dynamics selected by the displacement sign |
+|  | [`Power/OwnReference/StockOwnEndpointSelectionLimits`](Trial/Power/OwnReference/StockOwnEndpointSelectionLimits.lean) | Arbitrary fixed-point selections at the explicit parameter endpoints |
+|  | [`Power/OwnReference/StockOwnEnvelopeIntervals`](Trial/Power/OwnReference/StockOwnEnvelopeIntervals.lean) | Finite-time endpoint envelopes for the stock own-reference iteration |
+|  | [`Power/OwnReference/StockOwnEtaGeneralProjection`](Trial/Power/OwnReference/StockOwnEtaGeneralProjection.lean) | General-strength projection of the zero-`η` component |
+|  | [`Power/OwnReference/StockOwnEtaGlobalProjection`](Trial/Power/OwnReference/StockOwnEtaGlobalProjection.lean) | Exhaustion of the full nonnegative `η` slice |
+|  | [`Power/OwnReference/StockOwnEtaInfinity`](Trial/Power/OwnReference/StockOwnEtaInfinity.lean) | The large-`η` boundary of the stock own-reference map |
+|  | [`Power/OwnReference/StockOwnEtaMultiplicity`](Trial/Power/OwnReference/StockOwnEtaMultiplicity.lean) | General-strength multiplicity on an η-slice |
+|  | [`Power/OwnReference/StockOwnEtaPositiveProjection`](Trial/Power/OwnReference/StockOwnEtaPositiveProjection.lean) | Projection of a component in the full positive `η` slice |
+|  | [`Power/OwnReference/StockOwnEtaSlice`](Trial/Power/OwnReference/StockOwnEtaSlice.lean) | Small-strength fixed-point branches in the human-stock exponent `η` |
+|  | [`Power/OwnReference/StockOwnEtaZetaGeneralBetaCompactness`](Trial/Power/OwnReference/StockOwnEtaZetaGeneralBetaCompactness.lean) | General-strength compactness for the `η` and `ζ` slices |
+|  | [`Power/OwnReference/StockOwnEtaZetaSmallStrength`](Trial/Power/OwnReference/StockOwnEtaZetaSmallStrength.lean) | Uniform small-strength uniqueness on `η` and `ζ` parameter rays |
+|  | [`Power/OwnReference/StockOwnExactThreshold`](Trial/Power/OwnReference/StockOwnExactThreshold.lean) | The exact uniform loss-ratio bound |
+|  | [`Power/OwnReference/StockOwnExplicitCrossTuple`](Trial/Power/OwnReference/StockOwnExplicitCrossTuple.lean) | An explicit zero-gap cross-tuple orbit comparison |
+|  | [`Power/OwnReference/StockOwnExplicitParameterCrossTuple`](Trial/Power/OwnReference/StockOwnExplicitParameterCrossTuple.lean) | Explicit cross-parameter dynamics in two unique-half slices |
+|  | [`Power/OwnReference/StockOwnFilledGraph`](Trial/Power/OwnReference/StockOwnFilledGraph.lean) | The filled least branch is not contained in the fixed-point graph |
+|  | [`Power/OwnReference/StockOwnFixedPointCorrespondence`](Trial/Power/OwnReference/StockOwnFixedPointCorrespondence.lean) | Compact fibres and upper hemicontinuity of fixed-point correspondences |
+|  | [`Power/OwnReference/StockOwnFoldCalculus`](Trial/Power/OwnReference/StockOwnFoldCalculus.lean) | Local fold calculus for the stock own-reference equation |
+|  | [`Power/OwnReference/StockOwnFoldCharacterisation`](Trial/Power/OwnReference/StockOwnFoldCharacterisation.lean) | Fold characterisation of own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnFoldExistence`](Trial/Power/OwnReference/StockOwnFoldExistence.lean) | Explicit roots and existence criteria for own-reference middle folds |
+|  | [`Power/OwnReference/StockOwnFoldGammaRPeak`](Trial/Power/OwnReference/StockOwnFoldGammaRPeak.lean) | One-sided monotonicity of the fold thresholds at the loss-ratio peak |
+|  | [`Power/OwnReference/StockOwnFoldLowerSensitivity`](Trial/Power/OwnReference/StockOwnFoldLowerSensitivity.lean) | Comparative statics of the lower own-reference fold threshold |
+|  | [`Power/OwnReference/StockOwnFoldQuadratic`](Trial/Power/OwnReference/StockOwnFoldQuadratic.lean) | Algebraic consequences of the own-reference fold quadratic |
+|  | [`Power/OwnReference/StockOwnFoldResidual`](Trial/Power/OwnReference/StockOwnFoldResidual.lean) | Residual signs at a middle fold and residual-based iteration bounds |
+|  | [`Power/OwnReference/StockOwnFoldSensitivity`](Trial/Power/OwnReference/StockOwnFoldSensitivity.lean) | Comparative statics of the own-reference fold-strength threshold |
+|  | [`Power/OwnReference/StockOwnFoldThresholdBoundaries`](Trial/Power/OwnReference/StockOwnFoldThresholdBoundaries.lean) | Boundary limits of the explicit own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdBoundaryQuantitative`](Trial/Power/OwnReference/StockOwnFoldThresholdBoundaryQuantitative.lean) | Quantitative estimates for the pure-loss ratio of the fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdBoundaryRates`](Trial/Power/OwnReference/StockOwnFoldThresholdBoundaryRates.lean) | Explicit convergence rates for the own-reference fold-threshold boundaries |
+|  | [`Power/OwnReference/StockOwnFoldThresholdContinuity`](Trial/Power/OwnReference/StockOwnFoldThresholdContinuity.lean) | Continuity of the explicit fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdEndpointRates`](Trial/Power/OwnReference/StockOwnFoldThresholdEndpointRates.lean) | Explicit convergence rates for the remaining fold-threshold boundaries |
+|  | [`Power/OwnReference/StockOwnFoldThresholdEtaInfinityRates`](Trial/Power/OwnReference/StockOwnFoldThresholdEtaInfinityRates.lean) | Explicit large-`η` rates for the own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdEtaZeroRates`](Trial/Power/OwnReference/StockOwnFoldThresholdEtaZeroRates.lean) | Explicit small-`η` rates for the own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdExplicitNineFourteenths`](Trial/Power/OwnReference/StockOwnFoldThresholdExplicitNineFourteenths.lean) | A rational own-reference fold-threshold instance |
+|  | [`Power/OwnReference/StockOwnFoldThresholdGammaRSecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdGammaRSecondOrder.lean) | Second-order fold-threshold expansions at the large-`γr` boundary |
+|  | [`Power/OwnReference/StockOwnFoldThresholdGammaRThresholdSecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdGammaRThresholdSecondOrder.lean) | Threshold-level second-order expansions at large `γr` |
+|  | [`Power/OwnReference/StockOwnFoldThresholdGammaRZeroSecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdGammaRZeroSecondOrder.lean) | Second-order fold-threshold expansions at the small `γr` boundary |
+|  | [`Power/OwnReference/StockOwnFoldThresholdGammahInfinityRates`](Trial/Power/OwnReference/StockOwnFoldThresholdGammahInfinityRates.lean) | Explicit large-`γh` convergence rates for the own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdGammahInfinitySecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdGammahInfinitySecondOrder.lean) | Second-order fold-threshold expansions at large `γh` |
+|  | [`Power/OwnReference/StockOwnFoldThresholdGammahZeroSecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdGammahZeroSecondOrder.lean) | Second-order fold-threshold expansions at the small `γh` boundary |
+|  | [`Power/OwnReference/StockOwnFoldThresholdJointBoundaries`](Trial/Power/OwnReference/StockOwnFoldThresholdJointBoundaries.lean) | Joint boundary limits of the explicit own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdLogarithmicRates`](Trial/Power/OwnReference/StockOwnFoldThresholdLogarithmicRates.lean) | Logarithmic sharp constants for own-reference boundary rates |
+|  | [`Power/OwnReference/StockOwnFoldThresholdQuantitative`](Trial/Power/OwnReference/StockOwnFoldThresholdQuantitative.lean) | Quantitative estimates for the own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdRates`](Trial/Power/OwnReference/StockOwnFoldThresholdRates.lean) | Ratio forms of the own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdSecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdSecondOrder.lean) | Second-order expansions of the own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdSharpenedRates`](Trial/Power/OwnReference/StockOwnFoldThresholdSharpenedRates.lean) | Sharpened explicit rates for the own-reference fold thresholds |
+|  | [`Power/OwnReference/StockOwnFoldThresholdUniformBoxHigherOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdUniformBoxHigherOrder.lean) | Higher-order and two-sided uniform bounds on the fold-threshold Mobius maps |
+|  | [`Power/OwnReference/StockOwnFoldThresholdUniformBoxSecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdUniformBoxSecondOrder.lean) | Uniform second-order fold-threshold bounds on a ratio box |
+|  | [`Power/OwnReference/StockOwnFoldThresholdUniformBoxThirdOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdUniformBoxThirdOrder.lean) | Uniform third-order fold-threshold bounds on a ratio box |
+|  | [`Power/OwnReference/StockOwnFoldThresholdZetaInfinitySecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdZetaInfinitySecondOrder.lean) | Threshold-level second-order expansions at large `ζ` |
+|  | [`Power/OwnReference/StockOwnFoldThresholdZetaZeroRates`](Trial/Power/OwnReference/StockOwnFoldThresholdZetaZeroRates.lean) | Explicit convergence rates for the fold thresholds at `ζ → 0⁺` |
+|  | [`Power/OwnReference/StockOwnFoldThresholdZetaZeroSecondOrder`](Trial/Power/OwnReference/StockOwnFoldThresholdZetaZeroSecondOrder.lean) | Second-order fold-threshold expansions at the small-`ζ` boundary |
+|  | [`Power/OwnReference/StockOwnGammaR`](Trial/Power/OwnReference/StockOwnGammaR.lean) | Endpoints and a graph-closure caveat for the own-reference branch in `γr` |
+|  | [`Power/OwnReference/StockOwnGammaRBranchContinuity`](Trial/Power/OwnReference/StockOwnGammaRBranchContinuity.lean) | One-sided continuity of the extreme fixed points in `γr` |
+|  | [`Power/OwnReference/StockOwnGammaRSmallStrength`](Trial/Power/OwnReference/StockOwnGammaRSmallStrength.lean) | Uniform small-strength uniqueness and a connected branch in the `γr` slice |
+|  | [`Power/OwnReference/StockOwnGammaRZeroBoundary`](Trial/Power/OwnReference/StockOwnGammaRZeroBoundary.lean) | The zero-discount boundary of the `γr` slice |
+|  | [`Power/OwnReference/StockOwnGammahBranchContinuity`](Trial/Power/OwnReference/StockOwnGammahBranchContinuity.lean) | Extreme fixed-point branches in `γh` at arbitrary strength |
+|  | [`Power/OwnReference/StockOwnGammahGeneralBetaCompactness`](Trial/Power/OwnReference/StockOwnGammahGeneralBetaCompactness.lean) | General-strength compactness for the `γh` slice |
+|  | [`Power/OwnReference/StockOwnGammahGeneralProjection`](Trial/Power/OwnReference/StockOwnGammahGeneralProjection.lean) | General-strength projection of the zero-`γh` component |
+|  | [`Power/OwnReference/StockOwnGammahInfinity`](Trial/Power/OwnReference/StockOwnGammahInfinity.lean) | The large-`γh` boundary of the stock own-reference map |
+|  | [`Power/OwnReference/StockOwnGammahSelectionRegularity`](Trial/Power/OwnReference/StockOwnGammahSelectionRegularity.lean) | Regularity of the extreme fixed-point selections in `γh` |
+|  | [`Power/OwnReference/StockOwnGammahSlice`](Trial/Power/OwnReference/StockOwnGammahSlice.lean) | Small-strength fixed-point branches in the human-stock parameter |
+|  | [`Power/OwnReference/StockOwnGeneralBetaCompactness`](Trial/Power/OwnReference/StockOwnGeneralBetaCompactness.lean) | Compact fixed-point graphs without uniqueness |
+|  | [`Power/OwnReference/StockOwnGeneralBetaProjection`](Trial/Power/OwnReference/StockOwnGeneralBetaProjection.lean) | Projection of the initial own-reference component |
+|  | [`Power/OwnReference/StockOwnGeneralMultiplicity`](Trial/Power/OwnReference/StockOwnGeneralMultiplicity.lean) | General-strength multiplicity in the middle regime |
+|  | [`Power/OwnReference/StockOwnGeneralStrengthSlices`](Trial/Power/OwnReference/StockOwnGeneralStrengthSlices.lean) | General-strength parameter slices in `η`, `ζ` and `γh` |
+|  | [`Power/OwnReference/StockOwnGlobalCensus`](Trial/Power/OwnReference/StockOwnGlobalCensus.lean) | Global census of stock own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnGlobalDynamics`](Trial/Power/OwnReference/StockOwnGlobalDynamics.lean) | Global basin and periodic-orbit consequences for the stock own-reference map |
+|  | [`Power/OwnReference/StockOwnImprovedThreshold`](Trial/Power/OwnReference/StockOwnImprovedThreshold.lean) | A strictly improved uniform loss-ratio threshold when `S < c` |
+|  | [`Power/OwnReference/StockOwnIntermediate`](Trial/Power/OwnReference/StockOwnIntermediate.lean) | Fixed points in the intermediate regime of the own-reference stock map |
+|  | [`Power/OwnReference/StockOwnIntermediateExample`](Trial/Power/OwnReference/StockOwnIntermediateExample.lean) | Fixed points in the intermediate reference regime |
+|  | [`Power/OwnReference/StockOwnIntermediateSharpness`](Trial/Power/OwnReference/StockOwnIntermediateSharpness.lean) | Sharpness calculations for the explicit three-fixed-point example |
+|  | [`Power/OwnReference/StockOwnInvariantRegions`](Trial/Power/OwnReference/StockOwnInvariantRegions.lean) | Invariant regions and orbit comparison for the stock own-reference map |
+|  | [`Power/OwnReference/StockOwnInvariantTails`](Trial/Power/OwnReference/StockOwnInvariantTails.lean) | Tail invariance for the stock own-reference iteration |
+|  | [`Power/OwnReference/StockOwnIterationRates`](Trial/Power/OwnReference/StockOwnIterationRates.lean) | Geometric iteration estimates from an arbitrary initial point |
+|  | [`Power/OwnReference/StockOwnJointContinuity`](Trial/Power/OwnReference/StockOwnJointContinuity.lean) | Joint continuity of the stock own-reference map |
+|  | [`Power/OwnReference/StockOwnJointSelection`](Trial/Power/OwnReference/StockOwnJointSelection.lean) | Joint unique fixed-point selection for the stock own reference |
+|  | [`Power/OwnReference/StockOwnJointSlice`](Trial/Power/OwnReference/StockOwnJointSlice.lean) | Joint parameter slices for the stock own-reference map |
+|  | [`Power/OwnReference/StockOwnJumps`](Trial/Power/OwnReference/StockOwnJumps.lean) | One-sided jumps of the extreme own-reference fixed-point branches |
+|  | [`Power/OwnReference/StockOwnLargeStrengthRates`](Trial/Power/OwnReference/StockOwnLargeStrengthRates.lean) | Explicit exponential rates at large own-reference strength |
+|  | [`Power/OwnReference/StockOwnLimit`](Trial/Power/OwnReference/StockOwnLimit.lean) | The kink difference and the logistic form of the map |
+|  | [`Power/OwnReference/StockOwnLocalFoldCalculus`](Trial/Power/OwnReference/StockOwnLocalFoldCalculus.lean) | Local fold calculus for the own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnMiddleCubicComparativeStatics`](Trial/Power/OwnReference/StockOwnMiddleCubicComparativeStatics.lean) | Comparative statics of the middle-cubic critical points |
+|  | [`Power/OwnReference/StockOwnMiddleCubicDiscriminant`](Trial/Power/OwnReference/StockOwnMiddleCubicDiscriminant.lean) | Discriminant of the middle-regime own-loss cubic |
+|  | [`Power/OwnReference/StockOwnMiddleCubicLocalisation`](Trial/Power/OwnReference/StockOwnMiddleCubicLocalisation.lean) | Critical-point localisation of the middle-regime cubic roots |
+|  | [`Power/OwnReference/StockOwnMiddleCubicRootComparativeStatics`](Trial/Power/OwnReference/StockOwnMiddleCubicRootComparativeStatics.lean) | Comparative statics of the three roots in the constant term |
+|  | [`Power/OwnReference/StockOwnMiddleCubicRootCurvature`](Trial/Power/OwnReference/StockOwnMiddleCubicRootCurvature.lean) | Curvature of ordered monic-cubic roots in the constant term |
+|  | [`Power/OwnReference/StockOwnMiddleCubicRootGapStatics`](Trial/Power/OwnReference/StockOwnMiddleCubicRootGapStatics.lean) | Comparative statics and curvature of adjacent middle-cubic root gaps |
+|  | [`Power/OwnReference/StockOwnMiddleCubicRootRegimes`](Trial/Power/OwnReference/StockOwnMiddleCubicRootRegimes.lean) | Root regimes of the middle-regime own-loss cubic |
+|  | [`Power/OwnReference/StockOwnMiddleCubicRootSecondOrder`](Trial/Power/OwnReference/StockOwnMiddleCubicRootSecondOrder.lean) | Second-order statics of the middle-regime cubic roots in the constant term |
+|  | [`Power/OwnReference/StockOwnMiddleCubicSecondOrderStatics`](Trial/Power/OwnReference/StockOwnMiddleCubicSecondOrderStatics.lean) | Second-order statics of the middle-cubic critical points |
+|  | [`Power/OwnReference/StockOwnMiddleCubicSeparation`](Trial/Power/OwnReference/StockOwnMiddleCubicSeparation.lean) | Quantitative separation of the middle-regime cubic roots |
+|  | [`Power/OwnReference/StockOwnMiddleCubicTotalGapCurvature`](Trial/Power/OwnReference/StockOwnMiddleCubicTotalGapCurvature.lean) | Curvature of the total spread of ordered middle-cubic roots |
+|  | [`Power/OwnReference/StockOwnMiddleCubicVieta`](Trial/Power/OwnReference/StockOwnMiddleCubicVieta.lean) | Vieta identities for the middle-regime cubic at strength `2 * log 2` |
+|  | [`Power/OwnReference/StockOwnMultiplicity`](Trial/Power/OwnReference/StockOwnMultiplicity.lean) | Multiplicity of stock own-reference fixed points in the middle regime |
+|  | [`Power/OwnReference/StockOwnMultiplicityTransitions`](Trial/Power/OwnReference/StockOwnMultiplicityTransitions.lean) | Multiplicity transitions and derivative roots of own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnNoDiscount`](Trial/Power/OwnReference/StockOwnNoDiscount.lean) |  |
+|  | [`Power/OwnReference/StockOwnOrbitCauchyRates`](Trial/Power/OwnReference/StockOwnOrbitCauchyRates.lean) | Quantitative comparison of own-reference orbits |
+|  | [`Power/OwnReference/StockOwnOrder`](Trial/Power/OwnReference/StockOwnOrder.lean) | The own-reference fixed point on the stock: least and greatest solutions |
+|  | [`Power/OwnReference/StockOwnParameterEndpoints`](Trial/Power/OwnReference/StockOwnParameterEndpoints.lean) | Explicit endpoints in the remaining stock parameters |
+|  | [`Power/OwnReference/StockOwnParameterInfrastructure`](Trial/Power/OwnReference/StockOwnParameterInfrastructure.lean) | Infrastructure for parameter homotopies of the stock own-reference map |
+|  | [`Power/OwnReference/StockOwnPositiveStrengthCrossTuple`](Trial/Power/OwnReference/StockOwnPositiveStrengthCrossTuple.lean) | Positive-strength cross-tuple dynamics in the unique-half slice |
+|  | [`Power/OwnReference/StockOwnRegularity`](Trial/Power/OwnReference/StockOwnRegularity.lean) |  |
+|  | [`Power/OwnReference/StockOwnRemainingDynamics`](Trial/Power/OwnReference/StockOwnRemainingDynamics.lean) | Basins outside the three-fixed-point regime |
+|  | [`Power/OwnReference/StockOwnRoot`](Trial/Power/OwnReference/StockOwnRoot.lean) | Reference roots and separation of own-reference fixed-point branches |
+|  | [`Power/OwnReference/StockOwnSaddleNode`](Trial/Power/OwnReference/StockOwnSaddleNode.lean) | An exact saddle-node and a discontinuous least own-reference branch |
+|  | [`Power/OwnReference/StockOwnScaling`](Trial/Power/OwnReference/StockOwnScaling.lean) | Exact scaling reduction for the stock own-reference equation |
+|  | [`Power/OwnReference/StockOwnScalingComponents`](Trial/Power/OwnReference/StockOwnScalingComponents.lean) | Scaling invariance of stock-own parameter slices and components |
+|  | [`Power/OwnReference/StockOwnSharpThreshold`](Trial/Power/OwnReference/StockOwnSharpThreshold.lean) | Sharp uniform small-strength threshold in the `γr` slice |
+|  | [`Power/OwnReference/StockOwnSimpleBranch`](Trial/Power/OwnReference/StockOwnSimpleBranch.lean) | Simple fixed points and local continuation of the own-reference equation in strength |
+|  | [`Power/OwnReference/StockOwnSmallBeta`](Trial/Power/OwnReference/StockOwnSmallBeta.lean) | Small-strength uniqueness for the own-reference stock fixed point |
+|  | [`Power/OwnReference/StockOwnSmallBetaNotNecessary`](Trial/Power/OwnReference/StockOwnSmallBetaNotNecessary.lean) | The small-strength uniqueness criteria are not necessary |
+|  | [`Power/OwnReference/StockOwnSmallStrengthHomotopy`](Trial/Power/OwnReference/StockOwnSmallStrengthHomotopy.lean) | The small-strength `γr` homotopy of the stock own-reference fixed point |
+|  | [`Power/OwnReference/StockOwnSoftComparison`](Trial/Power/OwnReference/StockOwnSoftComparison.lean) | Own-reference fixed points compared with the soft benchmark |
+|  | [`Power/OwnReference/StockOwnSoftThreshold`](Trial/Power/OwnReference/StockOwnSoftThreshold.lean) | A concrete strict improvement from the soft loss denominator |
+|  | [`Power/OwnReference/StockOwnStrictParameterStatics`](Trial/Power/OwnReference/StockOwnStrictParameterStatics.lean) | Strict comparative statics through the clipped reference gap |
+|  | [`Power/OwnReference/StockOwnTotalBoundary`](Trial/Power/OwnReference/StockOwnTotalBoundary.lean) | Boundary regimes and total multiplicity of own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnTotalCardinality`](Trial/Power/OwnReference/StockOwnTotalCardinality.lean) | Sharp total multiplicity of general-strength own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnTotalMultiplicity`](Trial/Power/OwnReference/StockOwnTotalMultiplicity.lean) | Total multiplicity of general-strength own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnTrappingRefinements`](Trial/Power/OwnReference/StockOwnTrappingRefinements.lean) | Refined trapping regions for the stock own-reference iteration |
+|  | [`Power/OwnReference/StockOwnUniformBoxDynamics`](Trial/Power/OwnReference/StockOwnUniformBoxDynamics.lean) | Uniform finite-time dynamics on the own-reference parameter box |
+|  | [`Power/OwnReference/StockOwnUniformBoxResidual`](Trial/Power/OwnReference/StockOwnUniformBoxResidual.lean) | Uniform observable residual bounds on a contraction box |
+|  | [`Power/OwnReference/StockOwnUniformContractionBox`](Trial/Power/OwnReference/StockOwnUniformContractionBox.lean) | Uniform contraction on a parameter box for the own-reference stock map |
+|  | [`Power/OwnReference/StockOwnUniformDynamics`](Trial/Power/OwnReference/StockOwnUniformDynamics.lean) | Uniform dynamics in the unique-fixed-point regime |
+|  | [`Power/OwnReference/StockOwnUniformThreshold`](Trial/Power/OwnReference/StockOwnUniformThreshold.lean) | The sharp uniform loss-ratio threshold in every regime |
+|  | [`Power/OwnReference/StockOwnUniqueCardinality`](Trial/Power/OwnReference/StockOwnUniqueCardinality.lean) | Singleton formulations of own-reference uniqueness |
+|  | [`Power/OwnReference/StockOwnZeroStrengthLimit`](Trial/Power/OwnReference/StockOwnZeroStrengthLimit.lean) | Uniform zero-strength limits of own-reference fixed points |
+|  | [`Power/OwnReference/StockOwnZetaExhaustion`](Trial/Power/OwnReference/StockOwnZetaExhaustion.lean) | General-strength projection of unbounded `ζ` slices |
+|  | [`Power/OwnReference/StockOwnZetaGeneralProjection`](Trial/Power/OwnReference/StockOwnZetaGeneralProjection.lean) | General-strength projection of a compact `ζ` slice |
+|  | [`Power/OwnReference/StockOwnZetaInfinity`](Trial/Power/OwnReference/StockOwnZetaInfinity.lean) | The large-`ζ` boundary of the stock own-reference map |
+|  | [`Power/OwnReference/StockOwnZetaInfinityFixedPoint`](Trial/Power/OwnReference/StockOwnZetaInfinityFixedPoint.lean) | Fixed-point cluster points at the large-`ζ` boundary |
+|  | [`Power/OwnReference/StockOwnZetaSelectionRegularity`](Trial/Power/OwnReference/StockOwnZetaSelectionRegularity.lean) | Regularity of the extreme fixed-point selections in `ζ` |
+|  | [`Power/OwnReference/StockOwnZetaSlice`](Trial/Power/OwnReference/StockOwnZetaSlice.lean) | Small-strength fixed-point branches in the stock-chain exponent `ζ` |
+|  | [`Power/OwnReference/StockOwnZetaZeroBoundary`](Trial/Power/OwnReference/StockOwnZetaZeroBoundary.lean) | The degenerate right boundary `ζ = 0` of the stock own-reference losses |
+|  | [`Power/OwnReference/StrictAggregationDominance`](Trial/Power/OwnReference/StrictAggregationDominance.lean) | Strict separation and uniqueness for dominated aggregations |
+|  | [`Power/OwnReference/SwitchAggregations`](Trial/Power/OwnReference/SwitchAggregations.lean) | The scalar fixed-point equation for each aggregation |
+|  | [`Power/OwnReference/SwitchAnyAudit`](Trial/Power/OwnReference/SwitchAnyAudit.lean) | Audit of the "one is enough" start capability |
+|  | [`Power/OwnReference/SwitchGeneral`](Trial/Power/OwnReference/SwitchGeneral.lean) | The own-reference steerability equation for an arbitrary switch rule |
+|  | [`Power/OwnReference/SwitchGeneralStop`](Trial/Power/OwnReference/SwitchGeneralStop.lean) | General stop rules for the two-overseer switch and own-reference steerability |
+|  | [`Power/OwnReference/SwitchOwnDynamics`](Trial/Power/OwnReference/SwitchOwnDynamics.lean) | Discrete-time best-response dynamics on the switch |
+|  | [`Power/OwnReference/SwitchOwnMirror`](Trial/Power/OwnReference/SwitchOwnMirror.lean) | The reflected fixed-point branch |
+|  | [`Power/OwnReference/SwitchOwnTopological`](Trial/Power/OwnReference/SwitchOwnTopological.lean) | Topological fixed-point lemmas for a scalar own-reference rule |
+|  | [`Power/OwnReference/SwitchSteerBranch`](Trial/Power/OwnReference/SwitchSteerBranch.lean) |  |
+|  | [`Power/OwnReference/SwitchSteerOwn`](Trial/Power/OwnReference/SwitchSteerOwn.lean) | Own-reference steerability on the two-overseer switch |
+|  | [`Power/OwnReference/SwitchSteerOwnLimits`](Trial/Power/OwnReference/SwitchSteerOwnLimits.lean) | Infinite-strength limits and floor statics for own-reference steerability |
+|  | [`Power/OwnReference/ThirtyFiveSixtyTwosBridge`](Trial/Power/OwnReference/ThirtyFiveSixtyTwosBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `35/62` |
+|  | [`Power/OwnReference/ThirtyTwoFortyFirstsBridge`](Trial/Power/OwnReference/ThirtyTwoFortyFirstsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `32/41` |
+|  | [`Power/OwnReference/ThreeOneElevenSliceCounterexamples`](Trial/Power/OwnReference/ThreeOneElevenSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(3, 1, 11)` |
+|  | [`Power/OwnReference/ThreeOneFiveSliceCounterexamples`](Trial/Power/OwnReference/ThreeOneFiveSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(3, 1, 5)` |
+|  | [`Power/OwnReference/ThreeOneFourSliceCounterexamples`](Trial/Power/OwnReference/ThreeOneFourSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(3, 1, 4)` |
+|  | [`Power/OwnReference/ThreeOneNineSliceCounterexamples`](Trial/Power/OwnReference/ThreeOneNineSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(3, 1, 9)` |
+|  | [`Power/OwnReference/ThreeOneSevenSliceCounterexamples`](Trial/Power/OwnReference/ThreeOneSevenSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(3, 1, 7)` |
+|  | [`Power/OwnReference/ThreeOneSixSliceCounterexamples`](Trial/Power/OwnReference/ThreeOneSixSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(3, 1, 6)` |
+|  | [`Power/OwnReference/ThreeOneTenSliceCounterexamples`](Trial/Power/OwnReference/ThreeOneTenSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(3, 1, 10)` |
+|  | [`Power/OwnReference/ThreeOneTwelveSliceCounterexamples`](Trial/Power/OwnReference/ThreeOneTwelveSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(3, 1, 12)` |
+|  | [`Power/OwnReference/TwentyFourSeventeenthsBridge`](Trial/Power/OwnReference/TwentyFourSeventeenthsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `24/17` |
+|  | [`Power/OwnReference/TwentyOneSeventyThirdsBridge`](Trial/Power/OwnReference/TwentyOneSeventyThirdsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `21/73` |
+|  | [`Power/OwnReference/TwoOneOneSliceCounterexamples`](Trial/Power/OwnReference/TwoOneOneSliceCounterexamples.lean) | Fresh rational fold-threshold counterexamples on the slice `(2, 1, η = 1)` |
+|  | [`Power/OwnReference/TwoRatesBridge`](Trial/Power/OwnReference/TwoRatesBridge.lean) | A two-rates bridge for the stock own reference |
+|  | [`Power/OwnReference/UniformBoxDecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxDecicThetaCertificates.lean) | A decic-theta uniform box at stock rate one 8192nd |
+|  | [`Power/OwnReference/UniformBoxDuodecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxDuodecicThetaCertificates.lean) | A duodecic-theta uniform box at stock rate one 32768th |
+|  | [`Power/OwnReference/UniformBoxFiveSixthsSixtyFourthCubicThetaCertificates`](Trial/Power/OwnReference/UniformBoxFiveSixthsSixtyFourthCubicThetaCertificates.lean) | Explicit certificates on a five-sixths, sixty-fourth, cubic-theta uniform box |
+|  | [`Power/OwnReference/UniformBoxLogTwoQuarterCertificates`](Trial/Power/OwnReference/UniformBoxLogTwoQuarterCertificates.lean) | A rational own-reference trajectory on a uniform contraction box |
+|  | [`Power/OwnReference/UniformBoxLogTwoStrengthFamily`](Trial/Power/OwnReference/UniformBoxLogTwoStrengthFamily.lean) | The log-two quarter uniform boxes as a symbolic strength family |
+|  | [`Power/OwnReference/UniformBoxNonicThetaCertificates`](Trial/Power/OwnReference/UniformBoxNonicThetaCertificates.lean) | A nonic-theta uniform box at stock rate one 4096th |
+|  | [`Power/OwnReference/UniformBoxOcticThetaCertificates`](Trial/Power/OwnReference/UniformBoxOcticThetaCertificates.lean) | An octic-theta uniform box at stock rate one 2048th |
+|  | [`Power/OwnReference/UniformBoxOctodecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxOctodecicThetaCertificates.lean) | An octodecic-theta uniform box at stock rate `1/2097152` |
+|  | [`Power/OwnReference/UniformBoxOneTwentyEighthQuarticCertificates`](Trial/Power/OwnReference/UniformBoxOneTwentyEighthQuarticCertificates.lean) | A quartic-theta uniform box at stock rate one 128th |
+|  | [`Power/OwnReference/UniformBoxQuadraticThetaCertificates`](Trial/Power/OwnReference/UniformBoxQuadraticThetaCertificates.lean) | Explicit certificates on a quadratic-theta uniform contraction box |
+|  | [`Power/OwnReference/UniformBoxQuarticThetaNonUnitCertificates`](Trial/Power/OwnReference/UniformBoxQuarticThetaNonUnitCertificates.lean) | A quartic-theta uniform box at non-unit strength |
+|  | [`Power/OwnReference/UniformBoxQuattuordecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxQuattuordecicThetaCertificates.lean) | A quattuordecic-theta uniform box at stock rate `1/131072` |
+|  | [`Power/OwnReference/UniformBoxQuindecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxQuindecicThetaCertificates.lean) | A quindecic-theta uniform box at stock rate `1/262144` |
+|  | [`Power/OwnReference/UniformBoxQuinticThetaCertificates`](Trial/Power/OwnReference/UniformBoxQuinticThetaCertificates.lean) | A quintic-theta uniform box at stock rate one 256th |
+|  | [`Power/OwnReference/UniformBoxSeptendecicFreshRhoThetaCertificates`](Trial/Power/OwnReference/UniformBoxSeptendecicFreshRhoThetaCertificates.lean) | A septendecic-theta uniform box at the fresh stock rate `1/2097152` |
+|  | [`Power/OwnReference/UniformBoxSeptendecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxSeptendecicThetaCertificates.lean) | A septendecic-theta uniform box at stock rate `1/1048576` |
+|  | [`Power/OwnReference/UniformBoxSepticThetaCertificates`](Trial/Power/OwnReference/UniformBoxSepticThetaCertificates.lean) | A septic-theta uniform box at stock rate one 1024th |
+|  | [`Power/OwnReference/UniformBoxSexdecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxSexdecicThetaCertificates.lean) | A sexdecic-theta uniform box at stock rate `1/524288` |
+|  | [`Power/OwnReference/UniformBoxSexticThetaCertificates`](Trial/Power/OwnReference/UniformBoxSexticThetaCertificates.lean) | A sextic-theta uniform box at stock rate one 512th |
+|  | [`Power/OwnReference/UniformBoxThetaThreeBoundaryCertificates`](Trial/Power/OwnReference/UniformBoxThetaThreeBoundaryCertificates.lean) | A cubic-theta boundary box and a rational sharpness witness |
+|  | [`Power/OwnReference/UniformBoxThreeQuartersSixtyFourthCubicThetaCertificates`](Trial/Power/OwnReference/UniformBoxThreeQuartersSixtyFourthCubicThetaCertificates.lean) | Explicit certificates on a three-quarters, sixty-fourth, cubic-theta uniform box |
+|  | [`Power/OwnReference/UniformBoxTredecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxTredecicThetaCertificates.lean) | A tredecic-theta uniform box at stock rate one 65536th |
+|  | [`Power/OwnReference/UniformBoxTwoThirdsFortyEighthNonUnitCertificates`](Trial/Power/OwnReference/UniformBoxTwoThirdsFortyEighthNonUnitCertificates.lean) | Explicit certificates on a fresh non-unit-strength uniform contraction box |
+|  | [`Power/OwnReference/UniformBoxTwoThirdsSixtyFourthCertificates`](Trial/Power/OwnReference/UniformBoxTwoThirdsSixtyFourthCertificates.lean) | Explicit certificates on a two-thirds, sixty-fourth uniform box |
+|  | [`Power/OwnReference/UniformBoxUndecicThetaCertificates`](Trial/Power/OwnReference/UniformBoxUndecicThetaCertificates.lean) | An undecic-theta uniform box at stock rate one 16384th |
+|  | [`Power/OwnReference/UniformBoxUnitThetaThirdCertificates`](Trial/Power/OwnReference/UniformBoxUnitThetaThirdCertificates.lean) | Explicit certificates on a fresh unit-theta uniform contraction box |
+|  | [`Power/OwnReference/WaitWeightPlanFoldElevenTwentyThirdsBridge`](Trial/Power/OwnReference/WaitWeightPlanFoldElevenTwentyThirdsBridge.lean) | Wait-weight, round-loss and fold certificates at `γr = 11/23` |
+|  | [`Power/OwnReference/WaitWeightPlanFoldFreshBridge`](Trial/Power/OwnReference/WaitWeightPlanFoldFreshBridge.lean) | A fresh rational wait-weight / round-loss / fold-threshold bridge |
+|  | [`Power/OwnReference/WaitWeightPlanFoldParTwentyFourFortySeventhsBridge`](Trial/Power/OwnReference/WaitWeightPlanFoldParTwentyFourFortySeventhsBridge.lean) | A fresh rational wait-weight / plan / fold / `Par` bridge at `24/47` |
+|  | [`Power/OwnReference/WaitWeightPlanFoldThirteenThirtyFourthsBridge`](Trial/Power/OwnReference/WaitWeightPlanFoldThirteenThirtyFourthsBridge.lean) | A fresh rational wait-weight / round-loss / fold-threshold bridge at `13/34` |
+|  | [`Power/OwnReference/ZeroSetProjection`](Trial/Power/OwnReference/ZeroSetProjection.lean) | Connectedness of a compact zero set with preconnected horizontal fibres |
+|  | [`Power/OwnReference/ZetaTwoTwoTwoSliceCounterexamples`](Trial/Power/OwnReference/ZetaTwoTwoTwoSliceCounterexamples.lean) | Rational fold-threshold counterexamples on the slice `(2, 2, 2)` |
+
 ### The proposed rule, in rounds
 
 Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee?
@@ -1290,6 +2074,47 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | tools | [`Rules/WidePick`](Trial/Rules/WidePick.lean) | A pick among the solutions that depends measurably on the state (a value that a list of criteria picks among the zeros of a function depends measurably on the state; for WideOwnPick) |
 | tools | [`Rules/WideRule`](Trial/Rules/WideRule.lean) | Soft rules that read finitely many numbers, on a continuum of states (soft rules on a continuum that read finitely many means over the next state; for WideProposal) |
 | tools | [`Rules/WideRuleLimit`](Trial/Rules/WideRuleLimit.lean) | Soft rules that read finitely many numbers: the limit of ever finer grids (the same rules on ever finer grids; for WideProposal) |
+|  | [`Rules/ProposalBoundary`](Trial/Rules/ProposalBoundary.lean) | The zero/one boundary for strict responsibility for one harm |
+|  | [`Rules/ProposalBoundsStatics`](Trial/Rules/ProposalBoundsStatics.lean) | Question 10: comparative statics of the steerability certificates |
+|  | [`Rules/ProposalBoundsSteer`](Trial/Rules/ProposalBoundsSteer.lean) | What the proposed rule promises about retained steerability |
+|  | [`Rules/ProposalBoundsTail`](Trial/Rules/ProposalBoundsTail.lean) | A probabilistic prevention guarantee from the steerability tail |
+|  | [`Rules/ProposalDegreeCorridor`](Trial/Rules/ProposalDegreeCorridor.lean) | Responsibility for one harm can separate the contribution readings |
+|  | [`Rules/ProposalEval`](Trial/Rules/ProposalEval.lean) | Closed-form evaluation of a power-only `Proposal.Obeys` rule |
+|  | [`Rules/ProposalHarmReadings`](Trial/Rules/ProposalHarmReadings.lean) | Ordering two contribution-to-harm readings by risk |
+|  | [`Rules/ProposalInvarianceReach`](Trial/Rules/ProposalInvarianceReach.lean) | Question 10: contribution readings and reachability under relabelling |
+|  | [`Rules/ProposalInvarianceRelabel`](Trial/Rules/ProposalInvarianceRelabel.lean) | Question 10: relabelling and dummy-agent invariance |
+|  | [`Rules/ProposalJump`](Trial/Rules/ProposalJump.lean) | A parametric zero-to-one jump in strict responsibility for one harm |
+|  | [`Rules/ProposalMultiHarmBounds`](Trial/Rules/ProposalMultiHarmBounds.lean) | Aggregating contribution readings and responsibility degrees over harms |
+|  | [`Rules/ProposalMultiHarmInvariance`](Trial/Rules/ProposalMultiHarmInvariance.lean) | Finite harm families: invariance of summed degrees and path readings |
+|  | [`Rules/ProposalNetLoss`](Trial/Rules/ProposalNetLoss.lean) | A net-loss rule can erase one overseer's loss |
+|  | [`Rules/ProposalResponsibilityIndependence`](Trial/Rules/ProposalResponsibilityIndependence.lean) | Harm responsibility is not determined by power and prevention data |
+|  | [`Rules/ProposalSoftAssistAxioms`](Trial/Rules/ProposalSoftAssistAxioms.lean) | Joint power, steerability and harm-responsibility constraints |
+|  | [`Rules/ProposalSoftAssistJoint`](Trial/Rules/ProposalSoftAssistJoint.lean) | Joint certificates for the three soft-assist constraints |
+|  | [`Rules/ProposalZero`](Trial/Rules/ProposalZero.lean) | Vanishing overseer and harm terms in a `Proposal` |
+|  | [`Rules/TeamContinuum`](Trial/Rules/TeamContinuum.lean) | Several robots on a continuum of states: local and global existence |
+|  | [`Rules/TeamContinuumUnique`](Trial/Rules/TeamContinuumUnique.lean) | Uniqueness for team rules on arbitrary and continuum state spaces |
+|  | [`Rules/TeamJoint`](Trial/Rules/TeamJoint.lean) | Joint power, steerability, and harm bounds for an arranged team |
+|  | [`Rules/TeamLeastPaymentSelection`](Trial/Rules/TeamLeastPaymentSelection.lean) | Selection by least total payment |
+|  | [`Rules/TeamPlansAheadObeys`](Trial/Rules/TeamPlansAheadObeys.lean) | From planning ahead to the one-shot team rule |
+|  | [`Rules/TeamPlansAheadTie`](Trial/Rules/TeamPlansAheadTie.lean) | Two plans-ahead behaviours with different payments |
+|  | [`Rules/TeamPlansAheadUnique`](Trial/Rules/TeamPlansAheadUnique.lean) | Uniqueness for rank-local team plans |
+|  | [`Rules/TeamPresentWeak`](Trial/Rules/TeamPresentWeak.lean) | Weak interplay when references read the present choice |
+|  | [`Rules/TeamTieBreak`](Trial/Rules/TeamTieBreak.lean) | A least-payment tie-break for the complete team rule |
+|  | [`Rules/WideOwnCountableApprox`](Trial/Rules/WideOwnCountableApprox.lean) | Finite and sequential approximation of countable risk readings |
+|  | [`Rules/WideOwnCountableRisk`](Trial/Rules/WideOwnCountableRisk.lean) | Countable risk and negligence readings on a continuum |
+|  | [`Rules/WideOwnGrid`](Trial/Rules/WideOwnGrid.lean) | Own levels on a grid |
+|  | [`Rules/WideOwnGridRiskError`](Trial/Rules/WideOwnGridRiskError.lean) | Finite-grid risk readings and their error |
+|  | [`Rules/WideOwnGridSharp`](Trial/Rules/WideOwnGridSharp.lean) | Sharp failure of grid convergence for the own-level pick without a gap |
+|  | [`Rules/WideOwnHelped`](Trial/Rules/WideOwnHelped.lean) | The helped harm reading with the robot's own present levels |
+|  | [`Rules/WideOwnHelpedResponse`](Trial/Rules/WideOwnHelpedResponse.lean) | The helped reading with own present levels |
+|  | [`Rules/WideOwnLevelGap`](Trial/Rules/WideOwnLevelGap.lean) | Explicit gap estimates for the scalar own-level equation |
+|  | [`Rules/WideOwnNearTie`](Trial/Rules/WideOwnNearTie.lean) | A near-tie can reverse the own-levels pick |
+|  | [`Rules/WideOwnNegligencePath`](Trial/Rules/WideOwnNegligencePath.lean) | Path sums for risk and negligence on the wide continuum |
+|  | [`Rules/WideOwnPathGridError`](Trial/Rules/WideOwnPathGridError.lean) | Grid errors for the continuum path readings |
+|  | [`Rules/WideOwnPathReadings`](Trial/Rules/WideOwnPathReadings.lean) | Risk and negligence readings on the wide continuum, through their path sums |
+|  | [`Rules/WideOwnPlayRisk`](Trial/Rules/WideOwnPlayRisk.lean) | Fixed-response risk bounds for a whole continuum play |
+|  | [`Rules/WideOwnRisk`](Trial/Rules/WideOwnRisk.lean) | Risk and negligence in a finite one-step harm model |
+|  | [`Rules/WideOwnRiskGrid`](Trial/Rules/WideOwnRiskGrid.lean) | Risk and negligence on a response grid |
 
 ### Several harms, several principals, several overseers
 
@@ -1371,6 +2196,45 @@ What does the rule become with several harms, principals or overseers, and what 
 | tools | [`Rules/AppraisalLaws`](Trial/Rules/AppraisalLaws.lean) | Ratings that add up, and ratings by the worst of several beliefs (ratings that add up are means; ratings with "at most the sum" are the worst of several laws; used by AppraisalPossible) |
 | tools | [`Rules/ProposalPlus`](Trial/Rules/ProposalPlus.lean) | The proposed rule with further parts (one further cost in the score; used for several overseers and several principals) |
 | tools | [`Rules/Solo`](Trial/Rules/Solo.lean) | Small plays in which the robot alone decides (used by DamageExample) |
+|  | [`Rules/LedgerFairOwn`](Trial/Rules/LedgerFairOwn.lean) |  |
+|  | [`Rules/LedgerManyPersonCompare`](Trial/Rules/LedgerManyPersonCompare.lean) | Comparing the two-person and many-person finite-horizon values |
+|  | [`Rules/LedgerManyPersonComparison`](Trial/Rules/LedgerManyPersonComparison.lean) | Comparing finite-horizon values under a surjection of person types |
+|  | [`Rules/LedgerManyPersonValue`](Trial/Rules/LedgerManyPersonValue.lean) | Finite-horizon shortfall values for finitely many persons |
+|  | [`Rules/LedgerTwoPersonCenteredScaling`](Trial/Rules/LedgerTwoPersonCenteredScaling.lean) | Unit-gain reduction on the centred half-state |
+|  | [`Rules/LedgerTwoPersonCenteredThree`](Trial/Rules/LedgerTwoPersonCenteredThree.lean) | The exact horizon-three value at the centred state `h = G / 2` |
+|  | [`Rules/LedgerTwoPersonCenteredThreeBranch`](Trial/Rules/LedgerTwoPersonCenteredThreeBranch.lean) | Branch certificates for the sharp horizon-three bound at `h = 1/2` |
+|  | [`Rules/LedgerTwoPersonCenteredThreeCases`](Trial/Rules/LedgerTwoPersonCenteredThreeCases.lean) | Two-variable certificates for the sharp horizon-three bound at `h = 1/2` |
+|  | [`Rules/LedgerTwoPersonCenteredThreeExact`](Trial/Rules/LedgerTwoPersonCenteredThreeExact.lean) | The exact horizon-three radial value at `h = 1/2` |
+|  | [`Rules/LedgerTwoPersonCenteredThreeUpper`](Trial/Rules/LedgerTwoPersonCenteredThreeUpper.lean) | Oriented reduction of the horizon-three objective at `h = 1/2` |
+|  | [`Rules/LedgerTwoPersonDeficitBound`](Trial/Rules/LedgerTwoPersonDeficitBound.lean) | An additive improvement of the two-person square-root bound |
+|  | [`Rules/LedgerTwoPersonDeficitThree`](Trial/Rules/LedgerTwoPersonDeficitThree.lean) | A stronger square-root deficit at horizon three |
+|  | [`Rules/LedgerTwoPersonHalf`](Trial/Rules/LedgerTwoPersonHalf.lean) | A quadratic-variance upper bound for the two-person shortfall game |
+|  | [`Rules/LedgerTwoPersonHorizonFourLower`](Trial/Rules/LedgerTwoPersonHorizonFourLower.lean) | An explicit horizon-four lower bound |
+|  | [`Rules/LedgerTwoPersonHorizonTwoGeneral`](Trial/Rules/LedgerTwoPersonHorizonTwoGeneral.lean) | The exact horizon-two value at arbitrary states |
+|  | [`Rules/LedgerTwoPersonJoinLower`](Trial/Rules/LedgerTwoPersonJoinLower.lean) | Explicit lower bounds at the horizon-three joining point |
+|  | [`Rules/LedgerTwoPersonLargeOffset`](Trial/Rules/LedgerTwoPersonLargeOffset.lean) | A rational exact-value candidate on the large-offset centred line |
+|  | [`Rules/LedgerTwoPersonLargeOffsetExact`](Trial/Rules/LedgerTwoPersonLargeOffsetExact.lean) | Exact horizon-three values on the large-offset centred line |
+|  | [`Rules/LedgerTwoPersonLimsup`](Trial/Rules/LedgerTwoPersonLimsup.lean) | The asymptotic constant for the two-person shortfall game |
+|  | [`Rules/LedgerTwoPersonMetric`](Trial/Rules/LedgerTwoPersonMetric.lean) | Metric and one-dimensional structure of the two-person value |
+|  | [`Rules/LedgerTwoPersonNormalForm`](Trial/Rules/LedgerTwoPersonNormalForm.lean) | An exact shift normal form for two-person offers |
+|  | [`Rules/LedgerTwoPersonOffers`](Trial/Rules/LedgerTwoPersonOffers.lean) | Two-person offers: the exact one-step value and a class distinction |
+|  | [`Rules/LedgerTwoPersonQuadraticThree`](Trial/Rules/LedgerTwoPersonQuadraticThree.lean) | A quadratic variance certificate at horizon three |
+|  | [`Rules/LedgerTwoPersonQuarticHalf`](Trial/Rules/LedgerTwoPersonQuarticHalf.lean) | Quartic horizon-three certificate at the centred half-state |
+|  | [`Rules/LedgerTwoPersonRadialExact`](Trial/Rules/LedgerTwoPersonRadialExact.lean) | The exact two-step value on the nonzero centred line |
+|  | [`Rules/LedgerTwoPersonRadialTwo`](Trial/Rules/LedgerTwoPersonRadialTwo.lean) | The exact radial two-step operator |
+|  | [`Rules/LedgerTwoPersonReducedNormalForm`](Trial/Rules/LedgerTwoPersonReducedNormalForm.lean) | A three-coordinate normal form for two-action offers |
+|  | [`Rules/LedgerTwoPersonShiftFamilyLower`](Trial/Rules/LedgerTwoPersonShiftFamilyLower.lean) | A three-parameter offer family and explicit horizon-three lower bounds |
+|  | [`Rules/LedgerTwoPersonSlack`](Trial/Rules/LedgerTwoPersonSlack.lean) | A slack criterion for the two-person shortfall game |
+|  | [`Rules/LedgerTwoPersonSlackSharpness`](Trial/Rules/LedgerTwoPersonSlackSharpness.lean) | Sharp necessary conditions for radial slack saturation |
+|  | [`Rules/LedgerTwoPersonSmallHorizons`](Trial/Rules/LedgerTwoPersonSmallHorizons.lean) | Exact small-horizon values for the two-person shortfall game |
+|  | [`Rules/LedgerTwoPersonStructuralSeparation`](Trial/Rules/LedgerTwoPersonStructuralSeparation.lean) | Restricted first offers in the two-person shortfall game |
+|  | [`Rules/LedgerTwoPersonStructure`](Trial/Rules/LedgerTwoPersonStructure.lean) | Structural properties of the two-person shortfall value |
+|  | [`Rules/LedgerTwoPersonSynthesis`](Trial/Rules/LedgerTwoPersonSynthesis.lean) | Checked two-person consequences of the ledger estimates |
+|  | [`Rules/LedgerTwoPersonThreeExact`](Trial/Rules/LedgerTwoPersonThreeExact.lean) | The exact three-step value at the origin |
+|  | [`Rules/LedgerTwoPersonThreeStep`](Trial/Rules/LedgerTwoPersonThreeStep.lean) | A three-step lower bound for the two-person shortfall value |
+|  | [`Rules/LedgerTwoPersonUniformConstant`](Trial/Rules/LedgerTwoPersonUniformConstant.lean) | Sharpness of the uniform two-person square-root constant |
+|  | [`Rules/LedgerTwoPersonValue`](Trial/Rules/LedgerTwoPersonValue.lean) | The finite-horizon two-person shortfall game |
+|  | [`Rules/LedgerTwoPersonWalkEight`](Trial/Rules/LedgerTwoPersonWalkEight.lean) | A sharper two-person lower bound from eighth-order walk moments |
 
 ### A principal whose wishes are uncertain
 
@@ -1541,6 +2405,10 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 | tools | [`Rules/HierMemory`](Trial/Rules/HierMemory.lean) | A robot with a memory, and an account that it keeps there (a robot with a memory, and what an account in this memory promises) |
 | tools | [`Rules/HierSeries`](Trial/Rules/HierSeries.lean) | Many plays one after the other, with accounts that are carried over (plays that follow each other, with accounts that are carried over: the promise on harm holds for all plays together) |
 | tools | [`Rules/VersionsPlansBook`](Trial/Rules/VersionsPlansBook.lean) | On a hierarchy: plans that bind the robot for a while (the hierarchy in which the robot chooses plans that bind it) |
+|  | [`Rules/HierBirthsSigned`](Trial/Rules/HierBirthsSigned.lean) | The promise for long-term power with a critical level and different exponents |
+|  | [`Rules/HierOverseerConvexity`](Trial/Rules/HierOverseerConvexity.lean) | The overseer account does not have convex sublevel sets |
+|  | [`Rules/HierOverseerLotteryConvexity`](Trial/Rules/HierOverseerLotteryConvexity.lean) | Convex sublevel sets of the overseer account with a single order |
+|  | [`Rules/HierOverseerLotteryObstruction`](Trial/Rules/HierOverseerLotteryObstruction.lean) | A convexity obstruction for overseer lottery costs |
 
 ### The note's rule and the proposed rule where situations recur
 
@@ -1595,6 +2463,71 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 | tools | [`Rules/VersionsSoft`](Trial/Rules/VersionsSoft.lean) | Soft rules whose scores read numbers that are continuous only while every action keeps a chance (fixed points of soft rules) |
 | tools | [`Rules/VersionsStay`](Trial/Rules/VersionsStay.lean) | The best chance that a play never ends in a given set, where situations recur (the greatest chance never to end badly) |
 | tools | [`Rules/VersionsStayCont`](Trial/Rules/VersionsStayCont.lean) | The best chance that a play never ends badly depends continuously on what stays possible (it is continuous if every action keeps a chance) |
+|  | [`Rules/EndlessChain`](Trial/Rules/EndlessChain.lean) | Two one-way coupled rooms with action-dependent durations |
+|  | [`Rules/EndlessChainComparativeStatics`](Trial/Rules/EndlessChainComparativeStatics.lean) | Comparative statics of the constant-half two-room chain |
+|  | [`Rules/EndlessChainGeneralLadder`](Trial/Rules/EndlessChainGeneralLadder.lean) | The explicit ladder for a uniform finite chain |
+|  | [`Rules/EndlessChainGeneralProductContraction`](Trial/Rules/EndlessChainGeneralProductContraction.lean) | Product contraction for an arbitrary finite level-reading chain |
+|  | [`Rules/EndlessChainGeneralReconstruction`](Trial/Rules/EndlessChainGeneralReconstruction.lean) | Reconstruction interfaces for finite level-reading chains |
+|  | [`Rules/EndlessChainGeneralRecursion`](Trial/Rules/EndlessChainGeneralRecursion.lean) | Backward recursion for an arbitrary finite one-way chain |
+|  | [`Rules/EndlessChainGeneralStatics`](Trial/Rules/EndlessChainGeneralStatics.lean) | Reconstruction and comparative statics for an arbitrary finite room chain |
+|  | [`Rules/EndlessChainLevelReadingKernel`](Trial/Rules/EndlessChainLevelReadingKernel.lean) | A two-room chain whose transition kernels read long-term levels |
+|  | [`Rules/EndlessChainLevelReadingKernelN`](Trial/Rules/EndlessChainLevelReadingKernelN.lean) | An arbitrary finite one-way chain with a level-reading transition kernel |
+|  | [`Rules/EndlessChainNonunique`](Trial/Rules/EndlessChainNonunique.lean) | A continuous level reading with two fixed points |
+|  | [`Rules/EndlessChainProductContraction`](Trial/Rules/EndlessChainProductContraction.lean) | Simultaneous product map and contraction uniqueness |
+|  | [`Rules/EndlessChainReconstruction`](Trial/Rules/EndlessChainReconstruction.lean) | Reconstruction of a coupled two-room solution from its home values |
+|  | [`Rules/EndlessChainTwoRoomNonunique`](Trial/Rules/EndlessChainTwoRoomNonunique.lean) | Two distinct coupled solutions in one two-room level-reading chain |
+|  | [`Rules/EndlessCommonValue`](Trial/Rules/EndlessCommonValue.lean) | Uniqueness with situation-dependent power and a common long-term value |
+|  | [`Rules/EndlessCommonValueAction`](Trial/Rules/EndlessCommonValueAction.lean) | A common long-term value is an action-wise fixed-point condition |
+|  | [`Rules/EndlessConstantBaseline`](Trial/Rules/EndlessConstantBaseline.lean) | Uniqueness under a constant long-term baseline |
+|  | [`Rules/EndlessConstantPower`](Trial/Rules/EndlessConstantPower.lean) | Uniqueness under a constant long-term baseline and constant positive power |
+|  | [`Rules/EndlessCountPowerInvariance`](Trial/Rules/EndlessCountPowerInvariance.lean) | Policy independence of count solutions and present power |
+|  | [`Rules/EndlessCoupledDirect`](Trial/Rules/EndlessCoupledDirect.lean) | Direct long-term-power formulations of coupled uniqueness |
+|  | [`Rules/EndlessCoupledEdgeParameter`](Trial/Rules/EndlessCoupledEdgeParameter.lean) | The explicit positive root in the critical one-room case |
+|  | [`Rules/EndlessCoupledVaryingCounterexample`](Trial/Rules/EndlessCoupledVaryingCounterexample.lean) | The varying-power two-policy room written directly in long-term levels |
+|  | [`Rules/EndlessCoupledZeroEta`](Trial/Rules/EndlessCoupledZeroEta.lean) | The boundary `η = 0`: levels disappear, while the move rule can remain unique |
+|  | [`Rules/EndlessCyclicAffine`](Trial/Rules/EndlessCyclicAffine.lean) | Algebraic fixed points of a uniform cyclic room system |
+|  | [`Rules/EndlessCyclicLevelReadingKernel`](Trial/Rules/EndlessCyclicLevelReadingKernel.lean) | A finite cyclic arrangement of level-reading rooms |
+|  | [`Rules/EndlessCyclicScalarFixedPoints`](Trial/Rules/EndlessCyclicScalarFixedPoints.lean) | Scalar fixed points for a cyclic level-reading arrangement |
+|  | [`Rules/EndlessFixedPointInversion`](Trial/Rules/EndlessFixedPointInversion.lean) | Exact inversion of the one-room self-referential fixed-point equation |
+|  | [`Rules/EndlessHarm`](Trial/Rules/EndlessHarm.lean) | Policy-dependent harm where a situation recurs |
+|  | [`Rules/EndlessHarmBoundary`](Trial/Rules/EndlessHarmBoundary.lean) | Boundaries of least-value selection |
+|  | [`Rules/EndlessHarmChoice`](Trial/Rules/EndlessHarmChoice.lean) | Axiomatic selection rules for finite families of fitting behaviours |
+|  | [`Rules/EndlessHarmCompact`](Trial/Rules/EndlessHarmCompact.lean) | Compact selection of least-harm fitting behaviours |
+|  | [`Rules/EndlessHarmFamily`](Trial/Rules/EndlessHarmFamily.lean) | Arbitrarily large finite families with a unique least-value pick |
+|  | [`Rules/EndlessHarmLeastValue`](Trial/Rules/EndlessHarmLeastValue.lean) | Least-value selection for finite and compact families of behaviours |
+|  | [`Rules/EndlessHarmSelection`](Trial/Rules/EndlessHarmSelection.lean) | Least-value selection among behaviours that fit |
+|  | [`Rules/EndlessHarmSymmetry`](Trial/Rules/EndlessHarmSymmetry.lean) | A general least-value selection sentence: invariance, symmetry, and ties |
+|  | [`Rules/EndlessLevelReadingBoundary`](Trial/Rules/EndlessLevelReadingBoundary.lean) | Boundary and sharpness results for the scalar self-referential room map |
+|  | [`Rules/EndlessLevelReadingDiscontinuous`](Trial/Rules/EndlessLevelReadingDiscontinuous.lean) | Continuity is necessary: an explicit discontinuous level reading |
+|  | [`Rules/EndlessLevelReadingIteration`](Trial/Rules/EndlessLevelReadingIteration.lean) | Quantitative scalar theory for the level-reading move law |
+|  | [`Rules/EndlessLevelReadingKernel`](Trial/Rules/EndlessLevelReadingKernel.lean) | The level-reading transition kernel reduced to its scalar fixed point |
+|  | [`Rules/EndlessLogisticLevelContraction`](Trial/Rules/EndlessLogisticLevelContraction.lean) | A nonconstant level-reading law with an explicit contracting scalar room |
+|  | [`Rules/EndlessMultiRoom`](Trial/Rules/EndlessMultiRoom.lean) | A no-waypoint room with finitely many leave actions |
+|  | [`Rules/EndlessParametricRoot`](Trial/Rules/EndlessParametricRoot.lean) | Continuous dependence of a unique positive root on a parameter |
+|  | [`Rules/EndlessPoweredChain`](Trial/Rules/EndlessPoweredChain.lean) | One-way chains with situation-dependent power |
+|  | [`Rules/EndlessPoweredCommonCharacterization`](Trial/Rules/EndlessPoweredCommonCharacterization.lean) | Common long-term values in the powered self-loop/exit chain |
+|  | [`Rules/EndlessPoweredRoomConstant`](Trial/Rules/EndlessPoweredRoomConstant.lean) | Room-wise constant durations: an exact common-value dichotomy |
+|  | [`Rules/EndlessPoweredSeparation`](Trial/Rules/EndlessPoweredSeparation.lean) | Unique steady policies need not have a common long-term value |
+|  | [`Rules/EndlessPoweredUnique`](Trial/Rules/EndlessPoweredUnique.lean) | Backward uniqueness for the one-way chain with fixed situation-dependent power |
+|  | [`Rules/EndlessRoomDifferent`](Trial/Rules/EndlessRoomDifferent.lean) | A room whose two robot actions may take different times |
+|  | [`Rules/EndlessRoomReduction`](Trial/Rules/EndlessRoomReduction.lean) | Why the positive-exponent rule is not a value-reparameterisation of the zero-exponent rule |
+|  | [`Rules/EndlessRoomRoots`](Trial/Rules/EndlessRoomRoots.lean) | The scalar fixed-point equation for the action-dependent-duration room |
+|  | [`Rules/EndlessRoomUnique`](Trial/Rules/EndlessRoomUnique.lean) | Uniqueness in the action-dependent-duration room |
+|  | [`Rules/EndlessRuleContinuation`](Trial/Rules/EndlessRuleContinuation.lean) | The zero-exponent base case for unequal move durations |
+|  | [`Rules/EndlessRuleGeneralObstruction`](Trial/Rules/EndlessRuleGeneralObstruction.lean) | A uniform obstruction to the ratio argument for every `0 < β / η < 1` |
+|  | [`Rules/EndlessRuleObstruction`](Trial/Rules/EndlessRuleObstruction.lean) | The ratio comparison behind `rule_step_lt` fails for unequal durations |
+|  | [`Rules/EndlessRuleStrictObstruction`](Trial/Rules/EndlessRuleStrictObstruction.lean) | The equal-duration comparison also fails when `β < η` |
+|  | [`Rules/EndlessRuleZeroBeta`](Trial/Rules/EndlessRuleZeroBeta.lean) | The explicit form of the rule at zero exponent |
+|  | [`Rules/EndlessSelfReferentialLevel`](Trial/Rules/EndlessSelfReferentialLevel.lean) | A self-referential long-term-power rule, reduced to the endless fixed point |
+|  | [`Rules/EndlessSelfReferentialMoveLaws`](Trial/Rules/EndlessSelfReferentialMoveLaws.lean) | Self-referential move laws in a one-room model |
+|  | [`Rules/EndlessTargetReadingChain`](Trial/Rules/EndlessTargetReadingChain.lean) | Target-reading two-room chain |
+|  | [`Rules/EndlessTargetReadingFin`](Trial/Rules/EndlessTargetReadingFin.lean) | Finite-function interface for target-reading chains |
+|  | [`Rules/EndlessTargetReadingLadder`](Trial/Rules/EndlessTargetReadingLadder.lean) | Arbitrary finite target-reading ladders: the scalar layer |
+|  | [`Rules/EndlessTripleChain`](Trial/Rules/EndlessTripleChain.lean) | Three one-way coupled rooms with action-dependent durations |
+|  | [`Rules/EndlessTwoFixedCompletion`](Trial/Rules/EndlessTwoFixedCompletion.lean) | Completion of the continuous two-fixed-point counterexample |
+|  | [`Rules/EndlessVaryingPowerCommon`](Trial/Rules/EndlessVaryingPowerCommon.lean) | A varying-power chain with a common long-term value |
+|  | [`Rules/EndlessVaryingPowerCounterexample`](Trial/Rules/EndlessVaryingPowerCounterexample.lean) | A varying-power room with two steady policies |
+|  | [`Rules/EndlessVaryingPowerCriterion`](Trial/Rules/EndlessVaryingPowerCriterion.lean) | An exact common-value criterion for the three-state varying-power chain |
 
 ### Aspirations instead of maximisation
 
@@ -2034,6 +2967,222 @@ Do the paper's axioms leave its metrics, level by level?
 | tools | [`Power/Axioms/FirstTheorems`](Trial/Power/Axioms/FirstTheorems.lean) | Three statements of the EMPO paper's Proposition 2 on individual power (states three claims: two refuted in FirstIPVerdictUncond, one proved in FirstIP34E) |
 | tools | [`Power/Axioms/Parallel`](Trial/Power/Axioms/Parallel.lean) | Composition axioms on general models, and two claims on individual power that are empty (its two claims hold emptily; the later form is `FirstTheoremIPZFaithful`) |
 | tools | [`Power/IPPointwiseLog`](Trial/Power/IPPointwiseLog.lean) | Individual power of a goal set over the reals, as a relation (used by TrajCountPower) |
+|  | [`Power/Axioms/AccountFactorComparison`](Trial/Power/Axioms/AccountFactorComparison.lean) | Strict comparison of accounts in their step factors |
+|  | [`Power/Axioms/AccountScaleComparison`](Trial/Power/Axioms/AccountScaleComparison.lean) | Gauge scaling and comparison of step-by-step accounts |
+|  | [`Power/Axioms/ContinuousStockInfiniteHorizon`](Trial/Power/Axioms/ContinuousStockInfiniteHorizon.lean) | Infinite-horizon quadrature for the continuous-stock plan |
+|  | [`Power/Axioms/ContinuousStockQuadrature`](Trial/Power/Axioms/ContinuousStockQuadrature.lean) | Quadrature and conservation for the continuous-stock plan |
+|  | [`Power/Axioms/CrossThetaBalancedGeneral`](Trial/Power/Axioms/CrossThetaBalancedGeneral.lean) | General-exponent comparisons on balanced three-round slices |
+|  | [`Power/Axioms/CrossThetaEightNinthsEighteenthGeneral`](Trial/Power/Axioms/CrossThetaEightNinthsEighteenthGeneral.lean) | General-exponent cross-discount comparisons at `a = 8/9`, `g = 1/18` |
+|  | [`Power/Axioms/CrossThetaElevenTwelfthsTwentyFourthGeneral`](Trial/Power/Axioms/CrossThetaElevenTwelfthsTwentyFourthGeneral.lean) | General-exponent cross-discount comparisons at `a = 11/12`, `g = 1/24` |
+|  | [`Power/Axioms/CrossThetaFifteenSixteenthsThirtySecondGeneral`](Trial/Power/Axioms/CrossThetaFifteenSixteenthsThirtySecondGeneral.lean) | General-exponent cross-discount comparisons at `a = 15/16`, `g = 1/32` |
+|  | [`Power/Axioms/CrossThetaFiveEighthsThirtySecondGeneral`](Trial/Power/Axioms/CrossThetaFiveEighthsThirtySecondGeneral.lean) | General-exponent cross-discount comparisons at `a = 5/8`, `g = 1/32` |
+|  | [`Power/Axioms/CrossThetaFiveSixthsSixteenthGeneral`](Trial/Power/Axioms/CrossThetaFiveSixthsSixteenthGeneral.lean) | General-exponent cross-discount comparisons at `a = 5/6`, `g = 1/16` |
+|  | [`Power/Axioms/CrossThetaFixedStock`](Trial/Power/Axioms/CrossThetaFixedStock.lean) | Fixed-stock cumulative-use comparisons across exponents |
+|  | [`Power/Axioms/CrossThetaFourFifthsThirtySecondGeneral`](Trial/Power/Axioms/CrossThetaFourFifthsThirtySecondGeneral.lean) | General-exponent cross-discount comparisons at `a = 4/5`, `g = 1/32` |
+|  | [`Power/Axioms/CrossThetaFreshFiveRoundSlice`](Trial/Power/Axioms/CrossThetaFreshFiveRoundSlice.lean) | Cross-exponent comparisons on a fresh five-round rational slice |
+|  | [`Power/Axioms/CrossThetaFreshFourRoundSlice`](Trial/Power/Axioms/CrossThetaFreshFourRoundSlice.lean) | Cross-discount comparisons on a fresh four-round rational slice |
+|  | [`Power/Axioms/CrossThetaFreshThreeRoundSlice`](Trial/Power/Axioms/CrossThetaFreshThreeRoundSlice.lean) | Cross-exponent comparisons on a fresh rational three-round slice |
+|  | [`Power/Axioms/CrossThetaNineTenthsTwentiethGeneral`](Trial/Power/Axioms/CrossThetaNineTenthsTwentiethGeneral.lean) | General-exponent cross-discount comparisons at `a = 9/10`, `g = 1/20` |
+|  | [`Power/Axioms/CrossThetaNonBalancedGeneral`](Trial/Power/Axioms/CrossThetaNonBalancedGeneral.lean) | General-exponent cross-discount comparisons on a non-balanced three-round slice |
+|  | [`Power/Axioms/CrossThetaSevenEighthsGeneral`](Trial/Power/Axioms/CrossThetaSevenEighthsGeneral.lean) | General-exponent cross-discount comparisons on a non-balanced three-round slice |
+|  | [`Power/Axioms/CrossThetaSeventeenEighteenthsThirtySixthGeneral`](Trial/Power/Axioms/CrossThetaSeventeenEighteenthsThirtySixthGeneral.lean) | General-exponent cross-discount comparisons at `a = 17/18`, `g = 1/36` |
+|  | [`Power/Axioms/CrossThetaSuffixUse`](Trial/Power/Axioms/CrossThetaSuffixUse.lean) | Cross-exponent suffix-use comparisons on the worked three-round slice |
+|  | [`Power/Axioms/CrossThetaThirteenFourteenthsTwentyEighthGeneral`](Trial/Power/Axioms/CrossThetaThirteenFourteenthsTwentyEighthGeneral.lean) | General-exponent cross-discount comparisons at `a = 13/14`, `g = 1/28` |
+|  | [`Power/Axioms/CrossThetaThreeFifthsThirtySecondGeneral`](Trial/Power/Axioms/CrossThetaThreeFifthsThirtySecondGeneral.lean) | General-exponent cross-discount comparisons at `a = 3/5`, `g = 1/32` |
+|  | [`Power/Axioms/CrossThetaThreeQuartersSixteenthGeneral`](Trial/Power/Axioms/CrossThetaThreeQuartersSixteenthGeneral.lean) | General-exponent cross-discount comparisons at `a = 3/4`, `g = 1/16` |
+|  | [`Power/Axioms/CrossThetaTwoThirdsSixteenthGeneral`](Trial/Power/Axioms/CrossThetaTwoThirdsSixteenthGeneral.lean) | General-exponent cross-discount comparisons at `a = 2/3`, `g = 1/16` |
+|  | [`Power/Axioms/CrossTupleCumulativeUse`](Trial/Power/Axioms/CrossTupleCumulativeUse.lean) | Cross-tuple cumulative-use comparisons of canonical plans |
+|  | [`Power/Axioms/FixedStateValueScale`](Trial/Power/Axioms/FixedStateValueScale.lean) | Scale and one-round formulas for the fixed-state value |
+|  | [`Power/Axioms/GeneralNoBanBoxTruncation`](Trial/Power/Axioms/GeneralNoBanBoxTruncation.lean) | Uniform sharp-rate truncation throughout the general strict-no-ban regime |
+|  | [`Power/Axioms/IndependentBitReleaseTime`](Trial/Power/Axioms/IndependentBitReleaseTime.lean) | The large-bit short-stay release time |
+|  | [`Power/Axioms/PlanCumulativeDiscountStatics`](Trial/Power/Axioms/PlanCumulativeDiscountStatics.lean) | Cumulative stock use across two discount parameters |
+|  | [`Power/Axioms/PlanCumulativeGainStatics`](Trial/Power/Axioms/PlanCumulativeGainStatics.lean) | Cumulative stock use across two gain parameters |
+|  | [`Power/Axioms/PlanCumulativeStockStatics`](Trial/Power/Axioms/PlanCumulativeStockStatics.lean) | Stock statics of cumulative canonical-plan use |
+|  | [`Power/Axioms/PlanCumulativeUse`](Trial/Power/Axioms/PlanCumulativeUse.lean) | Cumulative stock use across horizons |
+|  | [`Power/Axioms/PlanHorizonComparison`](Trial/Power/Axioms/PlanHorizonComparison.lean) | Exact common-date comparisons of canonical plans across horizons |
+|  | [`Power/Axioms/PlanHorizonExchangePrice`](Trial/Power/Axioms/PlanHorizonExchangePrice.lean) | Exchange brackets and optimal price across adjacent horizons |
+|  | [`Power/Axioms/PlanHorizonGrowth`](Trial/Power/Axioms/PlanHorizonGrowth.lean) | Exact one-step horizon growth of the canonical plan |
+|  | [`Power/Axioms/PlanHorizonMonotonicity`](Trial/Power/Axioms/PlanHorizonMonotonicity.lean) | Strict horizon monotonicity of the canonical two-rates plan |
+|  | [`Power/Axioms/PlanLossAccounting`](Trial/Power/Axioms/PlanLossAccounting.lean) | Loss accounting by dated stock use |
+|  | [`Power/Axioms/PlanPrefixAccounting`](Trial/Power/Axioms/PlanPrefixAccounting.lean) | Count-form accounting for prefixes of a round plan |
+|  | [`Power/Axioms/PlanPriceCoordinateAccounting`](Trial/Power/Axioms/PlanPriceCoordinateAccounting.lean) | Optimal-price coupling to coordinates on the canonical active tail |
+|  | [`Power/Axioms/PlanResidualAccounting`](Trial/Power/Axioms/PlanResidualAccounting.lean) | Residual-stock accounting for the canonical round plan |
+|  | [`Power/Axioms/PlanSuffixAccounting`](Trial/Power/Axioms/PlanSuffixAccounting.lean) | Exact residual, suffix and canonical-plan accounting identities |
+|  | [`Power/Axioms/PlanSupportAndUseDynamics`](Trial/Power/Axioms/PlanSupportAndUseDynamics.lean) | Support, active dates and dated-use dynamics of the canonical plan |
+|  | [`Power/Axioms/PlanSupportDiscountStatics`](Trial/Power/Axioms/PlanSupportDiscountStatics.lean) | Discount statics of the canonical active support |
+|  | [`Power/Axioms/PlanTruncationSharpness`](Trial/Power/Axioms/PlanTruncationSharpness.lean) | Sharp plan-coordinate truncation asymptotics |
+|  | [`Power/Axioms/PlanUseDynamics`](Trial/Power/Axioms/PlanUseDynamics.lean) | Sharp geometric truncation asymptotics for dated use |
+|  | [`Power/Axioms/PlanUseHorizonMonotonicity`](Trial/Power/Axioms/PlanUseHorizonMonotonicity.lean) | Horizon monotonicity of dated use |
+|  | [`Power/Axioms/PlanUseStatics`](Trial/Power/Axioms/PlanUseStatics.lean) | Stock and horizon statics of plan coordinates, use and active dates |
+|  | [`Power/Axioms/PlanValueMonotonicity`](Trial/Power/Axioms/PlanValueMonotonicity.lean) | Strict horizon dynamics of the canonical ban and optimal value |
+|  | [`Power/Axioms/ReciprocalGeomSum`](Trial/Power/Axioms/ReciprocalGeomSum.lean) | A quantitative surplus for reciprocal geometric say-sums |
+|  | [`Power/Axioms/StockChainTerminalLoss`](Trial/Power/Axioms/StockChainTerminalLoss.lean) | Terminal-inclusive losses for the concrete stock chain |
+|  | [`Power/Axioms/StockFixedStateStockStrict`](Trial/Power/Axioms/StockFixedStateStockStrict.lean) | Exact stock monotonicity of the fixed-state two-rates value |
+|  | [`Power/Axioms/TFormsAxiomT7a`](Trial/Power/Axioms/TFormsAxiomT7a.lean) | The second and third forms of Proposition 5 satisfy (T7a) |
+|  | [`Power/Axioms/TwoRates`](Trial/Power/Axioms/TwoRates.lean) | Two rates: the sums of a mere wait |
+|  | [`Power/Axioms/TwoRatesAStatics`](Trial/Power/Axioms/TwoRatesAStatics.lean) | Comparative statics in the count discount of the two-rates round value |
+|  | [`Power/Axioms/TwoRatesAccount`](Trial/Power/Axioms/TwoRatesAccount.lean) | Two rates: the account of a mere wait (Section 9) |
+|  | [`Power/Axioms/TwoRatesAccountAcyclic`](Trial/Power/Axioms/TwoRatesAccountAcyclic.lean) | Two rates: the account on finite plays and acyclic finite hierarchies |
+|  | [`Power/Axioms/TwoRatesAccountComparison`](Trial/Power/Axioms/TwoRatesAccountComparison.lean) | Comparison principles for the step-by-step account |
+|  | [`Power/Axioms/TwoRatesAccountFinite`](Trial/Power/Axioms/TwoRatesAccountFinite.lean) | Accounts on finite plays and height-bounded hierarchies |
+|  | [`Power/Axioms/TwoRatesAccountFiniteSharpness`](Trial/Power/Axioms/TwoRatesAccountFiniteSharpness.lean) | Sharpness of the finite-play account bounds |
+|  | [`Power/Axioms/TwoRatesAccountRegimes`](Trial/Power/Axioms/TwoRatesAccountRegimes.lean) | Constant-increment accounts: exact values and the three rate regimes |
+|  | [`Power/Axioms/TwoRatesAssetMarginal`](Trial/Power/Axioms/TwoRatesAssetMarginal.lean) | Marginal value of a delayed release on a mere wait |
+|  | [`Power/Axioms/TwoRatesAssetValue`](Trial/Power/Axioms/TwoRatesAssetValue.lean) | Exact value of a delayed release on a mere wait |
+|  | [`Power/Axioms/TwoRatesBanComparison`](Trial/Power/Axioms/TwoRatesBanComparison.lean) | Comparisons between the initial-ban and no-ban round candidates |
+|  | [`Power/Axioms/TwoRatesBanOptimality`](Trial/Power/Axioms/TwoRatesBanOptimality.lean) | Necessary and sufficient optimality conditions for the explicit ban candidate |
+|  | [`Power/Axioms/TwoRatesBanPlan`](Trial/Power/Axioms/TwoRatesBanPlan.lean) | The initial-ban regime for Theorem C in rounds |
+|  | [`Power/Axioms/TwoRatesBanned`](Trial/Power/Axioms/TwoRatesBanned.lean) | The banned-start regime for Theorem C in rounds |
+|  | [`Power/Axioms/TwoRatesBindingGain`](Trial/Power/Axioms/TwoRatesBindingGain.lean) | A small later loss still makes a promise pay |
+|  | [`Power/Axioms/TwoRatesBindingGainGeneral`](Trial/Power/Axioms/TwoRatesBindingGainGeneral.lean) | Binding gain for a general unit volume and every positive horizon |
+|  | [`Power/Axioms/TwoRatesCandFeasibility`](Trial/Power/Axioms/TwoRatesCandFeasibility.lean) | Feasibility of the explicit no-ban candidate across the ban threshold |
+|  | [`Power/Axioms/TwoRatesCandidateStatics`](Trial/Power/Axioms/TwoRatesCandidateStatics.lean) | Horizon and discount statics of the no-ban round candidate |
+|  | [`Power/Axioms/TwoRatesChoice`](Trial/Power/Axioms/TwoRatesChoice.lean) | A reduced two-rates stock choice under the soft candidate rule |
+|  | [`Power/Axioms/TwoRatesChoiceBounded`](Trial/Power/Axioms/TwoRatesChoiceBounded.lean) | Bounded promise sums for contracting choice counts |
+|  | [`Power/Axioms/TwoRatesChoiceWait`](Trial/Power/Axioms/TwoRatesChoiceWait.lean) | Two rates: choices during the wait in the hierarchy of one model |
+|  | [`Power/Axioms/TwoRatesChoices`](Trial/Power/Axioms/TwoRatesChoices.lean) | Two rates: choices during the wait and counts that grow |
+|  | [`Power/Axioms/TwoRatesContinuousCertificate`](Trial/Power/Axioms/TwoRatesContinuousCertificate.lean) | The global marginal-price certificate for the continuous-stock plan |
+|  | [`Power/Axioms/TwoRatesContinuousLeastLoss`](Trial/Power/Axioms/TwoRatesContinuousLeastLoss.lean) | Statement and API compatibility for continuous-stock least loss |
+|  | [`Power/Axioms/TwoRatesContinuousLeastLossAudit`](Trial/Power/Axioms/TwoRatesContinuousLeastLossAudit.lean) | An independent scaling audit for continuous-stock least loss |
+|  | [`Power/Axioms/TwoRatesContinuousLeastLossAux`](Trial/Power/Axioms/TwoRatesContinuousLeastLossAux.lean) | Analytic lemmas for the continuous-stock least-loss comparison |
+|  | [`Power/Axioms/TwoRatesContinuousLeastLossBounds`](Trial/Power/Axioms/TwoRatesContinuousLeastLossBounds.lean) | Least-loss optimality of the continuous-stock plan |
+|  | [`Power/Axioms/TwoRatesContinuousLeastLossFinal`](Trial/Power/Axioms/TwoRatesContinuousLeastLossFinal.lean) | Final least-loss comparison for the continuous-stock plan |
+|  | [`Power/Axioms/TwoRatesContinuousLeastLossFinalExplicit`](Trial/Power/Axioms/TwoRatesContinuousLeastLossFinalExplicit.lean) | Explicit-plan facts for the continuous least-loss comparison |
+|  | [`Power/Axioms/TwoRatesContinuousMarginal`](Trial/Power/Axioms/TwoRatesContinuousMarginal.lean) | The marginal-price certificate for the continuous-stock plan |
+|  | [`Power/Axioms/TwoRatesContinuousOptimality`](Trial/Power/Axioms/TwoRatesContinuousOptimality.lean) | Explicit value and loss quadrature for the continuous-stock certificate |
+|  | [`Power/Axioms/TwoRatesContinuousOptimalityAnalytic`](Trial/Power/Axioms/TwoRatesContinuousOptimalityAnalytic.lean) | Analytic infrastructure for the continuous-stock variational problem |
+|  | [`Power/Axioms/TwoRatesContinuousStatics`](Trial/Power/Axioms/TwoRatesContinuousStatics.lean) | Comparative statics of the continuous-stock threshold |
+|  | [`Power/Axioms/TwoRatesContinuousTheoremC`](Trial/Power/Axioms/TwoRatesContinuousTheoremC.lean) | The piecewise-exponential plan of the continuous-stock model |
+|  | [`Power/Axioms/TwoRatesConvexity`](Trial/Power/Axioms/TwoRatesConvexity.lean) | Convexity and uniqueness for the two-rates round stock |
+|  | [`Power/Axioms/TwoRatesCriticalContribution`](Trial/Power/Axioms/TwoRatesCriticalContribution.lean) | Critical boundedness by vertex contributions |
+|  | [`Power/Axioms/TwoRatesCycleAccount`](Trial/Power/Axioms/TwoRatesCycleAccount.lean) | Accounts on finite plays in finite graphs with cycles |
+|  | [`Power/Axioms/TwoRatesCycleAccountBellman`](Trial/Power/Axioms/TwoRatesCycleAccountBellman.lean) | Cyclic two-rate accounts: products and Bellman certificates |
+|  | [`Power/Axioms/TwoRatesCycleAccountBounded`](Trial/Power/Axioms/TwoRatesCycleAccountBounded.lean) | Uniform bounds for two-rate accounts on finite cyclic graphs |
+|  | [`Power/Axioms/TwoRatesCycleAccountBoundedAux`](Trial/Power/Axioms/TwoRatesCycleAccountBoundedAux.lean) | Bounded cyclic accounts: algebraic audit lemmas |
+|  | [`Power/Axioms/TwoRatesCycleAccountBoundedPaths`](Trial/Power/Axioms/TwoRatesCycleAccountBoundedPaths.lean) | Bounded two-rate accounts on finite cyclic graphs |
+|  | [`Power/Axioms/TwoRatesCycleAccountCritical`](Trial/Power/Axioms/TwoRatesCycleAccountCritical.lean) | Critical two-rate cycle accounts |
+|  | [`Power/Axioms/TwoRatesCycleAccountCriticalAux`](Trial/Power/Axioms/TwoRatesCycleAccountCriticalAux.lean) | The critical case for cyclic two-rate accounts |
+|  | [`Power/Axioms/TwoRatesCycleAccountCriticalBounded`](Trial/Power/Axioms/TwoRatesCycleAccountCriticalBounded.lean) | Boundedness in the critical two-rates case |
+|  | [`Power/Axioms/TwoRatesCycleAccountUnbounded`](Trial/Power/Axioms/TwoRatesCycleAccountUnbounded.lean) | Accounts on finite directed graphs with cycles |
+|  | [`Power/Axioms/TwoRatesCycleErasure`](Trial/Power/Axioms/TwoRatesCycleErasure.lean) | Cycle erasure for accounts on finite directed graphs |
+|  | [`Power/Axioms/TwoRatesDateStatics`](Trial/Power/Axioms/TwoRatesDateStatics.lean) | Comparative statics in the date of a two-rates round continuation |
+|  | [`Power/Axioms/TwoRatesDiscountLimits`](Trial/Power/Axioms/TwoRatesDiscountLimits.lean) | Boundary limits of the two-rates round discount parameter |
+|  | [`Power/Axioms/TwoRatesFixedStateBoundary`](Trial/Power/Axioms/TwoRatesFixedStateBoundary.lean) | Fixed-state value at the feasibility boundary |
+|  | [`Power/Axioms/TwoRatesFixedStateExistence`](Trial/Power/Axioms/TwoRatesFixedStateExistence.lean) | Existence of least-loss plans with a fixed initial count |
+|  | [`Power/Axioms/TwoRatesFixedStateFeasibility`](Trial/Power/Axioms/TwoRatesFixedStateFeasibility.lean) | Sharp feasibility boundaries for fixed-state round plans |
+|  | [`Power/Axioms/TwoRatesFixedStateGeneralGlobal`](Trial/Power/Axioms/TwoRatesFixedStateGeneralGlobal.lean) | The global fixed-stock minimiser of the two-round value for general `θ` |
+|  | [`Power/Axioms/TwoRatesFixedStateGeneralMinimizer`](Trial/Power/Axioms/TwoRatesFixedStateGeneralMinimizer.lean) | The exact fixed-stock minimiser of the two-round value for every `θ > 0` |
+|  | [`Power/Axioms/TwoRatesFixedStateGrowing`](Trial/Power/Axioms/TwoRatesFixedStateGrowing.lean) | Fixed-state plans with a growing count-discount factor |
+|  | [`Power/Axioms/TwoRatesFixedStateMinimizer`](Trial/Power/Axioms/TwoRatesFixedStateMinimizer.lean) | The exact fixed-stock minimiser of the two-round value at `θ = 1` |
+|  | [`Power/Axioms/TwoRatesFixedStateRegimes`](Trial/Power/Axioms/TwoRatesFixedStateRegimes.lean) | The two regimes of the two-round fixed-state optimum |
+|  | [`Power/Axioms/TwoRatesFixedStateStockValue`](Trial/Power/Axioms/TwoRatesFixedStateStockValue.lean) | Fixed-state least-loss value as a function of the stock bound |
+|  | [`Power/Axioms/TwoRatesFixedStateStructure`](Trial/Power/Axioms/TwoRatesFixedStateStructure.lean) | Structure of least-loss plans with a fixed initial count |
+|  | [`Power/Axioms/TwoRatesFixedStateValueConvexity`](Trial/Power/Axioms/TwoRatesFixedStateValueConvexity.lean) | Convexity of the fixed-state least-loss value in the initial count |
+|  | [`Power/Axioms/TwoRatesFixedStateValueGeometry`](Trial/Power/Axioms/TwoRatesFixedStateValueGeometry.lean) | Endpoint geometry of the fixed-state least-loss value |
+|  | [`Power/Axioms/TwoRatesFixedStateValueNotMonotone`](Trial/Power/Axioms/TwoRatesFixedStateValueNotMonotone.lean) | The fixed-stock two-round value is not globally monotone in the initial count |
+|  | [`Power/Axioms/TwoRatesGammaRange`](Trial/Power/Axioms/TwoRatesGammaRange.lean) | The A–C range in discount factors |
+|  | [`Power/Axioms/TwoRatesGeneralAccount`](Trial/Power/Axioms/TwoRatesGeneralAccount.lean) | The account along a general play |
+|  | [`Power/Axioms/TwoRatesGeneralHorizonBellman`](Trial/Power/Axioms/TwoRatesGeneralHorizonBellman.lean) | State-based Bellman recursion for finite-horizon stock plans |
+|  | [`Power/Axioms/TwoRatesGeneralHorizonRecursion`](Trial/Power/Axioms/TwoRatesGeneralHorizonRecursion.lean) | Recursive finite-horizon Bellman certificates for fixed-state stock plans |
+|  | [`Power/Axioms/TwoRatesGeneralMinimizerGlobal`](Trial/Power/Axioms/TwoRatesGeneralMinimizerGlobal.lean) | The global fixed-stock minimiser of the two-round value for every `θ > 0` |
+|  | [`Power/Axioms/TwoRatesGeneralOptimality`](Trial/Power/Axioms/TwoRatesGeneralOptimality.lean) | General marginal and exchange-bracket optimality conditions |
+|  | [`Power/Axioms/TwoRatesHoldFirst`](Trial/Power/Axioms/TwoRatesHoldFirst.lean) | Holding at date zero, then following a shorter plan |
+|  | [`Power/Axioms/TwoRatesHoldFirstFeasibility`](Trial/Power/Axioms/TwoRatesHoldFirstFeasibility.lean) | Exact feasibility and closed forms for hold-first round plans |
+|  | [`Power/Axioms/TwoRatesHorizonAsymptotics`](Trial/Power/Axioms/TwoRatesHorizonAsymptotics.lean) | Quantitative large-horizon asymptotics in the two-rates round model |
+|  | [`Power/Axioms/TwoRatesHorizonTail`](Trial/Power/Axioms/TwoRatesHorizonTail.lean) | Unbounded-horizon limits of the two-rates round closed forms |
+|  | [`Power/Axioms/TwoRatesHorizonTruncation`](Trial/Power/Axioms/TwoRatesHorizonTruncation.lean) | Explicit geometric truncation bounds for the two-rates optimal value |
+|  | [`Power/Axioms/TwoRatesIndependentBits`](Trial/Power/Axioms/TwoRatesIndependentBits.lean) | Independent bits under delay and growth |
+|  | [`Power/Axioms/TwoRatesInfMarginal`](Trial/Power/Axioms/TwoRatesInfMarginal.lean) | Marginal certificates at the unbounded horizon |
+|  | [`Power/Axioms/TwoRatesInitialAccount`](Trial/Power/Axioms/TwoRatesInitialAccount.lean) | Section 9: the initial account needed to honour a finite-horizon promise |
+|  | [`Power/Axioms/TwoRatesLaws`](Trial/Power/Axioms/TwoRatesLaws.lean) | Two rates: waits of all laws |
+|  | [`Power/Axioms/TwoRatesMetric`](Trial/Power/Axioms/TwoRatesMetric.lean) | Two-rates normalisation of the paper's long-term power |
+|  | [`Power/Axioms/TwoRatesOptimalBan`](Trial/Power/Axioms/TwoRatesOptimalBan.lean) | Optimality and full-stock use for the two-rates round problem |
+|  | [`Power/Axioms/TwoRatesOptimalDiscountEndpoints`](Trial/Power/Axioms/TwoRatesOptimalDiscountEndpoints.lean) | Discount endpoints and comparative statics of the canonical round optimum |
+|  | [`Power/Axioms/TwoRatesOptimalHorizon`](Trial/Power/Axioms/TwoRatesOptimalHorizon.lean) | The unbounded-horizon limit of the optimal two-rates round plan |
+|  | [`Power/Axioms/TwoRatesOptimalHorizonStatics`](Trial/Power/Axioms/TwoRatesOptimalHorizonStatics.lean) | The canonical infinite-horizon optimum and its comparative statics |
+|  | [`Power/Axioms/TwoRatesOptimalHorizonTruncation`](Trial/Power/Axioms/TwoRatesOptimalHorizonTruncation.lean) | Geometric truncation for the canonical two-rates optimum |
+|  | [`Power/Axioms/TwoRatesOptimalPolicy`](Trial/Power/Axioms/TwoRatesOptimalPolicy.lean) | The canonical optimal plan in the general-horizon two-rates choice rule |
+|  | [`Power/Axioms/TwoRatesOptimalPolicyMixing`](Trial/Power/Axioms/TwoRatesOptimalPolicyMixing.lean) | Exact finite-horizon stock-choice probabilities |
+|  | [`Power/Axioms/TwoRatesOptimalStatics`](Trial/Power/Axioms/TwoRatesOptimalStatics.lean) | Comparative statics of the optimal two-rates round value |
+|  | [`Power/Axioms/TwoRatesPlanDynamics`](Trial/Power/Axioms/TwoRatesPlanDynamics.lean) | Sharp plan-coordinate truncation and stabilisation of the optimal ban |
+|  | [`Power/Axioms/TwoRatesPlanScaleTruncation`](Trial/Power/Axioms/TwoRatesPlanScaleTruncation.lean) | Stock-scale invariance of optimal-plan truncation |
+|  | [`Power/Axioms/TwoRatesPlanStatics`](Trial/Power/Axioms/TwoRatesPlanStatics.lean) | Plan-level comparative statics for the two-rates round problem |
+|  | [`Power/Axioms/TwoRatesPlanTruncation`](Trial/Power/Axioms/TwoRatesPlanTruncation.lean) | Geometric truncation bounds for optimal plan coordinates |
+|  | [`Power/Axioms/TwoRatesPlayAccount`](Trial/Power/Axioms/TwoRatesPlayAccount.lean) | Two rates: the account along a general play and periodic factors |
+|  | [`Power/Axioms/TwoRatesPolicy`](Trial/Power/Axioms/TwoRatesPolicy.lean) | Two rates: what the candidate rules do on the stock |
+|  | [`Power/Axioms/TwoRatesReleaseBackward`](Trial/Power/Axioms/TwoRatesReleaseBackward.lean) | Backward induction for a finite-horizon release/wait asset |
+|  | [`Power/Axioms/TwoRatesReleaseTime`](Trial/Power/Axioms/TwoRatesReleaseTime.lean) | The short-stay optimal release time |
+|  | [`Power/Axioms/TwoRatesReleaseWaitDominance`](Trial/Power/Axioms/TwoRatesReleaseWaitDominance.lean) | Wait dominance in the finite-horizon release/wait recursion |
+|  | [`Power/Axioms/TwoRatesReleaseWaitStrict`](Trial/Power/Axioms/TwoRatesReleaseWaitStrict.lean) | Strict global optimality of waiting in the finite-horizon release problem |
+|  | [`Power/Axioms/TwoRatesRequiredFloor`](Trial/Power/Axioms/TwoRatesRequiredFloor.lean) | Section 9: required initial capital for every intermediate floor |
+|  | [`Power/Axioms/TwoRatesRoundClosedForms`](Trial/Power/Axioms/TwoRatesRoundClosedForms.lean) | Closed forms for the two-rates round candidates |
+|  | [`Power/Axioms/TwoRatesRoundKChoice`](Trial/Power/Axioms/TwoRatesRoundKChoice.lean) | The date-0 choice on a `K`-round two-rates stock |
+|  | [`Power/Axioms/TwoRatesRoundSuffixChoice`](Trial/Power/Axioms/TwoRatesRoundSuffixChoice.lean) | Choices between suffix plans at an arbitrary round date |
+|  | [`Power/Axioms/TwoRatesRounds`](Trial/Power/Axioms/TwoRatesRounds.lean) | Two rates: Theorem C in rounds — the exchange condition |
+|  | [`Power/Axioms/TwoRatesScaleInvariance`](Trial/Power/Axioms/TwoRatesScaleInvariance.lean) | Scale invariance of the two-rates round problem |
+|  | [`Power/Axioms/TwoRatesSharpTruncation`](Trial/Power/Axioms/TwoRatesSharpTruncation.lean) | Sharp geometric asymptotics for the canonical two-rates optimum |
+|  | [`Power/Axioms/TwoRatesStatePath`](Trial/Power/Axioms/TwoRatesStatePath.lean) | Two rates: the account along a path versus a state-only account |
+|  | [`Power/Axioms/TwoRatesStepAccount`](Trial/Power/Axioms/TwoRatesStepAccount.lean) | Section 9: the recursive-contract account on a mere wait |
+|  | [`Power/Axioms/TwoRatesStepRule`](Trial/Power/Axioms/TwoRatesStepRule.lean) | Section 9: the step-by-step account rule as a finite telescope |
+|  | [`Power/Axioms/TwoRatesStoppingChoice`](Trial/Power/Axioms/TwoRatesStoppingChoice.lean) | Section 9(C): finite-horizon Bellman choice on a finite chain |
+|  | [`Power/Axioms/TwoRatesSuffixDP`](Trial/Power/Axioms/TwoRatesSuffixDP.lean) | A dynamic-programming splice for general-horizon round plans |
+|  | [`Power/Axioms/TwoRatesSuffixDPConverse`](Trial/Power/Axioms/TwoRatesSuffixDPConverse.lean) | The converse Bellman splice on a fixed prefix |
+|  | [`Power/Axioms/TwoRatesThetaStatics`](Trial/Power/Axioms/TwoRatesThetaStatics.lean) | Comparative statics in the loss exponent on small-stock round problems |
+|  | [`Power/Axioms/TwoRatesUniformStockTruncation`](Trial/Power/Axioms/TwoRatesUniformStockTruncation.lean) | Uniform stock-scale truncation bounds for the two-rates optimum |
+|  | [`Power/Axioms/TwoRatesVaryingAccount`](Trial/Power/Axioms/TwoRatesVaryingAccount.lean) | Section 9(A): varying step factors, with the indexing made precise |
+|  | [`Power/Axioms/TwoRatesWait`](Trial/Power/Axioms/TwoRatesWait.lean) | Two rates: the mere wait in the metric of the main theorem |
+|  | [`Power/Axioms/TwoRatesWorkedProbabilities`](Trial/Power/Axioms/TwoRatesWorkedProbabilities.lean) | Exact probabilities for the two worked two-rates choices |
+|  | [`Power/Axioms/TwoRoundBoundaryDerivatives`](Trial/Power/Axioms/TwoRoundBoundaryDerivatives.lean) | One-sided derivatives of the two-round minimiser at the regime boundary |
+|  | [`Power/Axioms/TwoRoundBoundaryMinimizerOneSided`](Trial/Power/Axioms/TwoRoundBoundaryMinimizerOneSided.lean) | One-sided derivatives of the packaged two-round minimiser |
+|  | [`Power/Axioms/TwoRoundMinimizerStatics`](Trial/Power/Axioms/TwoRoundMinimizerStatics.lean) | Comparative statics of the explicit two-round fixed-stock minimiser |
+|  | [`Power/Axioms/TwoRoundMinimizerStockStatics`](Trial/Power/Axioms/TwoRoundMinimizerStockStatics.lean) | Stock comparative statics of the exact two-round minimiser |
+|  | [`Power/Axioms/TwoRoundMinimumValueAStatics`](Trial/Power/Axioms/TwoRoundMinimumValueAStatics.lean) | The two-round minimum value and its count-discount statics |
+|  | [`Power/Axioms/UniformBanBox`](Trial/Power/Axioms/UniformBanBox.lean) | A uniform truncation bound on a compact strict-ban box |
+|  | [`Power/Axioms/UniformBoxTruncation`](Trial/Power/Axioms/UniformBoxTruncation.lean) | A uniform truncation bound on an explicit two-rates parameter box |
+|  | [`Power/Axioms/UniformDiscountStockTruncation`](Trial/Power/Axioms/UniformDiscountStockTruncation.lean) | Uniform no-ban truncation with varying discount and stock |
+|  | [`Power/Axioms/UniformNoBanBox`](Trial/Power/Axioms/UniformNoBanBox.lean) | Uniform truncation throughout the small-discount no-ban regime |
+|  | [`Power/Axioms/WaitWeightBinomialConvolutions`](Trial/Power/Axioms/WaitWeightBinomialConvolutions.lean) | Binomial generating transforms and binomial convolutions of wait weights |
+|  | [`Power/Axioms/WaitWeightCasoratian`](Trial/Power/Axioms/WaitWeightCasoratian.lean) | The exact Casoratian of the wait-weight recurrence |
+|  | [`Power/Axioms/WaitWeightConvexityAudit`](Trial/Power/Axioms/WaitWeightConvexityAudit.lean) | Horizon convexity of wait weights: counterexamples and a sharp repair |
+|  | [`Power/Axioms/WaitWeightCrossConvolution`](Trial/Power/Axioms/WaitWeightCrossConvolution.lean) | Cross and alternating convolutions of wait weights |
+|  | [`Power/Axioms/WaitWeightCrossRatio`](Trial/Power/Axioms/WaitWeightCrossRatio.lean) | Telescoping sum and cross-ratio product laws for wait weights |
+|  | [`Power/Axioms/WaitWeightDecomposition`](Trial/Power/Axioms/WaitWeightDecomposition.lean) | Decomposition of wait weights at an arbitrary split |
+|  | [`Power/Axioms/WaitWeightEighteenthMomentAndNinthBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightEighteenthMomentAndNinthBinomialIndexMoments.lean) | Eighteenth wait-weight moment and ninth index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightEighthMomentAndWeightedConvolutions`](Trial/Power/Axioms/WaitWeightEighthMomentAndWeightedConvolutions.lean) | Eighth wait-weight moment, weighted convolutions and alternating weighted sums |
+|  | [`Power/Axioms/WaitWeightEleventhMoment`](Trial/Power/Axioms/WaitWeightEleventhMoment.lean) | Eleventh wait-weight moment |
+|  | [`Power/Axioms/WaitWeightFifteenthMomentAndSixthBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightFifteenthMomentAndSixthBinomialIndexMoments.lean) | Fifteenth wait-weight moment and sixth index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightFoldBridge`](Trial/Power/Axioms/WaitWeightFoldBridge.lean) | Wait-weight coordinates for the stock losses and fold thresholds |
+|  | [`Power/Axioms/WaitWeightFourteenthMomentAndFifthBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightFourteenthMomentAndFifthBinomialIndexMoments.lean) | Fourteenth wait-weight moment and fifth index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightFourthMoment`](Trial/Power/Axioms/WaitWeightFourthMoment.lean) | Fourth- and fifth-moment identities and weighted cumulative sums for wait weights |
+|  | [`Power/Axioms/WaitWeightGapAudit`](Trial/Power/Axioms/WaitWeightGapAudit.lean) | Gap audit: scaling and order-free bounds for `waitWeight` |
+|  | [`Power/Axioms/WaitWeightHorizonMonotonicity`](Trial/Power/Axioms/WaitWeightHorizonMonotonicity.lean) | Horizon monotonicity of wait weights: a counterexample and a repair |
+|  | [`Power/Axioms/WaitWeightMinMax`](Trial/Power/Axioms/WaitWeightMinMax.lean) | Min–max envelopes for wait weights |
+|  | [`Power/Axioms/WaitWeightMomentsAndProduct`](Trial/Power/Axioms/WaitWeightMomentsAndProduct.lean) | Second-moment and product identities for wait weights |
+|  | [`Power/Axioms/WaitWeightNewIdentities`](Trial/Power/Axioms/WaitWeightNewIdentities.lean) | New exact identities and comparison laws for wait weights |
+|  | [`Power/Axioms/WaitWeightNineteenthMomentAndTenthBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightNineteenthMomentAndTenthBinomialIndexMoments.lean) | Nineteenth wait-weight moment and tenth index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightNinthMoment`](Trial/Power/Axioms/WaitWeightNinthMoment.lean) | Ninth-moment identities for wait weights |
+|  | [`Power/Axioms/WaitWeightRatioAudit`](Trial/Power/Axioms/WaitWeightRatioAudit.lean) | Exact one-step residuals and ratio forms for wait weights |
+|  | [`Power/Axioms/WaitWeightRatioLimits`](Trial/Power/Axioms/WaitWeightRatioLimits.lean) | Division-free wait-weight factorisation and ratio limits |
+|  | [`Power/Axioms/WaitWeightResidualIdentities`](Trial/Power/Axioms/WaitWeightResidualIdentities.lean) | Residual factorisations and lagged Casoratians for wait weights |
+|  | [`Power/Axioms/WaitWeightSecondBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightSecondBinomialIndexMoments.lean) | Second index-weighted binomial moments of wait weights |
+|  | [`Power/Axioms/WaitWeightSecondOrder`](Trial/Power/Axioms/WaitWeightSecondOrder.lean) | The second-order recurrence for wait weights |
+|  | [`Power/Axioms/WaitWeightSeventeenthMomentAndEighthBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightSeventeenthMomentAndEighthBinomialIndexMoments.lean) | Seventeenth wait-weight moment and eighth index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightSeventhMoment`](Trial/Power/Axioms/WaitWeightSeventhMoment.lean) | Seventh-moment identities for wait weights |
+|  | [`Power/Axioms/WaitWeightSixteenthMomentAndSeventhBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightSixteenthMomentAndSeventhBinomialIndexMoments.lean) | Sixteenth wait-weight moment and seventh index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightSixthMoment`](Trial/Power/Axioms/WaitWeightSixthMoment.lean) | Sixth-moment identities, alternating weighted sums and weighted convolutions for wait weights |
+|  | [`Power/Axioms/WaitWeightSumConvolution`](Trial/Power/Axioms/WaitWeightSumConvolution.lean) | Finite generating sums, alternating sums and a convolution law for wait weights |
+|  | [`Power/Axioms/WaitWeightTenthMomentAndWeightedBinomials`](Trial/Power/Axioms/WaitWeightTenthMomentAndWeightedBinomials.lean) | Tenth wait-weight moment and index-weighted binomial generating identities |
+|  | [`Power/Axioms/WaitWeightThirdMoment`](Trial/Power/Axioms/WaitWeightThirdMoment.lean) | Third-moment identities for wait weights |
+|  | [`Power/Axioms/WaitWeightThirteenthMomentAndFourthBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightThirteenthMomentAndFourthBinomialIndexMoments.lean) | Thirteenth wait-weight moment and fourth index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightTwelfthMomentAndThirdBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightTwelfthMomentAndThirdBinomialIndexMoments.lean) | Twelfth wait-weight moment and third index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightTwentiethMomentAndEleventhBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightTwentiethMomentAndEleventhBinomialIndexMoments.lean) | Twentieth wait-weight moment and eleventh index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightTwentyFirstMomentAndTwelfthBinomialIndexMoments`](Trial/Power/Axioms/WaitWeightTwentyFirstMomentAndTwelfthBinomialIndexMoments.lean) | Twenty-first wait-weight moment and twelfth index-weighted binomial moments |
+|  | [`Power/Axioms/WaitWeightWeightedSelfConvolution`](Trial/Power/Axioms/WaitWeightWeightedSelfConvolution.lean) | Weighted self-convolution and mixed weighted sums of wait weights |
+|  | [`Power/Axioms/WorkedGeneralNoBanFiftyFiveSixtyFourths`](Trial/Power/Axioms/WorkedGeneralNoBanFiftyFiveSixtyFourths.lean) | A rational worked instance in the general strict-no-ban box |
+|  | [`Power/Axioms/WorkedGeneralThetaMinimiser`](Trial/Power/Axioms/WorkedGeneralThetaMinimiser.lean) | A worked rational instance of the general-`θ` two-round minimiser at `θ = 3` |
+|  | [`Power/Axioms/WorkedSharpTruncation`](Trial/Power/Axioms/WorkedSharpTruncation.lean) |  |
+|  | [`Power/Axioms/WorkedSharpTruncationEightNinths`](Trial/Power/Axioms/WorkedSharpTruncationEightNinths.lean) | A third rational worked instance of sharp plan truncation |
+|  | [`Power/Axioms/WorkedSharpTruncationFifteenSixteenths`](Trial/Power/Axioms/WorkedSharpTruncationFifteenSixteenths.lean) | A second rational worked instance of sharp plan truncation |
 
 ### Moves that take time: the SemiMarkov and the Tick domain
 
@@ -2907,9 +4056,29 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | P | [`Axiomatics/Steps`](SafeAgents/Axiomatics/Steps.lean) | Functional-equation steps on values: F1, F2, F3, F4, F7, U4, U5 and X1 |
 | P | [`Axiomatics/Translation`](SafeAgents/Axiomatics/Translation.lean) | The translation step on a half-line: X2 |
 
+## The metric of the published note
+
+### Concrete numbers marked by hand in the paper
+
+Do the rounded numbers and example values marked by hand in the paper agree with the theorems?
+
+* **Read first**: `ByHandChecksAnalytic` (logarithm and exponential certificates), `ByHandChecksDiscrepancies` (the 0.76 round-off for X109 and the X121 number), `ByHandChecksNumeric` (root-mean-square and soft-rule numbers), `ByHandChecksVolume` (the door volume count, the exponential bound and a base-two logarithm bound).
+* Notes: [`weighted-metric`](notes/weighted-metric.md).
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+|  | [`Power/ByHandChecksAnalytic`](Trial/Power/ByHandChecksAnalytic.lean) |  |
+|  | [`Power/ByHandChecksAudit`](Trial/Power/ByHandChecksAudit.lean) | Definitional-fidelity checks for the remaining by-hand claims |
+|  | [`Power/ByHandChecksBridges`](Trial/Power/ByHandChecksBridges.lean) |  |
+|  | [`Power/ByHandChecksDiscrepancies`](Trial/Power/ByHandChecksDiscrepancies.lean) |  |
+|  | [`Power/ByHandChecksDoors`](Trial/Power/ByHandChecksDoors.lean) |  |
+|  | [`Power/ByHandChecksNumeric`](Trial/Power/ByHandChecksNumeric.lean) |  |
+|  | [`Power/ByHandChecksStock`](Trial/Power/ByHandChecksStock.lean) | Continuous-stock closed forms in the paper's original rates |
+|  | [`Power/ByHandChecksVolume`](Trial/Power/ByHandChecksVolume.lean) |  |
+
 ## Same definition, two names
 
-100 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+221 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -2922,8 +4091,17 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `Births.copies` (`Trial/Power/BirthsLevelForm`) | `Births.scaled` (`Trial/Power/BirthsMeansScale`), `Pool.scale` (`Trial/AxiomPool/AcrossHumans`) |  |
 | `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`), `CIRL.Talked.always` (`Trial/CIRL/VersionsWishes`), `OpenOthers.Bound.same` (`Trial/Levels/VersionsLeast`), `Mind.CostTime.PutOff.rule` (`Trial/Mind/VersionsCostTimeEx`) | data of examples |
 | `BldgExample.chi` (`SafeAgents/Levels/Hierarchy`) | `RevisionExample.chi` (`SafeAgents/Levels/Revision`) | data of examples |
-| `Constrained.joint` (`Trial/Rules/TeamRule`) | `Others.apart` (`Trial/AxiomPool/OthersAtOnce`) | the same words for different types |
+| `CandidatePolicyHomotopy.strengthGraph` (`Trial/Power/OwnReference/CandidatePolicyHomotopy`) | `StockChain.OwnFixedPoint.M4Closure.graphOn` (`Trial/Power/OwnReference/StockOwnCompletedClosure`) | the same words for different types |
+| `CompactSelection.PicksLeastHarm` (`Trial/Rules/EndlessHarmCompact`) | `LeastValueSelection.PicksLeastFit` (`Trial/Rules/EndlessHarmLeastValue`), `OpenHier.FittingSelection.PicksLeastFitting` (`Trial/Rules/EndlessHarmSelection`), `OpenHier.SelectionSymmetry.PicksLeast` (`Trial/Rules/EndlessHarmSymmetry`), `OpenHier.EndlessHarm.SelectionBoundary.PicksLeastValueAmong` (`Trial/Rules/EndlessHarmBoundary`) | in rounds and on hierarchies |
+| `Constrained.ParGeneralOwnHomotopy.parScale` (`Trial/Power/OwnReference/ParGeneralOwnHomotopy`) | `TwoRates.RoundSoftStrengthHomotopy.roundSoftScalePar` (`Trial/Power/OwnReference/RoundSoftStrengthHomotopy`) |  |
+| `Constrained.Rating.meanBy` (`Trial/Rules/AppraisalLaws`) | `Ledger.TwoPersonOffers.avg` (`Trial/Rules/LedgerTwoPersonOffers`) | the same words for different types |
+| `Constrained.SwitchOwn.stopFixedUnit` (`Trial/Power/OwnReference/SwitchGeneralStop`) | `SwitchOwnTopological.ComparativeStatics.fixedUnit` (`Trial/Power/OwnReference/AggregationComparativeStatics`) |  |
+| `Constrained.discCount` (`Trial/Rules/Promise`) | `TwoRates.geomTail` (`Trial/Power/Axioms/TwoRates`) |  |
+| `Constrained.joint` (`Trial/Rules/TeamRule`) | `Others.apart` (`Trial/AxiomPool/OthersAtOnce`), `Others.DummySides.profileLot` (`Trial/AxiomPool/OthersDummySides`), `Others.Majority.profileLot` (`Trial/AxiomPool/OthersMajority`), `Others.ManyContest.piLot` (`Trial/AxiomPool/OthersManyPlay`), `Others.Parity.profileLot` (`Trial/AxiomPool/OthersParityTables`) |  |
+| `Constrained.shortfall` (`SafeAgents/Rules/ConstrainedFamily`) | `SwitchOwnTopological.charge` (`Trial/Power/OwnReference/SwitchOwnTopological`) |  |
 | `CountObject.onSemiMarkov` (`SafeAgents/Power/CountSM`) | `IPObject.onRound` (`SafeAgents/Power/Axioms/OnRound`) | the same words for different types |
+| `CountedAggTime.lowAt` (`Trial/Power/BirthsCountedAggTime`) | `CountedTime.lowAt` (`Trial/Power/BirthsCountedTime`) | the same words for different types |
+| `CountedExtension.extendAliveWith` (`Trial/Power/BirthsCountedExtension`) | `CountedLife.extendPower` (`Trial/Power/BirthsCountedLifeVerdicts`) | the same words for different types |
 | `EventGameForm.Succ` (`SafeAgents/Core/Fin`) | `SMInstT.Link` (`SafeAgents/Power/Axioms/SMInstTLinked`) | the same words for different types |
 | `EventGameForm.Timed` (`SafeAgents/Models/Domains/SemiMarkov`) | `KernelForm.Timed` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.capCount` (`SafeAgents/Analyst/Interp`) | `EventGameForm.capCountR` (`Trial/Analyst/RealExp`) | whole and real exponents |
@@ -2939,36 +4117,107 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `EventGameForm.menuAt` (`SafeAgents/Core/Fin`) | `KernelForm.menuAt` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.pathLawFrom` (`SafeAgents/Core/Fin`) | `KernelForm.pathLawFrom` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.weight` (`SafeAgents/Core/Fin`) | `KernelForm.weight` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
+| `Events.BlockCombinatorics.inducedDraw` (`Trial/Rules/RoughBlockCombinatorics`) | `Events.BlockCorrelation.induced` (`Trial/Rules/RoughBoundedDifferences`), `Events.RandomBlocks.inducedErrors` (`Trial/Rules/RoughRandomBlocks`), `Ledger.ManyPersonComparison.liftState` (`Trial/Rules/LedgerManyPersonComparison`) |  |
+| `FunctionalRules.logistic` (`Trial/Power/OwnReference/FunctionalRules`) | `StockChain.OwnFixedPoint.NoDiscount.stockLogistic` (`Trial/Power/OwnReference/StockOwnNoDiscount`) |  |
 | `GoalFree.AxiomsShared` (`SafeAgents/GoalFree/Situations`) | `GoalFree.ProspectShared` (`SafeAgents/GoalFree/Prospects`) | one list for two classes of situations |
+| `GoalFree.chainNext` (`Trial/GoalFree/RevealChain`) | `Steerability.weightOneTwo` (`Trial/Steer/StrategicFleetIndep`) | the same words for different types |
 | `GoalFree.echo` (`Trial/GoalFree/VersionsEndStateExamples`) | `Others.pennies` (`Trial/AxiomPool/OthersAtOnce`), `CIRL.TwoButtons.left` (`Trial/CIRL/VersionsBeliefTwo`), `Constrained.Course.mine` (`Trial/Rules/LedgerAheadLimits`), `Entity.Team.fixed` (`Trial/Levels/EntityTeamEx`), `EntryCount.Halves.rows` (`Trial/Levels/FamilyCount`), `Mind.Urn.bet` (`Trial/Mind/VersionsLawSet`) | data of examples |
 | `GoalSet.par` (`SafeAgents/Models/Domains/Parallel/Product`) | `GoalSet.prod` (`SafeAgents/Models/Domains/Operations`) | the same words for different types |
+| `HierExample.matchStart` (`Trial/Rules/HierOverseerConvexity`) | `OverseerConvexObstruction.MatchData.matchStart` (`Trial/Rules/HierOverseerLotteryObstruction`) |  |
 | `HierMetric.Same` (`SafeAgents/Power/WholeMetricNumbers`) | `HierMetricTop.Same` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
 | `HierProposal.Unseen` (`Trial/Rules/OverseerPlans`) | `OpenHier.Hides` (`Trial/Rules/VersionsHiddenHier`), `Constrained.Proposal.Unseen` (`Trial/Rules/VersionsHidden`) | in rounds and on hierarchies |
 | `HierProposal.deficitFor` (`Trial/Rules/HierGroups`) | `Constrained.Proposal.deficitFor` (`Trial/Rules/OverseersGroup`) | in rounds and on hierarchies |
+| `HierProposal.meanAct` (`SafeAgents/Rules/HierProposal`) | `Events.Bernstein.axisMean` (`Trial/Rules/RoughBernstein`) | in rounds and on hierarchies |
 | `HierProposal.ordersAt` (`SafeAgents/Rules/HierProposal`) | `HierOverseer.ordersAt` (`Trial/Rules/HierGroups`) | in rounds and on hierarchies |
 | `HierProposal.otherCost` (`Trial/Rules/HierPromise`) | `HierProposal.price` (`Trial/Rules/HierPrincipals`) | in rounds and on hierarchies |
 | `HierProposal.unprevented` (`SafeAgents/Rules/HierProposal`) | `Constrained.Proposal.unprevented` (`SafeAgents/Rules/Proposal`) | in rounds and on hierarchies |
 | `HierProposal.worth` (`Trial/Rules/HierPrincipals`) | `Constrained.Proposal.worth` (`Trial/Rules/PrincipalsRule`) | in rounds and on hierarchies |
+| `Hierarchy.mapDur` (`SafeAgents/Power/RandMetricSure`) | `Hierarchy.relabel` (`Trial/Rules/RoughRelabel`), `Hierarchy.relabelActions` (`Trial/Rules/RoughMatchedMenus`) |  |
 | `Hierarchy.nextData` (`SafeAgents/Power/WholeLowHier`) | `Hierarchy.nextDataTop` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
 | `I6aMono.tgs` (`SafeAgents/Power/Axioms/I6aMonoGadget`) | `TickPowMono.tg` (`SafeAgents/Power/Axioms/TickPowMono`) | the same words for different types |
 | `KernelForm.OnMenu` (`SafeAgents/Measurable/Form`) | `StatePolicy.OnMenu` (`SafeAgents/Core/Fin`) | the finite and the measurable layer have a game form each |
 | `KindCountObject.pure` (`SafeAgents/Power/CountKind`) | `KindTimeCountObject.pure` (`Trial/Power/VersionsKindTime`) | the same words for different types |
+| `LeastValueSelection.PicksLeastOn` (`Trial/Rules/EndlessHarmLeastValue`) | `SelectionRule.IsHarmLeast` (`Trial/Rules/EndlessHarmChoice`), `OpenHier.FittingSelection.PicksLeastValueOn` (`Trial/Rules/EndlessHarmSelection`) | in rounds and on hierarchies |
+| `LeastValueSelection.PicksLeastValue` (`Trial/Rules/EndlessHarmLeastValue`) | `OpenHier.FittingSelection.PicksLeastValue` (`Trial/Rules/EndlessHarmSelection`) | in rounds and on hierarchies |
+| `Ledger.TwoPersonCenteredThreeBranch.negY0` (`Trial/Rules/LedgerTwoPersonCenteredThreeBranch`) | `Ledger.TwoPersonCenteredThreeExact.y0` (`Trial/Rules/LedgerTwoPersonCenteredThreeExact`) |  |
+| `Ledger.TwoPersonCenteredThreeBranch.quadValue` (`Trial/Rules/LedgerTwoPersonCenteredThreeBranch`) | `Ledger.TwoPersonCenteredThreeExact.rq` (`Trial/Rules/LedgerTwoPersonCenteredThreeExact`) |  |
+| `Ledger.TwoPersonMetric.radialValue` (`Trial/Rules/LedgerTwoPersonMetric`) | `Ledger.TwoPersonStructure.centerValue` (`Trial/Rules/LedgerTwoPersonStructure`) |  |
+| `Ledger.TwoPersonMetric.scaleOffer` (`Trial/Rules/LedgerTwoPersonMetric`) | `Ledger.TwoPersonStructure.scaleOffer` (`Trial/Rules/LedgerTwoPersonStructure`) |  |
+| `Ledger.TwoPersonMetric.scaleState` (`Trial/Rules/LedgerTwoPersonMetric`) | `Ledger.TwoPersonStructure.scaleState` (`Trial/Rules/LedgerTwoPersonStructure`) |  |
+| `Ledger.TwoPersonNormalForm.ShiftVector.validVectors` (`Trial/Rules/LedgerTwoPersonNormalForm`) | `Ledger.TwoPersonReducedNormalForm.ReducedVector.validVectors` (`Trial/Rules/LedgerTwoPersonReducedNormalForm`) | the same words for different types |
+| `Ledger.TwoPersonNormalForm.ShiftVector.vectorBox` (`Trial/Rules/LedgerTwoPersonNormalForm`) | `Ledger.TwoPersonReducedNormalForm.ReducedVector.vectorBox` (`Trial/Rules/LedgerTwoPersonReducedNormalForm`) | the same words for different types |
+| `Ledger.byBit` (`Trial/Rules/LedgerMany`) | `Ledger.ManyPersonComparison.pullbackOffer` (`Trial/Rules/LedgerManyPersonComparison`) | the same words for different types |
 | `LevelCEndPow.randSpec` (`SafeAgents/Power/Axioms/LevelCEndPow`) | `selCVRand` (`Trial/Power/LevelCSelection`) | data of examples |
+| `Lives.humans` (`Trial/Power/WeightedLives`) | `RandomCountBridge.pairsLaw` (`Trial/Power/UncertainRandomCountBridge`) | the same words for different types |
 | `Mind.forgetReading` (`Trial/Mind/VersionsSensor`) | `SeveralEx.dropA` (`Trial/Analyst/SeveralEx`) | the same words for different types |
 | `Mind.iidChance` (`SafeAgents/Mind/Code`) | `NoisySensor.act` (`SafeAgents/Analyst/BeliefImage`), `SMGadget.pol` (`SafeAgents/Power/Axioms/SMGadgets`), `SMMulti.pol` (`SafeAgents/Power/Axioms/SMMultiGadget`), `TickGadget.pol` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickMulti.pol` (`SafeAgents/Power/Axioms/P5aExpTickGadget`), `TickWaitGadget.pol` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`), `Mind.Coin.chance` (`SafeAgents/Mind/Belief`) | data of examples |
 | `Move.forget` (`SafeAgents/Aspiration/Rule`) | `Move.fst` (`SafeAgents/Models/Domains/RoundCopy`), `Mind.Move.forgetInfo` (`SafeAgents/Mind/Belief`) | the same words for different types |
-| `Museum.at'` (`Trial/Power/RefineTimeExample`) | `Pile.sit` (`Trial/Rules/RoughTables`), `Rough.sit` (`Trial/Rules/RoughGrowsWorld`), `Rough.spot` (`Trial/Rules/RoughTrees`) | the same words for different types |
+| `Museum.at'` (`Trial/Power/RefineTimeExample`) | `Pile.sit` (`Trial/Rules/RoughTables`), `Rough.sit` (`Trial/Rules/RoughGrowsWorld`), `Rough.spot` (`Trial/Rules/RoughTrees`), `RoughMenu.sit` (`Trial/Rules/RoughMenuMismatch`), `OpenHier.CyclicLevelReadingKernel.cyclicSit` (`Trial/Rules/EndlessCyclicLevelReadingKernel`), `OpenHier.GeneralChainLevelReadingKernel.sit` (`Trial/Rules/EndlessChainLevelReadingKernelN`) | in rounds and on hierarchies |
+| `OpenHier.ChainLevelReadingKernel.canonicalChainLevel` (`Trial/Rules/EndlessChainLevelReadingKernel`) | `OpenHier.ChainNonunique.chainCanonicalLevel` (`Trial/Rules/EndlessChainNonunique`) | in rounds and on hierarchies |
+| `OpenHier.ChainLevelReadingKernel.chainLevelData` (`Trial/Rules/EndlessChainLevelReadingKernel`) | `OpenHier.TargetReadingChain.targetLevelData` (`Trial/Rules/EndlessTargetReadingChain`) | in rounds and on hierarchies |
+| `OpenHier.CyclicLevelReadingKernel.cyclicUniformPolicy` (`Trial/Rules/EndlessCyclicLevelReadingKernel`) | `OpenHier.GeneralChainLevelReadingKernel.uniformPolicyN` (`Trial/Rules/EndlessChainLevelReadingKernelN`), `Others.CorrelatedMany.fairLaws` (`Trial/AxiomPool/OthersCorrelatedMany`), `Others.Majority.uniformLaw` (`Trial/AxiomPool/OthersMajority`) | in rounds and on hierarchies |
+| `OpenHier.CyclicScalarFixedPoints.cyclicDomain` (`Trial/Rules/EndlessCyclicScalarFixedPoints`) | `OpenHier.GeneralChainProductContraction.generalChainDomain` (`Trial/Rules/EndlessChainGeneralProductContraction`) | in rounds and on hierarchies |
+| `OpenHier.EndlessChain.chainData` (`Trial/Rules/EndlessChain`) | `OpenHier.EndlessTripleChain.tripleData` (`Trial/Rules/EndlessTripleChain`) | in rounds and on hierarchies |
+| `OpenHier.EndlessChain.chainModel` (`Trial/Rules/EndlessChain`) | `OpenHier.EndlessTripleChain.tripleModel` (`Trial/Rules/EndlessTripleChain`), `OpenHier.FeedbackCycle.cycleModel` (`Trial/Rules/EndlessConstantBaseline`) | in rounds and on hierarchies |
+| `OpenHier.EndlessHarm.PicksLeastValue` (`Trial/Rules/EndlessHarm`) | `OpenHier.EndlessHarm.ArbitraryFamily.PicksLeastHome` (`Trial/Rules/EndlessHarmFamily`) | in rounds and on hierarchies |
+| `OpenHier.EndlessMultiRoom.vals` (`Trial/Rules/EndlessMultiRoom`) | `OpenHier.EndlessRoom.vals` (`Trial/Rules/EndlessRoom`), `OpenHier.EndlessRoomDifferent.vals` (`Trial/Rules/EndlessRoomDifferent`) | in rounds and on hierarchies |
+| `OpenHier.EndlessRoom.goalsAdd` (`Trial/Rules/EndlessRoom`) | `OpenHier.EndlessRoomDifferent.goalsAdd` (`Trial/Rules/EndlessRoomDifferent`) | in rounds and on hierarchies |
+| `OpenHier.EndlessRoom.oneModel` (`Trial/Rules/EndlessRoom`) | `OpenHier.EndlessRoomDifferent.oneModel` (`Trial/Rules/EndlessRoomDifferent`) | in rounds and on hierarchies |
+| `OpenHier.EndlessRoom.roomData` (`Trial/Rules/EndlessRoom`) | `OpenHier.EndlessRoomDifferent.roomData` (`Trial/Rules/EndlessRoomDifferent`) | in rounds and on hierarchies |
+| `OpenHier.PoweredChain.lowerPower` (`Trial/Rules/EndlessPoweredChain`) | `OpenHier.VaryingPowerCommon.upperPower` (`Trial/Rules/EndlessVaryingPowerCommon`) | in rounds and on hierarchies |
+| `OpenHier.SelfReferentialMoveLaws.selfRoomMap` (`Trial/Rules/EndlessSelfReferentialMoveLaws`) | `OpenHier.TargetReadingChain.targetRoomMap` (`Trial/Rules/EndlessTargetReadingChain`) | in rounds and on hierarchies |
+| `OpenHier.StrictDiscountGeneral.RoomCase.generalLanding` (`Trial/Rules/EndlessRuleGeneralObstruction`) | `OpenHier.TimeRunsObstruction.RoomCase.landing` (`Trial/Rules/EndlessRuleObstruction`) | in rounds and on hierarchies |
+| `OpenHier.StrictDiscountGeneral.mean` (`Trial/Rules/EndlessRuleGeneralObstruction`) | `OpenHier.StrictDiscountObstruction.discountMean` (`Trial/Rules/EndlessRuleStrictObstruction`) | in rounds and on hierarchies |
+| `OpenHier.StrictDiscountObstruction.RoomCase.halfMoveStep` (`Trial/Rules/EndlessRuleStrictObstruction`) | `OpenHier.TimeRunsObstruction.RoomCase.moveStep` (`Trial/Rules/EndlessRuleObstruction`) | in rounds and on hierarchies |
 | `OpenHier.atHarm` (`SafeAgents/Rules/HierRounds`) | `Constrained.inSet` (`Trial/Rules/DamageSeveral`) | in rounds and on hierarchies |
 | `OpenHier.follow` (`SafeAgents/Rules/HierWorst`) | `Constrained.Proposal.answerBy` (`SafeAgents/Rules/ProposalKnown`) | in rounds and on hierarchies |
 | `OpenHier.predicted` (`SafeAgents/Rules/HierDegree`) | `OpenHier.asModel` (`Trial/Rules/HierAppraisal`) | in rounds and on hierarchies |
+| `OpenHier.relabelActionsPolicy` (`Trial/Rules/RoughMatchedMenus`) | `OpenHier.relabelPolicy` (`Trial/Rules/RoughRelabel`) | in rounds and on hierarchies |
+| `OpenOthers.Bound.gain` (`Trial/Levels/VersionsLeast`) | `Others.Blind.matchingTable` (`Trial/AxiomPool/OthersRobotBlind`), `Others.DummySides.xorTable` (`Trial/AxiomPool/OthersDummySides`), `Others.FiniteMatrixObstruction.matchingPayoff` (`Trial/AxiomPool/OthersFiniteMatrixObstruction`) |  |
+| `Others.CesaroDual.negPlay` (`Trial/AxiomPool/OthersCesaroDual`) | `Others.MeanPayoffHistoryOptimality.playNegSwap` (`Trial/AxiomPool/OthersMeanPayoffHistoryOptimality`) | the same words for different types |
+| `Others.CorrelatedMany.hiddenTable` (`Trial/AxiomPool/OthersCorrelatedMany`) | `Others.ManySides.agreeTable` (`Trial/AxiomPool/OthersManySides`) | the same words for different types |
+| `Others.DiscountedLimit.totalReward` (`Trial/AxiomPool/OthersDiscountedLimit`) | `Others.HistoryMeanPayoff.rewardSum` (`Trial/AxiomPool/OthersHistoryMeanPayoff`) |  |
+| `Others.DiscountedSaddle.greedyMaxAction` (`Trial/AxiomPool/OthersDiscountedSaddle`) | `Others.VanishingDiscount.greedyMaxAction` (`Trial/AxiomPool/OthersVanishingDiscount`) |  |
+| `Others.DiscountedSaddle.greedyMinAction` (`Trial/AxiomPool/OthersDiscountedSaddle`) | `Others.VanishingDiscount.greedyMinAction` (`Trial/AxiomPool/OthersVanishingDiscount`) |  |
+| `Others.DiscountedSaddle.profileDiscounted` (`Trial/AxiomPool/OthersDiscountedSaddle`) | `Others.VanishingDiscount.profileDiscounted` (`Trial/AxiomPool/OthersVanishingDiscount`) |  |
+| `Others.DummySides.IsIndependentValue` (`Trial/AxiomPool/OthersDummySides`) | `Others.Parity.IsIndependentValue` (`Trial/AxiomPool/OthersParityTables`) |  |
+| `Others.EnergyHistoryDeterminacy.ValidWalk` (`Trial/AxiomPool/OthersEnergyHistoryDeterminacy`) | `Others.EnergyHistoryMax.ValidHistory` (`Trial/AxiomPool/OthersEnergyHistoryMax`), `Others.HistoryStrategySemantics.ValidHistory` (`Trial/AxiomPool/OthersHistoryStrategySemantics`) |  |
+| `Others.EnergyHistoryMax.FollowsMaxHistory` (`Trial/AxiomPool/OthersEnergyHistoryMax`) | `Others.HistoryStrategySemantics.FollowsStartHistoryMax` (`Trial/AxiomPool/OthersHistoryStrategySemantics`) |  |
+| `Others.EnergyHistoryMax.FollowsMinHistory` (`Trial/AxiomPool/OthersEnergyHistoryMax`) | `Others.HistoryStrategySemantics.FollowsStartHistoryMin` (`Trial/AxiomPool/OthersHistoryStrategySemantics`) |  |
+| `Others.EnergyHistoryMax.MaxHistoryValid` (`Trial/AxiomPool/OthersEnergyHistoryMax`) | `Others.HistoryStrategySemantics.StartHistoryMaxValid` (`Trial/AxiomPool/OthersHistoryStrategySemantics`) |  |
+| `Others.EnergyHistoryMax.MinHistoryValid` (`Trial/AxiomPool/OthersEnergyHistoryMax`) | `Others.HistoryStrategySemantics.StartHistoryMinValid` (`Trial/AxiomPool/OthersHistoryStrategySemantics`) |  |
+| `Others.EnergyPotential.ValidStrategy` (`Trial/AxiomPool/OthersEnergyPotential`) | `Others.OnePlayerEnergy.ValidStrategy` (`Trial/AxiomPool/OthersOnePlayerEnergy`), `Others.OnePlayerMeanPayoff.IsPolicy` (`Trial/AxiomPool/OthersOnePlayerMeanPayoff`) |  |
+| `Others.EnergyPotential.profile` (`Trial/AxiomPool/OthersEnergyPotential`) | `Others.MemorylessProfileEnergy.action` (`Trial/AxiomPool/OthersProfileEnergy`) |  |
+| `Others.EnergyPotentialHistory.FollowsMemorylessMin` (`Trial/AxiomPool/OthersEnergyPotentialHistory`) | `Others.JointProfile.FollowsFixedMin` (`Trial/AxiomPool/OthersJointProfile`) |  |
+| `Others.FourSides.table4` (`Trial/AxiomPool/OthersFourSides`) | `Others.TernarySides.ternDiag4` (`Trial/AxiomPool/OthersTernarySides`) | the same words for different types |
+| `Others.HistoryEnergy.playPrefix` (`Trial/AxiomPool/OthersHistoryEnergy`) | `Others.UniformCycleMean.prefixEdges` (`Trial/AxiomPool/OthersUniformCycleMean`) | the same words for different types |
+| `Others.HistoryOptimality.shiftArena` (`Trial/AxiomPool/OthersHistoryOptimality`) | `Others.OnePlayerEnergy.shiftReward` (`Trial/AxiomPool/OthersOnePlayerEnergy`), `Others.PathPotential.shiftArena` (`Trial/AxiomPool/OthersPathPotential`) |  |
+| `Others.InfiniteReach.Arena.Good` (`Trial/AxiomPool/OthersInfiniteReach`) | `Others.ManyInfiniteReach.ManyArena.Good` (`Trial/AxiomPool/OthersManyInfiniteReach`) | the same words for different types |
+| `Others.InfiniteReach.Arena.rank` (`Trial/AxiomPool/OthersInfiniteReach`) | `Others.ManyInfiniteReach.ManyArena.rank` (`Trial/AxiomPool/OthersManyInfiniteReach`) | the same words for different types |
+| `Others.InfiniteReach.Arena.strategy` (`Trial/AxiomPool/OthersInfiniteReach`) | `Others.ManyInfiniteReach.ManyArena.strategy` (`Trial/AxiomPool/OthersManyInfiniteReach`) | the same words for different types |
+| `Others.LocalReachablePotential.negSwapStrategy` (`Trial/AxiomPool/OthersLocalReachablePotentials`) | `Others.ValueTightGlobal.negSwapStrategy` (`Trial/AxiomPool/OthersValueTightGlobal`) |  |
+| `Others.OnePlayerEnergy.cesaro` (`Trial/AxiomPool/OthersOnePlayerEnergy`) | `Others.OnePlayerMeanPayoff.cesaro` (`Trial/AxiomPool/OthersOnePlayerMeanPayoff`) |  |
+| `Others.OnePlayerMeanPayoff.cumulative` (`Trial/AxiomPool/OthersOnePlayerMeanPayoff`) | `Others.TwoStateMeanPayoff.rewardSum` (`Trial/AxiomPool/OthersTwoStateMeanPayoff`) | the same words for different types |
+| `Others.PotentialMeanPayoff.strategyOf` (`Trial/AxiomPool/OthersPotentialMeanPayoff`) | `Others.ValueTightSemantics.obstructionStrategy` (`Trial/AxiomPool/OthersValueTightSemantics`) | the same words for different types |
+| `Others.TernarySides.ternDiag3` (`Trial/AxiomPool/OthersTernarySides`) | `Others.ThreeSides.diagTable` (`Trial/AxiomPool/OthersThreeSides`) | the same words for different types |
+| `OwnGridCounter.Sharp.mesh` (`Trial/Rules/WideOwnGridSharp`) | `WideOpen.MoveTopology.seqWeight` (`Trial/Power/WideMoveTopology`), `OpenHier.EndlessHarm.SelectionBoundary.natReciprocalHarm` (`Trial/Rules/EndlessHarmBoundary`) | in rounds and on hierarchies |
 | `Pool.AxiomDeathLeast` (`SafeAgents/AxiomPool/OthersGoals`) | `Pool.AxiomChoiceHelps` (`Trial/AxiomPool/Options`) | one demand under two headings of the catalogue |
 | `Pool.AxiomDeathLeastAny` (`SafeAgents/AxiomPool/OthersGoals`) | `Pool.AxiomLeastPower` (`Trial/AxiomPool/OptionsChance`) | one demand under two headings of the catalogue |
 | `Pool.Menu.Ok` (`SafeAgents/AxiomPool/Menus`) | `Entity.Team.Ok` (`Trial/Levels/EntityTeam`) | the same words for different types |
+| `Pool.mixLaw` (`Trial/AxiomPool/ChanceLemmas`) | `SharpStability.mix` (`Trial/Rules/RoughSharpJensenMixtureStability`) |  |
 | `Pool.soft` (`Trial/AxiomPool/RoundsBehaviour`) | `Constrained.Course.soft` (`Trial/Rules/PrincipalsPlay`) | the same words for different types |
+| `Pool.sureOf` (`Trial/AxiomPool/OptionsLemmas`) | `VoteManyPlay.payoffK` (`Trial/AxiomPool/OthersManyVotePlay`), `VoteWholePlay.payoff` (`Trial/AxiomPool/OthersVoteWholePlay`), `WideOpen.MoveTopology.pointProb` (`Trial/Power/WideMoveTopology`) |  |
 | `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Others.ownMix` (`Trial/AxiomPool/OthersValue`), `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) | the same sum for the volumes behind a channel, for a lot of a person, and for a belief |
 | `PowerPolicy.cap` (`Trial/Examples/PowerPolicy`) | `PowerRound.cap` (`Trial/Examples/PowerRound`) | data of examples |
 | `PowerPolicy.capTab` (`Trial/Examples/PowerPolicy`) | `PowerRound.capTab` (`Trial/Examples/PowerRound`) | data of examples |
+| `Rough.GenericCapTransfer.CapAt` (`Trial/Rules/RoughGenericCapTransfer`) | `Rough.GenericCollapse.ScalarCap` (`Trial/Rules/RoughGenericCollapse`) |  |
+| `Rough.GenericCapTransfer.capFactor` (`Trial/Rules/RoughGenericCapTransfer`) | `Rough.GenericCollapse.capFactor` (`Trial/Rules/RoughGenericCollapse`) |  |
+| `Rough.GenericCapTransfer.capPace` (`Trial/Rules/RoughGenericCapTransfer`) | `Rough.GenericCollapse.capPace` (`Trial/Rules/RoughGenericCollapse`) |  |
+| `Rough.MenuMismatch` (`Trial/Rules/RoughMenuMismatch`) | `Rough.MenuReachable.MenuMismatch` (`Trial/Rules/RoughMenuReachable`) |  |
+| `Rough.PowerBounds` (`Trial/Rules/RoughPowerLeast`) | `Rough.NearPowerSharpness.NearPowerBounds` (`Trial/Rules/RoughNearPowerSharpness`) |  |
 | `Rough.doorFactor` (`Trial/Rules/RoughMissingLeast`) | `Rough.pathFactor` (`Trial/Rules/RoughGrowsRule`) |  |
+| `Rough.pairMean` (`Trial/Rules/RoughPairTilted`) | `Rough.pairTilted` (`Trial/Rules/RoughTwoActionTilted`) |  |
+| `RoughMenuComputed.pick` (`Trial/Rules/RoughFiniteMenu`) | `OpenHier.PoweredChain.deterministic` (`Trial/Rules/EndlessPoweredSeparation`), `OpenHier.VaryingPowerCriterion.boolPolicy` (`Trial/Rules/EndlessVaryingPowerCriterion`) | in rounds and on hierarchies |
 | `RoundModel.IsChild` (`SafeAgents/Power/Axioms/CountTree`) | `RoundForm.Next` (`Trial/Power/Embedding`) | the same words for different types |
 | `SMGadget.record` (`SafeAgents/Power/Axioms/SMGadgets`) | `TickGadget.record` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickWaitGadget.record` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | data of examples |
 | `SMGadget.target` (`SafeAgents/Power/Axioms/SMGadgets`) | `TickGadget.target` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | data of examples |
@@ -2991,7 +4240,24 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `SemiMarkovSit.playStarts` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.playStarts` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
 | `SemiMarkovSit.target` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.target` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
 | `SemiMarkovSit.tpv` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | `TickSit.tpv` (`SafeAgents/Power/Axioms/TickReadings`) | the same words for different types |
+| `SharpEquality.weightOfMean` (`Trial/Rules/RoughSharpJensenEquality`) | `SharpFixedMean.endpointWeight` (`Trial/Rules/RoughSharpJensenFixedMean`) |  |
+| `SharpMeasure.diracMixture` (`Trial/Rules/RoughSharpJensenArbitraryMeasure`) | `SharpMeasureBridge.endpointDiracMeasure` (`Trial/Rules/RoughSharpJensenMeasure`) |  |
+| `SharpRatio.ratioGapParameter` (`Trial/Rules/RoughSharpJensenRatio`) | `SharpUniversal.ratioGapParameter` (`Trial/Rules/RoughSharpJensenUniversal`) |  |
 | `Steerability.kindShift` (`SafeAgents/Steer/StrategicKinds`) | `WholeAgg.raise` (`SafeAgents/Power/WholeAggRule`) | for lists with kinds and for multisets |
+| `StockChain.OwnFixedPoint.FoldCharacterisation.stockOwnMiddleFixedPoint` (`Trial/Power/OwnReference/StockOwnFoldCharacterisation`) | `StockChain.OwnFixedPoint.GeneralMultiplicity.stockGeneralMiddleFixedPoint` (`Trial/Power/OwnReference/StockOwnGeneralMultiplicity`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioEighteenthDerivatives.eighteenthGapNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioEighteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioNineteenthDerivatives.nineteenthGapEighteenthNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioNineteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioEighteenthDerivatives.eighteenthGapNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioEighteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioNineteenthDerivatives.nineteenthGapEighteenthNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioNineteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioEighteenthDerivatives.eighteenthGapSeventeenthNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioEighteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioSeventeenthDerivatives.seventeenthGapNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioSeventeenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioEighteenthDerivatives.eighteenthGapSeventeenthNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioEighteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioSeventeenthDerivatives.seventeenthGapNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioSeventeenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioFifteenthDerivatives.fifteenthGapFourteenthNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioFifteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioFourteenthDerivatives.fourteenthGapNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioFourteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioFifteenthDerivatives.fifteenthGapFourteenthNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioFifteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioFourteenthDerivatives.fourteenthGapNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioFourteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioFifteenthDerivatives.fifteenthGapNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioFifteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioSixteenthDerivatives.sixteenthGapFifteenthNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioSixteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioFifteenthDerivatives.fifteenthGapNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioFifteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioSixteenthDerivatives.sixteenthGapFifteenthNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioSixteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioFourteenthDerivatives.fourteenthGapThirteenthNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioFourteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioThirteenthDerivatives.thirteenthNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioThirteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioFourteenthDerivatives.fourteenthGapThirteenthNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioFourteenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioThirteenthDerivatives.thirteenthNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioThirteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioSeventeenthDerivatives.seventeenthGapSixteenthNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioSeventeenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioSixteenthDerivatives.sixteenthGapNumPoly` (`Trial/Power/OwnReference/MiddleCubicGapRatioSixteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.MiddleCubicGapRatioSeventeenthDerivatives.seventeenthGapSixteenthNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioSeventeenthDerivatives`) | `StockChain.OwnFixedPoint.MiddleCubicGapRatioSixteenthDerivatives.sixteenthGapNumPolyDeriv` (`Trial/Power/OwnReference/MiddleCubicGapRatioSixteenthDerivatives`) |  |
+| `StockChain.OwnFixedPoint.SmallBeta.stockOwnGap` (`Trial/Power/OwnReference/StockOwnSmallBeta`) | `StockChain.OwnFixedPoint.SoftComparison.stockRefGap` (`Trial/Power/OwnReference/StockOwnSoftComparison`) |  |
 | `TickGadget.chain` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.chain` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | the same words for different types |
 | `TickGadget.mDead` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mDead` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | the same words for different types |
 | `TickGadget.mGoal` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`) | `TickWaitGadget.mGoal` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`) | the same words for different types |
@@ -3002,14 +4268,38 @@ Which known theorems on functional equations do the proofs use, and how do our f
 | `TickSit.ParAdm` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.ParAdm` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | the same words for different types |
 | `TickSit.nextLaw` (`SafeAgents/Power/Axioms/TickReadings`) | `TimedSit.nextLaw` (`SafeAgents/Power/Axioms/SemiMarkovReadings`) | the same words for different types |
 | `TimeDatum.joint` (`SafeAgents/Power/RandCount`) | `WayDatum.joint` (`SafeAgents/Power/WholeCountData`) | the same words for different types |
+| `TwoRates.ContinuousOptimality.planValue` (`Trial/Power/Axioms/TwoRatesContinuousOptimality`) | `TwoRates.ContinuousOptimality.value` (`Trial/Power/Axioms/TwoRatesContinuousOptimalityAnalytic`) |  |
+| `TwoRates.CycleAccount.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccount`) | `TwoRates.CycleAccountBellman.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccountBellman`), `TwoRates.CycleAccountUnbounded.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
+| `TwoRates.CycleAccount.playTransfer` (`Trial/Power/Axioms/TwoRatesCycleAccount`) | `TwoRates.CycleAccountUnbounded.transfer` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
+| `TwoRates.CycleAccountBellman.prod` (`Trial/Power/Axioms/TwoRatesCycleAccountBellman`) | `TwoRates.CycleAccountUnbounded.prod` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
+| `TwoRates.accountAlong` (`Trial/Power/Axioms/TwoRatesGeneralAccount`) | `TwoRates.playAccount` (`Trial/Power/Axioms/TwoRatesPlayAccount`) |  |
+| `TwoRates.accountWeight` (`Trial/Power/Axioms/TwoRatesGeneralAccount`) | `TwoRates.Section9VaryingAccount.suffixProd` (`Trial/Power/Axioms/TwoRatesVaryingAccount`), `TwoRates.SectionNineChoice.discProd` (`Trial/Power/Axioms/TwoRatesStoppingChoice`) |  |
+| `TwoRates.twoRoundMinimizer` (`Trial/Power/Axioms/TwoRoundMinimizerStatics`) | `TwoRates.StockStatics.twoRoundMinimizer` (`Trial/Power/Axioms/TwoRoundMinimizerStockStatics`) |  |
+| `TwoSt` (`Trial/Levels/FamilyExamples`) | `SharpTwoPoint.count` (`Trial/Rules/RoughPersonLevelSharp`) | the same words for different types |
+| `Uncertain.Countable.IsLawTsum` (`Trial/Power/UncertainCountable`) | `Uncertain.CountableGeometricExample.CountableLaw` (`Trial/Power/UncertainCountableExample`) | the same words for different types |
+| `Uncertain.Countable.beliefAfterTsum` (`Trial/Power/UncertainCountable`) | `Uncertain.CountableGeometricExample.beliefAfterTsum` (`Trial/Power/UncertainCountableExample`) | the same words for different types |
+| `Uncertain.Countable.seenChanceTsum` (`Trial/Power/UncertainCountable`) | `Uncertain.CountableGeometricExample.seenChanceTsum` (`Trial/Power/UncertainCountableExample`), `Uncertain.CountableObstruction.seenChanceTSum` (`Trial/Power/UncertainCountableObstruction`) |  |
+| `Uncertain.CountableGeometricExample.prior` (`Trial/Power/UncertainCountableExample`) | `Uncertain.CountableSummabilityCounterexample.prior` (`Trial/Power/UncertainCountableSummability`), `Uncertain.Countable.SummabilityCounterexample.prior` (`Trial/Power/UncertainCountableTimeCounterexample`) |  |
+| `Uncertain.DegenerateWaitTimeRule.observedJoint` (`Trial/Power/UncertainDegenerateWait`) | `Uncertain.DegenerateWaitTimeRule.valueData` (`Trial/Power/UncertainDegenerateWait`), `Uncertain.RandomWaitObserved.observedNext` (`Trial/Power/UncertainRandomWaitObserved`) | the same words for different types |
+| `Uncertain.MeasureBridge.levelPMeasure` (`Trial/Power/UncertainAtomicMeasure`) | `Uncertain.MeasureMetric.levelPMeasure` (`Trial/Power/UncertainMeasureMetric`) | the same words for different types |
+| `Uncertain.seqLikelihood` (`Trial/Power/UncertainSequentialLooks`) | `Uncertain.General.seqLikelihoodIntegral` (`Trial/Power/UncertainMeasure`) | the same words for different types |
+| `VoteManyPlay.CoalitionOk` (`Trial/AxiomPool/OthersManyVotePlay`) | `VoteWholePlay.OwnOk` (`Trial/AxiomPool/OthersVoteWholePlay`) | the same words for different types |
+| `VoteManyPlay.JointOkK` (`Trial/AxiomPool/OthersFourVoteAtOnce`) | `VoteWholePlay.JointOk` (`Trial/AxiomPool/OthersVoteWholePlay`) | the same words for different types |
+| `VoteManyPlay.purePlan` (`Trial/AxiomPool/OthersManyVotePlay`) | `VoteWholePlay.ownAlways` (`Trial/AxiomPool/OthersVoteWholePlay`) | the same words for different types |
+| `WayModel.relabel` (`Trial/Rules/RoughRelabel`) | `WayModel.relabelActions` (`Trial/Rules/RoughMatchedMenus`) |  |
+| `WeightsOK` (`SafeAgents/Power/Axioms/Weighted`) | `OpenHier.CyclicLevelReadingKernel.CyclicPositiveValues` (`Trial/Rules/EndlessCyclicLevelReadingKernel`), `OpenHier.GeneralChainRecursion.PositiveValues` (`Trial/Rules/EndlessChainGeneralRecursion`) | in rounds and on hierarchies |
+| `WholeAgg.AggHierAxioms` (`SafeAgents/Power/WholeAggHier`) | `Counted.Axioms` (`Trial/Power/BirthsCountedAgg`) | the same words for different types |
 | `WholeCount.famCount` (`SafeAgents/Power/WholeCountFamily`) | `WholeCount.timeFam` (`Trial/Power/RandNeededCountFam`) | for sure and for random times |
 | `WholeCount.termSum` (`SafeAgents/Power/WholeCountCore`) | `Births.kindSum` (`Trial/Power/BirthsViewLists`) | the same words for different types |
-| `WholeLow.IsMoveLaw` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.IsEndLaw` (`Trial/Power/VersionsEndWeight`), `WholeLow.IsTopLaw` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
+| `WholeLow.IsMoveLaw` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.IsEndLaw` (`Trial/Power/VersionsEndWeight`), `WholeLow.IsTopLaw` (`Trial/Power/WholeLowTop`), `Uncertain.DegenerateWaitTimeRule.IsJointLaw` (`Trial/Power/UncertainDegenerateWait`) | without and with the value `∞` |
 | `WholeLow.twoMoves` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.twoMovesTop` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
 | `WideModel.Keeps` (`Trial/Power/WideGrid`) | `WideOpen.Keeps` (`Trial/Power/WideLoop`) | the same words for different types |
 | `WideModel.Near` (`Trial/Power/WideError`) | `WideOpen.Near` (`Trial/Power/WideOwnError`) | the same words for different types |
+| `WideOpen.DirectChoice.uniformLaw` (`Trial/Power/WideMoveDirectChoice`) | `WideOpen.ErrorSources.zeroSoftRule` (`Trial/Power/WideGridErrorSources`), `WideOpen.ZeroBetaGrid.uniformLaw` (`Trial/Power/WideGridZeroBeta`) |  |
+| `WideOpen.EmptyMove.bot` (`Trial/Power/WideMoveEmpty`) | `WideOpen.LawInvariantMove.invReference` (`Trial/Power/WideMoveLawInvariant`) |  |
+| `WideProposal.CountableRisk.fixedHarmAfter` (`Trial/Rules/WideOwnCountableRisk`) | `WideProposal.OwnPathReadings.responseAfter` (`Trial/Rules/WideOwnPathReadings`) |  |
 | `coinLaw` (`SafeAgents/Power/DecisionVerdictsLaw`) | `Constrained.evenCoin` (`Trial/Rules/VersionsBestChanceExample`) | the same words for different types |
 | `cutErase` (`SafeAgents/Power/EndlessCut`) | `withoutPlans` (`Trial/Rules/VersionsPlansBook`), `Hierarchy.forget` (`Trial/Power/RefineRandom`) | the same words for different types |
 | `goalContribution` (`SafeAgents/Power/IPPointwiseGen`) | `goalContributionReal` (`Trial/Power/TrajCountReal`) | whole and real exponents |
 | `listPowSum` (`SafeAgents/Power/IPPointwise`) | `Steerability.attCount` (`SafeAgents/Steer/Strategic`), `Steerability.fleetCount` (`SafeAgents/Steer/Strategic`) | the same sum for different quantities; whole exponents in the last one |
-| `players` (`SafeAgents/Models/Basics`) | `GoalFree.pairs` (`Trial/GoalFree/NoLotsTypes`), `Likeness.others` (`Trial/Power/VersionsLikenessPartly`) | the same words for different types |
+| `players` (`SafeAgents/Models/Basics`) | `CountedSeen.populationOf` (`Trial/Power/BirthsCountedSeenDeath`), `GoalFree.pairs` (`Trial/GoalFree/NoLotsTypes`), `Likeness.others` (`Trial/Power/VersionsLikenessPartly`) | the same words for different types |
