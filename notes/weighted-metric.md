@@ -2154,6 +2154,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK29TwoMerge.lean` certifies the K=29 envelope `56/(28+X²)-1/(1+X)`, constructs the symmetric 29-entry witness, and packages `MenuMeanBound (Fin 29) 29 2` with a bracket below `10⁻⁴³`.
 **New on main (thirty-entry exponent-two bracket below `10⁻⁴³`).**
 `Trial/Rules/RoughCapFourK30TwoMerge.lean` certifies the K=30 envelope `58/(29+X²)-1/(1+X)`, constructs the symmetric 30-entry witness, and packages `MenuMeanBound (Fin 30) 30 2` with a bracket below `10⁻⁴³`.
+**New on main (thirty-one-entry exponent-two bracket below `10⁻⁴³`).**
+`Trial/Rules/RoughCapFourK31TwoMerge.lean` certifies the K=31 envelope `60/(30+X²)-1/(1+X)`, constructs the symmetric 31-entry witness, and packages `MenuMeanBound (Fin 31) 31 2` with a bracket below `10⁻⁴³`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
@@ -2188,6 +2190,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapSixFourTighter.lean` refines all four ordered negative scalar bounds via degree-7 rational certificates, yielding aggregate bound `3205127/10000000`, `MenuMeanBound (Fin 6) 6 4 (8205127/5000000)`, strict improvement over `8219/5000`, and a bracket against `sixSymFourWitnessValue` of width below `47/500`.
 **New on main (six-action exponent-four cap tightened to `82051253/50000000`).**
 `Trial/Rules/RoughCapSixFourFurther.lean` sharpens the five- and three-smaller negative bounds further, reducing the aggregate to `32051253/100000000` and yielding `MenuMeanBound (Fin 6) 6 4 (82051253/50000000)`, `UniversalMenuBound 6 4 (82051253/50000000)`, and `sharpMenuConstant_six_four_lt_8205127_5000000`.
+**New on main (six-action exponent-four cap tightened to `82051251/50000000`).**
+`Trial/Rules/RoughCapSixFourSymOrderedM7.lean` lowers the two-smaller-entry bound to `8954408/100000000`, giving negative mass `32051251/100000000`, yielding `MenuMeanBound (Fin 6) 6 4 (82051251/50000000)`, `UniversalMenuBound 6 4 (82051251/50000000)`, `sharpMenuConstant_six_four_lt_82051253_50000000`, and a symmetric-witness bracket of width below `47/500`.
 **New on main (three-action exponent-fourteen cap and bracket width `10⁻¹⁵`).**
 `Trial/Rules/RoughCapThreeFourteen.lean` extends the classification to exponent fourteen, proves `(13/14)^27 ≤ 17/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 14 (1326866659109868/1000000000000000)`, `sharpMenuConstant_three_fourteen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 14 < 4/3`.
 **New on main (three-action exponent-thirteen cap and bracket width `10⁻¹⁵`).**
