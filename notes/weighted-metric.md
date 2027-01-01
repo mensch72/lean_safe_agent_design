@@ -1497,6 +1497,45 @@ average above `1/2 − 1/(2n)` and `minCycle` below `1/2 + 1/(2n)` (`cesaro_maxC
 `cesaro_minCycle_upper`), so `liminf` is at least `1/2` under `maxCycle` and `limsup` at most
 `1/2` under `minCycle` (`maxCycle_liminf_ge`, `minCycle_limsup_le`, `meanPayoff_main`).
 
+**New on main (mean-payoff and energy games on arenas).**
+`Trial/AxiomPool/OthersPotentialMeanPayoff.lean`: plays `Play G s`, cumulative reward and Cesàro
+average (`Play.rewardSum`, `Play.cesaro`); an edge identity `reward = μ + V s − V (step)` forces
+the Cesàro limit `μ` along every play (`tendsto_cesaro_of_edgeIdentity`); a Max lower certificate
+and Min upper certificate give `liminf` at least `μ` and `limsup` at most `μ`
+(`liminf_cesaro_ge_of_maxCertificate`, `limsup_cesaro_le_of_minCertificate`), hence mean-payoff
+determinacy when upper and lower potentials agree (`meanPayoff_determinacy_of_potentials`,
+`profile_liminf_eq_and_limsup_eq_of_potentials`), with the two-state arena recovered
+(`twoState_meanPayoff_determinacy`, `twoState_meanPayoff_main`).
+`OthersOnePlayerMeanPayoff.lean`: memoryless policies on a finite arena, Cesàro averages converge
+along a repeated orbit (`tendsto_cesaro_iter_of_repeat`), every memoryless policy has equal
+`liminf` and `limsup` (`liminf_eq_limsup_cesaro`), the maximum reachable cycle mean
+`maxReachableCycleMean` bounds every policy (`limsup_cesaro_le_maxReachableCycleMean`,
+`cycleMean_le_maxReachableCycleMean`) and is attained by a memoryless policy whose Cesàro averages
+converge to it (`exists_policy_tendsto_cesaro_eq_maxReachableCycleMean`,
+`exists_policy_liminf_ge_iff`). `OthersOnePlayerEnergy.lean`: memoryless strategy orbits and
+credit-constrained energy (`SafeOrbit`, `Safe`), the exact cycle-weight criterion
+(`exists_safe_memoryless_iff`, `exists_credit_safeOrbit_iff`, `not_safeOrbit_of_cycleWeight_neg`),
+shifted rewards and the implication energy → mean-payoff lower bound
+(`cumulative_ge_of_safe_shiftReward`, `cesaro_ge_of_safe_shiftReward`,
+`le_liminf_cesaro_of_safe_shiftReward`, `le_liminf_cesaro_of_safe_shiftReward_finite`), examples
+`prefix_positive_credit_required`, `negative_no_safe_memoryless`, and every simple nonnegative
+cycle gives a valid memoryless strategy and credit (`SimpleCycle.exists_safe_of_cycle`).
+`OthersProfileEnergy.lean`: joint memoryless profiles on an arena (`MaxValid`, `MinValid`,
+`MinResponse`, `Safe`, `UniformSafe`); a fixed Max strategy has one credit safe against every
+memoryless Min response iff every induced repeated-state cycle is nonnegative
+(`exists_uniform_credit_safe_iff`), with examples `positiveCreditArena`
+(`one_le_of_positiveCredit_uniformSafe`) and `noWinningArena_no_winning_strategy`.
+`OthersEnergyPotential.lean`: `MaxPotential` gives a valid memoryless Max strategy and a
+nonnegative credit keeping every partial energy sum nonnegative against every valid memoryless Min
+strategy (`exists_credit_energySafe_of_maxPotential`, `potential_telescope`).
+`OthersHistoryMeanPayoff.lean`: arbitrary reward sequences, Cesàro averages of periodic sequences
+converge (`tendsto_cesaro_periodic`), a dyadic switching sequence has Cesàro averages with two
+limit points (`not_tendsto_cesaro_switch`), and the same in an arena (`switchReward`,
+`not_tendsto_historyCesaro_switch`). `OthersFiniteHorizonMeanPayoff.lean`: finite-horizon
+backward induction `horizonValue` and greedy time-dependent strategies
+(`greedyMaxStrategy`, `greedyMinStrategy`), finite-horizon determinacy
+(`finite_horizon_determinacy`) and the greedy profile value (`greedy_profile_rewardSum`).
+
 ### 7.4 A model that is only roughly right
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
@@ -2264,8 +2303,13 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   principle (`OthersIndependentVertex`), general parity tables (`OthersParityTables`), arbitrary
   dummy sides (`OthersGeneralDummy`), `k`-voter majority forcing (`OthersVoteMajorityK`), the
   finite-orbit energy criterion (`OthersEnergyGames`), the general-`k` all-agree guarantee and
-  dual (`OthersManySides`) and a two-state mean-payoff arena (`OthersTwoStateMeanPayoff`); still
-  open are two-player mean-payoff determinacy for general arenas and energy games on arenas.
+  dual (`OthersManySides`) and a two-state mean-payoff arena (`OthersTwoStateMeanPayoff`); further
+  on main: potential certificates and one-player mean-payoff and energy criteria
+  (`OthersPotentialMeanPayoff`, `OthersOnePlayerMeanPayoff`, `OthersOnePlayerEnergy`,
+  `OthersProfileEnergy`, `OthersEnergyPotential`), history-dependent Cesàro limits
+  (`OthersHistoryMeanPayoff`) and finite-horizon backward induction
+  (`OthersFiniteHorizonMeanPayoff`). Still open are two-player mean-payoff determinacy for general
+  arenas without given potentials and two-player energy games against history-dependent opponents.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot

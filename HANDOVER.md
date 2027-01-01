@@ -337,6 +337,17 @@ relationship between the two gammas narrowly?"
   dual `1 − (1/2)^k`, no prevention or saddle for `k ≥ 2`. `OthersTwoStateMeanPayoff.lean`: two-state
   mean-payoff arena, discounted limit `1/2` and Cesàro `liminf`/`limsup` bounds under `maxCycle` /
   `minCycle` (`meanPayoff_main`).
+  `Trial/AxiomPool/OthersPotentialMeanPayoff.lean`: potential certificates and mean-payoff
+  determinacy (`meanPayoff_determinacy_of_potentials`, `twoState_meanPayoff_determinacy`).
+  `OthersOnePlayerMeanPayoff.lean`: one-player mean payoff, maximum reachable cycle mean attained
+  (`exists_policy_tendsto_cesaro_eq_maxReachableCycleMean`). `OthersOnePlayerEnergy.lean`:
+  one-player energy criterion (`exists_safe_memoryless_iff`) and energy-to-mean-payoff bound
+  (`le_liminf_cesaro_of_safe_shiftReward`). `OthersProfileEnergy.lean`: uniform credit against
+  memoryless Min responses (`exists_uniform_credit_safe_iff`). `OthersEnergyPotential.lean`: Max
+  potential gives credit and memoryless strategy (`exists_credit_energySafe_of_maxPotential`).
+  `OthersHistoryMeanPayoff.lean`: periodic and non-convergent Cesàro examples
+  (`tendsto_cesaro_periodic`, `not_tendsto_cesaro_switch`). `OthersFiniteHorizonMeanPayoff.lean`:
+  finite-horizon backward induction (`finite_horizon_determinacy`).
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

@@ -76,10 +76,13 @@ import Trial.AxiomPool.OthersDiscountedContest
 import Trial.AxiomPool.OthersDiscountedLimit
 import Trial.AxiomPool.OthersDummySides
 import Trial.AxiomPool.OthersEnergyGames
+import Trial.AxiomPool.OthersEnergyPotential
+import Trial.AxiomPool.OthersFiniteHorizonMeanPayoff
 import Trial.AxiomPool.OthersFourSides
 import Trial.AxiomPool.OthersFourVoteAtOnce
 import Trial.AxiomPool.OthersFourVotePlay
 import Trial.AxiomPool.OthersGeneralDummy
+import Trial.AxiomPool.OthersHistoryMeanPayoff
 import Trial.AxiomPool.OthersIndependentVertex
 import Trial.AxiomPool.OthersInfiniteOptions
 import Trial.AxiomPool.OthersInfiniteOptionsCompact
@@ -95,8 +98,12 @@ import Trial.AxiomPool.OthersManyVotePlay
 import Trial.AxiomPool.OthersMeanPayoff
 import Trial.AxiomPool.OthersNeeded
 import Trial.AxiomPool.OthersOnePlayerBuchi
+import Trial.AxiomPool.OthersOnePlayerEnergy
+import Trial.AxiomPool.OthersOnePlayerMeanPayoff
 import Trial.AxiomPool.OthersParityTables
 import Trial.AxiomPool.OthersPlay
+import Trial.AxiomPool.OthersPotentialMeanPayoff
+import Trial.AxiomPool.OthersProfileEnergy
 import Trial.AxiomPool.OthersReadings
 import Trial.AxiomPool.OthersRobot
 import Trial.AxiomPool.OthersRobotBlind
