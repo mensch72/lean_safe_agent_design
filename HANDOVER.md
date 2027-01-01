@@ -309,6 +309,13 @@ relationship between the two gammas narrowly?"
   many-sided reachability arena (`winning_iff_forcing_strategy`,
   `not_winning_iff_independent_avoidance`). `OthersManyVotePlay.lean`: `VoteContestK` for `k`
   sides.
+  `Trial/AxiomPool/OthersInfiniteSafety.lean`: safety greatest fixed point
+  (`safeWinning_iff_pre`, `safeWinning_iff_forcing_strategy`). `OthersAbsorbingTotalReward.lean`:
+  proper total-reward value and optimal memoryless strategy (`exists_unique_value`,
+  `value_isGreatest_totalReward`). `OthersDiscountedLimit.lean`: discounted limit examples
+  (`value_absorbingContest`, `not_exists_finite_limit_loopSeqValue`). `OthersOnePlayerBuchi.lean`:
+  one-player Büchi (`buchi_iff_reachable_return`). `OthersMeanPayoff.lean`: deterministic discounted
+  arena (`bellman_contracting`).
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

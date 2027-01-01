@@ -1409,6 +1409,32 @@ independent opponent strategies (`winning_iff_forcing_strategy`,
 the vote game over `k` sides and arbitrary finite rounds (`VoteContestK`, `tallyK`, `votePlayK`,
 coalition plans `CoalitionPlan`, `reachSplit`, pure plans `purePlan_ok`).
 
+**New on main (infinite plays).** `Trial/AxiomPool/OthersInfiniteSafety.lean`: safety dual to
+reachability; `SafePre`, `BadPre`, `BadWinning`, `SafeWinning` is the greatest fixed point of the
+safe predecessor (`safeWinning_iff_pre`, `safeWinning_greatest`) with the forcing-strategy
+characterisation (`safeWinning_iff_forcing_strategy`, `safeWinning_play`,
+`safeWinning_never_target`, `badWinning_iff_forcing_strategy`) and finite-horizon `BadStage`/`SafeFor`
+(`safeFor_iff_not_badStage`, `badWinning_iff_exists_badStage`).
+`Trial/AxiomPool/OthersAbsorbingTotalReward.lean`: a finite deterministic total-reward contest with
+absorbing terminal states (`Contest`, `bellman`, `valueIter`, monotone `valueIter_mono`,
+`valueIter_le_fixed`); proper ranks (`RankedProper`) give a unique fixed point and value
+(`bellman_value`, `fixed_unique`, `exists_unique_value`, `value_independent`), the value is the
+greatest infinite total reward (`totalReward_le_value`, `value_isGreatest_totalReward`) and a
+memoryless strategy attains it (`exists_memoryless_optimal_strategy`); the zero-reward loop has
+every constant as a fixed point (`zeroLoop.bellman_constant`, `not_exists_unique_fixed`) and no
+proper rank (`not_rankedProper`), while `repairContest` is proper with a unique fixed point and
+value 2 (`rankedProper`, `exists_unique_fixed`, `value_false`). `Trial/AxiomPool/OthersDiscountedLimit.lean`:
+for `δ_n = 1 − 2^{-n}` (`discountSeq`) the constant loop has value `r/(1−δ)`
+(`value_constantLoop_eq`), `(1−δ_n) V_{δ_n} → r` (`tendsto_normalized_loopSeqValue`) while `V_{δ_n}`
+diverges for `r ≠ 0` (`not_exists_finite_limit_loopSeqValue`); the absorbing game has value `r`
+(`value_absorbingContest`, `absorbing_normalized_limit_ne_totalReward`,
+`absorbing_normalized_limit_eq_meanPayoff`). `Trial/AxiomPool/OthersOnePlayerBuchi.lean`:
+one-player Büchi on a finite arena: `buchi_iff_reachable_return`, `exists_positional_buchi_iff`,
+`buchi_iff_exists_positional`; examples `oneWay_reachable_but_not_buchi`,
+`withLoop_start_positional_buchi`. `Trial/AxiomPool/OthersMeanPayoff.lean`: a deterministic
+discounted arena (`Arena`, `bellman_max`, `bellman_min`, `bellman_contracting`, `exists_unique_value`)
+with `dist_sup'_le`, `dist_inf'_le`.
+
 ### 7.4 A model that is only roughly right
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
@@ -2166,8 +2192,11 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   and the vote example lifts to whole plays); infinitely many options beyond finite or compact
   option spaces; plays that need not end beyond the discounted finite-state game and the attractor
   of a reachability arena. Part on main: `OthersManyPlay`, `OthersInfiniteOptionsMany`,
-  `OthersManyInfiniteReach`, `OthersManyVotePlay`; still open are exact `k`-sided tables and the
-  infinite undiscounted game beyond reachability.
+  `OthersManyInfiniteReach`, `OthersManyVotePlay`, safety games (`OthersInfiniteSafety`),
+  total reward with absorption (`OthersAbsorbingTotalReward`), discounted limits
+  (`OthersDiscountedLimit`), one-player Büchi (`OthersOnePlayerBuchi`) and a discounted mean-payoff
+  arena (`OthersMeanPayoff`); still open are exact `k`-sided tables, two-player mean-payoff
+  determinacy and energy games.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot
