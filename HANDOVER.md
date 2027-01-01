@@ -412,6 +412,15 @@ relationship between the two gammas narrowly?"
   centred state (`value_two_center_eq_of_ne`, `radialValue_two_eq_of_ne`).
   `LedgerTwoPersonSlack.lean`: slack upper bound (`value_le_of_slack`), exact radial saturation
   `radialValue_eq_abs_of_slack` and `radialValue_le_max_abs_horizon`.
+  `LedgerTwoPersonThreeExact.lean`: exact horizon-three origin value
+  `value_three_origin_eq_explicit` (`(7/2 − 2√2) G`) and `value_three_origin_eq_extreme`.
+  `LedgerTwoPersonHorizonTwoGeneral.lean`: exact horizon-two value at every state
+  (`value_two_eq`, `radialValue_two_eq`) and attaining offers (`exists_attaining_offer_two`).
+  `LedgerTwoPersonSlackSharpness.lean`: positive deficit below `G` for `n ≥ 2`
+  (`radialValue_deficit_pos_of_two_le`, `le_abs_of_radialValue_eq_abs_of_two_le`,
+  `radialValue_two_eq_abs_iff`). `LedgerTwoPersonStructuralSeparation.lean`: restricted first
+  offers capped at `G / 2` at horizon two (`fair_first_two_step_strictly_suboptimal`,
+  `personSymmetric_first_three_step_strictly_suboptimal`).
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,

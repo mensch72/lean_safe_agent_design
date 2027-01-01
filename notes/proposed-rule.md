@@ -1360,6 +1360,33 @@ centred line this gives exact saturation `radialValue G n h = |h|` once `n G ≤
 (`radialValue_eq_abs_of_slack`) and the linear-in-horizon bound
 `radialValue G n h ≤ max |h| (n G / 2)` (`radialValue_le_max_abs_horizon`).
 
+**New on main (two-person values: exact horizon three, exact horizon two at every state, slack sharpness, restricted first offers).**
+`Trial/Rules/LedgerTwoPersonThreeExact.lean`: the exact three-step origin value is
+`value G 3 (0, 0) = (7 / 2 − 2√2) G` for `G ≥ 0` (`value_three_origin_eq_explicit`,
+`value_three_origin_eq_of_nonneg`), the upper bound proved by lot-weighting the two continuations
+(`weighted_radialTwoUnit_le`), and the fair extreme first offer is optimal
+(`value_three_origin_eq_extreme`). `Trial/Rules/LedgerTwoPersonHorizonTwoGeneral.lean`: the exact
+horizon-two value at every state is `value G 2 D = mid D + radialTwoFormula G (halfDiff D)`
+(`value_two_eq`, `radialValue_two_eq`), with the closed form `radialTwoFormula`, monotonicity in
+`|halfDiff D|` (`radialValue_two_abs_mono`, `radialValue_two_abs_strict_mono`,
+`value_two_abs_halfDiff_mono`) and attaining offers (`exists_attaining_offer_two`,
+`exists_attaining_offer_two_center`, `radialTwoOffer_two_attains_center`,
+`optimalOffer_two_attains_origin`). `Trial/Rules/LedgerTwoPersonSlackSharpness.lean`: for `n ≥ 2`
+and `|h| < G` the radial value exceeds `|h|` by at least the explicit two-step deficit
+(`radialValue_two_deficit_pos`, `two_step_deficit_le_radialValue_sub_abs`,
+`radialValue_deficit_pos_of_two_le`), so equality `radialValue G n h = |h|` forces `G ≤ |h|`
+(`le_abs_of_radialValue_eq_abs_of_two_le`); at horizon two this is also sufficient
+(`radialValue_two_eq_abs_iff`). `Trial/Rules/LedgerTwoPersonStructuralSeparation.lean`: restricted
+first offers are strictly suboptimal at horizon two — a fair lot, a person-swap symmetric offer or
+a centred first move caps the value at `G / 2`, strictly below `(4 − 2√3) G`
+(`fair_first_two_step_strictly_suboptimal`, `fairFirstValue_two_eq_half`,
+`personSymmetricFirstValue_two_eq_half`, `centeredFirstValue_two_eq_half`); at horizon three
+person-swap symmetric first offers cap the value at the horizon-two origin value
+(`personSymmetricFirstValue_three_eq_two`,
+`personSymmetric_first_three_step_strictly_suboptimal`), while centred first offers cannot exceed
+the exact three-step value (`centered_first_three_step_le_threeConstant`).
+
+
 **New on main (selection among fitting behaviours).** `Trial/Rules/EndlessHarmSelection.lean`: a
 general least-value API (`PicksLeastValueOn`, `PicksLeastValue`, `PicksLeastValueAt`,
 `PicksLeastFitting`, `LeastFittingBehaviours`, `PicksLeastFittingIndex`, `PicksLeastThenFittingIndex`,
@@ -2544,7 +2571,10 @@ What this means for the other parts of the rule:
   supremum of normalized origin values, either a finite-horizon maximum or the limsup) and the
   centred-line certificate is `LedgerTwoPersonRadialTwo`, with the exhaustive offer normal form
   `LedgerTwoPersonNormalForm`, the exact two-step radial values `LedgerTwoPersonRadialExact` and
-  the slack bound `LedgerTwoPersonSlack`. A policy-dependent
+  the slack bound `LedgerTwoPersonSlack`; the exact horizon-three origin value is
+  `LedgerTwoPersonThreeExact`, the exact horizon-two value at every state
+  `LedgerTwoPersonHorizonTwoGeneral`, slack sharpness `LedgerTwoPersonSlackSharpness` and
+  restricted first offers `LedgerTwoPersonStructuralSeparation`. A policy-dependent
   reading of the contribution to harm where situations recur and a least-value pick are in
   `Trial/Rules/EndlessHarm.lean` (`three_policyHarm_fits_and_unique_least_pick`); a general
   sentence that picks one of several behaviours that fit is on main: general least-value selection
