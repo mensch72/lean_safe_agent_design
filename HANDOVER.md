@@ -745,6 +745,11 @@ relationship between the two gammas narrowly?"
   `36853389956000931849/25000000000000000000` and width-below-`10⁻¹⁹` bracket.
   `RoughCapFourTwoBracketNew.lean`: four-entry exponent-two bracket width `≈2.07e-30`
   and expanded cap/witness bounds.
+  `RoughCapFourSevenTwoMerge.lean`: general-cardinality merge and K=7 exponent-two cap
+  `1524876071/1000000000`, bracket width `≈5.58e-17`.
+  `RoughCapFourThreeActionFiveSix.lean`: near-exact three-action exponent-five/six caps.
+  `RoughCapFourRootUltra.lean`: ultra-tight rational enclosures for `yStar` and two-action
+  constants.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
