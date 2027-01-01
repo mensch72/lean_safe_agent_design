@@ -1473,9 +1473,13 @@ import Trial.Power.WideGrid
 import Trial.Power.WideGridActionIndependent
 import Trial.Power.WideGridCounter
 import Trial.Power.WideGridErrorSources
+import Trial.Power.WideGridFeedComparison
+import Trial.Power.WideGridLError
 import Trial.Power.WideGridLimit
 import Trial.Power.WideGridLow
+import Trial.Power.WideGridNearConstant
 import Trial.Power.WideGridNoZero
+import Trial.Power.WideGridProbabilityBand
 import Trial.Power.WideGridSharpCell
 import Trial.Power.WideGridZeroBeta
 import Trial.Power.WideKeep

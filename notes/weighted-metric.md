@@ -2429,6 +2429,26 @@ individual and aggregate power errors satisfy `e + rank·(a + s + v/ζ)` indepen
 the probability error is zero at near nonterminal states
 (`follows_error_of_constant_on_nonterminal`).
 
+**New on main (grid errors: a near-constant law, the long-term channel, a probability floor).**
+`Trial/Power/WideGridNearConstant.lean`: a law constant everywhere is not needed — it suffices
+that both own-rule behaviours agree off terminal states with one law `ψ` that is constant across
+near pairs (`varies_under_nearConstant`, `follows_error_of_nearConstant`), and then the
+fixed-grid bounds hold for every `β` with common per-move factor one:
+`follows_I_error_of_nearConstant`, `follows_P_error_of_nearConstant`,
+`follows_L_error_of_nearConstant`. `Trial/Power/WideGridLError.lean`: the long-term channel `L`
+has the fixed-grid bound `e + rank (a + s + v/ζ + (b + v + 2t)/η)` when both behaviours are the
+same constant law off terminal states (`follows_L_error_of_constant_on_nonterminal`,
+`follows_L_error_of_constant_on_nonterminal_linear`) or when there is only one robot action
+(`follows_L_error_of_subsingleton`), since grid and continuum long-term powers do not depend on
+choices at terminal states (`gridL_congr_of_nonterminal`, `wideL_congr_of_nonterminal`).
+`Trial/Power/WideGridProbabilityBand.lean`: on a two-action menu with probability floor `ρ`, an
+odds-ratio bound `R` caps each probability ratio by `ratioCap ρ R` (`ratioCap`,
+`upto_log_ratioCap`, `softRule_bool_odds_le`), so a positive floor strictly reduces the `2β` bit
+bound. `Trial/Power/WideGridFeedComparison.lean`: if `β > 0` the general per-move factor `pace m`
+is strictly larger than one (`one_lt_pace_of_pos`), and `feed 1` is strictly below `feed θ` from
+horizon two whenever `θ > 1` and `e + D > 0` (`feed_one_le_feed_of_one_le`,
+`feed_one_lt_feed_of_one_lt`, `feed_one_lt_feed_of_one_lt_of_two_le`).
+
 *The size of the cells.* Let the logarithms of the data to base 2 have bounded slopes, let no
 landing be further than `δ` from the point of its cell, and let states at a distance of at most `δ`
 lead to such states. Then `a`, `s`, `v`, `b` and `t` are proportional to `δ` (`varies_of_dist`), and

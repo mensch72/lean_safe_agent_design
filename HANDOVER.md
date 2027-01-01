@@ -503,6 +503,13 @@ relationship between the two gammas narrowly?"
   (`model_varies`, `model_keeps`). `WideGridActionIndependent.lean`: constant law off terminal
   states gives the fixed-behaviour bounds for every `β`
   (`follows_I_error_of_constant_on_nonterminal`, `follows_P_error_of_constant_on_nonterminal`).
+  `WideGridNearConstant.lean`: a common near-constant law off terminal states gives the
+  fixed-grid bounds for every `β` (`follows_I_error_of_nearConstant`,
+  `follows_P_error_of_nearConstant`, `follows_L_error_of_nearConstant`). `WideGridLError.lean`:
+  the long-term channel (`follows_L_error_of_constant_on_nonterminal`,
+  `follows_L_error_of_subsingleton`). `WideGridProbabilityBand.lean`: probability floor and odds
+  cap (`ratioCap`, `upto_log_ratioCap`). `WideGridFeedComparison.lean`: `feed 1` strictly below
+  `feed θ` from horizon two (`feed_one_lt_feed_of_one_lt_of_two_le`).
   `Trial/Rules/RoughPowerLeast.lean`: the least power bound with chances and times wrong is
   `ruleP`, strictly below `powerSharp` from horizon two when `β, ε > 0`
   (`ruleP_lt_powerSharp_add_two`, `powerBounds_iff`). `RoughNearPowerSharpness.lean`:
