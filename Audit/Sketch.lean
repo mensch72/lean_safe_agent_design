@@ -1742,12 +1742,15 @@ import Trial.Rules.EndlessWeightedBranchingOrderSharpness
 import Trial.Rules.EndlessWeightedBranchingPerturbation
 import Trial.Rules.EndlessWeightedBranchingStability
 import Trial.Rules.EndlessWeightedBranchingSymmetry
+import Trial.Rules.EndlessWeightedCyclicAdjointDuality
 import Trial.Rules.EndlessWeightedCyclicCoupling
 import Trial.Rules.EndlessWeightedCyclicDirichlet
+import Trial.Rules.EndlessWeightedCyclicEntropicTropical
 import Trial.Rules.EndlessWeightedCyclicFixedLattice
 import Trial.Rules.EndlessWeightedCyclicInverse
 import Trial.Rules.EndlessWeightedCyclicJensen
 import Trial.Rules.EndlessWeightedCyclicKernel
+import Trial.Rules.EndlessWeightedCyclicMonotoneIteration
 import Trial.Rules.EndlessWeightedCyclicOperator
 import Trial.Rules.EndlessWeightedCyclicOrder
 import Trial.Rules.EndlessWeightedCyclicPositiveMaximum
