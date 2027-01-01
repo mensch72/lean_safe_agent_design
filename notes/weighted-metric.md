@@ -2373,6 +2373,14 @@ existence and uniqueness between the scalar and product layers
 ladder with the scalar nested fixed point and product fixed point
 (`uniformNestedFixedPoints_iff_nestedFixedPoints`, `ladderValue_nestedFixedPoints`,
 `ladderValue_isFixedPt`, `eq_ladderValue_of_nestedFixedPoints`).
+**New on main (walk scale refined to `187969255081293573324/171605508792472549331`).**
+`Trial/Rules/LedgerTwoPersonWalkEight187969255081293573324.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `187969255081293573324/171605508792472549331`, proves the walk constant `68703251368089428303951435929312527622075470437972048374288280522445468273355467700570665569390965069410708334611131162468572031373893054963988/109561655351740720355278342545750666984031198622162339003083384756641813646985312937170620315906307794150844084515492854476324005205583230430275` and policy constant `17175812842022357075987858982328131905518867609493012093572070130611367068338866925142666392347741267352677083652782790617143007843473263740997/109561655351740720355278342545750666984031198622162339003083384756641813646985312937170620315906307794150844084515492854476324005205583230430275`, and strictly improves the `93904224442838432783/85729350825519743053` no-lot lower bound.
+
+**New on main (three-action exponent twenty cap and bracket width `10⁻¹⁵`).**
+`Trial/Rules/RoughCapThreeTwenty.lean` extends the two-level classification to exponent twenty on `[9/8,∞)`, proves `(19/20)^39 ≤ 18/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 20 (1327107391470230/1000000000000000)`, `sharpMenuConstant_three_twenty_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 20 < 4/3`.
+
+**New on main (six-action exponent-five cap tightened to `826780355887/500000000000`).**
+`Trial/Rules/RoughCapSixFiveJointM16.lean` sharpens the `k=2` scalar bound to `84046028127/1000000000000`, giving ordered negative sum `326780355887/1000000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (826780355887/500000000000)`, `UniversalMenuBound 6 5 (826780355887/500000000000)`, `sharpMenuConstant_six_five_lt_refinedM4`, and a bracket against the audited symmetric witness of width below `1/8`.
 
 **New on main (two-action exponent-thirty-two unique maximizer and bracket below `10⁻³²`).**
 `Trial/Rules/RoughCapFourTwoActionThirtyTwoTight.lean` proves the `pairU 31` rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 32` with bracket width below `10⁻³²` (`pairThirtyTwo_bracket_width_certificate_1e32`).

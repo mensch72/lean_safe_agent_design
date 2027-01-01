@@ -831,6 +831,8 @@ relationship between the two gammas narrowly?"
   and further improved no-lot lower bound.
   `LedgerTwoPersonWalkEight93904224442838432783.lean`: walk scale `93904224442838432783/85729350825519743053`
   and further improved no-lot lower bound.
+  `LedgerTwoPersonWalkEight187969255081293573324.lean`: walk scale `187969255081293573324/171605508792472549331`
+  and further improved no-lot lower bound.
   `RoughCapFourTwoActionFiveTight.lean`: unique two-action exponent-five maximizer and bracket
   width below `10⁻¹²`.
   `RoughCapFourTwoActionSevenTight.lean`: unique two-action exponent-seven maximizer and bracket
@@ -980,6 +982,8 @@ relationship between the two gammas narrowly?"
   `82678035608/50000000000`.
   `RoughCapSixFiveRootIsolationM9.lean`: six-action exponent-five cap tightened to `82678035603/50000000000`.
   `RoughCapSixFiveRefinedM4.lean`: six-action exponent-five cap tightened to `82678035589/50000000000`.
+  `RoughCapSixFiveJointM16.lean`: six-action exponent-five cap tightened to
+  `826780355887/500000000000`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.
@@ -1021,6 +1025,8 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeEighteen.lean`: three-action exponent-eighteen cap `1327053848603393/1000000000000000`,
   unique two-level maximizer and bracket width `10⁻¹⁵`.
   `RoughCapThreeNineteen.lean`: three-action exponent-nineteen cap `1327082788499089/1000000000000000`,
+  unique two-level maximizer and bracket width `10⁻¹⁵`.
+  `RoughCapThreeTwenty.lean`: three-action exponent-twenty cap `1327107391470230/1000000000000000`,
   unique two-level maximizer and bracket width `10⁻¹⁵`.
   `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
   `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.

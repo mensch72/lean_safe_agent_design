@@ -1922,6 +1922,7 @@ import Trial.Rules.LedgerTwoPersonWalkEight62150470805
 import Trial.Rules.LedgerTwoPersonWalkEight6593797318897889
 import Trial.Rules.LedgerTwoPersonWalkEight81291031136414
 import Trial.Rules.LedgerTwoPersonWalkEight93904224442838432783
+import Trial.Rules.LedgerTwoPersonWalkEight187969255081293573324
 import Trial.Rules.LedgerTwoPersonWalkEight9748023441
 import Trial.Rules.LedgerTwoPersonWalkEightOptimized
 import Trial.Rules.LedgerTwoPersonWalkEightScaled
@@ -2233,6 +2234,7 @@ import Trial.Rules.RoughCapFourTwoUltra4
 import Trial.Rules.RoughCapSeventeenTwoMerge
 import Trial.Rules.RoughCapSixFiveFirst
 import Trial.Rules.RoughCapSixFiveFurther
+import Trial.Rules.RoughCapSixFiveJointM16
 import Trial.Rules.RoughCapSixFiveOrdered
 import Trial.Rules.RoughCapSixFiveRefinedM4
 import Trial.Rules.RoughCapSixFiveRootIsolationM9
@@ -2328,6 +2330,7 @@ import Trial.Rules.RoughCapThreeThreeTwoNegative
 import Trial.Rules.RoughCapThreeTightBrackets
 import Trial.Rules.RoughCapThreeTightBracketsM3
 import Trial.Rules.RoughCapThreeTwelve
+import Trial.Rules.RoughCapThreeTwenty
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives
