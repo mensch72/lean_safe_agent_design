@@ -476,6 +476,16 @@ relationship between the two gammas narrowly?"
   derivative lemmas.
   `RoughFiniteBudgetHorizon.lean`: fixed-budget least level/power bounds have supremum equal to
   the unrestricted high-tilt bound at every horizon.
+  `EndlessWeightedCyclicResolventStability.lean`: second resolvent identity, perturbation formula
+  and residual stability bounds for discounted harmonic/affine cyclic systems.
+  `EndlessWeightedCyclicJensen.lean`: Jensen gap signs, exact variance gap and convexity
+  propagation for zero-duration weighted cyclic fixed points.
+  `EndlessWeightedCyclicDirichlet.lean`: symmetric Dirichlet quadratic form, nonnegativity and
+  minimizer/harmonic equivalence.
+  `EndlessWeightedCyclicStructured.lean`: equal-discount reduction, harmonic characterization and
+  four-room circulant mode decomposition.
+  `EndlessWeightedBranchingAffineOperator.lean`: affine branching as discounted harmonic equation,
+  fundamental-matrix uniqueness and a non-constant two-room example.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

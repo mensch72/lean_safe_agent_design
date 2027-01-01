@@ -1413,6 +1413,29 @@ fixed-point criterion (`valid_actionSwap`, `vectorValue_actionSwap`, `actionSwap
 `RoughFiniteBudgetHorizon.lean` proves that at every finite horizon the supremum over budgets
 `K ≥ 2` of the least level/power bounds equals the unrestricted high-tilt bound
 (`sSup_leastLevelBound_high`, `sSup_leastPowerBound_high`).
+
+**New on main (weighted cyclic rooms: resolvent stability, Jensen/Dirichlet, structured circulant modes; affine branching operators).**
+`Trial/Rules/EndlessWeightedCyclicResolventStability.lean` proves the second resolvent identity
+(`fundamentalMatrix_sub_fundamentalMatrix`), the exact disturbance formula
+(`sub_eq_fundamentalMatrix_mulVec_perturbation`), residual/perturbation bounds for discounted
+harmonic vectors (`norm_sub_le_residual_div_of_discountedHarmonic`,
+`norm_sub_discountedHarmonic_le`), and identifies affine zero-terminal-weight branching fixed
+points with the discounted harmonic equation, with a stability bound needing a strict norm bound
+only for the first system. `EndlessWeightedCyclicJensen.lean` proves convex/concave/strict Jensen
+gap signs, the exact quadratic gap as weighted variance
+(`weightedJensenGap_sq_eq_weightedVariance`), and propagation of convexity/concavity to
+sub/superharmonicity for zero-duration weighted cyclic fixed points.
+`EndlessWeightedCyclicDirichlet.lean` equates the symmetric Dirichlet energy with the quadratic
+form `sum wᵢ² - sum wᵢ(Pw)ᵢ`, proves nonnegativity, characterizes minimizers as the harmonic
+vectors (`weightedCyclicDirichletEnergy_minimizer_iff_harmonic`) and identifies them with the
+zero-duration weighted cyclic fixed points. `EndlessWeightedCyclicStructured.lean` solves equal
+discounts as an affine successor equation, characterizes unit-discount fixed points as harmonic
+vectors, and decomposes the four-room circulant `pairWeightedP` into constant plus alternating
+modes with the explicit four-mode decomposition and projection lemmas.
+`EndlessWeightedBranchingAffineOperator.lean` converts affine branching rooms into discounted
+harmonic equations with successor matrix `a i * P i j` and source `a i * r i * (v - 1)`, proves
+the fundamental-matrix solution/uniqueness, row-bound existence and an explicit non-constant
+two-room example.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
