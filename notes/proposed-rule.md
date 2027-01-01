@@ -2003,6 +2003,7 @@ the worlds it keeps the limit on harm as if the world were known (`KeepsLimits.h
 single world to which it gave the weight `w`, the chance of harm is at most `1/w` times that number
 (`KeepsLimits.harm_learner_single`, and `.harm_unknown_single` for a rough model). So learning alone
 promises little about a world that the robot held to be very unlikely.
+**[open]** No example is given in which a robot that keeps the limits reaches the factor `1/w`.
 
 **Errors that have nothing to do with each other** (batch 137; `Trial/Rules/RoughApart.lean`). For
 each moment of the play, or for each situation that cannot recur, an error is drawn by chance,
