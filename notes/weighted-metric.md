@@ -1809,6 +1809,18 @@ exponent-five positive certificate to `726/625`, yielding coefficient-sum cap `8
 improves the exponent-six positive certificate to `464909/400000` and cap `264909/200000`, with a
 width-`<10⁻⁶` witness bracket. `RoughCapThreeBetterWitness56.lean` gives closer continued-fraction
 witnesses `481/266` (s=5) and improved s=6 witnesses, sharpening lower bounds and brackets.
+
+**New on main (four-action budget: asymmetric exponent-two witness, exponent-three cap `145/81`, sandwiches).**
+`Trial/Rules/RoughCapFourAsymmetricTwo.lean` certifies the asymmetric four-entry menu
+`(1, 22/3, 7, 7)` at exponent two with exact coefficient sum `837149/611375 ≈ 1.36929`, strictly
+improving the symmetric `(1,5,5,5)` witness `37/28`, with lower bounds and budget-four bracket
+below `cardFactor 4 2 = 5/2`. `RoughCapFourThreeCap.lean` proves for four-entry menus at exponent
+three that at most three coefficients are negative, giving absolute-sum cap
+`1 + 6*(32/243) = 145/81`, `MenuMeanBound (Fin 4) 4 3 (145/81)`, `sharpMenuConstant_four_three_le_145_81`,
+sandwich against the optimized four-entry witness and strict improvement below `cardFactor 4 3 = 4`.
+`RoughCapFourChain.lean` proves monotonicity `sharpMenuConstant 3 s ≤ sharpMenuConstant 4 s ≤
+cardFactor 4 s`, evaluates the cardinality factors at exponents two and three, and gives explicit
+rational budget-four chains and separators.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

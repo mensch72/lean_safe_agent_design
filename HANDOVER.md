@@ -652,6 +652,9 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeBelow331.lean`: exponent-five cap `827/625`.
   `RoughCapThreeBelow6623.lean`: exponent-six cap `264909/200000`.
   `RoughCapThreeBetterWitness56.lean`: closer exponent-five/six lower witnesses.
+  `RoughCapFourAsymmetricTwo.lean`: asymmetric four-entry exponent-two witness `837149/611375`.
+  `RoughCapFourThreeCap.lean`: budget-four exponent-three cap `145/81`.
+  `RoughCapFourChain.lean`: budget-four monotonicity sandwiches and rational separator chains.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
