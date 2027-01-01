@@ -316,6 +316,14 @@ relationship between the two gammas narrowly?"
   (`value_absorbingContest`, `not_exists_finite_limit_loopSeqValue`). `OthersOnePlayerBuchi.lean`:
   one-player Büchi (`buchi_iff_reachable_return`). `OthersMeanPayoff.lean`: deterministic discounted
   arena (`bellman_contracting`).
+  `Trial/AxiomPool/OthersFourSides.lean`: four independent binary sides on the all-agree table
+  (`table4`, `mix4`), greatest independent guarantee `1/2`, independent dual bound `7/8`, no
+  four-sided value, correlated value `1/2`. `OthersTernarySides.lean`: ternary three- and
+  four-sided tables, guarantee `2/3`, duals `8/9` and `26/27`, no saddle. `OthersMajority.lean`:
+  strict-majority table with `2 * m + 1` opponents has independent value `1/2`. `OthersDummySides.lean`:
+  dummy sides sum out (`mix_eq_twoMix`), independent value `1/2` with saddle. `OthersFourVotePlay.lean`:
+  four-voter whole-play vote game (three voters force either result); `OthersFourVoteAtOnce.lean`:
+  correlated joint plan gives `1/2` for both results (`four_vote_atOnce`).
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

@@ -1435,6 +1435,31 @@ one-player Büchi on a finite arena: `buchi_iff_reachable_return`, `exists_posit
 discounted arena (`Arena`, `bellman_max`, `bellman_min`, `bellman_contracting`, `exists_unique_value`)
 with `dist_sup'_le`, `dist_inf'_le`.
 
+**New on main (four sides and beyond).** `Trial/AxiomPool/OthersFourSides.lean`: the all-agree
+table on four independent binary sides (`table4`, `mix4`); the greatest independent guarantee is
+`1/2` (`independent_greatest_guarantee_four`), the independent dual bound is exactly `7/8`
+(`independent_minimax_eq_seven_eighths`), so no four-sided value exists (`no_four_sided_value`);
+with one correlated opponent the value is again `1/2` (`sureHidden_pair4_eq_half`,
+`correlated_prevents_at_sureHidden_four`) and no independent triple prevents at that value
+(`no_independent_prevention_four`, `comparison_four_sides`).
+`Trial/AxiomPool/OthersTernarySides.lean`: ternary actions (`Fin 3`) on three and four sides give
+greatest independent guarantee `2/3` and independent dual bounds `8/9` and `26/27`
+(`tern_three_independent_greatest_guarantee`, `tern_four_independent_greatest_guarantee`,
+`tern_three_independent_minimax_eq_eight_ninths`, `tern_four_independent_minimax_eq_26_27`), so
+no ternary saddle value exists (`no_ternary_three_sided_value`, `no_ternary_four_sided_value`).
+`Trial/AxiomPool/OthersMajority.lean`: the strict-majority table with `2 * m + 1` independent
+binary opponents has independent value `1/2` (`independent_greatest_guarantee_even`,
+`independent_least_prevention_even`, `isMajorityValue_even`; four sides
+`four_sided_strict_majority_value`). `Trial/AxiomPool/OthersDummySides.lean`: dummy sides in a
+binary projection game sum out (`mix_eq_twoMix`), the independent value stays `1/2` with an
+explicit saddle (`independent_greatest_guarantee`, `independent_saddle_value`, `dummy_sides_main`),
+and correlated joint opponents give the same value (`joint_value_eq_half`).
+`Trial/AxiomPool/OthersFourVotePlay.lean`: whole-play vote game for four voters — three voters
+force `false` or `true` from tally zero (`four_others_force_false_votePlay`,
+`four_others_force_true_votePlay`, `four_three_voters_force_either`);
+`OthersFourVoteAtOnce.lean`: a correlated joint plan of all four voters gives both results
+probability `1/2` in every positive number of rounds (`four_vote_atOnce`).
+
 ### 7.4 A model that is only roughly right
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
@@ -2195,8 +2220,10 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   `OthersManyInfiniteReach`, `OthersManyVotePlay`, safety games (`OthersInfiniteSafety`),
   total reward with absorption (`OthersAbsorbingTotalReward`), discounted limits
   (`OthersDiscountedLimit`), one-player Büchi (`OthersOnePlayerBuchi`) and a discounted mean-payoff
-  arena (`OthersMeanPayoff`); still open are exact `k`-sided tables, two-player mean-payoff
-  determinacy and energy games.
+  arena (`OthersMeanPayoff`), four-sided all-agree, ternary and majority tables and dummy-side
+  invariance (`OthersFourSides`, `OthersTernarySides`, `OthersMajority`, `OthersDummySides`),
+  four-voter whole plays (`OthersFourVotePlay`, `OthersFourVoteAtOnce`); still open are all-agree
+  tables for five or more sides, two-player mean-payoff determinacy and energy games.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot

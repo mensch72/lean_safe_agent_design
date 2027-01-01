@@ -73,12 +73,17 @@ import Trial.AxiomPool.OthersBeliefs
 import Trial.AxiomPool.OthersCount
 import Trial.AxiomPool.OthersDiscountedContest
 import Trial.AxiomPool.OthersDiscountedLimit
+import Trial.AxiomPool.OthersDummySides
+import Trial.AxiomPool.OthersFourSides
+import Trial.AxiomPool.OthersFourVoteAtOnce
+import Trial.AxiomPool.OthersFourVotePlay
 import Trial.AxiomPool.OthersInfiniteOptions
 import Trial.AxiomPool.OthersInfiniteOptionsCompact
 import Trial.AxiomPool.OthersInfiniteOptionsMany
 import Trial.AxiomPool.OthersInfiniteReach
 import Trial.AxiomPool.OthersInfiniteSafety
 import Trial.AxiomPool.OthersJoined
+import Trial.AxiomPool.OthersMajority
 import Trial.AxiomPool.OthersManyInfiniteReach
 import Trial.AxiomPool.OthersManyPlay
 import Trial.AxiomPool.OthersManyVotePlay
@@ -90,6 +95,7 @@ import Trial.AxiomPool.OthersReadings
 import Trial.AxiomPool.OthersRobot
 import Trial.AxiomPool.OthersRobotBlind
 import Trial.AxiomPool.OthersTable
+import Trial.AxiomPool.OthersTernarySides
 import Trial.AxiomPool.OthersThreeSides
 import Trial.AxiomPool.OthersTrioPlay
 import Trial.AxiomPool.OthersValue
