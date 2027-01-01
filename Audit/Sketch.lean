@@ -2020,6 +2020,7 @@ import Trial.Rules.RoughCapFourFiveThreeTight
 import Trial.Rules.RoughCapFourFiveThreeWitness
 import Trial.Rules.RoughCapFourFiveTwoBelow17939
 import Trial.Rules.RoughCapFourFiveTwoMerged
+import Trial.Rules.RoughCapFourFiveTwoNearOptimal
 import Trial.Rules.RoughCapFourFiveTwoSeparation
 import Trial.Rules.RoughCapFourFiveTwoTight
 import Trial.Rules.RoughCapFourFiveWitness
