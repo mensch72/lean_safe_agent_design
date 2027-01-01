@@ -504,6 +504,12 @@ relationship between the two gammas narrowly?"
   expansions and two-cycle `λ → 1` average limit.
   `EndlessWeightedCyclicMinimax.lean`: Sion mixed saddle/determinacy, cyclic lower/upper Bellman
   operators, saddle fixed points and matching-pennies mixing example.
+  `RoughCapThreeHarmonic.lean`: harmonic-mean form at exponent one, factor-one bound and exact
+  classification `MenuMeanBound Ar K 1 c ↔ 1 ≤ c`.
+  `RoughCapThreeSecondOrder.lean`: second log-coordinate derivative as a variance difference,
+  concavity at exponent one and exact three-action rational curvature witnesses.
+  `RoughCapThreeSharpBudget.lean`: sharp universal menu constant as infimum, monotonicity, bounds,
+  `K = 1`/exponent-one values, and lower bounds `yStar/2`, `5/4` for `K ≥ 3`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

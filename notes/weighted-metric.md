@@ -1470,6 +1470,21 @@ average. `EndlessWeightedCyclicMinimax.lean` formalizes finite zero-sum matrix g
 theorem (`exists_mixed_saddle`, `lowerValue_eq_upperValue_of_saddle`), cyclic lower/upper Bellman
 operators and saddle fixed points, recovery of the weighted cyclic operator against a committed
 mixed successor row, and matching-pennies where mixing strictly helps.
+
+**New on main (exact three-action menu constant: harmonic endpoint, curvature and sharp universal constant).**
+`Trial/Rules/RoughCapThreeHarmonic.lean` proves that at exponent `s = 1` the tilted mean is the
+harmonic mean `card(t) / ∑ q⁻¹`, that `tiltedMean_upto_one` gives factor one for every finite menu,
+and that singleton scaling forces `1 ≤ c`; hence `menuMeanBound_one_iff :
+MenuMeanBound Ar K 1 c ↔ 1 ≤ c` for nonempty `Ar` and positive `K`, with the `Fin 3` specialization.
+`RoughCapThreeSecondOrder.lean` derives the second derivative of `log tiltedMean` along affine
+log-coordinate paths as a difference of weighted variances (`menuPathSecondRaw`, exact uniform
+variance formulas), proves concavity at exponent one (`concaveOn_menuLogPath_one`) and gives exact
+rational curvature values at three-action triples, including the positive second derivative
+`1746/101761` at `q = (1,3,3)`, `s = 3`. `RoughCapThreeSharpBudget.lean` defines the sharp universal
+constant `sharpMenuConstant K s` as the infimum of admissible `MenuMeanBound` coefficients for all
+action types, proves its equivalence, monotonicity in `K`, bounds `1 ≤ sharpMenuConstant K s ≤
+cardFactor K s`, exact values at `s = 1` and `K = 1`, the lower bounds `yStar/2` and `5/4` for
+`K ≥ 3`, and that uniform menus determine constant one.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

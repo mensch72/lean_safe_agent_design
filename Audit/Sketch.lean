@@ -1993,6 +1993,9 @@ import Trial.Rules.RoughBoundaryContinuity
 import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
+import Trial.Rules.RoughCapThreeHarmonic
+import Trial.Rules.RoughCapThreeSecondOrder
+import Trial.Rules.RoughCapThreeSharpBudget
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughCoordinateBridge
@@ -2021,7 +2024,6 @@ import Trial.Rules.RoughFiniteMenuCap
 import Trial.Rules.RoughFixed
 import Trial.Rules.RoughFixedGrows
 import Trial.Rules.RoughForecast
-import Trial.Rules.RoughLearn
 import Trial.Rules.RoughGenericCapTransfer
 import Trial.Rules.RoughGenericCollapse
 import Trial.Rules.RoughGrows
@@ -2037,6 +2039,7 @@ import Trial.Rules.RoughHistoryErrors
 import Trial.Rules.RoughHorizonGrowth
 import Trial.Rules.RoughHorizonOne
 import Trial.Rules.RoughLatentApart
+import Trial.Rules.RoughLearn
 import Trial.Rules.RoughLeastInfimum
 import Trial.Rules.RoughLimits
 import Trial.Rules.RoughLogMeanBound
