@@ -2154,6 +2154,12 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (walk scale refined to `134048965051/122379273359`).**
 `Trial/Rules/LedgerTwoPersonWalkEight134048965051.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `134048965051/122379273359`, proves the walk constant `942791637669708186839412059707750516025138735599546222537759506270912950912927679/1503477789158150641476026085773226756563277930543757567151622460992522768061875200` and policy constant `942791637669708186839412059707750516025138735599546222537759506270912950912927679/6013911156632602565904104343092907026253111722175030268606489843970091072247500800`, and strictly improves the `62150470805/56739934196` no-lot lower bound.
+**New on main (five-action exponent-four cap tightened to `936/625`).**
+`Trial/Rules/RoughCapFiveFourTighterM2.lean` improves the ordered negative bounds to `1791/20000`, `1651/20000`, `767/10000` summing to `311/1250`, yielding `MenuMeanBound (Fin 5) 5 4 (936/625)`, `UniversalMenuBound 5 4 (936/625)`, and `sharpMenuConstant_five_four_lt_749_500_m2`.
+**New on main (six-action exponent-five cap tightened to `41339021/25000000`).**
+`Trial/Rules/RoughCapSixFiveFurther.lean` refines the four ordered negative bounds further, yielding `MenuMeanBound (Fin 6) 6 5 (41339021/25000000)`, `sharpMenuConstant_six_five_lt_ordered`, and a bracket against `sixFiveWitnessValue` of width below `1/8`.
+**New on main (three-action exponent-sixteen cap and bracket width `10⁻¹⁵`).**
+`Trial/Rules/RoughCapThreeSixteen.lean` extends the classification to exponent sixteen, proves `(15/16)^31 ≤ 17/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 16 (1326978267481830/1000000000000000)`, `sharpMenuConstant_three_sixteen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 16 < 4/3`.
 **New on main (five-action exponent-five cap tightened to `1507/1000`).**
 `Trial/Rules/RoughCapFiveFiveShrink.lean` sharpens the ordered negative bounds and the three-entry negative mass to `507/2000`, yielding `MenuMeanBound (Fin 5) 5 5 (1507/1000)`, `UniversalMenuBound 5 5 (1507/1000)`, and `sharpMenuConstant_five_five_lt_151_100`.
 **New on main (five-action exponent-five cap tightened to `1883/1250`).**
