@@ -783,6 +783,8 @@ relationship between the two gammas narrowly?"
   improved no-lot lower bound.
   `LedgerTwoPersonWalkEight6076576.lean`: next walk scale `6076576/5547577` and further
   improved no-lot lower bound.
+  `LedgerTwoPersonWalkEight16164791.lean`: walk scale `16164791/14757558` and further improved
+  no-lot lower bound.
   `RoughCapFourTwoActionFiveTight.lean`: unique two-action exponent-five maximizer and bracket
   width below `10⁻¹²`.
   `RoughCapFourTwoActionSevenTight.lean`: unique two-action exponent-seven maximizer and bracket
@@ -826,6 +828,7 @@ relationship between the two gammas narrowly?"
   bracket width below `10⁻⁷`.
   `RoughCapFourFourRefine.lean`: four-action exponent-four cap refined to
   `706309567156737/500000000000000`, bracket width below `10⁻¹⁵`.
+  `RoughCapFourFourFiveCap.lean`: first four-action exponent-five cap `71/50`.
   `RoughCapFourSeparateFourFour.lean`: unconditional four/five separation at exponent four with
   gap `7/100`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
