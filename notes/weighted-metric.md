@@ -2312,6 +2312,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapThreeSeventeen.lean` derives the exponent-seventeen two-level profile on `[7/6, ∞)`, proves `(16/17)^33 ≤ 17/125`, establishes a unique maximizer and packages `MenuMeanBound (Fin 3) 3 17 (1327019489181929/1000000000000000)`, `sharpMenuConstant_three_seventeen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 17 < 4/3`.
 **New on main (three-action exponent-eighteen cap and bracket width `10⁻¹⁵`).**
 `Trial/Rules/RoughCapThreeEighteen.lean` derives the exponent-eighteen two-level profile on `[8/7, ∞)`, proves `(17/18)^35 ≤ 17/125`, establishes a unique maximizer and packages `MenuMeanBound (Fin 3) 3 18 (1327053848603393/1000000000000000)`, `sharpMenuConstant_three_eighteen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 18 < 4/3`.
+**New on main (three-action exponent-nineteen cap and bracket width `10⁻¹⁵`).**
+`Trial/Rules/RoughCapThreeNineteen.lean` derives the exponent-nineteen two-level profile on `[9/8, ∞)`, proves `(18/19)^37 ≤ 17/125`, establishes a unique maximizer and packages `MenuMeanBound (Fin 3) 3 19 (1327082788499089/1000000000000000)`, `sharpMenuConstant_three_nineteen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 19 < 4/3`.
 **New on main (five-action exponent-five cap tightened to `1507/1000`).**
 `Trial/Rules/RoughCapFiveFiveShrink.lean` sharpens the ordered negative bounds and the three-entry negative mass to `507/2000`, yielding `MenuMeanBound (Fin 5) 5 5 (1507/1000)`, `UniversalMenuBound 5 5 (1507/1000)`, and `sharpMenuConstant_five_five_lt_151_100`.
 **New on main (five-action exponent-five cap tightened to `1883/1250`).**

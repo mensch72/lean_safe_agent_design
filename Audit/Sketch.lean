@@ -2297,6 +2297,7 @@ import Trial.Rules.RoughCapThreeMediantLower
 import Trial.Rules.RoughCapThreeNegativeBound
 import Trial.Rules.RoughCapThreeNegativeMassLemmas
 import Trial.Rules.RoughCapThreeNine
+import Trial.Rules.RoughCapThreeNineteen
 import Trial.Rules.RoughCapThreePowerMeanPropagation
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSeven
