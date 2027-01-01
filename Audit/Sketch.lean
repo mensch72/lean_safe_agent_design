@@ -2047,6 +2047,7 @@ import Trial.Rules.RoughCapFiveFiveShrinkFloor
 import Trial.Rules.RoughCapFiveFiveShrinkRefined
 import Trial.Rules.RoughCapFiveFiveTightened
 import Trial.Rules.RoughCapFiveFourCap
+import Trial.Rules.RoughCapFiveFourCrossReuseM9
 import Trial.Rules.RoughCapFiveFourFurtherM9
 import Trial.Rules.RoughCapFiveFourM3MoreTight
 import Trial.Rules.RoughCapFiveFourM4Tight
