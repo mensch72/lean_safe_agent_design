@@ -2194,6 +2194,13 @@ random-variable pushforward interface (`SharpMeasureVarianceOneSidedEquality.Map
 `RoughSharpJensenZeroEndpoint.lean`: zero-endpoint counterexamples (`zeroDirac`).
 `RoughSharpJensenUniformSharpness.lean`: exact uniform-law gap/variance and small-spread limit
 `1/(2m²)`.
+`Trial/Rules/RoughSharpCurvatureGeneral.lean`: abstract second-order Jensen variance theorem
+`SharpCurvature.jensen_gap_variance_bounds_of_integrable` / `_of_ae` under `-A ≤ f'' ≤ -B`,
+logarithmic specialization `logGap_variance_bounds_of_ae`, strictness/equality criteria.
+`RoughSharpCurvatureConvex.lean`: convexity of `f + (A/2)x²` and `-f - (B/2)x²`;
+`RoughSharpCurvatureVariance.lean`: variance identity; `RoughSharpCurvatureHypotheses.lean`:
+integrability/mean hypotheses; `RoughSharpCurvatureSharpness.lean`: endpoint Dirac ratio limits
+showing `1/(2m²)` and `1/(2M²)` sharp.
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most

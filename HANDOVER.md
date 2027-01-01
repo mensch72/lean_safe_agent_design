@@ -593,6 +593,11 @@ relationship between the two gammas narrowly?"
   pushforward `Map` interface. `Trial/Rules/RoughSharpJensenZeroEndpoint.lean`: zero-endpoint
   counterexamples. `Trial/Rules/RoughSharpJensenUniformSharpness.lean`: uniform-law
   gap/variance ratio limit `1/(2m²)`.
+  `Trial/Rules/RoughSharpCurvatureGeneral.lean`: abstract curvature Jensen variance bounds
+  `SharpCurvature.jensen_gap_variance_bounds_of_integrable` / `_of_ae` and log specialization;
+  `RoughSharpCurvatureConvex.lean`, `CurvatureVariance.lean`, `CurvatureHypotheses.lean`,
+  `CurvatureSharpness.lean`: convexity, variance identity, integrability hypotheses, sharpness
+  limits.
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,

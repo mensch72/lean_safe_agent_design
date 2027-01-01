@@ -1975,6 +1975,11 @@ import Trial.Rules.RoughRelabel
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughScaling
 import Trial.Rules.RoughSharp
+import Trial.Rules.RoughSharpCurvatureConvex
+import Trial.Rules.RoughSharpCurvatureGeneral
+import Trial.Rules.RoughSharpCurvatureHypotheses
+import Trial.Rules.RoughSharpCurvatureSharpness
+import Trial.Rules.RoughSharpCurvatureVariance
 import Trial.Rules.RoughSharpJensenAdapter
 import Trial.Rules.RoughSharpJensenApproximation
 import Trial.Rules.RoughSharpJensenArbitraryMeasure
