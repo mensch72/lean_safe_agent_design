@@ -1242,6 +1242,29 @@ the misplaced-chance consequences `misplaced_coupledPower_lt_powerRec_of_two_le`
 joint continuity of the one-sided missing-waypoint and coupled recurrences in softness and
 all error inputs (`m9_tendsto_wayBounds`, `m9_tendsto_coupledBounds`), supporting the exact
 right-hand boundary values of the least bounds.
+
+**New on main (coupled level-reading uniqueness: steady equivalence, boundary regimes, interval contractions, affine branching coupling).**
+`Trial/Rules/EndlessCoupledSteadyEquivalence.lean` proves that for `N.StaysIn F` and `η ≠ 0`
+coupled policy uniqueness is equivalent to steady policy uniqueness
+(`coupledPolicyUniqueOn_iff_steadyPolicyUniqueOn`) and whole-solution uniqueness is equivalent
+to steady whole-solution uniqueness (`coupledUniqueOn_iff_steadyUniqueOn`), with the
+value-specified construction `exists_coupled_of_steady_with_lowValues`.
+`EndlessCoupledReadingBoundary.lean` lifts the scalar boundary facts to `MoveCoupled`: at
+`v = 1` and for zero durations every bounded level law (continuity not needed) admits a
+canonical coupled solution unique on places and home policy
+(`moveCoupled_v_one_exactly_one_on_places`, `moveCoupled_zeroDurations_exactly_one_on_places`),
+while the discontinuous `boundaryStepΦ` with positive durations has no coupled solution
+(`not_exists_moveCoupled_boundaryStepΦ`, `discontinuous_positiveDurations_no_coupled_specification`).
+`EndlessIntervalSlopeUniqueness.lean` proves interval-only contraction/Lipschitz uniqueness
+criteria for the level-reading room map (`moveCoupled_unique_on_places_of_contractionOn_interval`,
+`moveCoupled_unique_on_places_of_lipschitz`), the clipped affine example `clippedHalf`, its
+contraction constant and uniqueness (`selfRoomMap_clippedHalf_fixedPoint_unique`), and the
+elementary `log 2 ≥ 2/3` bound. `EndlessBranchingAffineCoupling.lean` relates coupled branching
+solutions to affine `branchValue` when staying discounts agree
+(`durationFixedPoints_iff_branchRoomFixed`, `durationFixedPoints_affineBranchValue`,
+`moveCoupledBranching_eq_affineBranchValue_of_staying_eq`,
+`moveCoupledBranching_unique_on_places_of_staying_eq`) and records symmetry/constancy
+consequences.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

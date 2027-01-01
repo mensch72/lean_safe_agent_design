@@ -401,6 +401,15 @@ relationship between the two gammas narrowly?"
   misplaced-chance consequences (`softMisplacedBoundInf_lt_powerRec_of_two_le`).
   `RoughBoundaryContinuity.lean`: joint continuity of the missing-waypoint and coupled
   recurrences in softness and error inputs (`m9_tendsto_wayBounds`, `m9_tendsto_coupledBounds`).
+  `EndlessCoupledSteadyEquivalence.lean`: policy and whole-solution uniqueness equivalences
+  between coupled and steady systems on `StaysIn F` for `η ≠ 0`, plus the value-specified
+  steady-to-coupled construction.
+  `EndlessCoupledReadingBoundary.lean`: coupled boundary regimes at `v = 1` and zero durations
+  without continuity, and non-existence for discontinuous positive-duration reading.
+  `EndlessIntervalSlopeUniqueness.lean`: interval-only contraction/Lipschitz uniqueness criteria,
+  clipped affine slope example and explicit contraction constant.
+  `EndlessBranchingAffineCoupling.lean`: coupled branching solutions equal affine `branchValue`
+  under equal staying discounts, uniqueness on places and symmetry/constancy consequences.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

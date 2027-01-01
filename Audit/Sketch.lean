@@ -1633,6 +1633,7 @@ import Trial.Rules.Damage
 import Trial.Rules.DamageExample
 import Trial.Rules.DamageRule
 import Trial.Rules.DamageSeveral
+import Trial.Rules.EndlessBranchingAffineCoupling
 import Trial.Rules.EndlessBranchingDynamics
 import Trial.Rules.EndlessBranchingInfiniteForest
 import Trial.Rules.EndlessBranchingLevelReadingKernel
@@ -1663,6 +1664,8 @@ import Trial.Rules.EndlessConstantPower
 import Trial.Rules.EndlessCountPowerInvariance
 import Trial.Rules.EndlessCoupledDirect
 import Trial.Rules.EndlessCoupledEdgeParameter
+import Trial.Rules.EndlessCoupledReadingBoundary
+import Trial.Rules.EndlessCoupledSteadyEquivalence
 import Trial.Rules.EndlessCoupledVaryingCounterexample
 import Trial.Rules.EndlessCoupledZeroEta
 import Trial.Rules.EndlessCyclicAffine
@@ -1680,6 +1683,7 @@ import Trial.Rules.EndlessHarmLeastValue
 import Trial.Rules.EndlessHarmSelection
 import Trial.Rules.EndlessHarmSymmetry
 import Trial.Rules.EndlessInfiniteRay
+import Trial.Rules.EndlessIntervalSlopeUniqueness
 import Trial.Rules.EndlessLevelReadingBoundary
 import Trial.Rules.EndlessLevelReadingDiscontinuous
 import Trial.Rules.EndlessLevelReadingIteration
