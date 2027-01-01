@@ -2028,6 +2028,7 @@ import Trial.Rules.RoughCapFourHighSixWitness
 import Trial.Rules.RoughCapFourSeparateFive
 import Trial.Rules.RoughCapFourSeparateFiveThree
 import Trial.Rules.RoughCapFourSixThreeWitness
+import Trial.Rules.RoughCapFourSixTwoMerged
 import Trial.Rules.RoughCapFourSixTwoWitness
 import Trial.Rules.RoughCapFourSymmetric
 import Trial.Rules.RoughCapFourSymmetricMaxTwo
