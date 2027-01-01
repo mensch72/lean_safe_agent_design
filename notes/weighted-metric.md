@@ -1972,6 +1972,9 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourSevenTwoMerge.lean` proves the parameterized exponent-two negative-coefficient merge and packages the seven-entry cap `1524876071/1000000000`, a symmetric witness lower bound, the bracket of width `73194014262971478450414708692624609219033777130708361/1311490081306799369971257511668242566861660676421782991000000000 ≈5.58e-17`, `MenuMeanBound (Fin 7) 7 2 sevenCap`, and five/six/seven separation statements.
 `Trial/Rules/RoughCapFourThreeActionFiveSix.lean` transfers the classified two-level maxima for exponents five and six to near-exact three-action caps (`sixCap = 13245443/10000000`) with brackets and strict improvements over previous caps.
 `Trial/Rules/RoughCapFourRootUltra.lean` adds order-eighteen Taylor certificates and ultra-tight rational enclosures for `exp 1`, `yStar`, `yStar/2`, the collapse threshold and the uniform two-action bounds.
+**New on main (four-entry exponent-two bracket width `≈3.44e-81`; ultra-tight three-action exponent-five/six brackets).**
+`Trial/Rules/RoughCapFourTwoUltra4.lean` brackets the symmetric exponent-two maximizer between consecutive continued-fraction convergents, defines the exact rational cap and witness at the endpoints, packages the `MenuMeanBound (Fin 4) 4 2` bounds, and certifies a value bracket of width approximately `3.44e-81`, below `10⁻⁸⁰`.
+`Trial/Rules/RoughCapFourThreeActionUltraFiveSix.lean` sharpens the classified maxima intervals for exponents five and six to width `10⁻⁵⁰`, yielding three-action sharp-constant brackets of width below `10⁻⁴⁰` and improved universal caps.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

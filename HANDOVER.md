@@ -750,6 +750,9 @@ relationship between the two gammas narrowly?"
   `RoughCapFourThreeActionFiveSix.lean`: near-exact three-action exponent-five/six caps.
   `RoughCapFourRootUltra.lean`: ultra-tight rational enclosures for `yStar` and two-action
   constants.
+  `RoughCapFourTwoUltra4.lean`: four-entry exponent-two bracket width `≈3.44e-81`.
+  `RoughCapFourThreeActionUltraFiveSix.lean`: three-action exponent-five/six brackets below
+  `10⁻⁴⁰`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

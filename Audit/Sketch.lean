@@ -2048,6 +2048,7 @@ import Trial.Rules.RoughCapFourSymmetricTwoSharp
 import Trial.Rules.RoughCapFourThree27_19
 import Trial.Rules.RoughCapFourThreeActionExact
 import Trial.Rules.RoughCapFourThreeActionFiveSix
+import Trial.Rules.RoughCapFourThreeActionUltraFiveSix
 import Trial.Rules.RoughCapFourThreeBelow27
 import Trial.Rules.RoughCapFourThreeBelow877
 import Trial.Rules.RoughCapFourThreeBracket
@@ -2068,6 +2069,7 @@ import Trial.Rules.RoughCapFourTwoCapFromSymmetric
 import Trial.Rules.RoughCapFourTwoCapSharp
 import Trial.Rules.RoughCapFourTwoCapTighter
 import Trial.Rules.RoughCapFourTwoTight
+import Trial.Rules.RoughCapFourTwoUltra4
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
 import Trial.Rules.RoughCapThreeBelow322509
