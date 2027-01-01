@@ -1901,6 +1901,7 @@ import Trial.Rules.LedgerTwoPersonWalkEight134048965051
 import Trial.Rules.LedgerTwoPersonWalkEight16164791
 import Trial.Rules.LedgerTwoPersonWalkEight1946702
 import Trial.Rules.LedgerTwoPersonWalkEight2423363123
+import Trial.Rules.LedgerTwoPersonWalkEight2455535794841
 import Trial.Rules.LedgerTwoPersonWalkEight3423
 import Trial.Rules.LedgerTwoPersonWalkEight3662330159
 import Trial.Rules.LedgerTwoPersonWalkEight38406158
@@ -2165,6 +2166,7 @@ import Trial.Rules.RoughCapSeventeenTwoMerge
 import Trial.Rules.RoughCapSixFiveFirst
 import Trial.Rules.RoughCapSixFiveFurther
 import Trial.Rules.RoughCapSixFiveOrdered
+import Trial.Rules.RoughCapSixFiveTightM10
 import Trial.Rules.RoughCapSixFourCap
 import Trial.Rules.RoughCapSixFourCap411250
 import Trial.Rules.RoughCapSixFourCap8219
