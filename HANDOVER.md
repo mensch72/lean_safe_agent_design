@@ -17,6 +17,7 @@ Two sessions push to `main`: fetch and merge before each batch, commit files by 
   (`tools/browser/Dump.lean` now allows a deeper recursion, which newer terms need).
 - Added by the older session, gate GATE-OK on 1 January 12:21 UTC: a robot that learns
   (`Trial/Rules/RoughLearn.lean`; `notes/proposed-rule.md`).
+- Gate run again by the older session on `f5fe90fd`: **GATE-OK** (1 January, 14:20 UTC).
 - **Two standing rules have slipped since batch 156, for whoever writes Lean:** docstrings list
   every argument and add a sentence on the result (ruling 102): 122606 of 358861 arguments now have
   no entry (`python3 scripts/check_argdocs.py --counts`; at batch 156 none was missing); and 1143
