@@ -1951,6 +1951,7 @@ import Trial.Rules.RoughPacedEven
 import Trial.Rules.RoughPacedTwoAction
 import Trial.Rules.RoughPairTilted
 import Trial.Rules.RoughPersonLevelJensen
+import Trial.Rules.RoughPersonLevelJensenTables
 import Trial.Rules.RoughPersonLevelRange
 import Trial.Rules.RoughPersonLevelSharp
 import Trial.Rules.RoughPersonLevelTables
@@ -1971,6 +1972,9 @@ import Trial.Rules.RoughRelabel
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughScaling
 import Trial.Rules.RoughSharp
+import Trial.Rules.RoughSharpJensenEquality
+import Trial.Rules.RoughSharpJensenRatio
+import Trial.Rules.RoughSharpJensenUniversal
 import Trial.Rules.RoughSharpVariance
 import Trial.Rules.RoughSoftMissingInfimum
 import Trial.Rules.RoughSoftMissingZeroBeta

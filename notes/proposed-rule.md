@@ -2108,6 +2108,25 @@ natural-log Jensen gap is at most `t − 1 − log t` with `x = (M − m)/log(M/
 equality at the unique mean-optimal mixing weight (`weighted_log_gap_le_optimal`,
 `weighted_log_gap_eq_optimal_of_mean`, `weighted_log_gap_optimalWeight`, `expect_levelI_gap`).
 
+**New on main (sharp universal Jensen gap for person level).**
+`Trial/Rules/RoughSharpJensenUniversal.lean`: for any finite-support law and count in `[m, M]`
+with `0 < m < M`, the natural-log Jensen gap is at most `SharpTwoPoint.optimalLogGap m M`
+(`SharpUniversal.expect_log_gap_le_optimal`), and the positive-`ζ` level drift is at most
+`(1/ζ) * optimalLogGap m M / log 2` (`SharpUniversal.expect_levelI_gap_le_optimal`), with the
+endpoint optimal-weight law attaining it (`optimalWeight_attains`,
+`expect_levelI_gap_optimalWeight`). It also supplies one-step hand-over and arranged-move
+estimates (`OpenHier.levelI_hand_le_expect_add_optimal`,
+`OpenHier.after_levelI_gap_le_optimal`) and the sharp count-range person-level table
+`Team.person_level_tables_count_range_optimal`, replacing the crude range drift by the sharp Jensen
+constant. `Trial/Rules/RoughSharpJensenRatio.lean`: ratio parameterisation
+(`SharpRatio.ratioOptimalLogGap`), scale invariance, strict monotonicity in `M / m`
+(`SharpRatio.ratioOptimalLogGap_strictMono`), and both signs of `ζ`.
+`Trial/Rules/RoughSharpJensenEquality.lean`: equality characterisation of the universal gap
+(`SharpEquality.log_gap_eq_optimal_iff`): a finite-support law attains it exactly when its support
+lies in `{m, M}` and its mean is the logarithmic mean. `Trial/Rules/RoughPersonLevelJensenTables.lean`:
+generic interfaces `UniformLogGap` and `UniformLevelIGap` give `Team.person_level_tables_of_uniformGap`
+and `Team.person_level_tables_count_range_of_uniformLogGap` for any valid Jensen drift bound.
+
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
 `D` have mean square at most `n (D + 1) c²` (`Dependency.square_sum`) and excess `a` with chance at
@@ -2550,8 +2569,10 @@ takes if two are equally good. (The orders of the overseer do not leave a convex
 lotteries: `HierOverseerConvexity`.) Common tables for a person's count and level are on main
 (`RoughPersonPowerTables`, `RoughPersonPowerAdapter`, `RoughPersonLevelTables`,
 `RoughPersonLevelRange`; zero-drift additive level tables fail by `RoughPersonLevelJensen`); the
-sharp universal Jensen drift, long-term power and the overseer with different models, and a
-continuum of states remain open.
+sharp universal Jensen drift is on main (`RoughSharpJensenUniversal`, `RoughSharpJensenRatio`,
+`RoughSharpJensenEquality`, `RoughPersonLevelJensenTables`, with the sharp count-range table
+`person_level_tables_count_range_optimal`). The long-term power and the overseer with different
+models, and a continuum of states remain open.
 
 ### 9.10 Doing and allowing, and the known test cases for side effects
 

@@ -525,6 +525,19 @@ relationship between the two gammas narrowly?"
   `RoughPersonLevelRange.lean`: unconditional range corollaries (`person_level_tables_range`,
   `person_level_tables_count_range`); `RoughPersonLevelSharp.lean`: sharp two-point Jensen gap
   (`weighted_log_gap_le_optimal`, `weighted_log_gap_optimalWeight`).
+  `Trial/Rules/RoughSharpJensenUniversal.lean`: sharp universal finite-support Jensen gap
+  `SharpUniversal.expect_log_gap_le_optimal`, level form
+  `SharpUniversal.expect_levelI_gap_le_optimal`, sharpness
+  `SharpUniversal.optimalWeight_attains`, one-step estimates
+  `OpenHier.levelI_hand_le_expect_add_optimal` / `after_levelI_gap_le_optimal`, and the sharp
+  person-level table `Team.person_level_tables_count_range_optimal`.
+  `Trial/Rules/RoughSharpJensenRatio.lean`: ratio form `SharpRatio.ratioOptimalLogGap`, scale
+  invariance, strict monotonicity in the endpoint ratio and both signs of `ζ`.
+  `Trial/Rules/RoughSharpJensenEquality.lean`: equality characterisation
+  `SharpEquality.log_gap_eq_optimal_iff` (support in `{m, M}` and logarithmic-mean mean).
+  `Trial/Rules/RoughPersonLevelJensenTables.lean`: generic `UniformLogGap`/`UniformLevelIGap`
+  interfaces with `Team.person_level_tables_of_uniformGap` and
+  `Team.person_level_tables_count_range_of_uniformLogGap`.
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,
