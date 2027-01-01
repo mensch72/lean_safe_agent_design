@@ -703,6 +703,11 @@ relationship between the two gammas narrowly?"
   `RoughCapFourSixThreeWitness.lean`: six-entry exponent-three witness `379597425899/247608909589`,
   conditional five/six separation.
   `RoughCapFourThreeBracket.lean`: decimal-grid bracket for the former `351/250` four-entry cap.
+  `RoughCapFourFiveThreeBelow.lean`: exponent-three sign threshold and sign-location, five-entry
+  exponent-three cap `3/2`, `MenuMeanBound (Fin 5) 5 3 (3/2)`, unconditional `5 < K` for `K ≥ 6`
+  with gap `16368123031/495217819178`.
+  `RoughCapFourThreeNearOptimal.lean`: four-entry exponent-three cap
+  `35079820031/25000000000` and width-`≈1.22e-11` symmetric bracket.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
