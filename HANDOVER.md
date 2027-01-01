@@ -773,8 +773,12 @@ relationship between the two gammas narrowly?"
   `RoughCapFourTwoActionExpFour.lean`: two-action exponent-four bracket width `≈1.56e-10`.
   `RoughCapFourTwoActionFourTight.lean`: unique two-action exponent-four maximizer and bracket
   width below `10⁻²²`.
+  `RoughCapFourTwoActionSixTight.lean`: unique two-action exponent-six maximizer and bracket
+  width below `10⁻¹²`.
   `LedgerTwoPersonWalkEight118235.lean`: refined walk scale `118235/107942` and improved no-lot
   lower bound.
+  `LedgerTwoPersonWalkEight1946702.lean`: further refined walk scale `1946702/1777231` and
+  improved no-lot lower bound.
   `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; no symmetric witness lower bound yet.

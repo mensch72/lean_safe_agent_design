@@ -1895,6 +1895,7 @@ import Trial.Rules.LedgerTwoPersonUniformConstant
 import Trial.Rules.LedgerTwoPersonValue
 import Trial.Rules.LedgerTwoPersonWalkEight
 import Trial.Rules.LedgerTwoPersonWalkEight118235
+import Trial.Rules.LedgerTwoPersonWalkEight1946702
 import Trial.Rules.LedgerTwoPersonWalkEight3423
 import Trial.Rules.LedgerTwoPersonWalkEightOptimized
 import Trial.Rules.LedgerTwoPersonWalkEightScaled
@@ -2074,6 +2075,7 @@ import Trial.Rules.RoughCapFourTwoActionExpFour
 import Trial.Rules.RoughCapFourTwoActionExpThree
 import Trial.Rules.RoughCapFourTwoActionFixed
 import Trial.Rules.RoughCapFourTwoActionFourTight
+import Trial.Rules.RoughCapFourTwoActionSixTight
 import Trial.Rules.RoughCapFourTwoActionThreeTight
 import Trial.Rules.RoughCapFourTwoBracketNew
 import Trial.Rules.RoughCapFourTwoBracketSharp
