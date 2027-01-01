@@ -127,7 +127,18 @@ relationship between the two gammas narrowly?"
   composition vanishes eventually: `continuousOn_levelL_comp_iff`), `WideMoveTopology.lean` (the
   simplex of laws is not discrete and limits of rules: `tendsto_wideQMove_seq_of_continuousOn`)
   and `WideMoveCountContinuity.lean` (the count at a state is continuous in the law:
-  `continuous_countAt_of_measurable_bounded`). Still open: arbitrary (non-measurable) behaviours
+  `continuous_countAt_of_measurable_bounded`), `WideMoveFiniteState.lean` (finite state space with
+  measurable singletons: `wideQMove_contOn_of_finiteState`, `exists_followsMove_of_finiteState`,
+  and the discrete-state versions), `WideMoveLawInvariant.lean` (present power independent of the
+  present law: `PresentPowerInvariant`, `exists_followsMove_of_presentPowerInvariant`,
+  `exists_followsMove_of_xi_eq_zero`, `exists_followsMove_of_aimIf_independent`),
+  `WideMoveBoundary.lean` (scalar `moveArg`, `continuousOn_wideQMove_update_iff`,
+  `continuousOn_wideQMove_update_of_pos`, `wideQMove_update_eq_of_stayExp_eq_zero`,
+  `exists_followsMove_of_stayExp_eq_zero_or_arg_pos`), `WideMoveDegenerateCompare.lean` (uniform
+  law and coincidence with `Follows` at `β = 0` or `η = 0`: `followsMove_iff_uniform_of_beta_eq_zero`,
+  `followsMove_iff_follows_of_eta_eq_zero`, `followsMove_unique_of_omegaR_eq_zero`), and
+  `WideMoveEmptyUnique.lean` (`followsMove_unique_of_empty`,
+  `exists_followsMove_and_unique_of_empty`). Still open: arbitrary (non-measurable) behaviours
   (`notes/weighted-metric.md`, Section 7.5); two swarms (`smybpt5zg`, `smybq8lwv`) left neither a
   proof nor a counterexample, the note records the reduction to the scalar integral
   `c q * ∫ A + ∫ B` and the measurability dichotomy.

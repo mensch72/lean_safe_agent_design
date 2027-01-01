@@ -2024,6 +2024,43 @@ continuity of `q ↦ c q` for arbitrary `p` — a tower over the ranks of the sa
 scratch of the swarm: `m9/Explore2.lean` (a compact pseudo-metric space with a non-measurable
 singleton), `m10/Counterexample.lean` (states with two tags at distance 0).
 
+**New on main (the present-stay rule: finite state, law-invariant present power, boundary and
+degenerate cases, no human players).** `Trial/Power/WideMoveFiniteState.lean`: on a finite state
+space with measurable singletons every behaviour is measurable, so the one-state continuity of
+the Move value holds without further hypotheses (`wideQMove_contOn_of_finiteState`,
+`wideQMove_contOn_of_finiteDiscreteState`), and a following behaviour exists for arbitrary finite
+actions and durations (`exists_followsMove_of_finiteState`, `exists_followsMove_of_finiteDiscreteState`).
+`Trial/Power/WideMoveLawInvariant.lean`: when the present power does not depend on the present law
+(`PresentPowerInvariant`), the rule has a following behaviour
+(`exists_followsMove_of_presentPowerInvariant`) and the Move value is continuous in a one-state
+update (`wideQMove_update_eq_of_presentPowerInvariant`, `wideQMove_contOn_of_presentPowerInvariant`);
+this holds when `ξ = 0` (`wideP_eq_zero_of_xi_eq_zero`, `exists_followsMove_of_xi_eq_zero`) and
+when `aimIf` does not depend on the behaviour (`presentPowerInvariant_of_aimIf_independent`,
+`exists_followsMove_of_aimIf_independent`). `Trial/Power/WideMoveBoundary.lean`: the Move value is
+`levelL` of the scalar argument `moveArg` (`wideQMove_eq_levelL_moveArg`), so once that argument
+is continuous the Move value is continuous exactly when each of its zeros is locally zero
+(`continuousOn_wideQMove_update_iff`); continuity follows when the argument is strictly positive
+(`continuousOn_wideQMove_update_of_pos`) or constant (`continuousOn_wideQMove_update_of_const`),
+and a vanishing stay weight removes the dependence on the present law altogether
+(`wideQMove_update_eq_of_stayExp_eq_zero`, `continuousOn_wideQMove_update_of_stayExp_eq_zero`),
+giving existence when at each state and action either the stay weight vanishes or the scalar
+argument is continuous and positive (`exists_followsMove_of_stayExp_eq_zero_or_arg_pos`).
+`Trial/Power/WideMoveDegenerateCompare.lean`: at `β = 0` or `η = 0` the rule picks the uniform law
+on the actions, so a following behaviour is the uniform law off the terminal set and coincides
+with `Follows` (`followsMove_iff_uniform_of_beta_eq_zero`, `followsMove_iff_uniform_of_eta_eq_zero`,
+`followsMove_iff_follows_of_beta_eq_zero`, `followsMove_iff_follows_of_eta_eq_zero`), with
+uniqueness (`followsMove_unique_of_beta_eq_zero`, `followsMove_unique_of_eta_eq_zero`) that
+transfers to zero durations and zero `ωr` (`followsMove_unique_of_dur_eq_zero`,
+`followsMove_unique_of_omegaR_eq_zero`), and existence with unique nonterminal part
+(`exists_followsMove_and_unique_of_beta_eq_zero`, `exists_followsMove_and_unique_of_eta_eq_zero`).
+`Trial/Power/WideMoveEmptyUnique.lean`: with no human players any two following behaviours agree
+at every nonterminal state for arbitrary durations and metric parameters
+(`followsMove_unique_of_empty`, `followsMove_eq_of_empty_of_no_terminal`,
+`eq_rankBehaviour_of_followsMove_of_empty`), and such a behaviour exists
+(`exists_followsMove_and_unique_of_empty`). Still open: continuity of `q ↦ c q` for an arbitrary
+(non-measurable) behaviour — the tower over the ranks; the other parts of the arbitrary-behaviour
+reduction are settled in the paragraph above.
+
 **A density that is 0 in part of a cell** (31 December 2026). `Trial/Power/WideGridNoZero.lean`
 drops the zero-uniformity field `land` from `WideModel.Varies` (`WideModel.VariesNoZero`) and
 shows what survives at `ζ = 1` with one way to aim: the mean of a density over a cell is exact
