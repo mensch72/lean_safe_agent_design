@@ -2106,6 +2106,7 @@ import Trial.Rules.RoughCapFourTwoTight
 import Trial.Rules.RoughCapFourTwoUltra4
 import Trial.Rules.RoughCapSeventeenTwoMerge
 import Trial.Rules.RoughCapSixFourCap
+import Trial.Rules.RoughCapSixFourOrdered
 import Trial.Rules.RoughCapSixFourSymmetricMax
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
@@ -2156,6 +2157,7 @@ import Trial.Rules.RoughCapThreeMaxValueBounds
 import Trial.Rules.RoughCapThreeMediantLower
 import Trial.Rules.RoughCapThreeNegativeBound
 import Trial.Rules.RoughCapThreeNegativeMassLemmas
+import Trial.Rules.RoughCapThreeNine
 import Trial.Rules.RoughCapThreePowerMeanPropagation
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSeven
