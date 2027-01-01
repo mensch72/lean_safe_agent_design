@@ -804,6 +804,8 @@ relationship between the two gammas narrowly?"
   `r ≥ 2`, value bracket below `10⁻²⁰`, strictly improved witness.
   `RoughCapThreeSeven.lean`: three-action exponent-seven cap `1325335033/1000000000`, unique
   two-level maximizer and bracket width `10⁻⁹`.
+  `RoughCapThreeEight.lean`: three-action exponent-eight cap `132583122143609/100000000000000`,
+  unique two-level maximizer and bracket width `2·10⁻¹⁴`.
   `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
   `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.
   `RoughCapFiveFourSymmetricTight.lean`: symmetric five-action exponent-four maximizer and
