@@ -836,6 +836,11 @@ relationship between the two gammas narrowly?"
   `RoughCubicCapCollapse.lean`: the cap as `CapAt 5/4` (`capAt_cubicCap`) and exact least
   two-action level and power sequences for `β ≥ 1/8` in the high regime
   (`cubicCap_leastInf_two_eq_selfPace_of_high_of_threshold_le`).
+  `RoughLogMeanBound.lean`: the sharp logarithmic-mean bound `logMeanUpper` and the reduction
+  of the `6/5` cap to the bounded-strip quadratic certificate
+  (`three_mul_one_sub_le_logMeanUpper_mul_neg_log`, `quadraticCertificate`,
+  `quadraticCertificate_nonneg_of_twelve_div_five_le`,
+  `pairU_sub_one_le_tenth_of_quadraticCertificate`, `pairValue_le_six_div_five_of_bounded_strip`).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

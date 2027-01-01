@@ -1948,6 +1948,7 @@ import Trial.Rules.RoughHorizonOne
 import Trial.Rules.RoughLatentApart
 import Trial.Rules.RoughLeastInfimum
 import Trial.Rules.RoughLimits
+import Trial.Rules.RoughLogMeanBound
 import Trial.Rules.RoughMatchedMenus
 import Trial.Rules.RoughMcDiarmid
 import Trial.Rules.RoughMcDiarmidDirect

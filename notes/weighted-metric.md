@@ -2148,6 +2148,13 @@ resulting normalized estimate, and obtains the strict scalar cap `pairU t w − 
 two-action level and power sequences `(1 + 2β)^n ε₀` in the high regime for `β ≥ 1/8`
 (`cubicCap_leastInf_two_eq_selfPace_of_high_of_threshold_le`), lowering the previous threshold
 `1/7`.
+**New on main (reduction of the `6/5` cap to a compact quadratic certificate).**
+`Trial/Rules/RoughLogMeanBound.lean` proves the sharp algebraic logarithmic-mean bound
+`logMeanUpper w = ((1+w)/2 + 2√w)/3` (`three_mul_one_sub_le_logMeanUpper_mul_neg_log`) and reduces
+`pairValue ≤ 6/5` to the nonnegativity of the explicit two-variable function `quadraticCertificate`
+on the compact strip `0 ≤ x ≤ 12/5`, `0 ≤ u ≤ 1`
+(`pairValue_le_six_div_five_of_bounded_strip`); outside the strip it follows from the `u = 1`
+boundary estimate (`quadraticCertificate_nonneg_of_twelve_div_five_le`).
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
