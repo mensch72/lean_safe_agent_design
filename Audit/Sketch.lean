@@ -2031,6 +2031,7 @@ import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives
 import Trial.Rules.RoughCapThreeTwoLevelExact
+import Trial.Rules.RoughCapThreeTwoLevelFour
 import Trial.Rules.RoughCapThreeTwoLevelMaxTwo
 import Trial.Rules.RoughCapThreeTwoLevelWitness
 import Trial.Rules.RoughCapThreeUpper
