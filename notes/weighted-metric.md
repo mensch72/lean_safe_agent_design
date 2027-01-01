@@ -1377,6 +1377,19 @@ and zero-duration/identity examples including nonconstant solutions.
 greatest pre-fixed fixed points (`exists_mem_fixedPoints_isLeast_postFixed_isGreatest_preFixed`),
 fixed-above/fixed-below extremals, the staying-equality monotone case and an absorbing-pair
 counterexample showing pointwise minima of fixed points need not be fixed.
+
+**New on main (K-action menus: structural, normalization and explicit growth results).**
+`Trial/Rules/RoughStructuralMenus.lean` proves support/value comparison laws for weighted finite
+`tiltedMean` (`lower_powersum_le`, `upper_powersum_le`, monotonicity/equality iff lemmas), menu
+invariance under equivalences (`menuMeanBound_equiv`), and shows `tiltedMean` is not determined by
+support alone (`tiltedMean_not_determined_by_support`).
+`RoughMenuNormalize.lean` gives normalization under embeddings and `attach`, monotonicity of
+`menuMeanBound` in budget and factor, reduction to `Fin K`
+(`menuMeanBound_forall_iff_fin`), and failure of the exact two-action cap for every `K ≥ 3`
+(`not_menuMeanBound_fin_exactCap`, `not_forall_menuMeanBound_exactCap`).
+`RoughTripleBounds.lean` proves the power-sum inequality and explicit witness
+`yStar / 2 < 419 / 319`. `RoughExplicitMenuGrowth.lean` gives the exact-menu growth theorem
+`copies_grow_exact_menu`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

@@ -1967,8 +1967,8 @@ import Trial.Rules.RoughActionBudgetGap
 import Trial.Rules.RoughAdaptiveBlocks
 import Trial.Rules.RoughAdditiveBlocks
 import Trial.Rules.RoughApart
-import Trial.Rules.RoughApproximateMenuCertificate
 import Trial.Rules.RoughApproxMenu
+import Trial.Rules.RoughApproximateMenuCertificate
 import Trial.Rules.RoughAzuma
 import Trial.Rules.RoughBernstein
 import Trial.Rules.RoughBlockCombinatorics
@@ -1998,6 +1998,7 @@ import Trial.Rules.RoughExactCap
 import Trial.Rules.RoughExactCollapse
 import Trial.Rules.RoughExactSupremum
 import Trial.Rules.RoughExpInterval
+import Trial.Rules.RoughExplicitMenuGrowth
 import Trial.Rules.RoughExponentialLib
 import Trial.Rules.RoughFiniteMenu
 import Trial.Rules.RoughFixed
@@ -2030,6 +2031,7 @@ import Trial.Rules.RoughMenuConditions
 import Trial.Rules.RoughMenuLeastBounds
 import Trial.Rules.RoughMenuMismatch
 import Trial.Rules.RoughMenuMismatchQuantitative
+import Trial.Rules.RoughMenuNormalize
 import Trial.Rules.RoughMenuReachable
 import Trial.Rules.RoughMenuScaleSeparation
 import Trial.Rules.RoughMisplacedCoupled
@@ -2131,6 +2133,7 @@ import Trial.Rules.RoughSoftStructural
 import Trial.Rules.RoughSteps
 import Trial.Rules.RoughStrictCap
 import Trial.Rules.RoughStripCertificate
+import Trial.Rules.RoughStructuralMenus
 import Trial.Rules.RoughSupremumAssembly
 import Trial.Rules.RoughSymmetrisation
 import Trial.Rules.RoughTables
@@ -2138,6 +2141,7 @@ import Trial.Rules.RoughTeam
 import Trial.Rules.RoughTightRecurrence
 import Trial.Rules.RoughTiltOnlyHigh
 import Trial.Rules.RoughTrees
+import Trial.Rules.RoughTripleBounds
 import Trial.Rules.RoughTripleMenu
 import Trial.Rules.RoughTwoActionScalar
 import Trial.Rules.RoughTwoActionTilted

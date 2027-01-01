@@ -456,6 +456,12 @@ relationship between the two gammas narrowly?"
   slope-one classification and zero-duration examples.
   `EndlessWeightedCyclicFixedLattice.lean`: complete lattice of boxed fixed points, extremal
   post/pre-fixed fixed points and absorbing-pair lattice counterexample.
+  `RoughStructuralMenus.lean`: support/powersum comparison laws, menu-embedding invariance and
+  support-value separation for `tiltedMean`.
+  `RoughMenuNormalize.lean`: normalization/attach lemmas, budget/factor monotonicity, `Fin K`
+  reduction and failure of the exact two-action cap for every K≥3.
+  `RoughTripleBounds.lean`: power-sum inequality and witness `yStar/2 < 419/319`.
+  `RoughExplicitMenuGrowth.lean`: exact-menu growth theorem.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
