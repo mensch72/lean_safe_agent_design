@@ -44,6 +44,15 @@ noncomputable def maximizerLower : ℝ := 733481 / 250000
 /-- A rational upper endpoint for the unique maximizer. -/
 noncomputable def maximizerUpper : ℝ := 117357 / 40000
 
+/-- The exact coefficient sum at `maximizerUpper`, also a lower bound for the
+true two-level maximum. -/
+noncomputable def twoLevelThreeWitnessValue : ℝ :=
+  38898009999856375455978557 / 29605737716230225055978557
+
+/-- A rigorous rational upper bound for the true two-level maximum. -/
+noncomputable def twoLevelThreeMaxUpperBound : ℝ :=
+  379863378904847416562290595703125 / 289118098521056319511626026394624
+
 lemma twoLevelThreeDen_pos {r : ℝ} (hr : 0 < r) : 0 < twoLevelThreeDen r := by
   unfold twoLevelThreeDen
   positivity
@@ -259,5 +268,75 @@ theorem exists_twoLevelThree_unique_maximizer :
     · have hle : r₀ ≤ r := not_lt.mp h
       have hlt : r₀ < r := lt_of_le_of_ne hle (Ne.symm hne)
       exact hright hroot_right hlt.le hlt
+
+lemma twoLevelThreeF_maximizerUpper :
+    twoLevelThreeF maximizerUpper = twoLevelThreeWitnessValue := by
+  norm_num [twoLevelThreeF, twoLevelThreeNum, twoLevelThreeDen,
+    maximizerUpper, twoLevelThreeWitnessValue]
+
+lemma twoLevelThreeF_eq_sum_abs {r : ℝ} (hr : 2 ≤ r) :
+    twoLevelThreeF r =
+      ∑ a : Fin 3, |menuCoeff (Finset.univ : Finset (Fin 3)) 3
+        (SafeAgents.Rough.Cap3.TwoLevelOptM9.twoLevelQ r) a| := by
+  rw [SafeAgents.Rough.Cap3.TwoLevelOptM9.sum_abs_menuCoeff_twoLevel_three_of_two_le hr]
+  rfl
+
+/-- An exact rational evaluation of the actual three-action coefficient sum. -/
+lemma sum_abs_menuCoeff_twoLevel_maximizerUpper :
+    (∑ a : Fin 3, |menuCoeff (Finset.univ : Finset (Fin 3)) 3
+      (SafeAgents.Rough.Cap3.TwoLevelOptM9.twoLevelQ maximizerUpper) a|) =
+        twoLevelThreeWitnessValue := by
+  rw [← twoLevelThreeF_eq_sum_abs (by norm_num [maximizerUpper]),
+    twoLevelThreeF_maximizerUpper]
+
+/-- The new rational endpoint witness strictly improves the `311 / 106` witness. -/
+lemma witness311_lt_twoLevelThreeWitnessValue :
+    (5083713169247 / 3869274513759 : ℝ) < twoLevelThreeWitnessValue := by
+  norm_num [twoLevelThreeWitnessValue]
+
+/-- The new exact coefficient-sum witness gives a sharp-constant lower bound. -/
+theorem twoLevelThreeWitnessValue_le_sharpMenuConstant {K : ℕ} (hK : 3 ≤ K) :
+    twoLevelThreeWitnessValue ≤ sharpMenuConstant K 3 := by
+  have h := SafeAgents.Rough.Cap3.TwoLevelOptM9.twoLevel_three_le_sharpMenuConstant
+    hK (r := maximizerUpper) (by norm_num [maximizerUpper])
+  change twoLevelThreeF maximizerUpper ≤ sharpMenuConstant K 3 at h
+  rwa [twoLevelThreeF_maximizerUpper] at h
+
+/-- The improved rational lower bound is strict at every budget `K ≥ 3`. -/
+theorem witness311_lt_sharpMenuConstant_of_twoLevelClass {K : ℕ} (hK : 3 ≤ K) :
+    (5083713169247 / 3869274513759 : ℝ) < sharpMenuConstant K 3 :=
+  witness311_lt_twoLevelThreeWitnessValue.trans_le
+    (twoLevelThreeWitnessValue_le_sharpMenuConstant hK)
+
+/-- Rational bounds for the value at the unique two-level maximizer. -/
+theorem exists_twoLevelThree_maximizer_value_bounds :
+    ∃ r₀ ∈ Ioo maximizerLower maximizerUpper,
+      IsMaxOn twoLevelThreeF (Set.Ici 2) r₀ ∧
+      twoLevelThreeWitnessValue < twoLevelThreeF r₀ ∧
+      twoLevelThreeF r₀ ≤ twoLevelThreeMaxUpperBound := by
+  obtain ⟨r₀, hr₀, hroot, hmax, hunique⟩ := exists_twoLevelThree_unique_maximizer
+  have hr₀2 : 2 < r₀ := by
+    have hlow : 2 < maximizerLower := by norm_num [maximizerLower]
+    exact hlow.trans hr₀.1
+  refine ⟨r₀, hr₀, hmax, ?_, ?_⟩
+  · have h := hunique maximizerUpper
+      (by change 2 ≤ maximizerUpper; norm_num [maximizerUpper]) (ne_of_gt hr₀.2)
+    rwa [twoLevelThreeF_maximizerUpper] at h
+  · have hN : twoLevelThreeNum r₀ ≤ twoLevelThreeNum maximizerUpper :=
+      twoLevelThreeNum_mono hr₀2.le hr₀.2.le
+    have hD : twoLevelThreeDen maximizerLower ≤ twoLevelThreeDen r₀ :=
+      twoLevelThreeDen_mono (by norm_num [maximizerLower]) hr₀.1.le
+    have hDr : 0 < twoLevelThreeDen r₀ := twoLevelThreeDen_pos (by linarith)
+    have hDl : 0 < twoLevelThreeDen maximizerLower :=
+      twoLevelThreeDen_pos (by norm_num [maximizerLower])
+    have hNu : 0 ≤ twoLevelThreeNum maximizerUpper := by
+      norm_num [twoLevelThreeNum, maximizerUpper]
+    calc
+      twoLevelThreeF r₀ = twoLevelThreeNum r₀ / twoLevelThreeDen r₀ := rfl
+      _ ≤ twoLevelThreeNum maximizerUpper / twoLevelThreeDen maximizerLower :=
+        (div_le_div_iff₀ hDr hDl).2 (mul_le_mul hN hD hDl.le hNu)
+      _ = twoLevelThreeMaxUpperBound := by
+        norm_num [twoLevelThreeNum, twoLevelThreeDen, maximizerLower, maximizerUpper,
+          twoLevelThreeMaxUpperBound]
 
 end SafeAgents.Rough.Cap3.TwoLevelClassM8

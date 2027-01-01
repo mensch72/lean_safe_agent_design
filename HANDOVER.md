@@ -564,6 +564,8 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeVariational.lean`: continuity in `q` and `s`, compactness/attainment and
   variational characterization of the sharp constant.
   `RoughCapThreeHigherExponentWitness.lean`: improved rational witnesses at exponents 4–6.
+  `RoughCapThreeTwoLevelDerivatives.lean`: derivative formulas for the exponent-two and
+  exponent-three two-level sums and their link to `RoughCapThreeTwoLevelExact`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

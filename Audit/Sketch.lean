@@ -2021,6 +2021,7 @@ import Trial.Rules.RoughCapThreeStructure
 import Trial.Rules.RoughCapThreeSymmetry
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
+import Trial.Rules.RoughCapThreeTwoLevelDerivatives
 import Trial.Rules.RoughCapThreeTwoLevelExact
 import Trial.Rules.RoughCapThreeTwoLevelWitness
 import Trial.Rules.RoughCapThreeUpper

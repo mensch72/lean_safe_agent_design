@@ -30,6 +30,7 @@ noncomputable def coeffSum (t : Finset A) (s : ℝ) (q : A → ℝ) : ℝ :=
 def positiveCone (t : Finset A) : Set (A → ℝ) :=
   {q | ∀ a ∈ t, 0 < q a}
 
+omit [DecidableEq A] in
 /-- Denominator weights are continuous on the positive cone. -/
 lemma continuousOn_menuDenWeight (t : Finset A) (ht : t.Nonempty) (s : ℝ)
     {a : A} (ha : a ∈ t) :
@@ -44,6 +45,7 @@ lemma continuousOn_menuDenWeight (t : Finset A) (ht : t.Nonempty) (s : ℝ)
   · intro q hq
     exact (sum_pos (fun b hb => Real.rpow_pos_of_pos (hq b hb) _) ht).ne'
 
+omit [DecidableEq A] in
 /-- Numerator weights are continuous on the positive cone. -/
 lemma continuousOn_menuNumWeight (t : Finset A) (ht : t.Nonempty) (s : ℝ)
     {a : A} (ha : a ∈ t) :
@@ -74,6 +76,7 @@ lemma continuousOn_coeffSum (t : Finset A) (ht : t.Nonempty) (s : ℝ) :
   intro a ha
   exact (continuousOn_menuCoeff t ht s ha).abs
 
+omit [DecidableEq A] in
 /-- The positive cone of a finite menu is open in the product topology. -/
 lemma isOpen_positiveCone (t : Finset A) : IsOpen (positiveCone t) := by
   have hset : positiveCone t = ⋂ a ∈ t, {q : A → ℝ | 0 < q a} := by
@@ -90,6 +93,7 @@ lemma continuousAt_coeffSum (t : Finset A) (ht : t.Nonempty) (s : ℝ)
   exact (continuousOn_coeffSum t ht s).continuousAt
     ((isOpen_positiveCone t).mem_nhds hq)
 
+omit [DecidableEq A] in
 /-- Denominator weights are continuous in the exponent for a fixed positive menu. -/
 lemma continuous_menuDenWeight_exponent (t : Finset A) (ht : t.Nonempty)
     {q : A → ℝ} (hq : ∀ a ∈ t, 0 < q a) {a : A} (ha : a ∈ t) :
@@ -103,6 +107,7 @@ lemma continuous_menuDenWeight_exponent (t : Finset A) (ht : t.Nonempty)
   · intro s
     exact (sum_pos (fun b hb => Real.rpow_pos_of_pos (hq b hb) _) ht).ne'
 
+omit [DecidableEq A] in
 /-- Numerator weights are continuous in the exponent for a fixed positive menu. -/
 lemma continuous_menuNumWeight_exponent (t : Finset A) (ht : t.Nonempty)
     {q : A → ℝ} (hq : ∀ a ∈ t, 0 < q a) {a : A} (ha : a ∈ t) :
@@ -151,16 +156,19 @@ def coordinateBox (lo hi : A → ℝ) : Set (A → ℝ) :=
 def normalizedCoordinateBox (a₀ : A) (lo hi : A → ℝ) : Set (A → ℝ) :=
   coordinateBox lo hi ∩ {q | q a₀ = 1}
 
+omit [DecidableEq A] in
 /-- Coordinate boxes are compact by Tychonoff's theorem. -/
 lemma isCompact_coordinateBox (lo hi : A → ℝ) : IsCompact (coordinateBox lo hi) := by
   exact isCompact_pi_infinite fun a => isCompact_Icc
 
+omit [DecidableEq A] in
 /-- Fixing one coordinate preserves compactness. -/
 lemma isCompact_normalizedCoordinateBox (a₀ : A) (lo hi : A → ℝ) :
     IsCompact (normalizedCoordinateBox a₀ lo hi) := by
   exact (isCompact_coordinateBox lo hi).inter_right
     (isClosed_eq (continuous_apply a₀) continuous_const)
 
+omit [DecidableEq A] in
 /-- A normalized box containing its lower endpoint is nonempty. -/
 lemma normalizedCoordinateBox_nonempty {a₀ : A} {lo hi : A → ℝ}
     (hlo : lo a₀ = 1) (hmono : ∀ a, lo a ≤ hi a) :
@@ -169,6 +177,7 @@ lemma normalizedCoordinateBox_nonempty {a₀ : A} {lo hi : A → ℝ}
   intro a
   exact ⟨le_rfl, hmono a⟩
 
+omit [DecidableEq A] in
 /-- A coordinate box with positive lower bounds lies in the positive cone. -/
 lemma positive_of_mem_coordinateBox {t : Finset A} {lo hi q : A → ℝ}
     (hq : q ∈ coordinateBox lo hi) (hpos : ∀ a ∈ t, 0 < lo a) :
@@ -195,6 +204,7 @@ theorem exists_max_coeffSum_normalizedCoordinateBox (t : Finset A) (ht : t.Nonem
     (normalizedCoordinateBox_nonempty hlo hmono)
   exact continuousOn_coeffSum_normalizedCoordinateBox t ht s hpos
 
+omit [DecidableEq A] in
 /-- A singleton menu has absolute coefficient sum exactly one. -/
 lemma coeffSum_singleton (s : ℝ) {q : A → ℝ} {a : A} (ha : 0 < q a) :
     coeffSum ({a} : Finset A) s q = 1 := by

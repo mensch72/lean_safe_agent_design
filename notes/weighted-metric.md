@@ -1613,6 +1613,11 @@ normalized coordinate boxes, and the variational characterization of the sharp c
 `RoughCapThreeHigherExponentWitness.lean` improves the two-level witnesses at exponents four,
 five and six (`88/41`, `47/26`, `86/53`) with exact rational sums and strict lower bounds for
 `sharpMenuConstant K s`.
+`Trial/Rules/RoughCapThreeTwoLevelDerivatives.lean` gives the explicit derivative formulas for
+the two-level coefficient sums at exponents two and three (`hasDerivAt_fTwo`,
+`hasDerivAt_fThree`) and connects them with `RoughCapThreeTwoLevelExact`
+(`coeffSum_eq_fTwo`, `coeffSum_eq_fThree`). The negative-bound, two-level classification and
+variational modules were updated to their fuller versions in the same batch.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
