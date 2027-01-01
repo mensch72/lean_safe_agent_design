@@ -547,6 +547,16 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeExponentFourUpper.lean`: exponent-four upper bound `6283/4096`.
   `RoughCapThreeExponentLimit.lean`: budget-two exponent limit `yStar/2` and witnesses.
   `RoughCapThreeExponentRegularity.lean`: derivative of exponential softmax weights in the exponent.
+  `EndlessWeightedCyclicSoftVariational.lean`: monotonicity in inverse temperature, residual-energy
+  variational certificate and unique minimizer.
+  `EndlessWeightedCyclicNonlinearSoft.lean`: monotone-contraction fixed-point comparison and soft
+  Bellman derivative identities.
+  `EndlessWeightedCyclicCirculantFourier.lean`: complex Fourier roots, basis, eigenvalues and
+  harmonic-space classification for arbitrary cycle size.
+  `EndlessWeightedCyclicSingularSplitting.lean`, `EndlessWeightedCyclicSingularDiscount.lean`:
+  projection/group-inverse splitting and exact pole-plus-transverse singular discount limit.
+  `EndlessWeightedCyclicStochasticShapley.lean`, `...Contest.lean`: multi-room Shapley operator
+  monotonicity, subsolution/supersolution bounds and contest-value correspondence.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

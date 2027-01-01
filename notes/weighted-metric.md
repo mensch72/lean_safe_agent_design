@@ -1575,6 +1575,27 @@ the scalar `pairValue` at `s − 1`, proves rational witnesses at `s = 2,3,4` an
 `tendsto_sharpMenuConstant_two_atTop : Tendsto (sharpMenuConstant 2) atTop (𝓝 (yStar / 2))`.
 `RoughCapThreeExponentRegularity.lean` derives the derivative of the exponential softmax weights
 in the exponent.
+
+**New on main (weighted cyclic rooms: variational soft theory, Fourier circulants, singular discount splitting, stochastic Shapley games).**
+`Trial/Rules/EndlessWeightedCyclicSoftVariational.lean` proves monotonicity of `softSuccessor` and
+the soft fixed point in the inverse temperature `β`, the residual-energy variational certificate
+(`softResidualEnergy_nonneg`, `softResidualEnergy_eq_zero_iff`,
+`softFixedPoint_isMinOn_residualEnergy`, `isMinOn_residualEnergy_iff_fixedPoint`,
+`softResidualEnergy_existsUnique_minimizer`), and an explicit two-room comparison.
+`EndlessWeightedCyclicNonlinearSoft.lean` proves fixed-point comparison for monotone contractions
+(`fixedPoint_le_fixedPoint_of_pointwise_le`) and first-order derivative identities for the soft
+successor and soft Bellman map in value coordinates. `EndlessWeightedCyclicCirculantFourier.lean`
+builds complexified equal-discount cycles, primitive roots of unity, Fourier vectors, their linear
+independence and basis, eigenvalues, and the complex harmonic-space classification for arbitrary
+`n ≥ 1`. `EndlessWeightedCyclicSingularSplitting.lean` and
+`EndlessWeightedCyclicSingularDiscount.lean` develop the projection/group-inverse splitting of a
+matrix with eigenvalue one, the exact pole-plus-transverse resolvent decomposition and the finite
+`(1 − r)⁻¹` stationary limit (`tendsto_one_sub_smul_discountValue`), with explicit two-room
+examples. `EndlessWeightedCyclicStochasticShapley.lean` proves monotonicity and subsolution/
+supersolution fixed-point comparison for lower/upper Shapley operators of multi-room stochastic
+games. `EndlessWeightedCyclicStochasticShapleyContest.lean` identifies the security values with
+those of `InfiniteContest`, transfers contraction, determinacy, stationary saddle policies and
+convergence of finite horizons.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

@@ -1743,6 +1743,7 @@ import Trial.Rules.EndlessWeightedBranchingPerturbation
 import Trial.Rules.EndlessWeightedBranchingStability
 import Trial.Rules.EndlessWeightedBranchingSymmetry
 import Trial.Rules.EndlessWeightedCyclicAdjointDuality
+import Trial.Rules.EndlessWeightedCyclicCirculantFourier
 import Trial.Rules.EndlessWeightedCyclicCirculantSpectral
 import Trial.Rules.EndlessWeightedCyclicCoupling
 import Trial.Rules.EndlessWeightedCyclicDirichlet
@@ -1757,6 +1758,7 @@ import Trial.Rules.EndlessWeightedCyclicKernel
 import Trial.Rules.EndlessWeightedCyclicMinimax
 import Trial.Rules.EndlessWeightedCyclicMinimaxDynamics
 import Trial.Rules.EndlessWeightedCyclicMonotoneIteration
+import Trial.Rules.EndlessWeightedCyclicNonlinearSoft
 import Trial.Rules.EndlessWeightedCyclicOccupancyConservation
 import Trial.Rules.EndlessWeightedCyclicOperator
 import Trial.Rules.EndlessWeightedCyclicOrder
@@ -1764,6 +1766,11 @@ import Trial.Rules.EndlessWeightedCyclicPositiveMaximum
 import Trial.Rules.EndlessWeightedCyclicResolventStability
 import Trial.Rules.EndlessWeightedCyclicRotation
 import Trial.Rules.EndlessWeightedCyclicSharpness
+import Trial.Rules.EndlessWeightedCyclicSingularDiscount
+import Trial.Rules.EndlessWeightedCyclicSingularSplitting
+import Trial.Rules.EndlessWeightedCyclicSoftVariational
+import Trial.Rules.EndlessWeightedCyclicStochasticShapley
+import Trial.Rules.EndlessWeightedCyclicStochasticShapleyContest
 import Trial.Rules.EndlessWeightedCyclicStructured
 import Trial.Rules.EndlessWeightedCyclicTheory
 import Trial.Rules.EndlessWeightedCyclicTropicalConvergence
