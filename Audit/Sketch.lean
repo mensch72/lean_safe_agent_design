@@ -1651,6 +1651,11 @@ import Trial.Rules.EndlessHarmFamily
 import Trial.Rules.EndlessHarmLeastValue
 import Trial.Rules.EndlessHarmSelection
 import Trial.Rules.EndlessHarmSymmetry
+import Trial.Rules.EndlessLevelReadingBoundary
+import Trial.Rules.EndlessLevelReadingDiscontinuous
+import Trial.Rules.EndlessLevelReadingIteration
+import Trial.Rules.EndlessLevelReadingKernel
+import Trial.Rules.EndlessLogisticLevelContraction
 import Trial.Rules.EndlessMultiRoom
 import Trial.Rules.EndlessParametricRoot
 import Trial.Rules.EndlessPoweredChain

@@ -217,6 +217,28 @@ relationship between the two gammas narrowly?"
   the scalar self-map `selfRoomMap`, existence of a fixed point by the intermediate value theorem
   (`selfRoomMap_exists_fixedPoint`) and uniqueness under contraction or strict monotonicity
   (`fixedPoint_unique_of_contractionOn`, `fixedPoint_unique_of_strictMono_sub`).
+  `EndlessLevelReadingKernel.lean`: the level-reading move-law room is tied to its scalar map:
+  every coupled solution gives a positive fixed point of `selfRoomMap` at `w = lowValues 1 L home`
+  (`moveCoupled_fixedPoint`), a positive fixed point gives the canonical solution
+  (`moveCoupled_of_fixedPoint`, `moveCoupled_canonical_iff_fixedPoint`), hence existence
+  (`moveCoupled_exists`, `moveCoupled_exists_canonical`) and existence is equivalent to a positive
+  scalar fixed point (`moveCoupled_exists_iff_positive_fixedPoint`); contraction or strict
+  monotonicity gives level uniqueness on `places` and policy uniqueness at `home`
+  (`moveCoupled_unique_on_places_of_contractionOn`, `moveCoupled_unique_of_strictMono_sub`), with
+  the explicit constant-half instance `moveCoupled_constantHalf_exactly_one`.
+  `EndlessLogisticLevelContraction.lean`: the nonconstant law `levelLogistic x = sigmoid (log 2 * x)`
+  at discounts `1/4, 1/2, 1` and `v = 2` reduces the scalar map to
+  `1 + (w + 1)/(4w + 6)`, derivative at most `1/50` on `[1,2]`, with unique positive root
+  `(√113 − 1)/8` (`existsUnique_positive_selfRoomMap_levelLogistic_fixedPoint`).
+  `EndlessLevelReadingIteration.lean`: quantitative fixed-point theory for `selfRoomMap`, with
+  contractive value iteration (`selfRoomMap_iterate_tendsto_fixedPoint`) and uniqueness
+  (`selfRoomMap_existsUnique_fixedPoint`). `EndlessLevelReadingBoundary.lean`: boundary values
+  `v = 1`, `e₀ = 0`, unit discounts and non-positive weights
+  (`existsUnique_isFixedPt_selfRoomMap_v_one`, `existsUnique_isFixedPt_selfRoomMap_e₀_zero`,
+  `existsUnique_isFixedPt_selfRoomMap_unit_discounts`).
+  `EndlessLevelReadingDiscontinuous.lean`: a non-continuous weight in `[0,1]` realisable by
+  exponential discounts gives no positive fixed point
+  (`not_exists_positive_fixedPoint_boundaryStepΦ`, `boundaryStepΦ_discounts_realizable`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

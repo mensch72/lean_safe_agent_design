@@ -1027,6 +1027,27 @@ duration laws with a weight that reads `levelL 1 w`, defines the scalar self-map
 proves existence of a fixed point by the intermediate value theorem
 (`selfRoomMap_exists_fixedPoint`) and uniqueness under a contraction or strict monotonicity
 (`fixedPoint_unique_of_contractionOn`, `fixedPoint_unique_of_strictMono_sub`).
+**New on main.** `Trial/Rules/EndlessLevelReadingKernel.lean` completes the level-reading move-law
+room: every `MoveCoupled` solution gives a positive fixed point of `selfRoomMap` at
+`w = lowValues 1 L home` (`moveCoupled_fixedPoint`), every positive fixed point gives the canonical
+solution (`moveCoupled_of_fixedPoint`, `moveCoupled_canonical_iff_fixedPoint`), hence existence
+(`moveCoupled_exists`, `moveCoupled_exists_canonical`) and equivalence to a positive scalar fixed
+point (`moveCoupled_exists_iff_positive_fixedPoint`); contraction or strict monotonicity gives
+uniqueness of levels on `places` and policies at `home`
+(`moveCoupled_unique_on_places_of_contractionOn`, `moveCoupled_unique_of_strictMono_sub`), with
+the constant-half instance `moveCoupled_constantHalf_exactly_one`.
+`Trial/Rules/EndlessLogisticLevelContraction.lean` works out a nonconstant logistic law
+`levelLogistic x = sigmoid (log 2 * x)` at discounts `1/4, 1/2, 1` and `v = 2`, with rational map
+`1 + (w + 1)/(4w + 6)`, derivative bound `1/50` on `[1,2]` and explicit unique positive root
+`(√113 − 1)/8` (`existsUnique_positive_selfRoomMap_levelLogistic_fixedPoint`).
+`Trial/Rules/EndlessLevelReadingIteration.lean` adds the contractive value-iteration convergence
+and error bounds (`selfRoomMap_iterate_tendsto_fixedPoint`, `selfRoomMap_existsUnique_fixedPoint`).
+`Trial/Rules/EndlessLevelReadingBoundary.lean` treats `v = 1`, `e₀ = 0`, unit discounts and
+non-positive weights (`existsUnique_isFixedPt_selfRoomMap_v_one`,
+`existsUnique_isFixedPt_selfRoomMap_e₀_zero`, `existsUnique_isFixedPt_selfRoomMap_unit_discounts`),
+and `Trial/Rules/EndlessLevelReadingDiscontinuous.lean` shows that a discontinuous weight in `[0,1]`
+realisable by exponential discounts can have no positive fixed point at all
+(`not_exists_positive_fixedPoint_boundaryStepΦ`, `boundaryStepΦ_discounts_realizable`).
 
 ### 7.2 When it is uncertain which of several models holds
 
