@@ -1921,6 +1921,7 @@ import Trial.Rules.LedgerTwoPersonWalkEight6076576
 import Trial.Rules.LedgerTwoPersonWalkEight62150470805
 import Trial.Rules.LedgerTwoPersonWalkEight6593797318897889
 import Trial.Rules.LedgerTwoPersonWalkEight81291031136414
+import Trial.Rules.LedgerTwoPersonWalkEight93904224442838432783
 import Trial.Rules.LedgerTwoPersonWalkEight9748023441
 import Trial.Rules.LedgerTwoPersonWalkEightOptimized
 import Trial.Rules.LedgerTwoPersonWalkEightScaled
