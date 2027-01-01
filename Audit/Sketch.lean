@@ -2043,6 +2043,7 @@ import Trial.Rules.RoughCapFiveFourSymmetricTight
 import Trial.Rules.RoughCapFiveFourThreeHalves
 import Trial.Rules.RoughCapFiveFourTighter
 import Trial.Rules.RoughCapFiveFourTighterM2
+import Trial.Rules.RoughCapFiveFourTighterM9
 import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
 import Trial.Rules.RoughCapFourEightTwoMerge

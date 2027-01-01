@@ -864,6 +864,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFiveFourSharperCap.lean`: five-action exponent-four cap tightened to `749/500` via
   positive cap `311/250` and ordered negative bounds `56/625`, `413/5000`, `48/625`.
   `RoughCapFiveFourTighterM2.lean`: five-action exponent-four cap tightened to `936/625`.
+  `RoughCapFiveFourTighterM9.lean`: five-action exponent-four cap tightened to `859619/574000`.
   `RoughCapFiveFiveEightFifths.lean`: first five-action exponent-five cap `8/5`, bracket width
   below `3/10`.
   `RoughCapFiveFiveRefined.lean`: five-action exponent-five cap tightened to `151/100` via
