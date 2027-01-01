@@ -1466,6 +1466,7 @@ import Trial.Power.WholeMetricTop
 import Trial.Power.WideError
 import Trial.Power.WideFix
 import Trial.Power.WideGrid
+import Trial.Power.WideGridActionIndependent
 import Trial.Power.WideGridCounter
 import Trial.Power.WideGridErrorSources
 import Trial.Power.WideGridLimit

@@ -2191,7 +2191,14 @@ on choices at terminal states (`gridV_congr_of_nonterminal`, `gridI_congr_of_non
 `β = 0` both rules equal the uniform law (`follows_eq_uniformLaw`, `followsOn_eq_uniformLaw`,
 `varies_under_const`). `Trial/Power/WideGridSharpCell.lean`: an explicit one-move one-cell model
 with two density levels ratio `(N + 1)^2` (`density`, `high`, `low`, `variation`, `model_ok`,
-`model_varies`, `model_keeps`, `follows`, `followsOn`).
+`model_varies`, `model_keeps`, `follows`, `followsOn`). `Trial/Power/WideGridActionIndependent.lean`:
+if the continuum and grid own-rule behaviours agree with one constant law wherever the model goes
+on, there is no rule-change feedback and the fixed-behaviour estimates hold for every `β`:
+long-term counts do not depend on choices at terminal states (`gridVL_congr_of_nonterminal`), the
+individual and aggregate power errors satisfy `e + rank·(a + s + v/ζ)` independently of `β`
+(`follows_I_error_of_constant_on_nonterminal`, `follows_P_error_of_constant_on_nonterminal`), and
+the probability error is zero at near nonterminal states
+(`follows_error_of_constant_on_nonterminal`).
 
 *The size of the cells.* Let the logarithms of the data to base 2 have bounded slopes, let no
 landing be further than `δ` from the point of its cell, and let states at a distance of at most `δ`
