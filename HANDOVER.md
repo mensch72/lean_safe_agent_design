@@ -387,6 +387,17 @@ relationship between the two gammas narrowly?"
   (`drawMean_exp_independentSum_le`). `RoughAzuma.lean`: conditional Azuma bounds
   (`rare_accumulated_azuma`). `RoughHigherMoments.lean`: fourth moments
   (`drawMean_coordinateSum_fourth_le_bounds`, `fairSignedSum_fourthMoment_le_three_variance_sq`).
+  `Trial/Rules/RoughMcDiarmid.lean`: direct McDiarmid bound and finite-law Hoeffding lemma
+  (`drawMean_exp_le_sum_sq`, `weighted_exp_le_range`). `RoughMcDiarmidDirect.lean`: direct bound
+  with Chernoff and optimised tails (`drawMean_exp_le_sum_sq_div_eight`,
+  `drawMean_rare_le_exp_neg_two_sq_div_sum_sq`). `RoughSymmetrisation.lean`: independent-copy
+  variance identity and MGF reduction (`drawMean_variance_eq_half_independentCopyMean_sq_sub`,
+  `drawMean_centered_exp_le_of_independentCopyMean_exp_le`). `RoughEqualityCases.lean`:
+  Popoviciu equality characterization and Efron–Stein insertion criterion
+  (`expect_variance_eq_range_iff`, `drawMean_variance_eq_sum_sq_insert_iff`).
+  `RoughMcDiarmidSharpness.lean`: sharpness of `1/8` (`one_eighth_sharp`).
+  `RoughHigherMomentsRefined.lean`: refined fourth-moment bounds
+  (`drawMean_coordinateSum_fourth_le_bounds_refined`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

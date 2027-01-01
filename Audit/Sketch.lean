@@ -1784,6 +1784,7 @@ import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughDependency
+import Trial.Rules.RoughEqualityCases
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenGrows
 import Trial.Rules.RoughFixed
@@ -1797,9 +1798,13 @@ import Trial.Rules.RoughGrowsRule
 import Trial.Rules.RoughGrowsWorld
 import Trial.Rules.RoughHier
 import Trial.Rules.RoughHigherMoments
+import Trial.Rules.RoughHigherMomentsRefined
 import Trial.Rules.RoughHistoryErrors
 import Trial.Rules.RoughLatentApart
 import Trial.Rules.RoughLimits
+import Trial.Rules.RoughMcDiarmid
+import Trial.Rules.RoughMcDiarmidDirect
+import Trial.Rules.RoughMcDiarmidSharpness
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
 import Trial.Rules.RoughOverlappingShocks
@@ -1815,6 +1820,7 @@ import Trial.Rules.RoughRule
 import Trial.Rules.RoughSharp
 import Trial.Rules.RoughSharpVariance
 import Trial.Rules.RoughSteps
+import Trial.Rules.RoughSymmetrisation
 import Trial.Rules.RoughTables
 import Trial.Rules.RoughTeam
 import Trial.Rules.RoughTrees

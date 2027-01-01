@@ -1934,8 +1934,8 @@ bounds (`rare_accumulated_exp_le`, `rare_accumulated_azuma`) and the fair-sign e
 independent centred coordinates (`drawMean_coordinateSum_variance`,
 `drawMean_coordinateSum_fourth`, `fairSignedSum_fourthMoment`) and fourth-moment bounds
 (`drawMean_coordinateSum_fourth_le_bounds`, `fairSignedSum_fourthMoment_le_three_variance_sq`,
-`drawMean_coordinateSum_rare_fourth`). Still open: the direct McDiarmid bound
-`E exp(λ(f − Ef)) ≤ exp(λ² ∑ c_j² / 8)` and equality cases of the Efron–Stein bound.
+`drawMean_coordinateSum_rare_fourth`). The direct McDiarmid bound and the equality cases of the
+Efron–Stein bound are on main below.
 
 **New on main (range bound).** `Trial/Rules/RoughRangeVariance.lean`: Popoviciu's range bound for
 a finite law (`expect_variance_le_range`), the product law `drawLaw` and
@@ -1947,6 +1947,31 @@ gives the dependence-robust bound `drawMean_variance_le_sum_coordinateInfluence`
 variance exactly `(1/4) ∑ c_j²` (`fairSignedSum_variance`, `fairSignedSum_secondMoment`), with
 influences `|c j|` (`fairSignedSum_influence`), so the constant `1/4` is sharp
 (`oneBernoulli_variance`, `oneBernoulli_influence`).
+
+**New on main (McDiarmid and equality cases).** `Trial/Rules/RoughMcDiarmid.lean` and
+`RoughMcDiarmidDirect.lean`: the direct McDiarmid exponential-moment bound for a function of
+independent finite draws with coordinate influences `c`,
+`drawMean t w (fun θ => exp (λ (f θ − drawMean t w f))) ≤ exp (λ² ∑ c_j² / 8)`
+(`drawMean_exp_le_sum_sq`, `drawMean_exp_le_sum_sq_div_eight`), with the `UsesOnly` versions
+and finite-law Hoeffding lemmas (`weighted_exp_le_exp_sq_div_eight`,
+`expect_exp_le_of_mem_Icc_centered`); `RoughMcDiarmidDirect.lean` also gives the Chernoff tail
+`drawMean_rare_exp_le_sum_sq_div_eight` and the optimised one-sided tail
+`drawMean_rare_le_exp_neg_two_sq_div_sum_sq`. `RoughSymmetrisation.lean`: two independent copies
+(`independentCopyMean`), the variance identity `Var(f) = ½ E[(f θ − f η)²]` and the reduction of
+a centred MGF bound to the two-copy bound (`centered_exp_le_independentCopyMean_exp_sub`,
+`drawMean_centered_exp_le_of_independentCopyMean_exp_le`). `RoughEqualityCases.lean`: Popoviciu's
+range bound is equality iff the mean is the midpoint and every positive-mass point is an endpoint
+(`expect_variance_eq_range_iff`, `weighted_variance_eq_range_iff`, endpoint-mass form
+`weighted_variance_eq_range_iff_endpointMass`); the fair signed sum attains the sharp Efron–Stein
+bound (`fairSignedSum_attains_variance_bound`); and one Efron–Stein insertion step is equality
+iff every positive-mass conditional variance attains the bound on `s` and the conditional-mean
+variance attains `c i² / 4` (`drawMean_variance_eq_sum_sq_insert_iff`).
+`RoughMcDiarmidSharpness.lean`: the constant `1/8` is sharp for one fair sign
+(`drawMean_exp_fairSign`, `one_eighth_sharp`). `RoughHigherMomentsRefined.lean`: variance-sensitive
+fourth-moment bounds keeping the coordinate variances and the negative diagonal correction
+(`drawMean_coordinateSum_fourth_le_refined`,
+`drawMean_coordinateSum_fourth_le_three_variance_sq_add_div_twelve`,
+`drawMean_coordinateSum_rare_fourth_refined`).
 
 ### 9.9 Promises for any number of choices
 
