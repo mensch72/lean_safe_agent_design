@@ -1637,9 +1637,11 @@ import Trial.Rules.EndlessChain
 import Trial.Rules.EndlessChainComparativeStatics
 import Trial.Rules.EndlessChainGeneralLadder
 import Trial.Rules.EndlessChainGeneralProductContraction
+import Trial.Rules.EndlessChainGeneralReconstruction
 import Trial.Rules.EndlessChainGeneralRecursion
 import Trial.Rules.EndlessChainGeneralStatics
 import Trial.Rules.EndlessChainLevelReadingKernel
+import Trial.Rules.EndlessChainLevelReadingKernelN
 import Trial.Rules.EndlessChainNonunique
 import Trial.Rules.EndlessChainProductContraction
 import Trial.Rules.EndlessChainReconstruction
@@ -1695,6 +1697,7 @@ import Trial.Rules.EndlessRuleZeroBeta
 import Trial.Rules.EndlessSelfReferentialLevel
 import Trial.Rules.EndlessSelfReferentialMoveLaws
 import Trial.Rules.EndlessTargetReadingChain
+import Trial.Rules.EndlessTargetReadingFin
 import Trial.Rules.EndlessTargetReadingLadder
 import Trial.Rules.EndlessTripleChain
 import Trial.Rules.EndlessTwoFixedCompletion

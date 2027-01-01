@@ -1103,6 +1103,20 @@ reconstruction and strict monotonicity in the edge value
 (`fixed_eq_constantGeneralChainValues`, `constantGeneralChainValues_strictMono`).
 `Trial/Rules/EndlessTargetReadingLadder.lean` proves the explicit target-reading ladder and its
 uniqueness (`TargetLadder.pos`, `targetLadder_unique`).
+**New on main (the general finite chain at `OpenHier`/`Coupled` level).**
+`Trial/Rules/EndlessChainLevelReadingKernelN.lean` builds the arbitrary `n`-room level-reading
+chain as an `OpenHier` (`Room n = Fin (n+1)`, `generalChainData`, `generalChainLevelData`,
+`MoveCoupledChainN`) and proves the bridge to the scalar nested fixed points
+(`moveCoupledChainN_fixedPoints`, `moveCoupledChainN_of_fixedPoints`,
+`moveCoupledChainN_canonical_iff_fixedPoints`), existence (`moveCoupledChainN_exists`,
+`moveCoupledChainN_exists_iff_positive_fixedPoints`), uniqueness on `places`
+(`moveCoupledChainN_unique_on_places`, plus contraction and strict-monotonicity versions), and
+uniform counts/policy. `Trial/Rules/EndlessChainGeneralReconstruction.lean` relates the uniform
+ladder to nested fixed points and reconstructs one- and two-room coupled solutions
+(`moveCoupledChain_reconstruction_on_places`,
+`moveCoupledChain_constantHalf_unit_canonical_ladder`).
+`Trial/Rules/EndlessTargetReadingFin.lean` gives the finite-index target-reading ladder
+(`TargetNestedFixedPoints`, `targetValuesN`, `targetNestedFixedPoints_two_iff`).
 
 ### 7.2 When it is uncertain which of several models holds
 

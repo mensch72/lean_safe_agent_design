@@ -291,6 +291,18 @@ relationship between the two gammas narrowly?"
   `constantGeneralChainValues_strictMono`).
   `EndlessTargetReadingLadder.lean`: arbitrary finite target-reading ladder
   (`targetValues`, `TargetLadder.pos`, `targetLadder_unique`, `targetValues_constant_drop`).
+  `EndlessChainLevelReadingKernelN.lean`: arbitrary finite `n` `OpenHier`/`Coupled` kernel
+  (`Room`, `generalChainData`, `generalChainLevelData`, `MoveCoupledChainN`,
+  `moveCoupledChainN_fixedPoints`, `moveCoupledChainN_of_fixedPoints`,
+  `moveCoupledChainN_canonical_iff_fixedPoints`, `moveCoupledChainN_exists`,
+  `moveCoupledChainN_unique_on_places`, contraction/strictMono uniqueness, counts/policy uniform).
+  `EndlessChainGeneralReconstruction.lean`: uniform ladder equivalences and one-/two-room
+  reconstruction (`nestedFixedPoints_iff_uniformNestedFixedPoints`,
+  `moveCoupledChain_reconstruction_on_places`,
+  `moveCoupledChain_constantHalf_unit_canonical_ladder`).
+  `EndlessTargetReadingFin.lean`: finite-index target-reading ladder
+  (`TargetNestedFixedPoints`, `targetValuesN`, `targetValuesN_constant`,
+  `targetNestedFixedPoints_two_iff`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
