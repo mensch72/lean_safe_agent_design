@@ -2201,6 +2201,17 @@ logarithmic specialization `logGap_variance_bounds_of_ae`, strictness/equality c
 `RoughSharpCurvatureVariance.lean`: variance identity; `RoughSharpCurvatureHypotheses.lean`:
 integrability/mean hypotheses; `RoughSharpCurvatureSharpness.lean`: endpoint Dirac ratio limits
 showing `1/(2m²)` and `1/(2M²)` sharp.
+`Trial/Rules/RoughSharpCurvatureConverse.lean`: necessity of the curvature bounds from the
+universal Jensen-variance inequalities by a symmetric two-point Taylor limit
+(`curvature_bounds_of_forall_probability`), log constants
+`one_div_sq_le_of_forall_probability_log_upper` and
+`le_one_div_sq_of_forall_probability_log_lower`, and equal-constants quadratic rigidity
+(`deriv_deriv_eq_neg_of_forall_probability_equal_constants`).
+`RoughSharpCurvatureLogConverse.lean`: log constant necessity from endpoint sharpness limits
+(`log_upper_constant_necessary`, `log_lower_constant_necessary`).
+`RoughSharpCurvatureTwoPoint.lean`: two-point hypotheses `UpperTwoPoint`/`LowerTwoPoint` equivalent
+to convexity of quadratic perturbations (`convexOn_add_quadratic_of_upperTwoPoint`) and
+`curvature_bounds_of_contDiffOn_twoPoint`.
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most

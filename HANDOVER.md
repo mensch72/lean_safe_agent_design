@@ -598,6 +598,13 @@ relationship between the two gammas narrowly?"
   `RoughSharpCurvatureConvex.lean`, `CurvatureVariance.lean`, `CurvatureHypotheses.lean`,
   `CurvatureSharpness.lean`: convexity, variance identity, integrability hypotheses, sharpness
   limits.
+  `Trial/Rules/RoughSharpCurvatureConverse.lean`: necessity
+  `curvature_bounds_of_forall_probability`, log constants
+  `one_div_sq_le_of_forall_probability_log_upper`,
+  `le_one_div_sq_of_forall_probability_log_lower`, quadratic rigidity.
+  `RoughSharpCurvatureLogConverse.lean`: `log_upper_constant_necessary`,
+  `log_lower_constant_necessary`. `RoughSharpCurvatureTwoPoint.lean`: two-point convexity
+  equivalences and `curvature_bounds_of_contDiffOn_twoPoint`.
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,
