@@ -1293,6 +1293,30 @@ proves residual-to-distance bounds and edge-value Lipschitz stability
 (`dist_moveCoupled_lowValues_home_le_residual`, `dist_moveCoupled_lowValues_home_edge_le`,
 `dist_moveCoupled_level_home_edge_le`) and the sharp zero-duration case
 (`moveCoupled_zeroDurations_edge_bound_sharp`).
+
+**New on main (weighted cyclic rooms: coupled theory, order laws, kernel, sharpness, rotation).**
+`Trial/Rules/EndlessWeightedCyclicTheory.lean` identifies the weighted cyclic scalar map with the
+generic weighted branching update at zero terminal weights (`weightedCyclicProductMap_eq_branchMap`),
+proves scalar fixed points ↔ `BranchFixed` (`weightedCyclicFixedPoints_iff_branchFixed`), the
+coupled ↔ scalar correspondence (`weightedCyclicCoupled_fixedPoints`,
+`weightedCyclicCoupled_of_fixedPoints`, `weightedCyclicCoupled_canonical_iff`,
+`weightedCyclicCoupled_exists_iff_positive_fixedPoints`), contraction uniqueness in the box
+(`weightedCyclicFixedPoints_unique_in_box`, `weightedCyclicCoupled_unique_on_places_in_box`) and
+Picard convergence (`weightedCyclicProductMap_picard`). `EndlessWeightedCyclicKernel.lean` adds
+the discounted fixed-point form (`weightedCyclicFixedPoints_iff_discounted`), canonical coupled
+existence (`weightedCoupled_exists_canonical`) and uniqueness/iff transfers
+(`weightedCoupled_unique_on_places_of_scalar_unique`,
+`weightedCoupled_lowValues_unique_iff_scalar_unique`). `EndlessWeightedCyclicOrder.lean` proves
+weighted stochastic row equivalence, monotonicity in values/weights and duration antitone laws,
+doubly stochastic sum conservation (`sum_weightedOutside_of_doubly_stochastic`), the constant-one
+solution, box bounds (`weightedCyclicFixed_bounds`) and least/greatest fixed points by
+Knaster–Tarski (`exists_isLeast_isGreatest_weightedCyclicFixedPoints_of_staying_eq`, `_of_antitone`).
+`EndlessWeightedCyclicSharpness.lean` records Dirac-successor iff cyclic successor, zero/one-room
+cases, terminal stochastic weights, the `identityΦ` Lipschitz bound and an explicit pair weighted
+map with no strict contraction (`pairWeightedP_no_strict_contraction`).
+`EndlessWeightedCyclicRotation.lean` proves constancy from contraction/affine laws and rotation
+results (`branchFixed_const_of_affine_of_weightedStochastic`,
+`branchFixed_dirac_finRotate_iff_uniform`, `branchFixed_dirac_finRotate_iff_affine`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

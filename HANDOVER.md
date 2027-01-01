@@ -422,6 +422,16 @@ relationship between the two gammas narrowly?"
   basic move/rule/`lowAfter` lemmas.
   `EndlessCoupledQuantitativeStability.lean`: residual-to-distance and edge-value Lipschitz
   bounds, sharp zero-duration case.
+  `EndlessWeightedCyclicTheory.lean`: weighted cyclic scalar/coupled correspondence, canonical
+  existence, contraction uniqueness and Picard convergence.
+  `EndlessWeightedCyclicKernel.lean`: discounted fixed-point form, canonical coupled solution and
+  scalar-uniqueness transfers.
+  `EndlessWeightedCyclicOrder.lean`: weighted stochastic equivalence, monotonicity/conservation
+  laws, invariant box, constant solution and least/greatest fixed points.
+  `EndlessWeightedCyclicSharpness.lean`: Dirac/terminal specializations, zero/one-room examples
+  and non-contraction pair example.
+  `EndlessWeightedCyclicRotation.lean`: constancy under contraction/affine laws and Dirac
+  finRotate rotation fixed points.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
