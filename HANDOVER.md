@@ -787,6 +787,8 @@ relationship between the two gammas narrowly?"
   no-lot lower bound.
   `LedgerTwoPersonWalkEight38406158.lean`: walk scale `38406158/35062693` and further improved
   no-lot lower bound.
+  `LedgerTwoPersonWalkEight54570949.lean`: walk scale `54570949/49820251` and further improved
+  no-lot lower bound.
   `RoughCapFourTwoActionFiveTight.lean`: unique two-action exponent-five maximizer and bracket
   width below `10⁻¹²`.
   `RoughCapFourTwoActionSevenTight.lean`: unique two-action exponent-seven maximizer and bracket
@@ -799,6 +801,8 @@ relationship between the two gammas narrowly?"
   width below `10⁻²⁰`.
   `RoughCapFourTwoActionElevenTight.lean`: unique two-action exponent-eleven maximizer and
   bracket width below `10⁻¹⁴`.
+  `RoughCapFourTwoActionTwelveTight.lean`: unique two-action exponent-twelve maximizer and
+  bracket width below `10⁻¹⁴`.
   `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
   `RoughCapFourTwelveTwoMerge.lean`: K=12 exponent-two cap and bracket below `10⁻²⁶`.
   `RoughCapFourThirteenTwoMerge.lean`: K=13 exponent-two cap and bracket below `10⁻³⁰`.
@@ -808,6 +812,7 @@ relationship between the two gammas narrowly?"
   `RoughCapSeventeenTwoMerge.lean`: K=17 exponent-two cap and bracket below `10⁻³⁰`.
   `RoughCapFourEighteenTwoMerge.lean`: K=18 exponent-two cap and bracket below `10⁻³⁰`.
   `RoughCapFourNineteenTwoMerge.lean`: K=19 exponent-two cap and bracket below `10⁻³⁰`.
+  `RoughCapFourTwentyTwoMerge.lean`: K=20 exponent-two cap and bracket below `10⁻³⁰`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
@@ -819,6 +824,7 @@ relationship between the two gammas narrowly?"
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.
   `RoughCapSixFourThirtyThreeTwentieth.lean`: six-action exponent-four cap tightened further
   to `33/20` via ordered two/three/four/five-smaller negative bounds.
+  `RoughCapSixFourCap411250.lean`: six-action exponent-four cap tightened to `411/250`.
   `RoughCapSixFourSymmetricMax.lean`: unique symmetric six-action exponent-four maximizer on
   `r ≥ 2`, value bracket below `10⁻²⁰`, strictly improved witness.
   `RoughCapThreeSeven.lean`: three-action exponent-seven cap `1325335033/1000000000`, unique
@@ -840,6 +846,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFourFourRefine.lean`: four-action exponent-four cap refined to
   `706309567156737/500000000000000`, bracket width below `10⁻¹⁵`.
   `RoughCapFourFourFiveCap.lean`: first four-action exponent-five cap `71/50`.
+  `RoughCapFourFourFiveRefined.lean`: four-action exponent-five cap refined to `1417/1000`,
+  bracket width below `1/1000`.
   `RoughCapFourFourFiveSymmetric.lean`: symmetric four-action exponent-five witness
   `66444817211904072064391723303/46907293665085520064391723303` and bracket width below `7/2000`.
   `RoughCapFourSeparateFourFour.lean`: unconditional four/five separation at exponent four with
