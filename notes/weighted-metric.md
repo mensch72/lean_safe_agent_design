@@ -1504,6 +1504,24 @@ certificates at horizons two through five (`stateTwoLower_le_value_two`, `stateF
 a quadratic upper bound `radialValue_five_le_quadratic`, the large-offset ray
 `radialValue_five_eq_abs_of_five_half_le`, and exact values `radialValue_five_three`,
 `radialValue_five_neg_five_half`.
+
+**New on main (weighted cyclic rooms: inverse positivity, minimax dynamics, circulant spectra, discount limits).**
+`Trial/Rules/EndlessWeightedCyclicInversePositivity.lean` defines entrywise nonnegative matrices and
+vector order, proves powers and the Neumann fundamental matrix are entrywise nonnegative,
+monotonicity of the fundamental matrix in `A` and in the source, residual comparison
+(`fundamentalMatrix_mulVec_le_of_le_residual`, `le_fundamentalMatrix_mulVec_of_residual_le`) and
+subsolution/fixed-point/supersolution sandwiches, with rational two-room examples.
+`EndlessWeightedCyclicMinimaxDynamics.lean` proves finite-horizon determinacy of every cyclic
+matrix game, lower/upper horizon Bellman iterations and their equality, contraction and geometric
+convergence to the unique saddle fixed point, stability under entrywise matrix perturbation, and a
+constant-shift matching-pennies example. `EndlessWeightedCyclicCirculantSpectral.lean` studies the
+equal-discount directed cycle, proves harmonic vectors at unit discount are constant, computes the
+unit-discount harmonic space as a one-dimensional span and the strictly discounted space as zero,
+gives explicit alternating eigenmodes for `n = 4, 6`, numeric eigenchecks for `n = 3,4,5,6`, and
+the zero/one harmonic-space dimensions at discount `1/2` and `1`. `EndlessWeightedCyclicDiscountLimit.lean`
+proves the two-sided resolvent Lipschitz estimate `norm_discountValue_sub_discountValue_le`,
+continuity at unit discount under `‖A‖ < 1`, the zero homogeneous harmonic criterion, and explicit
+regular and singular two-cycle formulas and limits.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

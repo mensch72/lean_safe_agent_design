@@ -518,6 +518,14 @@ relationship between the two gammas narrowly?"
   `LedgerTwoPersonHorizonFiveIntervals.lean`: square-certified tangent lower bound, explicit
   reduced-offer certificates through horizon five, quadratic upper bound and exact large-offset
   values.
+  `EndlessWeightedCyclicInversePositivity.lean`: entrywise positivity of Neumann powers and the
+  fundamental matrix, monotonicity, residual comparison and subsolution/supersolution sandwiches.
+  `EndlessWeightedCyclicMinimaxDynamics.lean`: finite-horizon determinacy, contraction convergence
+  of lower/upper horizon values and perturbation stability.
+  `EndlessWeightedCyclicCirculantSpectral.lean`: cycle harmonic space at unit/strict discount,
+  constant and alternating modes, explicit numeric eigenchecks.
+  `EndlessWeightedCyclicDiscountLimit.lean`: two-sided resolvent Lipschitz bound, continuity at
+  unit discount and explicit regular/singular two-cycle limits.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
