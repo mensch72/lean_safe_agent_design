@@ -82,6 +82,7 @@ import Trial.AxiomPool.OthersFourSides
 import Trial.AxiomPool.OthersFourVoteAtOnce
 import Trial.AxiomPool.OthersFourVotePlay
 import Trial.AxiomPool.OthersGeneralDummy
+import Trial.AxiomPool.OthersHistoryEnergy
 import Trial.AxiomPool.OthersHistoryMeanPayoff
 import Trial.AxiomPool.OthersIndependentVertex
 import Trial.AxiomPool.OthersInfiniteOptions
@@ -96,6 +97,7 @@ import Trial.AxiomPool.OthersManyPlay
 import Trial.AxiomPool.OthersManySides
 import Trial.AxiomPool.OthersManyVotePlay
 import Trial.AxiomPool.OthersMeanPayoff
+import Trial.AxiomPool.OthersMemorylessMeanPayoff
 import Trial.AxiomPool.OthersNeeded
 import Trial.AxiomPool.OthersOnePlayerBuchi
 import Trial.AxiomPool.OthersOnePlayerEnergy
@@ -105,13 +107,16 @@ import Trial.AxiomPool.OthersPlay
 import Trial.AxiomPool.OthersPotentialMeanPayoff
 import Trial.AxiomPool.OthersProfileEnergy
 import Trial.AxiomPool.OthersReadings
+import Trial.AxiomPool.OthersRewardOnlyMeanPayoff
 import Trial.AxiomPool.OthersRobot
 import Trial.AxiomPool.OthersRobotBlind
 import Trial.AxiomPool.OthersTable
 import Trial.AxiomPool.OthersTernarySides
 import Trial.AxiomPool.OthersThreeSides
 import Trial.AxiomPool.OthersTrioPlay
+import Trial.AxiomPool.OthersTwoStateFiniteEnumeration
 import Trial.AxiomPool.OthersTwoStateMeanPayoff
+import Trial.AxiomPool.OthersUniformCycleMean
 import Trial.AxiomPool.OthersValue
 import Trial.AxiomPool.OthersVoteMajorityK
 import Trial.AxiomPool.OthersVoteWholePlay

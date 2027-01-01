@@ -348,6 +348,14 @@ relationship between the two gammas narrowly?"
   `OthersHistoryMeanPayoff.lean`: periodic and non-convergent Cesàro examples
   (`tendsto_cesaro_periodic`, `not_tendsto_cesaro_switch`). `OthersFiniteHorizonMeanPayoff.lean`:
   finite-horizon backward induction (`finite_horizon_determinacy`).
+  `Trial/AxiomPool/OthersHistoryEnergy.lean`: energy against all history-dependent Min responses
+  (`exists_credit_historySafe_iff`). `OthersUniformCycleMean.lean`: determinacy when all simple
+  cycles share a mean (`meanPayoff_determinacy_of_allCyclesMean`).
+  `OthersRewardOnlyMeanPayoff.lean`: successor-independent arenas
+  (`meanPayoff_determinacy_of_successorIndependent`). `OthersMemorylessMeanPayoff.lean`: finite
+  memoryless strategy enumeration (`maxMinValue`, `minMaxValue`).
+  `OthersTwoStateFiniteEnumeration.lean`: two-state finite minimax `1/2`
+  (`finite_memoryless_minimax`).
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

@@ -1536,6 +1536,31 @@ backward induction `horizonValue` and greedy time-dependent strategies
 (`greedyMaxStrategy`, `greedyMinStrategy`), finite-horizon determinacy
 (`finite_horizon_determinacy`) and the greedy profile value (`greedy_profile_rewardSum`).
 
+**New on main (mean-payoff classes and history-dependent energy).**
+`Trial/AxiomPool/OthersHistoryEnergy.lean`: for a valid memoryless Max strategy `σ` on a finite
+arena, a nonnegative credit works against every infinite play following `σ` (arbitrary
+history-dependent Min responses) exactly when every reachable nonempty closed walk in the
+fixed-Max graph has nonnegative weight (`HistorySafe`, `PathSafe`, `exists_credit_pathSafe_iff`,
+`exists_credit_historySafe_iff`), with the explicit finite credit `(card S) * totalAbsReward`.
+`OthersUniformCycleMean.lean`: if every directed simple cycle has the same mean `μ`
+(`AllCyclesMean`), every valid infinite play has Cesàro limit `μ`
+(`tendsto_cesaro_of_allCyclesMean`, `liminf_eq_and_limsup_eq_of_allCyclesMean`) and the
+mean-payoff game is determined without potentials (`meanPayoff_determinacy_of_allCyclesMean`); the
+proof uses a simple-cycle deletion bound on shifted edge sums (`exists_abs_shiftedEdgeSum_le`).
+`OthersRewardOnlyMeanPayoff.lean`: in successor-independent arenas (`SuccessorIndependent`, the
+next state depends only on the present state) all plays share one state sequence; the owner-wise
+extremal strategies give an exact value `value G s`, with `value_le_liminf_cesaro_of_followsMax`,
+`limsup_cesaro_le_value_of_followsMin`, `meanPayoff_determinacy_of_successorIndependent`, and the
+joint extremal profile converges to the value (`tendsto_profilePlay_cesaro_value`,
+`profile_liminf_eq_and_limsup_eq_value`). `OthersMemorylessMeanPayoff.lean`: finite enumeration
+of memoryless strategies (`maxStrategies`, `minStrategies`), exact Cesàro limit of each profile
+(`tendsto_profileCesaro`, `profileValue`), `maxMinValue`, `minMaxValue`,
+`maxMinValue_le_minMaxValue`, and the equivalence of determinacy with equality
+(`maxMinValue_eq_minMaxValue_of_determined`, `determined_of_maxMinValue_eq_minMaxValue`).
+`OthersTwoStateFiniteEnumeration.lean`: for the two-state arena the four profiles are computed
+and `finite_memoryless_minimax` proves `maxMinValue s = minMaxValue s = 1/2` from either state,
+attained by `maxCycle` and `minCycle` (`exists_memoryless_optimal_strategies`).
+
 ### 7.4 A model that is only roughly right
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
@@ -2340,8 +2365,13 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   (`OthersPotentialMeanPayoff`, `OthersOnePlayerMeanPayoff`, `OthersOnePlayerEnergy`,
   `OthersProfileEnergy`, `OthersEnergyPotential`), history-dependent Cesàro limits
   (`OthersHistoryMeanPayoff`) and finite-horizon backward induction
-  (`OthersFiniteHorizonMeanPayoff`). Still open are two-player mean-payoff determinacy for general
-  arenas without given potentials and two-player energy games against history-dependent opponents.
+  (`OthersFiniteHorizonMeanPayoff`). Further on main: mean-payoff determinacy when all simple
+  cycles have the same mean (`OthersUniformCycleMean`) or in successor-independent arenas
+  (`OthersRewardOnlyMeanPayoff`), finite memoryless enumeration and the two-state check
+  (`OthersMemorylessMeanPayoff`, `OthersTwoStateFiniteEnumeration`), and energy safety against
+  arbitrary history-dependent Min responses for a fixed memoryless Max strategy
+  (`OthersHistoryEnergy`). Still open are general two-player mean-payoff determinacy without
+  given potentials and two-player energy games against history-dependent opponents in general.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot
