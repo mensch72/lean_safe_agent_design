@@ -633,6 +633,9 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeBelowCardSix.lean`: exponent-six cap `7/5`, below `cardFactor 3 6`.
   `RoughCapThreeFourEntryBetter.lean`: improved four-entry exponent-three witness and
   separations.
+  `RoughCapThreeBelow328467.lean`: exponent-three cap `3284668193/2500000000` with `<10⁻⁹`
+  witness gap.
+  `RoughCapThreeBelowCardFive.lean`: exponent-five cap `331/250`, below `cardFactor 3 5`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

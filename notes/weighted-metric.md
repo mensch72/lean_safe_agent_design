@@ -1758,6 +1758,16 @@ extends the certificate method to exponent six with negative bound `(5/6)^11`, p
 `cardFactor 3 6`. `RoughCapThreeFourEntryBetter.lean` sharpens the four-entry exponent-three
 lower bound with the symmetric witness `r = 1423/449`, improving the earlier `19/6` witness and
 budget separations.
+
+**New on main (three-action tilted mean: exponent-three cap `3284668193/2500000000` and exponent-five cap `331/250`).**
+`Trial/Rules/RoughCapThreeBelow328467.lean` refines the degree-five exponent-three certificate
+to `5784668193/5000000000`, giving negative mass `784668193/5000000000`, coefficient-sum cap
+`3284668193/2500000000` (within `10⁻⁹` of the lower witness), packaged `MenuMeanBound (Fin 3) 3 3
+(3284668193/2500000000)`, `sharpMenuConstant_three_three_le_3284668193_2500000000`, a
+`<10⁻⁹` cap-to-witness gap and bracket. `RoughCapThreeBelowCardFive.lean` extends the method to
+exponent five: positive bound `581/500`, negative bound `3/20`, coefficient-sum cap `331/250`,
+`MenuMeanBound (Fin 3) 3 5 (331/250)`, strict comparison below `cardFactor 3 5`, and a bracket
+against the exact lower witness.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

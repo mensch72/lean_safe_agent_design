@@ -2012,11 +2012,13 @@ import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
 import Trial.Rules.RoughCapThreeBelow322509
+import Trial.Rules.RoughCapThreeBelow328467
 import Trial.Rules.RoughCapThreeBelow33_25
 import Trial.Rules.RoughCapThreeBelow33_25Bracket
 import Trial.Rules.RoughCapThreeBelow657_500
 import Trial.Rules.RoughCapThreeBelow661
 import Trial.Rules.RoughCapThreeBelow661Bracket
+import Trial.Rules.RoughCapThreeBelowCardFive
 import Trial.Rules.RoughCapThreeBelowCardSix
 import Trial.Rules.RoughCapThreeBelowTenSevenths
 import Trial.Rules.RoughCapThreeBelowThirteenTenths
