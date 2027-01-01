@@ -1825,6 +1825,21 @@ rational budget-four chains and separators.
 depends only on `min K 4` and saturates for `K ≥ 4` (`menuMeanBound_fin_four_min`,
 `menuMeanBound_fin_four_of_four_le`), evaluates `cardFactor 4 2 = 5/2` and `cardFactor 4 3 = 4`,
 and proves the limit/tendsto behaviour of `cardFactor` as the budget grows.
+
+**New on main (four-action budget: exponent-two cap `137/100`, exponent-three cap `31/19`, K=5 witnesses, symmetric improvements).**
+`Trial/Rules/RoughCapFourTwoCap.lean` proves a four-entry exponent-two pointwise bound `237/200`
+via Cauchy `X² ≤ 3Y`, combines with the sharp negative bound to get
+`sum_abs_menuCoeff_two_le_137_100`, packages `MenuMeanBound (Fin 4) 4 2 (137/100)` and
+`sharpMenuConstant_four_two_le_137_100`, with a bracket around the asymmetric witness.
+`RoughCapFourThreeOrder.lean` uses an order-statistic negative-mass estimate to prove
+`sum_abs_menuCoeff_three_le_31_19`, `MenuMeanBound (Fin 4) 4 3 (31/19)`, strict improvement below
+`5/3` and `145/81`, and a sandwich with the optimized four-entry witness.
+`RoughCapFourFiveWitness.lean` certifies five-entry symmetric witnesses `(1,8,8,8,8)` and
+`(1,10/3,10/3,10/3,10/3)` with sums `73/51` and `6941/4709`, strictly above all four-entry
+witnesses, and gives conditional budget-4 < budget-5 separations. `RoughCapFourSymmetric.lean`
+computes exact symmetric `(1,r,r,r)` values at exponent two (`36/5`) and exponent three
+(`2640/833`), strictly improving the previous witnesses, and sets up the derivative/critical
+ratio analysis for both exponents.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

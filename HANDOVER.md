@@ -657,6 +657,11 @@ relationship between the two gammas narrowly?"
   `RoughCapFourChain.lean`: budget-four monotonicity sandwiches and rational separator chains.
   `RoughCapFourGeneral.lean`: fixed-`Fin 4` budget saturation, exact cardinality values and
   `cardFactor` limit results.
+  `RoughCapFourTwoCap.lean`: exponent-two four-entry cap `137/100`.
+  `RoughCapFourThreeOrder.lean`: exponent-three four-entry cap `31/19`.
+  `RoughCapFourFiveWitness.lean`: five-entry symmetric witnesses and conditional K=5 separation.
+  `RoughCapFourSymmetric.lean`: symmetric four-entry values `36/5` (s=2) and `2640/833` (s=3) and
+  critical-ratio setup.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
