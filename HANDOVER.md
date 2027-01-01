@@ -347,6 +347,13 @@ relationship between the two gammas narrowly?"
   (`drawMean_variance_le_sum_coordinateInfluence`, `apart_square_drawn_range`).
   `RoughSharpVariance.lean`: sharp `1/4` on independent fair coordinates
   (`fairSignedSum_variance`, `oneBernoulli_variance`).
+  `Trial/Rules/RoughBoundedDifferences.lean`: sharp Efron–Stein bound
+  (`drawMean_variance_le_sum_sq`, `drawMean_rare_le_sum_sq`) and independent block coordinates
+  (`blockDrawMean_variance_le_card_mul`, endpoint theorems). `RoughBlockCombinatorics.lean`: block
+  combinatorics (`sum_card_blockParts_sq_le`, `square_sum_sameBlock`). `RoughAdaptiveBlocks.lean`:
+  history-dependent block errors (`BlockErrors.square_blockAccumulated`, `rare_blockAccumulated`).
+  `RoughRandomBlocks.lean`: latent random partitions (`randomBlock_variance_decomposition`).
+  `RoughAdditiveBlocks.lean`: additive blocks (`blockTotal_square_le`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

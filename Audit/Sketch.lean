@@ -1753,9 +1753,13 @@ import Trial.Rules.RemarksRounds
 import Trial.Rules.RemarksRules
 import Trial.Rules.RemarksWays
 import Trial.Rules.RoughAccount
+import Trial.Rules.RoughAdaptiveBlocks
+import Trial.Rules.RoughAdditiveBlocks
 import Trial.Rules.RoughApart
+import Trial.Rules.RoughBlockCombinatorics
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
+import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughDependency
@@ -1782,6 +1786,7 @@ import Trial.Rules.RoughOverseerSteering
 import Trial.Rules.RoughOverseerTables
 import Trial.Rules.RoughOwnTablesLinear
 import Trial.Rules.RoughPowerTables
+import Trial.Rules.RoughRandomBlocks
 import Trial.Rules.RoughRangeVariance
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughSharp

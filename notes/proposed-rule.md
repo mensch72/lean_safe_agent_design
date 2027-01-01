@@ -1893,9 +1893,28 @@ of `Apart` models conditioned on a latent value (`LatentApart`) has `LatentApart
 the `n`-step common shock (`world`, `model`) is right on average at every step with per-step
 discrepancy `1/2`, yet `mean_square` is `n²/4` and at excess `n/2` the chance is `1/2`
 (`rare_at_half`), while the independent bound is `1/n` (`rare_beats_independent`,
-`independent_square_too_small`). Still open: blocks of size `B` and the Efron–Stein bound
-`(1/4) ∑ c_j²` for independent draws; a dependence-robust range bound and sharpness of the constant
-`1/4` are on main.
+`independent_square_too_small`). The sharp Efron–Stein bound and the block case are on main now.
+
+**New on main (bounded differences and blocks).** `Trial/Rules/RoughBoundedDifferences.lean`:
+the sharp Efron–Stein bound for independent finite draws: if `f` uses only coordinates in `s`
+(`UsesOnly`) with coordinate influences `c`, then
+`drawMean t w (fun θ => (f θ - drawMean t w f)²) ≤ (1/4) ∑ j ∈ s, c j²`
+(`drawMean_variance_le_sum_sq_of_usesOnly`), hence `drawMean_variance_le_sum_sq` for arbitrary `f`
+and the rare bound `drawMean_rare_le_sum_sq`; nothing is lost beyond the constant `1/4`. The same
+file treats independent block coordinates (`induced`, `blockDrawMean`): bound `(1/4) ∑ b c b²`
+(`blockDrawMean_variance_le_sum_sq`, `blockDrawMean_rare_le_sum_sq`), the block-size bound
+`n · B · c²` with `blockSize` (`sum_blockSize`, `blockSize_le_card`,
+`blockDrawMean_variance_le_card_mul`, `blockDrawMean_rare_le_card_mul`), and the endpoints
+(`blockDrawMean_variance_le_of_blockSize_le_one`, `blockDrawMean_variance_le_fully_correlated`).
+`Trial/Rules/RoughBlockCombinatorics.lean`: finite-block combinatorics (`blockParts`,
+`sum_card_blockParts_sq_le`, `blockInfluenceSum`, `blockInfluence_of_coordinateInfluence`,
+`dependency_sameBlock`, `square_sum_sameBlock`, `rare_sum_sameBlock`). `Trial/Rules/RoughAdaptiveBlocks.lean`:
+block errors whose partition and laws depend on the past (`BlockErrors`, `historyLaw_isProb`,
+`square_blockAccumulated`, `rare_blockAccumulated`, `repeatedSignBlock_square_attains_bound`) and
+the sharpness of the bound. `Trial/Rules/RoughRandomBlocks.lean` and `RoughAdditiveBlocks.lean`:
+random/latent block partitions (`RandomBlockLaws`, `randomBlock_variance_decomposition`,
+`square_of_conditional`) and additive blocks (`blockCenter`, `blockTotal`,
+`blockTotal_square_le`). Still open: overlapping shocks beyond a partition and higher moments.
 
 **New on main (range bound).** `Trial/Rules/RoughRangeVariance.lean`: Popoviciu's range bound for
 a finite law (`expect_variance_le_range`), the product law `drawLaw` and
