@@ -485,6 +485,7 @@ relationship between the two gammas narrowly?"
   `LedgerTwoPersonReducedNormalForm.lean`: `exists_maximal_radialThreeFormula`.
   `LedgerTwoPersonQuadraticThree.lean`: `radialValue_three_half_bounds_113_144`.
   `LedgerTwoPersonQuarticHalf.lean`: `radialValue_three_half_le_47_60` (sharp for the quartic certificate).
+  `LedgerTwoPersonCenteredThreeUpper.lean`: oriented reduction `obj_oriented_bound` toward the sharp bound `(7 - sqrt 31)/2` at `h = 1/2` (last two-variable inequality open).
   `LedgerTwoPersonJoinLower.lean`: `thirteen_sixteenths_le_radialValue_three_eleven_sixteenths`.
   `LedgerTwoPersonShiftFamilyLower.lean`: `unitOffset_lower`, `one_lt_radialValue_three_one`.
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs

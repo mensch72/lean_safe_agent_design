@@ -1472,6 +1472,17 @@ average of the quartic majorant is `quarticOfferAvg p d ≤ 47/60` (`quarticOffe
 offer for the quartic average (`quarticOfferAvg_bound_sharp`), so this certificate cannot be
 improved without changing the pointwise majorant. The exact value at `h = 1/2` remains open.
 
+**New on main (two-person values: oriented reduction at `h = 1/2`).**
+`Trial/Rules/LedgerTwoPersonCenteredThreeUpper.lean`: writes `r h = radialTwoFormula 1 h` and
+`ψ h = h + r h`, identifies the reduced objective with `obj p a b`
+(`obj_eq_radialThreeFormula`), with symmetry `obj (1 − p) (−a) (−b) = obj p a b` (`obj_symm`).
+A valid offer has `|(a + b)/2| + |(a − b)/2| ≤ 1` (`diamond_of_valid`), and in the coordinates
+`s = (a + b)/2`, `Δ = (b − a)/2` the inner variable is eliminated: for `p ∈ [0, 1]`,
+`Δ ∈ [0, 1]`, `|s| ≤ 1 − Δ`,
+`obj p (s − Δ) (s + Δ) ≤ ψ (1/2 − (1 − p)Δ) + (1 − p) min (ψ (1/2 + pΔ) − ψ (1/2 − (1 − p)Δ)) 1 − 1/2`
+(`obj_oriented_bound`). Thus the sharp bound `(7 − √31)/2` at `h = 1/2` is reduced to a
+two-variable inequality in `(p, Δ)`; that last inequality is not proved in this file.
+
 
 
 

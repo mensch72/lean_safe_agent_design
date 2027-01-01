@@ -1739,6 +1739,7 @@ import Trial.Rules.LedgerSharp
 import Trial.Rules.LedgerSoft
 import Trial.Rules.LedgerTwoPersonCenteredScaling
 import Trial.Rules.LedgerTwoPersonCenteredThree
+import Trial.Rules.LedgerTwoPersonCenteredThreeUpper
 import Trial.Rules.LedgerTwoPersonDeficitBound
 import Trial.Rules.LedgerTwoPersonDeficitThree
 import Trial.Rules.LedgerTwoPersonHalf
