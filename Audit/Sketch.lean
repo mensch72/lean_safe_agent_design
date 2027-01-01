@@ -2014,6 +2014,7 @@ import Trial.Rules.RoughCapFourChain
 import Trial.Rules.RoughCapFourFiveCap
 import Trial.Rules.RoughCapFourFiveSixTwoOptimized
 import Trial.Rules.RoughCapFourFiveThreeBelow
+import Trial.Rules.RoughCapFourFiveThreeNearOptimal
 import Trial.Rules.RoughCapFourFiveThreeSharp
 import Trial.Rules.RoughCapFourFiveThreeTight
 import Trial.Rules.RoughCapFourFiveThreeWitness
@@ -2026,6 +2027,7 @@ import Trial.Rules.RoughCapFourHighSixWitness
 import Trial.Rules.RoughCapFourSeparateFive
 import Trial.Rules.RoughCapFourSeparateFiveThree
 import Trial.Rules.RoughCapFourSixThreeWitness
+import Trial.Rules.RoughCapFourSixTwoWitness
 import Trial.Rules.RoughCapFourSymmetric
 import Trial.Rules.RoughCapFourSymmetricMaxTwo
 import Trial.Rules.RoughCapFourSymmetricThreeMax
@@ -2040,6 +2042,7 @@ import Trial.Rules.RoughCapFourThreeHighSeparation
 import Trial.Rules.RoughCapFourThreeNearOptimal
 import Trial.Rules.RoughCapFourThreeOrder
 import Trial.Rules.RoughCapFourThreeSign
+import Trial.Rules.RoughCapFourThreeUltra2
 import Trial.Rules.RoughCapFourTwoBracketSharp
 import Trial.Rules.RoughCapFourTwoBracketUltra
 import Trial.Rules.RoughCapFourTwoCap
