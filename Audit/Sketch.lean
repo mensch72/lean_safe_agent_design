@@ -2015,7 +2015,9 @@ import Trial.Rules.RoughCapFourFiveWitness
 import Trial.Rules.RoughCapFourGeneral
 import Trial.Rules.RoughCapFourSeparateFive
 import Trial.Rules.RoughCapFourSymmetric
+import Trial.Rules.RoughCapFourSymmetricMaxTwo
 import Trial.Rules.RoughCapFourThreeCap
+import Trial.Rules.RoughCapFourThreeHighSeparation
 import Trial.Rules.RoughCapFourThreeOrder
 import Trial.Rules.RoughCapFourTwoCap
 import Trial.Rules.RoughCapFourTwoTight

@@ -1848,6 +1848,12 @@ four-action cap `137/100`, the gap `73/51 - 137/100 = 313/5100`, and the five-en
 `118471/100000`, yielding `sum_abs_menuCoeff_two_le_68471/50000`,
 `MenuMeanBound (Fin 4) 4 2 (68471/50000)` and `sharpMenuConstant_four_two_le_68471_50000`,
 strictly below `137/100`, with a bracket above the symmetric and asymmetric witnesses.
+`Trial/Rules/RoughCapFourThreeHighSeparation.lean` embeds symmetric four-entry witnesses at
+exponents five and six to prove strict budget-three < budget-four separations at those exponents
+(`sharpMenuConstant_three_five_lt_four`, `sharpMenuConstant_three_six_lt_four`).
+`RoughCapFourSymmetricMaxTwo.lean` completes the symmetric four-entry exponent-two maximum
+classification: unique critical root, derivative signs, critical-value `gTwo`, rational
+maximizer/value bounds, and a lower witness strictly improving `36/5`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
