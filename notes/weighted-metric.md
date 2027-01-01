@@ -1729,6 +1729,10 @@ at exponent three, with explicit midpoints and budget separators for `K ≥ 4`.
 `RoughCapThreeExactCaseFour.lean` identifies the exponent-four sign case with `caseCapFour`,
 proves `caseCapFour_eq_fFour`, localizes the unique maximizer to an interval of width `10⁻⁸`, and
 bounds its value within explicit rationals of the two-level witness.
+`RoughCapThreeBelow322509.lean` was further extended with a tight exponent-two cap
+`258007073/200000000`, and `RoughCapThreeTightBracketsM3.lean` provides a width-`10⁻⁶` bracket
+at exponent two, a width-`10⁻³` bracket at exponent three, arithmetic midpoints, and ordering
+against all four-entry budgets.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

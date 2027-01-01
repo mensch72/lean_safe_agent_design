@@ -622,6 +622,8 @@ relationship between the two gammas narrowly?"
   separators.
   `RoughCapThreeExactCaseFour.lean`: exact exponent-four sign case, `caseCapFour = fFour`, sharp
   maximizer interval and witness gap bounds.
+  `RoughCapThreeTightBracketsM3.lean`: width-`10⁻⁶`/`10⁻³` brackets, arithmetic midpoints and
+  four-entry budget ordering.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

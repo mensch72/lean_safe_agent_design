@@ -2048,6 +2048,7 @@ import Trial.Rules.RoughCapThreeSymmetry
 import Trial.Rules.RoughCapThreeThreeDistinctLower
 import Trial.Rules.RoughCapThreeThreeTwoNegative
 import Trial.Rules.RoughCapThreeTightBrackets
+import Trial.Rules.RoughCapThreeTightBracketsM3
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives
