@@ -1998,6 +1998,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTwoActionExpFour.lean` proves the rational formula for `pairU 3 w`, certifies `pairU 3 w ≤ 10980436851/10000000000` by an exact degree-7 cubic-square decomposition at `a = 250725541469/500000000000`, deduces `pairValue 3 w ≤ 5980436851/5000000000`, and packages the `sharpMenuConstant 2 4` upper bound with the rational lower witness at `w = 464363986/926040449` and exact bracket width `36372862220334027720255312310889975453256121650131701478598869/233071304622156770651779308672766666203833674868828079007268595000000000 ≈1.56e-10`.
 **New on main (two-action exponent-four unique maximizer and bracket below `10⁻²²`).**
 `Trial/Rules/RoughCapFourTwoActionFourTight.lean` derives the palindromic derivative polynomial and the strictly monotone quartic in `y = w + 1/w - 2`, proves a unique maximizer of `pairValue 3`, and packages a rational bracket for `sharpMenuConstant 2 4` of width below `10⁻²²`.
+**New on main (walk scale refined to `118235/107942`).**
+`Trial/Rules/LedgerTwoPersonWalkEight118235.lean` evaluates the eighth-moment minorant at the closer continued-fraction scale `118235/107942`, proves the new walk constant `548178363991387105910918012734433437593/874184667987942739871364416445933813760` and policy constant, and strictly improves the previous no-lot lower bound.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

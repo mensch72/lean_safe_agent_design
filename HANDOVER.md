@@ -773,6 +773,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFourTwoActionExpFour.lean`: two-action exponent-four bracket width `≈1.56e-10`.
   `RoughCapFourTwoActionFourTight.lean`: unique two-action exponent-four maximizer and bracket
   width below `10⁻²²`.
+  `LedgerTwoPersonWalkEight118235.lean`: refined walk scale `118235/107942` and improved no-lot
+  lower bound.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
