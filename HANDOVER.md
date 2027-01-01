@@ -726,6 +726,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFourThreeUltra3.lean`: four-entry exponent-three bracket width `≈3.34e-62`.
   `RoughCapFourSixTwoNearOptimal.lean`: six-entry exponent-two cap and bracket width below
   `6e-41` against `sharpWitnessValue`.
+  `RoughCapFourSixThreeBelow.lean`: six-entry exponent-three cap `766526187/500000000`,
+  `MenuMeanBound (Fin 6) 6 3`, bracket width `≈3.11e-9` against the six-entry witness.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
