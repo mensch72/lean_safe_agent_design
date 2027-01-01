@@ -356,6 +356,15 @@ relationship between the two gammas narrowly?"
   (`value_two_origin_pos`). `LedgerTwoPersonWalkEight.lean`: lower bound `(3/20) G √n`
   (`two_person_no_lot_lower_bound_three_twentieths`). `LedgerManyPersonValue.lean`: many-person
   value with two-sided bounds (`value_sqrt`, `value_two_sided`, `three_person_two_sided`).
+  `LedgerTwoPersonUniformConstant.lean`: literal all-horizons constant is `1/2`
+  (`isLeast_uniformConstant`). `LedgerTwoPersonThreeStep.lean`: horizon-three lower bound
+  `(7/2 − 2√2) G` (`value_three_origin_lower`). `LedgerTwoPersonMetric.lean`: 1-Lipschitz metric
+  and 1D radial reduction (`value_eq_mid_add_radialValue`, `value_le_constant_iff_unit`).
+  `LedgerTwoPersonStructure.lean`: swap/translation/scaling symmetries (`value_swap`,
+  `value_add_const`, `value_scale`). `LedgerManyPersonComparison.lean`: surjection comparison
+  (`twoPersonValue_le_value`, `value_one_origin_of_two_le_card`).
+  `LedgerManyPersonCompare.lean`: three-person constant strictly above `1/2`
+  (`threePersonConstant_gt_half`).
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,

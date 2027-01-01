@@ -1309,6 +1309,28 @@ finite-horizon value for any finite set `P` of persons (`Offer Bool P`, `value`)
 case with the original pair value. The least constant for two is still open, now between
 `(4 − 2√3)/√2` (from `n = 2`) and `1/2`.
 
+**New on main.** The two-person picture is sharpened and clarified.
+`Trial/Rules/LedgerTwoPersonUniformConstant.lean`: for the literal all-horizons reading (including
+`n = 1`) the least uniform constant is exactly `1/2` (`IsUniformConstant`,
+`isLeast_uniformConstant`), because the one-step value is `G/2`; only the `n ≥ 2` or asymptotic
+reading is open. `Trial/Rules/LedgerTwoPersonThreeStep.lean`: a fair first offer followed by
+`sqrtTwoOffer` gives `value G 3 (0,0) ≥ (7/2 − 2√2) G` (`value_three_origin_lower`), so the
+normalized ratio at `n = 3` is `(7/2 − 2√2)/√3 ≈ 0.3877`, strictly above `(4 − 2√3)/√2`
+(`old_constant_lt_three_normalized`). `Trial/Rules/LedgerTwoPersonMetric.lean`: translation
+equivariance `value_translate`, 1-Lipschitz continuity in sup norm `value_abs_dist_le` and grid
+error `value_grid_error`, the one-dimensional reduction `value_eq_mid_add_radialValue` with
+`radialValue_grid_error`, positive homogeneity `value_scale`, `normalizedValue_eq_unit`, and
+reduction of the all-`G` bound to `G = 1` (`value_le_constant_iff_unit`).
+`Trial/Rules/LedgerTwoPersonStructure.lean`: swap symmetry `value_swap`, translation
+`value_add_const`, `centerValue` reduction and scaling `value_scale`.
+`Trial/Rules/LedgerManyPersonComparison.lean`: copying along a surjection of person types shows
+adding principals cannot decrease the value (`value_le_value_lift_of_surjective`,
+`twoPersonValue_le_value`), the one-step value is `G/2` for every person type with at least two
+elements (`value_one_origin_of_two_le_card`), and the one-person case is terminal
+(`value_eq_terminal_of_subsingleton`). `Trial/Rules/LedgerManyPersonCompare.lean`: the
+three-person value at horizon 2 exceeds `(1/2 √2) G` (`three_person_value_two_gt_half_sqrt_two`),
+so the three-person constant is strictly above `1/2` (`threePersonConstant_gt_half`).
+
 **New on main (selection among fitting behaviours).** `Trial/Rules/EndlessHarmSelection.lean`: a
 general least-value API (`PicksLeastValueOn`, `PicksLeastValue`, `PicksLeastValueAt`,
 `PicksLeastFitting`, `LeastFittingBehaviours`, `PicksLeastFittingIndex`, `PicksLeastThenFittingIndex`,
@@ -2482,8 +2504,13 @@ What this means for the other parts of the rule:
   `1/(4√3) G √n` and `1/8 G √n` (`LedgerTwoPersonSynthesis.lean`), while the least constant is
   open. On main the all-horizon upper bound is `(G / 2) √n` (`LedgerTwoPersonHalf`), the
   all-horizon lower bound `(3/20) G √n` (`LedgerTwoPersonWalkEight`), the exact two-step value is
-  `(4 − 2 √3) G` (`LedgerTwoPersonSmallHorizons`), so the least constant lies between
-  `(4 − 2√3)/√2` and `1/2`; many persons are in `LedgerManyPersonValue`. A policy-dependent
+  `(4 − 2 √3) G` (`LedgerTwoPersonSmallHorizons`), the horizon-three lower bound is
+  `(7/2 − 2√2) G` (`LedgerTwoPersonThreeStep`) and for the literal all-horizons reading including
+  `n = 1` the least constant is `1/2` (`LedgerTwoPersonUniformConstant`), so the open least
+  constant lies between `(7/2 − 2√2)/√3` and `1/2`; many persons are in `LedgerManyPersonValue`,
+  the surjection comparison `LedgerManyPersonComparison` and the three-person separation
+  `LedgerManyPersonCompare`, and the value is reduced to a 1D radial function with metric control
+  in `LedgerTwoPersonMetric` and `LedgerTwoPersonStructure`. A policy-dependent
   reading of the contribution to harm where situations recur and a least-value pick are in
   `Trial/Rules/EndlessHarm.lean` (`three_policyHarm_fits_and_unique_least_pick`); a general
   sentence that picks one of several behaviours that fit is on main: general least-value selection
