@@ -561,6 +561,17 @@ relationship between the two gammas narrowly?"
   `Trial/Rules/RoughSharpJensenApproximation.lean`: independent simple-function approximation
   proof of the arbitrary-measure bounds (`SharpMeasureApprox.integral_log_gap_le_optimal_of_ae_mem_Icc`,
   `integral_log_gap_le_chord_of_ae_mem_Icc`).
+  `Trial/Rules/RoughSharpJensenStability.lean`: interior-band mass gives strict slack below the
+  chord bound and refutes a lower-bound reading (`SharpMeasureStability.integral_log_gap_add_interior_mass_le_chord`,
+  `dirac_interiorBand_proposed_lower_bound_false`).
+  `Trial/Rules/RoughSharpJensenMeasureEquality.lean`: equality case
+  `SharpMeasureEquality.integral_log_gap_eq_zero_iff` and strict positivity off constants.
+  `Trial/Rules/RoughSharpJensenTwoPointStability.lean`: endpoint gap/variance formulas and
+  `SharpStabilityTwoPoint.expect_log_gap_pos_of_variance_pos`.
+  `Trial/Rules/RoughSharpJensenMixtureStability.lean`: mixture gap decomposition and
+  `not_universal_interior_mass_lower_bound`.
+  `Trial/Rules/RoughSharpJensenLevelITransfer.lean`: `levelI` gap scaling for all `ζ` signs and
+  conditional variance-shaped level bounds.
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,

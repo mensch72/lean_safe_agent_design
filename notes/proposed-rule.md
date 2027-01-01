@@ -2154,6 +2154,22 @@ scalar weighted-gap, uniqueness and base-conversion lemmas (`SafeAgents.SharpMea
 arbitrary-measure bounds by interval simple functions and dominated convergence
 (`SharpMeasureApprox.integral_log_gap_le_optimal_of_ae_mem_Icc`,
 `integral_log_gap_le_chord_of_ae_mem_Icc`) with level-`I` forms.
+`Trial/Rules/RoughSharpJensenStability.lean`: for arbitrary probability measures, interior-band
+mass forces the Jensen gap to lie strictly below the fixed-mean chord bound
+(`SharpMeasureStability.integral_log_gap_add_interior_mass_le_chord`,
+`integral_log_gap_lt_chord_of_interiorBand_mass`), while an interior Dirac mass shows the opposite
+lower-bound reading is false (`dirac_interiorBand_proposed_lower_bound_false`).
+`Trial/Rules/RoughSharpJensenMeasureEquality.lean`: equality case of strict concavity
+(`SharpMeasureEquality.integral_log_gap_eq_zero_iff`, `integral_log_gap_pos_of_not_ae_eq_const`).
+`Trial/Rules/RoughSharpJensenTwoPointStability.lean`: exact endpoint-law gap and variance
+(`SharpStabilityTwoPoint.expect_endpointGap`, `expect_endpointVariance`), small-weight/narrow
+bounds, and strict positivity from variance (`expect_log_gap_pos_of_variance_pos`).
+`Trial/Rules/RoughSharpJensenMixtureStability.lean`: exact mixture decomposition
+(`SharpStability.logGap_mix`), positive between-mean gap (`betweenGap_le_logGap_mix`,
+`betweenGap_pos`), and the counterexample `not_universal_interior_mass_lower_bound`.
+`Trial/Rules/RoughSharpJensenLevelITransfer.lean`: `levelI` gap scaling for every sign of `ζ`
+(`expect_levelI_gap_eq_levelScale_mul`, `levelI_gap_bounds_of_pos`, `levelI_gap_bounds_of_neg`)
+and variance-shaped level bounds conditional on log-gap bounds.
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
