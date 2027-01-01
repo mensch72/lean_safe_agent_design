@@ -2013,6 +2013,7 @@ import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
 import Trial.Rules.RoughCapFourFiveCap
 import Trial.Rules.RoughCapFourFiveSixTwoOptimized
+import Trial.Rules.RoughCapFourFiveSymmetricThreeMax
 import Trial.Rules.RoughCapFourFiveThreeBelow
 import Trial.Rules.RoughCapFourFiveThreeNearOptimal
 import Trial.Rules.RoughCapFourFiveThreeSharp
@@ -2038,6 +2039,7 @@ import Trial.Rules.RoughCapFourSymmetricMaxTwo
 import Trial.Rules.RoughCapFourSymmetricThreeMax
 import Trial.Rules.RoughCapFourSymmetricTwoSharp
 import Trial.Rules.RoughCapFourThree27_19
+import Trial.Rules.RoughCapFourThreeActionExact
 import Trial.Rules.RoughCapFourThreeBelow27
 import Trial.Rules.RoughCapFourThreeBelow877
 import Trial.Rules.RoughCapFourThreeBracket
