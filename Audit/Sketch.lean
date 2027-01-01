@@ -2239,6 +2239,7 @@ import Trial.Rules.RoughCapThreeNine
 import Trial.Rules.RoughCapThreePowerMeanPropagation
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSeven
+import Trial.Rules.RoughCapThreeSeventeen
 import Trial.Rules.RoughCapThreeSharpBudget
 import Trial.Rules.RoughCapThreeSignUpper
 import Trial.Rules.RoughCapThreeSimplexVariational

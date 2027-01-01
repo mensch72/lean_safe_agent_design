@@ -2190,6 +2190,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapSixFiveTightM12.lean` sharpens all four ordered negative bounds, giving four-negative sum `163390179/500000000`, yielding `MenuMeanBound (Fin 6) 6 5 (413390179/250000000)`, `UniversalMenuBound 6 5 (413390179/250000000)`, `sharpMenuConstant_six_five_lt_previous`, and a bracket against the existing witness of width below `1/8`.
 **New on main (three-action exponent-sixteen cap and bracket width `10⁻¹⁵`).**
 `Trial/Rules/RoughCapThreeSixteen.lean` extends the classification to exponent sixteen, proves `(15/16)^31 ≤ 17/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 16 (1326978267481830/1000000000000000)`, `sharpMenuConstant_three_sixteen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 16 < 4/3`.
+**New on main (three-action exponent-seventeen cap and bracket width `10⁻¹⁵`).**
+`Trial/Rules/RoughCapThreeSeventeen.lean` derives the exponent-seventeen two-level profile on `[7/6, ∞)`, proves `(16/17)^33 ≤ 17/125`, establishes a unique maximizer and packages `MenuMeanBound (Fin 3) 3 17 (1327019489181929/1000000000000000)`, `sharpMenuConstant_three_seventeen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 17 < 4/3`.
 **New on main (five-action exponent-five cap tightened to `1507/1000`).**
 `Trial/Rules/RoughCapFiveFiveShrink.lean` sharpens the ordered negative bounds and the three-entry negative mass to `507/2000`, yielding `MenuMeanBound (Fin 5) 5 5 (1507/1000)`, `UniversalMenuBound 5 5 (1507/1000)`, and `sharpMenuConstant_five_five_lt_151_100`.
 **New on main (five-action exponent-five cap tightened to `1883/1250`).**
