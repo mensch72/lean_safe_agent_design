@@ -1642,6 +1642,16 @@ classification: strict monotonicity of the shifted critical ratio, unique critic
 maximizer/value bounds, and comparison with the `1026/163` witness. `RoughCapThreeBetterLower.lean`
 gives closer rational two-level witnesses at exponents two and three (`70792/11247` and
 `39030/13303`), exact rational coefficient sums and sharper `sharpMenuConstant` lower bounds.
+`Trial/Rules/RoughCapThreeSignUpper.lean` proves that at exponent two every coefficient is at
+most `7/6`, combines this with the `1/11` negative bound and sign case analysis to obtain
+`sum_abs_menuCoeff_two_le_four_thirds : ∑ |menuCoeff t 2 q a| ≤ 4/3` for every menu of size at
+most three. `RoughCapThreeFourThirds.lean` packages this through the bridge into
+`MenuMeanBound (Fin 3) 3 2 (4/3)`, `universalMenuBound_three_two_four_thirds` and
+`sharpMenuConstant_three_two_le_four_thirds : sharpMenuConstant 3 2 ≤ 4/3`, strictly beating
+`15/11`. `RoughCapThreeThreeDistinctLower.lean` certifies the genuinely three-distinct exponent-three
+witness `(1, 666/227, 977/333)` with coefficient sum
+`203810309061981183822381607637 / 155122448526090364507421274091`, slightly improving the
+two-level `311/106` witness.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

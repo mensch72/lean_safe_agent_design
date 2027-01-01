@@ -578,6 +578,12 @@ relationship between the two gammas narrowly?"
   with unique critical root, derivative signs and value bounds.
   `RoughCapThreeBetterLower.lean`: closer rational witnesses `70792/11247` (s=2) and
   `39030/13303` (s=3) with sharper lower bounds.
+  `RoughCapThreeSignUpper.lean`: exponent-two sign-region estimate
+  `∑ |menuCoeff| ≤ 4/3`.
+  `RoughCapThreeFourThirds.lean`: packaged `MenuMeanBound (Fin 3) 3 2 (4/3)` and
+  `sharpMenuConstant 3 2 ≤ 4/3`.
+  `RoughCapThreeThreeDistinctLower.lean`: three-distinct exponent-three witness improving the
+  two-level lower bound.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

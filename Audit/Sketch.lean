@@ -2016,14 +2016,17 @@ import Trial.Rules.RoughCapThreeExponentBounds
 import Trial.Rules.RoughCapThreeExponentFourUpper
 import Trial.Rules.RoughCapThreeExponentLimit
 import Trial.Rules.RoughCapThreeExponentRegularity
+import Trial.Rules.RoughCapThreeFourThirds
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeHigherExponentWitness
 import Trial.Rules.RoughCapThreeNegativeBound
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSharpBudget
+import Trial.Rules.RoughCapThreeSignUpper
 import Trial.Rules.RoughCapThreeSimplexVariational
 import Trial.Rules.RoughCapThreeStructure
 import Trial.Rules.RoughCapThreeSymmetry
+import Trial.Rules.RoughCapThreeThreeDistinctLower
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives
