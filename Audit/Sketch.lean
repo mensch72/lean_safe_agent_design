@@ -2002,7 +2002,9 @@ import Trial.Rules.RoughExactSupremum
 import Trial.Rules.RoughExpInterval
 import Trial.Rules.RoughExplicitMenuGrowth
 import Trial.Rules.RoughExponentialLib
+import Trial.Rules.RoughFiniteBudgetHorizon
 import Trial.Rules.RoughFiniteMenu
+import Trial.Rules.RoughFiniteMenuCap
 import Trial.Rules.RoughFixed
 import Trial.Rules.RoughFixedGrows
 import Trial.Rules.RoughForecast
@@ -2030,6 +2032,7 @@ import Trial.Rules.RoughMcDiarmidDirect
 import Trial.Rules.RoughMcDiarmidSharpness
 import Trial.Rules.RoughMenuCoeff
 import Trial.Rules.RoughMenuConditions
+import Trial.Rules.RoughMenuDerivative
 import Trial.Rules.RoughMenuLeastBounds
 import Trial.Rules.RoughMenuMismatch
 import Trial.Rules.RoughMenuMismatchQuantitative

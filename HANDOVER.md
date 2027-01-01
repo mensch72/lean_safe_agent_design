@@ -470,6 +470,12 @@ relationship between the two gammas narrowly?"
   exact threshold classification `radialValue_three_eq_abs_iff`.
   `LedgerTwoPersonReducedGeometry.lean`: valid set as convex vector box, data round trips and
   action-swap invariance/classification.
+  `RoughFiniteMenuCap.lean`: `cardFactor`, coefficient/derivative bounds, tilted-mean card
+  factor estimates and `menuMeanBound_cardFactor`.
+  `RoughMenuDerivative.lean`: raw/coefficient path derivative identity and log-tiltedMean
+  derivative lemmas.
+  `RoughFiniteBudgetHorizon.lean`: fixed-budget least level/power bounds have supremum equal to
+  the unrestricted high-tilt bound at every horizon.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

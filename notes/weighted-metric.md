@@ -1400,6 +1400,19 @@ exact threshold classification `radialValue_three_eq_abs_iff` (with positive-gai
 `validVectors` is exactly `vectorBox` (`valid_iff_mem_vectorBox`), hence convex, the
 `ofData`/`toData` round trips, and the action-swap involution/validity/value invariance and
 fixed-point criterion (`valid_actionSwap`, `vectorValue_actionSwap`, `actionSwap_eq_self_iff`).
+
+**New on main (K-action menus: complete coefficient estimate, menu derivative and fixed-budget supremum).**
+`Trial/Rules/RoughFiniteMenuCap.lean` defines `cardFactor k s = 2*s − 1 − 2*(s−1)/k` and proves
+`one_le_cardFactor`, `cardFactor_mono`, the exact raw derivative/coefficient algebra
+(`weighted_deriv_algebra`, `menuPathDerivRaw_eq`), `abs_menuPathDeriv_le`,
+`abs_menuLogTilted_sub_le`, the log identities, `tiltedMean_upto_cardFactor`,
+`tiltedMean_upto_of_card_le` and `menuMeanBound_cardFactor`.
+`RoughMenuDerivative.lean` proves `menuPathDerivRaw_eq`, `hasDerivAt_menuLogPath`,
+`menuLogTilted_eq_log_tiltedMean_exp`, `menuLogTilted_log_eq_log_tiltedMean`,
+`menuLogPath_eq_log_tiltedMean_exp` and `hasDerivAt_log_tiltedMean_exp`.
+`RoughFiniteBudgetHorizon.lean` proves that at every finite horizon the supremum over budgets
+`K ≥ 2` of the least level/power bounds equals the unrestricted high-tilt bound
+(`sSup_leastLevelBound_high`, `sSup_leastPowerBound_high`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
