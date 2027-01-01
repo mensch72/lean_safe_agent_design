@@ -2078,6 +2078,7 @@ import Trial.Rules.RoughCapFourFourRefine
 import Trial.Rules.RoughCapFourFourSharpen
 import Trial.Rules.RoughCapFourFourSixCap
 import Trial.Rules.RoughCapFourFourSixSymmetric
+import Trial.Rules.RoughCapFourFourSixSymmetricMax
 import Trial.Rules.RoughCapFourFourteenTwoMerge
 import Trial.Rules.RoughCapFourGeneral
 import Trial.Rules.RoughCapFourHighSixWitness

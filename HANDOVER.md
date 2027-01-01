@@ -936,6 +936,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFourFourSixCap.lean`: first four-action exponent-six cap `77/50`.
   `RoughCapFourFourSixSymmetric.lean`: symmetric four-action exponent-six witness and bracket
   against `77/50` of width below `0.1215116`.
+  `RoughCapFourFourSixSymmetricMax.lean`: unique symmetric four-action exponent-six maximizer on
+  `r ≥ 3/2`, value bracket below `10⁻²⁰`, improved witness and bracket width below `0.1215116`.
   `RoughCapFourFourFiveSymmetric.lean`: symmetric four-action exponent-five witness
   `66444817211904072064391723303/46907293665085520064391723303` and bracket width below `7/2000`.
   `RoughCapFourSeparateFourFour.lean`: unconditional four/five separation at exponent four with
