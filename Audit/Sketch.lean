@@ -2009,13 +2009,19 @@ import Trial.Rules.RoughBoundaryContinuity
 import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
+import Trial.Rules.RoughCapThreeBelow12901
+import Trial.Rules.RoughCapThreeBelow33_25
+import Trial.Rules.RoughCapThreeBelow33_25Bracket
 import Trial.Rules.RoughCapThreeBelowThirteenTenths
 import Trial.Rules.RoughCapThreeBetterLower
 import Trial.Rules.RoughCapThreeBetterLowerTwo
 import Trial.Rules.RoughCapThreeBridge
 import Trial.Rules.RoughCapThreeCoefficient
+import Trial.Rules.RoughCapThreeExactCaseCap
 import Trial.Rules.RoughCapThreeExponentBounds
+import Trial.Rules.RoughCapThreeExponentChain2
 import Trial.Rules.RoughCapThreeExponentFourSharp
+import Trial.Rules.RoughCapThreeExponentFourTight
 import Trial.Rules.RoughCapThreeExponentFourUpper
 import Trial.Rules.RoughCapThreeExponentLimit
 import Trial.Rules.RoughCapThreeExponentRegularity
@@ -2024,6 +2030,7 @@ import Trial.Rules.RoughCapThreeFourThirds
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeHigherExponentWitness
 import Trial.Rules.RoughCapThreeLowerThreeBetter
+import Trial.Rules.RoughCapThreeLowerWitness24
 import Trial.Rules.RoughCapThreeMaxValueBounds
 import Trial.Rules.RoughCapThreeMediantLower
 import Trial.Rules.RoughCapThreeNegativeBound

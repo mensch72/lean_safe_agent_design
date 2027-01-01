@@ -606,6 +606,15 @@ relationship between the two gammas narrowly?"
   separation above `7/5` and above `371/243`.
   `RoughCapThreeExponentFourSharp.lean`: exponent-four cap `13/9` and `MenuMeanBound (Fin 3) 3 4
   (13/9)`.
+  `RoughCapThreeBelow12901.lean`: exponent-two cap `322509/250000` with pointwise certificate
+  `572509/500000`.
+  `RoughCapThreeExactCaseCap.lean`: exact sign-case cap equals `fTwo`, maximizer localization and
+  closeness bounds.
+  `RoughCapThreeBelow33_25.lean`, `...Bracket.lean`: exponent-three cap `657/500`, negative mass
+  `157/1000` and witness bracket.
+  `RoughCapThreeExponentFourTight.lean`: exponent-four cap `10/7` via negative bound `3/28`.
+  `RoughCapThreeLowerWitness24.lean`: closer lower witnesses at exponents 3 and 4.
+  `RoughCapThreeExponentChain2.lean`: rational exponent and budget ordering chains.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

@@ -1699,6 +1699,23 @@ old budget-three upper bound `371/243`, proving a genuine budget separation
 via reciprocal-ratio certificates, yielding `sum_abs_menuCoeff_four_le_thirteen_ninths :
 ∑ |menuCoeff| ≤ 13/9`, `MenuMeanBound (Fin 3) 3 4 (13/9)`, `universalMenuBound_three_four_thirteen_ninths`
 and `sharpMenuConstant_three_four_le_thirteen_ninths`, strictly below `6283/4096`.
+
+**New on main (three-action tilted mean: tighter caps `322509/250000`, `657/500`, `10/7`, exact case cap and exponent chains).**
+`Trial/Rules/RoughCapThreeBelow12901.lean` refines the exponent-two pointwise certificate to
+`572509/500000` and gives `sum_abs_menuCoeff_two_le_322509_250000`, `MenuMeanBound (Fin 3) 3 2
+(322509/250000)` and `sharpMenuConstant_three_two_le_322509_250000`, strictly below
+`12901/10000`, with a close lower witness. `RoughCapThreeExactCaseCap.lean` identifies the exact
+sign-case cap with `fTwo`, localizes its unique maximizer and proves the cap-to-maximizer gap
+bounds. `RoughCapThreeBelow33_25.lean` and `RoughCapThreeBelow33_25Bracket.lean` improve the
+exponent-three pointwise certificate to `1157/1000`, negative mass to `157/1000`, coefficient sum
+to `657/500 = 1.314`, and package `MenuMeanBound (Fin 3) 3 3 (657/500)` with a tight bracket
+against the three-level witness. `RoughCapThreeExponentFourTight.lean` improves the exponent-four
+negative bound to `3/28` and yields `sum_abs_menuCoeff_four_le_ten_sevenths`,
+`MenuMeanBound (Fin 3) 3 4 (10/7)`, strictly below `13/9`. `RoughCapThreeLowerWitness24.lean`
+gives closer continued-fraction lower witnesses at exponents three and four.
+`RoughCapThreeExponentChain2.lean` proves the rational exponent and budget ordering chains,
+including `exponent_two_lt_exponent_three`, `exponent_three_lt_exponent_four` and budget
+separations for `K ≥ 4`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
