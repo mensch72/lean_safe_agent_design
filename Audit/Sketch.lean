@@ -1860,6 +1860,7 @@ import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughDeltaLowerBounds
 import Trial.Rules.RoughDependency
+import Trial.Rules.RoughDualScalar
 import Trial.Rules.RoughEqualityCases
 import Trial.Rules.RoughErrorCalculus
 import Trial.Rules.RoughEven
@@ -1904,6 +1905,7 @@ import Trial.Rules.RoughOverseerSteering
 import Trial.Rules.RoughOverseerTables
 import Trial.Rules.RoughOwnTablesLinear
 import Trial.Rules.RoughPacedEven
+import Trial.Rules.RoughPacedTwoAction
 import Trial.Rules.RoughPairTilted
 import Trial.Rules.RoughPowerLeast
 import Trial.Rules.RoughPowerLeastStrict
@@ -1931,6 +1933,7 @@ import Trial.Rules.RoughTightRecurrence
 import Trial.Rules.RoughTrees
 import Trial.Rules.RoughTwoActionScalar
 import Trial.Rules.RoughTwoActionTilted
+import Trial.Rules.RoughUniformTwoAction
 import Trial.Rules.RoughUnitSoftBounds
 import Trial.Rules.RoughWorld
 import Trial.Rules.RoughZeroBetaMissing

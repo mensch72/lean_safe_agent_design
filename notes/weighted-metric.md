@@ -1835,6 +1835,26 @@ bounds (`pacedPower`, `pacedPower_succ`, `pacedPower_le`, `meanPace`, `meanPace_
 `evenBoundsAtMost_high_upper`, `evenBoundsAtMost_high_sandwich`) and the gap between the lower and
 upper paces (`high_lowerPace_lt_upperPace`).
 
+**New on main (sharper two-action high-β bounds).** `Trial/Rules/RoughPacedTwoAction.lean`:
+the finite two-action tilted-mean estimate gives a `MenuMeanBound` for budget two
+(`menuMeanBound_two`) and hence certified upper bounds at pace `m10Pace`
+(`evenBoundsAtMost_m10Pace`, `evenBoundsAtMost_high_m10_upper`).
+`Trial/Rules/RoughUniformTwoAction.lean`: a regime-independent factor
+`uniformTwoFactor = max 1 (min s 2)` gives `EvenBoundsAtMost m 2` in every regime
+(`menuMeanBound_two_uniform`, `evenBoundsAtMost_two_uniform`), recovering exactly the least
+low-softness sequences (`evenBoundsAtMost_two_low_uniform`) and the `m10Pace` high-softness bound
+(`evenBoundsAtMost_two_high_uniform`, `pacedPower_m10Pace_le_evenPower`).
+`Trial/Rules/RoughDualScalar.lean`: the two logarithmic coefficients of a two-point tilted mean
+sum to one and `y exp(−y) ≤ exp(−1)` bounds one side, giving the exponent-independent cap
+`dualScalarCap = 1 + 2/e < 2` (`dualScalar_pairU_upper`, `dualScalar_cap_lt_two`), the factor
+`dualScalarFactor = min (min s 2) dualScalarCap` and pace `dualScalarPace`; this yields a
+certified two-action bound whenever the tilt exponent is at least one
+(`dualScalar_evenBoundsAtMost_two`, `dualScalar_evenBoundsAtMost_two_of_high`), never worse than
+`m10Pace` and strictly better when the cap is below `min s 2`
+(`dualScalarPace_lt_m10Pace_of_cap_lt`, `dualScalarPace_lt_m10Pace_of_ratio_ge_two`). Whether
+the least two-action high-β sequences equal `(1 + 2β)^n ε₀` or one of these upper bounds remains
+open.
+
 
 **New on main (rough models with other robot actions).** `Trial/Rules/RoughMenuMismatch.lean`:
 `NearOtherActions` keeps every clause of `Near` except menu equality, comparing move and landing

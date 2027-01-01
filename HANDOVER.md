@@ -554,7 +554,11 @@ relationship between the two gammas narrowly?"
   `sum_abs_menuCoeff_le`. `RoughTwoActionScalar.lean`: `m10_tiltedMean_upto_of_card_le_two`,
   `m10Pace_lt_evenPace`, `m10_evenBoundsAtMost_lower_bound`. `RoughPacedEven.lean`:
   `pacedCore`, `evenBoundsAtMost_paced`. `RoughActionBudgetGap.lean`:
-  `evenBoundsAtMost_high_sandwich`, `high_lowerPace_lt_upperPace`.
+  `evenBoundsAtMost_high_sandwich`, `high_lowerPace_lt_upperPace`. `RoughPacedTwoAction.lean`:
+  `evenBoundsAtMost_m10Pace`, `evenBoundsAtMost_high_m10_upper`. `RoughUniformTwoAction.lean`:
+  `evenBoundsAtMost_two_uniform`, `evenBoundsAtMost_two_high_uniform`. `RoughDualScalar.lean`:
+  `dualScalarCap`, `dualScalar_evenBoundsAtMost_two`,
+  `dualScalarPace_lt_m10Pace_of_cap_lt`.
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.
