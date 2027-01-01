@@ -2113,6 +2113,7 @@ import Trial.Rules.RoughCapThreeExponentSixPositiveSOS
 import Trial.Rules.RoughCapThreeFourEntryBetter
 import Trial.Rules.RoughCapThreeFourEntryLower
 import Trial.Rules.RoughCapThreeFourThirds
+import Trial.Rules.RoughCapThreeFourTighter
 import Trial.Rules.RoughCapThreeGlobalFourCap
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeHigherExponentWitness

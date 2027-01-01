@@ -1985,6 +1985,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTwoActionThreeTight.lean` proves the derivative sign classification via the palindromic critical polynomial and the strictly monotone cubic in `y = w + 1/w - 2`, establishes a unique maximizer of `pairValue 2`, and packages explicit rational witness and cap fractions with an exact bracket of width below `10⁻¹⁵`.
 `Trial/Rules/RoughCapFourEightTwoMergeTight.lean` packages the K=8 cap `15618616470346097089/10000000000000000000` and matching symmetric witness with bracket width below `10⁻²⁰`.
 **Update on `RoughCapFourSixSymmetricThreeUltra.lean`:** it now closes the six-entry exponent-three sharp-constant bracket `[sixSymWitnessValue, sixSymMaxUpperBound]` with width below `10⁻²³`, proves the symmetric maximizer on `r ≥ 3` is unique, and shows the new universal cap lies strictly below the previous near-optimal cap.
+**New on main (three-action exponent-four cap tightened to `264091133/200000000`).**
+`Trial/Rules/RoughCapThreeFourTighter.lean` certifies the sharper scalar bound `4/(1+2t^4)-3/(1+2t^3) ≤ 11602278325/10000000000` by an exact cubic square decomposition at `a = 465942973009/1000000000000`, and packages the three-action exponent-four cap `264091133/200000000`, `MenuMeanBound (Fin 3) 3 4` / universal / sharp-constant bounds, and the bracket against `witnessValue4` of width below `10⁻⁹` (about `1.05e-10`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
