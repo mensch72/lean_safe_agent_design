@@ -819,6 +819,8 @@ relationship between the two gammas narrowly?"
   two-smaller-entry negative bound `9/100`.
   `RoughCapFiveFourThreeHalves.lean`: five-action exponent-four cap tightened to `3/2` via
   ordered two/three/four-smaller negative bounds `9/100`, `83/1000`, `77/1000`.
+  `RoughCapFiveFiveEightFifths.lean`: first five-action exponent-five cap `8/5`, bracket width
+  below `3/10`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.
@@ -835,6 +837,8 @@ relationship between the two gammas narrowly?"
   unique two-level maximizer and bracket width `2·10⁻¹⁴`.
   `RoughCapThreeTen.lean`: three-action exponent-ten cap `132639541686272/100000000000000`,
   unique two-level maximizer and bracket width `2·10⁻¹⁴`.
+  `RoughCapThreeEleven.lean`: three-action exponent-eleven cap `1326564757240972/1000000000000000`,
+  unique two-level maximizer and bracket width `10⁻¹⁵`.
   `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
   `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.
   `RoughCapFiveFourSymmetricTight.lean`: symmetric five-action exponent-four maximizer and

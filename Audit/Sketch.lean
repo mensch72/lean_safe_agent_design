@@ -2019,6 +2019,7 @@ import Trial.Rules.RoughBoundaryContinuity
 import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
+import Trial.Rules.RoughCapFiveFiveEightFifths
 import Trial.Rules.RoughCapFiveFourCap
 import Trial.Rules.RoughCapFiveFourSymmetricMax
 import Trial.Rules.RoughCapFiveFourSymmetricTight
@@ -2147,6 +2148,7 @@ import Trial.Rules.RoughCapThreeBrackets456M1
 import Trial.Rules.RoughCapThreeBridge
 import Trial.Rules.RoughCapThreeCoefficient
 import Trial.Rules.RoughCapThreeEight
+import Trial.Rules.RoughCapThreeEleven
 import Trial.Rules.RoughCapThreeExactCaseCap
 import Trial.Rules.RoughCapThreeExactCaseFiveSix
 import Trial.Rules.RoughCapThreeExactCaseFour
