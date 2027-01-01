@@ -364,7 +364,10 @@ relationship between the two gammas narrowly?"
   `value_add_const`, `value_scale`). `LedgerManyPersonComparison.lean`: surjection comparison
   (`twoPersonValue_le_value`, `value_one_origin_of_two_le_card`).
   `LedgerManyPersonCompare.lean`: three-person constant strictly above `1/2`
-  (`threePersonConstant_gt_half`).
+  (`threePersonConstant_gt_half`). `LedgerTwoPersonLimsup.lean`: least `n ≥ 2` constant as
+  supremum/limsup of normalized origin values (`isLeast_uniformConstantFromTwo`,
+  `leastConstantFromTwo_eq_asymptotic_or_exists`). `LedgerTwoPersonRadialTwo.lean`: shift offers
+  and quadratic centred-line certificate (`min_oneValue_center_le_of_certificate`).
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,

@@ -1331,6 +1331,18 @@ elements (`value_one_origin_of_two_le_card`), and the one-person case is termina
 three-person value at horizon 2 exceeds `(1/2 √2) G` (`three_person_value_two_gt_half_sqrt_two`),
 so the three-person constant is strictly above `1/2` (`threePersonConstant_gt_half`).
 
+**New on main (asymptotic characterisation).** `Trial/Rules/LedgerTwoPersonLimsup.lean`: the
+`n ≥ 2` least constant is `leastConstantFromTwo`, the supremum of the normalized unit-gain origin
+values (`isLeast_uniformConstantFromTwo`, `isUniformConstantFromTwo_iff`); it equals the limsup
+`asymptoticConstantFromTwo` or is attained at a finite horizon
+(`leastConstantFromTwo_eq_asymptotic_or_exists`,
+`exists_horizon_eq_leastConstantFromTwo_of_asymptotic_lt`), with
+`(7/2 − 2√2)/√3 ≤ leastConstantFromTwo ≤ 1/2` (`leastConstantFromTwo_bounds`), and origin values
+are not superadditive under horizon concatenation (`not_origin_superadditive`).
+`Trial/Rules/LedgerTwoPersonRadialTwo.lean`: offers parameterised by their four shortfall shifts
+(`shiftOffer`) and a quadratic centred-line certificate that no offer makes both one-step
+continuation values exceed `K` (`min_oneValue_center_le_of_certificate`).
+
 **New on main (selection among fitting behaviours).** `Trial/Rules/EndlessHarmSelection.lean`: a
 general least-value API (`PicksLeastValueOn`, `PicksLeastValue`, `PicksLeastValueAt`,
 `PicksLeastFitting`, `LeastFittingBehaviours`, `PicksLeastFittingIndex`, `PicksLeastThenFittingIndex`,
@@ -2510,7 +2522,10 @@ What this means for the other parts of the rule:
   constant lies between `(7/2 − 2√2)/√3` and `1/2`; many persons are in `LedgerManyPersonValue`,
   the surjection comparison `LedgerManyPersonComparison` and the three-person separation
   `LedgerManyPersonCompare`, and the value is reduced to a 1D radial function with metric control
-  in `LedgerTwoPersonMetric` and `LedgerTwoPersonStructure`. A policy-dependent
+  in `LedgerTwoPersonMetric` and `LedgerTwoPersonStructure`; the asymptotic characterisation of
+  the open `n ≥ 2` constant is `LedgerTwoPersonLimsup` (`leastConstantFromTwo` equals the
+  supremum of normalized origin values, either a finite-horizon maximum or the limsup) and the
+  centred-line certificate is `LedgerTwoPersonRadialTwo`. A policy-dependent
   reading of the contribution to harm where situations recur and a least-value pick are in
   `Trial/Rules/EndlessHarm.lean` (`three_policyHarm_fits_and_unique_least_pick`); a general
   sentence that picks one of several behaviours that fit is on main: general least-value selection
