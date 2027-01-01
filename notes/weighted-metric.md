@@ -1604,6 +1604,33 @@ with extremal rewards `r₀, r₁` of Max and `q₀, q₁` of Min, the values ar
 (`matchingPayoff_no_pureSaddle`, `finiteMaxMin_lt_finiteMinMax_matchingPayoff`), so the pure
 saddle uses the cycle-mean structure rather than finiteness alone.
 
+**New on main (general finite mean-payoff determinacy).**
+`Trial/AxiomPool/OthersMeanPayoffDeterminacy.lean`: for every finite arena `G : Arena S A` with
+arbitrary ownership, transitions and rewards, the memoryless max-min and min-max values coincide
+and both players have memoryless optimal strategies (`maxMinValue_eq_minMaxValue`,
+`memorylessDetermined`, `finite_memoryless_minimax`). The proof passes through the
+vanishing-discount construction: `Trial/AxiomPool/OthersDiscountedSaddle.lean` defines the
+discounted value of a memoryless profile (`profileDiscounted`), greedy discounted strategies
+(`greedyMaxAction`, `greedyMinAction`, `value_le_profileDiscounted_greedyMax`,
+`profileDiscounted_greedyMin_le_value`), normalized bounds (`abs_normalized_value_le`), the
+discount sequence values (`seqValue`, `seqMax`, `seqMin`, `normalizedSeqValue`), convergence of
+normalized discounted profile values to the cycle-mean value
+(`tendsto_normalized_profileDiscounted`) and the frozen subsequence with constant greedy
+strategies (`exists_frozen_subsequence`). `Trial/AxiomPool/OthersVanishingDiscount.lean`: the
+normalized discounted value equals the value of the greedy profile
+(`normalizedValue_eq_normalizedProfileDiscounted_greedy`), normalized bounds
+(`abs_normalizedValue_le`) and one-step potential comparisons
+(`le_normalizedProfileDiscounted_of_edge_lower`, `normalizedProfileDiscounted_le_of_edge_upper`).
+`Trial/AxiomPool/OthersOneExceptionalMeanPayoff.lean`: if all states except one are self-loops,
+the explicit exit values give determinacy (`SelfLoopsExcept`,
+`maxMinValue_eq_minMaxValue_of_selfLoopsExcept`, `memorylessDetermined_of_selfLoopsExcept`).
+`Trial/AxiomPool/OthersIrrelevantOpponentMeanPayoff.lean`: if one player's actions are irrelevant
+at its states — or only at states reachable from the start — the game is determined
+(`MinEdgeIrrelevant`, `MaxEdgeIrrelevant`, `MinEdgeIrrelevantFrom`, `MaxEdgeIrrelevantFrom`,
+`maxMinValue_eq_minMaxValue_of_minEdgeIrrelevant`,
+`maxMinValue_eq_minMaxValue_of_minEdgeIrrelevantFrom` and the Max duals,
+`finite_memoryless_minimax_of_minEdgeIrrelevant`).
+
 
 ### 7.4 A model that is only roughly right
 
@@ -2763,13 +2790,16 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   (`OthersRewardOnlyMeanPayoff`), finite memoryless enumeration and the two-state check
   (`OthersMemorylessMeanPayoff`, `OthersTwoStateFiniteEnumeration`), and energy safety against
   arbitrary history-dependent Min responses for a fixed memoryless Max strategy
-  (`OthersHistoryEnergy`). Still open are general two-player mean-payoff determinacy without
-  given potentials and two-player energy games against history-dependent opponents in general;
-  on main now: one-controller arbitrary finite arenas (`OthersOneControllerMeanPayoff`,
-  `OthersOneOwnerMeanPayoff`), the two-state cycle-mean formula (`OthersTwoStateGeneral`) and the
-  discounted periodic limits (`OthersDiscountedDeterminacy`), and finite memoryless determinacy
-  for every two-state arena with arbitrary transitions and rewards (`OthersTwoStateDeterminacy`,
-  `OthersBlockSaddle`, `OthersTwoStateExamples`).
+  (`OthersHistoryEnergy`). General two-player mean-payoff determinacy without given potentials is
+  now on main (`OthersMeanPayoffDeterminacy`: `maxMinValue_eq_minMaxValue`), through frozen
+  vanishing-discount greedy strategies (`OthersDiscountedSaddle`, `OthersVanishingDiscount`), with
+  the one-exceptional-state and irrelevant-opponent subclasses (`OthersOneExceptionalMeanPayoff`,
+  `OthersIrrelevantOpponentMeanPayoff`). Still open are two-player energy games against
+  history-dependent opponents in general; further on main: one-controller arbitrary finite arenas
+  (`OthersOneControllerMeanPayoff`, `OthersOneOwnerMeanPayoff`), the two-state cycle-mean formula
+  (`OthersTwoStateGeneral`) and the discounted periodic limits (`OthersDiscountedDeterminacy`), and
+  finite memoryless determinacy for every two-state arena with arbitrary transitions and rewards
+  (`OthersTwoStateDeterminacy`, `OthersBlockSaddle`, `OthersTwoStateExamples`).
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot

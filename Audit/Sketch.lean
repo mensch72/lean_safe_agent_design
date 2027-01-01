@@ -76,6 +76,7 @@ import Trial.AxiomPool.OthersCorrelatedMany
 import Trial.AxiomPool.OthersDiscountedContest
 import Trial.AxiomPool.OthersDiscountedDeterminacy
 import Trial.AxiomPool.OthersDiscountedLimit
+import Trial.AxiomPool.OthersDiscountedSaddle
 import Trial.AxiomPool.OthersDummySides
 import Trial.AxiomPool.OthersEnergyGames
 import Trial.AxiomPool.OthersEnergyPotential
@@ -93,6 +94,7 @@ import Trial.AxiomPool.OthersInfiniteOptionsCompact
 import Trial.AxiomPool.OthersInfiniteOptionsMany
 import Trial.AxiomPool.OthersInfiniteReach
 import Trial.AxiomPool.OthersInfiniteSafety
+import Trial.AxiomPool.OthersIrrelevantOpponentMeanPayoff
 import Trial.AxiomPool.OthersJoined
 import Trial.AxiomPool.OthersMajority
 import Trial.AxiomPool.OthersManyInfiniteReach
@@ -100,8 +102,10 @@ import Trial.AxiomPool.OthersManyPlay
 import Trial.AxiomPool.OthersManySides
 import Trial.AxiomPool.OthersManyVotePlay
 import Trial.AxiomPool.OthersMeanPayoff
+import Trial.AxiomPool.OthersMeanPayoffDeterminacy
 import Trial.AxiomPool.OthersMemorylessMeanPayoff
 import Trial.AxiomPool.OthersNeeded
+import Trial.AxiomPool.OthersOneExceptionalMeanPayoff
 import Trial.AxiomPool.OthersOneControllerMeanPayoff
 import Trial.AxiomPool.OthersOneOwnerMeanPayoff
 import Trial.AxiomPool.OthersOnePlayerBuchi
@@ -127,6 +131,7 @@ import Trial.AxiomPool.OthersTwoStateMeanPayoff
 import Trial.AxiomPool.OthersTwoStateSaddle
 import Trial.AxiomPool.OthersUniformCycleMean
 import Trial.AxiomPool.OthersValue
+import Trial.AxiomPool.OthersVanishingDiscount
 import Trial.AxiomPool.OthersVoteMajorityK
 import Trial.AxiomPool.OthersVoteWholePlay
 import Trial.AxiomPool.OverTime

@@ -404,6 +404,14 @@ relationship between the two gammas narrowly?"
   (`BlockGame.falseValue`, `BlockGame.trueValue`, `exists_determined_of_finite`).
   `OthersTwoStateExamples.lean`: checked arenas of values `7/2` and `3`, `−2`.
   `OthersFiniteMatrixObstruction.lean`: `matchingPayoff_no_pureSaddle`.
+  `OthersMeanPayoffDeterminacy.lean`: general finite memoryless determinacy
+  (`maxMinValue_eq_minMaxValue`, `memorylessDetermined`, `finite_memoryless_minimax`).
+  `OthersDiscountedSaddle.lean`: discounted greedy strategies and frozen subsequence
+  (`value_le_profileDiscounted_greedyMax`, `tendsto_normalized_profileDiscounted`,
+  `exists_frozen_subsequence`). `OthersVanishingDiscount.lean`:
+  `normalizedValue_eq_normalizedProfileDiscounted_greedy`. `OthersOneExceptionalMeanPayoff.lean`:
+  `maxMinValue_eq_minMaxValue_of_selfLoopsExcept`. `OthersIrrelevantOpponentMeanPayoff.lean`:
+  `maxMinValue_eq_minMaxValue_of_minEdgeIrrelevant`, `maxMinValue_eq_minMaxValue_of_maxEdgeIrrelevant`.
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper
