@@ -823,6 +823,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFourTwentyTwoMerge.lean`: K=20 exponent-two cap and bracket below `10⁻³⁰`.
   `RoughCapFourTwentyOneTwoMerge.lean`: K=21 exponent-two cap and bracket below `10⁻³⁰`.
   `RoughCapFourK22TwoMerge.lean`: K=22 exponent-two cap and bracket below `10⁻³⁰`.
+  `RoughCapFourTwentyThreeTwoMerge.lean`: K=23 exponent-two cap and bracket below `10⁻³⁴`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
@@ -835,6 +836,8 @@ relationship between the two gammas narrowly?"
   positive cap `5/4` and ordered negative mass `255/1000`.
   `RoughCapFiveFiveTightened.lean`: five-action exponent-five cap tightened further to
   `3771/2500` via ordered negative mass `1271/5000`.
+  `RoughCapFiveFiveShrink.lean`: five-action exponent-five cap tightened to `1507/1000` via
+  ordered negative mass `507/2000`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.
@@ -855,6 +858,8 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeEleven.lean`: three-action exponent-eleven cap `1326564757240972/1000000000000000`,
   unique two-level maximizer and bracket width `10⁻¹⁵`.
   `RoughCapThreeTwelve.lean`: three-action exponent-twelve cap `1326691878818528/1000000000000000`,
+  unique two-level maximizer and bracket width `10⁻¹⁵`.
+  `RoughCapThreeThirteen.lean`: three-action exponent-thirteen cap `1326789732560054/1000000000000000`,
   unique two-level maximizer and bracket width `10⁻¹⁵`.
   `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
   `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.
