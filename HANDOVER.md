@@ -803,6 +803,8 @@ relationship between the two gammas narrowly?"
   improved no-lot lower bound.
   `LedgerTwoPersonWalkEight134048965051.lean`: walk scale `134048965051/122379273359` and further
   improved no-lot lower bound.
+  `LedgerTwoPersonWalkEight464297365958.lean`: walk scale `464297365958/423877754273` and further
+  improved no-lot lower bound.
   `RoughCapFourTwoActionFiveTight.lean`: unique two-action exponent-five maximizer and bracket
   width below `10⁻¹²`.
   `RoughCapFourTwoActionSevenTight.lean`: unique two-action exponent-seven maximizer and bracket
