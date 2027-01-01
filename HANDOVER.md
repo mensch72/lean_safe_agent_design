@@ -627,6 +627,12 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeBelow657_500.lean`: exponent-three cap `328467/250000` with pointwise
   `578467/500000` and negative mass `78467/500000`.
   `RoughCapThreeGlobalFourCap.lean`: exponent-four joint cap `661/500` and `< 4/3`.
+  `RoughCapThreeBelow258007.lean`: exponent-two cap `12900353639/10000000000`.
+  `RoughCapThreeBelow661.lean`, `...Bracket.lean`: exponent-four caps `66023/50000` and
+  `2641/2000` with witness bracket.
+  `RoughCapThreeBelowCardSix.lean`: exponent-six cap `7/5`, below `cardFactor 3 6`.
+  `RoughCapThreeFourEntryBetter.lean`: improved four-entry exponent-three witness and
+  separations.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

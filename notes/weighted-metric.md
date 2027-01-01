@@ -1744,6 +1744,20 @@ and strict improvements below `657/500` and `13139/10000`.
 negative-part bound to obtain `sum_abs_menuCoeff_four_le_661_500`,
 `MenuMeanBound (Fin 3) 3 4 (661/500)`, `sharpMenuConstant_three_four_le_661_500` and
 `sharpMenuConstant_three_four_lt_four_thirds`, sharply improving the previous `10/7` and `13/9`.
+
+**New on main (three-action tilted mean: `12900353639/10000000000`, `66023/50000`, exponent-six `7/5`, four-entry sharpening).**
+`Trial/Rules/RoughCapThreeBelow258007.lean` refines the exponent-two cap to
+`12900353639/10000000000`, strictly below `258007073/200000000`, with packaged `MenuMeanBound` and
+bracket. `RoughCapThreeBelow661.lean` sharpens the exponent-four positive certificate to
+`116023/100000` and yields coefficient-sum cap `66023/50000 ≈ 1.32046`,
+`MenuMeanBound (Fin 3) 3 4 (66023/50000)` and strict improvement below `661/500`.
+`RoughCapThreeBelow661Bracket.lean` gives the slightly weaker `2641/2000` cap together with an
+explicit bracket against the lower witness of width `<1/20000`. `RoughCapThreeBelowCardSix.lean`
+extends the certificate method to exponent six with negative bound `(5/6)^11`, positive bound
+`6/5`, coefficient-sum cap `7/5`, `MenuMeanBound (Fin 3) 3 6 (7/5)` and strict improvement below
+`cardFactor 3 6`. `RoughCapThreeFourEntryBetter.lean` sharpens the four-entry exponent-three
+lower bound with the symmetric witness `r = 1423/449`, improving the earlier `19/6` witness and
+budget separations.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
