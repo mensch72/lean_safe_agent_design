@@ -2134,6 +2134,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourFourFiveNextM11.lean` sharpens the positive scalar certificate to `60412841/50000000`, propagates it through all sign cases to the absolute cap `35412841/25000000`, and improves the bracket against the symmetric witness by `3/50000000`.
 **New on main (four-action exponent-five cap refined to `354128409/250000000`).**
 `Trial/Rules/RoughCapFourFourFiveStandaloneM8.lean` sharpens the positive scalar certificate to `604128409/500000000`, propagates it through all sign cases to the absolute cap `354128409/250000000`, and improves the bracket against the symmetric witness by `1/250000000`.
+**New on main (four-action exponent-five cap refined to `44266051/31250000`).**
+`Trial/Rules/RoughCapFourFourFiveTighterM8.lean` sharpens the positive scalar certificate to `75516051/62500000`, propagates it through all sign cases to the absolute cap `44266051/31250000`, and improves the bracket against the symmetric witness by `1/250000000`.
 **New on main (walk scale refined to `3662330159/3343504394`).**
 `Trial/Rules/LedgerTwoPersonWalkEight3662330159.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `3662330159/3343504394`, proves the walk constant `74984579160955775584388003659860856940632740223268056277309169897369057/119578541846765867580996099990319268144570580737552143996462545020518400` and policy constant `74984579160955775584388003659860856940632740223268056277309169897369057/478314167387063470323984399961277072578282322950208575985850180082073600`, and strictly improves the `2423363123/2212396179` no-lot lower bound.
 **New on main (five-action exponent-four cap tightened to `749/500`).**
@@ -2160,6 +2162,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFiveFiveFurtherTight.lean` sharpens the ordered negative bounds again and packages `MenuMeanBound (Fin 5) 5 5 (1882957/1250000)`, `UniversalMenuBound 5 5 (1882957/1250000)`, `sharpMenuConstant_five_five_lt_753183_500000_tight`, and a bracket against the existing witness of width below `1/5`.
 **New on main (five-action exponent-five cap tightened to `3012731/2000000`).**
 `Trial/Rules/RoughCapFiveFiveM9Next.lean` sharpens the middle ordered negative bound to `1680921/20000000`, giving ordered sum `1012731/4000000`, yielding `MenuMeanBound (Fin 5) 5 5 (3012731/2000000)`, `UniversalMenuBound 5 5 (3012731/2000000)`, `sharpMenuConstant_five_five_lt_1882957_1250000_m9_next`, and a bracket against the existing witness of width below `1/5`.
+**New on main (five-action exponent-five cap tightened to `75318273/50000000`).**
+`Trial/Rules/RoughCapFiveFiveM9Tighten.lean` lowers the first and third ordered negative bounds by `1/100000000` each, giving ordered sum `25318273/100000000`, yielding `MenuMeanBound (Fin 5) 5 5 (75318273/50000000)`, `UniversalMenuBound 5 5 (75318273/50000000)`, `sharpMenuConstant_five_five_lt_3012731_2000000`, and a bracket against the existing witness of width below `1/5`.
 **New on main (twenty-nine-entry exponent-two bracket below `10⁻⁴³`).**
 `Trial/Rules/RoughCapFourK29TwoMerge.lean` certifies the K=29 envelope `56/(28+X²)-1/(1+X)`, constructs the symmetric 29-entry witness, and packages `MenuMeanBound (Fin 29) 29 2` with a bracket below `10⁻⁴³`.
 **New on main (thirty-entry exponent-two bracket below `10⁻⁴³`).**
@@ -2172,6 +2176,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK33TwoMerge.lean` certifies the K=33 envelope `64/(32+X²)-1/(1+X)`, constructs the symmetric 33-entry witness, and packages `MenuMeanBound (Fin 33) 33 2` with a bracket below `10⁻⁴³`.
 **New on main (thirty-four-entry exponent-two bracket below `10⁻⁴³`).**
 `Trial/Rules/RoughCapFourK34TwoMerge.lean` certifies the K=34 envelope `66/(33+X²)-1/(1+X)`, constructs the symmetric 34-entry witness, and packages `MenuMeanBound (Fin 34) 34 2` with a bracket below `10⁻⁴³`.
+**New on main (thirty-five-entry exponent-two bracket below `10⁻⁴⁵`).**
+`Trial/Rules/RoughCapFourK35TwoMerge.lean` certifies the K=35 envelope `68/(34+X²)-1/(1+X)`, constructs the symmetric 35-entry witness, and packages `MenuMeanBound (Fin 35) 35 2` with a bracket below `10⁻⁴⁵`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
