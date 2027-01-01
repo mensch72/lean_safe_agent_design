@@ -248,6 +248,21 @@ relationship between the two gammas narrowly?"
   example `halfChainLowerValue_fixed`, `halfChainUpperValue_fixed`.
   `EndlessChainNonunique.lean`: continuous `twoFixedΦ` with two positive fixed counts `4/3` and
   `17/12` realized by positive durations, giving `moveCoupled_twoFixedΦ_not_unique`.
+  `EndlessChainComparativeStatics.lean`: constant-half two-room values for arbitrary edge value
+  `v` (`halfChainLowerValueAt = 1 + a(v−1)`, `halfChainUpperValueAt = 1 + a²(v−1)`), strict
+  monotonicity, continuity and limits (`halfChainValuesAt_strictMono`,
+  `continuous_halfChainLowerValueAt`, `tendsto_halfChainLowerValueAt_atTop`).
+  `EndlessTwoFixedCompletion.lean`: packaged `ContinuousTwoFixedWitness`, closed-form bounds for
+  the two-fixed scalar map and `moveCoupled_twoFixedΦ_home_value_gap` (gap `1/12`).
+  `EndlessChainReconstruction.lean`: every two-room coupled solution is reconstructed from its
+  home low values (`moveCoupledChain_lowValues_eq_reconstructed_on_places`,
+  `moveCoupledChain_level_eq_reconstructed_on_places`,
+  `moveCoupledChain_levels_on_places_eq_iff_home_lowValues_eq`,
+  `moveCoupledChain_canonical_representative`).
+  `EndlessChainTwoRoomNonunique.lean`: φ = `twoFixedΦ` with positive durations and lower fixed
+  values `4/3`, `17/12`, upper values `41/36`, `169/144` gives two distinct `MoveCoupledChain`
+  solutions differing at both `upHome` and `downHome` (`moveCoupledChain_twoFixedΦ_not_unique`,
+  `twoRoom_twoFixedΦ_specification`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

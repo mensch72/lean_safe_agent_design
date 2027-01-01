@@ -1060,6 +1060,20 @@ strict monotonicity (`moveCoupledChain_unique_on_places_of_contractionOn`,
 (`halfChainLowerValue_fixed`, `halfChainUpperValue_fixed`). `Trial/Rules/EndlessChainNonunique.lean`
 gives a continuous `twoFixedΦ` with two positive fixed counts `4/3` and `17/12`, realized by
 positive durations, and `moveCoupled_twoFixedΦ_not_unique`.
+**New on main (two-room comparative statics, reconstruction and non-uniqueness).**
+`Trial/Rules/EndlessChainComparativeStatics.lean` gives the constant-half chain values for every
+edge value `v`: `halfChainLowerValueAt v = 1 + a(v−1)` and `halfChainUpperValueAt v = 1 + a²(v−1)`
+with `a = halfChainDiscount/(2−halfChainDiscount)`, together with positivity, strict monotonicity,
+continuity and limits as `v → 0+` and `v → ∞`. `Trial/Rules/EndlessTwoFixedCompletion.lean`
+packages the continuous `twoFixedΦ` witness with bounds and the exact gap `1/12`
+(`moveCoupled_twoFixedΦ_home_value_gap`). `Trial/Rules/EndlessChainReconstruction.lean` shows every
+two-room coupled solution is determined on `places` by its two home low values
+(`moveCoupledChain_levels_on_places_eq_iff_home_lowValues_eq`,
+`moveCoupledChain_canonical_representative`). Finally
+`Trial/Rules/EndlessChainTwoRoomNonunique.lean` lifts the two-fixed-point law to the chain: with
+positive durations realizing discounts `1/2, 4/5, 2/5`, lower fixed values `4/3` and `17/12`, and
+upper values `41/36` and `169/144`, there are two distinct `MoveCoupledChain` solutions differing at
+both rooms (`moveCoupledChain_twoFixedΦ_not_unique`, `twoRoom_twoFixedΦ_specification`).
 
 ### 7.2 When it is uncertain which of several models holds
 

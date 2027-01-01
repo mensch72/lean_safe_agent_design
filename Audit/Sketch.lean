@@ -1634,8 +1634,11 @@ import Trial.Rules.DamageExample
 import Trial.Rules.DamageRule
 import Trial.Rules.DamageSeveral
 import Trial.Rules.EndlessChain
+import Trial.Rules.EndlessChainComparativeStatics
 import Trial.Rules.EndlessChainLevelReadingKernel
 import Trial.Rules.EndlessChainNonunique
+import Trial.Rules.EndlessChainReconstruction
+import Trial.Rules.EndlessChainTwoRoomNonunique
 import Trial.Rules.EndlessCommonValue
 import Trial.Rules.EndlessCommonValueAction
 import Trial.Rules.EndlessConstantBaseline
@@ -1686,6 +1689,7 @@ import Trial.Rules.EndlessRuleZeroBeta
 import Trial.Rules.EndlessSelfReferentialLevel
 import Trial.Rules.EndlessSelfReferentialMoveLaws
 import Trial.Rules.EndlessTripleChain
+import Trial.Rules.EndlessTwoFixedCompletion
 import Trial.Rules.EndlessVaryingPowerCommon
 import Trial.Rules.EndlessVaryingPowerCounterexample
 import Trial.Rules.EndlessVaryingPowerCriterion
