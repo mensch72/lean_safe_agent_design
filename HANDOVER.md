@@ -333,6 +333,10 @@ relationship between the two gammas narrowly?"
   whole-play vote game, majority coalitions force either result (`majority_force_either`), correlated
   `1/2` plan (`many_vote_atOnce`). `OthersEnergyGames.lean`: finite-orbit energy criterion
   (`exists_credit_orbitSafe_iff`).
+  `Trial/AxiomPool/OthersManySides.lean`: general `k` all-agree table, greatest guarantee `1/2`,
+  dual `1 − (1/2)^k`, no prevention or saddle for `k ≥ 2`. `OthersTwoStateMeanPayoff.lean`: two-state
+  mean-payoff arena, discounted limit `1/2` and Cesàro `liminf`/`limsup` bounds under `maxCycle` /
+  `minCycle` (`meanPayoff_main`).
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

@@ -1484,6 +1484,18 @@ orbit of a self-map `f` with weights `w` is eventually periodic and some nonnega
 keeps the cumulative energy nonnegative forever exactly when every repeated-state cycle has
 nonnegative total weight (`exists_credit_orbitSafe_iff`), while a negative cycle exhausts every
 credit (`not_orbitSafe_of_cycleWeight_neg`).
+`Trial/AxiomPool/OthersManySides.lean`: the all-agree table with `k ≥ 1` independent binary
+opponents — greatest independent guarantee `1/2` (`independent_greatest_guarantee`), independent
+dual `1 − (1/2)^k` with fair opponents attaining it (`independent_minimax_eq_one_sub_half_pow`),
+correlated value `1/2` (`sureHidden_jointTable_eq_half`), no independent prevention at `1/2` and
+no independent saddle for `k ≥ 2` (`no_independent_prevention`, `no_many_sided_value`).
+`OthersTwoStateMeanPayoff.lean`: a two-state max/min arena (`false` max, `true` min, reward 1 on
+action `true`); the discounted Bellman value is explicit (`discValue_eq_value`) with
+`(1 − δ) discValue → 1/2` (`tendsto_normalizedDiscValue_false`,
+`tendsto_normalizedDiscValue_true`); the memoryless strategy `maxCycle` keeps every Cesàro
+average above `1/2 − 1/(2n)` and `minCycle` below `1/2 + 1/(2n)` (`cesaro_maxCycle_lower`,
+`cesaro_minCycle_upper`), so `liminf` is at least `1/2` under `maxCycle` and `limsup` at most
+`1/2` under `minCycle` (`maxCycle_liminf_ge`, `minCycle_limsup_le`, `meanPayoff_main`).
 
 ### 7.4 A model that is only roughly right
 
@@ -2250,10 +2262,10 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   four-voter whole plays (`OthersFourVotePlay`, `OthersFourVoteAtOnce`), the general-`k`
   correlated value and independent dual (`OthersCorrelatedMany`), the pure-profile vertex
   principle (`OthersIndependentVertex`), general parity tables (`OthersParityTables`), arbitrary
-  dummy sides (`OthersGeneralDummy`), `k`-voter majority forcing (`OthersVoteMajorityK`) and the
-  finite-orbit energy criterion (`OthersEnergyGames`); still open are the general-`k` all-agree
-  independent guarantee and non-prevention, two-player mean-payoff determinacy and energy games
-  on arenas.
+  dummy sides (`OthersGeneralDummy`), `k`-voter majority forcing (`OthersVoteMajorityK`), the
+  finite-orbit energy criterion (`OthersEnergyGames`), the general-`k` all-agree guarantee and
+  dual (`OthersManySides`) and a two-state mean-payoff arena (`OthersTwoStateMeanPayoff`); still
+  open are two-player mean-payoff determinacy for general arenas and energy games on arenas.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot

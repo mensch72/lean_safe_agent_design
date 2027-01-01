@@ -90,6 +90,7 @@ import Trial.AxiomPool.OthersJoined
 import Trial.AxiomPool.OthersMajority
 import Trial.AxiomPool.OthersManyInfiniteReach
 import Trial.AxiomPool.OthersManyPlay
+import Trial.AxiomPool.OthersManySides
 import Trial.AxiomPool.OthersManyVotePlay
 import Trial.AxiomPool.OthersMeanPayoff
 import Trial.AxiomPool.OthersNeeded
@@ -103,6 +104,7 @@ import Trial.AxiomPool.OthersTable
 import Trial.AxiomPool.OthersTernarySides
 import Trial.AxiomPool.OthersThreeSides
 import Trial.AxiomPool.OthersTrioPlay
+import Trial.AxiomPool.OthersTwoStateMeanPayoff
 import Trial.AxiomPool.OthersValue
 import Trial.AxiomPool.OthersVoteMajorityK
 import Trial.AxiomPool.OthersVoteWholePlay
