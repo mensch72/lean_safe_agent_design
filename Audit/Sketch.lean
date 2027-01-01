@@ -1645,6 +1645,7 @@ import Trial.Rules.EndlessChainLevelReadingKernelN
 import Trial.Rules.EndlessChainNonunique
 import Trial.Rules.EndlessChainProductContraction
 import Trial.Rules.EndlessChainReconstruction
+import Trial.Rules.EndlessChainScalarCoherence
 import Trial.Rules.EndlessChainTwoRoomNonunique
 import Trial.Rules.EndlessCommonValue
 import Trial.Rules.EndlessCommonValueAction

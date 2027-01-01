@@ -1138,6 +1138,19 @@ the constant-one cyclic solution and positivity preservation (`cyclicFixedPoints
 its outside value in closed form (`nextValue`, `roomMap_eq_iff_nextValue`), and builds the
 explicit forward traversal map and values (`cutMap`, `cutValues`, `ForwardNestedFixedPoints`,
 `cutValues_forward`).
+**New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
+packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
+backward scalar nested fixed points, the product map fixed points and the list-based recursion
+agree (`roomMap_eq_generalChainRoomMap`, `nestedFixedPoints_iff_isFixedPt`,
+`isFixedPt_of_nestedFixedPoints`, `nestedFixedPoints_of_isFixedPt`), transfers positivity,
+existence and uniqueness between the scalar and product layers
+(`exists_positive_nestedFixedPoints_iff_exists_productFixedPoint`,
+`nestedFixedPoints_unique_of_productContraction`,
+`generalChainProductMap_fixedPoint_unique_of_contractionOn`, `_of_roomUnique`,
+`_of_strictMono_sub`, `nestedFixedPoints_unique_of_roomLipschitz`), and identifies the uniform
+ladder with the scalar nested fixed point and product fixed point
+(`uniformNestedFixedPoints_iff_nestedFixedPoints`, `ladderValue_nestedFixedPoints`,
+`ladderValue_isFixedPt`, `eq_ladderValue_of_nestedFixedPoints`).
 
 ### 7.2 When it is uncertain which of several models holds
 

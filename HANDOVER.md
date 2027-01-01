@@ -334,6 +334,10 @@ relationship between the two gammas narrowly?"
   `cyclicFixedPoints_cutRooms_of_isCyclicCut`), constant-one solution and positivity
   (`cyclicFixedPoints_one`, `exists_positive_cyclicFixedPoints`), explicit forward map
   (`nextValue`, `roomMap_eq_iff_nextValue`, `cutMap`, `cutValues`, `cutValues_forward`).
+  `EndlessChainScalarCoherence.lean`: coherence of the scalar nested, product-map and
+  list-based finite-chain layers (`toProductData`, `nestedFixedPoints_iff_isFixedPt`, existence
+  and uniqueness transfers, `uniformNestedFixedPoints_iff_nestedFixedPoints`,
+  `ladderValue_nestedFixedPoints`, `ladderValue_isFixedPt`, `eq_ladderValue_of_nestedFixedPoints`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
