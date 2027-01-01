@@ -4,6 +4,18 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
+## Who works on what (1 January 2027, 10:15 UTC)
+
+Two sessions push to `main`: fetch and merge before each batch, commit files by name.
+
+- **The session that works on the two rates and the own reference** (commits as
+  `mensch72_openmath_model`): `notes/two-rates.md`, `notes/own-reference-homotopy.md`,
+  `Trial/Power/OwnReference/`, `Trial/Power/Axioms/`. The other session leaves these alone.
+- **The older session** (`session_01AJ71…`, new week since today): an independent build and
+  `scripts/gate.sh` of the current `main`, then the generated files (`MAP.md`, declaration
+  browser), which are at batch 156 and do not yet show the newer modules. It begins no new
+  mathematics in the folders above. If you plan to regenerate these files, write so here.
+
 ## For the session at work: axioms that tie the two rates (30 December 2026, 08:44 UTC)
 
 The user asked today for this proposal and wants the session that is working now to see it: "do we
@@ -1425,10 +1437,8 @@ Two sessions work on `main` at the moment, so fetch and merge before each batch.
   December, 21:54 UTC ("Safe agents: resume after a five-hour limit",
   `trig_01TvLHsH1b5ZxQPoZGtpZiZ6`): if work was cut off it goes on, if it is under way the message
   needs no answer. At 95 % of the week the session switches it off (`update_trigger`, `enabled:
-  false`); after a new week begins it is switched on again. It was switched off on 29 December, when
-  the week reached 95 %. The week resets on 1 January 2027, 10:00 UTC; a task that runs once wakes
-  this session at 10:13 UTC that day ("Safe agents: resume in the new week"), and the session then
-  switches the hourly task on again. The three scheduled tasks of wave 12 are switched off since 27
+  false`); after a new week begins it is switched on again. It was switched off on 29 December, when the week reached 95 %, and switched on again on
+  1 January 2027, 10:15 UTC, in the new week (next reset: 8 January, 10:00 UTC). The three scheduled tasks of wave 12 are switched off since 27
   December, 13:59 UTC, but not deleted, because each of them wakes a session that has stopped: the
   hourly "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the former main session, two
   more the helper sessions A and B. An agent whose context has grown beyond about 250 000 tokens is
