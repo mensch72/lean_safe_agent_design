@@ -743,6 +743,8 @@ relationship between the two gammas narrowly?"
   fixed-exponent two-action MenuMeanBound characterization.
   `RoughCapFourFiveThreeUltra.lean`: five-entry exponent-three cap
   `36853389956000931849/25000000000000000000` and width-below-`10⁻¹⁹` bracket.
+  `RoughCapFourTwoBracketNew.lean`: four-entry exponent-two bracket width `≈2.07e-30`
+  and expanded cap/witness bounds.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

@@ -1966,6 +1966,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTwoActionFixed.lean` defines `fixedPairValueSet s` and proves `sharpMenuConstant 2 s = sSup (fixedPairValueSet s)` for every `s > 1`, with the corresponding two-action `MenuMeanBound` characterization.
 **New on main (five-entry exponent-three bracket width below `10⁻¹⁹`).**
 `Trial/Rules/RoughCapFourFiveThreeUltra.lean` certifies the positive scalar bound `123706779912001863698/100000000000000000000`, assembles the five-entry cap `36853389956000931849/25000000000000000000`, and packages the bracket against `fiveSymWitnessValue` with width below `10⁻¹⁹`, matching the classified symmetric five-entry maximum.
+**New on main (four-entry exponent-two bracket width `≈2.07e-30`).**
+`Trial/Rules/RoughCapFourTwoBracketNew.lean` localizes the critical root to the rational interval `[373579391087850/52025983366903, 28577870955224588/3979855084212567]`, proves that the unique maximizer lies inside, defines the reduced critical-value cap `newCapFrac = 248056463731414386767802759573/181139934764770517492044291009` and the endpoint witness `newWitnessFrac`, packages `MenuMeanBound (Fin 4) 4 2 newCap`, the universal and sharp-constant upper bounds, the witness lower bound for every `K ≥ 4`, and the exact bracket of width approximately `2.07e-30`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

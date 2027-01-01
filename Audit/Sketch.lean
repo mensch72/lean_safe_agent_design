@@ -2057,6 +2057,7 @@ import Trial.Rules.RoughCapFourThreeSign
 import Trial.Rules.RoughCapFourThreeUltra2
 import Trial.Rules.RoughCapFourThreeUltra3
 import Trial.Rules.RoughCapFourTwoActionFixed
+import Trial.Rules.RoughCapFourTwoBracketNew
 import Trial.Rules.RoughCapFourTwoBracketSharp
 import Trial.Rules.RoughCapFourTwoBracketUltra
 import Trial.Rules.RoughCapFourTwoCap
