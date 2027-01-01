@@ -2015,6 +2015,7 @@ import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapFiveFourCap
+import Trial.Rules.RoughCapFiveFourSymmetricMax
 import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
 import Trial.Rules.RoughCapFourEightTwoMerge
@@ -2037,12 +2038,14 @@ import Trial.Rules.RoughCapFourFiveTwoSeparation
 import Trial.Rules.RoughCapFourFiveTwoSymmetricMax
 import Trial.Rules.RoughCapFourFiveTwoTight
 import Trial.Rules.RoughCapFourFiveWitness
+import Trial.Rules.RoughCapFourFourOrdered
 import Trial.Rules.RoughCapFourGeneral
 import Trial.Rules.RoughCapFourHighSixWitness
 import Trial.Rules.RoughCapFourNineTwoMerge
 import Trial.Rules.RoughCapFourRootUltra
 import Trial.Rules.RoughCapFourSeparateFive
 import Trial.Rules.RoughCapFourSeparateFiveThree
+import Trial.Rules.RoughCapFourSeparateFourFour
 import Trial.Rules.RoughCapFourSevenTwoMerge
 import Trial.Rules.RoughCapFourSixSymmetricThreeUltra
 import Trial.Rules.RoughCapFourSixThreeBelow
@@ -2071,6 +2074,7 @@ import Trial.Rules.RoughCapFourThreeOrder
 import Trial.Rules.RoughCapFourThreeSign
 import Trial.Rules.RoughCapFourThreeUltra2
 import Trial.Rules.RoughCapFourThreeUltra3
+import Trial.Rules.RoughCapFourTwelveTwoMerge
 import Trial.Rules.RoughCapFourTwoActionExpFour
 import Trial.Rules.RoughCapFourTwoActionExpThree
 import Trial.Rules.RoughCapFourTwoActionFixed

@@ -780,8 +780,15 @@ relationship between the two gammas narrowly?"
   `LedgerTwoPersonWalkEight1946702.lean`: further refined walk scale `1946702/1777231` and
   improved no-lot lower bound.
   `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
+  `RoughCapFourTwelveTwoMerge.lean`: K=12 exponent-two cap and bracket below `10⁻²⁶`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
-  scalar certificate; no symmetric witness lower bound yet.
+  scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
+  `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
+  `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.
+  `RoughCapFourFourOrdered.lean`: four-action exponent-four cap `883/625`, symmetric witness
+  bracket below `1/5000`, strict 3<4 separation at exponent four.
+  `RoughCapFourSeparateFourFour.lean`: unconditional four/five separation at exponent four with
+  gap `7/100`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
