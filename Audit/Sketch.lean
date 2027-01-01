@@ -2013,6 +2013,7 @@ import Trial.Rules.RoughBoundaryContinuity
 import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
+import Trial.Rules.RoughCapFiveFourCap
 import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
 import Trial.Rules.RoughCapFourEightTwoMerge

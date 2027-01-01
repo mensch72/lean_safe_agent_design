@@ -2000,8 +2000,10 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTwoActionFourTight.lean` derives the palindromic derivative polynomial and the strictly monotone quartic in `y = w + 1/w - 2`, proves a unique maximizer of `pairValue 3`, and packages a rational bracket for `sharpMenuConstant 2 4` of width below `10⁻²²`.
 **New on main (walk scale refined to `118235/107942`).**
 `Trial/Rules/LedgerTwoPersonWalkEight118235.lean` evaluates the eighth-moment minorant at the closer continued-fraction scale `118235/107942`, proves the new walk constant `548178363991387105910918012734433437593/874184667987942739871364416445933813760` and policy constant, and strictly improves the previous no-lot lower bound.
-**New on main (ten-entry exponent-two bracket below `10⁻⁴⁰`).**
+**New on main (eleven-entry exponent-two bracket below `10⁻⁴⁰`).**
 `Trial/Rules/RoughCapFourElevenTwoMerge.lean` certifies the eleven-entry scalar envelope `20/(10+X²)-1/(1+X)` by an exact square-plus-linear certificate, constructs the symmetric eleven-entry witness, and packages the K=11 cap and sharp-constant bracket of width below `10⁻⁴⁰`.
+**New on main (five-action exponent-four cap `8/5`).**
+`Trial/Rules/RoughCapFiveFourCap.lean` proves for five-action exponent-four menus the positive coefficient bound `5/4` via the four-ratio power-mean polynomial certificate `20 t^7 + 17 t^4 - 11 t^3 + 1/4`, the universal negative bound `3/28` and the improved two-smaller-entry negative bound `1/10`, locates the sign threshold, and packages `sum_abs_menuCoeff_four_le_eight_fifths`, `menuMeanBound_fin_five_four_eight_fifths`, `universalMenuBound_five_four_eight_fifths` and `sharpMenuConstant_five_four_le_eight_fifths`. A symmetric witness lower bound for `(Fin 5) 5 4` remains open.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
