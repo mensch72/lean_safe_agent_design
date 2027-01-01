@@ -760,6 +760,9 @@ relationship between the two gammas narrowly?"
   `1643836175452440081/2621440000000000000`.
   `RoughCapFourSixSymmetricThreeUltra.lean`: six-entry exponent-three symmetric classification
   and tighter universal cap.
+  `RoughCapFourTwoActionThreeTight.lean`: unique two-action exponent-three maximizer and
+  bracket width below `10⁻¹⁵`.
+  `RoughCapFourEightTwoMergeTight.lean`: K=8 exponent-two bracket width below `10⁻²⁰`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
