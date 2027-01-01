@@ -1894,6 +1894,7 @@ import Trial.Rules.LedgerTwoPersonThreeStep
 import Trial.Rules.LedgerTwoPersonUniformConstant
 import Trial.Rules.LedgerTwoPersonValue
 import Trial.Rules.LedgerTwoPersonWalkEight
+import Trial.Rules.LedgerTwoPersonWalkEightOptimized
 import Trial.Rules.LedgerTwoPersonWalkEightScaled
 import Trial.Rules.Losses
 import Trial.Rules.OverseerPlans
@@ -2012,6 +2013,7 @@ import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
+import Trial.Rules.RoughCapFourEightTwoMerge
 import Trial.Rules.RoughCapFourFiveCap
 import Trial.Rules.RoughCapFourFiveSixTwoOptimized
 import Trial.Rules.RoughCapFourFiveSymmetricThreeMax
@@ -2035,6 +2037,7 @@ import Trial.Rules.RoughCapFourRootUltra
 import Trial.Rules.RoughCapFourSeparateFive
 import Trial.Rules.RoughCapFourSeparateFiveThree
 import Trial.Rules.RoughCapFourSevenTwoMerge
+import Trial.Rules.RoughCapFourSixSymmetricThreeUltra
 import Trial.Rules.RoughCapFourSixThreeBelow
 import Trial.Rules.RoughCapFourSixThreeNearOptimal
 import Trial.Rules.RoughCapFourSixThreeWitness

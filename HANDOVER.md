@@ -754,6 +754,12 @@ relationship between the two gammas narrowly?"
   `RoughCapFourThreeActionUltraFiveSix.lean`: three-action exponent-five/six brackets below
   `10⁻⁴⁰`.
   `RoughCapFourTwoActionExpThree.lean`: two-action exponent-three bracket width `≈1.73e-12`.
+  `RoughCapFourEightTwoMerge.lean`: K=8 exponent-two cap `1952327058793263/1250000000000000` and
+  bracket width below `10⁻¹⁵`.
+  `LedgerTwoPersonWalkEightOptimized.lean`: optimized scale `219/200`, new walk constant
+  `1643836175452440081/2621440000000000000`.
+  `RoughCapFourSixSymmetricThreeUltra.lean`: six-entry exponent-three symmetric classification
+  and tighter universal cap.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

@@ -1977,6 +1977,10 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourThreeActionUltraFiveSix.lean` sharpens the classified maxima intervals for exponents five and six to width `10⁻⁵⁰`, yielding three-action sharp-constant brackets of width below `10⁻⁴⁰` and improved universal caps.
 **New on main (two-action exponent-three bracket width `≈1.73e-12`).**
 `Trial/Rules/RoughCapFourTwoActionExpThree.lean` proves the rational formula for `pairU 2 w`, certifies `pairU 2 w ≤ 137039189931/125000000000` on `0 < w ≤ 1` by an exact cubic square decomposition, deduces `pairValue 2 w ≤ 74539189931/62500000000`, and packages the upper bound for `sharpMenuConstant 2 3` together with the rational lower witness at `w = 59080899/156295366`, value `133994144181079118556026080636014085671337/112352093161756908335683368150901528983415`, and exact bracket width `2431917266645928705392996662901906798873/1404401164521961354196042101886269112292687500000000 ≈1.73e-12`.
+**New on main (K=8 exponent-two bracket below `10⁻¹⁵`; optimized walk lower bound; six-entry exponent-three symmetric classification).**
+`Trial/Rules/RoughCapFourEightTwoMerge.lean` uses the parameterized merge to package the eight-entry exponent-two cap `1952327058793263/1250000000000000`, a symmetric witness, `MenuMeanBound (Fin 8) 8 2 eightCap`, and a bracket of width below `10⁻¹⁵`.
+`Trial/Rules/LedgerTwoPersonWalkEightOptimized.lean` optimizes the scale to `219/200`, proves the new walk constant `1643836175452440081/2621440000000000000` and strictly improves the two-person no-lot policy lower bound.
+`Trial/Rules/RoughCapFourSixSymmetricThreeUltra.lean` classifies the unique symmetric six-entry exponent-three maximizer on `r ≥ 3`, packages the symmetric value bracket, and tightens the six-entry exponent-three universal cap.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
