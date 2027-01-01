@@ -841,6 +841,12 @@ relationship between the two gammas narrowly?"
   (`three_mul_one_sub_le_logMeanUpper_mul_neg_log`, `quadraticCertificate`,
   `quadraticCertificate_nonneg_of_twelve_div_five_le`,
   `pairU_sub_one_le_tenth_of_quadraticCertificate`, `pairValue_le_six_div_five_of_bounded_strip`).
+  `RoughStripCertificate.lean`: discharges the bounded-strip quadratic certificate by a rational
+  tangent/Bernstein decomposition (`strip_certificate`, `quadraticCertificate_nonneg_global`) and
+  therefore proves unconditionally `pairU_le_eleven_div_ten`, `pairValue_le_six_div_five`,
+  `capAt_six_div_five`, `scalarCap_six_div_five`, exact least two-action sequences for `β ≥ 1/10`
+  (`leastInf_two_eq_selfPace_of_high_of_one_div_ten_le`) and the exact value `36/25 ε₀` at
+  `β = 1/10, η = 1/100` (`leastInf_two_two_eq_36_div_25_example`).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

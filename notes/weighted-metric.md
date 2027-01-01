@@ -2052,8 +2052,9 @@ certified two-action bound whenever the tilt exponent is at least one
 (`dualScalar_evenBoundsAtMost_two`, `dualScalar_evenBoundsAtMost_two_of_high`), never worse than
 `m10Pace` and strictly better when the cap is below `min s 2`
 (`dualScalarPace_lt_m10Pace_of_cap_lt`, `dualScalarPace_lt_m10Pace_of_ratio_ge_two`). Whether
-the least two-action high-β sequences equal `(1 + 2β)^n ε₀` or one of these upper bounds remains
-open.
+the least two-action high-β sequences equal `(1 + 2β)^n ε₀` or one of these upper bounds is now
+settled for `β ≥ 1/10` by the `6/5` cap (`RoughStripCertificate`); the range `β < 1/10` and the
+exact scalar supremum remain open.
 
 **New on main (two-action high-β bounds: rational cap, budget obstruction, tilt threshold, least sequences).**
 `Trial/Rules/RoughRationalTwoAction.lean`: the degree-five exponential truncation gives the
@@ -2155,6 +2156,13 @@ two-action level and power sequences `(1 + 2β)^n ε₀` in the high regime for 
 on the compact strip `0 ≤ x ≤ 12/5`, `0 ≤ u ≤ 1`
 (`pairValue_le_six_div_five_of_bounded_strip`); outside the strip it follows from the `u = 1`
 boundary estimate (`quadraticCertificate_nonneg_of_twelve_div_five_le`).
+**New on main (the `6/5` cap is proved).** `Trial/Rules/RoughStripCertificate.lean` discharges the
+strip certificate with a rational tangent/Bernstein certificate (`strip_certificate`,
+`quadraticCertificate_nonneg_global`). Hence `pairValue t w ≤ 6/5` unconditionally
+(`pairValue_le_six_div_five`), `CapAt (6/5)` and `ScalarCap (6/5)` hold, and the exact least
+two-action level and power sequences `(1 + 2β)^n ε₀` follow for `β ≥ 1/10`
+(`leastInf_two_eq_selfPace_of_high_of_one_div_ten_le`); at `β = 1/10, η = 1/100` the exact
+horizon-two value is `36/25 ε₀` for both (`leastInf_two_two_eq_36_div_25_example`).
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the

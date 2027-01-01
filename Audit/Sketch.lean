@@ -2057,6 +2057,7 @@ import Trial.Rules.RoughSoftPolicyBounds
 import Trial.Rules.RoughSoftRuleSharp
 import Trial.Rules.RoughSoftStructural
 import Trial.Rules.RoughSteps
+import Trial.Rules.RoughStripCertificate
 import Trial.Rules.RoughSupremumAssembly
 import Trial.Rules.RoughSymmetrisation
 import Trial.Rules.RoughTables
