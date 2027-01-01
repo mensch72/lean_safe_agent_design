@@ -1844,6 +1844,10 @@ ratio analysis for both exponents.
 `sharpMenuConstant_four_two_lt_five : sharpMenuConstant 4 2 < sharpMenuConstant 5 2` by chaining the
 four-action cap `137/100`, the gap `73/51 - 137/100 = 313/5100`, and the five-entry witness
 `73/51 ≤ sharpMenuConstant 5 2`.
+`Trial/Rules/RoughCapFourTwoTight.lean` sharpens the four-entry exponent-two pointwise bound to
+`118471/100000`, yielding `sum_abs_menuCoeff_two_le_68471/50000`,
+`MenuMeanBound (Fin 4) 4 2 (68471/50000)` and `sharpMenuConstant_four_two_le_68471_50000`,
+strictly below `137/100`, with a bracket above the symmetric and asymmetric witnesses.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

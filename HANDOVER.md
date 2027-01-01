@@ -664,6 +664,7 @@ relationship between the two gammas narrowly?"
   critical-ratio setup.
   `RoughCapFourSeparateFive.lean`: unconditional separation `sharpMenuConstant 4 2 <
   sharpMenuConstant 5 2`.
+  `RoughCapFourTwoTight.lean`: four-action exponent-two cap `68471/50000`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
