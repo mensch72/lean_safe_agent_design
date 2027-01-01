@@ -929,6 +929,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFourK42TwoMerge.lean`: K=42 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFourK43TwoMerge.lean`: K=43 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFourK44TwoMerge.lean`: K=44 exponent-two cap and bracket below `10⁻⁵⁰`.
+  `RoughCapFourK45TwoMerge.lean`: K=45 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
