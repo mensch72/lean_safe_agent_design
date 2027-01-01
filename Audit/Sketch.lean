@@ -2237,6 +2237,7 @@ import Trial.Rules.RoughCapThreeBrackets456M1
 import Trial.Rules.RoughCapThreeBridge
 import Trial.Rules.RoughCapThreeCoefficient
 import Trial.Rules.RoughCapThreeEight
+import Trial.Rules.RoughCapThreeEighteen
 import Trial.Rules.RoughCapThreeEleven
 import Trial.Rules.RoughCapThreeExactCaseCap
 import Trial.Rules.RoughCapThreeExactCaseFiveSix
