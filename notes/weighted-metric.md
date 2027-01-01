@@ -2120,6 +2120,10 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFiveFiveShrink.lean` sharpens the ordered negative bounds and the three-entry negative mass to `507/2000`, yielding `MenuMeanBound (Fin 5) 5 5 (1507/1000)`, `UniversalMenuBound 5 5 (1507/1000)`, and `sharpMenuConstant_five_five_lt_151_100`.
 **New on main (five-action exponent-five cap tightened to `1883/1250`).**
 `Trial/Rules/RoughCapFiveFiveShrinkFloor.lean` further sharpens the ordered negative-mass estimate to `633/2500`, yielding `MenuMeanBound (Fin 5) 5 5 (1883/1250)`, `UniversalMenuBound 5 5 (1883/1250)`, and `sharpMenuConstant_five_five_lt_151_100`.
+**New on main (five-action exponent-five cap tightened to `23537/15625`).**
+`Trial/Rules/RoughCapFiveFiveShrinkRefined.lean` sharpens the ordered negative bounds further, yielding `MenuMeanBound (Fin 5) 5 5 (23537/15625)`, `UniversalMenuBound 5 5 (23537/15625)`, `sharpMenuConstant_five_five_lt_1883_1250`, and a bracket against the existing exponent-five lower witness.
+**New on main (three-action exponent-fourteen cap and bracket width `10⁻¹⁵`).**
+`Trial/Rules/RoughCapThreeFourteen.lean` extends the classification to exponent fourteen, proves `(13/14)^27 ≤ 17/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 14 (1326866659109868/1000000000000000)`, `sharpMenuConstant_three_fourteen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 14 < 4/3`.
 **New on main (three-action exponent-thirteen cap and bracket width `10⁻¹⁵`).**
 `Trial/Rules/RoughCapThreeThirteen.lean` extends the classification to exponent thirteen, proves `(12/13)^25 ≤ 17/125`, establishes uniqueness of the maximizer, and packages `MenuMeanBound (Fin 3) 3 13 (1326789732560054/1000000000000000)`, `sharpMenuConstant_three_thirteen_bracket_explicit` with interval width `10⁻¹⁵`, and `sharpMenuConstant 3 13 < 4/3`.
 **New on main (twenty-three-entry exponent-two bracket below `10⁻³⁴`).**
