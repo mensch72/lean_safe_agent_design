@@ -2070,6 +2070,7 @@ import Trial.Rules.RoughCapFourThreeUltra3
 import Trial.Rules.RoughCapFourTwoActionExpFour
 import Trial.Rules.RoughCapFourTwoActionExpThree
 import Trial.Rules.RoughCapFourTwoActionFixed
+import Trial.Rules.RoughCapFourTwoActionFourTight
 import Trial.Rules.RoughCapFourTwoActionThreeTight
 import Trial.Rules.RoughCapFourTwoBracketNew
 import Trial.Rules.RoughCapFourTwoBracketSharp

@@ -1996,6 +1996,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTenTwoMerge.lean` certifies the scalar envelope `18/(9+X²)-1/(1+X)` by an exact square-plus-linear certificate and packages the ten-entry exponent-two cap with a matching symmetric witness bracket of width below `10⁻³⁰`.
 **New on main (two-action exponent-four bracket width `≈1.56e-10`).**
 `Trial/Rules/RoughCapFourTwoActionExpFour.lean` proves the rational formula for `pairU 3 w`, certifies `pairU 3 w ≤ 10980436851/10000000000` by an exact degree-7 cubic-square decomposition at `a = 250725541469/500000000000`, deduces `pairValue 3 w ≤ 5980436851/5000000000`, and packages the `sharpMenuConstant 2 4` upper bound with the rational lower witness at `w = 464363986/926040449` and exact bracket width `36372862220334027720255312310889975453256121650131701478598869/233071304622156770651779308672766666203833674868828079007268595000000000 ≈1.56e-10`.
+**New on main (two-action exponent-four unique maximizer and bracket below `10⁻²²`).**
+`Trial/Rules/RoughCapFourTwoActionFourTight.lean` derives the palindromic derivative polynomial and the strictly monotone quartic in `y = w + 1/w - 2`, proves a unique maximizer of `pairValue 3`, and packages a rational bracket for `sharpMenuConstant 2 4` of width below `10⁻²²`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
