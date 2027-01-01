@@ -1497,9 +1497,12 @@ import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveFiniteState
 import Trial.Power.WideMoveGrid
 import Trial.Power.WideMoveLandingIndependent
+import Trial.Power.WideMoveLandingIndependentExists
 import Trial.Power.WideMoveLawInvariant
+import Trial.Power.WideMoveLawInvariantNoZeta
 import Trial.Power.WideMoveLevelLCriteria
 import Trial.Power.WideMoveLinearity
+import Trial.Power.WideMoveLinearPresent
 import Trial.Power.WideMoveLocal
 import Trial.Power.WideMoveLocalSound
 import Trial.Power.WideMoveLowReduction

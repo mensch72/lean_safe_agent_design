@@ -2099,6 +2099,31 @@ that exclude the counterexample (the continuity and `1 ≤ Vbar` assumptions of
 `wideQMove_contOn_of_measurable`); the measurable case with those hypotheses is settled, and
 under `O.Fits` alone the answer is no.
 
+**New on main (the present-stay rule: landing-independent existence, the one-aim linear present lack, law invariance without `ζ > 0`).**
+`Trial/Power/WideMoveLandingIndependentExists.lean` splits the present-stay action mean at a
+state whose landing map is constant into the coefficients of the present lack and of the old
+later values (`stayCoeff`, `laterCoeff`,
+`moveArg_update_eq_stayCoeff_add_laterCoeff`), proves the scalar argument continuous
+(`continuousOn_moveArg_update_of_next_const`) and strictly positive when the stay coefficient does
+not vanish (`stayCoeff_nonneg`, `laterCoeff_nonneg`), hence continuity of the Move value in a
+one-state update (`continuousOn_wideQMove_update_of_next_const`) and **existence of a
+`FollowsMove` behaviour for arbitrary behaviours** (`exists_followsMove_of_next_const`: `O.Ok`,
+`0 < ζ`, `0 < p₀`, `0 < ωr`, `1 ≤ Vbar`, `0 ≤ VLbar`, and `O.next x` constant in the landing for
+every state; no measurability of the behaviour and no continuity of the terminal data).
+`Trial/Power/WideMoveLinearPresent.lean`: in the one-aim linear regime (`ζ = 1`, `Unique J`),
+joint integrability of the density against the old numbers for every real law vector makes the
+present lack continuous in the law (`continuousOn_presentLack_of_linear_integrable`) and the
+updated model's present lack continuous (`continuousOn_wideLow_update_of_linear_integrable`), for
+an arbitrary behaviour, without measurability. `Trial/Power/WideMoveLawInvariantNoZeta.lean`:
+removes `0 < ζ` from the law-invariant present-power case: congruence of `wideVL` and `wideQMove`
+from the strictly lower ranks and the present state (`wideVL_congr_now_of_presentPowerInvariant`,
+`wideQMove_congr_now_of_presentPowerInvariant`), update continuity and a following behaviour
+(`wideQMove_update_eq_of_presentPowerInvariant_no_zeta`,
+`wideQMove_contOn_of_presentPowerInvariant_no_zeta`,
+`exists_followsMove_of_presentPowerInvariant_no_zeta`); at `ζ = 0` present power is law-invariant
+for every behaviour (`presentPowerInvariant_of_zeta_eq_zero`), giving
+`wideQMove_contOn_of_zeta_eq_zero` and `exists_followsMove_of_zeta_eq_zero`.
+
 **A density that is 0 in part of a cell** (31 December 2026). `Trial/Power/WideGridNoZero.lean`
 drops the zero-uniformity field `land` from `WideModel.Varies` (`WideModel.VariesNoZero`) and
 shows what survives at `ζ = 1` with one way to aim: the mean of a density over a cell is exact

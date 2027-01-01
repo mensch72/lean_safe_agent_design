@@ -145,7 +145,16 @@ relationship between the two gammas narrowly?"
   `continuous_countAt_of_linear_integrable`), `WideMoveLandingIndependent.lean` (transitions
   constant in the landing: `continuous_countAt_of_next_const`), and `WideMoveLowReduction.lean`
   (`continuousOn_lowFor_of_continuousOn_counts`, `continuousOn_presentLack_of_countAt`,
-  `continuousOn_presentLack_of_rank_eq_zero`). Still open: arbitrary (non-measurable) behaviours
+  `continuousOn_presentLack_of_rank_eq_zero`), `WideMoveLandingIndependentExists.lean`
+  (constant landing map: `moveArg_update_eq_stayCoeff_add_laterCoeff`,
+  `continuousOn_wideQMove_update_of_next_const`, `exists_followsMove_of_next_const`),
+  `WideMoveLinearPresent.lean` (one-aim `ζ = 1` joint integrability:
+  `continuousOn_presentLack_of_linear_integrable`, `continuousOn_wideLow_update_of_linear_integrable`),
+  and `WideMoveLawInvariantNoZeta.lean` (law-invariant present power without `0 < ζ`:
+  `wideVL_congr_now_of_presentPowerInvariant`,
+  `wideQMove_congr_now_of_presentPowerInvariant`,
+  `exists_followsMove_of_presentPowerInvariant_no_zeta`, `presentPowerInvariant_of_zeta_eq_zero`,
+  `exists_followsMove_of_zeta_eq_zero`). Still open: arbitrary (non-measurable) behaviours
   (`notes/weighted-metric.md`, Section 7.5); under `O.Fits` alone the continuity of the present
   lack in the law is now refuted by `WideMoveCounter.lean`; what remains is the question under
   boundedness/continuity hypotheses on `Vbar`/`VLbar` (as in `wideQMove_contOn_of_measurable`);
