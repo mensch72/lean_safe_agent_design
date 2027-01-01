@@ -691,6 +691,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFourFiveTwoTight.lean`: five-entry exponent-two cap `35881/25000`, below 29/20.
   `RoughCapFourThreeBelow27.lean`: four-entry exponent-three cap `351/250` and packaged
   `MenuMeanBound (Fin 4) 4 3 (351/250)`.
+  `RoughCapFourTwoBracketUltra.lean`: width-`10⁻¹⁶` symmetric exponent-two maximizer interval and
+  ultra/clean caps.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

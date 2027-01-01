@@ -1923,6 +1923,9 @@ to `601/500`, the negative-part order-statistic bound to `1/10`, and the sign-ca
 cap to `351/250 = 1.404`, packaged as `MenuMeanBound (Fin 4) 4 3 (351/250)`,
 `universalMenuBound_four_three_351_250`, `sharpMenuConstant_four_three_le_351_250`, with a
 sandwich against the optimized symmetric witness and strict improvement below `27/19`.
+`Trial/Rules/RoughCapFourTwoBracketUltra.lean` localizes the symmetric exponent-two maximizer to
+a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal cap, and packages
+`MenuMeanBound (Fin 4) 4 2`, universal and sharp constant bounds with these caps.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
