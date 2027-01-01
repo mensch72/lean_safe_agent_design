@@ -1916,6 +1916,13 @@ envelope `28/23`, negative two-smaller envelope `3627/50000`, common absolute-su
 `35881/25000 = 1.43524`, strictly below `29/20`, packaged as `MenuMeanBound (Fin 5) 5 2
 (35881/25000)` and `sharpMenuConstant_five_two_le_35881_25000` with a bracket against the
 optimized five-entry witness.
+
+**New on main (four-entry exponent three: cap `351/250` via positive `601/500` and negative `1/10` certificates).**
+`Trial/Rules/RoughCapFourThreeBelow27.lean` sharpens the four-entry exponent-three pointwise bound
+to `601/500`, the negative-part order-statistic bound to `1/10`, and the sign-case coefficient-sum
+cap to `351/250 = 1.404`, packaged as `MenuMeanBound (Fin 4) 4 3 (351/250)`,
+`universalMenuBound_four_three_351_250`, `sharpMenuConstant_four_three_le_351_250`, with a
+sandwich against the optimized symmetric witness and strict improvement below `27/19`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

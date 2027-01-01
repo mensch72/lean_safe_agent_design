@@ -2025,6 +2025,7 @@ import Trial.Rules.RoughCapFourSymmetricMaxTwo
 import Trial.Rules.RoughCapFourSymmetricThreeMax
 import Trial.Rules.RoughCapFourSymmetricTwoSharp
 import Trial.Rules.RoughCapFourThree27_19
+import Trial.Rules.RoughCapFourThreeBelow27
 import Trial.Rules.RoughCapFourThreeCap
 import Trial.Rules.RoughCapFourThreeHighRefined
 import Trial.Rules.RoughCapFourThreeHighSeparation
