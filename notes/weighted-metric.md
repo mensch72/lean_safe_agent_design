@@ -1737,6 +1737,34 @@ hierarchies (`copying_menuCard`, `copying_menuCardLe`, `copying_not_menuCardLe`,
 `pairU_lower`, `pairU_sub_one_le`, `pairU_upper`, `abs_pairU_add_abs_one_sub_pairU_le_two`) and its
 identification with the logarithmic derivative components (`gradFst_eq_pairU`).
 
+**New on main (equal-length rough models with few actions: one-action exact bounds, two-action scalar estimates, paced iteration, budget gap).**
+`Trial/Rules/RoughOneActionBounds.lean`: with at most one robot action the soft rule is deterministic
+(`softRule_eq_of_card_le_one`), consistent policies agree (`consistent_eq_of_menuCardLe_one`), and
+the exact least one-action bounds are the constants `ε₀` (`evenBoundsMenu_one_const`,
+`evenBoundsAtMost_one_const`, `evenBoundsAtMost_one_lower`, `evenBoundsAtMost_one_iff`,
+`oneAction_const_lt_unrestricted`). `Trial/Rules/RoughMenuCoeff.lean`: general finite-menu softmax
+weights and coefficients (`menuDenWeight`, `menuNumWeight`, `menuCoeff`), their sums and bounds
+(`sum_menuDenWeight`, `sum_menuNumWeight`, `sum_menuCoeff`, `one_div_card_le_weight_of_min`,
+`sum_abs_menuCoeff_le`), and the logarithmic tilted-mean path derivative
+(`hasDerivAt_menuLogPath_raw`). `Trial/Rules/RoughTwoActionScalar.lean`: scalar two-action
+tilted-mean estimates (`m10_twoCoeff_bound_two`, `m10_twoCoeff_bound_min`,
+`m10_abs_pairLogTilted_sub_le`, `m10_pairTilted_upto`, `m10_tiltedMean_pair`,
+`m10_tiltedMean_upto_of_card_le_two`), the explicit two-action factor `m10Factor = min (β/η) 2`
+and pace `m10Pace = max (1 + 2β) (m10Factor)`; in the high-`β` regime this pace is strictly below
+`evenPace` (`m10_one_lt_ratio_of_high`, `m10_powerFeedback_lt_generic`, `m10Factor_lt_generic`,
+`m10Pace_lt_evenPace`) and gives an improved lower bound for a fixed two-action budget
+(`m10_evenBoundsAtMost_lower_bound`). `Trial/Rules/RoughPacedEven.lean`: an iteration layer from
+an explicit menu-wise mean bound (`MenuMeanBound`, `menuMeanBound_generic`) to power and long-term
+bounds (`pacedPower`, `pacedPower_succ`, `pacedPower_le`, `meanPace`, `meanPace_spec`,
+`pacedCore`, `near_paced`, `evenBoundsMenu_paced`, `evenBoundsAtMost_paced`,
+`evenBoundsAtMost_meanPace`, `meanPace_lt_evenPace_of_high`, `meanPace_le_evenPace_of_high`).
+`Trial/Rules/RoughActionBudgetGap.lean`: structural bounds for every budget `K ≥ 2`
+(`evenBounds_bool_of_atMost`, `evenBoundsAtMost_lower_of_two_le`,
+`evenBoundsAtMost_generic_upper`), the high-`β` upper pace `2β/η − 1` (`evenPower_eq_of_high`,
+`evenBoundsAtMost_high_upper`, `evenBoundsAtMost_high_sandwich`) and the gap between the lower and
+upper paces (`high_lowerPace_lt_upperPace`).
+
+
 **New on main (rough models with other robot actions).** `Trial/Rules/RoughMenuMismatch.lean`:
 `NearOtherActions` keeps every clause of `Near` except menu equality, comparing move and landing
 laws at shared actions (`NearOtherActions`, `MenuMismatch`); `near_iff_nearOtherActions_and_menu`
@@ -1783,6 +1811,37 @@ characterisation holds over the `NearOtherActions` class
 (`matchedOtherActionsBounds_iff_bothBounds`, `matchedOtherActionsBounds_iff`), while dropping menu
 equality cannot make the least bounds smaller (`bothBounds_of_otherActionsBounds`,
 `otherActionsBounds_lower`, `otherActionsBounds_scaled_lower`).
+
+**New on main (rough models with other robot actions: approximate correspondence, error calculus, one-sided inclusion).**
+`Trial/Rules/RoughApproxMenu.lean`: `ApproxMenuCorrespondence N N' e ε ε₀ δ` compares `N` with `N'`
+after transport along an action equivalence `e`, requiring menu agreement after transport and
+matched aim, move and landing laws within an explicit extra `δ` (`aim_match`, `move_match`,
+`land_match`); it yields `Near` with error `ε + δ` (`near`) and transports consistency and laws
+(`consistent_transport`, `laws_transport`). `Trial/Rules/RoughApproximateMenuCertificate.lean`:
+executable menu certificates (`robotMenus`, `MenuImagesAgree`, `menuMatch`), soundness and
+completeness (`menuMatch_eq_true_iff`, `menuMatch_eq_false_iff`, `menuImagesAgree_iff_transport`,
+`menuMatch_eq_true_iff_transport`, `menuMatch_eq_true_iff_near`), yields `Near` from a matching
+certificate (`near_of_menuMatch`), and packages quantitative certificates
+(`ApproximateCertificate`, `.near`, `.ofNear`, `.near_rule`, `.near_both`).
+`Trial/Rules/RoughErrorCalculus.lean`: composition of rough-model errors — reflexivity, symmetry and
+transitivity of `Near` (`near_refl`, `near_symm`, `near_trans`), finite chains (`NearSeq`,
+`nearSeq_near`), monotonicity of `bound`/`ruleError` in the error parameters
+(`bound_mono_errors`, `ruleError_mono_errors`), additive mismatch terms `ruleLMismatch`,
+`rulePMismatch` (`bothBounds_add_mismatch`), and transitive rule bounds (`ruleError_upto_trans`,
+`near_rule_trans`, `near_both_trans`, `ruleError_upto_seq`, `near_rule_seq`).
+`Trial/Rules/RoughMenuConditions.lean`: one-sided menu inclusion is not menu matching: adding an
+action to the start menu (`wideMenu`, `wide`) keeps `NearOtherActions` with zero error
+(`menuHier_nearOtherActions`, `model_wide_nearOtherActions`, `modelMenu_subset_wideMenu`,
+`model_wide_menuSubset`, `wide_ok`, `wide_sound`) but `Near` fails for every error pair
+(`model_wide_menuMismatch`, `model_wide_start_menu_eq_of_near`, `model_wide_not_near`), and the
+long-term-level error is unbounded even under inclusion (`VL_start_pure`, `model_L_start_pure`,
+`wide_L_start_pure`, `OneSidedSeparatingWitness`, `oneSided_unbounded_L`).
+`Trial/Rules/RoughDeltaLowerBounds.lean`: a one-step mismatch `δ` forces at least linear growth of
+the least rank-one bounds with explicit slopes (`deltaSlope`, `deltaSlope_pos`,
+`ruleP_one_lower_delta`, `ruleL_one_lower_delta`, `bothBounds_delta_lower`), realised by explicit
+witnesses (`DeltaNearWitness`, `exists_deltaNearWitness`, `DeltaPowerWitness`,
+`exists_deltaPowerWitness`); no bound independent of `δ` exists (`no_delta_independent_bothBounds`).
+
 
 
 

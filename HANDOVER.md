@@ -523,6 +523,11 @@ relationship between the two gammas narrowly?"
   `evenBoundsAtMost_two_iff`, `copying_menuCardLe_iff`. `RoughTwoActionTilted.lean`:
   `abs_pair_coeff_le_of_ordered`, `twoCoeff_bound`, `hasDerivAt_pairLogPath_raw`.
   `RoughPairTilted.lean`: `pairU_lower`, `pairU_upper`, `gradFst_eq_pairU`.
+  `RoughOneActionBounds.lean`: `evenBoundsAtMost_one_iff`. `RoughMenuCoeff.lean`:
+  `sum_abs_menuCoeff_le`. `RoughTwoActionScalar.lean`: `m10_tiltedMean_upto_of_card_le_two`,
+  `m10Pace_lt_evenPace`, `m10_evenBoundsAtMost_lower_bound`. `RoughPacedEven.lean`:
+  `pacedCore`, `evenBoundsAtMost_paced`. `RoughActionBudgetGap.lean`:
+  `evenBoundsAtMost_high_sandwich`, `high_lowerPace_lt_upperPace`.
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.
@@ -532,6 +537,11 @@ relationship between the two gammas narrowly?"
   `RoughFiniteMenu.lean`: `model_L_start`, `world_L_start`. `RoughMenuScaleSeparation.lean`:
   `Scale`, `NearOtherActions.scale`, `L_scale_edge`. `RoughMenuLeastBounds.lean`:
   `ruleP_scale`, `ruleP_lower_linear`, `matchedOtherActionsBounds_iff_bothBounds`.
+  `RoughApproxMenu.lean`: `ApproxMenuCorrespondence`, `near`. `RoughApproximateMenuCertificate.lean`:
+  `menuMatch_eq_true_iff_near`, `ApproximateCertificate.near`. `RoughErrorCalculus.lean`:
+  `near_trans`, `near_rule_trans`. `RoughMenuConditions.lean`: `model_wide_not_near`,
+  `oneSided_unbounded_L`. `RoughDeltaLowerBounds.lean`: `bothBounds_delta_lower`,
+  `no_delta_independent_bothBounds`.
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

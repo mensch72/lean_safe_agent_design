@@ -1825,9 +1825,12 @@ import Trial.Rules.RemarksRules
 import Trial.Rules.RemarksWays
 import Trial.Rules.RoughAccount
 import Trial.Rules.RoughActionBudget
+import Trial.Rules.RoughActionBudgetGap
 import Trial.Rules.RoughAdaptiveBlocks
 import Trial.Rules.RoughAdditiveBlocks
 import Trial.Rules.RoughApart
+import Trial.Rules.RoughApproximateMenuCertificate
+import Trial.Rules.RoughApproxMenu
 import Trial.Rules.RoughAzuma
 import Trial.Rules.RoughBernstein
 import Trial.Rules.RoughBlockCombinatorics
@@ -1836,8 +1839,10 @@ import Trial.Rules.RoughBothLeast
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
+import Trial.Rules.RoughDeltaLowerBounds
 import Trial.Rules.RoughDependency
 import Trial.Rules.RoughEqualityCases
+import Trial.Rules.RoughErrorCalculus
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenBoundary
 import Trial.Rules.RoughEvenGrows
@@ -1861,6 +1866,8 @@ import Trial.Rules.RoughMatchedMenus
 import Trial.Rules.RoughMcDiarmid
 import Trial.Rules.RoughMcDiarmidDirect
 import Trial.Rules.RoughMcDiarmidSharpness
+import Trial.Rules.RoughMenuCoeff
+import Trial.Rules.RoughMenuConditions
 import Trial.Rules.RoughMenuLeastBounds
 import Trial.Rules.RoughMenuMismatch
 import Trial.Rules.RoughMenuMismatchQuantitative
@@ -1870,12 +1877,14 @@ import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
 import Trial.Rules.RoughMissingSoft
 import Trial.Rules.RoughNearPowerSharpness
+import Trial.Rules.RoughOneActionBounds
 import Trial.Rules.RoughOverlappingShocks
 import Trial.Rules.RoughOverseerCounterexample
 import Trial.Rules.RoughOverseerDeficit
 import Trial.Rules.RoughOverseerSteering
 import Trial.Rules.RoughOverseerTables
 import Trial.Rules.RoughOwnTablesLinear
+import Trial.Rules.RoughPacedEven
 import Trial.Rules.RoughPairTilted
 import Trial.Rules.RoughPowerLeast
 import Trial.Rules.RoughPowerLeastStrict
@@ -1901,6 +1910,7 @@ import Trial.Rules.RoughTables
 import Trial.Rules.RoughTeam
 import Trial.Rules.RoughTightRecurrence
 import Trial.Rules.RoughTrees
+import Trial.Rules.RoughTwoActionScalar
 import Trial.Rules.RoughTwoActionTilted
 import Trial.Rules.RoughUnitSoftBounds
 import Trial.Rules.RoughWorld
