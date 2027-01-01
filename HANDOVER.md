@@ -421,6 +421,14 @@ relationship between the two gammas narrowly?"
   `RoughMcDiarmidSharpness.lean`: sharpness of `1/8` (`one_eighth_sharp`).
   `RoughHigherMomentsRefined.lean`: refined fourth-moment bounds
   (`drawMean_coordinateSum_fourth_le_bounds_refined`).
+  `Trial/Rules/RoughPowerLeast.lean`: the least power bound with chances and times wrong is
+  `ruleP`, strictly below `powerSharp` from horizon two when `β, ε > 0`
+  (`ruleP_lt_powerSharp_add_two`, `powerBounds_iff`). `RoughNearPowerSharpness.lean`:
+  `nearPowerBounds_iff`, `near_power_not_least`. `RoughPowerLeastStrict.lean`:
+  `ruleP_lt_powerSharp`, `gap_succ`. `RoughPowerSharpAudit.lean` and `RoughPowerSharpCompare.lean`:
+  successor gap identities (`powerSharp_succ_sub_ruleP_succ`, `powerSharp_sub_ruleP`).
+  `RoughPowerZeroBeta.lean`: for `β = 0` the least bound is `powerSharp`
+  (`powerSharp_least_of_beta_eq_zero`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

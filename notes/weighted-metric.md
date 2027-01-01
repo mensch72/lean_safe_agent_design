@@ -1625,7 +1625,24 @@ bounds are `(1 + 2β)^n ε₀` (`bound_iff`): for `β = 1/2`, for example, the e
 every move, while they do not grow at all if the behaviour is fixed. For `η < 1` the errors of `L`
 can grow faster, by the factor `1 + 2β/η`, and those of `P` stay smaller by about the factor `η`. If
 chances and times are a little wrong, too, there is a bound for `P` of the same kind (`near_power`);
-whether it is the least one is open.
+it is not the least one when `β, ε > 0` (below).
+
+**New on main (the least power bound with chances and times wrong).**
+`Trial/Rules/RoughPowerLeast.lean`: `ruleP` is the least power bound: `ruleP_le_powerSharp` says
+`ruleP ≤ powerSharp` everywhere, the two agree at horizons `0` and `1`, and
+`sharp_one_sub_ruleL_one` gives the exact one-step gap `sharp₁ − ruleL₁ = 2β max(1, 1/η) ε`;
+hence `ruleP_lt_powerSharp_add_two` gives a strictly smaller valid bound at every horizon `k + 2`
+when `β, ε > 0`, `near_power_ruleP` transfers `near_both` to `ruleP` for all hierarchies, and
+`powerBounds_iff` characterises all valid power bounds on the finite-tree class (with
+`powerSharp_not_least`, while `powerSharp_least_zero_one` says `powerSharp` is exact at horizons
+0 and 1). `RoughNearPowerSharpness.lean`: the same characterisation via `nearPowerBounds_iff` and
+`near_power_not_least`. `RoughPowerLeastStrict.lean`: `ruleP_lt_powerSharp` for every `n ≥ 2`,
+`gap_succ` (the gap does not decrease), `ruleP_beta_zero`/`powerSharp_beta_zero` (`ε₀ + n ε` for
+`β = 0`) and `powerSharp_eq_ruleP_of_eps_zero`. `RoughPowerSharpAudit.lean`: exact identity for
+`powerSharp_succ − ruleP_succ`, `ruleP_eq_powerSharp_iff` and `near_power_strictly_improved`.
+`RoughPowerSharpCompare.lean`: `powerSharp − ruleP = 2β ∑_{k<n} (sharp k − ruleL k)` and
+`powerBoundsAll_iff`. `RoughPowerZeroBeta.lean`: when `β = 0` the least power bound is
+`powerSharp` itself (`powerSharp_least_of_beta_eq_zero`, `rulePowerBounds_iff`).
 
 *The example for `η ≥ 1`* (`error_grows`). In each place the robot can help the person on, or turn
 away. If it turns away, the play goes on at a mirrored place. Turning away is worth about `j` bits
