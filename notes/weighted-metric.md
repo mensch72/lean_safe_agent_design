@@ -2000,6 +2000,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTwoActionFourTight.lean` derives the palindromic derivative polynomial and the strictly monotone quartic in `y = w + 1/w - 2`, proves a unique maximizer of `pairValue 3`, and packages a rational bracket for `sharpMenuConstant 2 4` of width below `10⁻²²`.
 **New on main (walk scale refined to `118235/107942`).**
 `Trial/Rules/LedgerTwoPersonWalkEight118235.lean` evaluates the eighth-moment minorant at the closer continued-fraction scale `118235/107942`, proves the new walk constant `548178363991387105910918012734433437593/874184667987942739871364416445933813760` and policy constant, and strictly improves the previous no-lot lower bound.
+**New on main (ten-entry exponent-two bracket below `10⁻⁴⁰`).**
+`Trial/Rules/RoughCapFourElevenTwoMerge.lean` certifies the eleven-entry scalar envelope `20/(10+X²)-1/(1+X)` by an exact square-plus-linear certificate, constructs the symmetric eleven-entry witness, and packages the K=11 cap and sharp-constant bracket of width below `10⁻⁴⁰`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

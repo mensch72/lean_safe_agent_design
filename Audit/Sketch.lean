@@ -2017,6 +2017,7 @@ import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
 import Trial.Rules.RoughCapFourEightTwoMerge
 import Trial.Rules.RoughCapFourEightTwoMergeTight
+import Trial.Rules.RoughCapFourElevenTwoMerge
 import Trial.Rules.RoughCapFourFiveCap
 import Trial.Rules.RoughCapFourFiveSixTwoOptimized
 import Trial.Rules.RoughCapFourFiveSymmetricThreeMax

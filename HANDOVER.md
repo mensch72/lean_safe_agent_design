@@ -775,6 +775,7 @@ relationship between the two gammas narrowly?"
   width below `10⁻²²`.
   `LedgerTwoPersonWalkEight118235.lean`: refined walk scale `118235/107942` and improved no-lot
   lower bound.
+  `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
