@@ -1682,6 +1682,15 @@ pairwise-distinct mediant witness improving the previous three-distinct exponent
 bound. `RoughCapThreeMaxValueBounds.lean` localizes both the exponent-two and exponent-three
 two-level maximizers to intervals of width `10⁻¹⁴` and proves correspondingly sharper rational
 upper bounds for the maxima, with improved lower values via the upper root endpoints.
+`Trial/Rules/RoughCapThreeBelowThirteenTenths.lean` sharpens the exponent-two pointwise
+coefficient bound to `22901/20000`, derives the sign-region absolute-sum cap
+`sum_abs_menuCoeff_two_le_12901_10000 : ∑ |menuCoeff| ≤ 12901/10000` (strictly below `13/10`),
+and packages `MenuMeanBound (Fin 3) 3 2 (12901/10000)` and
+`sharpMenuConstant_three_two_le_12901_10000 : sharpMenuConstant 3 2 ≤ 12901/10000`, with an
+explicit lower witness strictly below the cap. `RoughCapThreeLowerThreeBetter.lean` certifies the
+closer exponent-three two-level witness `257003/87597` with exact coefficient sum
+`1959175679946723191351849075/1491151894935844711644941471`, improving the previous three-distinct
+and two-level lower bounds.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

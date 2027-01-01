@@ -598,6 +598,10 @@ relationship between the two gammas narrowly?"
   witnesses improving the lower bound.
   `RoughCapThreeMaxValueBounds.lean`: width-`10⁻¹⁴` maximizer localization and sharp value bounds
   at exponents two and three.
+  `RoughCapThreeBelowThirteenTenths.lean`: exponent-two cap `12901/10000` (pointwise
+  `22901/20000`), packaged `MenuMeanBound (Fin 3) 3 2 (12901/10000)`.
+  `RoughCapThreeLowerThreeBetter.lean`: closer exponent-three witness `257003/87597` improving the
+  lower bound.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
