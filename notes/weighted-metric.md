@@ -1550,6 +1550,11 @@ a uniform bound on `∑ |menuCoeff|` implies `MenuMeanBound` via the segment-der
 `bridge_coeffSum = 419/319`, this proves the sharp lower bound
 `witness_le_sharpMenuConstant : 419/319 ≤ sharpMenuConstant K 3` for every `K ≥ 3`, with the
 non-admissibility corollaries below `419/319`.
+`Trial/Rules/RoughCapThreeTwoLevelWitness.lean` proves two explicit two-level rational
+coefficient-sum improvements and transfers them through the bridge to sharp lower bounds for
+`K ≥ 3`: `(1, 44/15, 44/15)` at `s = 3` gives `72050681/54838631 ≤ sharpMenuConstant K 3`, strictly
+above `419/319`, and `(1, 107/17, 107/17)` at `s = 2` gives
+`729217/565269 ≤ sharpMenuConstant K 2`, strictly above `49/38`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

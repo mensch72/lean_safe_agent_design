@@ -537,6 +537,8 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeBridge.lean`: infinitesimal–finite bridge between coefficient sums and
   `MenuMeanBound`, sharp witness `419/319 ≤ sharpMenuConstant K 3` for `K ≥ 3`, and
   non-admissibility below `419/319`.
+  `RoughCapThreeTwoLevelWitness.lean`: two-level rational witnesses `(1,44/15,44/15)` and
+  `(1,107/17,107/17)` improving the exponent-three and exponent-two lower bounds.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
