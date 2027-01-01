@@ -1909,6 +1909,7 @@ import Trial.Rules.RoughBothLeast
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
+import Trial.Rules.RoughCoordinateBridge
 import Trial.Rules.RoughCopyingBudgetObstruction
 import Trial.Rules.RoughCoupledWay
 import Trial.Rules.RoughDeltaLowerBounds
@@ -1933,6 +1934,7 @@ import Trial.Rules.RoughHier
 import Trial.Rules.RoughHigherMoments
 import Trial.Rules.RoughHigherMomentsRefined
 import Trial.Rules.RoughHistoryErrors
+import Trial.Rules.RoughHorizonOne
 import Trial.Rules.RoughLatentApart
 import Trial.Rules.RoughLeastInfimum
 import Trial.Rules.RoughLimits
@@ -1963,6 +1965,7 @@ import Trial.Rules.RoughOverseerDeficit
 import Trial.Rules.RoughOverseerSteering
 import Trial.Rules.RoughOverseerTables
 import Trial.Rules.RoughOwnTablesLinear
+import Trial.Rules.RoughPaceCollapse
 import Trial.Rules.RoughPacedEven
 import Trial.Rules.RoughPacedTwoAction
 import Trial.Rules.RoughPairTilted
@@ -1989,6 +1992,7 @@ import Trial.Rules.RoughRelabel
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughScaling
 import Trial.Rules.RoughSharp
+import Trial.Rules.RoughSharpCap
 import Trial.Rules.RoughSharpCurvatureConverse
 import Trial.Rules.RoughSharpCurvatureConvex
 import Trial.Rules.RoughSharpCurvatureGeneral

@@ -759,6 +759,22 @@ relationship between the two gammas narrowly?"
   `leastPowerBound` via infima (`isLeastEvenBoundsAtMost_inf`, `evenBoundsAtMost_iff_leastInf`,
   `leastInf_mono_budget`), high-β sandwich `leastInf_two_sandwich_of_high`, and exact horizon-one
   power `leastPowerBound_two_one_of_high` = `(1 + 2β) ε₀`.
+  `RoughSharpCap.lean`: sharpened rational cap `sharpCap = 9/7` for the two-action coefficient
+  sum from a quartic Taylor bound and the logarithmic-mean inequality
+  (`pairU_sub_one_le_seventh`, `abs_pairU_add_abs_one_sub_pairU_le_ninths`,
+  `twoCoeff_bound_ninths`, `sharpCap_lt_rationalCap`).
+  `RoughPaceCollapse.lean`: if a certified menu-mean factor `c ≤ 1 + 2β`, both pointwise least
+  two-action sequences collapse to `(1 + 2β)^n ε₀` (`isLeastEvenBoundsAtMost_two_of_meanFactor_le`,
+  `leastInf_two_eq_selfPace_of_meanFactor_le`), with rational corollaries when `β/η ≤ 1 + 2β` or
+  `β ≥ 7/25` (`leastInf_two_eq_selfPace_of_high_of_ratio_le`,
+  `leastInf_two_eq_selfPace_of_high_of_seven_div_25_le`).
+  `RoughCoordinateBridge.lean`: exact coordinate bridge between `pairValue` and `twoCoeffValue`
+  (`pairValue_eq_twoCoeffValue`, `pairValueSet_eq_twoCoeffValueSet`,
+  `sSup_pairValueSet_eq_sSup_twoCoeffValueSet`) and bound transfers.
+  `RoughHorizonOne.lean`: exact horizon-one least two-action bounds — level and power in the
+  low-softness regime (`leastInf_two_one_of_low`, `leastLevelBound_two_one_of_low`) and power in
+  every regime (`leastPowerBound_two_one_all_regimes`), with rational pace comparisons and the
+  high-regime level sandwich (`leastLevelBound_two_one_high_sandwich_of_factor_lt`).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

@@ -2074,6 +2074,22 @@ those `C ≥ 2s − 1` (`tiltOnlyHighBound_iff`, `strictTiltOnlyHighBound_iff`,
 `leastInf_mono_budget`, `leastInf_two_sandwich_of_high`), and the least two-action power error at
 horizon one is exactly `(1 + 2β) ε₀` (`leastPowerBound_two_one_of_high`, beside the exact horizon
 zero `leastInf_two_zero`).
+**New on main (sharp rational cap, pace collapse, coordinate bridge, horizon one).**
+`Trial/Rules/RoughSharpCap.lean` sharpens the two-action coefficient cap to `sharpCap = 9/7`
+(`pairU_sub_one_le_seventh`, `abs_pairU_add_abs_one_sub_pairU_le_ninths`,
+`twoCoeff_bound_ninths`, `sharpCap_lt_rationalCap`), from a quartic Taylor estimate and the
+logarithmic-mean inequality. `Trial/Rules/RoughPaceCollapse.lean`: if a certified menu-mean factor
+`c ≤ 1 + 2β`, both pointwise least two-action sequences equal `(1 + 2β)^n ε₀`
+(`isLeastEvenBoundsAtMost_two_of_meanFactor_le`, `leastInf_two_eq_selfPace_of_meanFactor_le`);
+for the rational cap this gives the exact regimes `β/η ≤ 1 + 2β` and `β ≥ 7/25`
+(`leastInf_two_eq_selfPace_of_high_of_ratio_le`,
+`leastInf_two_eq_selfPace_of_high_of_seven_div_25_le`).
+`Trial/Rules/RoughCoordinateBridge.lean` identifies the two coordinate value sets and their
+suprema (`pairValueSet_eq_twoCoeffValueSet`, `sSup_pairValueSet_eq_sSup_twoCoeffValueSet`) and
+transports bounds. `Trial/Rules/RoughHorizonOne.lean`: the exact least two-action level and power
+at horizon one in the low-softness regime (`leastInf_two_one_of_low`), the exact power in every
+regime (`leastPowerBound_two_one_all_regimes`), rational pace comparisons and the high-regime
+level sandwich (`leastLevelBound_two_one_high_sandwich_of_factor_lt`).
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
