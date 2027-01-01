@@ -1953,6 +1953,7 @@ import Trial.Rules.RoughErrorCalculus
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenBoundary
 import Trial.Rules.RoughEvenGrows
+import Trial.Rules.RoughExactCap
 import Trial.Rules.RoughExactCollapse
 import Trial.Rules.RoughExactSupremum
 import Trial.Rules.RoughExpInterval

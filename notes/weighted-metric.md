@@ -2181,8 +2181,8 @@ certified two-action bound whenever the tilt exponent is at least one
 `m10Pace` and strictly better when the cap is below `min s 2`
 (`dualScalarPace_lt_m10Pace_of_cap_lt`, `dualScalarPace_lt_m10Pace_of_ratio_ge_two`). Whether
 the least two-action high-β sequences equal `(1 + 2β)^n ε₀` or one of these upper bounds is now
-settled for `β ≥ 1/10` by the `6/5` cap (`RoughStripCertificate`); the range `β < 1/10` and the
-exact scalar supremum remain open.
+settled for `β ≥ (yStar − 2)/4` by the exact scalar supremum (`RoughExactCap`); the range
+`β < (yStar − 2)/4` remains open.
 
 **New on main (two-action high-β bounds: rational cap, budget obstruction, tilt threshold, least sequences).**
 `Trial/Rules/RoughRationalTwoAction.lean`: the degree-five exponential truncation gives the
@@ -2297,6 +2297,16 @@ the logarithmic-mean bound for `0 < w < 1` (`three_mul_one_sub_lt_logMeanUpper_m
 the strict partial-sum bound `sum_range_lt_log_div`) and makes the strip-certificate reduction
 strict: `pairU t w < 11/10` (`pairU_lt_eleven_div_ten`) and `pairValue t w < 6/5`
 (`pairValue_lt_six_div_five`) for every `t > 0`, `0 < w ≤ 1`, so the `6/5` cap is not attained.
+
+**New on main (the exact two-action supremum).** `Trial/Rules/RoughExactCap.lean` proves the
+sharp two-variable certificate (`cert`, `cert_nonneg`) by reducing to the convex quadratic
+discriminant `pP = pF * pA − 4x²`, whose second derivative is positive (`pP2_nonneg` via the
+polynomial `qStar` and explicit Taylor/Bernstein/SOS certificates `qR_nonneg`, `q0_nonneg`); this
+gives `pairU t w ≤ (yStar + 2)/4` (`pairU_le_sharp`) and **`pairValue t w ≤ yStar / 2`**
+(`pairValue_le_yStar_half`). Hence the exact scalar supremum is `sSup PairValueSet = yStar / 2`
+(`sSup_pairValueSet_eq`, `sSup_twoCoeffValueSet_eq`), `ExactCap` holds unconditionally
+(`exactCap`), and the exact least two-action sequences `(1 + 2β)^n ε₀` follow for every
+`β ≥ (yStar − 2)/4` (`leastInf_two_eq_selfPace_of_high_of_root_threshold_le`).
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
