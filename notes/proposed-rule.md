@@ -2126,6 +2126,19 @@ constant. `Trial/Rules/RoughSharpJensenRatio.lean`: ratio parameterisation
 lies in `{m, M}` and its mean is the logarithmic mean. `Trial/Rules/RoughPersonLevelJensenTables.lean`:
 generic interfaces `UniformLogGap` and `UniformLevelIGap` give `Team.person_level_tables_of_uniformGap`
 and `Team.person_level_tables_count_range_of_uniformLogGap` for any valid Jensen drift bound.
+`Trial/Rules/RoughSharpJensenFixedMean.lean`: the sharper mean-dependent chord bound
+`SharpFixedMean.expect_log_gap_le_chord`, equality exactly for support in `{m, M}`
+(`expect_log_gap_eq_chord_iff`) and attainment at every prescribed mean by the endpoint law
+(`endpointLaw_attains`), with level-`I` and finite-sum forms.
+`Trial/Rules/RoughSharpJensenMinimality.lean`: the sharp constants are the least possible uniform
+bounds (`SharpTable.uniformLogGap_iff_optimalLogGap_le`,
+`uniformLevelIGap_iff_sharpLevelDrift_le`), and the sharp drift is strictly below the full level
+range (`sharpLevelDrift_lt_levelI_range`). `Trial/Rules/RoughSharpJensenMeasure.lean`: a Mathlib
+measure bridge (`SharpMeasureBridge.integral_log_gap_le_optimal_finitePushforward`,
+`integral_log_gap_le_optimal_finiteProbabilityPushforward`) with endpoint Dirac laws attaining the
+bound (`optimalEndpointDiracMeasure_attains`). `Trial/Rules/RoughSharpJensenFunctional.lean`:
+scaling, endpoint-swap, derivative and removable-singularity limits of the two-point functional
+(`SharpFunctional.optimalLogGap_swap`, `hasDerivAt_ratioGapParameter`).
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
@@ -2570,9 +2583,10 @@ lotteries: `HierOverseerConvexity`.) Common tables for a person's count and leve
 (`RoughPersonPowerTables`, `RoughPersonPowerAdapter`, `RoughPersonLevelTables`,
 `RoughPersonLevelRange`; zero-drift additive level tables fail by `RoughPersonLevelJensen`); the
 sharp universal Jensen drift is on main (`RoughSharpJensenUniversal`, `RoughSharpJensenRatio`,
-`RoughSharpJensenEquality`, `RoughPersonLevelJensenTables`, with the sharp count-range table
-`person_level_tables_count_range_optimal`). The long-term power and the overseer with different
-models, and a continuum of states remain open.
+`RoughSharpJensenEquality`, `RoughSharpJensenFixedMean`, `RoughSharpJensenMinimality`,
+`RoughSharpJensenMeasure`, `RoughSharpJensenFunctional`, `RoughPersonLevelJensenTables`, with the
+sharp count-range table `person_level_tables_count_range_optimal`). The long-term power and the
+overseer with different models, and a continuum of states remain open.
 
 ### 9.10 Doing and allowing, and the known test cases for side effects
 

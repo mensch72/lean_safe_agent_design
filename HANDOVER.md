@@ -538,6 +538,19 @@ relationship between the two gammas narrowly?"
   `Trial/Rules/RoughPersonLevelJensenTables.lean`: generic `UniformLogGap`/`UniformLevelIGap`
   interfaces with `Team.person_level_tables_of_uniformGap` and
   `Team.person_level_tables_count_range_of_uniformLogGap`.
+  `Trial/Rules/RoughSharpJensenFixedMean.lean`: fixed-mean chord bound
+  `SharpFixedMean.expect_log_gap_le_chord`, equality iff
+  `expect_log_gap_eq_chord_iff`, endpoint-law sharpness `endpointLaw_attains`, level-`I` and
+  finite-sum forms.
+  `Trial/Rules/RoughSharpJensenMinimality.lean`: least uniform constants
+  `SharpTable.uniformLogGap_iff_optimalLogGap_le`,
+  `uniformLevelIGap_iff_sharpLevelDrift_le`, and strict improvement over the range
+  `sharpLevelDrift_lt_levelI_range`.
+  `Trial/Rules/RoughSharpJensenMeasure.lean`: Mathlib measure bridge
+  `SharpMeasureBridge.integral_log_gap_le_optimal_finitePushforward` and
+  `optimalEndpointDiracMeasure_attains`.
+  `Trial/Rules/RoughSharpJensenFunctional.lean`: scaling, swap, derivative and limit lemmas in
+  `SafeAgents.SharpFunctional` (`optimalLogGap_swap`, `hasDerivAt_ratioGapParameter`).
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,
