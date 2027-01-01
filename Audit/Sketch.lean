@@ -1745,12 +1745,15 @@ import Trial.Rules.EndlessWeightedBranchingSymmetry
 import Trial.Rules.EndlessWeightedCyclicAdjointDuality
 import Trial.Rules.EndlessWeightedCyclicCoupling
 import Trial.Rules.EndlessWeightedCyclicDirichlet
+import Trial.Rules.EndlessWeightedCyclicDiscountAsymptotics
 import Trial.Rules.EndlessWeightedCyclicEntropicTropical
 import Trial.Rules.EndlessWeightedCyclicFixedLattice
 import Trial.Rules.EndlessWeightedCyclicInverse
 import Trial.Rules.EndlessWeightedCyclicJensen
 import Trial.Rules.EndlessWeightedCyclicKernel
+import Trial.Rules.EndlessWeightedCyclicMinimax
 import Trial.Rules.EndlessWeightedCyclicMonotoneIteration
+import Trial.Rules.EndlessWeightedCyclicOccupancyConservation
 import Trial.Rules.EndlessWeightedCyclicOperator
 import Trial.Rules.EndlessWeightedCyclicOrder
 import Trial.Rules.EndlessWeightedCyclicPositiveMaximum
@@ -1759,6 +1762,8 @@ import Trial.Rules.EndlessWeightedCyclicRotation
 import Trial.Rules.EndlessWeightedCyclicSharpness
 import Trial.Rules.EndlessWeightedCyclicStructured
 import Trial.Rules.EndlessWeightedCyclicTheory
+import Trial.Rules.EndlessWeightedCyclicTropicalConvergence
+import Trial.Rules.EndlessWeightedCyclicTropicalConvergenceExample
 import Trial.Rules.EndlessWeightedDeterministicBridge
 import Trial.Rules.EndlessWellFoundedRooms
 import Trial.Rules.FinestState

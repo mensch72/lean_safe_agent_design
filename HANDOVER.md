@@ -494,6 +494,16 @@ relationship between the two gammas narrowly?"
   bounds, contraction and fixed-point existence/uniqueness.
   `EndlessWeightedCyclicMonotoneIteration.lean`: monotone bottom/top box iterates, least/greatest
   criteria, contraction convergence and exact one-room example.
+  `EndlessWeightedCyclicTropicalConvergence.lean`: soft/tropical Bellman disturbance bound,
+  fixed-point error `ρ |log p| / (β (1−ρ))`, uniform `O(log n / β)` bound and convergence.
+  `EndlessWeightedCyclicTropicalConvergenceExample.lean`: uniform weights and two-room example at
+  `β = log 2` with explicit error bound.
+  `EndlessWeightedCyclicOccupancyConservation.lean`: expected visits, lifetime, hitting/killing
+  probabilities, conservation identities and two-room example.
+  `EndlessWeightedCyclicDiscountAsymptotics.lean`: Neumann partial sums, norm remainders, Taylor
+  expansions and two-cycle `λ → 1` average limit.
+  `EndlessWeightedCyclicMinimax.lean`: Sion mixed saddle/determinacy, cyclic lower/upper Bellman
+  operators, saddle fixed points and matching-pennies mixing example.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

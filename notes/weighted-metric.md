@@ -1451,6 +1451,25 @@ existence/uniqueness of soft and tropical fixed points. `EndlessWeightedCyclicMo
 proves monotonicity of lower/upper box iterates, order bounds against every fixed point, least and
 greatest fixed-point criteria from convergent iteration, contraction convergence and an exact
 one-room numerical example.
+
+**New on main (weighted cyclic rooms: zero-temperature convergence, occupancy conservation, discount expansions, minimax games).**
+`Trial/Rules/EndlessWeightedCyclicTropicalConvergence.lean` proves the uniform soft/tropical
+Bellman disturbance bound, the fixed-point error bound `ρ |log p| / (β (1 − ρ))` for positive rows
+bounded below by `p`, convergence of soft fixed points to the tropical fixed point, and a uniform
+`O(log n / β)` specialization (`tendsto_softFixedPoint_tropical`,
+`uniform_fixedPoint_error_bound`). `EndlessWeightedCyclicTropicalConvergenceExample.lean` gives the
+`M8` variant with `uniformWeights`, a two-room example at `β = log 2`, and the quantitative bound
+with explicit constants. `EndlessWeightedCyclicOccupancyConservation.lean` defines expected visits,
+lifetime, hitting and killing probabilities, proves conservation identities
+(`hittingProbability_add_killingProbability`, `discountedOccupation_dotProduct_exits`),
+occupancy formulas for affine fixed points, and a two-room numerical example.
+`EndlessWeightedCyclicDiscountAsymptotics.lean` proves the finite Neumann partial-sum identities
+(`one_sub_mul_neumannPartial`, `neumannPartial_mul_one_sub`), norm remainder bounds, Taylor
+partials and discount-value limits, with a two-cycle example whose `λ → 1` limit is the cycle
+average. `EndlessWeightedCyclicMinimax.lean` formalizes finite zero-sum matrix games via Sion's
+theorem (`exists_mixed_saddle`, `lowerValue_eq_upperValue_of_saddle`), cyclic lower/upper Bellman
+operators and saddle fixed points, recovery of the weighted cyclic operator against a committed
+mixed successor row, and matching-pennies where mixing strictly helps.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
