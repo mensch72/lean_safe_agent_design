@@ -1697,8 +1697,11 @@ import Trial.Rules.LedgerSoft
 import Trial.Rules.LedgerTwoPersonHalf
 import Trial.Rules.LedgerTwoPersonLimsup
 import Trial.Rules.LedgerTwoPersonMetric
+import Trial.Rules.LedgerTwoPersonNormalForm
 import Trial.Rules.LedgerTwoPersonOffers
+import Trial.Rules.LedgerTwoPersonRadialExact
 import Trial.Rules.LedgerTwoPersonRadialTwo
+import Trial.Rules.LedgerTwoPersonSlack
 import Trial.Rules.LedgerTwoPersonSmallHorizons
 import Trial.Rules.LedgerTwoPersonStructure
 import Trial.Rules.LedgerTwoPersonSynthesis

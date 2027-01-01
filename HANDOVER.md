@@ -397,6 +397,12 @@ relationship between the two gammas narrowly?"
   supremum/limsup of normalized origin values (`isLeast_uniformConstantFromTwo`,
   `leastConstantFromTwo_eq_asymptotic_or_exists`). `LedgerTwoPersonRadialTwo.lean`: shift offers
   and quadratic centred-line certificate (`min_oneValue_center_le_of_certificate`).
+  `LedgerTwoPersonNormalForm.lean`: exhaustive shift normal form of offers, compactness and
+  attainment of the one-step supremum (`exists_optimal_offer`, `lipschitz_value`,
+  `continuous_value`). `LedgerTwoPersonRadialExact.lean`: exact two-step value on every nonzero
+  centred state (`value_two_center_eq_of_ne`, `radialValue_two_eq_of_ne`).
+  `LedgerTwoPersonSlack.lean`: slack upper bound (`value_le_of_slack`), exact radial saturation
+  `radialValue_eq_abs_of_slack` and `radialValue_le_max_abs_horizon`.
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,

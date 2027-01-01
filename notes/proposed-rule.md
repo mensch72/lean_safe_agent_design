@@ -1343,6 +1343,23 @@ are not superadditive under horizon concatenation (`not_origin_superadditive`).
 (`shiftOffer`) and a quadratic centred-line certificate that no offer makes both one-step
 continuation values exceed `K` (`min_oneValue_center_le_of_certificate`).
 
+**New on main (two-person values: shift normal form, exact two-step radial value, slack bound).**
+`Trial/Rules/LedgerTwoPersonNormalForm.lean`: a valid two-action offer is completely described by
+its lot probability and four shortfall shifts (`ShiftData`); the description is exhaustive
+(`exists_shiftData_of_within`, `nextValues_eq_shiftValues`) and `value_succ_eq_sSup_shiftValues`.
+The valid shift vectors form a compact set (`isCompact_validVectors`), so every one-step supremum
+is attained (`exists_sSup_shiftValues_eq`, `exists_optimal_shiftData`, `exists_optimal_offer`,
+`value_succ_mem_nextValues`), and `value G n` is 1-Lipschitz and continuous (`lipschitz_value`,
+`continuous_value`). `Trial/Rules/LedgerTwoPersonRadialExact.lean`: the exact two-step value at
+every nonzero centred state is `4G − |h| − 2G √(3 − 2|h|/G)` for `|h| ≤ G` and `|h|` for
+`|h| ≥ G` (`value_two_center_eq_of_pos_of_le`, `value_two_center_diagonal`,
+`value_two_center_eq_of_ge`, `value_two_center_eq_of_ne`, `radialValue_two_eq_of_ne`).
+`Trial/Rules/LedgerTwoPersonSlack.lean`: if both coordinates of `D` are at most `K` and the total
+slack satisfies `(K − D₁) + (K − D₂) ≥ n G`, then `value G n D ≤ K` (`value_le_of_slack`); on the
+centred line this gives exact saturation `radialValue G n h = |h|` once `n G ≤ 2|h|`
+(`radialValue_eq_abs_of_slack`) and the linear-in-horizon bound
+`radialValue G n h ≤ max |h| (n G / 2)` (`radialValue_le_max_abs_horizon`).
+
 **New on main (selection among fitting behaviours).** `Trial/Rules/EndlessHarmSelection.lean`: a
 general least-value API (`PicksLeastValueOn`, `PicksLeastValue`, `PicksLeastValueAt`,
 `PicksLeastFitting`, `LeastFittingBehaviours`, `PicksLeastFittingIndex`, `PicksLeastThenFittingIndex`,
@@ -2525,7 +2542,9 @@ What this means for the other parts of the rule:
   in `LedgerTwoPersonMetric` and `LedgerTwoPersonStructure`; the asymptotic characterisation of
   the open `n ≥ 2` constant is `LedgerTwoPersonLimsup` (`leastConstantFromTwo` equals the
   supremum of normalized origin values, either a finite-horizon maximum or the limsup) and the
-  centred-line certificate is `LedgerTwoPersonRadialTwo`. A policy-dependent
+  centred-line certificate is `LedgerTwoPersonRadialTwo`, with the exhaustive offer normal form
+  `LedgerTwoPersonNormalForm`, the exact two-step radial values `LedgerTwoPersonRadialExact` and
+  the slack bound `LedgerTwoPersonSlack`. A policy-dependent
   reading of the contribution to harm where situations recur and a least-value pick are in
   `Trial/Rules/EndlessHarm.lean` (`three_policyHarm_fits_and_unique_least_pick`); a general
   sentence that picks one of several behaviours that fit is on main: general least-value selection
