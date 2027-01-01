@@ -1854,6 +1854,10 @@ exponents five and six to prove strict budget-three < budget-four separations at
 `RoughCapFourSymmetricMaxTwo.lean` completes the symmetric four-entry exponent-two maximum
 classification: unique critical root, derivative signs, critical-value `gTwo`, rational
 maximizer/value bounds, and a lower witness strictly improving `36/5`.
+`Trial/Rules/RoughCapFourThreeHighRefined.lean` refines the exponent-five/six lower witnesses
+using nine-decimal approximations to the certified two-level maximizers, proving strict
+improvements and sharpened brackets at both exponents and the ordering
+`sharpMenuConstant 3 5 < sharpMenuConstant 3 6`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

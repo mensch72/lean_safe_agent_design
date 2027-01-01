@@ -668,6 +668,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFourThreeHighSeparation.lean`: budget-three < budget-four separations at exponents 5/6.
   `RoughCapFourSymmetricMaxTwo.lean`: complete symmetric four-entry exponent-two maximum and
   improved witness beyond `36/5`.
+  `RoughCapFourThreeHighRefined.lean`: refined exponent-five/six witnesses and brackets.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
