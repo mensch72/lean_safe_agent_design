@@ -81,7 +81,10 @@ import Trial.AxiomPool.OthersDiscountedLimit
 import Trial.AxiomPool.OthersDiscountedSaddle
 import Trial.AxiomPool.OthersDummySides
 import Trial.AxiomPool.OthersEnergyGames
+import Trial.AxiomPool.OthersEnergyHistoryDeterminacy
+import Trial.AxiomPool.OthersEnergyHistoryMax
 import Trial.AxiomPool.OthersEnergyPotential
+import Trial.AxiomPool.OthersEnergyPotentialHistory
 import Trial.AxiomPool.OthersFiniteHorizonMeanPayoff
 import Trial.AxiomPool.OthersFiniteMatrixObstruction
 import Trial.AxiomPool.OthersFixedReachable
@@ -92,6 +95,7 @@ import Trial.AxiomPool.OthersGeneralDummy
 import Trial.AxiomPool.OthersHistoryEnergy
 import Trial.AxiomPool.OthersHistoryMeanPayoff
 import Trial.AxiomPool.OthersHistoryOptimality
+import Trial.AxiomPool.OthersHistoryStrategySemantics
 import Trial.AxiomPool.OthersIndependentVertex
 import Trial.AxiomPool.OthersInfiniteOptions
 import Trial.AxiomPool.OthersInfiniteOptionsCompact

@@ -424,6 +424,11 @@ relationship between the two gammas narrowly?"
   `profileValue_swapNegArena`. `OthersReachableDomainAudit.lean`:
   `m9SCC_max_optimality_against_history`. `OthersMeanPayoffHistoryOptimality.lean`:
   `exists_max_strategy_history_optimal`, `exists_min_strategy_history_optimal`.
+  `OthersEnergyHistoryDeterminacy.lean`: `memoryless_energy_determinacy`,
+  `historyMinWinning_iff_memorylessMinWinning`. `OthersEnergyHistoryMax.lean`:
+  `exists_memoryless_historySafe_of_historySafe`. `OthersEnergyPotentialHistory.lean`:
+  `exists_maxPotential_iff_exists_global_historySafe`. `OthersHistoryStrategySemantics.lean`:
+  `residualHistory_append`.
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

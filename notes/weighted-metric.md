@@ -1679,6 +1679,30 @@ Cesàro averages, and every play following `τ` at Min states satisfies `limsup 
 (`exists_max_strategy_history_optimal`, `exists_min_strategy_history_optimal`). So the memoryless
 strategies are optimal against arbitrary history-dependent opponents.
 
+**New on main (energy games against arbitrary history-dependent opponents).**
+`Trial/AxiomPool/OthersEnergyHistoryDeterminacy.lean`: finite-history strategy API
+(`HistoryStrategy`, `FollowsHistory`, `HistoryMaxSafe`, `HistoryMinForce`, `HistoryMaxWinning`,
+`MemorylessMaxWinning`, `HistoryMinWinning`, `MemorylessMinWinning`); history-dependent Max
+winning implies memoryless Max winning (`memorylessMaxWinning_of_historyMaxWinning`,
+`historyMaxWinning_iff_memorylessMaxWinning`) and equals `0 ≤ maxMinValue G s`
+(`memorylessMaxWinning_iff_nonneg_maxMinValue`); dually, history-dependent Min forcing of
+arbitrarily negative partial sums implies memoryless Min forcing
+(`memorylessMinWinning_of_historyMinWinning`, `historyMinWinning_iff_memorylessMinWinning`) and
+equals `maxMinValue G s < 0` (`memorylessMinWinning_iff_neg_maxMinValue`); hence the energy game
+is determined with memoryless strategies (`memoryless_energy_determinacy`,
+`history_energy_determinacy`, exclusivity `memoryless_energy_winners_exclusive`,
+`history_energy_winners_exclusive`). `Trial/AxiomPool/OthersEnergyHistoryMax.lean`: the earlier
+Max-only form (`exists_memoryless_historySafe_of_historySafe`,
+`exists_memoryless_safe_against_historyMin`). `Trial/AxiomPool/OthersEnergyPotentialHistory.lean`:
+potentials and certificates (`maxPotential_iff_exists_maxLowerCertificate_zero`,
+`strictMinPotential_iff_exists_minUpperCertificate_neg`,
+`exists_global_historySafe_of_maxPotential`, `exists_maxPotential_iff_exists_global_historySafe`),
+including the fixed-strategy reachable arena (`allReachableClosedWalksNonNeg_fixedMaxReachableArena`,
+`exists_maxPotential_fixedMaxReachableArena_of_historySafe`).
+`Trial/AxiomPool/OthersHistoryStrategySemantics.lean`: start-history semantics and residual
+strategies (`historyMaxSafe_toStartHistory_iff`, `startHistoryMinValid_toStartHistory`,
+`residualHistory_append`, `startHistoryMaxValidFrom_residualHistory`).
+
 
 ### 7.4 A model that is only roughly right
 
@@ -2909,8 +2933,9 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   (`OthersRestrictedArena`) and the compatible negative cycle lemma (`OthersHistoryOptimality`).
   One-sided optimality against arbitrary history-dependent opponents is now on main
   (`OthersMeanPayoffHistoryOptimality`, `OthersClosedWalkOptimality`, `OthersFixedReachable`,
-  `OthersCesaroDual`, `OthersReachableDomainAudit`). Still open are two-player energy games
-  against history-dependent opponents in general; further on main:
+  `OthersCesaroDual`, `OthersReachableDomainAudit`), and the two-player energy game is determined
+  with memoryless strategies (`OthersEnergyHistoryDeterminacy`, `OthersEnergyHistoryMax`,
+  `OthersEnergyPotentialHistory`, `OthersHistoryStrategySemantics`); further on main:
   one-controller arbitrary finite arenas
   (`OthersOneControllerMeanPayoff`, `OthersOneOwnerMeanPayoff`), the two-state cycle-mean formula
   (`OthersTwoStateGeneral`) and the discounted periodic limits (`OthersDiscountedDeterminacy`), and
