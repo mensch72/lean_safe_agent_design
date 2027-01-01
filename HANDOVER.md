@@ -708,6 +708,9 @@ relationship between the two gammas narrowly?"
   with gap `16368123031/495217819178`.
   `RoughCapFourThreeNearOptimal.lean`: four-entry exponent-three cap
   `35079820031/25000000000` and width-`≈1.22e-11` symmetric bracket.
+  `RoughCapFourFiveThreeTight.lean`: five-entry exponent-three cap tightened to `59/40`,
+  packaged `MenuMeanBound (Fin 5) 5 3 (59/40)` and improved five/six gap
+  `574971370209/9904356383560`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

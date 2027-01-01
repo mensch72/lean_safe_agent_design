@@ -2015,6 +2015,7 @@ import Trial.Rules.RoughCapFourFiveCap
 import Trial.Rules.RoughCapFourFiveSixTwoOptimized
 import Trial.Rules.RoughCapFourFiveThreeBelow
 import Trial.Rules.RoughCapFourFiveThreeSharp
+import Trial.Rules.RoughCapFourFiveThreeTight
 import Trial.Rules.RoughCapFourFiveThreeWitness
 import Trial.Rules.RoughCapFourFiveTwoBelow17939
 import Trial.Rules.RoughCapFourFiveTwoSeparation
