@@ -669,6 +669,10 @@ relationship between the two gammas narrowly?"
   `RoughCapFourSymmetricMaxTwo.lean`: complete symmetric four-entry exponent-two maximum and
   improved witness beyond `36/5`.
   `RoughCapFourThreeHighRefined.lean`: refined exponent-five/six witnesses and brackets.
+  `RoughCapFourTwoCapTighter.lean`: four-action exponent-two cap `54776759/40000000`.
+  `RoughCapFourSymmetricTwoSharp.lean`: width-`10⁻¹⁴` symmetric two maximum bounds.
+  `RoughCapFourHighSixWitness.lean`: improved exponent-six four-entry witness and separation.
+  `RoughCapFourFiveThreeWitness.lean`: improved five-entry exponent-three witness.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

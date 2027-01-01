@@ -1858,6 +1858,19 @@ maximizer/value bounds, and a lower witness strictly improving `36/5`.
 using nine-decimal approximations to the certified two-level maximizers, proving strict
 improvements and sharpened brackets at both exponents and the ordering
 `sharpMenuConstant 3 5 < sharpMenuConstant 3 6`.
+
+**New on main (four/five-action budget: tighter exponent-two cap, sharp symmetric-two bounds, sharper exponent-six/five-entry witnesses).**
+`Trial/Rules/RoughCapFourTwoCapTighter.lean` refines the four-entry exponent-two positive
+certificate to `94776759/80000000` and coefficient-sum cap `54776759/40000000`, strictly below
+`68471/50000`, with packaged `MenuMeanBound (Fin 4) 4 2` and explicit bracket.
+`RoughCapFourSymmetricTwoSharp.lean` localizes the symmetric four-entry exponent-two maximizer to
+an interval of width `10⁻¹⁴`, improves the lower witness and upper bound, and brackets
+`sharpMenuConstant 4 2` tightly. `RoughCapFourHighSixWitness.lean` certifies the improved
+four-entry exponent-six witness `(1,42/25,42/25,42/25)` with clean milestone `17731/12500`,
+strengthening the budget-three/budget-four separation at exponent six.
+`RoughCapFourFiveThreeWitness.lean` certifies the sharper five-entry exponent-three witness
+`(1,27/8,27/8,27/8,27/8)` with exact value `31553899/21405035 ≈ 1.474134`, improving `6941/4709`
+and proving separator `199/135`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
