@@ -2079,6 +2079,7 @@ import Trial.Rules.RoughCapFourFourOrdered
 import Trial.Rules.RoughCapFourFourRefine
 import Trial.Rules.RoughCapFourFourSharpen
 import Trial.Rules.RoughCapFourFourSixCap
+import Trial.Rules.RoughCapFourFourSixGlobalMajorantM8
 import Trial.Rules.RoughCapFourFourSixSymmetric
 import Trial.Rules.RoughCapFourFourSixSymmetricMax
 import Trial.Rules.RoughCapFourFourteenTwoMerge

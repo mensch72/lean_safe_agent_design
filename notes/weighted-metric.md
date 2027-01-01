@@ -2104,6 +2104,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTwoActionFourteenTight.lean` proves the pairU 13 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 14` with bracket width below `10⁻¹⁹`.
 **New on main (first four-action exponent-six cap `77/50`).**
 `Trial/Rules/RoughCapFourFourSixCap.lean` proves the exponent-six positive scalar cap `127/100`, universal negative bound `27/200`, packages `MenuMeanBound (Fin 4) 4 6 (77/50)`, `UniversalMenuBound 4 6 (77/50)`, and `sign_case_cap_certificate`; no symmetric exponent-six witness yet.
+**New on main (four-action exponent-six cap tightened to `38459/25000`).**
+`Trial/Rules/RoughCapFourFourSixGlobalMajorantM8.lean` proves the positive scalar cap `5/4` and negative cap `13459/100000`, yielding `MenuMeanBound (Fin 4) 4 6 (38459/25000)`, `UniversalMenuBound 4 6 (38459/25000)`, `sharpMenuConstant_four_six_lt_77_50_m8`, and an improved bracket against the symmetric witness.
 **New on main (walk scale refined to `1238967036/1131108215`).**
 `Trial/Rules/LedgerTwoPersonWalkEight1238967036.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `1238967036/1131108215`, proves the walk constant `297082997292268738055484645531663879737252712153309307005552276/473760765495818237113845669028935937883381394142860404686046875` and policy constant `74270749323067184513871161382915969934313178038327326751388069/473760765495818237113845669028935937883381394142860404686046875`, and strictly improves the `1184396087/1081287964` no-lot lower bound.
 **New on main (twenty-four-entry exponent-two bracket below `10⁻³⁴`).**
