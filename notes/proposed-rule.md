@@ -1438,8 +1438,8 @@ exceeds both `|h|` and the horizon-two value there
 `Trial/Rules/LedgerTwoPersonShiftFamilyLower.lean`: the three-parameter family `familyOffer`, the
 explicit `unitOffsetOffer`, `1649/1600 ≤ radialValue 1 3 1`, `1 < radialValue 1 3 1` and
 `radialValue 1 2 1 < radialValue 1 3 1` (`unitOffset_lower`, `one_lt_radialValue_three_one`,
-`radialValue_two_lt_radialValue_three_one`). The exact value at `h = 1/2` and the least constant
-`leastConstantFromTwo` remain open.
+`radialValue_two_lt_radialValue_three_one`). The exact value at `h = 1/2` is settled below; the
+least constant `leastConstantFromTwo` remains open.
 
 **New on main (two-person values: three-coordinate normal form and a quadratic upper bound).**
 `Trial/Rules/LedgerTwoPersonReducedNormalForm.lean`: the five `ShiftVector` coordinates reduce to
@@ -1455,7 +1455,7 @@ horizon-two branch has the quadratic majorant `(4/9) t² + 9/16` (`radialTwoUnit
 (`radialValue_three_half_le_113_144`, `radialValue_three_half_lt_29_32`,
 `radialValue_three_half_bounds_113_144`), and `radialValue 1 3 (11/16) ≤ 509/576`,
 `radialValue 1 3 1 ≤ 161/144` (`radialValue_three_eleven_sixteenths_le_509_576`,
-`radialValue_three_one_le_161_144`). The exact value at `h = 1/2` remains open.
+`radialValue_three_one_le_161_144`). The exact value at `h = 1/2` is settled below.
 
 **New on main (two-person values: quartic horizon-three upper bound at `h = 1/2`).**
 `Trial/Rules/LedgerTwoPersonQuarticHalf.lean`: the quartic majorant
@@ -1470,7 +1470,7 @@ average of the quartic majorant is `quarticOfferAvg p d ≤ 47/60` (`quarticOffe
 `radialValue_three_half_le_47_60`, `radialValue_three_half_lt_113_144`). So
 `(7 − √31)/2 ≤ radialValue 1 3 (1/2) ≤ 47/60`. The constant `47/60` is attained by the fair cross
 offer for the quartic average (`quarticOfferAvg_bound_sharp`), so this certificate cannot be
-improved without changing the pointwise majorant. The exact value at `h = 1/2` remains open.
+improved without changing the pointwise majorant. The exact value at `h = 1/2` is settled below.
 
 **New on main (two-person values: oriented reduction at `h = 1/2`).**
 `Trial/Rules/LedgerTwoPersonCenteredThreeUpper.lean`: writes `r h = radialTwoFormula 1 h` and
@@ -1482,6 +1482,22 @@ A valid offer has `|(a + b)/2| + |(a − b)/2| ≤ 1` (`diamond_of_valid`), and 
 `obj p (s − Δ) (s + Δ) ≤ ψ (1/2 − (1 − p)Δ) + (1 − p) min (ψ (1/2 + pΔ) − ψ (1/2 − (1 − p)Δ)) 1 − 1/2`
 (`obj_oriented_bound`). Thus the sharp bound `(7 − √31)/2` at `h = 1/2` is reduced to a
 two-variable inequality in `(p, Δ)`; that last inequality is not proved in this file.
+
+**New on main (two-person values: the exact horizon-three value at `h = 1/2`).**
+`Trial/Rules/LedgerTwoPersonCenteredThreeBranch.lean` proves the branch certificates in the
+square-root coordinate `X = sqrt (3 − 2h)`: the central certificates
+`positive_central_certificate` and `positive_above_certificate`, the negative-`A` active branch
+`negActive_le_constant`, and the saturated-`B` active branch `highActive_le_constant`.
+`Trial/Rules/LedgerTwoPersonCenteredThreeCases.lean` proves the `A ≥ 0` cases of the oriented
+two-variable inequality: `positive_cross_case`, `positive_boundary_case` (for `B ≤ 1`) and
+`saturated_cross_case`, `saturated_boundary_case` (for `B ≥ 1`), with the explicit scalar
+certificates `positive_cross_certificate`, `positive_boundary_certificate` and the rational
+function `saturatedF`. `Trial/Rules/LedgerTwoPersonCenteredThreeExact.lean` completes the
+remaining negative-`A` regime (`negative_case_min_le`) and assembles
+`oriented_two_var_bound`, `radialValue_three_half_le_centeredThreeConstant` and, with the existing
+lower bound, `radialValue_three_half_eq_centeredThreeConstant`:
+`radialValue 1 3 (1/2) = (7 − √31)/2` exactly. The least constant `leastConstantFromTwo` remains
+open.
 
 
 
@@ -2671,7 +2687,8 @@ What this means for the other parts of the rule:
   centred-line certificate is `LedgerTwoPersonRadialTwo`, with the exhaustive offer normal form
   `LedgerTwoPersonNormalForm`, the exact two-step radial values `LedgerTwoPersonRadialExact` and
   the slack bound `LedgerTwoPersonSlack`; the exact horizon-three origin value is
-  `LedgerTwoPersonThreeExact`, the exact horizon-two value at every state
+  `LedgerTwoPersonCenteredThreeExact` (`radialValue_three_half_eq_centeredThreeConstant`, the
+  exact value at `h = 1/2`), `LedgerTwoPersonThreeExact`, the exact horizon-two value at every state
   `LedgerTwoPersonHorizonTwoGeneral`, slack sharpness `LedgerTwoPersonSlackSharpness` and
   restricted first offers `LedgerTwoPersonStructuralSeparation`. A policy-dependent
   reading of the contribution to harm where situations recur and a least-value pick are in
