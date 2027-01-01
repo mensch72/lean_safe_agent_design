@@ -88,6 +88,7 @@ import Trial.AxiomPool.OthersFourVotePlay
 import Trial.AxiomPool.OthersGeneralDummy
 import Trial.AxiomPool.OthersHistoryEnergy
 import Trial.AxiomPool.OthersHistoryMeanPayoff
+import Trial.AxiomPool.OthersHistoryOptimality
 import Trial.AxiomPool.OthersIndependentVertex
 import Trial.AxiomPool.OthersInfiniteOptions
 import Trial.AxiomPool.OthersInfiniteOptionsCompact
@@ -96,6 +97,7 @@ import Trial.AxiomPool.OthersInfiniteReach
 import Trial.AxiomPool.OthersInfiniteSafety
 import Trial.AxiomPool.OthersIrrelevantOpponentMeanPayoff
 import Trial.AxiomPool.OthersJoined
+import Trial.AxiomPool.OthersJointProfile
 import Trial.AxiomPool.OthersMajority
 import Trial.AxiomPool.OthersManyInfiniteReach
 import Trial.AxiomPool.OthersManyPlay
@@ -112,10 +114,13 @@ import Trial.AxiomPool.OthersOnePlayerBuchi
 import Trial.AxiomPool.OthersOnePlayerEnergy
 import Trial.AxiomPool.OthersOnePlayerMeanPayoff
 import Trial.AxiomPool.OthersParityTables
+import Trial.AxiomPool.OthersPathPotential
 import Trial.AxiomPool.OthersPlay
+import Trial.AxiomPool.OthersPotentialDomainAudit
 import Trial.AxiomPool.OthersPotentialMeanPayoff
 import Trial.AxiomPool.OthersProfileEnergy
 import Trial.AxiomPool.OthersReadings
+import Trial.AxiomPool.OthersRestrictedArena
 import Trial.AxiomPool.OthersRewardOnlyMeanPayoff
 import Trial.AxiomPool.OthersRobot
 import Trial.AxiomPool.OthersRobotBlind

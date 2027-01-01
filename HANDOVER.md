@@ -412,6 +412,12 @@ relationship between the two gammas narrowly?"
   `normalizedValue_eq_normalizedProfileDiscounted_greedy`. `OthersOneExceptionalMeanPayoff.lean`:
   `maxMinValue_eq_minMaxValue_of_selfLoopsExcept`. `OthersIrrelevantOpponentMeanPayoff.lean`:
   `maxMinValue_eq_minMaxValue_of_minEdgeIrrelevant`, `maxMinValue_eq_minMaxValue_of_maxEdgeIrrelevant`.
+  `OthersPathPotential.lean`: one-sided path potentials and closed-walk certificates
+  (`maxLowerCertificate_of_closedWalks`, `meanPayoff_determinacy_of_potentials_of_allCyclesMean`).
+  `OthersJointProfile.lean`: `exists_optimal_memoryless_profile_cesaro`.
+  `OthersPotentialDomainAudit.lean`: `m8SCC_no_matching_certificates`.
+  `OthersRestrictedArena.lean`: `meanPayoff_determinacy_of_restricted_potentials`.
+  `OthersHistoryOptimality.lean`: `exists_compatibleNegativeCycle`.
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

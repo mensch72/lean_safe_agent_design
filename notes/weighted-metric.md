@@ -1631,6 +1631,33 @@ at its states — or only at states reachable from the start — the game is det
 `maxMinValue_eq_minMaxValue_of_minEdgeIrrelevantFrom` and the Max duals,
 `finite_memoryless_minimax_of_minEdgeIrrelevant`).
 
+**New on main (mean-payoff potentials, certificate domains and joint optimal profiles).**
+`Trial/AxiomPool/OthersPathPotential.lean`: one-sided potentials as infima and suprema of shifted
+finite-path totals (`lowerPotential`, `upperPotential`, `lowerPotential_edge`,
+`maxLowerCertificate_of_bddBelow`, `minUpperCertificate_of_bddAbove`), the closed-walk criterion
+(`maxLowerCertificate_of_closedWalks`, `minUpperCertificate_of_closedWalks`,
+`meanPayoff_determinacy_of_closedWalks`), and potential determinacy on a common-cycle-mean domain
+against arbitrary history-dependent plays (`meanPayoff_determinacy_of_potentials_of_allCyclesMean`).
+`Trial/AxiomPool/OthersJointProfile.lean`: any play following both optimal memoryless strategies
+is the finite profile orbit (`state_eq_play_of_followsBoth`, `action_eq_profileAction_of_followsBoth`,
+`cesaro_eq_profileCesaro_of_followsBoth`), so its Cesàro averages converge to `maxMinValue` and
+its liminf and limsup equal it (`exists_optimal_memoryless_profile_cesaro`,
+`exists_optimal_memoryless_strategy_profile_cesaro`). `Trial/AxiomPool/OthersPotentialDomainAudit.lean`:
+matching lower and upper certificates give liminf = limsup = μ for every play following both
+(`liminf_eq_and_limsup_eq_of_certificates`), and an explicit strongly connected arena has
+`maxMinValue false = 1`, `maxMinValue true = 0` (`m8SCCArena`, `m8SCC_maxMinValue_false_ne_true`)
+with no matching global certificates (`m8SCC_no_matching_certificates`), so strong connectivity
+alone is not a constant-value domain. `Trial/AxiomPool/OthersRestrictedArena.lean`: restriction
+to a subset `D` keeping valid edges inside `D` (`m8RestrictArena`) transports confined plays with
+identical Cesàro averages and transports one-sided and combined certificate guarantees
+(`meanPayoff_determinacy_of_restricted_potentials`,
+`meanPayoff_determinacy_of_restricted_potentials_at_maxMinValue`).
+`Trial/AxiomPool/OthersHistoryOptimality.lean`: a reachable negative closed walk yields a
+compatible simple negative cycle disjoint from a shortest prefix (`CompatibleNegativeCycle`,
+`exists_compatibleNegativeCycle`, `exists_simpleNegativeReachableClosedWalk`). Still open:
+one-sided optimality of the memoryless strategies against arbitrary history-dependent opponents,
+and existence of potentials for every arena.
+
 
 ### 7.4 A model that is only roughly right
 
@@ -2814,8 +2841,13 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   now on main (`OthersMeanPayoffDeterminacy`: `maxMinValue_eq_minMaxValue`), through frozen
   vanishing-discount greedy strategies (`OthersDiscountedSaddle`, `OthersVanishingDiscount`), with
   the one-exceptional-state and irrelevant-opponent subclasses (`OthersOneExceptionalMeanPayoff`,
-  `OthersIrrelevantOpponentMeanPayoff`). Still open are two-player energy games against
-  history-dependent opponents in general; further on main: one-controller arbitrary finite arenas
+  `OthersIrrelevantOpponentMeanPayoff`). Also on main: one-sided path potentials and closed-walk
+  certificates (`OthersPathPotential`), the joint optimal profile corollary (`OthersJointProfile`),
+  the certificate-domain audit (`OthersPotentialDomainAudit`), restricted arenas
+  (`OthersRestrictedArena`) and the compatible negative cycle lemma (`OthersHistoryOptimality`).
+  Still open are one-sided optimality against arbitrary history-dependent opponents and
+  two-player energy games against history-dependent opponents in general; further on main:
+  one-controller arbitrary finite arenas
   (`OthersOneControllerMeanPayoff`, `OthersOneOwnerMeanPayoff`), the two-state cycle-mean formula
   (`OthersTwoStateGeneral`) and the discounted periodic limits (`OthersDiscountedDeterminacy`), and
   finite memoryless determinacy for every two-state arena with arbitrary transitions and rewards
