@@ -1048,6 +1048,18 @@ non-positive weights (`existsUnique_isFixedPt_selfRoomMap_v_one`,
 and `Trial/Rules/EndlessLevelReadingDiscontinuous.lean` shows that a discontinuous weight in `[0,1]`
 realisable by exponential discounts can have no positive fixed point at all
 (`not_exists_positive_fixedPoint_boundaryStepΦ`, `boundaryStepΦ_discounts_realizable`).
+**New on main (two-room chain and non-uniqueness).**
+`Trial/Rules/EndlessChainLevelReadingKernel.lean` extends the level-reading move-law room to the
+two-room chain `upper → lower → edge` with mixed staying laws reading each room's long-term level:
+`chainLevelData`, `MoveCoupledChain`, the fixed-point bridge `moveCoupledChain_fixedPoints`,
+`mixedChain_steady_of_fixedPoints`, `moveCoupledChain_of_fixedPoints`,
+`moveCoupledChain_canonical_iff_fixedPoints`, existence (`moveCoupledChain_exists`,
+`moveCoupledChain_exists_iff_positive_fixedPoints`), uniqueness on `places` under contraction or
+strict monotonicity (`moveCoupledChain_unique_on_places_of_contractionOn`,
+`moveCoupledChain_unique_on_places_of_strictMono_sub`), and the explicit constant-half example
+(`halfChainLowerValue_fixed`, `halfChainUpperValue_fixed`). `Trial/Rules/EndlessChainNonunique.lean`
+gives a continuous `twoFixedΦ` with two positive fixed counts `4/3` and `17/12`, realized by
+positive durations, and `moveCoupled_twoFixedΦ_not_unique`.
 
 ### 7.2 When it is uncertain which of several models holds
 

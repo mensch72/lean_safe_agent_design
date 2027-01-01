@@ -239,6 +239,15 @@ relationship between the two gammas narrowly?"
   `EndlessLevelReadingDiscontinuous.lean`: a non-continuous weight in `[0,1]` realisable by
   exponential discounts gives no positive fixed point
   (`not_exists_positive_fixedPoint_boundaryStepΦ`, `boundaryStepΦ_discounts_realizable`).
+  `EndlessChainLevelReadingKernel.lean`: the two-room chain with mixed staying laws reading each
+  room's long-term level (`mixedChainData`, `chainLevelData`, `MoveCoupledChain`), the bridge
+  `moveCoupledChain_fixedPoints`, `mixedChain_steady_of_fixedPoints`,
+  `moveCoupledChain_of_fixedPoints`, `moveCoupledChain_canonical_iff_fixedPoints`, existence
+  `moveCoupledChain_exists` and `moveCoupledChain_exists_iff_positive_fixedPoints`, uniqueness
+  `moveCoupledChain_unique_on_places_of_contractionOn` / `_strictMono_sub`, and the constant-half
+  example `halfChainLowerValue_fixed`, `halfChainUpperValue_fixed`.
+  `EndlessChainNonunique.lean`: continuous `twoFixedΦ` with two positive fixed counts `4/3` and
+  `17/12` realized by positive durations, giving `moveCoupled_twoFixedΦ_not_unique`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

@@ -1634,6 +1634,8 @@ import Trial.Rules.DamageExample
 import Trial.Rules.DamageRule
 import Trial.Rules.DamageSeveral
 import Trial.Rules.EndlessChain
+import Trial.Rules.EndlessChainLevelReadingKernel
+import Trial.Rules.EndlessChainNonunique
 import Trial.Rules.EndlessCommonValue
 import Trial.Rules.EndlessCommonValueAction
 import Trial.Rules.EndlessConstantBaseline
