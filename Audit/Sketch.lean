@@ -2021,6 +2021,7 @@ import Trial.Rules.RoughCapThreeFourThirds
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeHigherExponentWitness
 import Trial.Rules.RoughCapThreeNegativeBound
+import Trial.Rules.RoughCapThreeNegativeMassLemmas
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSharpBudget
 import Trial.Rules.RoughCapThreeSignUpper

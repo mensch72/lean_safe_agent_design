@@ -1663,6 +1663,10 @@ bound: sign/zero criteria `menuCoeff_two_neg_iff`, `menuCoeff_two_pos_iff`,
 `menuCoeff_two_eq_zero_iff`, the universal bound `neg_menuCoeff_two_le_4499_50000` (`4499/50000 <
 1/11`), the two-action exact formula and the rational witness `21/4` giving
 `single_negative_exponent_two_bracket` (`1028/11425` close to the bound).
+`Trial/Rules/RoughCapThreeNegativeMassLemmas.lean` collects exponent-three negative-mass
+estimates: rational polynomial positivity, normalized coefficient bounds `≤ 29/25`, power-mean
+ratio inequalities, the two-element sum-square/cube inequality and the normalized exponent-three
+coefficient formula, providing the foundation for a joint negative-mass cap.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
