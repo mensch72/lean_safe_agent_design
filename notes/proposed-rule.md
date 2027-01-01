@@ -1457,6 +1457,21 @@ horizon-two branch has the quadratic majorant `(4/9) t² + 9/16` (`radialTwoUnit
 `radialValue 1 3 1 ≤ 161/144` (`radialValue_three_eleven_sixteenths_le_509_576`,
 `radialValue_three_one_le_161_144`). The exact value at `h = 1/2` remains open.
 
+**New on main (two-person values: quartic horizon-three upper bound at `h = 1/2`).**
+`Trial/Rules/LedgerTwoPersonQuarticHalf.lean`: the quartic majorant
+`quarticMajorant x = 11/20 + (7/15) x² (x² − 2x + 2)` on `[0, 1]` dominates the unit-gain
+horizon-two formula (`radialTwoFormula_le_quarticMajorant`), and a parameter-independent reduction
+layer (`actionAvg_majorant_eq_shiftedMajorantAvg`, `value_three_le_of_actionAvg_radialTwo`,
+`radialValue_three_le_of_actionAvg_radialTwo`) turns a uniform bound on the action average of the
+horizon-two formula into a horizon-three value bound. At `(1/2, −1/2)` every valid offer's action
+average of the quartic majorant is `quarticOfferAvg p d ≤ 47/60` (`quarticOfferAvg_le`), giving
+`value 1 3 (1/2, −1/2) ≤ 47/60`, `radialValue 1 3 (1/2) ≤ 47/60`, hence
+`radialValue 1 3 (1/2) < 113/144` (`value_three_half_le_47_60`,
+`radialValue_three_half_le_47_60`, `radialValue_three_half_lt_113_144`). So
+`(7 − √31)/2 ≤ radialValue 1 3 (1/2) ≤ 47/60`. The constant `47/60` is attained by the fair cross
+offer for the quartic average (`quarticOfferAvg_bound_sharp`), so this certificate cannot be
+improved without changing the pointwise majorant. The exact value at `h = 1/2` remains open.
+
 
 
 

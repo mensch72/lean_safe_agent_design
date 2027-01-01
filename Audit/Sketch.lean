@@ -1748,6 +1748,7 @@ import Trial.Rules.LedgerTwoPersonMetric
 import Trial.Rules.LedgerTwoPersonNormalForm
 import Trial.Rules.LedgerTwoPersonOffers
 import Trial.Rules.LedgerTwoPersonQuadraticThree
+import Trial.Rules.LedgerTwoPersonQuarticHalf
 import Trial.Rules.LedgerTwoPersonRadialExact
 import Trial.Rules.LedgerTwoPersonRadialTwo
 import Trial.Rules.LedgerTwoPersonReducedNormalForm
