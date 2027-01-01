@@ -1914,7 +1914,28 @@ block errors whose partition and laws depend on the past (`BlockErrors`, `histor
 the sharpness of the bound. `Trial/Rules/RoughRandomBlocks.lean` and `RoughAdditiveBlocks.lean`:
 random/latent block partitions (`RandomBlockLaws`, `randomBlock_variance_decomposition`,
 `square_of_conditional`) and additive blocks (`blockCenter`, `blockTotal`,
-`blockTotal_square_le`). Still open: overlapping shocks beyond a partition and higher moments.
+`blockTotal_square_le`). Overlapping shocks, exponential moments and higher moments are on main
+below.
+
+**New on main (overlapping shocks and concentration).** `Trial/Rules/RoughOverlappingShocks.lean`:
+independent shocks on overlapping subsets (`AxisInfluence`, `IncidenceInfluence`, `shockInfluence`,
+`overlapTotal`), the Efron–Stein bound `overlapTotal_variance_le_sum_sq` and `overlapTotal_rare_le_sum_sq`;
+partitions as a special case (`shockInfluence_blockParts`,
+`partition_variance_le_blockInfluenceSum`); a concrete overlapping example where the overlap bound
+is strictly below every partition bound of the same part degrees (`pathShocks`, `pathTotal`,
+`pathTotal_variance_le`, `path_overlap_lt_partition_of_maxDegree_two`).
+`Trial/Rules/RoughBernstein.lean`: one-coordinate exponential moment
+`weighted_exp_le_exp_sq_axisVariance` and the independent-sum bound
+`drawMean_exp_independentSum_le`, `drawMean_exp_independentSum_le_of_bound` on
+`independentSum` and `totalVariance`. `Trial/Rules/RoughAzuma.lean`: conditional exponential
+martingale bounds (`expect_exp_le_of_centered_bounded`, `expect_exp_accumulated_le`), the tail
+bounds (`rare_accumulated_exp_le`, `rare_accumulated_azuma`) and the fair-sign example
+(`fairSign_rare_azuma`). `Trial/Rules/RoughHigherMoments.lean`: exact moments of sums of
+independent centred coordinates (`drawMean_coordinateSum_variance`,
+`drawMean_coordinateSum_fourth`, `fairSignedSum_fourthMoment`) and fourth-moment bounds
+(`drawMean_coordinateSum_fourth_le_bounds`, `fairSignedSum_fourthMoment_le_three_variance_sq`,
+`drawMean_coordinateSum_rare_fourth`). Still open: the direct McDiarmid bound
+`E exp(λ(f − Ef)) ≤ exp(λ² ∑ c_j² / 8)` and equality cases of the Efron–Stein bound.
 
 **New on main (range bound).** `Trial/Rules/RoughRangeVariance.lean`: Popoviciu's range bound for
 a finite law (`expect_variance_le_range`), the product law `drawLaw` and

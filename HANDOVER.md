@@ -361,6 +361,11 @@ relationship between the two gammas narrowly?"
   history-dependent block errors (`BlockErrors.square_blockAccumulated`, `rare_blockAccumulated`).
   `RoughRandomBlocks.lean`: latent random partitions (`randomBlock_variance_decomposition`).
   `RoughAdditiveBlocks.lean`: additive blocks (`blockTotal_square_le`).
+  `Trial/Rules/RoughOverlappingShocks.lean`: overlapping shocks (`overlapTotal_variance_le_sum_sq`,
+  `path_overlap_lt_partition_of_maxDegree_two`). `RoughBernstein.lean`: exponential moment bound
+  (`drawMean_exp_independentSum_le`). `RoughAzuma.lean`: conditional Azuma bounds
+  (`rare_accumulated_azuma`). `RoughHigherMoments.lean`: fourth moments
+  (`drawMean_coordinateSum_fourth_le_bounds`, `fairSignedSum_fourthMoment_le_three_variance_sq`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

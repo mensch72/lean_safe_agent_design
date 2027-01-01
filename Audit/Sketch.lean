@@ -1761,6 +1761,8 @@ import Trial.Rules.RoughAccount
 import Trial.Rules.RoughAdaptiveBlocks
 import Trial.Rules.RoughAdditiveBlocks
 import Trial.Rules.RoughApart
+import Trial.Rules.RoughAzuma
+import Trial.Rules.RoughBernstein
 import Trial.Rules.RoughBlockCombinatorics
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
@@ -1780,11 +1782,13 @@ import Trial.Rules.RoughGrowsLevel
 import Trial.Rules.RoughGrowsRule
 import Trial.Rules.RoughGrowsWorld
 import Trial.Rules.RoughHier
+import Trial.Rules.RoughHigherMoments
 import Trial.Rules.RoughHistoryErrors
 import Trial.Rules.RoughLatentApart
 import Trial.Rules.RoughLimits
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
+import Trial.Rules.RoughOverlappingShocks
 import Trial.Rules.RoughOverseerCounterexample
 import Trial.Rules.RoughOverseerDeficit
 import Trial.Rules.RoughOverseerSteering
