@@ -512,6 +512,11 @@ relationship between the two gammas narrowly?"
   `RoughSoftRuleSharp.lean`: exact uniform `2β` soft-rule bound (`universalSoftRuleBound_iff`).
   `RoughSoftPolicyBounds.lean`: sharp additive policy error `1 − 2^(−E)`
   (`policy_abs_le_of_upto`, `missing_policy_additive_one_lt_ruleBound`).
+  `RoughEvenBoundary.lean`: critical line `tilt_eq_boundary`, `evenPace_boundary_eq`.
+  `RoughActionBudget.lean`: menu-size budget `MenuCardLe`, `EvenBoundsAtMost`,
+  `evenBoundsAtMost_two_iff`, `copying_menuCardLe_iff`. `RoughTwoActionTilted.lean`:
+  `abs_pair_coeff_le_of_ordered`, `twoCoeff_bound`, `hasDerivAt_pairLogPath_raw`.
+  `RoughPairTilted.lean`: `pairU_lower`, `pairU_upper`, `gradFst_eq_pairU`.
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

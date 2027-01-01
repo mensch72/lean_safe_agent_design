@@ -1715,6 +1715,29 @@ after turning away and by `−a` bits after help. Then `L` before the move is wr
 large `K`; how fast errors can grow for such `β` and `η` if the robot has only a few actions is
 open.
 
+**New on main (equal-length rough models: boundary factor, action budgets, two-action tilted-mean estimates).**
+`Trial/Rules/RoughEvenBoundary.lean`: on the critical line `β = η (1 + β)` the tilted-mean factor
+equals `1 + 2β` (`tilt_eq_boundary`, `ratio_eq_boundary`), and the two branches of `evenPace` are
+selected exactly by the sign of `β − η (1 + β)` (`tilt_le_iff`, `tilt_lt_iff`, `tilt_ge_iff`,
+`evenPace_eq_left_iff`, `evenPace_eq_right_iff`, `evenPace_eq_right_of_gt`,
+`evenPace_boundary_eq`). `Trial/Rules/RoughActionBudget.lean`: the menu-size budget `MenuCardLe K N`
+(`menuCardLe_mono`, `situationMenuCardLe_iff`, `menuCardLe_of_card_le`,
+`not_moves_of_menuCardLe_zero`), the bounds restricted to at most `K` actions `EvenBoundsMenu Ar m K
+ε₀ E F` and `EvenBoundsAtMost m K ε₀ E F` (`evenBounds_imp_menu`,
+`evenBoundsMenu_mono_budget`, `evenBoundsMenu_iff_evenBounds_of_card_le`,
+`evenBoundsAtMost_of_forall`, `evenBoundsAtMost_two_iff`), and the exact menu sizes of the copying
+hierarchies (`copying_menuCard`, `copying_menuCardLe`, `copying_not_menuCardLe`,
+`copying_menuCardLe_iff`, `copyAt_menuCard`, `copyAt_menuCardLe`, `copyAt_menuCardLe_iff`).
+`Trial/Rules/RoughTwoActionTilted.lean`: two-action weight ordering and coefficient bound
+`|s·d − (s−1)·n| + |s·(1−d) − (s−1)·(1−n)| ≤ s` for `s ≥ 1` and `n ≥ d` in the ordered range
+(`abs_pair_coeff_le_of_ordered`, `pair_weights_ordered`, `pair_weights_rpow_ordered`,
+`twoCoeff_bound_ordered`, `twoCoeff_bound`), the logarithmic tilted-mean identity
+(`pairLogTilted_log`) and the derivative of the log path (`hasDerivAt_pairLogPath_raw`).
+`Trial/Rules/RoughPairTilted.lean`: scalar bounds on the two-action softmax component (`pairU`,
+`pairU_lower`, `pairU_sub_one_le`, `pairU_upper`, `abs_pairU_add_abs_one_sub_pairU_le_two`) and its
+identification with the logarithmic derivative components (`gradFst_eq_pairU`).
+
+
 **Chance in the wrong place.** Take the last choice of a play and one own action. The count is
 `V = 1 + ∑_y w_y^(1−ζ) q_y^ζ`, and the misplaced chance is `d = ∑_y |q_y − q'_y|`. Is the error of
 `I_h` at most `g(d)`, for one function `g`, whatever the number of waypoints is?

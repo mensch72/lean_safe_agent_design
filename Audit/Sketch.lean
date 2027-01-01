@@ -1819,6 +1819,7 @@ import Trial.Rules.RemarksRounds
 import Trial.Rules.RemarksRules
 import Trial.Rules.RemarksWays
 import Trial.Rules.RoughAccount
+import Trial.Rules.RoughActionBudget
 import Trial.Rules.RoughAdaptiveBlocks
 import Trial.Rules.RoughAdditiveBlocks
 import Trial.Rules.RoughApart
@@ -1833,6 +1834,7 @@ import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughDependency
 import Trial.Rules.RoughEqualityCases
 import Trial.Rules.RoughEven
+import Trial.Rules.RoughEvenBoundary
 import Trial.Rules.RoughEvenGrows
 import Trial.Rules.RoughFixed
 import Trial.Rules.RoughFixedGrows
@@ -1862,6 +1864,7 @@ import Trial.Rules.RoughOverseerDeficit
 import Trial.Rules.RoughOverseerSteering
 import Trial.Rules.RoughOverseerTables
 import Trial.Rules.RoughOwnTablesLinear
+import Trial.Rules.RoughPairTilted
 import Trial.Rules.RoughPowerLeast
 import Trial.Rules.RoughPowerLeastStrict
 import Trial.Rules.RoughPowerSharpAudit
@@ -1885,6 +1888,7 @@ import Trial.Rules.RoughTables
 import Trial.Rules.RoughTeam
 import Trial.Rules.RoughTightRecurrence
 import Trial.Rules.RoughTrees
+import Trial.Rules.RoughTwoActionTilted
 import Trial.Rules.RoughUnitSoftBounds
 import Trial.Rules.RoughWorld
 import Trial.Rules.RoughZeroBetaMissing
