@@ -2139,6 +2139,17 @@ measure bridge (`SharpMeasureBridge.integral_log_gap_le_optimal_finitePushforwar
 bound (`optimalEndpointDiracMeasure_attains`). `Trial/Rules/RoughSharpJensenFunctional.lean`:
 scaling, endpoint-swap, derivative and removable-singularity limits of the two-point functional
 (`SharpFunctional.optimalLogGap_swap`, `hasDerivAt_ratioGapParameter`).
+`Trial/Rules/RoughSharpJensenArbitraryMeasure.lean`: for any Mathlib probability measure on `ℝ`
+with support in `[m, M]` a.e. (or `Icc` mass one), the mean-dependent chord bound
+`SharpMeasure.integral_log_gap_le_chord_of_ae`, the sharp universal bound
+`integral_log_gap_le_optimal_of_ae`, equality if and only if the support lies on the two endpoints
+(`integral_log_gap_eq_chord_iff`), strictness at interior support
+(`integral_log_gap_lt_chord_of_interior`, `integral_log_gap_lt_chord_of_interior_atom`), and
+two-point Dirac mixtures attaining the chord and optimal constants (`diracMixture`,
+`endpointDiracMixture_attains`, `optimalDiracMixture_attains`), with level-`I` and
+finite-pushforward corollaries. `Trial/Rules/RoughSharpJensenAdapter.lean`: finite
+`SafeAgents.Meas` interface for the arbitrary-measure theorems. `Trial/Rules/RoughSharpJensenScalar.lean`:
+scalar weighted-gap, uniqueness and base-conversion lemmas (`SafeAgents.SharpMeasureScalar`).
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
@@ -2584,7 +2595,8 @@ lotteries: `HierOverseerConvexity`.) Common tables for a person's count and leve
 `RoughPersonLevelRange`; zero-drift additive level tables fail by `RoughPersonLevelJensen`); the
 sharp universal Jensen drift is on main (`RoughSharpJensenUniversal`, `RoughSharpJensenRatio`,
 `RoughSharpJensenEquality`, `RoughSharpJensenFixedMean`, `RoughSharpJensenMinimality`,
-`RoughSharpJensenMeasure`, `RoughSharpJensenFunctional`, `RoughPersonLevelJensenTables`, with the
+`RoughSharpJensenMeasure`, `RoughSharpJensenArbitraryMeasure`, `RoughSharpJensenFunctional`,
+`RoughSharpJensenScalar`, `RoughSharpJensenAdapter`, `RoughPersonLevelJensenTables`, with the
 sharp count-range table `person_level_tables_count_range_optimal`). The long-term power and the
 overseer with different models, and a continuum of states remain open.
 

@@ -1975,12 +1975,15 @@ import Trial.Rules.RoughRelabel
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughScaling
 import Trial.Rules.RoughSharp
+import Trial.Rules.RoughSharpJensenAdapter
+import Trial.Rules.RoughSharpJensenArbitraryMeasure
 import Trial.Rules.RoughSharpJensenEquality
 import Trial.Rules.RoughSharpJensenFixedMean
 import Trial.Rules.RoughSharpJensenFunctional
 import Trial.Rules.RoughSharpJensenMeasure
 import Trial.Rules.RoughSharpJensenMinimality
 import Trial.Rules.RoughSharpJensenRatio
+import Trial.Rules.RoughSharpJensenScalar
 import Trial.Rules.RoughSharpJensenUniversal
 import Trial.Rules.RoughSharpVariance
 import Trial.Rules.RoughSoftMissingInfimum

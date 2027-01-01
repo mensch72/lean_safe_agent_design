@@ -551,6 +551,13 @@ relationship between the two gammas narrowly?"
   `optimalEndpointDiracMeasure_attains`.
   `Trial/Rules/RoughSharpJensenFunctional.lean`: scaling, swap, derivative and limit lemmas in
   `SafeAgents.SharpFunctional` (`optimalLogGap_swap`, `hasDerivAt_ratioGapParameter`).
+  `Trial/Rules/RoughSharpJensenArbitraryMeasure.lean`: arbitrary Mathlib probability measures on
+  `ℝ` (`SharpMeasure.integral_log_gap_le_chord_of_ae`,
+  `integral_log_gap_le_optimal_of_ae`, `integral_log_gap_eq_chord_iff`,
+  `endpointDiracMixture_attains`, `optimalDiracMixture_attains`, level-`I` and finite
+  pushforward corollaries). `Trial/Rules/RoughSharpJensenAdapter.lean`: finite
+  `SafeAgents.Meas` measure adapters. `Trial/Rules/RoughSharpJensenScalar.lean`: scalar
+  chord-gap toolkit in `SafeAgents.SharpMeasureScalar`.
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,
