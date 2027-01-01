@@ -193,6 +193,9 @@ relationship between the two gammas narrowly?"
   (`ConstantBaseline.steady_exactly_one`, feedback cycle `numericCycle_open_case`).
   `EndlessMultiRoom.lean`: a room with a stay action and finitely many leave actions of their own
   durations has a unique consistent policy.
+  `EndlessSelfReferentialLevel.lean`: the rule whose score reads the long-term power of later
+  situations is written as a coupled system and shown equivalent to the steady fixed-point system
+  (`exists_coupled_iff_exists_steady`, `coupled_exists`, `LevelRecursion.unique`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

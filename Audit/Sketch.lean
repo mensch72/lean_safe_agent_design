@@ -1663,6 +1663,7 @@ import Trial.Rules.EndlessRuleStrictObstruction
 import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
 import Trial.Rules.EndlessRuleZeroBeta
+import Trial.Rules.EndlessSelfReferentialLevel
 import Trial.Rules.EndlessTripleChain
 import Trial.Rules.EndlessVaryingPowerCommon
 import Trial.Rules.EndlessVaryingPowerCounterexample

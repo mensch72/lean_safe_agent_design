@@ -143,7 +143,15 @@ limit (`endlessMetric`).*
   takes none, long-term power of every cut play is the number that stands at the cut.
 * The behaviour of the players and of the robot is part of a model. So a rule of the robot that
   reads the long-term power of later situations is not covered: the laws of the moves and long-term
-  power would have to be found together **[open]**.
+  power would have to be found together. On main now, `Trial/Rules/EndlessSelfReferentialLevel.lean`
+  writes this coupled system explicitly in terms of the long-term powers `L`
+  (`LevelRecursion`, `Coupled`, `ruleOfLevels_eq_ruleOf`) and proves by the change of variables
+  `W = 2^(−ηL)` that it is equivalent to the existing steady fixed-point system
+  (`steady_of_coupled`, `exists_coupled_of_steady`, `exists_coupled_iff_exists_steady`); hence a
+  coupled policy and level exist under the finite time-running hypotheses (`coupled_exists`), and
+  for fixed lawful policy and counts the long-term power is unique (`LevelRecursion.unique`).
+  Whether the coupled policy itself is unique without the existing steady uniqueness hypotheses
+  remains open.
 
 Files: `Power/Endless*.lean` in `SafeAgents/` and `Trial/`. The same holds for the list of axioms
 that names no goal (`hierEndless_iff_unique`; `notes/goal-free.md`, Section 15).
