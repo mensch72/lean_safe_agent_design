@@ -1796,6 +1796,19 @@ strict improvement below `66023/50000`, and a bracket against the lower witness 
 `RoughCapThreeBrackets456.lean` (M1 variant) yields brackets of widths `<10⁻⁵`, `<10⁻³`, `<10⁻²`
 at exponents four, five and six respectively, an exponent-six cap `4/3`, and the complete strict
 ordering chain `C₂ < C₃ < C₄ < C₅ < C₆`.
+
+**New on main (three-action tilted mean: exponent-five/six maximum classifications, `827/625` and `264909/200000` caps, sharper witnesses).**
+`Trial/Rules/RoughCapThreeTwoLevelMaxFive.lean` completes the exponent-five two-level maximum:
+critical-value identity `fFive_eq_gFive_of_critFive_eq_zero`, strict decrease of the reduced
+value, value bounds for the unique maximizer, comparison with `47/26`, and a sharp bracket below
+`331/250`. `RoughCapThreeTwoLevelMaxSix.lean` completes the exponent-six two-level maximum with a
+reduced critical-value function, strict monotonicity, width-`10⁻⁴` value bounds, comparison with
+`86/53` and a tight bracket below `6623/5000`. `RoughCapThreeBelow331.lean` improves the
+exponent-five positive certificate to `726/625`, yielding coefficient-sum cap `827/625 = 1.3232`,
+`MenuMeanBound (Fin 3) 3 5 (827/625)` and a width-`<1/10000` bracket. `RoughCapThreeBelow6623.lean`
+improves the exponent-six positive certificate to `464909/400000` and cap `264909/200000`, with a
+width-`<10⁻⁶` witness bracket. `RoughCapThreeBetterWitness56.lean` gives closer continued-fraction
+witnesses `481/266` (s=5) and improved s=6 witnesses, sharpening lower bounds and brackets.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

@@ -647,6 +647,11 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeBelow66023.lean`: exponent-four cap `6602279/5000000` with `<2×10⁻⁷` witness
   bracket.
   `RoughCapThreeBrackets456M1.lean`: tighter 4–6 brackets and strict chain through six.
+  `RoughCapThreeTwoLevelMaxFive.lean`, `RoughCapThreeTwoLevelMaxSix.lean`: complete exponent-five
+  and six two-level maximum classifications with value bounds.
+  `RoughCapThreeBelow331.lean`: exponent-five cap `827/625`.
+  `RoughCapThreeBelow6623.lean`: exponent-six cap `264909/200000`.
+  `RoughCapThreeBetterWitness56.lean`: closer exponent-five/six lower witnesses.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
