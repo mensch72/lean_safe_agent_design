@@ -2010,14 +2010,17 @@ import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapThreeBelow12901
+import Trial.Rules.RoughCapThreeBelow322509
 import Trial.Rules.RoughCapThreeBelow33_25
 import Trial.Rules.RoughCapThreeBelow33_25Bracket
+import Trial.Rules.RoughCapThreeBelowTenSevenths
 import Trial.Rules.RoughCapThreeBelowThirteenTenths
 import Trial.Rules.RoughCapThreeBetterLower
 import Trial.Rules.RoughCapThreeBetterLowerTwo
 import Trial.Rules.RoughCapThreeBridge
 import Trial.Rules.RoughCapThreeCoefficient
 import Trial.Rules.RoughCapThreeExactCaseCap
+import Trial.Rules.RoughCapThreeExactCaseFour
 import Trial.Rules.RoughCapThreeExponentBounds
 import Trial.Rules.RoughCapThreeExponentChain2
 import Trial.Rules.RoughCapThreeExponentFourSharp
@@ -2044,6 +2047,7 @@ import Trial.Rules.RoughCapThreeStructure
 import Trial.Rules.RoughCapThreeSymmetry
 import Trial.Rules.RoughCapThreeThreeDistinctLower
 import Trial.Rules.RoughCapThreeThreeTwoNegative
+import Trial.Rules.RoughCapThreeTightBrackets
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives

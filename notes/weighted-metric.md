@@ -1716,6 +1716,19 @@ gives closer continued-fraction lower witnesses at exponents three and four.
 `RoughCapThreeExponentChain2.lean` proves the rational exponent and budget ordering chains,
 including `exponent_two_lt_exponent_three`, `exponent_three_lt_exponent_four` and budget
 separations for `K ≥ 4`.
+
+**New on main (three-action tilted mean: `12900355/10000000` and `357/250` caps, tight brackets, exact exponent-four case).**
+`Trial/Rules/RoughCapThreeBelow322509.lean` refines the exponent-two square-factor certificate to
+`114501775/100000000` and yields `sum_abs_menuCoeff_two_le_12900355_10000000`,
+`MenuMeanBound (Fin 3) 3 2 (12900355/10000000)` and `sharpMenuConstant_three_two_le_12900355_10000000`,
+strictly below `322509/250000`, with close lower witness. `RoughCapThreeBelowTenSevenths.lean`
+sharpens the exponent-four negative-part certificate to `107/1000`, giving coefficient-sum cap
+`357/250`, `MenuMeanBound (Fin 3) 3 4 (357/250)` and strict improvement below `10/7`.
+`RoughCapThreeTightBrackets.lean` packages brackets of width `<10⁻⁵` at exponent two and `<10⁻³`
+at exponent three, with explicit midpoints and budget separators for `K ≥ 4`.
+`RoughCapThreeExactCaseFour.lean` identifies the exponent-four sign case with `caseCapFour`,
+proves `caseCapFour_eq_fFour`, localizes the unique maximizer to an interval of width `10⁻⁸`, and
+bounds its value within explicit rationals of the two-level witness.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
