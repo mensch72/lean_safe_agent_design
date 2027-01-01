@@ -1850,7 +1850,9 @@ import Trial.Rules.LedgerTwoPersonQuadraticThree
 import Trial.Rules.LedgerTwoPersonQuarticHalf
 import Trial.Rules.LedgerTwoPersonRadialExact
 import Trial.Rules.LedgerTwoPersonRadialTwo
+import Trial.Rules.LedgerTwoPersonReducedGeometry
 import Trial.Rules.LedgerTwoPersonReducedNormalForm
+import Trial.Rules.LedgerTwoPersonSaturationThree
 import Trial.Rules.LedgerTwoPersonShiftFamilyLower
 import Trial.Rules.LedgerTwoPersonSlack
 import Trial.Rules.LedgerTwoPersonSlackSharpness

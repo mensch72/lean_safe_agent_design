@@ -466,6 +466,10 @@ relationship between the two gammas narrowly?"
   reduction and failure of the exact two-action cap for every K≥3.
   `RoughTripleBounds.lean`: power-sum inequality and witness `yStar/2 < 419/319`.
   `RoughExplicitMenuGrowth.lean`: exact-menu growth theorem.
+  `LedgerTwoPersonSaturationThree.lean`: saturation vector, strict radial improvement and
+  exact threshold classification `radialValue_three_eq_abs_iff`.
+  `LedgerTwoPersonReducedGeometry.lean`: valid set as convex vector box, data round trips and
+  action-swap invariance/classification.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

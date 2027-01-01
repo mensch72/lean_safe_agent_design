@@ -1390,6 +1390,16 @@ support alone (`tiltedMean_not_determined_by_support`).
 `RoughTripleBounds.lean` proves the power-sum inequality and explicit witness
 `yStar / 2 < 419 / 319`. `RoughExplicitMenuGrowth.lean` gives the exact-menu growth theorem
 `copies_grow_exact_menu`.
+
+**New on main (two-person ledger: saturation threshold and reduced geometry).**
+`Trial/Rules/LedgerTwoPersonSaturationThree.lean` proves validity and the upper bound for the
+saturation vector (`saturationVector_valid`, `radialThreeFormula_le_radialValue_three`), strict
+improvement below `|h|` (`saturationVector_strict`, `strict_radialValue_three_family`), and the
+exact threshold classification `radialValue_three_eq_abs_iff` (with positive-gain form
+`radialValue_three_eq_abs_iff_of_pos`). `LedgerTwoPersonReducedGeometry.lean` proves that
+`validVectors` is exactly `vectorBox` (`valid_iff_mem_vectorBox`), hence convex, the
+`ofData`/`toData` round trips, and the action-swap involution/validity/value invariance and
+fixed-point criterion (`valid_actionSwap`, `vectorValue_actionSwap`, `actionSwap_eq_self_iff`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
