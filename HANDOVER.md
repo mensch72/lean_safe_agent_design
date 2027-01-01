@@ -802,6 +802,20 @@ relationship between the two gammas narrowly?"
   (`pairValue_eq_one_of_pairU_bounds`, `pairValue_eq_two_mul_pairU_sub_one_of_one_le`,
   `pairValue_le_yStar_half_iff`, `pairValue_lt_yStar_half_iff_boundaryU`,
   `pairValue_boundary`, `pairU_zero_eq`, `twoCoeffValue_diag`).
+  `RoughBoundaryProfile.lean`: derivative and unique maximum of the boundary profile
+  (`hasDerivAt_boundaryU`, `strictMonoOn_boundaryU_left`, `strictAntiOn_boundaryU_right`,
+  `boundaryU_le_max`, `boundaryValue_le_yStar_half`, strict versions away from `yStar`).
+  `RoughExactCollapse.lean`: conditional exact-cap transfer with `ExactCap` as hypothesis:
+  `exactFactor`, `exactPace`, `exact_menuMeanBound`, `exact_evenBoundsAtMost_two`,
+  `leastInf_two_eq_selfPace_of_exactFactor_le`,
+  `leastInf_two_eq_selfPace_of_high_of_root_threshold_le`, and the conditional
+  `leastInf_two_two_eq_36_div_25_example_of_exactCap`.
+  `RoughSupremumAssembly.lean`: conditional supremum assembly (`sSup_pairValueSet_eq_of_cap`,
+  `sSup_twoCoeffValueSet_eq_of_cap`, `isLUB_pairValueSet_of_cap`,
+  `strict_cap_iff_notMem_of_cap`).
+  `RoughReductionCounterexamples.lean`, `RoughRelaxationCounterexample.lean`: certified failures
+  of naive reductions (`pairU_not_le_max_one_boundaryU_same_y`,
+  `pairValue_not_le_max_one_boundaryValue_same_y`, relaxed quotient above `yStar/2`).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

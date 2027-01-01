@@ -1907,6 +1907,7 @@ import Trial.Rules.RoughBlockCombinatorics
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
 import Trial.Rules.RoughBoundaryLayer
+import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
@@ -1921,6 +1922,7 @@ import Trial.Rules.RoughErrorCalculus
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenBoundary
 import Trial.Rules.RoughEvenGrows
+import Trial.Rules.RoughExactCollapse
 import Trial.Rules.RoughExactSupremum
 import Trial.Rules.RoughExponentialLib
 import Trial.Rules.RoughFiniteMenu
@@ -1991,7 +1993,9 @@ import Trial.Rules.RoughRationalTwoAction
 import Trial.Rules.RoughRecurrenceCompare
 import Trial.Rules.RoughRecurrenceGap
 import Trial.Rules.RoughRecurrenceStrict
+import Trial.Rules.RoughReductionCounterexamples
 import Trial.Rules.RoughRelabel
+import Trial.Rules.RoughRelaxationCounterexample
 import Trial.Rules.RoughRootArithmetic
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughScaling
@@ -2044,6 +2048,7 @@ import Trial.Rules.RoughSoftPolicyBounds
 import Trial.Rules.RoughSoftRuleSharp
 import Trial.Rules.RoughSoftStructural
 import Trial.Rules.RoughSteps
+import Trial.Rules.RoughSupremumAssembly
 import Trial.Rules.RoughSymmetrisation
 import Trial.Rules.RoughTables
 import Trial.Rules.RoughTeam

@@ -2114,6 +2114,19 @@ AM–GM inequalities (`exp_tangent_lt`, `exp_combo_lt`, `mul_exp_neg_lt_exp_neg_
 `Trial/Rules/RoughBoundaryLayer.lean` gives the piecewise boundary layer for `pairValue`
 (`pairValue_eq_two_mul_pairU_sub_one_of_one_le`, `pairValue_le_yStar_half_iff`,
 `pairValue_lt_yStar_half_iff_boundaryU`, `pairValue_boundary`, `twoCoeffValue_diag`).
+**New on main (boundary profile, conditional exact cap and obstructions).**
+`Trial/Rules/RoughBoundaryProfile.lean` proves the boundary profile derivative
+`hasDerivAt_boundaryU`, strict increase on `[0, yStar]` and strict decrease on `[yStar, ∞)`,
+hence `boundaryU y ≤ (yStar + 2)/4` and `boundaryValue y ≤ yStar/2`, strict away from `yStar`.
+`Trial/Rules/RoughExactCollapse.lean` ports the exact-cap transfer with the scalar inequality as
+the explicit hypothesis `ExactCap`: `exactFactor`, `exactPace`, `exact_evenBoundsAtMost_two`,
+collapse when `exactFactor ≤ 1+2β`, the threshold `β ≥ (yStar − 2)/4`, and conditionally
+`36/25 ε₀` at horizon two for `β = 1/10, η = 1/100`.
+`Trial/Rules/RoughSupremumAssembly.lean` gives the conditional supremum equalities
+`sSup PairValueSet = sSup TwoCoeffValueSet = yStar/2` and strict non-attainment equivalents.
+`Trial/Rules/RoughReductionCounterexamples.lean` and `RoughRelaxationCounterexample.lean` record
+that same-`y` boundary domination and the relaxation `0 < A ≤ exp(−y)` alone are false (an
+explicit `(t, w) = (2, 1/2)` counterexample and a rational relaxed triple).
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
