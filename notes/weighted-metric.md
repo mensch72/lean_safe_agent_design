@@ -1596,6 +1596,23 @@ supersolution fixed-point comparison for lower/upper Shapley operators of multi-
 games. `EndlessWeightedCyclicStochasticShapleyContest.lean` identifies the security values with
 those of `InfiniteContest`, transfers contraction, determinacy, stationary saddle policies and
 convergence of finite horizons.
+
+**New on main (three-action tilted mean: sharper negative-coefficient bound, global two-level maximum, variational continuity, higher-exponent witnesses).**
+`Trial/Rules/RoughCapThreeNegativeBound.lean` sharpens the exponent-two negative coefficient
+bound to `neg_menuCoeff_two_le_one_tenth` (`≤ 1/10`), yielding `∑ |menuCoeff| ≤ 7/5`
+(`sum_abs_menuCoeff_two_le_seven_fifths`), the improved genuine menu bound
+`menuMeanBound_fin_three_two_seven_fifths`, `universalMenuBound_three_two_seven_fifths` and
+`sharpMenuConstant_three_two_le_seven_fifths : sharpMenuConstant 3 2 ≤ 7/5`, with rational
+witnesses. `RoughCapThreeTwoLevelClass.lean` gives the complete calculus classification of the
+exponent-three two-level sum `twoLevelThreeF`: strict monotonicity of the shifted critical ratio,
+existence and uniqueness of the critical root, sign of the derivative on both sides, and
+`exists_twoLevelThree_unique_maximizer` with a tight rational interval and unique global
+maximizer on `r ≥ 2`. `RoughCapThreeVariational.lean` proves continuity of menu weights,
+coefficients, coefficient sums in `q` and in the exponent `s`, compactness/attainment on
+normalized coordinate boxes, and the variational characterization of the sharp constant.
+`RoughCapThreeHigherExponentWitness.lean` improves the two-level witnesses at exponents four,
+five and six (`88/41`, `47/26`, `86/53`) with exact rational sums and strict lower bounds for
+`sharpMenuConstant K s`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
