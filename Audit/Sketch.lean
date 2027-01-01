@@ -70,6 +70,7 @@ import Trial.AxiomPool.OthersAbsorbingTotalReward
 import Trial.AxiomPool.OthersAtOnce
 import Trial.AxiomPool.OthersBelief
 import Trial.AxiomPool.OthersBeliefs
+import Trial.AxiomPool.OthersBlockSaddle
 import Trial.AxiomPool.OthersCount
 import Trial.AxiomPool.OthersCorrelatedMany
 import Trial.AxiomPool.OthersDiscountedContest
@@ -79,6 +80,7 @@ import Trial.AxiomPool.OthersDummySides
 import Trial.AxiomPool.OthersEnergyGames
 import Trial.AxiomPool.OthersEnergyPotential
 import Trial.AxiomPool.OthersFiniteHorizonMeanPayoff
+import Trial.AxiomPool.OthersFiniteMatrixObstruction
 import Trial.AxiomPool.OthersFourSides
 import Trial.AxiomPool.OthersFourVoteAtOnce
 import Trial.AxiomPool.OthersFourVotePlay
@@ -117,9 +119,12 @@ import Trial.AxiomPool.OthersTable
 import Trial.AxiomPool.OthersTernarySides
 import Trial.AxiomPool.OthersThreeSides
 import Trial.AxiomPool.OthersTrioPlay
+import Trial.AxiomPool.OthersTwoStateDeterminacy
+import Trial.AxiomPool.OthersTwoStateExamples
 import Trial.AxiomPool.OthersTwoStateFiniteEnumeration
 import Trial.AxiomPool.OthersTwoStateGeneral
 import Trial.AxiomPool.OthersTwoStateMeanPayoff
+import Trial.AxiomPool.OthersTwoStateSaddle
 import Trial.AxiomPool.OthersUniformCycleMean
 import Trial.AxiomPool.OthersValue
 import Trial.AxiomPool.OthersVoteMajorityK

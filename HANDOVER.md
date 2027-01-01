@@ -397,7 +397,13 @@ relationship between the two gammas narrowly?"
   `maxMinValue_eq_minMaxValue_of_allMax`, `memorylessDetermined_of_allMin`. `OthersOneOwnerMeanPayoff.lean`:
   `finite_memoryless_minimax_of_single_owner`, `maxMinValue_eq_of_single_owner`.
   `OthersTwoStateGeneral.lean`: `profileValue_eq_cycleMeanOf`. `OthersDiscountedDeterminacy.lean`:
-  `tendsto_normalized_discountedValue_periodic`.
+  `tendsto_normalized_discountedValue_periodic`. `OthersTwoStateDeterminacy.lean`:
+  `maxMinValue_eq_minMaxValue`, `memorylessDetermined`, `finite_memoryless_minimax` for every
+  finite two-state arena with arbitrary transitions and rewards. `OthersTwoStateSaddle.lean`:
+  independent saddle proof `exists_false_saddle`. `OthersBlockSaddle.lean`: explicit block formula
+  (`BlockGame.falseValue`, `BlockGame.trueValue`, `exists_determined_of_finite`).
+  `OthersTwoStateExamples.lean`: checked arenas of values `7/2` and `3`, `−2`.
+  `OthersFiniteMatrixObstruction.lean`: `matchingPayoff_no_pureSaddle`.
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

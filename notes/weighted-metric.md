@@ -1585,6 +1585,25 @@ eventually periodic reward stream is explicit (`discountedValue_periodic`), its 
 discounted value tends to the period mean (`tendsto_normalized_discountedValue_periodic`,
 `tendsto_normalized_discountedValue_of_periodic_tail`).
 
+**New on main (two-state mean-payoff games: full finite memoryless determinacy).**
+`Trial/AxiomPool/OthersTwoStateDeterminacy.lean`: for any finite arena `G : Arena Bool A` with
+arbitrary transitions and rewards, `G.owner false = .max` and `G.owner true = .min`, the game is
+memorylessly determined from either state (`maxMinValue_eq_minMaxValue`, `memorylessDetermined`,
+`finite_memoryless_minimax`). The proof is a pure saddle of the cycle-mean table (`falsePayoff`,
+`IsSaddle`, `exists_falsePayoff_saddle`, `exists_truePayoff_saddle`,
+`exists_memorylessDeterminedAt`). `Trial/AxiomPool/OthersTwoStateSaddle.lean`: an independent
+finite-saddle proof from the state `false` (`exists_false_saddle`, `rowFromTrue`).
+`Trial/AxiomPool/OthersBlockSaddle.lean`: the exact block formula in the four successor classes —
+with extremal rewards `r₀, r₁` of Max and `q₀, q₁` of Min, the values are
+`max r₀ (min ((r₁ + q₀)/2) q₁)` at `false` and `min (max r₀ ((r₁ + q₀)/2)) q₁` at `true`
+(`BlockGame.falseValue`, `BlockGame.trueValue`, `determined_false_of_extremal`,
+`determined_true_of_extremal`, `exists_determined_of_finite`).
+`Trial/AxiomPool/OthersTwoStateExamples.lean`: checked arenas with values `7/2` and `3`, `−2`
+(`choiceArena`, `absorbingArena`, `maxMinValue_eq_sevenHalves`, `maxMinValue_absorbing`).
+`Trial/AxiomPool/OthersFiniteMatrixObstruction.lean`: matching pennies has no pure saddle
+(`matchingPayoff_no_pureSaddle`, `finiteMaxMin_lt_finiteMinMax_matchingPayoff`), so the pure
+saddle uses the cycle-mean structure rather than finiteness alone.
+
 
 ### 7.4 A model that is only roughly right
 
@@ -2748,7 +2767,9 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   given potentials and two-player energy games against history-dependent opponents in general;
   on main now: one-controller arbitrary finite arenas (`OthersOneControllerMeanPayoff`,
   `OthersOneOwnerMeanPayoff`), the two-state cycle-mean formula (`OthersTwoStateGeneral`) and the
-  discounted periodic limits (`OthersDiscountedDeterminacy`).
+  discounted periodic limits (`OthersDiscountedDeterminacy`), and finite memoryless determinacy
+  for every two-state arena with arbitrary transitions and rewards (`OthersTwoStateDeterminacy`,
+  `OthersBlockSaddle`, `OthersTwoStateExamples`).
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot
