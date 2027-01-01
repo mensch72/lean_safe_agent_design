@@ -1464,6 +1464,26 @@ a correlated joint opponent gives value `1/2` (`correlated_sureHidden_eq_half`),
 independent opponents separate: every product law leaves a pure reply at least `1 − (1/2)^k`
 (`independent_response`, `independent_minimax_eq`) and fair product laws attain that bound
 (`fair_independent_mix`).
+`Trial/AxiomPool/OthersIndependentVertex.lean`: for any finite table `M : A → (∀ i, B i) → ℝ`
+with independent opponent laws (`ManyContest.piLot`), the expectation is the mean of `ownMix`
+over joint profiles (`expectation_eq_mean`), a bound at every pure profile is equivalent to the
+independent guarantee (`guarantee_iff_pure`), and the greatest independent guarantee is
+`sureHidden M` (`independent_greatest_guarantee`). `OthersParityTables.lean`: the binary parity
+table (own bit equals the XOR of `k + 1` opponent bits) has greatest guarantee and least
+prevention both `1/2`, an explicit fair saddle and correlated value `1/2` for every positive
+number of opponents (`independent_saddle_value`, `parity_main`). `OthersGeneralDummy.lean`:
+arbitrary finite dummy sides (`D i`) in a finite table sum out (`extendedMix_eq_baseMix`),
+preserving the independent guarantee, prevention, saddle and `sureHidden` (`dummy_projection_main`),
+with a three-dummy matching-pennies example. `OthersVoteMajorityK.lean`: in the `k`-voter
+whole-play tally game a coalition `S` with `2 |S| > k` forces either terminal result from tally
+zero (`majority_force_either`; five voters: `five_three_voters_force_either`), non-majorities
+cannot force `true` and strict minorities cannot force `false` (`nonmajority_not_force_true`,
+`minority_not_force_false`), and a correlated joint plan gives `1/2` for every `k ≥ 1`
+(`many_vote_atOnce`, `five_vote_atOnce`). `OthersEnergyGames.lean`: on a finite state space the
+orbit of a self-map `f` with weights `w` is eventually periodic and some nonnegative credit
+keeps the cumulative energy nonnegative forever exactly when every repeated-state cycle has
+nonnegative total weight (`exists_credit_orbitSafe_iff`), while a negative cycle exhausts every
+credit (`not_orbitSafe_of_cycleWeight_neg`).
 
 ### 7.4 A model that is only roughly right
 
@@ -2227,8 +2247,13 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   (`OthersDiscountedLimit`), one-player Büchi (`OthersOnePlayerBuchi`) and a discounted mean-payoff
   arena (`OthersMeanPayoff`), four-sided all-agree, ternary and majority tables and dummy-side
   invariance (`OthersFourSides`, `OthersTernarySides`, `OthersMajority`, `OthersDummySides`),
-  four-voter whole plays (`OthersFourVotePlay`, `OthersFourVoteAtOnce`); still open are all-agree
-  tables for five or more sides, two-player mean-payoff determinacy and energy games.
+  four-voter whole plays (`OthersFourVotePlay`, `OthersFourVoteAtOnce`), the general-`k`
+  correlated value and independent dual (`OthersCorrelatedMany`), the pure-profile vertex
+  principle (`OthersIndependentVertex`), general parity tables (`OthersParityTables`), arbitrary
+  dummy sides (`OthersGeneralDummy`), `k`-voter majority forcing (`OthersVoteMajorityK`) and the
+  finite-orbit energy criterion (`OthersEnergyGames`); still open are the general-`k` all-agree
+  independent guarantee and non-prevention, two-player mean-payoff determinacy and energy games
+  on arenas.
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot

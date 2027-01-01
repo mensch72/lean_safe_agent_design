@@ -326,6 +326,13 @@ relationship between the two gammas narrowly?"
   correlated joint plan gives `1/2` for both results (`four_vote_atOnce`). `OthersCorrelatedMany.lean`:
   correlated joint opponent value `1/2` for `k` sides (`correlated_sureHidden_eq_half`); independent
   dual `1 − (1/2)^k` (`independent_minimax_eq`).
+  `Trial/AxiomPool/OthersIndependentVertex.lean`: pure-profile vertex principle for arbitrary finite
+  tables (`guarantee_iff_pure`, `independent_greatest_guarantee`). `OthersParityTables.lean`:
+  general-`k` binary parity table, value `1/2` with explicit saddle (`parity_main`). `OthersGeneralDummy.lean`:
+  arbitrary finite dummy sides (`dummy_projection_main`). `OthersVoteMajorityK.lean`: `k`-voter
+  whole-play vote game, majority coalitions force either result (`majority_force_either`), correlated
+  `1/2` plan (`many_vote_atOnce`). `OthersEnergyGames.lean`: finite-orbit energy criterion
+  (`exists_credit_orbitSafe_iff`).
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper
