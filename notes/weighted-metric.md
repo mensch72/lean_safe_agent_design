@@ -1343,6 +1343,17 @@ fixed budget `K ≥ 3` (`lowerPace_le_of_geometric_upper_left`, `_right`).
 `Trial/Rules/RoughTripleMenu.lean` gives the explicit three-action menu `tripleQ`, `tripleQ'`
 (`tiltedMean` values `4/3` and `24/43`) and proves the exact two-action cap `yStar / 2` is not a
 uniform three-action menu bound (`not_menuMeanBound_three_exactCap`), using `2^(6/5) < 43/18`.
+
+**New on main (two-person ledger: quadratic envelope and large-offset extremal offers).**
+`Trial/Rules/LedgerTwoPersonQuadraticEnvelope.lean` defines the recursive majorant
+`radialBound n h = 4/9 h² + (n/9 + 49/144)` and proves its one-step propagation
+`actionAvg_radialBound_le`, the origin bound `value_origin_le_quadraticEnvelope` for `n ≥ 2`,
+`value_four_origin_le_113_144` and `originRatio_four_le_113_288`.
+`Trial/Rules/LedgerTwoPersonExtremalLargeOffset.lean` proves that for `h ≥ 2` the reduced
+horizon-three objective collapses to `h + min ((1-p)a) (-(pa))`
+(`radialThreeFormula_largeOffset`), gives the universal upper bound
+`radialThreeFormula_le_largeOffset` and the exact equality/attaining classifications
+`radialThreeFormula_eq_largeOffset_iff`, `attaining_reducedThree_largeOffset_iff`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

@@ -444,6 +444,10 @@ relationship between the two gammas narrowly?"
   bounds for every fixed budget K≥3.
   `RoughTripleMenu.lean`: explicit three-action menu beyond the exact two-action cap
   (`not_menuMeanBound_three_exactCap`).
+  `LedgerTwoPersonQuadraticEnvelope.lean`: recursive quadratic majorant, origin bounds and
+  normalized horizon-four ratio `113/288`.
+  `LedgerTwoPersonExtremalLargeOffset.lean`: exact large-offset reduced horizon-three formula,
+  upper bound and equality/attaining classifications.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
