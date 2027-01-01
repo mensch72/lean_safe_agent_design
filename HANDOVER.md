@@ -868,6 +868,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFiveFiveFurtherM9.lean`: five-action exponent-five cap tightened to `753183/500000`.
   `RoughCapSixFiveFirst.lean`: first six-action exponent-five cap `9/5` with symmetric witness
   `1207/777` and bracket width below `1/4`.
+  `RoughCapSixFiveOrdered.lean`: six-action exponent-five cap tightened to `1033477/625000`,
+  bracket width below `1/8`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.

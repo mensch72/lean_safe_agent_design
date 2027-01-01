@@ -2130,6 +2130,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFiveFourSharperCap.lean` combines the sharpened positive cap `311/250` with ordered negative bounds `56/625`, `413/5000`, `48/625` summing to `249/1000`, yielding `MenuMeanBound (Fin 5) 5 4 (749/500)`, `UniversalMenuBound 5 4 (749/500)`, `sharpMenuConstant_five_four_lt_three_halves_again`, and a bracket against `fiveSymFourWitnessValue` of width below `1/50`.
 **New on main (first six-action exponent-five cap `9/5`).**
 `Trial/Rules/RoughCapSixFiveFirst.lean` proves the five-ratio positive coefficient cap `13/10`, universal negative bound `1/10`, packages `MenuMeanBound (Fin 6) 6 5 (9/5)` and `UniversalMenuBound 6 5 (9/5)`, and bounds the symmetric witness at `r = 2` with value `1207/777`, giving a bracket against `9/5` of width below `1/4`.
+**New on main (six-action exponent-five cap tightened to `1033477/625000`).**
+`Trial/Rules/RoughCapSixFiveOrdered.lean` introduces ordered negative bounds for the four-negative/two-positive and lower sign cases, yielding `MenuMeanBound (Fin 6) 6 5 (1033477/625000)`, `UniversalMenuBound 6 5 (1033477/625000)`, `sharpMenuConstant_six_five_lt_nine_fifths_ordered`, and a bracket against `sixFiveWitnessValue` of width below `1/8`.
 **New on main (twenty-six- and twenty-seven-entry exponent-two brackets).**
 `Trial/Rules/RoughCapFourK26TwoMerge.lean` certifies the K=26 envelope `50/(25+X²)-1/(1+X)` with symmetric witness and bracket below `10⁻³⁸`; `Trial/Rules/RoughCapFourK27TwoMerge.lean` certifies `52/(26+X²)-1/(1+X)` with symmetric witness and bracket below `10⁻³⁴`.
 **New on main (two-action exponent-seventeen unique maximizer and bracket below `10⁻²⁰`).**

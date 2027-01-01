@@ -2152,6 +2152,7 @@ import Trial.Rules.RoughCapFourTwoTight
 import Trial.Rules.RoughCapFourTwoUltra4
 import Trial.Rules.RoughCapSeventeenTwoMerge
 import Trial.Rules.RoughCapSixFiveFirst
+import Trial.Rules.RoughCapSixFiveOrdered
 import Trial.Rules.RoughCapSixFourCap
 import Trial.Rules.RoughCapSixFourCap411250
 import Trial.Rules.RoughCapSixFourCap8219
