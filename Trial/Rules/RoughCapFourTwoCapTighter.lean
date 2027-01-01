@@ -24,6 +24,8 @@ open SafeAgents.Rough.Cap3.SharpBudget
 open SafeAgents.Rough.Cap3.Bridge
 open SafeAgents.Rough.Cap3.NegativeBoundM9
 open SafeAgents.Rough.Cap4.TwoCap.M7Exact
+open SafeAgents.Rough.Cap4.Symmetric
+open SafeAgents.Rough.Cap4.SymmetricMax.M7
 
 /-- An exact square-plus-nonnegative-linear certificate for the sharpened
 one-variable positive-coefficient bound `94776759 / 80000000`. -/
@@ -165,13 +167,64 @@ lemma sharpMenuConstant_four_two_bracket_54776759_40000000 :
 lemma sharpMenuConstant_four_two_bracket_10639_7769 :
     (10639 / 7769 : ℝ) ≤ sharpMenuConstant 4 2 ∧
       sharpMenuConstant 4 2 ≤ 54776759 / 40000000 :=
-  ⟨(SafeAgents.Rough.Cap4.Symmetric.symmetric_36_5_le_sharpMenuConstant
-      (by norm_num)).trans (le_refl _),
+  ⟨symmetric_36_5_le_sharpMenuConstant (by norm_num),
     sharpMenuConstant_four_two_le_54776759_40000000⟩
 
 /-- The new cap is strictly below the previous `68471 / 50000` cap. -/
 lemma cap_54776759_40000000_lt_previous :
     (54776759 / 40000000 : ℝ) < 68471 / 50000 := by
   norm_num
+
+/-- The rational point `71806310407 / 10000000000` is a strict lower bound for
+the unique exponent-two critical root, since `critTwo` is negative there. -/
+lemma critTwo_point_lt_maximizer {r₀ : ℝ}
+    (hr₀ : r₀ ∈ Ioo twoMaximizerLower twoMaximizerUpper)
+    (hroot : critTwo r₀ = 0) :
+    (71806310407 / 10000000000 : ℝ) < r₀ := by
+  have hr₀3 : 3 < r₀ := by
+    have hlow : 3 < twoMaximizerLower := by norm_num [twoMaximizerLower]
+    exact hlow.trans hr₀.1
+  have hr1_3 : 3 < (71806310407 / 10000000000 : ℝ) := by norm_num
+  have hneg : critTwo (71806310407 / 10000000000 : ℝ) < 0 := by
+    norm_num [critTwo]
+  rcases lt_trichotomy (71806310407 / 10000000000 : ℝ) r₀ with h | h | h
+  · exact h
+  · rw [h, hroot] at hneg
+    exact absurd hneg (lt_irrefl 0)
+  · have hpos := critTwo_pos_of_root_lt hr1_3 hr₀3 h hroot
+    linarith
+
+/-- Every critical point of the symmetric exponent-two family in the sign
+regime has value strictly below the new cap `54776759 / 40000000`. -/
+lemma fTwo_critical_lt_cap {r : ℝ} (hr : 3 ≤ r) (hroot : critTwo r = 0) :
+    fTwo r < 54776759 / 40000000 := by
+  obtain ⟨r₀, hr₀, hroot₀, -, -⟩ := exists_fTwo_unique_maximizer
+  have hr₀3 : (3 : ℝ) ≤ r₀ := by
+    have hlow : 3 ≤ twoMaximizerLower := by norm_num [twoMaximizerLower]
+    exact hlow.trans hr₀.1.le
+  have hr_eq : r = r₀ := critTwo_root_unique_on_Ici hr hr₀3 hroot hroot₀
+  rw [hr_eq]
+  have hpoint : (71806310407 / 10000000000 : ℝ) < r₀ :=
+    critTwo_point_lt_maximizer hr₀ hroot₀
+  have hpoint3 : (3 : ℝ) ≤ 71806310407 / 10000000000 := by norm_num
+  calc
+    fTwo r₀ = gTwo r₀ := fTwo_eq_gTwo_of_critTwo_eq_zero (by linarith) hroot₀
+    _ < gTwo (71806310407 / 10000000000 : ℝ) :=
+      strictAntiOn_gTwo hpoint3 hr₀3 hpoint
+    _ < 54776759 / 40000000 := by norm_num [gTwo]
+
+/-- Tightened rational bounds for the value at the unique exponent-two
+symmetric maximizer: the exact witness value below it and the new cap above. -/
+theorem exists_fTwo_maximizer_value_bounds_tighter :
+    ∃ r₀ ∈ Ioo twoMaximizerLower twoMaximizerUpper,
+      critTwo r₀ = 0 ∧ IsMaxOn fTwo (Set.Ici 3) r₀ ∧
+      fourSymmetricTwoWitnessValue < fTwo r₀ ∧
+      fTwo r₀ < 54776759 / 40000000 := by
+  obtain ⟨r₀, hr₀, hroot, hmax, hlow, -⟩ :=
+    exists_fTwo_maximizer_value_bounds
+  have hr₀3 : (3 : ℝ) ≤ r₀ := by
+    have hlow3 : 3 < twoMaximizerLower := by norm_num [twoMaximizerLower]
+    exact hlow3.le.trans hr₀.1.le
+  exact ⟨r₀, hr₀, hroot, hmax, hlow, fTwo_critical_lt_cap hr₀3 hroot⟩
 
 end SafeAgents.Rough.Cap4.TwoCapTighter

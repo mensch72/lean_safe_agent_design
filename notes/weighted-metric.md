@@ -1871,6 +1871,16 @@ strengthening the budget-three/budget-four separation at exponent six.
 `RoughCapFourFiveThreeWitness.lean` certifies the sharper five-entry exponent-three witness
 `(1,27/8,27/8,27/8,27/8)` with exact value `31553899/21405035 ≈ 1.474134`, improving `6941/4709`
 and proving separator `199/135`.
+
+**New on main (budget five cap and fixed-budget separation, sharper five-entry exponent-three witness, symmetric-three and two-cap refinements).**
+`Trial/Rules/RoughCapFourFiveCap.lean` proves a five-entry exponent-two cap `29/20` with packaged
+`MenuMeanBound (Fin 5) 5 2 (29/20)` and `unconditional sharpMenuConstant_five_two_lt_six` via the
+six-entry witness. `RoughCapFourFiveThreeSharp.lean` refines the five-entry exponent-three witness
+to `(1,1352/401,1352/401,1352/401,1352/401)`, strictly improving both `6941/4709` and the
+`27/8` witness, and sets up the symmetric five-entry family. `RoughCapFourSymmetricThreeMax.lean`
+localizes the symmetric four-entry exponent-three maximizer more tightly and improves its lower
+and upper value bounds. `RoughCapFourTwoCapTighter.lean` was extended with a critical-point
+upper bound on the symmetric maximizer and a tight bracket.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
