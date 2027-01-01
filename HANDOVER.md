@@ -717,6 +717,8 @@ relationship between the two gammas narrowly?"
   `7942149297303281/5660055617696637` and width-`≈3.92e-32` symmetric bracket.
   `RoughCapFourSixTwoWitness.lean`: unique symmetric six-entry exponent-two maximizer,
   width-`<10⁻¹⁹` value bracket and improved five/six exponent-two gap.
+  `RoughCapFourFiveTwoMerged.lean`: five-entry exponent-two cap tightened to `7157/5000`
+  (bracket width `≈2.56e-5`) and improved five/six exponent-two gap.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
