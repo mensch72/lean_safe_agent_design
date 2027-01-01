@@ -1881,6 +1881,16 @@ to `(1,1352/401,1352/401,1352/401,1352/401)`, strictly improving both `6941/4709
 localizes the symmetric four-entry exponent-three maximizer more tightly and improves its lower
 and upper value bounds. `RoughCapFourTwoCapTighter.lean` was extended with a critical-point
 upper bound on the symmetric maximizer and a tight bracket.
+
+**New on main (four/five-action exponent two: high-precision cap and optimized five-entry separation).**
+`Trial/Rules/RoughCapFourTwoCapSharp.lean` refines the exponent-two four-entry positive
+certificate to `11847094873185809/10000000000000000` and coefficient-sum cap
+`6847094873185809/5000000000000000`, with packaged `MenuMeanBound (Fin 4) 4 2`, universal and
+sharp bounds, a matching near-maximizer lower witness and a tight bracket.
+`RoughCapFourFiveTwoSeparation.lean` certifies the optimized five-entry witness
+`(1,399/50,399/50,399/50,399/50)` with coefficient sum `145071799/101351399`, improving `73/51`
+and giving the unconditional separation `sharpMenuConstant 4 2 < sharpMenuConstant 5 2` with a
+positive gap certificate and five-entry bracket.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
