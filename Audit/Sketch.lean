@@ -71,6 +71,8 @@ import Trial.AxiomPool.OthersAtOnce
 import Trial.AxiomPool.OthersBelief
 import Trial.AxiomPool.OthersBeliefs
 import Trial.AxiomPool.OthersBlockSaddle
+import Trial.AxiomPool.OthersCesaroDual
+import Trial.AxiomPool.OthersClosedWalkOptimality
 import Trial.AxiomPool.OthersCount
 import Trial.AxiomPool.OthersCorrelatedMany
 import Trial.AxiomPool.OthersDiscountedContest
@@ -82,6 +84,7 @@ import Trial.AxiomPool.OthersEnergyGames
 import Trial.AxiomPool.OthersEnergyPotential
 import Trial.AxiomPool.OthersFiniteHorizonMeanPayoff
 import Trial.AxiomPool.OthersFiniteMatrixObstruction
+import Trial.AxiomPool.OthersFixedReachable
 import Trial.AxiomPool.OthersFourSides
 import Trial.AxiomPool.OthersFourVoteAtOnce
 import Trial.AxiomPool.OthersFourVotePlay
@@ -105,6 +108,7 @@ import Trial.AxiomPool.OthersManySides
 import Trial.AxiomPool.OthersManyVotePlay
 import Trial.AxiomPool.OthersMeanPayoff
 import Trial.AxiomPool.OthersMeanPayoffDeterminacy
+import Trial.AxiomPool.OthersMeanPayoffHistoryOptimality
 import Trial.AxiomPool.OthersMemorylessMeanPayoff
 import Trial.AxiomPool.OthersNeeded
 import Trial.AxiomPool.OthersOneExceptionalMeanPayoff
@@ -119,6 +123,7 @@ import Trial.AxiomPool.OthersPlay
 import Trial.AxiomPool.OthersPotentialDomainAudit
 import Trial.AxiomPool.OthersPotentialMeanPayoff
 import Trial.AxiomPool.OthersProfileEnergy
+import Trial.AxiomPool.OthersReachableDomainAudit
 import Trial.AxiomPool.OthersReadings
 import Trial.AxiomPool.OthersRestrictedArena
 import Trial.AxiomPool.OthersRewardOnlyMeanPayoff

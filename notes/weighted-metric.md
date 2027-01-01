@@ -1655,8 +1655,29 @@ identical Cesàro averages and transports one-sided and combined certificate gua
 `Trial/AxiomPool/OthersHistoryOptimality.lean`: a reachable negative closed walk yields a
 compatible simple negative cycle disjoint from a shortest prefix (`CompatibleNegativeCycle`,
 `exists_compatibleNegativeCycle`, `exists_simpleNegativeReachableClosedWalk`). Still open:
-one-sided optimality of the memoryless strategies against arbitrary history-dependent opponents,
-and existence of potentials for every arena.
+existence of potentials for every arena (global single-μ certificates can fail on a strongly
+connected arena).
+
+**New on main (mean-payoff games: optimality against arbitrary history-dependent opponents).**
+`Trial/AxiomPool/OthersClosedWalkOptimality.lean`: if a memoryless lower value bound
+`μ ≤ profileValue G σ τ s` holds for every memoryless Min-valid `τ`, then every reachable closed
+walk compatible with `σ` in `shiftArena G μ` has nonnegative weight
+(`m8allReachableClosedWalksNonNeg_shift_of_le_profileValue`), turning a simple negative cycle and
+a shortest prefix into a memoryless response. `Trial/AxiomPool/OthersFixedReachable.lean`: the
+fixed-strategy reachable domain (`FixedMaxReachable`, `fixedMaxReachableArena`) restricts the
+arena to states reachable with `σ` fixed at Max states; certificates there transport to every
+original play following `σ` (`liminf_cesaro_ge_of_fixedMaxReachable_maxCertificate`).
+`Trial/AxiomPool/OthersCesaroDual.lean`: Cesàro and profile algebra under reward negation and
+owner swap (`profileValue_negArena`, `profileValue_swapArena`, `profileValue_swapNegArena`,
+`liminf_cesaro_negPlay`, `limsup_cesaro_negPlay`). `Trial/AxiomPool/OthersReachableDomainAudit.lean`:
+on the two-state strongly connected arena the optimal Max strategy has a certificate on its
+singleton strategy-reachable domain (`m9SCC_restricted_maxLowerCertificate`,
+`m9SCC_max_optimality_against_history`). `Trial/AxiomPool/OthersMeanPayoffHistoryOptimality.lean`:
+for every finite arena `G` and start `s` there are memoryless `σ` (Max-valid) and `τ` (Min-valid)
+such that every play following `σ` at Max states satisfies `maxMinValue G s ≤ liminf` of its
+Cesàro averages, and every play following `τ` at Min states satisfies `limsup ≤ maxMinValue G s`
+(`exists_max_strategy_history_optimal`, `exists_min_strategy_history_optimal`). So the memoryless
+strategies are optimal against arbitrary history-dependent opponents.
 
 
 ### 7.4 A model that is only roughly right
@@ -2860,8 +2881,10 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   certificates (`OthersPathPotential`), the joint optimal profile corollary (`OthersJointProfile`),
   the certificate-domain audit (`OthersPotentialDomainAudit`), restricted arenas
   (`OthersRestrictedArena`) and the compatible negative cycle lemma (`OthersHistoryOptimality`).
-  Still open are one-sided optimality against arbitrary history-dependent opponents and
-  two-player energy games against history-dependent opponents in general; further on main:
+  One-sided optimality against arbitrary history-dependent opponents is now on main
+  (`OthersMeanPayoffHistoryOptimality`, `OthersClosedWalkOptimality`, `OthersFixedReachable`,
+  `OthersCesaroDual`, `OthersReachableDomainAudit`). Still open are two-player energy games
+  against history-dependent opponents in general; further on main:
   one-controller arbitrary finite arenas
   (`OthersOneControllerMeanPayoff`, `OthersOneOwnerMeanPayoff`), the two-state cycle-mean formula
   (`OthersTwoStateGeneral`) and the discounted periodic limits (`OthersDiscountedDeterminacy`), and
