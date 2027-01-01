@@ -2017,6 +2017,7 @@ import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapFiveFourCap
 import Trial.Rules.RoughCapFiveFourSymmetricMax
+import Trial.Rules.RoughCapFiveFourSymmetricTight
 import Trial.Rules.RoughCapFiveFourTighter
 import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
@@ -2042,6 +2043,7 @@ import Trial.Rules.RoughCapFourFiveTwoTight
 import Trial.Rules.RoughCapFourFiveWitness
 import Trial.Rules.RoughCapFourFourOrdered
 import Trial.Rules.RoughCapFourFourSharpen
+import Trial.Rules.RoughCapFourFourteenTwoMerge
 import Trial.Rules.RoughCapFourGeneral
 import Trial.Rules.RoughCapFourHighSixWitness
 import Trial.Rules.RoughCapFourNineTwoMerge
@@ -2084,6 +2086,7 @@ import Trial.Rules.RoughCapFourTwoActionExpThree
 import Trial.Rules.RoughCapFourTwoActionFiveTight
 import Trial.Rules.RoughCapFourTwoActionFixed
 import Trial.Rules.RoughCapFourTwoActionFourTight
+import Trial.Rules.RoughCapFourTwoActionSevenTight
 import Trial.Rules.RoughCapFourTwoActionSixTight
 import Trial.Rules.RoughCapFourTwoActionThreeTight
 import Trial.Rules.RoughCapFourTwoBracketNew
