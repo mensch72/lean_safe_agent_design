@@ -1129,6 +1129,280 @@ standalone scalar fixed-point/Picard layer (`CyclicScalarData`, `CyclicProductCo
 `uniformCyclicProductMap_picard`). `Trial/Rules/EndlessCyclicAffine.lean` treats the constant-weight
 affine cyclic system and its unique/constant/non-unique cases
 (`uniformCyclicFixedPoints_unique`, `uniformCyclicFixedPoints_not_unique_at_one`).
+**New on main (cutting a cyclic system at room zero).** `Trial/Rules/EndlessCyclicCut.lean`
+identifies a cyclic vector on `Fin (n+1)` with a one-way chain vector on `Fin (n+2)` whose edge
+repeats room zero (`cyclicValues`, `isCyclicCut_cyclicValues_iff`,
+`cyclicValues_cutRooms_of_isCyclicCut`, `cyclicFixedPoints_cutRooms_of_isCyclicCut`), records
+the constant-one cyclic solution and positivity preservation (`cyclicFixedPoints_one`,
+`exists_positive_cyclicFixedPoints`, `positive_cyclicValues`), solves each room equation for
+its outside value in closed form (`nextValue`, `roomMap_eq_iff_nextValue`), and builds the
+explicit forward traversal map and values (`cutMap`, `cutValues`, `ForwardNestedFixedPoints`,
+`cutValues_forward`).
+
+**New on main (branching level-reading rooms).** `Trial/Rules/EndlessBranchingRankedRooms.lean` generalises the chain to a finite branching room
+graph (`next : ι → Option ι` with decreasing rank): rank-by-rank existence
+(`exists_layerSolution`, `exists_roomSolution`), positivity and interval bounds, uniqueness from
+per-room contraction or strict monotonicity (`roomFixedPoints_unique_of_contractionOn`,
+`roomFixedPoints_unique_of_strictMono_sub`), the uniform-discount depth ladder
+(`branchingLadderValue_uniformFixed`, `eq_branchingLadderValue_of_uniformFixed`), the one-way
+chain as a special graph (`chainRoomGraph`) and two positive branching solutions from `twoFixedΦ`
+(`two_positive_branchingSolutions_twoFixedΦ`). `EndlessBranchingSymmetry.lean` gives relabelling
+isomorphisms, solution transport and orbit-constancy of unique solutions
+(`RoomSystemIso.isSolution_comp`, `RoomSystem.IsSolution.eq_of_homogeneous`).
+`EndlessBranchingOptionCoupling.lean` builds the `Option ι` branching model and the coupled ↔
+room-local correspondence (`moveCoupledBranching_fixedPoints`,
+`moveCoupledBranching_of_fixedPoints`, `moveCoupledBranching_canonical_iff_fixedPoints`,
+`moveCoupledBranching_exists_iff_positive_fixedPoints`). `EndlessBranchingLevelReadingKernel.lean`
+gives the model-level kernel (`branchModel`, `MoveCoupledBranch`, `moveCoupledBranch_fixedPoints`,
+`moveCoupledBranch_of_fixedPoints`, `moveCoupledBranch_canonical_iff_fixedPoints`).
+`EndlessBranchingDynamics.lean` treats affine branching systems and comparative statics in the
+edge value and slopes (`branchValue_isFixed_of_affine`, `branchValue_unique_of_affine`,
+`branchValue_strictMono_edge`, `iterate_branchRoomMap_eq_branchValue_of_rank_lt`).
+`EndlessInfiniteRay.lean` treats the infinite ray: truncations converge to one
+(`rayTruncValue_tendsto_one`), bounded solutions are unique (`rayFixedPoints_bounded_unique`) but
+the ray is non-unique at `δ = 1/2` (`rayUnbounded_fixed`, `rayFixedPoints_nonunique`).
+`EndlessWeightedBranching.lean` sets up convex multi-successor (Markov) branching and Lipschitz
+estimates on the value box (`StochasticWeights`, `branchMap_mem_branchBox`, `dist_branchMap_le`).
+
+**New on main (branching rooms: infinite forest, quantitative dynamics, Banach kernel, target reading, symmetry reduction).**
+`Trial/Rules/EndlessWellFoundedRooms.lean` removes all finiteness and bounded-rank assumptions
+from the rare branching existence theorem: a non-dependent recursion on `measure G.rank` with
+the total helper `outsideBelow` gives `wellFoundedRoomValue` and
+`wellFoundedRoomValue_spec` (positivity, terminal interval, `RoomFixed`), hence
+`exists_wellFoundedRoomSolution`; uniqueness follows from the ranked layer, and the full binary
+tree on `List Bool` satisfies the uniform depth ladder (`eq_binaryBranchingLadderValue`).
+`EndlessBranchingInfiniteForest.lean` gives an independent well-founded forest construction
+(`forestSolutionWf`, `forestSolution`, `exists_forestSolution`), compatibility with finite layer
+solutions (`layerSolution_forestSolution`), uniqueness under `RoomUniqueOn`, contraction or
+strict monotonicity, the uniform ladder on infinite forests, and the full binary tree and
+infinite ray `ℕ` examples. `EndlessBranchingQuantitativeDynamics.lean` proves the affine
+one-step error identity and the geometric Picard error bound
+`abs_iterate_branchRoomMap_sub_branchValue_le` with convergence
+`tendsto_iterate_branchRoomMap_of_affine`, plus canonical `branchDepth`, the constant-slope
+formulas (`pathSlope_const_eq_pow_branchDepth`, `branchValue_const_eq_pow_branchDepth`), the
+uniform ladder identification and depth-decay bounds.
+`EndlessWeightedBranchingBanach.lean` supplies the Banach theorem for the weighted
+multi-successor kernel: `WeightedBranchContraction`, uniqueness
+`branchMap_fixedPoint_unique`, Picard iteration and a priori/a posteriori error bounds
+(`branchMap_picard`), existence `branchMap_fixedPoint_exists`, `branchFixed_unique_in_box`,
+and the homogeneous affine formula (`homogeneousValue_branchFixed`,
+`eq_homogeneousValue_of_branchFixed`, equal-discount specialisations).
+`EndlessBranchingTargetReading.lean` develops the target-reading branching model and its
+coupled fixed-point correspondence (`moveCoupledTargetBranch_fixedPoints`,
+`moveCoupledTargetBranch_of_fixedPoints`, `moveCoupledTargetBranch_canonical_iff_fixedPoints`,
+`moveCoupledTargetBranch_exists_iff_positive_fixedPoints`), comparison with level reading for
+constant weight, and ranked target solutions with uniqueness
+(`rankedTargetSolution_fixed`, `moveCoupledTargetBranch_unique_on_places_of_ranked`).
+`EndlessBranchingSymmetryReduction.lean` adds inverse relabellings
+(`roomSystemIsoSymm`, solution/uniqueness/existence transport), the layered star leaf-swap
+automorphism and orbit constancy, exact reduction of symmetric star solutions to two scalar
+equations, and the affine two-slope solution (`layeredStarAffineValue_isSolution`,
+`eq_layeredStarAffineValue_of_isSolution`, `layeredStarAffineValue_example`).
+
+**New on main (weighted branching extensions: symmetry, deterministic bridge, order sharpness, perturbation, cyclic comparison, waypoint target reading).**
+`Trial/Rules/EndlessWeightedBranchingSymmetry.lean` proves equivariance of the weighted update
+(`WeightedSystemIso.branchMap_comp`, `branchMap_apply_map`), fixed-point and box transport
+(`fixed_comp`, `fixed_map`, `mem_branchBox_comp`), unique-fixed-point transport and orbit
+constancy. `EndlessWeightedDeterministicBridge.lean` embeds ranked rooms as deterministic
+stochastic rows (`diracP`, `detP`, `stochasticWeights_det`), identifies the operators
+(`branchMap_dirac_apply`, `branchFixed_iff_roomFixed`), transfers Banach/Picard uniqueness to
+ranked rooms (`roomFixed_unique_of_branchLip`, `roomSolution_picard_of_branchLip`), and
+extracts a ranked graph from deterministic weights (`exists_roomGraph_of_deterministicWeights`).
+`EndlessWeightedBranchingOrderSharpness.lean` gives least/greatest fixed points by monotone
+iteration (Knaster–Tarski) and an explicit one-room unit-Lipschitz system with two fixed points
+(`identity_two_fixedPoints`, `identity_no_strict_contraction`).
+`EndlessWeightedBranchingPerturbation.lean` proves fixed-point perturbation bounds with moving
+interval boxes, edge-value and row-weight Lipschitz estimates, and homogeneous affine
+sensitivity. `EndlessWeightedBranchingStability.lean` proves the sharp metric perturbation bound
+`dist_fixedPoint_le_of_contraction_perturbation`, stochastic-row identities
+(`outside_eq_one_add_of_stochasticWeights`), weight dependence
+(`dist_branchMap_weights_le`, `dist_branchFixed_weights_le`) and homogeneous edge-value bounds.
+`EndlessCyclicRankedComparison.lean` gives the `Fin 4` two-cycle example: nonconstant alternating
+room values, no total ranked depth, rotational equivariance without invariance, and two distinct
+positive branching and coupled solutions (`pairBranchFixedPoints_positive_nonunique`,
+`pairMoveCoupledBranch_positive_nonunique`). `EndlessWaypointTargetReading.lean` introduces
+`WaypointBranchData` unifying self, target and missing-waypoint reading
+(`waypointBranchFixedPoints_self_iff`, `waypointBranchFixedPoints_target_iff`), the coupled
+correspondence (`moveCoupledWaypointBranch_fixedPoints`,
+`moveCoupledWaypointBranch_canonical_iff_fixedPoints`,
+`moveCoupledWaypointBranch_exists_iff_positive_fixedPoints`), ranked existence/uniqueness and
+Banach contraction bounds. `EndlessMissingWaypointWeightedTarget.lean` gives weighted target
+reading with missing successors (`weightedTargetMap`, `weightedTargetFixed`, contraction
+existence, deterministic recovery, and the two-room missing-chain example).
+
+**New on main (coupled and refined recurrences: strict gaps at every horizon and boundary continuity).**
+`Trial/Rules/RoughCoupledStrict.lean` proves the exact one-step gap identity
+`powerRec_succ_sub_coupledPower_succ`, monotonicity of the gap
+`powerRec_sub_coupledPower_le_succ`, the strict rank-two separation
+`coupled_lt_tight_two_of_pos` (for `β > 0` and positive direct power error), its propagation
+to every horizon `coupled_lt_tight_of_two_le` and `coupledPower_lt_powerRec_of_two_le`, and
+the misplaced-chance consequences `misplaced_coupledPower_lt_powerRec_of_two_le`,
+`powerRec_valid_but_not_least_misplaced_of_two_le` and
+`softMisplacedBoundInf_lt_powerRec_of_two_le`. `Trial/Rules/RoughBoundaryContinuity.lean` proves
+joint continuity of the one-sided missing-waypoint and coupled recurrences in softness and
+all error inputs (`m9_tendsto_wayBounds`, `m9_tendsto_coupledBounds`), supporting the exact
+right-hand boundary values of the least bounds.
+
+**New on main (coupled level-reading uniqueness: steady equivalence, boundary regimes, interval contractions, affine branching coupling).**
+`Trial/Rules/EndlessCoupledSteadyEquivalence.lean` proves that for `N.StaysIn F` and `η ≠ 0`
+coupled policy uniqueness is equivalent to steady policy uniqueness
+(`coupledPolicyUniqueOn_iff_steadyPolicyUniqueOn`) and whole-solution uniqueness is equivalent
+to steady whole-solution uniqueness (`coupledUniqueOn_iff_steadyUniqueOn`), with the
+value-specified construction `exists_coupled_of_steady_with_lowValues`.
+`EndlessCoupledReadingBoundary.lean` lifts the scalar boundary facts to `MoveCoupled`: at
+`v = 1` and for zero durations every bounded level law (continuity not needed) admits a
+canonical coupled solution unique on places and home policy
+(`moveCoupled_v_one_exactly_one_on_places`, `moveCoupled_zeroDurations_exactly_one_on_places`),
+while the discontinuous `boundaryStepΦ` with positive durations has no coupled solution
+(`not_exists_moveCoupled_boundaryStepΦ`, `discontinuous_positiveDurations_no_coupled_specification`).
+`EndlessIntervalSlopeUniqueness.lean` proves interval-only contraction/Lipschitz uniqueness
+criteria for the level-reading room map (`moveCoupled_unique_on_places_of_contractionOn_interval`,
+`moveCoupled_unique_on_places_of_lipschitz`), the clipped affine example `clippedHalf`, its
+contraction constant and uniqueness (`selfRoomMap_clippedHalf_fixedPoint_unique`), and the
+elementary `log 2 ≥ 2/3` bound. `EndlessBranchingAffineCoupling.lean` relates coupled branching
+solutions to affine `branchValue` when staying discounts agree
+(`durationFixedPoints_iff_branchRoomFixed`, `durationFixedPoints_affineBranchValue`,
+`moveCoupledBranching_eq_affineBranchValue_of_staying_eq`,
+`moveCoupledBranching_unique_on_places_of_staying_eq`) and records symmetry/constancy
+consequences.
+
+**New on main (coupled rooms: policy fibers, boundary off-history freedom, reading taxonomy, cyclic weighting, quantitative stability).**
+`Trial/Rules/EndlessPolicyFiber.lean` characterizes policy fibers for fixed counts/levels
+(`Fiber`, `LevelFiber`, `mem_fiber_iff`, `mem_levelFiber_iff`), exhibits unforced-coordinate
+freedom (`exists_mem_fiber_ne_of_unforced`, `exists_mem_levelFiber_ne_of_unforced`), relates
+action-score gaps and ties to the soft rule (`ruleOfLevels_lt_iff`, `ruleOfLevels_eq_of_score_eq`),
+proves `exists_level_ne_of_policy_ne`, and separates forced policy freedom from level
+non-uniqueness with zero-eta and varying-counterexample instances. `EndlessBoundarySolutionFiber.lean`
+gives off-history perturbation freedom (`moveCoupled_perturbLevel`, `moveCoupled_perturbCounts`,
+`moveCoupled_perturbPolicy`, `exists_moveCoupled_pair_ne_offHistory`), boundary instances at
+`v = 1` and zero durations, agreement on places/counts (`moveCoupled_congr_on_places`,
+`moveCoupled_counts_eq_unitCounts_on_places`), and exact fiber equivalences
+(`moveCoupled_v_one_iff_fiber`, `moveCoupled_zeroDurations_iff_fiber`). `EndlessReadingTaxonomyStar.lean`
+gives a three-room star where self reading has two canonical coupled solutions
+(`selfCoupled_not_unique`, `selfCoupled_levels_ne_center`) while target reading is unique on
+places (`targetCoupled_exists`, `targetCoupled_unique_on_places`), with waypoint-reading
+implications and separation statements. `EndlessWaypointReadingTaxonomy.lean` proves ranked
+waypoint uniqueness and coupled existence (`waypointBranchFixedPoints_unique_of_ranked`,
+`moveCoupledWaypointBranch_unique_on_places_of_ranked`,
+`moveCoupledWaypointBranch_exists_canonical_of_ranked`), and equivalence with self/target
+reading (`moveCoupledWaypointBranch_self_iff_moveCoupledBranch`,
+`moveCoupledWaypointBranch_target_iff_moveCoupledTargetBranch`, `selfReading_not_ranked`).
+`EndlessWeightedCyclicCoupling.lean` sets up the weighted cyclic `CyclicRoom n` model with
+no-hand, moves, counts, uniform rule and weighted `lowAfter` lemmas. `EndlessCoupledQuantitativeStability.lean`
+proves residual-to-distance bounds and edge-value Lipschitz stability
+(`dist_moveCoupled_lowValues_home_le_residual`, `dist_moveCoupled_lowValues_home_edge_le`,
+`dist_moveCoupled_level_home_edge_le`) and the sharp zero-duration case
+(`moveCoupled_zeroDurations_edge_bound_sharp`).
+
+**New on main (weighted cyclic rooms: coupled theory, order laws, kernel, sharpness, rotation).**
+`Trial/Rules/EndlessWeightedCyclicTheory.lean` identifies the weighted cyclic scalar map with the
+generic weighted branching update at zero terminal weights (`weightedCyclicProductMap_eq_branchMap`),
+proves scalar fixed points ↔ `BranchFixed` (`weightedCyclicFixedPoints_iff_branchFixed`), the
+coupled ↔ scalar correspondence (`weightedCyclicCoupled_fixedPoints`,
+`weightedCyclicCoupled_of_fixedPoints`, `weightedCyclicCoupled_canonical_iff`,
+`weightedCyclicCoupled_exists_iff_positive_fixedPoints`), contraction uniqueness in the box
+(`weightedCyclicFixedPoints_unique_in_box`, `weightedCyclicCoupled_unique_on_places_in_box`) and
+Picard convergence (`weightedCyclicProductMap_picard`). `EndlessWeightedCyclicKernel.lean` adds
+the discounted fixed-point form (`weightedCyclicFixedPoints_iff_discounted`), canonical coupled
+existence (`weightedCoupled_exists_canonical`) and uniqueness/iff transfers
+(`weightedCoupled_unique_on_places_of_scalar_unique`,
+`weightedCoupled_lowValues_unique_iff_scalar_unique`). `EndlessWeightedCyclicOrder.lean` proves
+weighted stochastic row equivalence, monotonicity in values/weights and duration antitone laws,
+doubly stochastic sum conservation (`sum_weightedOutside_of_doubly_stochastic`), the constant-one
+solution, box bounds (`weightedCyclicFixed_bounds`) and least/greatest fixed points by
+Knaster–Tarski (`exists_isLeast_isGreatest_weightedCyclicFixedPoints_of_staying_eq`, `_of_antitone`).
+`EndlessWeightedCyclicSharpness.lean` records Dirac-successor iff cyclic successor, zero/one-room
+cases, terminal stochastic weights, the `identityΦ` Lipschitz bound and an explicit pair weighted
+map with no strict contraction (`pairWeightedP_no_strict_contraction`).
+`EndlessWeightedCyclicRotation.lean` proves constancy from contraction/affine laws and rotation
+results (`branchFixed_const_of_affine_of_weightedStochastic`,
+`branchFixed_dirac_finRotate_iff_uniform`, `branchFixed_dirac_finRotate_iff_affine`).
+
+**New on main (coupled rooms: cyclic comparative statics, symmetry breaking, open fibers and residual bounds).**
+`Trial/Rules/EndlessCyclicComparativeStatics.lean` proves simultaneous least/greatest boxed fixed
+points for ordered monotone updates (`exists_boxFixedPoints_pair_of_monotoneOn`) and applies the
+comparison to weighted cyclic rooms. `EndlessSymmetryBreakingStar.lean` constructs an explicit
+symmetric three-room star with two asymmetric transported solutions
+(`breakingValueAB_isSolution`, `breakingValueAB_transport_isSolution`,
+`breakingValueAB_not_invariant`, `breakingSystem_spontaneous_symmetry_breaking`) and lifts it to
+`MoveCoupled` (`moveCoupledBreaking_spontaneous_symmetry_breaking`).
+`EndlessOpenFiberCardinality.lean` characterizes policy fibers as `readPolicy` preimages
+(`fiber_eq_readPolicy_preimage`, `levelFiber_eq_readPolicy_preimage`), proves infinite fibers
+from any unforced coordinate (`infinite_fiber_of_unforced`, `infinite_levelFiber_of_unforced`,
+`infinite_levelSolutionFiber_of_off`, `infinite_countSolutionFiber_of_off`) with zero-eta
+instances. `EndlessOpenLevelResidual.lean` proves residual-to-distance bounds for coupled home
+levels (`dist_moveCoupled_level_home_le_residual`,
+`dist_moveCoupled_level_home_iterate_le_residual`).
+
+**New on main (finite action budgets: horizon growth and three-action counterexample).**
+`Trial/Rules/RoughHorizonGrowth.lean` proves that a positive geometric majorant cannot have base
+below the base of a positive geometric lower bound (`le_of_forall_pow_mul_le_mul_pow`), gives
+two-sided geometric estimates for `pacedPower` and `evenPower`
+(`pacedPower_geometric_bounds`, `evenPower_geometric_bounds`) and lower-pace bounds for every
+fixed budget `K ≥ 3` (`lowerPace_le_of_geometric_upper_left`, `_right`).
+`Trial/Rules/RoughTripleMenu.lean` gives the explicit three-action menu `tripleQ`, `tripleQ'`
+(`tiltedMean` values `4/3` and `24/43`) and proves the exact two-action cap `yStar / 2` is not a
+uniform three-action menu bound (`not_menuMeanBound_three_exactCap`), using `2^(6/5) < 43/18`.
+
+**New on main (two-person ledger: quadratic envelope and large-offset extremal offers).**
+`Trial/Rules/LedgerTwoPersonQuadraticEnvelope.lean` defines the recursive majorant
+`radialBound n h = 4/9 h² + (n/9 + 49/144)` and proves its one-step propagation
+`actionAvg_radialBound_le`, the origin bound `value_origin_le_quadraticEnvelope` for `n ≥ 2`,
+`value_four_origin_le_113_144` and `originRatio_four_le_113_288`.
+`Trial/Rules/LedgerTwoPersonExtremalLargeOffset.lean` proves that for `h ≥ 2` the reduced
+horizon-three objective collapses to `h + min ((1-p)a) (-(pa))`
+(`radialThreeFormula_largeOffset`), gives the universal upper bound
+`radialThreeFormula_le_largeOffset` and the exact equality/attaining classifications
+`radialThreeFormula_eq_largeOffset_iff`, `attaining_reducedThree_largeOffset_iff`.
+
+**New on main (weighted cyclic rooms: inverse realizability, operator/fundamental matrix, positive maximum principle, fixed-point lattice).**
+`Trial/Rules/EndlessWeightedCyclicInverse.lean` inverts the room equation for the forced outside
+value (`requiredOutsideValue`, `selfRoomMap_eq_iff_requiredOutsideValue`), characterizes weighted
+cyclic fixed points as exact stochastic realizations
+(`weightedCyclicFixedPoints_iff_requiredCyclicOutside`, `weightedCyclicRealization_iff`,
+`exists_weightedCyclicFixedPoints_realization_iff`), with explicit one/two-support row
+constructions and a deterministic single-successor criterion.
+`EndlessWeightedCyclicOperator.lean` proves substochastic matrix and fundamental-matrix identities
+(`fundamentalMatrix_eq_inv`, `one_sub_mul_fundamentalMatrix`, `fundamentalMatrix_mul_one_sub`,
+`fundamentalMatrix_eq_one_add_mul`), discounted harmonic characterizations
+(`discountedHarmonic_iff_eq_fundamentalMatrix`), occupation flow/leakage conservation
+(`discountedOccupation_flow`, `discountedOccupation_vecMul_one_sub`,
+`discountedOccupation_dotProduct_leakage`) and weighted cyclic operator lemmas.
+`EndlessWeightedCyclicPositiveMaximum.lean` proves the strictly positive harmonic maximum
+principle (`exists_eq_const_of_harmonic_of_strictlyPositive`), the affine slope-one
+classification (`weightedCyclicFixedPoints_affine_slope_one_iff_exists_const_of_strictlyPositive`)
+and zero-duration/identity examples including nonconstant solutions.
+`EndlessWeightedCyclicFixedLattice.lean` constructs the complete lattice of boxed fixed points
+(`weightedCyclicBoxOrderHom`, `weightedCyclicBoxFixedCompleteLattice`), least post-fixed and
+greatest pre-fixed fixed points (`exists_mem_fixedPoints_isLeast_postFixed_isGreatest_preFixed`),
+fixed-above/fixed-below extremals, the staying-equality monotone case and an absorbing-pair
+counterexample showing pointwise minima of fixed points need not be fixed.
+
+**New on main (K-action menus: structural, normalization and explicit growth results).**
+`Trial/Rules/RoughStructuralMenus.lean` proves support/value comparison laws for weighted finite
+`tiltedMean` (`lower_powersum_le`, `upper_powersum_le`, monotonicity/equality iff lemmas), menu
+invariance under equivalences (`menuMeanBound_equiv`), and shows `tiltedMean` is not determined by
+support alone (`tiltedMean_not_determined_by_support`).
+`RoughMenuNormalize.lean` gives normalization under embeddings and `attach`, monotonicity of
+`menuMeanBound` in budget and factor, reduction to `Fin K`
+(`menuMeanBound_forall_iff_fin`), and failure of the exact two-action cap for every `K ≥ 3`
+(`not_menuMeanBound_fin_exactCap`, `not_forall_menuMeanBound_exactCap`).
+`RoughTripleBounds.lean` proves the power-sum inequality and explicit witness
+`yStar / 2 < 419 / 319`. `RoughExplicitMenuGrowth.lean` gives the exact-menu growth theorem
+`copies_grow_exact_menu`.
+**New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
+packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
+backward scalar nested fixed points, the product map fixed points and the list-based recursion
+agree (`roomMap_eq_generalChainRoomMap`, `nestedFixedPoints_iff_isFixedPt`,
+`isFixedPt_of_nestedFixedPoints`, `nestedFixedPoints_of_isFixedPt`), transfers positivity,
+existence and uniqueness between the scalar and product layers
+(`exists_positive_nestedFixedPoints_iff_exists_productFixedPoint`,
+`nestedFixedPoints_unique_of_productContraction`,
+`generalChainProductMap_fixedPoint_unique_of_contractionOn`, `_of_roomUnique`,
+`_of_strictMono_sub`, `nestedFixedPoints_unique_of_roomLipschitz`), and identifies the uniform
+ladder with the scalar nested fixed point and product fixed point
+(`uniformNestedFixedPoints_iff_nestedFixedPoints`, `ladderValue_nestedFixedPoints`,
+`ladderValue_isFixedPt`, `eq_ladderValue_of_nestedFixedPoints`).
 
 ### 7.2 When it is uncertain which of several models holds
 
@@ -2134,8 +2408,8 @@ certified two-action bound whenever the tilt exponent is at least one
 `m10Pace` and strictly better when the cap is below `min s 2`
 (`dualScalarPace_lt_m10Pace_of_cap_lt`, `dualScalarPace_lt_m10Pace_of_ratio_ge_two`). Whether
 the least two-action high-β sequences equal `(1 + 2β)^n ε₀` or one of these upper bounds is now
-settled for `β ≥ 1/10` by the `6/5` cap (`RoughStripCertificate`); the range `β < 1/10` and the
-exact scalar supremum remain open.
+settled for `β ≥ (yStar − 2)/4` by the exact scalar supremum (`RoughExactCap`); the range
+`β < (yStar − 2)/4` remains open.
 
 **New on main (two-action high-β bounds: rational cap, budget obstruction, tilt threshold, least sequences).**
 `Trial/Rules/RoughRationalTwoAction.lean`: the degree-five exponential truncation gives the
@@ -2244,6 +2518,26 @@ strip certificate with a rational tangent/Bernstein certificate (`strip_certific
 two-action level and power sequences `(1 + 2β)^n ε₀` follow for `β ≥ 1/10`
 (`leastInf_two_eq_selfPace_of_high_of_one_div_ten_le`); at `β = 1/10, η = 1/100` the exact
 horizon-two value is `36/25 ε₀` for both (`leastInf_two_two_eq_36_div_25_example`).
+
+**New on main (strict `6/5` cap).** `Trial/Rules/RoughStrictCap.lean` proves the strict form of
+the logarithmic-mean bound for `0 < w < 1` (`three_mul_one_sub_lt_logMeanUpper_mul_neg_log`, via
+the strict partial-sum bound `sum_range_lt_log_div`) and makes the strip-certificate reduction
+strict: `pairU t w < 11/10` (`pairU_lt_eleven_div_ten`) and `pairValue t w < 6/5`
+(`pairValue_lt_six_div_five`) for every `t > 0`, `0 < w ≤ 1`, so the `6/5` cap is not attained.
+
+**New on main (the exact two-action supremum).** `Trial/Rules/RoughExactCap.lean` proves the
+sharp two-variable certificate (`cert`, `cert_nonneg`) by reducing to the convex quadratic
+discriminant `pP = pF * pA − 4x²`, whose second derivative is positive (`pP2_nonneg` via the
+polynomial `qStar` and explicit Taylor/Bernstein/SOS certificates `qR_nonneg`, `q0_nonneg`); this
+gives `pairU t w ≤ (yStar + 2)/4` (`pairU_le_sharp`) and **`pairValue t w ≤ yStar / 2`**
+(`pairValue_le_yStar_half`). Hence the exact scalar supremum is `sSup PairValueSet = yStar / 2`
+(`sSup_pairValueSet_eq`, `sSup_twoCoeffValueSet_eq`), `ExactCap` holds unconditionally
+(`exactCap`), and the exact least two-action sequences `(1 + 2β)^n ε₀` follow for every
+`β ≥ (yStar − 2)/4` (`leastInf_two_eq_selfPace_of_high_of_root_threshold_le`).
+Moreover the cap is strict (`pairValue_lt_yStar_half_exact`) and `yStar / 2` is not attained
+(`yStar_half_notMem_pairValueSet`).
+The two-coefficient form `twoCoeffValue_le_yStar_half` and its non-attainment
+`yStar_half_notMem_twoCoeffValueSet` are recorded as well.
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
