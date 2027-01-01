@@ -899,6 +899,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFiveFourFurtherM9.lean`: five-action exponent-four cap tightened to
   `262183057/175070000`.
   `RoughCapFiveFourM4Tight.lean`: five-action exponent-four cap tightened to `107451801/71750000`.
+  `RoughCapFiveFourM4TightenM3.lean`: five-action exponent-four cap tightened to `93599/62500`.
   `RoughCapFiveFiveEightFifths.lean`: first five-action exponent-five cap `8/5`, bracket width
   below `3/10`.
   `RoughCapFiveFiveRefined.lean`: five-action exponent-five cap tightened to `151/100` via

@@ -2047,6 +2047,7 @@ import Trial.Rules.RoughCapFiveFiveTightened
 import Trial.Rules.RoughCapFiveFourCap
 import Trial.Rules.RoughCapFiveFourFurtherM9
 import Trial.Rules.RoughCapFiveFourM4Tight
+import Trial.Rules.RoughCapFiveFourM4TightenM3
 import Trial.Rules.RoughCapFiveFourSharperCap
 import Trial.Rules.RoughCapFiveFourSymmetricMax
 import Trial.Rules.RoughCapFiveFourSymmetricTight
