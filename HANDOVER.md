@@ -701,6 +701,10 @@ relationship between the two gammas narrowly?"
   `μ` exist exactly when `maxMinValue` is constant `μ` on all states
   (`exists_matching_certificates_iff_constant_maxMinValue`), and different state values exclude
   any single mean (`not_exists_matching_certificates_of_value_ne`).
+  `Trial/AxiomPool/OthersOneSidedCertificateCharacterization.lean`: a global Max lower certificate
+  at `μ` exists iff `μ ≤ maxMinValue G s` for every state
+  (`exists_maxLowerCertificate_iff_le_maxMinValue`), and a global Min upper certificate iff
+  `maxMinValue G s ≤ μ` for every state (`exists_minUpperCertificate_iff_maxMinValue_le`).
   Still open: state-dependent global certificates on arenas with nonconstant `maxMinValue`.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**

@@ -1722,6 +1722,10 @@ certificates on the fixed-Max and fixed-Min reachable domains
 matching global lower and upper certificates at `μ` exist exactly when `maxMinValue` is constant
 `μ` on every state (`exists_matching_certificates_iff_constant_maxMinValue`), so the strongly
 connected obstruction is precisely the value gap (`not_exists_matching_certificates_of_value_ne`).
+`Trial/AxiomPool/OthersOneSidedCertificateCharacterization.lean`: a global Max lower certificate at
+`μ` exists exactly when `μ ≤ maxMinValue G s` on every state
+(`exists_maxLowerCertificate_iff_le_maxMinValue`), and a global Min upper certificate exactly when
+`maxMinValue G s ≤ μ` on every state (`exists_minUpperCertificate_iff_maxMinValue_le`).
 Still open: a state-dependent global certificate notion (per-state thresholds) on arenas whose
 `maxMinValue` is not constant; the present per-start certificates live on strategy-reachable
 domains.
@@ -3025,7 +3029,7 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   `OthersCesaroDual`, `OthersReachableDomainAudit`), global potentials on constant-value arenas,
   gauge invariance and per-start reachable-domain certificates (`OthersUniformPotential`,
   `OthersGaugePotential`, `OthersReachablePathPotential`, `OthersLocalReachablePotentials`,
-  `OthersGlobalCertificateCharacterization`), and
+  `OthersGlobalCertificateCharacterization`, `OthersOneSidedCertificateCharacterization`), and
   the two-player energy game is determined
   with memoryless strategies (`OthersEnergyHistoryDeterminacy`, `OthersEnergyHistoryMax`,
   `OthersEnergyPotentialHistory`, `OthersHistoryStrategySemantics`); further on main:

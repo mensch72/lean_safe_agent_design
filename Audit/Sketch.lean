@@ -124,6 +124,7 @@ import Trial.AxiomPool.OthersOneOwnerMeanPayoff
 import Trial.AxiomPool.OthersOnePlayerBuchi
 import Trial.AxiomPool.OthersOnePlayerEnergy
 import Trial.AxiomPool.OthersOnePlayerMeanPayoff
+import Trial.AxiomPool.OthersOneSidedCertificateCharacterization
 import Trial.AxiomPool.OthersParityTables
 import Trial.AxiomPool.OthersPathPotential
 import Trial.AxiomPool.OthersPlay
