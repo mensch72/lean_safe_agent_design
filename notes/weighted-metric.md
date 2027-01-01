@@ -1489,6 +1489,15 @@ cardFactor K s`, exact values at `s = 1` and `K = 1`, the lower bounds `yStar/2`
 exponent three (`menuCoeff_three_eq_ratio`), proves the minimum-entry scale bound, the elementary
 polynomial inequality `x⁻³ (2x − 3) ≤ 32/243` for `x ≥ 3/2`, and bounds every negative coefficient
 by `−menuCoeff t 3 q a ≤ 32/243`.
+
+**New on main (two-person ledger: normalized ratio oscillation and attainment).**
+`Trial/Rules/LedgerTwoPersonRatioStructure.lean` computes `originRatio` at horizons one, two and
+three, proves the strict oscillation `originRatio 2 < 19/50 < originRatio 3 < originRatio 1`,
+non-monotonicity and non-antitonicity of both ratio sequences, the horizon-four bounds
+`fourCandidate/2 ≤ originRatio 4 ≤ 113/288`, the rational lower bound `19/50 < leastConstantFromTwo`
+with `leastConstantFromTwo_rational_bounds`, and refinements of the attainment alternative
+(`leastConstantFromTwo_eq_asymptotic_or_exists_later`,
+`leastConstantFromTwo_eq_asymptotic_or_exists_horizon_three`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

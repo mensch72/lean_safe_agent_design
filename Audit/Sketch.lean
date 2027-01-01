@@ -1863,6 +1863,7 @@ import Trial.Rules.LedgerTwoPersonQuadraticThree
 import Trial.Rules.LedgerTwoPersonQuarticHalf
 import Trial.Rules.LedgerTwoPersonRadialExact
 import Trial.Rules.LedgerTwoPersonRadialTwo
+import Trial.Rules.LedgerTwoPersonRatioStructure
 import Trial.Rules.LedgerTwoPersonReducedGeometry
 import Trial.Rules.LedgerTwoPersonReducedNormalForm
 import Trial.Rules.LedgerTwoPersonSaturationThree
