@@ -2020,7 +2020,8 @@ integrable, the value is `c q * ∫ A + ∫ B` with both summands `≥ 0` (`with
 `wideVL_nonneg_of_fits`), so it vanishes only where `∫ A = 0` and `∫ B = 0`, which makes it
 constant there (`levelL m.η 0 = 0`); otherwise `levelL` is continuous at the value. What remains is
 continuity of `q ↦ c q` for arbitrary `p` — a tower over the ranks of the same question for
-`countAt`, because `densAt m q` can have different supports on the faces of the simplex. Unfinished
+`countAt`, because `densAt m q` can have different supports on the faces of the simplex. That
+continuity is **false in general under `O.Fits` alone**; the counterexample is below. Unfinished
 scratch of the swarm: `m9/Explore2.lean` (a compact pseudo-metric space with a non-measurable
 singleton), `m10/Counterexample.lean` (states with two tags at distance 0).
 
@@ -2057,9 +2058,46 @@ transfers to zero durations and zero `ωr` (`followsMove_unique_of_dur_eq_zero`,
 at every nonterminal state for arbitrary durations and metric parameters
 (`followsMove_unique_of_empty`, `followsMove_eq_of_empty_of_no_terminal`,
 `eq_rankBehaviour_of_followsMove_of_empty`), and such a behaviour exists
-(`exists_followsMove_and_unique_of_empty`). Still open: continuity of `q ↦ c q` for an arbitrary
-(non-measurable) behaviour — the tower over the ranks; the other parts of the arbitrary-behaviour
-reduction are settled in the paragraph above.
+(`exists_followsMove_and_unique_of_empty`).
+
+**New on main (the present-stay rule: counterexample to the arbitrary-behaviour continuity, linearity at ζ = 1, landing-independent transitions, rank-zero reduction).**
+`Trial/Power/WideMoveCounter.lean` refutes the remaining continuity of `q ↦ c q` under `O.Fits`
+alone. The model has one nonterminal state `none`, two terminal states `some z` (one for each real
+landing), robot actions `false` (aims only at the atom `1`) and `true` (aims only on `(0, 1)`), the
+landing measure `δ₁ + vol|_{(0,1)}`, robot move density `1/2`, duration `1`, all parameters `ζ = ξ =
+η = β = p₀ = ω_H = ω_r = 1`, and the terminal count `1/z` on `(0, 1)` (`model_fits`: all pointwise
+conditions hold). The old behaviour is constant (`false ↦ 1`, `true ↦ 0`). For the face law
+selecting only `false`, the one-step count is `2` (`countAt_faceLaw`); for every law giving `true`
+positive probability it is `1` (`countAt_law`), because the integrand `(1/z)` on `(0, 1)` is not
+integrable (`law_integrand_not_integrable`) and the Bochner integral of a nonintegrable function is
+zero. Hence the present lack jumps between `1/2` and `1` (`lowFor_params`,
+`presentLack_faceLaw`, `presentLack_law`): `presentLack_not_continuous` proves that
+`q ↦ O.lowFor m (fun h => O.countAt (O.densAt m) id Vbar q h x (O.numbers m Vbar VLbar p))` is not
+continuous on the law simplex. The action value jumps too: at `law n` the Move value is `0`, at
+`faceLaw` it is `levelL 1 ((1 + e⁻¹)/2) ≠ 0` (`withStay_eval`, `wideQMove_eval`, `wideQMove_law`,
+`wideQMove_face_ne_zero`), so `wideQMove_not_continuous`. Thus `hcont` of
+`exists_followsMove_of_continuous` cannot be proved from `O.Fits`; the counterexample is a constant
+(hence measurable) behaviour and fails only the boundedness/continuity of the terminal data used in
+`wideQMove_contOn_of_measurable`. `Trial/Power/WideMoveLinearity.lean`: at `ζ = 1` with one way to
+aim, `densAt` is the displayed sum of the aim densities (`densAt_eq_sum_sum`), additive and
+homogeneous in the law (`densAt_add`, `densAt_smul`); joint integrability of the density times a
+fixed continuation for every real vector makes `q ↦ countAt` a linear map on a finite-dimensional
+space and hence continuous (`countIntegralLinear`, `continuous_countAt_of_linear_integrable`), with
+no measurability of the continuation. `Trial/Power/WideMoveLandingIndependent.lean`: if `O.next x`
+is constant in the landing (`∀ z z', O.next x z = O.next x z'`), the continuation is constant in the
+integral and `q ↦ countAt` is continuous for every continuation, measurable or not
+(`continuous_countAt_of_next_const`). `Trial/Power/WideMoveLowReduction.lean`: `lowFor` carries
+continuity of the scalar counts to the present lack on domains where the counts have a positive
+lower bound (`continuousOn_lowFor_of_continuousOn_counts`), so continuity of the finitely many
+`countAt` maps gives continuity of the present lack
+(`continuousOn_presentLack_of_countAt`, `continuousOn_wideLow_update_of_countAt`); at rank zero the
+one-step count is independent of the law, even for an irregular continuation
+(`countAt_eq_of_rank_eq_zero`, `presentLack_eq_of_rank_eq_zero`), and the present lack is continuous
+(`continuousOn_presentLack_of_rank_eq_zero`, `continuousOn_wideLow_update_of_rank_eq_zero`). Still
+open: whether `hcont` holds for non-measurable behaviours under boundedness/soundness hypotheses
+that exclude the counterexample (the continuity and `1 ≤ Vbar` assumptions of
+`wideQMove_contOn_of_measurable`); the measurable case with those hypotheses is settled, and
+under `O.Fits` alone the answer is no.
 
 **A density that is 0 in part of a cell** (31 December 2026). `Trial/Power/WideGridNoZero.lean`
 drops the zero-uniformity field `land` from `WideModel.Varies` (`WideModel.VariesNoZero`) and

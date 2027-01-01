@@ -1486,6 +1486,7 @@ import Trial.Power.WideMoveCongr
 import Trial.Power.WideMoveCongrPower
 import Trial.Power.WideMoveContinuity
 import Trial.Power.WideMoveCountContinuity
+import Trial.Power.WideMoveCounter
 import Trial.Power.WideMoveDegenerateCompare
 import Trial.Power.WideMoveDirect
 import Trial.Power.WideMoveDirectChoice
@@ -1495,10 +1496,13 @@ import Trial.Power.WideMoveEmptyUnique
 import Trial.Power.WideMoveExample
 import Trial.Power.WideMoveFiniteState
 import Trial.Power.WideMoveGrid
+import Trial.Power.WideMoveLandingIndependent
 import Trial.Power.WideMoveLawInvariant
 import Trial.Power.WideMoveLevelLCriteria
+import Trial.Power.WideMoveLinearity
 import Trial.Power.WideMoveLocal
 import Trial.Power.WideMoveLocalSound
+import Trial.Power.WideMoveLowReduction
 import Trial.Power.WideMoveMeasurable
 import Trial.Power.WideMoveMeasurableExists
 import Trial.Power.WideMoveNonneg

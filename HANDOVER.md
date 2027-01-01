@@ -138,10 +138,20 @@ relationship between the two gammas narrowly?"
   law and coincidence with `Follows` at `β = 0` or `η = 0`: `followsMove_iff_uniform_of_beta_eq_zero`,
   `followsMove_iff_follows_of_eta_eq_zero`, `followsMove_unique_of_omegaR_eq_zero`), and
   `WideMoveEmptyUnique.lean` (`followsMove_unique_of_empty`,
-  `exists_followsMove_and_unique_of_empty`). Still open: arbitrary (non-measurable) behaviours
-  (`notes/weighted-metric.md`, Section 7.5); two swarms (`smybpt5zg`, `smybq8lwv`) left neither a
-  proof nor a counterexample, the note records the reduction to the scalar integral
-  `c q * ∫ A + ∫ B` and the measurability dichotomy.
+  `exists_followsMove_and_unique_of_empty`), `WideMoveCounter.lean` (**counterexample to the
+  remaining continuity under `O.Fits` alone**: `countAt_faceLaw`, `countAt_law`,
+  `presentLack_not_continuous`, `wideQMove_not_continuous`), `WideMoveLinearity.lean` (at `ζ = 1`
+  with one way to aim: `densAt_eq_sum_sum`, `densAt_add`, `densAt_smul`,
+  `continuous_countAt_of_linear_integrable`), `WideMoveLandingIndependent.lean` (transitions
+  constant in the landing: `continuous_countAt_of_next_const`), and `WideMoveLowReduction.lean`
+  (`continuousOn_lowFor_of_continuousOn_counts`, `continuousOn_presentLack_of_countAt`,
+  `continuousOn_presentLack_of_rank_eq_zero`). Still open: arbitrary (non-measurable) behaviours
+  (`notes/weighted-metric.md`, Section 7.5); under `O.Fits` alone the continuity of the present
+  lack in the law is now refuted by `WideMoveCounter.lean`; what remains is the question under
+  boundedness/continuity hypotheses on `Vbar`/`VLbar` (as in `wideQMove_contOn_of_measurable`);
+  the note records the reduction to the scalar integral `c q * ∫ A + ∫ B` and the measurability
+  dichotomy; two earlier swarms (`smybpt5zg`, `smybq8lwv`) had left neither a proof nor a
+  counterexample.
   `Trial/Power/WideGridNoZero.lean` drops zero-uniformity of densities within a cell
   (`WideModel.VariesNoZero`): at `ζ = 1` with one way to aim and `next` constant on cells the grid
   count equals the continuum count (`gridV_eq_wideV`), with the exact cell-mean identity
