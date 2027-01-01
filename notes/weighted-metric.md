@@ -1129,6 +1129,15 @@ standalone scalar fixed-point/Picard layer (`CyclicScalarData`, `CyclicProductCo
 `uniformCyclicProductMap_picard`). `Trial/Rules/EndlessCyclicAffine.lean` treats the constant-weight
 affine cyclic system and its unique/constant/non-unique cases
 (`uniformCyclicFixedPoints_unique`, `uniformCyclicFixedPoints_not_unique_at_one`).
+**New on main (cutting a cyclic system at room zero).** `Trial/Rules/EndlessCyclicCut.lean`
+identifies a cyclic vector on `Fin (n+1)` with a one-way chain vector on `Fin (n+2)` whose edge
+repeats room zero (`cyclicValues`, `isCyclicCut_cyclicValues_iff`,
+`cyclicValues_cutRooms_of_isCyclicCut`, `cyclicFixedPoints_cutRooms_of_isCyclicCut`), records
+the constant-one cyclic solution and positivity preservation (`cyclicFixedPoints_one`,
+`exists_positive_cyclicFixedPoints`, `positive_cyclicValues`), solves each room equation for
+its outside value in closed form (`nextValue`, `roomMap_eq_iff_nextValue`), and builds the
+explicit forward traversal map and values (`cutMap`, `cutValues`, `ForwardNestedFixedPoints`,
+`cutValues_forward`).
 
 ### 7.2 When it is uncertain which of several models holds
 

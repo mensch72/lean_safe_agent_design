@@ -1656,6 +1656,7 @@ import Trial.Rules.EndlessCoupledEdgeParameter
 import Trial.Rules.EndlessCoupledVaryingCounterexample
 import Trial.Rules.EndlessCoupledZeroEta
 import Trial.Rules.EndlessCyclicAffine
+import Trial.Rules.EndlessCyclicCut
 import Trial.Rules.EndlessCyclicLevelReadingKernel
 import Trial.Rules.EndlessCyclicScalarFixedPoints
 import Trial.Rules.EndlessFixedPointInversion

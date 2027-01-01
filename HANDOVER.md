@@ -329,6 +329,11 @@ relationship between the two gammas narrowly?"
   `EndlessCyclicAffine.lean`: constant-weight affine cyclic system
   (`selfRoomMap_uniform_eq_affine`, `uniformCyclicFixedPoints_unique`,
   `uniformCyclicFixedPoints_const_at_one`, `uniformCyclicFixedPoints_not_unique_at_one`).
+  `EndlessCyclicCut.lean`: cyclic vectors as one-way cuts with edge repeated room zero
+  (`cyclicValues`, `isCyclicCut_cyclicValues_iff`, `cyclicValues_cutRooms_of_isCyclicCut`,
+  `cyclicFixedPoints_cutRooms_of_isCyclicCut`), constant-one solution and positivity
+  (`cyclicFixedPoints_one`, `exists_positive_cyclicFixedPoints`), explicit forward map
+  (`nextValue`, `roomMap_eq_iff_nextValue`, `cutMap`, `cutValues`, `cutValues_forward`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
