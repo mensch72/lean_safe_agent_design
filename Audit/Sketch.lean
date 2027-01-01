@@ -1639,6 +1639,10 @@ import Trial.Rules.EndlessCommonValueAction
 import Trial.Rules.EndlessConstantBaseline
 import Trial.Rules.EndlessConstantPower
 import Trial.Rules.EndlessCountPowerInvariance
+import Trial.Rules.EndlessCoupledDirect
+import Trial.Rules.EndlessCoupledEdgeParameter
+import Trial.Rules.EndlessCoupledVaryingCounterexample
+import Trial.Rules.EndlessCoupledZeroEta
 import Trial.Rules.EndlessHarm
 import Trial.Rules.EndlessHarmBoundary
 import Trial.Rules.EndlessHarmChoice
@@ -1648,6 +1652,7 @@ import Trial.Rules.EndlessHarmLeastValue
 import Trial.Rules.EndlessHarmSelection
 import Trial.Rules.EndlessHarmSymmetry
 import Trial.Rules.EndlessMultiRoom
+import Trial.Rules.EndlessParametricRoot
 import Trial.Rules.EndlessPoweredChain
 import Trial.Rules.EndlessPoweredRoomConstant
 import Trial.Rules.EndlessPoweredCommonCharacterization
@@ -1672,6 +1677,7 @@ import Trial.Rules.EndlessRuleSwing
 import Trial.Rules.EndlessRuleThree
 import Trial.Rules.EndlessRuleZeroBeta
 import Trial.Rules.EndlessSelfReferentialLevel
+import Trial.Rules.EndlessSelfReferentialMoveLaws
 import Trial.Rules.EndlessTripleChain
 import Trial.Rules.EndlessVaryingPowerCommon
 import Trial.Rules.EndlessVaryingPowerCounterexample

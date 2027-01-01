@@ -998,6 +998,35 @@ present power does not depend on the lawful policy or the count solution, a comm
 same as a solution of the action-wise fixed-point equations (`ActionEquations`,
 `common_iff_actionEquations`, `common_iff_reference_actionEquations`), the same for action-wise
 menu independence (`common_of_moveLawsIndependent`).
+**New on main.** For the self-referential long-term-power rule
+(`Trial/Rules/EndlessSelfReferentialLevel.lean`, where the score reads the long-term power `L`
+after the action), `Trial/Rules/EndlessCoupledDirect.lean` states the coupled uniqueness criteria
+directly in `L`: equal policy on the closed set determines counts and levels
+(`coupled_unique_of_policy_eq`), with `coupled_exactly_one_of_beta_eq_zero`,
+`coupled_exactly_one_of_same_noHand`, `coupled_exactly_one_of_common_levels`,
+`coupled_exactly_one_of_levelActionEquations` (`LevelActionEquations`),
+`coupled_exactly_one_of_moveLawsIndependent`, the generic transfer
+`coupled_exactly_one_of_steady_policy_unique`, concrete one-room, powered-chain and acyclic-chain
+instances (`CoupledRoomL.coupled_exactly_one_of_positiveDurations`,
+`CoupledPoweredChainL.coupled_exactly_one_of_positiveDurations`,
+`CoupledAcyclicChainL.coupled_exactly_one_of_zeta_one_arbitrary_p0`), and the boundary cases
+`exists_coupled_level_ne_of_eta_eq_zero` and `not_coupled_of_empty_menu`.
+`Trial/Rules/EndlessCoupledVaryingCounterexample.lean` (`two_coupled_policies`) carries the
+two-policy varying-power room to `Coupled`, and `Trial/Rules/EndlessCoupledZeroEta.lean`
+(`zero_eta_levels_not_unique`) shows that level uniqueness fails at `η = 0` with the policy fixed.
+`Trial/Rules/EndlessCoupledEdgeParameter.lean` gives the explicit root `edgeRoot`, the coupled
+solution `edgeCoupled` with levels `edgeLevel` and policy `edgePolicy` for every positive edge
+value at `β = η`, and proves continuity and strict monotonicity in the edge value
+(`continuousOn_edgeRoot`, `edgeRoot_strictAntiOn`, `continuousOn_edgePolicy_true`,
+`continuousOn_edgePolicy_false`, `edgePolicy_true_strictMonoOn`, `edgePolicy_false_strictAntiOn`,
+`continuousOn_edgeLevel`). `Trial/Rules/EndlessParametricRoot.lean` isolates the general fact that
+a unique positive root of a strictly monotone scalar equation varies continuously with the
+parameter (`continuousOn_of_unique_root_mono`, `continuousOn_uniquePositiveRoot_mono`). Finally
+`Trial/Rules/EndlessSelfReferentialMoveLaws.lean` lets the staying move law itself mix two
+duration laws with a weight that reads `levelL 1 w`, defines the scalar self-map `selfRoomMap`,
+proves existence of a fixed point by the intermediate value theorem
+(`selfRoomMap_exists_fixedPoint`) and uniqueness under a contraction or strict monotonicity
+(`fixedPoint_unique_of_contractionOn`, `fixedPoint_unique_of_strictMono_sub`).
 
 ### 7.2 When it is uncertain which of several models holds
 

@@ -196,6 +196,27 @@ relationship between the two gammas narrowly?"
   `EndlessSelfReferentialLevel.lean`: the rule whose score reads the long-term power of later
   situations is written as a coupled system and shown equivalent to the steady fixed-point system
   (`exists_coupled_iff_exists_steady`, `coupled_exists`, `LevelRecursion.unique`).
+  `EndlessCoupledDirect.lean`: direct long-term-power formulations of coupled uniqueness:
+  policy equality determines counts and levels (`coupled_unique_of_policy_eq`), with direct-`L`
+  criteria at `β = 0`, under `SameTime` + `NoHand`, common levels (`LevelActionEquations`,
+  `MoveLawsIndependent`), the generic transfer `coupled_exactly_one_of_steady_policy_unique`,
+  concrete one-room, powered-chain and acyclic-chain instances, and the degenerate cases
+  `exists_coupled_level_ne_of_eta_eq_zero` and `not_coupled_of_empty_menu`.
+  `EndlessCoupledVaryingCounterexample.lean` (`two_coupled_policies`): two different coupled
+  policies in the varying-power room. `EndlessCoupledZeroEta.lean` (`zero_eta_levels_not_unique`):
+  level uniqueness fails at `η = 0` while the policy stays uniform.
+  `EndlessCoupledEdgeParameter.lean`: explicit root `edgeRoot`, levels `edgeLevel`, policy
+  `edgePolicy` and coupled solution `edgeCoupled` for every positive edge value at `β = η`, with
+  continuity and strict monotonicity in the edge value (`continuousOn_edgeRoot`,
+  `edgeRoot_strictAntiOn`, `continuousOn_edgePolicy_true/false`, `edgePolicy_true_strictMonoOn`,
+  `edgePolicy_false_strictAntiOn`, `continuousOn_edgeLevel`).
+  `EndlessParametricRoot.lean`: a unique positive root of a strictly monotone scalar equation
+  depends continuously on the parameter (`continuousOn_of_unique_root_mono`,
+  `continuousOn_uniquePositiveRoot_mono`). `EndlessSelfReferentialMoveLaws.lean`: a finite room
+  whose staying move law itself mixes two duration laws with a weight reading `levelL 1 w`, with
+  the scalar self-map `selfRoomMap`, existence of a fixed point by the intermediate value theorem
+  (`selfRoomMap_exists_fixedPoint`) and uniqueness under contraction or strict monotonicity
+  (`fixedPoint_unique_of_contractionOn`, `fixedPoint_unique_of_strictMono_sub`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
