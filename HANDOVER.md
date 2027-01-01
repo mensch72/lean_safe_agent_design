@@ -557,8 +557,8 @@ relationship between the two gammas narrowly?"
   projection/group-inverse splitting and exact pole-plus-transverse singular discount limit.
   `EndlessWeightedCyclicStochasticShapley.lean`, `...Contest.lean`: multi-room Shapley operator
   monotonicity, subsolution/supersolution bounds and contest-value correspondence.
-  `RoughCapThreeNegativeBound.lean`: negative coefficient `≤ 1/10` at exponent two, improved
-  `MenuMeanBound (Fin 3) 3 2 (7/5)` and `sharpMenuConstant 3 2 ≤ 7/5`.
+  `RoughCapThreeNegativeBound.lean`: negative coefficient `≤ 1/11` at exponent two, improved
+  `MenuMeanBound (Fin 3) 3 2 (15/11)` and `sharpMenuConstant 3 2 ≤ 15/11`.
   `RoughCapThreeTwoLevelClass.lean`: full derivative/critical-root classification of the
   exponent-three two-level sum and unique maximizing interval.
   `RoughCapThreeVariational.lean`: continuity in `q` and `s`, compactness/attainment and

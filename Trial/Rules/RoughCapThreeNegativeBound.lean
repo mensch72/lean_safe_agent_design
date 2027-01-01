@@ -65,34 +65,6 @@ lemma sub_le_one_eleventh_of_sum_sq_le {X Y : ℝ} (hX : 0 ≤ X) (hY : 0 ≤ Y)
   rw [hg, div_le_iff₀ hden]
   nlinarith
 
-/-- The near-optimal rational estimate `9/100`, certified by two squares. -/
-lemma sub_le_nine_hundredths_of_sum_sq_le {X Y : ℝ} (hX : 0 ≤ X) (hY : 0 ≤ Y)
-    (hYX : Y ≤ X ^ 2) :
-    1 / (1 + X) - 2 / (1 + Y) ≤ 9 / 100 := by
-  have hXden : 0 < 1 + X := by linarith
-  have hYden : 0 < 1 + Y := by linarith
-  have hXXden : 0 < 1 + X ^ 2 := by positivity
-  have hfrac : 2 / (1 + X ^ 2) ≤ 2 / (1 + Y) := by
-    apply (div_le_div_iff₀ hXXden hYden).2
-    nlinarith
-  have hcompare : 1 / (1 + X) - 2 / (1 + Y) ≤
-      1 / (1 + X) - 2 / (1 + X ^ 2) := by linarith
-  refine hcompare.trans ?_
-  have hP : 0 < 9 * X ^ 3 - 91 * X ^ 2 + 209 * X + 109 := by
-    rw [show 9 * X ^ 3 - 91 * X ^ 2 + 209 * X + 109 =
-      X * (3 * X - 95 / 6) ^ 2 + (2 * X - 1501 / 144) ^ 2 + 7223 / 20736 by ring]
-    have hfirst : 0 ≤ X * (3 * X - 95 / 6) ^ 2 :=
-      mul_nonneg hX (sq_nonneg _)
-    have hsecond : 0 ≤ (2 * X - 1501 / 144) ^ 2 := sq_nonneg _
-    linarith
-  have hden : 0 < (1 + X) * (1 + X ^ 2) := mul_pos hXden hXXden
-  have hg : 1 / (1 + X) - 2 / (1 + X ^ 2) =
-      (X ^ 2 - 2 * X - 1) / ((1 + X) * (1 + X ^ 2)) := by
-    field_simp [hXden.ne', hXXden.ne']
-    ring
-  rw [hg, div_le_iff₀ hden]
-  nlinarith
-
 variable {A : Type} [DecidableEq A]
 
 /-- Scale the selected entry to one in the exponent-two coefficient formula. -/

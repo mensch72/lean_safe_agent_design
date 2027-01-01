@@ -1599,11 +1599,11 @@ convergence of finite horizons.
 
 **New on main (three-action tilted mean: sharper negative-coefficient bound, global two-level maximum, variational continuity, higher-exponent witnesses).**
 `Trial/Rules/RoughCapThreeNegativeBound.lean` sharpens the exponent-two negative coefficient
-bound to `neg_menuCoeff_two_le_one_tenth` (`≤ 1/10`), yielding `∑ |menuCoeff| ≤ 7/5`
-(`sum_abs_menuCoeff_two_le_seven_fifths`), the improved genuine menu bound
-`menuMeanBound_fin_three_two_seven_fifths`, `universalMenuBound_three_two_seven_fifths` and
-`sharpMenuConstant_three_two_le_seven_fifths : sharpMenuConstant 3 2 ≤ 7/5`, with rational
-witnesses. `RoughCapThreeTwoLevelClass.lean` gives the complete calculus classification of the
+bound to `≤ 1/10` and then `≤ 1/11` (`neg_menuCoeff_two_le_one_tenth`,
+`neg_menuCoeff_two_le_one_eleventh`), yielding `∑ |menuCoeff| ≤ 7/5` and then `≤ 15/11`
+(`sum_abs_menuCoeff_two_le_seven_fifths`, `sum_abs_menuCoeff_two_le_fifteen_elevenths`), the
+improved genuine menu bounds `MenuMeanBound (Fin 3) 3 2 (7/5)` and `MenuMeanBound (Fin 3) 3 2
+(15/11)`, and `sharpMenuConstant 3 2 ≤ 15/11`, with rational witnesses. `RoughCapThreeTwoLevelClass.lean` gives the complete calculus classification of the
 exponent-three two-level sum `twoLevelThreeF`: strict monotonicity of the shifted critical ratio,
 existence and uniqueness of the critical root, sign of the derivative on both sides, and
 `exists_twoLevelThree_unique_maximizer` with a tight rational interval and unique global
