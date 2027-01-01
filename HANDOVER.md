@@ -466,7 +466,10 @@ relationship between the two gammas narrowly?"
   `fourCandidate_le_value_four_origin`. `LedgerTwoPersonLargeOffset.lean`:
   `value_three_largeOffset_lower` (`55/54`). `LedgerTwoPersonCenteredScaling.lean`:
   `value_three_half_scale`, `unit_upper_iff_scaled_upper`. `LedgerTwoPersonLargeOffsetExact.lean`:
-  `radialValue_three_eq_of_largeOffset`.
+  `radialValue_three_eq_of_largeOffset`. `LedgerTwoPersonDeficitThree.lean`:
+  `radialValue_three_le_deficit_3_32`, `radialValue_three_half_bounds_3_32`.
+  `LedgerTwoPersonJoinLower.lean`: `thirteen_sixteenths_le_radialValue_three_eleven_sixteenths`.
+  `LedgerTwoPersonShiftFamilyLower.lean`: `unitOffset_lower`, `one_lt_radialValue_three_one`.
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,

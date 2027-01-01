@@ -1418,6 +1418,29 @@ hence for general gain `radialValue G 3 h = |h|` whenever `3G/2 ≤ |h|`
 (`radialValue_three_eq_of_largeOffset`, `value_three_center_eq_of_largeOffset`), with the scalar
 certificate `weighted_largeOffset_active_le`.
 
+**New on main (two-person values: horizon-three deficit and explicit rational lower bounds).**
+`Trial/Rules/LedgerTwoPersonDeficitThree.lean`: the two-step formula is below the square-root bound
+with deficit `3/32` (`radialTwoUnit_le_deficit_3_32`, `radialTwoFormula_le_deficit_3_32`), giving the
+strengthened horizon-three upper bound `radialValue 1 3 h ≤ max |h| (√(h² + 3/4) − 3/32)`
+(`radialValue_three_le_deficit_3_32`), hence `(7 − √31)/2 ≤ radialValue 1 3 (1/2) ≤ 29/32`
+(`radialValue_three_half_le_29_32`, `radialValue_three_half_bounds_3_32`), and explicit lower and
+upper envelopes on `0 ≤ h ≤ 3/2` (`radialThreeLowerEnvelope`, `radialThreeUpperEnvelope`,
+`radialValue_three_bounds_of_nonneg_of_le_three_half`).
+`Trial/Rules/LedgerTwoPersonJoinLower.lean`: the fair offer family `fairFamilyOffer` and its
+member `joinOffer` give `13/16 ≤ radialValue 1 3 (11/16)`
+(`thirteen_sixteenths_le_radialValue_three_eleven_sixteenths`), so the horizon-three value strictly
+exceeds both `|h|` and the horizon-two value there
+(`eleven_sixteenths_lt_radialValue_three_eleven_sixteenths`,
+`radialValue_two_lt_radialValue_three_eleven_sixteenths`), with Lipschitz consequences
+(`add_one_eighth_le_radialValue_three_of_le`, `three_halves_sub_le_radialValue_three_of_le`,
+`lt_radialValue_three_of_nonneg_of_lt_three_quarters`,
+`scaled_thirteen_sixteenths_le_radialValue_three`).
+`Trial/Rules/LedgerTwoPersonShiftFamilyLower.lean`: the three-parameter family `familyOffer`, the
+explicit `unitOffsetOffer`, `1649/1600 ≤ radialValue 1 3 1`, `1 < radialValue 1 3 1` and
+`radialValue 1 2 1 < radialValue 1 3 1` (`unitOffset_lower`, `one_lt_radialValue_three_one`,
+`radialValue_two_lt_radialValue_three_one`). The exact value at `h = 1/2` and the least constant
+`leastConstantFromTwo` remain open.
+
 
 
 
