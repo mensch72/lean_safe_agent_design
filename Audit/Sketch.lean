@@ -1914,6 +1914,8 @@ import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughCoordinateBridge
 import Trial.Rules.RoughCopyingBudgetObstruction
 import Trial.Rules.RoughCoupledWay
+import Trial.Rules.RoughCubicCap
+import Trial.Rules.RoughCubicCapCollapse
 import Trial.Rules.RoughDeltaLowerBounds
 import Trial.Rules.RoughDependency
 import Trial.Rules.RoughDualScalar

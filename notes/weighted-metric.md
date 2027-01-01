@@ -2139,6 +2139,15 @@ intervals for `Real.exp` (`taylorLower_le_exp`, `exp_le_taylorUpper`,
 `pairValue_cap_of_pathDerivCap`, so uniform path-derivative caps reduce to the scalar cap.
 `Trial/Rules/RoughSharpnessLowerBound.lean` certifies `599839/500000 < sSup PairValueSet` and
 `< sSup TwoCoeffValueSet` at explicit rational points.
+**New on main (cubic cap `5/4` and collapse for `β ≥ 1/8`).** `Trial/Rules/RoughCubicCap.lean`
+proves the cubic logarithmic-mean bound `1 - w ≤ cubicBound w * (-log w)`
+(`cubicBound w = 1/3 + w − w²/2 + w³/6`), uses Bernstein-basis quartic certificates for the
+resulting normalized estimate, and obtains the strict scalar cap `pairU t w − 1 ≤ 1/8` and
+`pairValue t w ≤ 5/4 < 9/7` (`pairU_sub_one_le_eighth`, `pairValue_le_five_fourths`).
+`Trial/Rules/RoughCubicCapCollapse.lean` puts it in `CapAt (5/4)` form and concludes exact least
+two-action level and power sequences `(1 + 2β)^n ε₀` in the high regime for `β ≥ 1/8`
+(`cubicCap_leastInf_two_eq_selfPace_of_high_of_threshold_le`), lowering the previous threshold
+`1/7`.
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
