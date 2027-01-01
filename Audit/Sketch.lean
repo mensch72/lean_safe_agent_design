@@ -1671,6 +1671,7 @@ import Trial.Rules.EndlessCoupledSteadyEquivalence
 import Trial.Rules.EndlessCoupledVaryingCounterexample
 import Trial.Rules.EndlessCoupledZeroEta
 import Trial.Rules.EndlessCyclicAffine
+import Trial.Rules.EndlessCyclicComparativeStatics
 import Trial.Rules.EndlessCyclicCut
 import Trial.Rules.EndlessCyclicLevelReadingKernel
 import Trial.Rules.EndlessCyclicRankedComparison
@@ -1693,6 +1694,8 @@ import Trial.Rules.EndlessLevelReadingKernel
 import Trial.Rules.EndlessLogisticLevelContraction
 import Trial.Rules.EndlessMissingWaypointWeightedTarget
 import Trial.Rules.EndlessMultiRoom
+import Trial.Rules.EndlessOpenFiberCardinality
+import Trial.Rules.EndlessOpenLevelResidual
 import Trial.Rules.EndlessParametricRoot
 import Trial.Rules.EndlessPolicyFiber
 import Trial.Rules.EndlessPoweredChain
@@ -1721,6 +1724,7 @@ import Trial.Rules.EndlessRuleThree
 import Trial.Rules.EndlessRuleZeroBeta
 import Trial.Rules.EndlessSelfReferentialLevel
 import Trial.Rules.EndlessSelfReferentialMoveLaws
+import Trial.Rules.EndlessSymmetryBreakingStar
 import Trial.Rules.EndlessTargetReadingChain
 import Trial.Rules.EndlessTargetReadingFin
 import Trial.Rules.EndlessTargetReadingLadder

@@ -1317,6 +1317,22 @@ map with no strict contraction (`pairWeightedP_no_strict_contraction`).
 `EndlessWeightedCyclicRotation.lean` proves constancy from contraction/affine laws and rotation
 results (`branchFixed_const_of_affine_of_weightedStochastic`,
 `branchFixed_dirac_finRotate_iff_uniform`, `branchFixed_dirac_finRotate_iff_affine`).
+
+**New on main (coupled rooms: cyclic comparative statics, symmetry breaking, open fibers and residual bounds).**
+`Trial/Rules/EndlessCyclicComparativeStatics.lean` proves simultaneous least/greatest boxed fixed
+points for ordered monotone updates (`exists_boxFixedPoints_pair_of_monotoneOn`) and applies the
+comparison to weighted cyclic rooms. `EndlessSymmetryBreakingStar.lean` constructs an explicit
+symmetric three-room star with two asymmetric transported solutions
+(`breakingValueAB_isSolution`, `breakingValueAB_transport_isSolution`,
+`breakingValueAB_not_invariant`, `breakingSystem_spontaneous_symmetry_breaking`) and lifts it to
+`MoveCoupled` (`moveCoupledBreaking_spontaneous_symmetry_breaking`).
+`EndlessOpenFiberCardinality.lean` characterizes policy fibers as `readPolicy` preimages
+(`fiber_eq_readPolicy_preimage`, `levelFiber_eq_readPolicy_preimage`), proves infinite fibers
+from any unforced coordinate (`infinite_fiber_of_unforced`, `infinite_levelFiber_of_unforced`,
+`infinite_levelSolutionFiber_of_off`, `infinite_countSolutionFiber_of_off`) with zero-eta
+instances. `EndlessOpenLevelResidual.lean` proves residual-to-distance bounds for coupled home
+levels (`dist_moveCoupled_level_home_le_residual`,
+`dist_moveCoupled_level_home_iterate_le_residual`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

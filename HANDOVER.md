@@ -432,6 +432,14 @@ relationship between the two gammas narrowly?"
   and non-contraction pair example.
   `EndlessWeightedCyclicRotation.lean`: constancy under contraction/affine laws and Dirac
   finRotate rotation fixed points.
+  `EndlessCyclicComparativeStatics.lean`: simultaneous least/greatest boxed fixed points for
+  ordered monotone updates and weighted cyclic comparative statics.
+  `EndlessSymmetryBreakingStar.lean`: explicit symmetric star with asymmetric transported coupled
+  solutions (spontaneous symmetry breaking), lifted to `MoveCoupled`.
+  `EndlessOpenFiberCardinality.lean`: `readPolicy` preimage description of fibers, infinite
+  fibers from unforced coordinates and zero-eta instances.
+  `EndlessOpenLevelResidual.lean`: residual-to-distance bounds for coupled home levels and
+  iterates.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
