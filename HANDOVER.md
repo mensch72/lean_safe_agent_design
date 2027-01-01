@@ -585,6 +585,10 @@ relationship between the two gammas narrowly?"
   two-level lower bound.
   `RoughCapThreeTwoLevelFour.lean`: exponent-four two-level maximum classification and improved
   witness `1013/472`.
+  `RoughCapThreeBetterLowerTwo.lean`: three-distinct exponent-two witness improving the
+  two-level lower bounds.
+  `RoughCapThreeSingleNegativeSharp.lean`: exact sign criteria and sharp single-negative bound
+  `≤ 4499/50000` at exponent two with witness `21/4`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

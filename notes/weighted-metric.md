@@ -1656,6 +1656,13 @@ two-level `311/106` witness. `RoughCapThreeTwoLevelFour.lean` completes the expo
 two-level maximum classification: explicit rational `fFour`, critical polynomial `critFour` with
 strictly increasing derivative on `[2,∞)`, unique maximizer in a rational interval, exact witness
 `1013/472` and value bounds improving the old `88/41` witness.
+`Trial/Rules/RoughCapThreeBetterLowerTwo.lean` certifies a genuinely three-distinct exponent-two
+witness `(1, 70792/11247, 109225/17353)` improving the earlier two-level rational lower bounds.
+`RoughCapThreeSingleNegativeSharp.lean` gives the sharp single negative exponent-two coefficient
+bound: sign/zero criteria `menuCoeff_two_neg_iff`, `menuCoeff_two_pos_iff`,
+`menuCoeff_two_eq_zero_iff`, the universal bound `neg_menuCoeff_two_le_4499_50000` (`4499/50000 <
+1/11`), the two-action exact formula and the rational witness `21/4` giving
+`single_negative_exponent_two_bracket` (`1028/11425` close to the bound).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
