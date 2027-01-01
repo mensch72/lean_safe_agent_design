@@ -705,7 +705,14 @@ relationship between the two gammas narrowly?"
   at `μ` exists iff `μ ≤ maxMinValue G s` for every state
   (`exists_maxLowerCertificate_iff_le_maxMinValue`), and a global Min upper certificate iff
   `maxMinValue G s ≤ μ` for every state (`exists_minUpperCertificate_iff_maxMinValue_le`).
-  Still open: state-dependent global certificates on arenas with nonconstant `maxMinValue`.
+  `Trial/AxiomPool/OthersValueTightGlobal.lean`: value-tight state-dependent certificates with
+  mean `maxMinValue G s` exist on every finite arena (`exists_valueTight_global_certificates`,
+  with explicit `valueLowerPotential`, `valueUpperPotential` and finite-horizon telescoping).
+  `Trial/AxiomPool/OthersValueTightSemantics.lean`: telescoping with the visited-state value sum,
+  subsingleton start-value guarantees, and a two-state obstruction showing a value-tight
+  certificate need not give the start value's liminf/limsup guarantee
+  (`exists_valueTightMaxCertificate_without_startValue_guarantee`,
+  `exists_valueTightMinCertificate_without_startValue_guarantee`).
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 

@@ -151,6 +151,8 @@ import Trial.AxiomPool.OthersTwoStateSaddle
 import Trial.AxiomPool.OthersUniformCycleMean
 import Trial.AxiomPool.OthersUniformPotential
 import Trial.AxiomPool.OthersValue
+import Trial.AxiomPool.OthersValueTightGlobal
+import Trial.AxiomPool.OthersValueTightSemantics
 import Trial.AxiomPool.OthersVanishingDiscount
 import Trial.AxiomPool.OthersVoteMajorityK
 import Trial.AxiomPool.OthersVoteWholePlay

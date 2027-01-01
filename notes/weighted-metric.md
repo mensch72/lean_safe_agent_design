@@ -1726,9 +1726,15 @@ connected obstruction is precisely the value gap (`not_exists_matching_certifica
 `μ` exists exactly when `μ ≤ maxMinValue G s` on every state
 (`exists_maxLowerCertificate_iff_le_maxMinValue`), and a global Min upper certificate exactly when
 `maxMinValue G s ≤ μ` on every state (`exists_minUpperCertificate_iff_maxMinValue_le`).
-Still open: a state-dependent global certificate notion (per-state thresholds) on arenas whose
-`maxMinValue` is not constant; the present per-start certificates live on strategy-reachable
-domains.
+`Trial/AxiomPool/OthersValueTightGlobal.lean`: with state-dependent mean `maxMinValue G s`, every
+finite arena admits explicit value-tight global Max lower and Min upper certificates
+(`exists_valueTight_global_certificates`, via `valueLowerPotential`/`valueUpperPotential` and
+uniform memoryless optimality), with visited-state telescoping. `Trial/AxiomPool/OthersValueTightSemantics.lean`:
+the same inequalities telescope with the sum of `maxMinValue` over visited states, and a two-state
+arena shows a value-tight certificate need not give the start state's liminf/limsup value guarantee
+(`exists_valueTightMaxCertificate_without_startValue_guarantee`,
+`exists_valueTightMinCertificate_without_startValue_guarantee`); on a subsingleton state type it
+does.
 
 **New on main (mean-payoff games: optimality against arbitrary history-dependent opponents).**
 `Trial/AxiomPool/OthersClosedWalkOptimality.lean`: if a memoryless lower value bound
@@ -3029,7 +3035,8 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   `OthersCesaroDual`, `OthersReachableDomainAudit`), global potentials on constant-value arenas,
   gauge invariance and per-start reachable-domain certificates (`OthersUniformPotential`,
   `OthersGaugePotential`, `OthersReachablePathPotential`, `OthersLocalReachablePotentials`,
-  `OthersGlobalCertificateCharacterization`, `OthersOneSidedCertificateCharacterization`), and
+  `OthersGlobalCertificateCharacterization`, `OthersOneSidedCertificateCharacterization`,
+  `OthersValueTightGlobal`, `OthersValueTightSemantics`), and
   the two-player energy game is determined
   with memoryless strategies (`OthersEnergyHistoryDeterminacy`, `OthersEnergyHistoryMax`,
   `OthersEnergyPotentialHistory`, `OthersHistoryStrategySemantics`); further on main:
