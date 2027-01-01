@@ -1787,6 +1787,15 @@ and an explicit bracket of width `<1/10000` against the lower witness.
 proves their equality with `fFive`/`fSix` and with the two-level absolute sums, computes their
 critical polynomials, proves their derivatives positive on the sign regimes and establishes
 existence, uniqueness intervals and derivative signs for the critical roots.
+
+**New on main (three-action tilted mean: exponent-four cap `6602279/5000000` and tight 4–6 brackets).**
+`Trial/Rules/RoughCapThreeBelow66023.lean` refines the exponent-four positive certificate to
+`11602279/10000000`, yielding coefficient-sum cap `6602279/5000000 ≈ 1.3204558`,
+`MenuMeanBound (Fin 3) 3 4 (6602279/5000000)`, `sharpMenuConstant_three_four_le_6602279_5000000`,
+strict improvement below `66023/50000`, and a bracket against the lower witness of width `<2×10⁻⁷`.
+`RoughCapThreeBrackets456.lean` (M1 variant) yields brackets of widths `<10⁻⁵`, `<10⁻³`, `<10⁻²`
+at exponents four, five and six respectively, an exponent-six cap `4/3`, and the complete strict
+ordering chain `C₂ < C₃ < C₄ < C₅ < C₆`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

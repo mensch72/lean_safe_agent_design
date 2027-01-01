@@ -644,6 +644,9 @@ relationship between the two gammas narrowly?"
   witness bracket.
   `RoughCapThreeExactCaseFiveSix.lean`: exponent-five/six sign-case formulas, critical
   polynomials and unique-root intervals.
+  `RoughCapThreeBelow66023.lean`: exponent-four cap `6602279/5000000` with `<2×10⁻⁷` witness
+  bracket.
+  `RoughCapThreeBrackets456M1.lean`: tighter 4–6 brackets and strict chain through six.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
