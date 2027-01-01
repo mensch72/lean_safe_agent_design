@@ -2036,6 +2036,7 @@ import Trial.Rules.RoughCapFiveFiveEightFifths
 import Trial.Rules.RoughCapFiveFiveFurther
 import Trial.Rules.RoughCapFiveFiveFurtherM9
 import Trial.Rules.RoughCapFiveFiveFurtherTight
+import Trial.Rules.RoughCapFiveFiveM9Next
 import Trial.Rules.RoughCapFiveFiveRefined
 import Trial.Rules.RoughCapFiveFiveShrink
 import Trial.Rules.RoughCapFiveFiveShrinkFloor
@@ -2104,6 +2105,7 @@ import Trial.Rules.RoughCapFourK30TwoMerge
 import Trial.Rules.RoughCapFourK31TwoMerge
 import Trial.Rules.RoughCapFourK32TwoMerge
 import Trial.Rules.RoughCapFourK33TwoMerge
+import Trial.Rules.RoughCapFourK34TwoMerge
 import Trial.Rules.RoughCapFourNineTwoMerge
 import Trial.Rules.RoughCapFourNineteenTwoMerge
 import Trial.Rules.RoughCapFourRootUltra
@@ -2164,6 +2166,7 @@ import Trial.Rules.RoughCapFourTwoActionTenTight
 import Trial.Rules.RoughCapFourTwoActionThirteenTight
 import Trial.Rules.RoughCapFourTwoActionThreeTight
 import Trial.Rules.RoughCapFourTwoActionTwelveTight
+import Trial.Rules.RoughCapFourTwoActionTwentyFiveTight
 import Trial.Rules.RoughCapFourTwoActionTwentyFourTight
 import Trial.Rules.RoughCapFourTwoActionTwentyOneTight
 import Trial.Rules.RoughCapFourTwoActionTwentyThreeTight

@@ -2158,6 +2158,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/LedgerTwoPersonWalkEight62150470805.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `62150470805/56739934196`, proves the walk constant `6078696504860571639157467299260792563632869929448856354896131873343054122569031/9693748668242765616102430465048460697510995733878042542978475979260389406801920` and policy constant `6078696504860571639157467299260792563632869929448856354896131873343054122569031/38774994672971062464409721860193842790043982935512170171913903917041557627207680`, and strictly improves the `9748023441/8899404967` no-lot lower bound.
 **New on main (five-action exponent-five cap tightened to `1882957/1250000`).**
 `Trial/Rules/RoughCapFiveFiveFurtherTight.lean` sharpens the ordered negative bounds again and packages `MenuMeanBound (Fin 5) 5 5 (1882957/1250000)`, `UniversalMenuBound 5 5 (1882957/1250000)`, `sharpMenuConstant_five_five_lt_753183_500000_tight`, and a bracket against the existing witness of width below `1/5`.
+**New on main (five-action exponent-five cap tightened to `3012731/2000000`).**
+`Trial/Rules/RoughCapFiveFiveM9Next.lean` sharpens the middle ordered negative bound to `1680921/20000000`, giving ordered sum `1012731/4000000`, yielding `MenuMeanBound (Fin 5) 5 5 (3012731/2000000)`, `UniversalMenuBound 5 5 (3012731/2000000)`, `sharpMenuConstant_five_five_lt_1882957_1250000_m9_next`, and a bracket against the existing witness of width below `1/5`.
 **New on main (twenty-nine-entry exponent-two bracket below `10⁻⁴³`).**
 `Trial/Rules/RoughCapFourK29TwoMerge.lean` certifies the K=29 envelope `56/(28+X²)-1/(1+X)`, constructs the symmetric 29-entry witness, and packages `MenuMeanBound (Fin 29) 29 2` with a bracket below `10⁻⁴³`.
 **New on main (thirty-entry exponent-two bracket below `10⁻⁴³`).**
@@ -2168,6 +2170,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK32TwoMerge.lean` certifies the K=32 envelope `62/(31+X²)-1/(1+X)`, constructs the symmetric 32-entry witness, and packages `MenuMeanBound (Fin 32) 32 2` with a bracket below `10⁻⁴³`.
 **New on main (thirty-three-entry exponent-two bracket below `10⁻⁴³`).**
 `Trial/Rules/RoughCapFourK33TwoMerge.lean` certifies the K=33 envelope `64/(32+X²)-1/(1+X)`, constructs the symmetric 33-entry witness, and packages `MenuMeanBound (Fin 33) 33 2` with a bracket below `10⁻⁴³`.
+**New on main (thirty-four-entry exponent-two bracket below `10⁻⁴³`).**
+`Trial/Rules/RoughCapFourK34TwoMerge.lean` certifies the K=34 envelope `66/(33+X²)-1/(1+X)`, constructs the symmetric 34-entry witness, and packages `MenuMeanBound (Fin 34) 34 2` with a bracket below `10⁻⁴³`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
@@ -2180,6 +2184,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourTwoActionTwentyThreeTight.lean` proves the pairU 22 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 23` with bracket width below `10⁻²³`.
 **New on main (two-action exponent-twenty-four unique maximizer and bracket below `10⁻²⁴`).**
 `Trial/Rules/RoughCapFourTwoActionTwentyFourTight.lean` proves the pairU 23 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 24` with bracket width below `10⁻²⁴`.
+**New on main (two-action exponent-twenty-five unique maximizer and bracket below `10⁻²⁴`).**
+`Trial/Rules/RoughCapFourTwoActionTwentyFiveTight.lean` proves the pairU 24 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 25` with bracket width below `10⁻²⁴`.
 **New on main (walk scale refined to `134048965051/122379273359`).**
 `Trial/Rules/LedgerTwoPersonWalkEight134048965051.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `134048965051/122379273359`, proves the walk constant `942791637669708186839412059707750516025138735599546222537759506270912950912927679/1503477789158150641476026085773226756563277930543757567151622460992522768061875200` and policy constant `942791637669708186839412059707750516025138735599546222537759506270912950912927679/6013911156632602565904104343092907026253111722175030268606489843970091072247500800`, and strictly improves the `62150470805/56739934196` no-lot lower bound.
 **New on main (walk scale refined to `464297365958/423877754273`).**
