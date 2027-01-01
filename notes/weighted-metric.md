@@ -1975,6 +1975,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 **New on main (four-entry exponent-two bracket width `≈3.44e-81`; ultra-tight three-action exponent-five/six brackets).**
 `Trial/Rules/RoughCapFourTwoUltra4.lean` brackets the symmetric exponent-two maximizer between consecutive continued-fraction convergents, defines the exact rational cap and witness at the endpoints, packages the `MenuMeanBound (Fin 4) 4 2` bounds, and certifies a value bracket of width approximately `3.44e-81`, below `10⁻⁸⁰`.
 `Trial/Rules/RoughCapFourThreeActionUltraFiveSix.lean` sharpens the classified maxima intervals for exponents five and six to width `10⁻⁵⁰`, yielding three-action sharp-constant brackets of width below `10⁻⁴⁰` and improved universal caps.
+**New on main (two-action exponent-three bracket width `≈1.73e-12`).**
+`Trial/Rules/RoughCapFourTwoActionExpThree.lean` proves the rational formula for `pairU 2 w`, certifies `pairU 2 w ≤ 137039189931/125000000000` on `0 < w ≤ 1` by an exact cubic square decomposition, deduces `pairValue 2 w ≤ 74539189931/62500000000`, and packages the upper bound for `sharpMenuConstant 2 3` together with the rational lower witness at `w = 59080899/156295366`, value `133994144181079118556026080636014085671337/112352093161756908335683368150901528983415`, and exact bracket width `2431917266645928705392996662901906798873/1404401164521961354196042101886269112292687500000000 ≈1.73e-12`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

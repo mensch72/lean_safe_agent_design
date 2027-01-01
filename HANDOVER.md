@@ -753,6 +753,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFourTwoUltra4.lean`: four-entry exponent-two bracket width `≈3.44e-81`.
   `RoughCapFourThreeActionUltraFiveSix.lean`: three-action exponent-five/six brackets below
   `10⁻⁴⁰`.
+  `RoughCapFourTwoActionExpThree.lean`: two-action exponent-three bracket width `≈1.73e-12`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
