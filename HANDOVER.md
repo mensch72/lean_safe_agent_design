@@ -741,6 +741,8 @@ relationship between the two gammas narrowly?"
   `1284200049/8192000000 > 3/20`.
   `RoughCapFourTwoActionFixed.lean`: `sharpMenuConstant 2 s = sSup (fixedPairValueSet s)` and
   fixed-exponent two-action MenuMeanBound characterization.
+  `RoughCapFourFiveThreeUltra.lean`: five-entry exponent-three cap
+  `36853389956000931849/25000000000000000000` and width-below-`10⁻¹⁹` bracket.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

@@ -1964,6 +1964,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 **New on main (two-person walk lower bound improved; fixed-exponent two-action characterization).**
 `Trial/Rules/LedgerTwoPersonWalkEightScaled.lean` rescales the eighth-moment minorant at `a = (11/10)/√n`, proves the finite-horizon correction nonnegative for every `n ≥ 2`, and improves the two-person no-lot policy loss lower bound to `1284200049/8192000000`, strictly above `3/20`.
 `Trial/Rules/RoughCapFourTwoActionFixed.lean` defines `fixedPairValueSet s` and proves `sharpMenuConstant 2 s = sSup (fixedPairValueSet s)` for every `s > 1`, with the corresponding two-action `MenuMeanBound` characterization.
+**New on main (five-entry exponent-three bracket width below `10⁻¹⁹`).**
+`Trial/Rules/RoughCapFourFiveThreeUltra.lean` certifies the positive scalar bound `123706779912001863698/100000000000000000000`, assembles the five-entry cap `36853389956000931849/25000000000000000000`, and packages the bracket against `fiveSymWitnessValue` with width below `10⁻¹⁹`, matching the classified symmetric five-entry maximum.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
