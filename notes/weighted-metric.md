@@ -1536,6 +1536,11 @@ scaling, scale invariance of tilted-mean `Upto`, and explicit Fin 3 rational wit
 `RoughCapThreeStructure.lean` compares budgets at exponent two (`sharpMenuConstant 2 2 < 5/4 <
 sharpMenuConstant K 2` for `K ≥ 3`), proves continuity of `cardFactor` at exponent one and
 right-continuity of `sharpMenuConstant K` at `s = 1`.
+`Trial/Rules/RoughCapThreeUpperThree.lean` transfers the exponent-three coefficient cap
+`∑ |menuCoeff t 3 q a| ≤ 371/243` through the segment-derivative argument into
+`menuMeanBound_fin_three_three : MenuMeanBound (Fin 3) 3 3 (371 / 243)`, its universal form
+`universalMenuBound_three_three`, and `sharpMenuConstant_three_three_le : sharpMenuConstant 3 3 ≤
+371 / 243` (far below the cardinality value `11/3`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

@@ -2006,6 +2006,7 @@ import Trial.Rules.RoughCapThreeSharpBudget
 import Trial.Rules.RoughCapThreeStructure
 import Trial.Rules.RoughCapThreeSymmetry
 import Trial.Rules.RoughCapThreeUpper
+import Trial.Rules.RoughCapThreeUpperThree
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
 import Trial.Rules.RoughCoordinateBridge

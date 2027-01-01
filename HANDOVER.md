@@ -532,6 +532,8 @@ relationship between the two gammas narrowly?"
   normalized/scaled/swapped Fin 3 witnesses.
   `RoughCapThreeStructure.lean`: budget-two vs budget-three separation at exponent two and
   right-continuity of `sharpMenuConstant` at exponent one.
+  `RoughCapThreeUpperThree.lean`: exponent-three improved menu bound
+  `MenuMeanBound (Fin 3) 3 3 (371 / 243)` and `sharpMenuConstant 3 3 ≤ 371 / 243`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
