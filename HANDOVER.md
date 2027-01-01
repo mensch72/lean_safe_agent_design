@@ -539,6 +539,14 @@ relationship between the two gammas narrowly?"
   non-admissibility below `419/319`.
   `RoughCapThreeTwoLevelWitness.lean`: two-level rational witnesses `(1,44/15,44/15)` and
   `(1,107/17,107/17)` improving the exponent-three and exponent-two lower bounds.
+  `RoughCapThreeTwoLevelBest.lean`: best two-level witnesses `(1,311/106,311/106)` and
+  `(1,1026/163,1026/163)` with sharp lower bounds.
+  `RoughCapThreeTwoLevelExact.lean`: exact rational two-level coefficient-sum formulas and
+  witnesses `44/15`, `44/7`.
+  `RoughCapThreeExponentBounds.lean`: increasing rational lower-bound chain at exponents 2–6.
+  `RoughCapThreeExponentFourUpper.lean`: exponent-four upper bound `6283/4096`.
+  `RoughCapThreeExponentLimit.lean`: budget-two exponent limit `yStar/2` and witnesses.
+  `RoughCapThreeExponentRegularity.lean`: derivative of exponential softmax weights in the exponent.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

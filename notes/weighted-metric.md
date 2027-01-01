@@ -1555,6 +1555,26 @@ coefficient-sum improvements and transfers them through the bridge to sharp lowe
 `K ≥ 3`: `(1, 44/15, 44/15)` at `s = 3` gives `72050681/54838631 ≤ sharpMenuConstant K 3`, strictly
 above `419/319`, and `(1, 107/17, 107/17)` at `s = 2` gives
 `729217/565269 ≤ sharpMenuConstant K 2`, strictly above `49/38`.
+
+**New on main (three-action tilted mean: two-level optima, exponent chain, exponent-four upper bound, budget-two exponent limit).**
+`Trial/Rules/RoughCapThreeTwoLevelBest.lean` gives exact two-level coefficient-sum formulas and
+the strongest explicit witnesses `(1, 311/106, 311/106)` at exponent three and
+`(1, 1026/163, 1026/163)` at exponent two, yielding
+`5083713169247/3869274513759 ≤ sharpMenuConstant K 3` and
+`241085119/186882566 ≤ sharpMenuConstant K 2` for `K ≥ 3`.
+`RoughCapThreeTwoLevelExact.lean` proves the exact rational formulas for
+`∑ |menuCoeff|` on `(1,r,r)` in the regimes `r ≥ 2` (s=3) and `r ≥ 3` (s=2), recovering the
+old witnesses and certifying `44/15` and `44/7`.
+`RoughCapThreeExponentBounds.lean` proves rational lower bounds for
+`sharpMenuConstant K s` at `s = 2,3,4,5,6` with a strictly increasing witness chain, including
+`297219203/225089047` at `s = 4`. `RoughCapThreeExponentFourUpper.lean` bounds every negative
+coefficient at exponent four by `2187/16384` and yields
+`sharpMenuConstant 3 4 ≤ 6283/4096`, strictly below the cardinality bound `5`.
+`RoughCapThreeExponentLimit.lean` identifies the two-action sharp constant at exponent `s` with
+the scalar `pairValue` at `s − 1`, proves rational witnesses at `s = 2,3,4` and the exact limit
+`tendsto_sharpMenuConstant_two_atTop : Tendsto (sharpMenuConstant 2) atTop (𝓝 (yStar / 2))`.
+`RoughCapThreeExponentRegularity.lean` derives the derivative of the exponential softmax weights
+in the exponent.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

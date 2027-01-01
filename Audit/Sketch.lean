@@ -2001,11 +2001,17 @@ import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapThreeBridge
 import Trial.Rules.RoughCapThreeCoefficient
+import Trial.Rules.RoughCapThreeExponentBounds
+import Trial.Rules.RoughCapThreeExponentFourUpper
+import Trial.Rules.RoughCapThreeExponentLimit
+import Trial.Rules.RoughCapThreeExponentRegularity
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSharpBudget
 import Trial.Rules.RoughCapThreeStructure
 import Trial.Rules.RoughCapThreeSymmetry
+import Trial.Rules.RoughCapThreeTwoLevelBest
+import Trial.Rules.RoughCapThreeTwoLevelExact
 import Trial.Rules.RoughCapThreeTwoLevelWitness
 import Trial.Rules.RoughCapThreeUpper
 import Trial.Rules.RoughCapThreeUpperThree
