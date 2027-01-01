@@ -2206,6 +2206,7 @@ import Trial.Rules.RoughCapSixFiveFirst
 import Trial.Rules.RoughCapSixFiveFurther
 import Trial.Rules.RoughCapSixFiveOrdered
 import Trial.Rules.RoughCapSixFiveScalarCertificateM7
+import Trial.Rules.RoughCapSixFiveScalarCertificateM8
 import Trial.Rules.RoughCapSixFiveTightM10
 import Trial.Rules.RoughCapSixFiveTightM12
 import Trial.Rules.RoughCapSixFiveTightM13
