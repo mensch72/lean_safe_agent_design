@@ -1633,6 +1633,11 @@ import Trial.Rules.Damage
 import Trial.Rules.DamageExample
 import Trial.Rules.DamageRule
 import Trial.Rules.DamageSeveral
+import Trial.Rules.EndlessBranchingDynamics
+import Trial.Rules.EndlessBranchingLevelReadingKernel
+import Trial.Rules.EndlessBranchingOptionCoupling
+import Trial.Rules.EndlessBranchingRankedRooms
+import Trial.Rules.EndlessBranchingSymmetry
 import Trial.Rules.EndlessChain
 import Trial.Rules.EndlessChainComparativeStatics
 import Trial.Rules.EndlessChainGeneralLadder
@@ -1669,6 +1674,7 @@ import Trial.Rules.EndlessHarmFamily
 import Trial.Rules.EndlessHarmLeastValue
 import Trial.Rules.EndlessHarmSelection
 import Trial.Rules.EndlessHarmSymmetry
+import Trial.Rules.EndlessInfiniteRay
 import Trial.Rules.EndlessLevelReadingBoundary
 import Trial.Rules.EndlessLevelReadingDiscontinuous
 import Trial.Rules.EndlessLevelReadingIteration
@@ -1709,6 +1715,7 @@ import Trial.Rules.EndlessTwoFixedCompletion
 import Trial.Rules.EndlessVaryingPowerCommon
 import Trial.Rules.EndlessVaryingPowerCounterexample
 import Trial.Rules.EndlessVaryingPowerCriterion
+import Trial.Rules.EndlessWeightedBranching
 import Trial.Rules.FinestState
 import Trial.Rules.HierAccount
 import Trial.Rules.HierAccountDegree

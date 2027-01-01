@@ -338,6 +338,31 @@ relationship between the two gammas narrowly?"
   list-based finite-chain layers (`toProductData`, `nestedFixedPoints_iff_isFixedPt`, existence
   and uniqueness transfers, `uniformNestedFixedPoints_iff_nestedFixedPoints`,
   `ladderValue_nestedFixedPoints`, `ladderValue_isFixedPt`, `eq_ladderValue_of_nestedFixedPoints`).
+  `EndlessBranchingRankedRooms.lean`: finite branching room graphs (`RoomGraph` with
+  `next : ι → Option ι` and decreasing rank), `RoomDiscounts`, rank-by-rank existence
+  (`exists_layerSolution`, `exists_roomSolution`), interval bounds, uniqueness from contraction or
+  strict monotonicity (`roomFixedPoints_unique_of_contractionOn`,
+  `roomFixedPoints_unique_of_strictMono_sub`), uniform depth ladder
+  (`branchingLadderValue_uniformFixed`, `eq_branchingLadderValue_of_uniformFixed`), chain
+  specialisation (`chainRoomGraph`) and star non-uniqueness from `twoFixedΦ`
+  (`two_positive_branchingSolutions_twoFixedΦ`).
+  `EndlessBranchingSymmetry.lean`: relabelling isomorphisms of room systems, transport of solutions
+  and orbit-constancy under uniqueness (`RoomSystemIso.isSolution_comp`,
+  `RoomSystem.IsSolution.eq_of_homogeneous`, `star_isSolution_leaf_eq`).
+  `EndlessBranchingOptionCoupling.lean`: the `Option ι` branching model and the coupled ↔
+  room-local correspondence (`moveCoupledBranching_fixedPoints`,
+  `moveCoupledBranching_of_fixedPoints`, `moveCoupledBranching_canonical_iff_fixedPoints`,
+  `moveCoupledBranching_exists_iff_positive_fixedPoints`).
+  `EndlessBranchingLevelReadingKernel.lean`: model-level branching kernel (`branchModel`,
+  `MoveCoupledBranch`, `moveCoupledBranch_fixedPoints`, `moveCoupledBranch_of_fixedPoints`,
+  `moveCoupledBranch_canonical_iff_fixedPoints`, policy/counts lemmas).
+  `EndlessBranchingDynamics.lean`: affine branching room systems, path slopes and comparative
+  statics (`branchValue_isFixed_of_affine`, `branchValue_unique_of_affine`,
+  `branchValue_strictMono_edge`, `iterate_branchRoomMap_eq_branchValue_of_rank_lt`).
+  `EndlessInfiniteRay.lean`: infinite ray truncations and solutions (`rayTruncValue_tendsto_one`,
+  `rayFixedPoints_bounded_unique`, `rayUnbounded_fixed`, `rayFixedPoints_nonunique`).
+  `EndlessWeightedBranching.lean`: convex multi-successor branching and Lipschitz estimates
+  (`StochasticWeights`, `branchMap_mem_branchBox`, `dist_branchMap_le`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

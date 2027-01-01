@@ -1138,6 +1138,31 @@ the constant-one cyclic solution and positivity preservation (`cyclicFixedPoints
 its outside value in closed form (`nextValue`, `roomMap_eq_iff_nextValue`), and builds the
 explicit forward traversal map and values (`cutMap`, `cutValues`, `ForwardNestedFixedPoints`,
 `cutValues_forward`).
+
+**New on main (branching level-reading rooms).** `Trial/Rules/EndlessBranchingRankedRooms.lean` generalises the chain to a finite branching room
+graph (`next : ι → Option ι` with decreasing rank): rank-by-rank existence
+(`exists_layerSolution`, `exists_roomSolution`), positivity and interval bounds, uniqueness from
+per-room contraction or strict monotonicity (`roomFixedPoints_unique_of_contractionOn`,
+`roomFixedPoints_unique_of_strictMono_sub`), the uniform-discount depth ladder
+(`branchingLadderValue_uniformFixed`, `eq_branchingLadderValue_of_uniformFixed`), the one-way
+chain as a special graph (`chainRoomGraph`) and two positive branching solutions from `twoFixedΦ`
+(`two_positive_branchingSolutions_twoFixedΦ`). `EndlessBranchingSymmetry.lean` gives relabelling
+isomorphisms, solution transport and orbit-constancy of unique solutions
+(`RoomSystemIso.isSolution_comp`, `RoomSystem.IsSolution.eq_of_homogeneous`).
+`EndlessBranchingOptionCoupling.lean` builds the `Option ι` branching model and the coupled ↔
+room-local correspondence (`moveCoupledBranching_fixedPoints`,
+`moveCoupledBranching_of_fixedPoints`, `moveCoupledBranching_canonical_iff_fixedPoints`,
+`moveCoupledBranching_exists_iff_positive_fixedPoints`). `EndlessBranchingLevelReadingKernel.lean`
+gives the model-level kernel (`branchModel`, `MoveCoupledBranch`, `moveCoupledBranch_fixedPoints`,
+`moveCoupledBranch_of_fixedPoints`, `moveCoupledBranch_canonical_iff_fixedPoints`).
+`EndlessBranchingDynamics.lean` treats affine branching systems and comparative statics in the
+edge value and slopes (`branchValue_isFixed_of_affine`, `branchValue_unique_of_affine`,
+`branchValue_strictMono_edge`, `iterate_branchRoomMap_eq_branchValue_of_rank_lt`).
+`EndlessInfiniteRay.lean` treats the infinite ray: truncations converge to one
+(`rayTruncValue_tendsto_one`), bounded solutions are unique (`rayFixedPoints_bounded_unique`) but
+the ray is non-unique at `δ = 1/2` (`rayUnbounded_fixed`, `rayFixedPoints_nonunique`).
+`EndlessWeightedBranching.lean` sets up convex multi-successor (Markov) branching and Lipschitz
+estimates on the value box (`StochasticWeights`, `branchMap_mem_branchBox`, `dist_branchMap_le`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
