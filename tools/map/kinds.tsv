@@ -1012,6 +1012,7 @@ Trial/Rules/RoughEven	verdicts		slower growth of the errors if all moves of a si
 Trial/Rules/RoughEvenGrows	verdicts		an example with many equal actions, and the least bounds if all moves take equally long
 Trial/Rules/RoughFixed	verdicts		a sharper bound for the error of the long-term level if the robot does the same in both models
 Trial/Rules/RoughFixedGrows	verdicts		two examples without a choice for the robot, and the least bounds if it does the same in both models
+Trial/Rules/RoughLearn	verdicts		a robot that learns: the harm limit on average and in a single world
 Trial/Rules/RoughForecast	verdicts		if it is not known which world holds, only the forecast counts on average
 Trial/Rules/RoughGrows	tools		limits for the example in which errors have to grow
 Trial/Rules/RoughGrowsFactor	verdicts		with the soft rule the error has to grow by a factor with every move; the least bounds

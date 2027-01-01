@@ -1997,6 +1997,13 @@ likely it makes the past (Bayes' rule). So on average the bounds hold with the c
 model misplaces *against the forecast* (`KeepsLimits.harm_unknown`), and errors of single worlds
 that cancel in the forecast do not count.
 
+*A robot that learns* (`Trial/Rules/RoughLearn.lean`). Let the robot's chances be those of the
+forecast, so that it learns which world it is in from what it sees. Then `δ = 0`: on average over
+the worlds it keeps the limit on harm as if the world were known (`KeepsLimits.harm_learner`). In a
+single world to which it gave the weight `w`, the chance of harm is at most `1/w` times that number
+(`KeepsLimits.harm_learner_single`, and `.harm_unknown_single` for a rough model). So learning alone
+promises little about a world that the robot held to be very unlikely.
+
 **Errors that have nothing to do with each other** (batch 137; `Trial/Rules/RoughApart.lean`). For
 each moment of the play, or for each situation that cannot recur, an error is drawn by chance,
 independently of the others, and in each step the model is right on average (`Events.Apart`).

@@ -15,6 +15,8 @@ Two sessions push to `main`: fetch and merge before each batch, commit files by 
   and `scripts/gate.sh` of `77de55c9` (**GATE-OK**, standard axioms only, 28031 declarations in
   `SafeAgents`, 73754 in `Trial`); `MAP.md` and the declaration browser regenerated at that state
   (`tools/browser/Dump.lean` now allows a deeper recursion, which newer terms need).
+- Added by the older session, gate GATE-OK on 1 January 12:21 UTC: a robot that learns
+  (`Trial/Rules/RoughLearn.lean`; `notes/proposed-rule.md`).
 - **Two standing rules have slipped since batch 156, for whoever writes Lean:** docstrings list
   every argument and add a sentence on the result (ruling 102): 122606 of 358861 arguments now have
   no entry (`python3 scripts/check_argdocs.py --counts`; at batch 156 none was missing); and 1143

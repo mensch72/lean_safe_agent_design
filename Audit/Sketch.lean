@@ -2013,6 +2013,7 @@ import Trial.Rules.RoughFiniteMenuCap
 import Trial.Rules.RoughFixed
 import Trial.Rules.RoughFixedGrows
 import Trial.Rules.RoughForecast
+import Trial.Rules.RoughLearn
 import Trial.Rules.RoughGenericCapTransfer
 import Trial.Rules.RoughGenericCollapse
 import Trial.Rules.RoughGrows
