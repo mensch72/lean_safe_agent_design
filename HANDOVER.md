@@ -662,6 +662,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFourFiveWitness.lean`: five-entry symmetric witnesses and conditional K=5 separation.
   `RoughCapFourSymmetric.lean`: symmetric four-entry values `36/5` (s=2) and `2640/833` (s=3) and
   critical-ratio setup.
+  `RoughCapFourSeparateFive.lean`: unconditional separation `sharpMenuConstant 4 2 <
+  sharpMenuConstant 5 2`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

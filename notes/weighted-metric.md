@@ -1840,6 +1840,10 @@ witnesses, and gives conditional budget-4 < budget-5 separations. `RoughCapFourS
 computes exact symmetric `(1,r,r,r)` values at exponent two (`36/5`) and exponent three
 (`2640/833`), strictly improving the previous witnesses, and sets up the derivative/critical
 ratio analysis for both exponents.
+`Trial/Rules/RoughCapFourSeparateFive.lean` proves unconditionally
+`sharpMenuConstant_four_two_lt_five : sharpMenuConstant 4 2 < sharpMenuConstant 5 2` by chaining the
+four-action cap `137/100`, the gap `73/51 - 137/100 = 313/5100`, and the five-entry witness
+`73/51 ≤ sharpMenuConstant 5 2`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

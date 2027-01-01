@@ -2013,6 +2013,7 @@ import Trial.Rules.RoughCapFourAsymmetricTwo
 import Trial.Rules.RoughCapFourChain
 import Trial.Rules.RoughCapFourFiveWitness
 import Trial.Rules.RoughCapFourGeneral
+import Trial.Rules.RoughCapFourSeparateFive
 import Trial.Rules.RoughCapFourSymmetric
 import Trial.Rules.RoughCapFourThreeCap
 import Trial.Rules.RoughCapFourThreeOrder
