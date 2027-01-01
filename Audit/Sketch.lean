@@ -2117,6 +2117,7 @@ import Trial.Rules.RoughCapSeventeenTwoMerge
 import Trial.Rules.RoughCapSixFourCap
 import Trial.Rules.RoughCapSixFourOrdered
 import Trial.Rules.RoughCapSixFourSymmetricMax
+import Trial.Rules.RoughCapSixFourThirtyThreeTwentieth
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
 import Trial.Rules.RoughCapThreeBelow322509
@@ -2176,6 +2177,7 @@ import Trial.Rules.RoughCapThreeSimplexVariational
 import Trial.Rules.RoughCapThreeSingleNegativeSharp
 import Trial.Rules.RoughCapThreeStructure
 import Trial.Rules.RoughCapThreeSymmetry
+import Trial.Rules.RoughCapThreeTen
 import Trial.Rules.RoughCapThreeThreeDistinctLower
 import Trial.Rules.RoughCapThreeThreeTwoNegative
 import Trial.Rules.RoughCapThreeTightBrackets
