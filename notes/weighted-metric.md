@@ -2150,8 +2150,12 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFiveFiveFurtherTight.lean` sharpens the ordered negative bounds again and packages `MenuMeanBound (Fin 5) 5 5 (1882957/1250000)`, `UniversalMenuBound 5 5 (1882957/1250000)`, `sharpMenuConstant_five_five_lt_753183_500000_tight`, and a bracket against the existing witness of width below `1/5`.
 **New on main (twenty-nine-entry exponent-two bracket below `10⁻⁴³`).**
 `Trial/Rules/RoughCapFourK29TwoMerge.lean` certifies the K=29 envelope `56/(28+X²)-1/(1+X)`, constructs the symmetric 29-entry witness, and packages `MenuMeanBound (Fin 29) 29 2` with a bracket below `10⁻⁴³`.
+**New on main (thirty-entry exponent-two bracket below `10⁻⁴³`).**
+`Trial/Rules/RoughCapFourK30TwoMerge.lean` certifies the K=30 envelope `58/(29+X²)-1/(1+X)`, constructs the symmetric 30-entry witness, and packages `MenuMeanBound (Fin 30) 30 2` with a bracket below `10⁻⁴³`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
+**New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
+`Trial/Rules/RoughCapFourTwoActionTwentyTight.lean` proves the pairU 19 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 20` with bracket width below `10⁻²⁰`.
 **New on main (walk scale refined to `134048965051/122379273359`).**
 `Trial/Rules/LedgerTwoPersonWalkEight134048965051.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `134048965051/122379273359`, proves the walk constant `942791637669708186839412059707750516025138735599546222537759506270912950912927679/1503477789158150641476026085773226756563277930543757567151622460992522768061875200` and policy constant `942791637669708186839412059707750516025138735599546222537759506270912950912927679/6013911156632602565904104343092907026253111722175030268606489843970091072247500800`, and strictly improves the `62150470805/56739934196` no-lot lower bound.
 **New on main (walk scale refined to `464297365958/423877754273`).**
