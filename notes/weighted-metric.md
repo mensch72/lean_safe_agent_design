@@ -2104,6 +2104,16 @@ and gives exact least two-action sequences `(1 + 2β)^n ε₀` in the high regim
 (`tendsto_pairValue_seq`), and the lower bound `yStar/2 ≤ sSup PairValueSet`
 (`yStar_half_le_sSup_pairValueSet`, `yStar_half_le_sSup_twoCoeffValueSet`), with
 `yStar/2 < 6/5`.
+**New on main (root arithmetic, exponential toolkit, boundary layer).**
+`Trial/Rules/RoughRootArithmetic.lean` certifies tight rational enclosures for the exact root
+(`47987/20000 < yStar < 11997/5000`, `47987/40000 < yStar/2 < 11997/10000`,
+`7987/80000 < (yStar − 2)/4 < 1997/20000`, `7987/87987 < exp(−yStar) < 1997/21997`) and generic
+rootEq sign tests. `Trial/Rules/RoughExponentialLib.lean` collects equality-aware exponential and
+AM–GM inequalities (`exp_tangent_lt`, `exp_combo_lt`, `mul_exp_neg_lt_exp_neg_one`,
+`rpow_mul_rpow_lt_weighted`, `two_mul_one_sub_lt_one_add_mul_neg_log`).
+`Trial/Rules/RoughBoundaryLayer.lean` gives the piecewise boundary layer for `pairValue`
+(`pairValue_eq_two_mul_pairU_sub_one_of_one_le`, `pairValue_le_yStar_half_iff`,
+`pairValue_lt_yStar_half_iff_boundaryU`, `pairValue_boundary`, `twoCoeffValue_diag`).
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the

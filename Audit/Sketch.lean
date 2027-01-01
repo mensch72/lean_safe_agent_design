@@ -1906,6 +1906,7 @@ import Trial.Rules.RoughBernstein
 import Trial.Rules.RoughBlockCombinatorics
 import Trial.Rules.RoughBoth
 import Trial.Rules.RoughBothLeast
+import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
@@ -1921,6 +1922,7 @@ import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenBoundary
 import Trial.Rules.RoughEvenGrows
 import Trial.Rules.RoughExactSupremum
+import Trial.Rules.RoughExponentialLib
 import Trial.Rules.RoughFiniteMenu
 import Trial.Rules.RoughFixed
 import Trial.Rules.RoughFixedGrows
@@ -1990,6 +1992,7 @@ import Trial.Rules.RoughRecurrenceCompare
 import Trial.Rules.RoughRecurrenceGap
 import Trial.Rules.RoughRecurrenceStrict
 import Trial.Rules.RoughRelabel
+import Trial.Rules.RoughRootArithmetic
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughScaling
 import Trial.Rules.RoughSharp

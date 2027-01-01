@@ -788,6 +788,20 @@ relationship between the two gammas narrowly?"
   path `t_n → ∞, w_n = 1 − yStar/t_n` with `pairValue → yStar/2` (`tendsto_pairValue_seq`), and
   the lower bound `yStar/2 ≤ sSup PairValueSet` (`yStar_half_le_sSup_pairValueSet`,
   `yStar_half_le_sSup_twoCoeffValueSet`).
+  `RoughRootArithmetic.lean`: certified rational enclosures around the root
+  (`yStar_tight_rational_enclosure`: 47987/20000 < yStar < 11997/5000;
+  `yStar_half_tight_rational_enclosure`; `collapseThreshold_tight_rational_enclosure`:
+  7987/80000 < (yStar − 2)/4 < 1997/20000; `exp_neg_yStar_tight_rational_enclosure`) and rootEq
+  sign tests (`lt_yStar_of_rootEq_neg`, `yStar_lt_of_rootEq_pos`, `rootEq_neg_of_exp_upper`,
+  `rootEq_pos_of_exp_lower`).
+  `RoughExponentialLib.lean`: equality-aware exponential and AM–GM lemmas
+  (`exp_tangent_le`, `exp_tangent_lt`, `exp_combo_le`, `exp_combo_lt`,
+  `mul_exp_neg_lt_exp_neg_one`, `rpow_mul_rpow_le_weighted`, `rpow_mul_rpow_lt_weighted`,
+  `two_mul_one_sub_lt_one_add_mul_neg_log`).
+  `RoughBoundaryLayer.lean`: boundary and piecewise lemmas for `pairValue`
+  (`pairValue_eq_one_of_pairU_bounds`, `pairValue_eq_two_mul_pairU_sub_one_of_one_le`,
+  `pairValue_le_yStar_half_iff`, `pairValue_lt_yStar_half_iff_boundaryU`,
+  `pairValue_boundary`, `pairU_zero_eq`, `twoCoeffValue_diag`).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.
