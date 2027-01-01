@@ -2073,6 +2073,7 @@ import Trial.Rules.RoughCapFourFiveTwoSymmetricMax
 import Trial.Rules.RoughCapFourFiveTwoTight
 import Trial.Rules.RoughCapFourFiveWitness
 import Trial.Rules.RoughCapFourFourFiveCap
+import Trial.Rules.RoughCapFourFourFiveNextM11
 import Trial.Rules.RoughCapFourFourFivePositiveRefined
 import Trial.Rules.RoughCapFourFourFiveRefined
 import Trial.Rules.RoughCapFourFourFiveSymmetric
