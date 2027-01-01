@@ -896,6 +896,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFourK35TwoMerge.lean`: K=35 exponent-two cap and bracket below `10⁻⁴³`.
   `RoughCapFourK36TwoMerge.lean`: K=36 exponent-two cap and bracket below `10⁻⁴⁶`.
   `RoughCapFourK37TwoMerge.lean`: K=37 exponent-two cap and bracket below `10⁻⁴⁷`.
+  `RoughCapFourK38TwoMerge.lean`: K=38 exponent-two cap and bracket below `10⁻⁴⁹`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
@@ -914,6 +915,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFiveFourM4TightenM3.lean`: five-action exponent-four cap tightened to `93599/62500`.
   `RoughCapFiveFourM3MoreTight.lean`: five-action exponent-four cap tightened to `7487907/5000000`.
   `RoughCapFiveFourCrossReuseM9.lean`: five-action exponent-four cap tightened to `149757677/100000000`.
+  `RoughCapFiveFourTightenM10.lean`: five-action exponent-four cap tightened to `7487883849/5000000000`.
   `RoughCapFiveFiveEightFifths.lean`: first five-action exponent-five cap `8/5`, bracket width
   below `3/10`.
   `RoughCapFiveFiveRefined.lean`: five-action exponent-five cap tightened to `151/100` via
