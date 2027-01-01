@@ -1633,6 +1633,15 @@ exact saturation `radialValue 1 4 h = |h|` for `|h| ≥ 2`, and evaluates `radia
 bounded sequence's supremum forces finite attainment, applies it to `shiftedOriginRatio` and
 `asymptoticConstantFromTwo < leastConstantFromTwo`, and gives the explicit `19/50` horizon-three
 corollaries.
+
+**New on main (three-action tilted mean: exponent-two two-level maximum and closer rational witnesses).**
+`Trial/Rules/RoughCapThreeTwoLevelMaxTwo.lean` completes the exponent-two two-level calculus
+classification: strict monotonicity of the shifted critical ratio, unique critical root on
+`[3, ∞)`, derivative signs on both sides, unique global maximizer
+(`exists_fTwo_unique_maximizer`), critical-value identity `fTwo = gTwo`, tight rational
+maximizer/value bounds, and comparison with the `1026/163` witness. `RoughCapThreeBetterLower.lean`
+gives closer rational two-level witnesses at exponents two and three (`70792/11247` and
+`39030/13303`), exact rational coefficient sums and sharper `sharpMenuConstant` lower bounds.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

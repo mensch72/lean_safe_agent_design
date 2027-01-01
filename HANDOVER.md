@@ -574,6 +574,10 @@ relationship between the two gammas narrowly?"
   saturation `|h| ≥ 2` and exact `radialValue 1 4 2 = 2`.
   `LedgerTwoPersonTailAttainment.lean`: tail criterion for finite attainment of the supremum and
   explicit `19/50` horizon-three corollaries.
+  `RoughCapThreeTwoLevelMaxTwo.lean`: complete exponent-two two-level maximum classification
+  with unique critical root, derivative signs and value bounds.
+  `RoughCapThreeBetterLower.lean`: closer rational witnesses `70792/11247` (s=2) and
+  `39030/13303` (s=3) with sharper lower bounds.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
