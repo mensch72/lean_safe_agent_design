@@ -1074,6 +1074,21 @@ two-room coupled solution is determined on `places` by its two home low values
 positive durations realizing discounts `1/2, 4/5, 2/5`, lower fixed values `4/3` and `17/12`, and
 upper values `41/36` and `169/144`, there are two distinct `MoveCoupledChain` solutions differing at
 both rooms (`moveCoupledChain_twoFixedΦ_not_unique`, `twoRoom_twoFixedΦ_specification`).
+**New on main (target-reading variant, fixed-point inversion, product contraction).**
+`Trial/Rules/EndlessTargetReadingChain.lean` defines the target-reading variant and proves its
+fixed-point bridge, existence (`targetCoupledChain_exists_canonical`,
+`targetCoupledChain_exists`), canonical equivalence and uniqueness on `places`
+(`targetCoupledChain_unique_on_places`). `Trial/Rules/EndlessFixedPointInversion.lean` gives the
+scalar inversion criteria for the one-room fixed-point equation
+(`selfRoomMap_fixed_iff_levelDiscount`, `selfRoomMap_fixed_iff_requiredWeight`,
+`fixedPoint_weight_difference`, and the degenerate cases `v = 1`, `e₀ = 0`, `e₁ = e₂`).
+`Trial/Rules/EndlessChainProductContraction.lean` packages the simultaneous product map
+`(wU, wL) ↦ (selfRoomMap φ eU· wL wU, selfRoomMap φ eL· v wL)` with sup-norm contraction
+estimates (`ChainProductLipschitz`, `ChainProductContractionOn`), Banach/Picard convergence and
+error bounds (`chainProductMap_picard`), transfers to `MoveCoupledChain`
+(`moveCoupledChain_of_productFixedPoint`, `moveCoupledChain_exists_of_productContraction`,
+`moveCoupledChain_unique_on_places_of_productContraction`), and the explicit constant-half
+contraction (`chainProductContraction_constantHalf_unit`, `constantHalf_unit_edge_two_picard`).
 
 ### 7.2 When it is uncertain which of several models holds
 

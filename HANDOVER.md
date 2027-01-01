@@ -263,6 +263,20 @@ relationship between the two gammas narrowly?"
   values `4/3`, `17/12`, upper values `41/36`, `169/144` gives two distinct `MoveCoupledChain`
   solutions differing at both `upHome` and `downHome` (`moveCoupledChain_twoFixedΦ_not_unique`,
   `twoRoom_twoFixedΦ_specification`).
+  `EndlessTargetReadingChain.lean`: target-reading variant (`targetLevelData`, `TargetCoupledChain`,
+  `targetCoupledChain_fixedPoints`, `targetCoupledChain_of_values`,
+  `targetCoupledChain_exists_canonical`, `targetCoupledChain_exists`,
+  `targetCoupledChain_canonical_iff`, `targetCoupledChain_unique_on_places`).
+  `EndlessFixedPointInversion.lean`: scalar inversion of the one-room fixed-point equation
+  (`selfRoomMap_fixed_iff_levelDiscount`, `selfRoomMap_fixed_iff_requiredWeight`,
+  `selfRoomMap_fixed_one_iff`, `fixedPoint_weight_difference`, special cases `v = 1`, `e₀ = 0`,
+  `e₁ = e₂`).
+  `EndlessChainProductContraction.lean`: simultaneous product map with
+  `ChainProductLipschitz`, `ChainProductContractionOn`, `chainProductMap_fixedPoint_unique`,
+  `chainProductMap_picard`, `moveCoupledChain_of_productFixedPoint`,
+  `moveCoupledChain_exists_of_productContraction`,
+  `moveCoupledChain_unique_on_places_of_productContraction`, and the constant-half contraction
+  `chainProductContraction_constantHalf_unit`, `constantHalf_unit_edge_two_picard`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
