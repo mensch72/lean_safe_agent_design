@@ -1117,6 +1117,18 @@ ladder to nested fixed points and reconstructs one- and two-room coupled solutio
 `moveCoupledChain_constantHalf_unit_canonical_ladder`).
 `Trial/Rules/EndlessTargetReadingFin.lean` gives the finite-index target-reading ladder
 (`TargetNestedFixedPoints`, `targetValuesN`, `targetNestedFixedPoints_two_iff`).
+**New on main (cyclic rooms).** `Trial/Rules/EndlessCyclicLevelReadingKernel.lean` defines cyclic
+level-reading rooms on `Fin n` with wrap-around and proves the scalar fixed-point system,
+canonical coupled equivalence and existence, uniqueness on `places`
+(`cyclicCoupled_exists`, `cyclicCoupled_unique_on_places`), Brouwer existence and Picard
+convergence for the cyclic product map (`cyclicProductMap_exists`, `cyclicProductMap_picard`,
+`cyclicProductMap_fixedPoint_unique`), the constant-vector criterion
+`eq_one_of_constant_cyclicFixedPoints`, and explicit zero-duration non-uniqueness
+`cyclicFixedPoints_zero_nonunique`. `Trial/Rules/EndlessCyclicScalarFixedPoints.lean` gives the
+standalone scalar fixed-point/Picard layer (`CyclicScalarData`, `CyclicProductContractionOn`,
+`uniformCyclicProductMap_picard`). `Trial/Rules/EndlessCyclicAffine.lean` treats the constant-weight
+affine cyclic system and its unique/constant/non-unique cases
+(`uniformCyclicFixedPoints_unique`, `uniformCyclicFixedPoints_not_unique_at_one`).
 
 ### 7.2 When it is uncertain which of several models holds
 

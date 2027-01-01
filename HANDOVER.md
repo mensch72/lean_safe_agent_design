@@ -315,6 +315,20 @@ relationship between the two gammas narrowly?"
   `EndlessTargetReadingFin.lean`: finite-index target-reading ladder
   (`TargetNestedFixedPoints`, `targetValuesN`, `targetValuesN_constant`,
   `targetNestedFixedPoints_two_iff`).
+  `EndlessCyclicLevelReadingKernel.lean`: cyclic rooms on `Fin n` with wrap-around successor,
+  the coupled kernel (`CyclicFixedPoints`, `cyclicCoupled_of_fixedPoints`,
+  `cyclicCoupled_canonical_iff`, `cyclicCoupled_exists`, `cyclicCoupled_unique_on_places`),
+  the product-map Brouwer existence and contraction/Picard theory
+  (`cyclicProductMap_exists`, `cyclicProductMap_picard`,
+  `cyclicProductMap_fixedPoint_unique`), the constant-vector criterion
+  `eq_one_of_constant_cyclicFixedPoints`, and zero-duration non-uniqueness
+  `cyclicFixedPoints_zero_nonunique`.
+  `EndlessCyclicScalarFixedPoints.lean`: standalone cyclic scalar data (`CyclicScalarData`,
+  `CyclicProductContractionOn`, `cyclicProductMap_picard_one`, `cyclicProductMap_existsUnique`,
+  `uniformCyclicProductMap_picard`).
+  `EndlessCyclicAffine.lean`: constant-weight affine cyclic system
+  (`selfRoomMap_uniform_eq_affine`, `uniformCyclicFixedPoints_unique`,
+  `uniformCyclicFixedPoints_const_at_one`, `uniformCyclicFixedPoints_not_unique_at_one`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
