@@ -1891,6 +1891,17 @@ sharp bounds, a matching near-maximizer lower witness and a tight bracket.
 `(1,399/50,399/50,399/50,399/50)` with coefficient sum `145071799/101351399`, improving `73/51`
 and giving the unconditional separation `sharpMenuConstant 4 2 < sharpMenuConstant 5 2` with a
 positive gap certificate and five-entry bracket.
+
+**New on main (four-action exponent three: cap `27/19` via three-negative case; exponent-two cap from exact symmetric maximum).**
+`Trial/Rules/RoughCapFourThreeSign.lean` proves the three-term power-mean bound
+`menuCoeff_three_le_23_19`, the four-coefficient sign-case inequality `abs_sum_four_le_27_19`,
+and `sum_abs_menuCoeff_three_le_27_19` for four-entry exponent-three menus, giving a strict
+improvement over the `31/19` cap. (Packaging-level continuation was not present in the member
+file; the coefficient-sum theorem is complete.) `RoughCapFourTwoCapFromSymmetric.lean` derives the
+four-entry exponent-two coefficient cap directly from the sharp symmetric maximum upper bound
+`twoMaxUpper`, proving `sum_abs_menuCoeff_two_le_twoMaxUpper`, explicit rational cap,
+`MenuMeanBound (Fin 4) 4 2`, universal and sharp bounds, and strict improvement over the previous
+`54776759/40000000` cap.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

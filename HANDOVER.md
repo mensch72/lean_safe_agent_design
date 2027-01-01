@@ -681,6 +681,9 @@ relationship between the two gammas narrowly?"
   `6847094873185809/5000000000000000`.
   `RoughCapFourFiveTwoSeparation.lean`: optimized five-entry witness and unconditional 4 < 5 at
   exponent two with gap certificate.
+  `RoughCapFourThreeSign.lean`: four-entry exponent-three cap `27/19` via three-negative case.
+  `RoughCapFourTwoCapFromSymmetric.lean`: exponent-two cap tied to exact symmetric maximum
+  `twoMaxUpper`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

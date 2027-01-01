@@ -2027,7 +2027,9 @@ import Trial.Rules.RoughCapFourThreeCap
 import Trial.Rules.RoughCapFourThreeHighRefined
 import Trial.Rules.RoughCapFourThreeHighSeparation
 import Trial.Rules.RoughCapFourThreeOrder
+import Trial.Rules.RoughCapFourThreeSign
 import Trial.Rules.RoughCapFourTwoCap
+import Trial.Rules.RoughCapFourTwoCapFromSymmetric
 import Trial.Rules.RoughCapFourTwoCapSharp
 import Trial.Rules.RoughCapFourTwoCapTighter
 import Trial.Rules.RoughCapFourTwoTight
