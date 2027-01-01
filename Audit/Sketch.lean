@@ -1897,6 +1897,7 @@ import Trial.Rules.LedgerTwoPersonWalkEight
 import Trial.Rules.LedgerTwoPersonWalkEight118235
 import Trial.Rules.LedgerTwoPersonWalkEight1184396087
 import Trial.Rules.LedgerTwoPersonWalkEight1238967036
+import Trial.Rules.LedgerTwoPersonWalkEight134048965051
 import Trial.Rules.LedgerTwoPersonWalkEight16164791
 import Trial.Rules.LedgerTwoPersonWalkEight1946702
 import Trial.Rules.LedgerTwoPersonWalkEight2423363123
@@ -2028,6 +2029,7 @@ import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapFiveFiveEightFifths
 import Trial.Rules.RoughCapFiveFiveFurther
 import Trial.Rules.RoughCapFiveFiveFurtherM9
+import Trial.Rules.RoughCapFiveFiveFurtherTight
 import Trial.Rules.RoughCapFiveFiveRefined
 import Trial.Rules.RoughCapFiveFiveShrink
 import Trial.Rules.RoughCapFiveFiveShrinkFloor
@@ -2082,6 +2084,7 @@ import Trial.Rules.RoughCapFourK25TwoMerge
 import Trial.Rules.RoughCapFourK26TwoMerge
 import Trial.Rules.RoughCapFourK27TwoMerge
 import Trial.Rules.RoughCapFourK28TwoMerge
+import Trial.Rules.RoughCapFourK29TwoMerge
 import Trial.Rules.RoughCapFourNineTwoMerge
 import Trial.Rules.RoughCapFourNineteenTwoMerge
 import Trial.Rules.RoughCapFourRootUltra
@@ -2133,6 +2136,7 @@ import Trial.Rules.RoughCapFourTwoActionFixed
 import Trial.Rules.RoughCapFourTwoActionFourTight
 import Trial.Rules.RoughCapFourTwoActionFourteenTight
 import Trial.Rules.RoughCapFourTwoActionNineTight
+import Trial.Rules.RoughCapFourTwoActionNineteenTight
 import Trial.Rules.RoughCapFourTwoActionSevenTight
 import Trial.Rules.RoughCapFourTwoActionSeventeenTight
 import Trial.Rules.RoughCapFourTwoActionSixTight
