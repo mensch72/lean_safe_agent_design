@@ -1956,6 +1956,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 **New on main (five-entry exponent-three symmetric maximum classification; near-exact three-action caps).**
 `Trial/Rules/RoughCapFourFiveSymmetricThreeMax.lean` proves the unique symmetric maximizer of `fiveValue` on `r ≥ 2`, via the strictly increasing critical ratio `symCritRatio` and monotonicity of the reduced value, gives a width-below-`10⁻¹⁹` value bracket, an improved symmetric witness lower bound for the sharp constant and five/six separation statements.
 `Trial/Rules/RoughCapFourThreeActionExact.lean` transfers the classified two-level maxima on main to the three-action normalized envelopes, proves `MenuMeanBound (Fin 3) 3 2 twoCap` and `MenuMeanBound (Fin 3) 3 3 threeCap`, brackets of widths below `10⁻¹⁶` and `2·10⁻¹⁶`, and strict improvement over the previous three-action caps.
+**New on main (five-entry exponent-three universal cap tightened to width `3.86e-14`).**
+`Trial/Rules/RoughCapFourFiveThreeTighter.lean` certifies the positive scalar bound `123706779912003/100000000000000` by an exact cubic square certificate at `a = 148298799031903/500000000000000`, and assembles the five-entry cap `73706779912003/50000000000000`. It packages the bracket against the symmetric witness with width `813546869702243/21075856280504050000000000000 ≈3.86e-14` and improved separation gap `729415891622527797103233/12380445479450000000000000`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
