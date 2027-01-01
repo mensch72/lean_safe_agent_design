@@ -2024,6 +2024,7 @@ import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapFiveFiveEightFifths
+import Trial.Rules.RoughCapFiveFiveFurther
 import Trial.Rules.RoughCapFiveFiveRefined
 import Trial.Rules.RoughCapFiveFiveShrink
 import Trial.Rules.RoughCapFiveFiveShrinkFloor
@@ -2147,6 +2148,7 @@ import Trial.Rules.RoughCapSixFourCap8219
 import Trial.Rules.RoughCapSixFourOrdered
 import Trial.Rules.RoughCapSixFourSymmetricMax
 import Trial.Rules.RoughCapSixFourThirtyThreeTwentieth
+import Trial.Rules.RoughCapSixFourTighter
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
 import Trial.Rules.RoughCapThreeBelow322509

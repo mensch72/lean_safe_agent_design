@@ -851,6 +851,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFiveFiveShrinkFloor.lean`: five-action exponent-five cap tightened to `1883/1250`
   via ordered negative mass `633/2500`.
   `RoughCapFiveFiveShrinkRefined.lean`: five-action exponent-five cap tightened to `23537/15625`.
+  `RoughCapFiveFiveFurther.lean`: five-action exponent-five cap tightened to `1506367/1000000`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.
@@ -858,6 +859,7 @@ relationship between the two gammas narrowly?"
   to `33/20` via ordered two/three/four/five-smaller negative bounds.
   `RoughCapSixFourCap411250.lean`: six-action exponent-four cap tightened to `411/250`.
   `RoughCapSixFourCap8219.lean`: six-action exponent-four cap tightened to `8219/5000`.
+  `RoughCapSixFourTighter.lean`: six-action exponent-four cap tightened to `8205127/5000000`.
   `RoughCapSixFourSymmetricMax.lean`: unique symmetric six-action exponent-four maximizer on
   `r ≥ 2`, value bracket below `10⁻²⁰`, strictly improved witness.
   `RoughCapThreeSeven.lean`: three-action exponent-seven cap `1325335033/1000000000`, unique

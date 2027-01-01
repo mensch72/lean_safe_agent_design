@@ -2132,6 +2132,10 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFiveFiveShrinkFloor.lean` further sharpens the ordered negative-mass estimate to `633/2500`, yielding `MenuMeanBound (Fin 5) 5 5 (1883/1250)`, `UniversalMenuBound 5 5 (1883/1250)`, and `sharpMenuConstant_five_five_lt_151_100`.
 **New on main (five-action exponent-five cap tightened to `23537/15625`).**
 `Trial/Rules/RoughCapFiveFiveShrinkRefined.lean` sharpens the ordered negative bounds further, yielding `MenuMeanBound (Fin 5) 5 5 (23537/15625)`, `UniversalMenuBound 5 5 (23537/15625)`, `sharpMenuConstant_five_five_lt_1883_1250`, and a bracket against the existing exponent-five lower witness.
+**New on main (five-action exponent-five cap tightened to `1506367/1000000`).**
+`Trial/Rules/RoughCapFiveFiveFurther.lean` uses the refined ordered negative bounds `453609/5000000`, `210117/2500000`, and `784149/10000000` summing to `506367/2000000`, yielding `MenuMeanBound (Fin 5) 5 5 (1506367/1000000)`, `sharpMenuConstant_five_five_lt_23537_15625`, and a bracket against the existing lower witness of width below `1/5`.
+**New on main (six-action exponent-four cap tightened to `8205127/5000000`).**
+`Trial/Rules/RoughCapSixFourTighter.lean` refines all four ordered negative scalar bounds via degree-7 rational certificates, yielding aggregate bound `3205127/10000000`, `MenuMeanBound (Fin 6) 6 4 (8205127/5000000)`, strict improvement over `8219/5000`, and a bracket against `sixSymFourWitnessValue` of width below `47/500`.
 **New on main (three-action exponent-fourteen cap and bracket width `10⁻¹⁵`).**
 `Trial/Rules/RoughCapThreeFourteen.lean` extends the classification to exponent fourteen, proves `(13/14)^27 ≤ 17/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 14 (1326866659109868/1000000000000000)`, `sharpMenuConstant_three_fourteen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 14 < 4/3`.
 **New on main (three-action exponent-thirteen cap and bracket width `10⁻¹⁵`).**
