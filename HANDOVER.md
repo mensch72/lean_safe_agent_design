@@ -588,6 +588,8 @@ relationship between the two gammas narrowly?"
   `m7_wayBounds_homogeneous`. `RoughMisplacedFixedHorizon.lean`:
   `leastSoftMisplacedBoundAt_of_beta_eq_zero`, `powerRec_two_valid_but_not_least_misplaced`.
   `RoughCoupledWay.lean`: `coupled_eq_way`.
+  `RoughMisplacedInfimum.lean`: `leastSoftMisplacedBoundAt_two_powerRec_iff`.
+  `RoughMisplacedGrove.lean`: `m8_share_swap_abs_le`.
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

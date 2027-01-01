@@ -1915,6 +1915,8 @@ import Trial.Rules.RoughMenuReachable
 import Trial.Rules.RoughMenuScaleSeparation
 import Trial.Rules.RoughMisplacedCoupled
 import Trial.Rules.RoughMisplacedFixedHorizon
+import Trial.Rules.RoughMisplacedGrove
+import Trial.Rules.RoughMisplacedInfimum
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
 import Trial.Rules.RoughMissingSoft

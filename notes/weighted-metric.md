@@ -1969,7 +1969,20 @@ two `coupledPower` is strictly below `powerRec` for `β > 0` (`coupledPower_two_
 `Trial/Rules/RoughCoupledWay.lean`: at zero direct long-term error the coupled recurrence coincides
 with the one-sided `way` recurrence (`coupled_eq_way`), so `coupledPower` at horizon two is
 `2ε + 2βε` (`coupledPower_two_eq_wayPower_two`, `coupledPower_two_missing_eq`) and gives no new
-missing-waypoint bound. The exact horizon-two value for `β > 0`, `δ > 0` remains open.
+missing-waypoint bound. `Trial/Rules/RoughMisplacedInfimum.lean`: the misplaced-chance analogue of
+the infimum theory — the valid fixed-horizon misplaced bounds are upward closed with infimum
+`softMisplacedBoundInf` (`softMisplacedBoundAt_inf`, `leastSoftMisplacedBoundAt_inf`,
+`softMisplacedBounds_eq_Ici`, `le_softMisplacedBoundInf_iff`), with the sandwich
+`softMisplacedBoundInf_sandwich`, monotonicity in `δ` (`otherChances_mono_delta`,
+`leastSoftMisplacedBoundAt_mono_delta`), the exact `δ = 0` and `β = 0` cases
+(`leastSoftMisplacedBoundAt_zero_delta`, `leastSoftMisplacedBoundAt_two_powerRec_of_beta_eq_zero`)
+and the classifications `leastSoftMisplacedBoundAt_two_powerRec_iff`,
+`leastSoftMisplacedBoundAt_two_coupledPower_zero_delta`,
+`leastSoftMisplacedBoundAt_two_coupledPower_of_beta_eq_zero`.
+`Trial/Rules/RoughMisplacedGrove.lean`: the normalized grove chances differ by at most `2^ε − 1`
+times either one (`m8_share_swap_abs_le`), and a pointwise `δ`-bound on the law difference gives
+`misplacedLaw μ μ' ≤ δ • μ` (`m8_misplacedLaw_le_smul`). The exact horizon-two value for `β > 0`,
+`δ > 0` remains open.
 
 
 **New on main (rough models with other robot actions).** `Trial/Rules/RoughMenuMismatch.lean`:
