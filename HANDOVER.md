@@ -587,6 +587,12 @@ relationship between the two gammas narrowly?"
   `Trial/Rules/RoughSharpJensenVarianceBridge.lean`: finite pushforward variance bridge.
   `Trial/Rules/RoughSharpJensenVarianceApprox.lean`: independent approximation proof of
   arbitrary-measure variance bounds.
+  `Trial/Rules/RoughSharpJensenOneSided.lean`: one-sided variance bounds
+  `logGap_le_variance_div_of_ae_lower`, `variance_div_le_logGap_of_ae_upper`.
+  `Trial/Rules/RoughSharpJensenOneSidedEquality.lean`: equality/strictness and measurable
+  pushforward `Map` interface. `Trial/Rules/RoughSharpJensenZeroEndpoint.lean`: zero-endpoint
+  counterexamples. `Trial/Rules/RoughSharpJensenUniformSharpness.lean`: uniform-law
+  gap/variance ratio limit `1/(2m²)`.
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,

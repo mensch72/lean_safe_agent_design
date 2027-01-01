@@ -2186,6 +2186,14 @@ variance bounds for both signs of `ζ`. `RoughSharpJensenVarianceAudit.lean`: Di
 variance/gap computations and equality/strictness audit. `RoughSharpJensenVarianceBridge.lean`:
 finite pushforward variance compatibility. `RoughSharpJensenVarianceApprox.lean`: independent
 simple-function approximation proof of the arbitrary-measure variance bounds.
+`Trial/Rules/RoughSharpJensenOneSided.lean`: one-sided support bounds without the opposite side
+(`logGap_le_variance_div_of_ae_lower` for `x ≥ m > 0`, `variance_div_le_logGap_of_ae_upper` for
+`0 < x ≤ M` and positive mean), strictness/equality and free-endpoint examples.
+`RoughSharpJensenOneSidedEquality.lean`: one-sided equality/strictness and general measurable
+random-variable pushforward interface (`SharpMeasureVarianceOneSidedEquality.Map.*`).
+`RoughSharpJensenZeroEndpoint.lean`: zero-endpoint counterexamples (`zeroDirac`).
+`RoughSharpJensenUniformSharpness.lean`: exact uniform-law gap/variance and small-spread limit
+`1/(2m²)`.
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
