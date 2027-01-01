@@ -2178,6 +2178,14 @@ strict positivity from `v > 0`, and zero gap iff zero variance iff support-const
 `Trial/Rules/RoughSharpJensenRemainder.lean`: Padé bounds on the logarithmic remainder and
 `pointwise_quadratic_bounds`. `Trial/Rules/RoughSharpJensenEndpointRatio.lean`: endpoint
 gap/variance scaling and small-spread limit `tendsto_endpointGap_div_endpointVariance` (`1/(2 m²)`).
+`Trial/Rules/RoughSharpJensenMeasureVariance.lean`: for arbitrary Mathlib probability measures on
+`ℝ` with a.e. support in `[m,M]`, unconditional variance bounds
+`v/(2M²) ≤ log μ − ∫ log ≤ v/(2m²)` (`SharpMeasureVariance.integral_log_gap_variance_bounds_of_ae`,
+`integral_log_gap_variance_bounds`), zero gap iff a.e. constant iff zero variance, and level-`I`
+variance bounds for both signs of `ζ`. `RoughSharpJensenVarianceAudit.lean`: Dirac-mixture
+variance/gap computations and equality/strictness audit. `RoughSharpJensenVarianceBridge.lean`:
+finite pushforward variance compatibility. `RoughSharpJensenVarianceApprox.lean`: independent
+simple-function approximation proof of the arbitrary-measure variance bounds.
 
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most

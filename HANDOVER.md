@@ -580,6 +580,13 @@ relationship between the two gammas narrowly?"
   `SafeAgents.SharpVariance.pointwise_quadratic_bounds`.
   `Trial/Rules/RoughSharpJensenEndpointRatio.lean`: endpoint gap/variance scaling and limit
   `1/(2m²)` (`tendsto_endpointGap_div_endpointVariance`).
+  `Trial/Rules/RoughSharpJensenMeasureVariance.lean`: arbitrary-measure variance bounds
+  `SharpMeasureVariance.integral_log_gap_variance_bounds_of_ae`, equality iff a.e. constant,
+  level-`I` variance bounds (`integral_levelI_variance_bounds_of_pos/neg`).
+  `Trial/Rules/RoughSharpJensenVarianceAudit.lean`: Dirac-mixture variance/gap audit.
+  `Trial/Rules/RoughSharpJensenVarianceBridge.lean`: finite pushforward variance bridge.
+  `Trial/Rules/RoughSharpJensenVarianceApprox.lean`: independent approximation proof of
+  arbitrary-measure variance bounds.
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,

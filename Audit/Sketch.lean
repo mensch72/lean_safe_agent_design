@@ -1985,6 +1985,7 @@ import Trial.Rules.RoughSharpJensenFunctional
 import Trial.Rules.RoughSharpJensenLevelITransfer
 import Trial.Rules.RoughSharpJensenMeasure
 import Trial.Rules.RoughSharpJensenMeasureEquality
+import Trial.Rules.RoughSharpJensenMeasureVariance
 import Trial.Rules.RoughSharpJensenMinimality
 import Trial.Rules.RoughSharpJensenMixtureStability
 import Trial.Rules.RoughSharpJensenRatio
@@ -1994,6 +1995,9 @@ import Trial.Rules.RoughSharpJensenStability
 import Trial.Rules.RoughSharpJensenTwoPointStability
 import Trial.Rules.RoughSharpJensenUniversal
 import Trial.Rules.RoughSharpJensenVariance
+import Trial.Rules.RoughSharpJensenVarianceApprox
+import Trial.Rules.RoughSharpJensenVarianceAudit
+import Trial.Rules.RoughSharpJensenVarianceBridge
 import Trial.Rules.RoughSharpVariance
 import Trial.Rules.RoughSoftMissingInfimum
 import Trial.Rules.RoughSoftMissingZeroBeta
