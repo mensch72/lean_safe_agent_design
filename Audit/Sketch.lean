@@ -71,6 +71,7 @@ import Trial.AxiomPool.OthersAtOnce
 import Trial.AxiomPool.OthersBelief
 import Trial.AxiomPool.OthersBeliefs
 import Trial.AxiomPool.OthersCount
+import Trial.AxiomPool.OthersCorrelatedMany
 import Trial.AxiomPool.OthersDiscountedContest
 import Trial.AxiomPool.OthersDiscountedLimit
 import Trial.AxiomPool.OthersDummySides

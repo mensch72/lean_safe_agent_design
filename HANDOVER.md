@@ -323,7 +323,9 @@ relationship between the two gammas narrowly?"
   strict-majority table with `2 * m + 1` opponents has independent value `1/2`. `OthersDummySides.lean`:
   dummy sides sum out (`mix_eq_twoMix`), independent value `1/2` with saddle. `OthersFourVotePlay.lean`:
   four-voter whole-play vote game (three voters force either result); `OthersFourVoteAtOnce.lean`:
-  correlated joint plan gives `1/2` for both results (`four_vote_atOnce`).
+  correlated joint plan gives `1/2` for both results (`four_vote_atOnce`). `OthersCorrelatedMany.lean`:
+  correlated joint opponent value `1/2` for `k` sides (`correlated_sureHidden_eq_half`); independent
+  dual `1 − (1/2)^k` (`independent_minimax_eq`).
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

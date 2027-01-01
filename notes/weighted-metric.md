@@ -1459,6 +1459,11 @@ force `false` or `true` from tally zero (`four_others_force_false_votePlay`,
 `four_others_force_true_votePlay`, `four_three_voters_force_either`);
 `OthersFourVoteAtOnce.lean`: a correlated joint plan of all four voters gives both results
 probability `1/2` in every positive number of rounds (`four_vote_atOnce`).
+`Trial/AxiomPool/OthersCorrelatedMany.lean`: with `k ≥ 1` binary opponents on the all-agree table
+a correlated joint opponent gives value `1/2` (`correlated_sureHidden_eq_half`), while
+independent opponents separate: every product law leaves a pure reply at least `1 − (1/2)^k`
+(`independent_response`, `independent_minimax_eq`) and fair product laws attain that bound
+(`fair_independent_mix`).
 
 ### 7.4 A model that is only roughly right
 
