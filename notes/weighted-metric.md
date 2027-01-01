@@ -1498,6 +1498,12 @@ non-monotonicity and non-antitonicity of both ratio sequences, the horizon-four 
 with `leastConstantFromTwo_rational_bounds`, and refinements of the attainment alternative
 (`leastConstantFromTwo_eq_asymptotic_or_exists_later`,
 `leastConstantFromTwo_eq_asymptotic_or_exists_horizon_three`).
+`Trial/Rules/LedgerTwoPersonHorizonFiveIntervals.lean` gives rational certificates for the
+horizon-five radial value: a tangent lower bound certified by a square, reduced-offer lower
+certificates at horizons two through five (`stateTwoLower_le_value_two`, `stateFiveLower_le_value_five`),
+a quadratic upper bound `radialValue_five_le_quadratic`, the large-offset ray
+`radialValue_five_eq_abs_of_five_half_le`, and exact values `radialValue_five_three`,
+`radialValue_five_neg_five_half`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

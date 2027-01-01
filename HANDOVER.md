@@ -515,6 +515,9 @@ relationship between the two gammas narrowly?"
   `LedgerTwoPersonRatioStructure.lean`: exact low-horizon ratios, strict oscillation
   `19/50 < originRatio 3 < originRatio 1`, non-monotonicity, rational bounds for
   `leastConstantFromTwo` and later-attainment alternatives.
+  `LedgerTwoPersonHorizonFiveIntervals.lean`: square-certified tangent lower bound, explicit
+  reduced-offer certificates through horizon five, quadratic upper bound and exact large-offset
+  values.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

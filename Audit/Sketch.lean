@@ -1849,6 +1849,7 @@ import Trial.Rules.LedgerTwoPersonDeficitBound
 import Trial.Rules.LedgerTwoPersonDeficitThree
 import Trial.Rules.LedgerTwoPersonExtremalLargeOffset
 import Trial.Rules.LedgerTwoPersonHalf
+import Trial.Rules.LedgerTwoPersonHorizonFiveIntervals
 import Trial.Rules.LedgerTwoPersonHorizonFourLower
 import Trial.Rules.LedgerTwoPersonHorizonTwoGeneral
 import Trial.Rules.LedgerTwoPersonJoinLower
