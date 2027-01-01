@@ -879,6 +879,8 @@ relationship between the two gammas narrowly?"
   and bracket width below `10⁻²⁹`.
   `RoughCapFourTwoActionThirtyTight.lean`: unique two-action exponent-thirty maximizer
   and bracket width below `10⁻³⁰`.
+  `RoughCapFourTwoActionThirtyOneTight.lean`: unique two-action exponent-thirty-one maximizer
+  and bracket width below `10⁻³⁰`.
   `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
   `RoughCapFourTwelveTwoMerge.lean`: K=12 exponent-two cap and bracket below `10⁻²⁶`.
   `RoughCapFourThirteenTwoMerge.lean`: K=13 exponent-two cap and bracket below `10⁻³⁰`.
@@ -909,6 +911,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFourK38TwoMerge.lean`: K=38 exponent-two cap and bracket below `10⁻⁴⁹`.
   `RoughCapFourK39TwoMerge.lean`: K=39 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFourK40TwoMerge.lean`: K=40 exponent-two cap and bracket below `10⁻⁵⁰`.
+  `RoughCapFourK41TwoMerge.lean`: K=41 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
