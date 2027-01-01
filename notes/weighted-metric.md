@@ -2158,6 +2158,34 @@ from the strictly lower ranks and the present state (`wideVL_congr_now_of_presen
 for every behaviour (`presentPowerInvariant_of_zeta_eq_zero`), giving
 `wideQMove_contOn_of_zeta_eq_zero` and `exists_followsMove_of_zeta_eq_zero`.
 
+**New on main (the present-stay rule: measurable modifications, off-terminal measurability, linear-integrable existence).**
+`Trial/Power/WideMoveMeasurableModification.lean`: equal metric numbers give equal
+`continuityRule` numbers (`continuityRule_numbers_eq_of_numbers_eq`) and behaviours that agree at
+every nonterminal state have the same metric numbers (`numbers_eq_of_eq_on_nonterminal`); a
+modification preserving the numbers and every nonterminal choice transfers `FollowsMove` in both
+directions (`followsMove_of_numbers_eq_of_eq_on_nonterminal`,
+`followsMove_modification_of_numbers_eq_of_eq_on_nonterminal`). The terminal reset
+(`terminalReset_isBehaviour`, `terminalReset_eq_of_not_terminal`) keeps the numbers
+(`numbers_terminalReset`, `followsMove_terminalReset_iff`) and is measurable when the behaviour is
+measurable off the terminal set (`measurable_offTerminal_of_measurable`,
+`measurable_terminalReset`). Hence soundness and one-state continuity need measurability only off
+the terminal set (`sound_numbers_of_measurable_offTerminal`,
+`wideQMove_contOn_of_measurable_offTerminal`), giving **`FollowsMove` existence for any behaviour
+that is measurable off the terminal set** (`exists_followsMove_of_measurable_offTerminal`); the
+choices at terminal states may be completely arbitrary. `Trial/Power/WideMoveLinearIntegrableExists.lean`:
+a sufficient condition without measurability of the behaviour: the stay part is integrable on a
+compact landing space (`integrable_move_stayExp`), and integrability of the old long-term
+continuation splits the action integral into a fixed later coefficient and the varying present lack
+(`moveArg_update_eq_stayCoeff_add_laterCoeff_of_integrable`). Continuity of the scalar counts, or
+joint integrability of the density against the old numbers in the one-aim linear regime, gives
+continuity of the scalar argument and of the Move value in a one-state update
+(`continuousOn_moveArg_update_of_continuous_counts`,
+`continuousOn_wideQMove_update_of_continuous_counts`,
+`continuousOn_moveArg_update_of_linear_integrable`,
+`continuousOn_wideQMove_update_of_linear_integrable`), and hence `FollowsMove` existence
+(`exists_followsMove_of_continuous_counts_of_integrable_later`,
+`exists_followsMove_of_linear_integrable`).
+
 **A density that is 0 in part of a cell** (31 December 2026). `Trial/Power/WideGridNoZero.lean`
 drops the zero-uniformity field `land` from `WideModel.Varies` (`WideModel.VariesNoZero`) and
 shows what survives at `ζ = 1` with one way to aim: the mean of a density over a cell is exact

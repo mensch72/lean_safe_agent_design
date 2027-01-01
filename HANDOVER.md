@@ -154,7 +154,13 @@ relationship between the two gammas narrowly?"
   `wideVL_congr_now_of_presentPowerInvariant`,
   `wideQMove_congr_now_of_presentPowerInvariant`,
   `exists_followsMove_of_presentPowerInvariant_no_zeta`, `presentPowerInvariant_of_zeta_eq_zero`,
-  `exists_followsMove_of_zeta_eq_zero`). Still open: arbitrary (non-measurable) behaviours
+  `exists_followsMove_of_zeta_eq_zero`), `WideMoveMeasurableModification.lean` (terminal reset and
+  numbers-preserving modification: `numbers_eq_of_eq_on_nonterminal`,
+  `exists_followsMove_of_measurable_offTerminal`, `wideQMove_contOn_of_measurable_offTerminal`),
+  and `WideMoveLinearIntegrableExists.lean` (linear-integrable sufficient condition:
+  `exists_followsMove_of_linear_integrable`,
+  `exists_followsMove_of_continuous_counts_of_integrable_later`). Still open: arbitrary
+  (non-measurable) behaviours
   (`notes/weighted-metric.md`, Section 7.5); under `O.Fits` alone the continuity of the present
   lack in the law is now refuted by `WideMoveCounter.lean`; what remains is the question under
   boundedness/continuity hypotheses on `Vbar`/`VLbar` (as in `wideQMove_contOn_of_measurable`);

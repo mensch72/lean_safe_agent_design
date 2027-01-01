@@ -1502,6 +1502,7 @@ import Trial.Power.WideMoveLandingIndependentExists
 import Trial.Power.WideMoveLawInvariant
 import Trial.Power.WideMoveLawInvariantNoZeta
 import Trial.Power.WideMoveLevelLCriteria
+import Trial.Power.WideMoveLinearIntegrableExists
 import Trial.Power.WideMoveLinearity
 import Trial.Power.WideMoveLinearPresent
 import Trial.Power.WideMoveLocal
@@ -1509,6 +1510,7 @@ import Trial.Power.WideMoveLocalSound
 import Trial.Power.WideMoveLowReduction
 import Trial.Power.WideMoveMeasurable
 import Trial.Power.WideMoveMeasurableExists
+import Trial.Power.WideMoveMeasurableModification
 import Trial.Power.WideMoveNonneg
 import Trial.Power.WideMoveOneActionError
 import Trial.Power.WideMovePick
