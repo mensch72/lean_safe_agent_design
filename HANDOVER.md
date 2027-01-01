@@ -159,7 +159,9 @@ relationship between the two gammas narrowly?"
   `exists_followsMove_of_measurable_offTerminal`, `wideQMove_contOn_of_measurable_offTerminal`),
   and `WideMoveLinearIntegrableExists.lean` (linear-integrable sufficient condition:
   `exists_followsMove_of_linear_integrable`,
-  `exists_followsMove_of_continuous_counts_of_integrable_later`). Still open: arbitrary
+  `exists_followsMove_of_continuous_counts_of_integrable_later`), and
+  `WideMoveTerminalLanding.lean` (one-step terminal landings: `continuousOn_wideQMove_update_of_next_terminal`,
+  `exists_followsMove_of_next_terminal`). Still open: arbitrary
   (non-measurable) behaviours
   (`notes/weighted-metric.md`, Section 7.5); under `O.Fits` alone the continuity of the present
   lack in the law is now refuted by `WideMoveCounter.lean`; what remains is the question under
@@ -391,7 +393,11 @@ relationship between the two gammas narrowly?"
   (`meanPayoff_determinacy_of_successorIndependent`). `OthersMemorylessMeanPayoff.lean`: finite
   memoryless strategy enumeration (`maxMinValue`, `minMaxValue`).
   `OthersTwoStateFiniteEnumeration.lean`: two-state finite minimax `1/2`
-  (`finite_memoryless_minimax`).
+  (`finite_memoryless_minimax`). `OthersOneControllerMeanPayoff.lean`:
+  `maxMinValue_eq_minMaxValue_of_allMax`, `memorylessDetermined_of_allMin`. `OthersOneOwnerMeanPayoff.lean`:
+  `finite_memoryless_minimax_of_single_owner`, `maxMinValue_eq_of_single_owner`.
+  `OthersTwoStateGeneral.lean`: `profileValue_eq_cycleMeanOf`. `OthersDiscountedDeterminacy.lean`:
+  `tendsto_normalized_discountedValue_periodic`.
   `Trial/Rules/LedgerTwoPersonValue.lean`: finite-horizon two-person shortfall value
   (`value_one_origin`, `value_mono`, `value_sqrt`). `LedgerTwoPersonSynthesis.lean`: explicit
   two-person lower bounds (`two_person_no_lot_lower_bound_sharp_constant`) and the one-step upper

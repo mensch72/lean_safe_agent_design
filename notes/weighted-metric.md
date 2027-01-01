@@ -1561,6 +1561,31 @@ of memoryless strategies (`maxStrategies`, `minStrategies`), exact Cesàro limit
 and `finite_memoryless_minimax` proves `maxMinValue s = minMaxValue s = 1/2` from either state,
 attained by `maxCycle` and `minCycle` (`exists_memoryless_optimal_strategies`).
 
+**New on main (mean-payoff games: one-controller arenas, two-state cycle formula, discounted
+limits).** `Trial/AxiomPool/OthersOneControllerMeanPayoff.lean`: if every state is owned by Max,
+the infimum over Min's memoryless strategies collapses and the game is determined without a cycle
+argument (`maxMinValue_eq_sup_of_allMax`, `minMaxValue_eq_sup_of_allMax`,
+`maxMinValue_eq_minMaxValue_of_allMax`, `memorylessDetermined_of_allMax`), with explicit value
+`maxReachableCycleMean` (`maxMinValue_eq_maxReachableCycleMean_of_allMax`,
+`minMaxValue_eq_maxReachableCycleMean_of_allMax`) and dual results for all-Min arenas
+(`maxMinValue_eq_minMaxValue_of_allMin`, `memorylessDetermined_of_allMin`,
+`maxMinValue_eq_minReachableCycleMean_of_allMin`). `Trial/AxiomPool/OthersOneOwnerMeanPayoff.lean`:
+a single-owner finite arena has finite memoryless determinacy with value the maximum (or minimum)
+reachable cycle mean (`finite_memoryless_minimax_of_single_owner`,
+`maxMinValue_eq_of_single_owner`), built from the liminf cycle-mean results for Min
+(`minReachableCycleMean_le_liminfCesaro`, `exists_policy_liminf_eq_minReachableCycleMean`) and
+`maxMinValue_eq_maxReachableCycleMean_of_owner_max`,
+`finite_memoryless_minimax_of_owner_max`. `Trial/AxiomPool/OthersTwoStateGeneral.lean`: for the
+canonical two-state ownership (`false` Max, `true` Min) and arbitrary finite action type, the
+profile value is the explicit cycle mean of the chosen actions at the two states
+(`profileValue_eq_cycleMeanOf_of_orbit`, `profileValue_eq_cycleMeanOf`).
+`Trial/AxiomPool/OthersDiscountedDeterminacy.lean`: analytical input for a vanishing-discount
+proof — discounted sums of bounded streams are summable (`summable_discounted`), the value of an
+eventually periodic reward stream is explicit (`discountedValue_periodic`), its normalised
+discounted value tends to the period mean (`tendsto_normalized_discountedValue_periodic`,
+`tendsto_normalized_discountedValue_of_periodic_tail`).
+
+
 ### 7.4 A model that is only roughly right
 
 A robot computes the metric from its models, and no model is quite right. This section says how far
@@ -2317,6 +2342,17 @@ continuity of the scalar argument and of the Move value in a one-state update
 (`exists_followsMove_of_continuous_counts_of_integrable_later`,
 `exists_followsMove_of_linear_integrable`).
 
+**New on main (the present-stay rule: one-step terminal landings).**
+`Trial/Power/WideMoveTerminalLanding.lean`: if almost every landing from a state is terminal, the
+old derived numbers there are the terminal data (`numbers_eq_terminalNumbers_of_mem_terminal`,
+`countAt_eq_terminalNumbers_of_next_terminal`), the later integrand is integrable
+(`integrable_later_of_next_terminal`), the present player count is continuous in the updated law
+(`continuousOn_countAt_of_next_terminal`) and so is the Move value in every one-state update
+(`continuousOn_wideQMove_update_of_next_terminal`) for an arbitrary behaviour. If this holds at
+every nonterminal state, a `FollowsMove` behaviour exists without any measurability assumption
+(`exists_followsMove_of_next_terminal`).
+
+
 **A density that is 0 in part of a cell** (31 December 2026). `Trial/Power/WideGridNoZero.lean`
 drops the zero-uniformity field `land` from `WideModel.Varies` (`WideModel.VariesNoZero`) and
 shows what survives at `ζ = 1` with one way to aim: the mean of a density over a cell is exact
@@ -2689,7 +2725,10 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   (`OthersMemorylessMeanPayoff`, `OthersTwoStateFiniteEnumeration`), and energy safety against
   arbitrary history-dependent Min responses for a fixed memoryless Max strategy
   (`OthersHistoryEnergy`). Still open are general two-player mean-payoff determinacy without
-  given potentials and two-player energy games against history-dependent opponents in general.
+  given potentials and two-player energy games against history-dependent opponents in general;
+  on main now: one-controller arbitrary finite arenas (`OthersOneControllerMeanPayoff`,
+  `OthersOneOwnerMeanPayoff`), the two-state cycle-mean formula (`OthersTwoStateGeneral`) and the
+  discounted periodic limits (`OthersDiscountedDeterminacy`).
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot

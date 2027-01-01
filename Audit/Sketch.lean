@@ -73,6 +73,7 @@ import Trial.AxiomPool.OthersBeliefs
 import Trial.AxiomPool.OthersCount
 import Trial.AxiomPool.OthersCorrelatedMany
 import Trial.AxiomPool.OthersDiscountedContest
+import Trial.AxiomPool.OthersDiscountedDeterminacy
 import Trial.AxiomPool.OthersDiscountedLimit
 import Trial.AxiomPool.OthersDummySides
 import Trial.AxiomPool.OthersEnergyGames
@@ -99,6 +100,8 @@ import Trial.AxiomPool.OthersManyVotePlay
 import Trial.AxiomPool.OthersMeanPayoff
 import Trial.AxiomPool.OthersMemorylessMeanPayoff
 import Trial.AxiomPool.OthersNeeded
+import Trial.AxiomPool.OthersOneControllerMeanPayoff
+import Trial.AxiomPool.OthersOneOwnerMeanPayoff
 import Trial.AxiomPool.OthersOnePlayerBuchi
 import Trial.AxiomPool.OthersOnePlayerEnergy
 import Trial.AxiomPool.OthersOnePlayerMeanPayoff
@@ -115,6 +118,7 @@ import Trial.AxiomPool.OthersTernarySides
 import Trial.AxiomPool.OthersThreeSides
 import Trial.AxiomPool.OthersTrioPlay
 import Trial.AxiomPool.OthersTwoStateFiniteEnumeration
+import Trial.AxiomPool.OthersTwoStateGeneral
 import Trial.AxiomPool.OthersTwoStateMeanPayoff
 import Trial.AxiomPool.OthersUniformCycleMean
 import Trial.AxiomPool.OthersValue
@@ -1521,6 +1525,7 @@ import Trial.Power.WideMoveScoreContinuity
 import Trial.Power.WideMoveSound
 import Trial.Power.WideMoveStruct
 import Trial.Power.WideMoveSufficiency
+import Trial.Power.WideMoveTerminalLanding
 import Trial.Power.WideMoveTopology
 import Trial.Power.WideMoveTransport
 import Trial.Power.WideOwnError
