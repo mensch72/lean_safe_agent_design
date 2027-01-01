@@ -534,6 +534,9 @@ relationship between the two gammas narrowly?"
   right-continuity of `sharpMenuConstant` at exponent one.
   `RoughCapThreeUpperThree.lean`: exponent-three improved menu bound
   `MenuMeanBound (Fin 3) 3 3 (371 / 243)` and `sharpMenuConstant 3 3 ≤ 371 / 243`.
+  `RoughCapThreeBridge.lean`: infinitesimal–finite bridge between coefficient sums and
+  `MenuMeanBound`, sharp witness `419/319 ≤ sharpMenuConstant K 3` for `K ≥ 3`, and
+  non-admissibility below `419/319`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

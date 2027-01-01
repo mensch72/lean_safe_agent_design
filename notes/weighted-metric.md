@@ -1541,6 +1541,15 @@ right-continuity of `sharpMenuConstant K` at `s = 1`.
 `menuMeanBound_fin_three_three : MenuMeanBound (Fin 3) 3 3 (371 / 243)`, its universal form
 `universalMenuBound_three_three`, and `sharpMenuConstant_three_three_le : sharpMenuConstant 3 3 ≤
 371 / 243` (far below the cardinality value `11/3`).
+`Trial/Rules/RoughCapThreeBridge.lean` proves the infinitesimal–finite bridge for the tilted mean:
+a uniform bound on `∑ |menuCoeff|` implies `MenuMeanBound` via the segment-derivative argument
+(`abs_menuPathDeriv_le_of_coeffSum`, `abs_menuLogPath_sub_le_of_derivBound`,
+`upto_tiltedMean_of_coeffBound`, `menuMeanBound_of_coeffBound`), while conversely any
+`MenuMeanBound` dominates the coefficient sum at every positive input
+(`coeffSum_le_of_menuMeanBound`). Applied to `q = (1,3,3)`, `s = 3` and the rational witness
+`bridge_coeffSum = 419/319`, this proves the sharp lower bound
+`witness_le_sharpMenuConstant : 419/319 ≤ sharpMenuConstant K 3` for every `K ≥ 3`, with the
+non-admissibility corollaries below `419/319`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
