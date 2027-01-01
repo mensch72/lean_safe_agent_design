@@ -1733,6 +1733,17 @@ bounds its value within explicit rationals of the two-level witness.
 `258007073/200000000`, and `RoughCapThreeTightBracketsM3.lean` provides a width-`10⁻⁶` bracket
 at exponent two, a width-`10⁻³` bracket at exponent three, arithmetic midpoints, and ordering
 against all four-entry budgets.
+
+**New on main (three-action tilted mean: exponent-three cap `328467/250000` and exponent-four joint cap `661/500`).**
+`Trial/Rules/RoughCapThreeBelow657_500.lean` improves the exponent-three pointwise certificate to
+`578467/500000`, derives negative mass `≤78467/500000`, coefficient-sum cap
+`328467/250000 = 1.313868` (only slightly above the best lower witness) and packages
+`MenuMeanBound (Fin 3) 3 3 (328467/250000)`, `sharpMenuConstant_three_three_le_328467_250000`
+and strict improvements below `657/500` and `13139/10000`.
+`RoughCapThreeGlobalFourCap.lean` combines a positive-coefficient certificate `1161/1000` with the
+negative-part bound to obtain `sum_abs_menuCoeff_four_le_661_500`,
+`MenuMeanBound (Fin 3) 3 4 (661/500)`, `sharpMenuConstant_three_four_le_661_500` and
+`sharpMenuConstant_three_four_lt_four_thirds`, sharply improving the previous `10/7` and `13/9`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

@@ -624,6 +624,9 @@ relationship between the two gammas narrowly?"
   maximizer interval and witness gap bounds.
   `RoughCapThreeTightBracketsM3.lean`: width-`10⁻⁶`/`10⁻³` brackets, arithmetic midpoints and
   four-entry budget ordering.
+  `RoughCapThreeBelow657_500.lean`: exponent-three cap `328467/250000` with pointwise
+  `578467/500000` and negative mass `78467/500000`.
+  `RoughCapThreeGlobalFourCap.lean`: exponent-four joint cap `661/500` and `< 4/3`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

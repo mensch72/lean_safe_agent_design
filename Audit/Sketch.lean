@@ -2013,6 +2013,7 @@ import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow322509
 import Trial.Rules.RoughCapThreeBelow33_25
 import Trial.Rules.RoughCapThreeBelow33_25Bracket
+import Trial.Rules.RoughCapThreeBelow657_500
 import Trial.Rules.RoughCapThreeBelowTenSevenths
 import Trial.Rules.RoughCapThreeBelowThirteenTenths
 import Trial.Rules.RoughCapThreeBetterLower
@@ -2030,6 +2031,7 @@ import Trial.Rules.RoughCapThreeExponentLimit
 import Trial.Rules.RoughCapThreeExponentRegularity
 import Trial.Rules.RoughCapThreeFourEntryLower
 import Trial.Rules.RoughCapThreeFourThirds
+import Trial.Rules.RoughCapThreeGlobalFourCap
 import Trial.Rules.RoughCapThreeHarmonic
 import Trial.Rules.RoughCapThreeHigherExponentWitness
 import Trial.Rules.RoughCapThreeLowerThreeBetter
