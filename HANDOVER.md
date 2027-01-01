@@ -511,6 +511,9 @@ relationship between the two gammas narrowly?"
   (`Team.common_tables_range`); `RoughOverseerSteering.lean`: one-step move bound for the shifted
   overseer deficit; `RoughOverseerDeficit.lean`: plan-wise characterisation of the deficit;
   `RoughOverseerCounterexample.lean`: the reverse inequality fails (`overseer_reverse_bound_fails`).
+  `Trial/Rules/RoughPersonPowerTables.lean`: common tables for a bounded quantity with small drift
+  (`bounded_shortfall_tables`) and for a person's count `V_h` (`person_count_tables`);
+  `RoughPersonPowerAdapter.lean`: terminal-risk adapter (`value_tables_of_start_eq`).
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,

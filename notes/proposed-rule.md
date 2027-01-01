@@ -2071,6 +2071,17 @@ characterises the deficit through a fixed overseer plan (`unprevented_le_planDef
 inequality needed to read `M` directly as a `riskBy` table fails in the matching example
 (`overseer_reverse_bound_fails`).
 
+**New on main (common tables for a person's count).** `Trial/Rules/RoughPersonPowerTables.lean`:
+a general common-table estimate for a bounded quantity `X` with small one-step rise
+(`bounded_shortfall_tables`: every robot respects the same shortfall table `lo + R − X`, the
+models are `d i`-near, and the expected rise is at most `ρ` per step, giving the error term
+`len · (R (2 ∑ d i + d') + ρ)`). For a person's count `V_h`, the hand-over drift is zero
+(`OpenHier.V_hand`), so assuming a range `[lo, lo + R]` and that arbitration does not lower the
+count gives `person_count_tables` for `N.V (together p) h`. `Trial/Rules/RoughPersonPowerAdapter.lean`
+gives the same kind of start-versus-terminal bound through the terminal-risk adapter
+`value_tables_of_start_eq` when the common terminal table agrees with the current shortfall at
+the start.
+
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
 `D` have mean square at most `n (D + 1) c²` (`Dependency.square_sum`) and excess `a` with chance at
@@ -2510,8 +2521,9 @@ several limits at once, on a hierarchy of models, and the link to degrees of res
 
 **[open]** When exactly one behaviour follows the complete rule of a team, and which payment a robot
 takes if two are equally good. (The orders of the overseer do not leave a convex set of
-lotteries: `HierOverseerConvexity`.) Common tables for the power of persons, for long-term power and for the overseer, if the robots have
-different models. The same on a continuum of states.
+lotteries: `HierOverseerConvexity`.) Common tables for a person's count are partly on main
+(`RoughPersonPowerTables`, `RoughPersonPowerAdapter`); the level `I_h`, long-term power and the
+overseer with different models, and a continuum of states, remain open.
 
 ### 9.10 Doing and allowing, and the known test cases for side effects
 
