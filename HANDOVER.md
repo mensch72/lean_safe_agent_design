@@ -916,6 +916,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFourK39TwoMerge.lean`: K=39 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFourK40TwoMerge.lean`: K=40 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFourK41TwoMerge.lean`: K=41 exponent-two cap and bracket below `10⁻⁵⁰`.
+  `RoughCapFourK42TwoMerge.lean`: K=42 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
@@ -937,6 +938,7 @@ relationship between the two gammas narrowly?"
   `RoughCapFiveFourTightenM10.lean`: five-action exponent-four cap tightened to `7487883849/5000000000`.
   `RoughCapFiveFourTightenM11.lean`: five-action exponent-four cap tightened to `7487883799/5000000000`.
   `RoughCapFiveFourTightenM12M2.lean`: five-action exponent-four cap tightened to `74878837/50000000`.
+  `RoughCapFiveFourTightenM4.lean`: five-action exponent-four cap tightened to `74878836929/50000000000`.
   `RoughCapFiveFourTightenM9R1.lean`: five-action exponent-four cap tightened to `467992731/312500000`.
   `RoughCapFiveFiveEightFifths.lean`: first five-action exponent-five cap `8/5`, bracket width
   below `3/10`.
@@ -1045,6 +1047,10 @@ relationship between the two gammas narrowly?"
   `259943/183509`, bracket width below `1/5000000`.
   `RoughCapFourFourFiveTighterM13.lean`: four-action exponent-five cap refined to
   `239888/169351`, bracket width below `1/5000000`.
+  `RoughCapFourFourFiveTighterM14.lean`: four-action exponent-five cap refined to
+  `28330272629/20000000000`, bracket width below `10⁻¹⁰`.
+  `RoughCapFourFourFiveConvergentM10.lean`: four-action exponent-five cap refined to
+  `2618713/1848703`, bracket width below `10⁻¹²`.
   `RoughCapFourFourSixCap.lean`: first four-action exponent-six cap `77/50`.
   `RoughCapFourFourSixGlobalMajorantM8.lean`: four-action exponent-six cap tightened to
   `38459/25000`.
