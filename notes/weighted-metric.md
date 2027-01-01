@@ -2344,6 +2344,8 @@ gives `pairU t w ≤ (yStar + 2)/4` (`pairU_le_sharp`) and **`pairValue t w ≤ 
 `β ≥ (yStar − 2)/4` (`leastInf_two_eq_selfPace_of_high_of_root_threshold_le`).
 Moreover the cap is strict (`pairValue_lt_yStar_half_exact`) and `yStar / 2` is not attained
 (`yStar_half_notMem_pairValueSet`).
+The two-coefficient form `twoCoeffValue_le_yStar_half` and its non-attainment
+`yStar_half_notMem_twoCoeffValueSet` are recorded as well.
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the

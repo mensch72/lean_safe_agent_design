@@ -771,6 +771,18 @@ theorem leastInf_two_eq_selfPace_of_high_of_root_threshold_le
   SafeAgents.Rough.ExactCollapse.leastInf_two_eq_selfPace_of_high_of_root_threshold_le
     hζ hξ hη hβ hp₀ hω hregime h0 hβlarge exactCap
 
+
+/-- The exact cap in the ordered two-coefficient coordinates. -/
+theorem twoCoeffValue_le_yStar_half {s x y : ℝ} (hs : 1 ≤ s) (hx : 0 < x) (hy : 0 < y) :
+    twoCoeffValue s x y ≤ yStar / 2 :=
+  (pairValue_upper_bound_iff_twoCoeffValue_upper_bound (yStar / 2)).mp
+    (fun t w ht hw hw1 => pairValue_le_yStar_half ht hw hw1) s x y hs hx hy
+
+/-- The sharp value is not attained in the two-coefficient coordinates either. -/
+theorem yStar_half_notMem_twoCoeffValueSet : yStar / 2 ∉ TwoCoeffValueSet := by
+  rw [← pairValueSet_eq_twoCoeffValueSet]
+  exact yStar_half_notMem_pairValueSet
+
 end SafeAgents.Rough.ExactCap
 
 
