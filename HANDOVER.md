@@ -410,6 +410,18 @@ relationship between the two gammas narrowly?"
   clipped affine slope example and explicit contraction constant.
   `EndlessBranchingAffineCoupling.lean`: coupled branching solutions equal affine `branchValue`
   under equal staying discounts, uniqueness on places and symmetry/constancy consequences.
+  `EndlessPolicyFiber.lean`: exact policy fibers for fixed counts/levels, unforced-coordinate
+  freedom, soft-rule score/tie lemmas and policy-vs-level separation examples.
+  `EndlessBoundarySolutionFiber.lean`: off-history perturbation freedom, boundary fibers at
+  `v = 1` and zero durations, agreement on places/counts and fiber equivalences.
+  `EndlessReadingTaxonomyStar.lean`: three-room star separating self-reading non-uniqueness from
+  target-reading uniqueness, with waypoint-reading implications.
+  `EndlessWaypointReadingTaxonomy.lean`: ranked waypoint uniqueness/existence and equivalence
+  with self and target reading (`selfReading_not_ranked`).
+  `EndlessWeightedCyclicCoupling.lean`: weighted cyclic `CyclicRoom n` coupled model and
+  basic move/rule/`lowAfter` lemmas.
+  `EndlessCoupledQuantitativeStability.lean`: residual-to-distance and edge-value Lipschitz
+  bounds, sharp zero-duration case.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

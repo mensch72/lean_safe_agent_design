@@ -1265,6 +1265,34 @@ solutions to affine `branchValue` when staying discounts agree
 `moveCoupledBranching_eq_affineBranchValue_of_staying_eq`,
 `moveCoupledBranching_unique_on_places_of_staying_eq`) and records symmetry/constancy
 consequences.
+
+**New on main (coupled rooms: policy fibers, boundary off-history freedom, reading taxonomy, cyclic weighting, quantitative stability).**
+`Trial/Rules/EndlessPolicyFiber.lean` characterizes policy fibers for fixed counts/levels
+(`Fiber`, `LevelFiber`, `mem_fiber_iff`, `mem_levelFiber_iff`), exhibits unforced-coordinate
+freedom (`exists_mem_fiber_ne_of_unforced`, `exists_mem_levelFiber_ne_of_unforced`), relates
+action-score gaps and ties to the soft rule (`ruleOfLevels_lt_iff`, `ruleOfLevels_eq_of_score_eq`),
+proves `exists_level_ne_of_policy_ne`, and separates forced policy freedom from level
+non-uniqueness with zero-eta and varying-counterexample instances. `EndlessBoundarySolutionFiber.lean`
+gives off-history perturbation freedom (`moveCoupled_perturbLevel`, `moveCoupled_perturbCounts`,
+`moveCoupled_perturbPolicy`, `exists_moveCoupled_pair_ne_offHistory`), boundary instances at
+`v = 1` and zero durations, agreement on places/counts (`moveCoupled_congr_on_places`,
+`moveCoupled_counts_eq_unitCounts_on_places`), and exact fiber equivalences
+(`moveCoupled_v_one_iff_fiber`, `moveCoupled_zeroDurations_iff_fiber`). `EndlessReadingTaxonomyStar.lean`
+gives a three-room star where self reading has two canonical coupled solutions
+(`selfCoupled_not_unique`, `selfCoupled_levels_ne_center`) while target reading is unique on
+places (`targetCoupled_exists`, `targetCoupled_unique_on_places`), with waypoint-reading
+implications and separation statements. `EndlessWaypointReadingTaxonomy.lean` proves ranked
+waypoint uniqueness and coupled existence (`waypointBranchFixedPoints_unique_of_ranked`,
+`moveCoupledWaypointBranch_unique_on_places_of_ranked`,
+`moveCoupledWaypointBranch_exists_canonical_of_ranked`), and equivalence with self/target
+reading (`moveCoupledWaypointBranch_self_iff_moveCoupledBranch`,
+`moveCoupledWaypointBranch_target_iff_moveCoupledTargetBranch`, `selfReading_not_ranked`).
+`EndlessWeightedCyclicCoupling.lean` sets up the weighted cyclic `CyclicRoom n` model with
+no-hand, moves, counts, uniform rule and weighted `lowAfter` lemmas. `EndlessCoupledQuantitativeStability.lean`
+proves residual-to-distance bounds and edge-value Lipschitz stability
+(`dist_moveCoupled_lowValues_home_le_residual`, `dist_moveCoupled_lowValues_home_edge_le`,
+`dist_moveCoupled_level_home_edge_le`) and the sharp zero-duration case
+(`moveCoupled_zeroDurations_edge_bound_sharp`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
