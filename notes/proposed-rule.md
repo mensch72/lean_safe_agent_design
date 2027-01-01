@@ -2090,6 +2090,14 @@ for every `1 ≤ r` the convex power `V_h ^ r` has zero hand-over and arranged-m
 `V_h ^ r = 2 ^ (r * ζ * I_h)` (`SafeAgents.rpow_eq_two_rpow_levelI`), so exponential powers of
 the level have the common-table estimate without extra drift.
 
+`Trial/Rules/RoughPersonLevelJensen.lean`: the opposite direction is strict by Jensen whenever
+the count is nonconstant on a hand-over support: `Meas.expect_log_lt_log_expect`,
+`Meas.expect_levelI_lt_levelI_expect`, `OpenHier.expect_levelI_lt_levelI_hand`,
+`OpenHier.not_levelI_hand_le_expect`, `OpenHier.levelI_hand_jensen_gap_pos`, with an explicit
+finite witness `TwoPointWitness.zero_drift_hand_over_fails` (`(log₂ 3)/2 < 1` for counts `1` and
+`3` under the fair law). So zero-drift additive level tables are false in general and the drift
+hypotheses of `person_level_tables` cannot be dropped.
+
 **New on main.** Correlated errors are bounded in three models. `Trial/Rules/RoughDependency.lean`:
 centred step discrepancies under a finite law whose cross-moments vanish off rows of size at most
 `D` have mean square at most `n (D + 1) c²` (`Dependency.square_sum`) and excess `a` with chance at
@@ -2531,8 +2539,8 @@ several limits at once, on a hierarchy of models, and the link to degrees of res
 takes if two are equally good. (The orders of the overseer do not leave a convex set of
 lotteries: `HierOverseerConvexity`.) Common tables for a person's count are partly on main
 (`RoughPersonPowerTables`, `RoughPersonPowerAdapter`); the level `I_h`, long-term power and the
-overseer with different models, zero-drift additive level tables, and a continuum of states,
-remain open.
+overseer with different models and a continuum of states remain open; zero-drift additive level
+tables fail by `RoughPersonLevelJensen`.
 
 ### 9.10 Doing and allowing, and the known test cases for side effects
 

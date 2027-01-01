@@ -516,6 +516,9 @@ relationship between the two gammas narrowly?"
   `RoughPersonPowerAdapter.lean`: terminal-risk adapter (`value_tables_of_start_eq`).
   `RoughPersonLevelTables.lean`: level tables with explicit drift (`person_level_tables`) and
   zero-drift convex count-power tables (`person_rpow_tables`, `rpow_eq_two_rpow_levelI`).
+  `RoughPersonLevelJensen.lean`: strict Jensen gap at a nonconstant hand-over
+  (`expect_levelI_lt_levelI_expect`, `not_levelI_hand_le_expect`,
+  `TwoPointWitness.zero_drift_hand_over_fails`).
   `Trial/Rules/RoughDependency.lean`: bounded-degree correlation bound (`Dependency.square_sum`,
   `Dependency.rare_sum`). `RoughHistoryErrors.lean`: conditionally mean-right increments with
   history dependence still have the `n c²` mean-square bound (`ConditionalErrors.square_accumulated`,
