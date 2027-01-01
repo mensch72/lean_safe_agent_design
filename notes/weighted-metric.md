@@ -1760,6 +1760,31 @@ the counts and values below that horizon (`V_menuVariant`, `P_menuVariant`, `VL_
 `Q_menuVariant`, `V_menuVariant_congr`, ...), and transfer of `near_rule` through a menu variant
 when the menus agree below the horizon (`consistent_menuVariant_below`, `near_rule_menuVariant`).
 
+**New on main (rough models with other robot actions: quantitative separation, scaling, least
+bounds, finite example).** `Trial/Rules/RoughMenuMismatchQuantitative.lean`: the explicit
+`model c`/`world c` pair satisfies `NearOtherActions ... 0 0`, `MenuMismatch`, lawfulness,
+soundness and consistency of the deterministic soft-rule policies, and `menuMismatch_unbounded_L`
+shows that for every bound `B` some `c` (with `c = 2^(|B|+1)`) has
+`|L_model − L_world| > B`; `no_L_bound_from_errors_alone` says no function of `ε, ε₀` alone bounds
+the long-term-level error. `Trial/Rules/RoughFiniteMenu.lean`: exact computations on the finite
+hierarchy (`softRule_singleton`, `model_laws`, `world_laws`, `model_consistent`,
+`world_consistent`, `model_world_nearOtherActions`, `model_world_menuMismatch`, `model_L_start`,
+`world_L_start`, `menuHier_V_start`, `menuHier_I_start`, `menuHier_P_start`,
+`menuHier_VL_terminal`, `model_consistent_eq_pick`, `world_consistent_eq_pick`).
+`Trial/Rules/RoughMenuScaleSeparation.lean`: `Scale N f` multiplies only `edgeVL` by `f`; it
+preserves `NearOtherActions` (`NearOtherActions.scale`), lawfulness and soundness (`Scale_ok`,
+`Scale_sound`), and at an edge `VL` scales by `f` (`VL_scale_edge`) while `L` shifts by
+`−log₂ c / η` (`L_scale_edge`). `Trial/Rules/RoughMenuLeastBounds.lean`: scaling, monotonicity and
+positivity of the least recurrences (`shiftOf_scale`, `rule_scale`, `ruleP_scale`, `ruleL_scale`,
+`ruleP_one`, `ruleL_one`, `ruleStepFloor_pos`, `rule_mono_errors`), explicit linear-in-rank lower
+bounds (`ruleP_lower_linear`, `ruleL_lower_linear`) and unboundedness in the rank
+(`exists_rank_ruleP_gt`, `exists_rank_ruleL_gt`); with equal menus the least-bound
+characterisation holds over the `NearOtherActions` class
+(`matchedOtherActionsBounds_iff_bothBounds`, `matchedOtherActionsBounds_iff`), while dropping menu
+equality cannot make the least bounds smaller (`bothBounds_of_otherActionsBounds`,
+`otherActionsBounds_lower`, `otherActionsBounds_scaled_lower`).
+
+
 
 
 **Chance in the wrong place.** Take the last choice of a play and one own action. The count is

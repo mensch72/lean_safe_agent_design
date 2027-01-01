@@ -1700,12 +1700,14 @@ import Trial.Rules.LedgerManyPersonComparison
 import Trial.Rules.LedgerManyPersonValue
 import Trial.Rules.LedgerSharp
 import Trial.Rules.LedgerSoft
+import Trial.Rules.LedgerTwoPersonCenteredScaling
 import Trial.Rules.LedgerTwoPersonCenteredThree
 import Trial.Rules.LedgerTwoPersonDeficitBound
 import Trial.Rules.LedgerTwoPersonHalf
 import Trial.Rules.LedgerTwoPersonHorizonFourLower
 import Trial.Rules.LedgerTwoPersonHorizonTwoGeneral
 import Trial.Rules.LedgerTwoPersonLargeOffset
+import Trial.Rules.LedgerTwoPersonLargeOffsetExact
 import Trial.Rules.LedgerTwoPersonLimsup
 import Trial.Rules.LedgerTwoPersonMetric
 import Trial.Rules.LedgerTwoPersonNormalForm
@@ -1839,6 +1841,7 @@ import Trial.Rules.RoughEqualityCases
 import Trial.Rules.RoughEven
 import Trial.Rules.RoughEvenBoundary
 import Trial.Rules.RoughEvenGrows
+import Trial.Rules.RoughFiniteMenu
 import Trial.Rules.RoughFixed
 import Trial.Rules.RoughFixedGrows
 import Trial.Rules.RoughForecast
@@ -1858,8 +1861,11 @@ import Trial.Rules.RoughMatchedMenus
 import Trial.Rules.RoughMcDiarmid
 import Trial.Rules.RoughMcDiarmidDirect
 import Trial.Rules.RoughMcDiarmidSharpness
+import Trial.Rules.RoughMenuLeastBounds
 import Trial.Rules.RoughMenuMismatch
+import Trial.Rules.RoughMenuMismatchQuantitative
 import Trial.Rules.RoughMenuReachable
+import Trial.Rules.RoughMenuScaleSeparation
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
 import Trial.Rules.RoughMissingSoft

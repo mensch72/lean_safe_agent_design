@@ -432,7 +432,9 @@ relationship between the two gammas narrowly?"
   `LedgerTwoPersonCenteredThree.lean`: `(7 − √31)/2 ≤ value 1 3 (1/2, −1/2)`
   (`centeredThreeConstant_le_value_three_half_unit`). `LedgerTwoPersonHorizonFourLower.lean`:
   `fourCandidate_le_value_four_origin`. `LedgerTwoPersonLargeOffset.lean`:
-  `value_three_largeOffset_lower` (`55/54`).
+  `value_three_largeOffset_lower` (`55/54`). `LedgerTwoPersonCenteredScaling.lean`:
+  `value_three_half_scale`, `unit_upper_iff_scaled_upper`. `LedgerTwoPersonLargeOffsetExact.lean`:
+  `radialValue_three_eq_of_largeOffset`.
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,
@@ -526,6 +528,10 @@ relationship between the two gammas narrowly?"
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.
   `RoughRelabel.lean`: `OpenHier.relabel`, `OpenHier.relabel.V`, `relabelPolicy_symm`.
   `RoughMenuReachable.lean`: `menuVariant`, `near_rule_menuVariant`.
+  `RoughMenuMismatchQuantitative.lean`: `menuMismatch_unbounded_L`, `no_L_bound_from_errors_alone`.
+  `RoughFiniteMenu.lean`: `model_L_start`, `world_L_start`. `RoughMenuScaleSeparation.lean`:
+  `Scale`, `NearOtherActions.scale`, `L_scale_edge`. `RoughMenuLeastBounds.lean`:
+  `ruleP_scale`, `ruleP_lower_linear`, `matchedOtherActionsBounds_iff_bothBounds`.
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

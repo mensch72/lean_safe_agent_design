@@ -1402,6 +1402,23 @@ exact two-step continuation values (`value_two_centeredThree_false`,
 `value_three_largeOffset_lower` gives `55/54 ≤ value 1 3 (53/54, −53/54)`, with rational
 continuations (`value_two_largeOffset_false`, `value_two_largeOffset_true`).
 
+**New on main (two-person values: scaling layer and exact large-offset horizon three).**
+`Trial/Rules/LedgerTwoPersonCenteredScaling.lean`: positive homogeneity in the form needed for the
+horizon-three centred calculation (`value_zero_gain_eq_max`, `value_eq_unit_mul`,
+`radialValue_eq_unit_mul`, `radialTwoFormula_scale`, `radialTwoFormula_eq_unit_mul`,
+`value_three_half_scale`, `radialValue_three_half_scale`), the scaled lower bound
+`centeredThreeConstant_mul_le_value_three_half`, and the equivalence of the unit upper bound at
+`(1/2, −1/2)` with all its scaled versions (`value_three_half_le_of_unit_upper`,
+`value_three_half_eq_of_unit_upper`, `radialValue_three_half_eq_of_unit_upper`,
+`unit_upper_iff_scaled_upper`, `unit_eq_iff_scaled_eq`).
+`Trial/Rules/LedgerTwoPersonLargeOffsetExact.lean`: exact horizon-three radial value on the
+large-offset branch — for unit gain `radialValue 1 3 h = h` when `3/2 ≤ h` and symmetrically in
+`|h|` (`radialValue_three_eq_of_three_half_le`, `radialValue_three_eq_of_three_half_le_abs`),
+hence for general gain `radialValue G 3 h = |h|` whenever `3G/2 ≤ |h|`
+(`radialValue_three_eq_of_largeOffset`, `value_three_center_eq_of_largeOffset`), with the scalar
+certificate `weighted_largeOffset_active_le`.
+
+
 
 
 **New on main (selection among fitting behaviours).** `Trial/Rules/EndlessHarmSelection.lean`: a
