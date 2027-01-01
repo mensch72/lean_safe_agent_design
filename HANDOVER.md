@@ -277,6 +277,20 @@ relationship between the two gammas narrowly?"
   `moveCoupledChain_exists_of_productContraction`,
   `moveCoupledChain_unique_on_places_of_productContraction`, and the constant-half contraction
   `chainProductContraction_constantHalf_unit`, `constantHalf_unit_edge_two_picard`.
+  `EndlessChainGeneralProductContraction.lean`: arbitrary finite chain `Fin n` product map
+  (`GeneralChainData`, `generalChainProductMap`, `GeneralChainProductContractionOn`,
+  `generalChainProductMap_picard`, `generalChainProductMap_exists_unique`).
+  `EndlessChainGeneralRecursion.lean`: nested scalar equations for arbitrary `n`
+  (`roomMap`, `NestedFixedPoints`, `exists_nestedFixedPoints`, `nestedFixedPoints_unique`,
+  `roomUnique_of_contractionOn`, `roomUnique_of_strictMono_sub`).
+  `EndlessChainGeneralLadder.lean`: explicit uniform-chain ladder
+  `ladderValue n δ v i = 1 + (δ/(2−δ))^(n−i) (v−1)`
+  (`ladderValue_nested`, `uniformNestedFixedPoints_unique`, `ladderValue_strictMono`).
+  `EndlessChainGeneralStatics.lean`: List-based general chain reconstruction and comparative
+  statics (`GeneralChainFixedPoints`, `fixed_eq_constantGeneralChainValues`,
+  `constantGeneralChainValues_strictMono`).
+  `EndlessTargetReadingLadder.lean`: arbitrary finite target-reading ladder
+  (`targetValues`, `TargetLadder.pos`, `targetLadder_unique`, `targetValues_constant_drop`).
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

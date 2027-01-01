@@ -1089,6 +1089,20 @@ error bounds (`chainProductMap_picard`), transfers to `MoveCoupledChain`
 (`moveCoupledChain_of_productFixedPoint`, `moveCoupledChain_exists_of_productContraction`,
 `moveCoupledChain_unique_on_places_of_productContraction`), and the explicit constant-half
 contraction (`chainProductContraction_constantHalf_unit`, `constantHalf_unit_edge_two_picard`).
+**New on main (arbitrary finite chains).**
+`Trial/Rules/EndlessChainGeneralProductContraction.lean` gives the finite-product map on
+`Fin (n+1) → ℝ`, sup-norm contraction, Banach uniqueness and Picard bounds for arbitrary `n`
+(`GeneralChainData`, `generalChainProductMap`, `GeneralChainProductContractionOn`,
+`generalChainProductMap_exists_unique`). `Trial/Rules/EndlessChainGeneralRecursion.lean` proves
+the nested scalar equations and existence/uniqueness for arbitrary `n`
+(`NestedFixedPoints`, `exists_nestedFixedPoints`, `nestedFixedPoints_unique`).
+`Trial/Rules/EndlessChainGeneralLadder.lean` computes the uniform ladder
+`1 + (δ/(2−δ))^(n−i)(v−1)` (`ladderValue_nested`, `uniformNestedFixedPoints_unique`) and recovers
+the two-room values. `Trial/Rules/EndlessChainGeneralStatics.lean` gives List-based general-chain
+reconstruction and strict monotonicity in the edge value
+(`fixed_eq_constantGeneralChainValues`, `constantGeneralChainValues_strictMono`).
+`Trial/Rules/EndlessTargetReadingLadder.lean` proves the explicit target-reading ladder and its
+uniqueness (`TargetLadder.pos`, `targetLadder_unique`).
 
 ### 7.2 When it is uncertain which of several models holds
 
