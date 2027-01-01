@@ -1877,6 +1877,7 @@ import Trial.Rules.RoughBothLeast
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCommonShock
 import Trial.Rules.RoughContinuumTables
+import Trial.Rules.RoughCoupledWay
 import Trial.Rules.RoughDeltaLowerBounds
 import Trial.Rules.RoughDependency
 import Trial.Rules.RoughDualScalar

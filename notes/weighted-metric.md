@@ -1965,8 +1965,11 @@ coupled recurrence as a valid bound; the exact least bound is linear at horizon 
 horizon when `β = 0` (`leastSoftMisplacedBoundAt_zero`,
 `leastSoftMisplacedBoundAt_of_beta_eq_zero`, `leastSoftMisplacedBoundAt_sandwich`), and at horizon
 two `coupledPower` is strictly below `powerRec` for `β > 0` (`coupledPower_two_eq`,
-`coupledPower_two_lt_powerRec_two_of_pos`, `powerRec_two_valid_but_not_least_misplaced`). The exact
-horizon-two value for `β > 0`, `δ > 0` remains open.
+`coupledPower_two_lt_powerRec_two_of_pos`, `powerRec_two_valid_but_not_least_misplaced`).
+`Trial/Rules/RoughCoupledWay.lean`: at zero direct long-term error the coupled recurrence coincides
+with the one-sided `way` recurrence (`coupled_eq_way`), so `coupledPower` at horizon two is
+`2ε + 2βε` (`coupledPower_two_eq_wayPower_two`, `coupledPower_two_missing_eq`) and gives no new
+missing-waypoint bound. The exact horizon-two value for `β > 0`, `δ > 0` remains open.
 
 
 **New on main (rough models with other robot actions).** `Trial/Rules/RoughMenuMismatch.lean`:
