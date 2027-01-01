@@ -640,6 +640,10 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeBrackets456.lean`: exponent 4–6 brackets and strict chain two through six.
   `RoughCapThreePowerMeanPropagation.lean`: reusable general power-mean propagation and sign-case
   absolute-sum lemmas.
+  `RoughCapThreeExponentSixPositiveSOS.lean`: exponent-six cap `6623/5000` and width-`10⁻⁴`
+  witness bracket.
+  `RoughCapThreeExactCaseFiveSix.lean`: exponent-five/six sign-case formulas, critical
+  polynomials and unique-root intervals.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

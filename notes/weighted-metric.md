@@ -1777,6 +1777,16 @@ six (widths `<1/200000`, `<1/1200`, `<19/250`), strict ordering
 and sign-case absolute-sum lemmas (`ratio_pos_le_of_power_mean_general`,
 `normalized_pos_sum_le_of_power_mean_general`, `abs_sum_three_le_two_mul_sub_one`) and recovers
 the exponent-four/five/six positive-sum bounds.
+
+**New on main (three-action tilted mean: exponent-six cap `6623/5000` and exponent five/six case classification).**
+`Trial/Rules/RoughCapThreeExponentSixPositiveSOS.lean` proves a sharper exponent-six Gram/SOS
+certificate giving positive bound `11623/10000`, negative bound `27/200`, coefficient-sum cap
+`6623/5000 = 1.3246`, `MenuMeanBound (Fin 3) 3 6 (6623/5000)`, strict improvement below `7/5`,
+and an explicit bracket of width `<1/10000` against the lower witness.
+`RoughCapThreeExactCaseFiveSix.lean` defines the exponent-five and exponent-six sign-case scalars,
+proves their equality with `fFive`/`fSix` and with the two-level absolute sums, computes their
+critical polynomials, proves their derivatives positive on the sign regimes and establishes
+existence, uniqueness intervals and derivative signs for the critical roots.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

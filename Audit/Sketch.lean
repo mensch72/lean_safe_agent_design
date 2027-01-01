@@ -2028,6 +2028,7 @@ import Trial.Rules.RoughCapThreeBrackets456
 import Trial.Rules.RoughCapThreeBridge
 import Trial.Rules.RoughCapThreeCoefficient
 import Trial.Rules.RoughCapThreeExactCaseCap
+import Trial.Rules.RoughCapThreeExactCaseFiveSix
 import Trial.Rules.RoughCapThreeExactCaseFour
 import Trial.Rules.RoughCapThreeExponentBounds
 import Trial.Rules.RoughCapThreeExponentChain2
@@ -2036,6 +2037,7 @@ import Trial.Rules.RoughCapThreeExponentFourTight
 import Trial.Rules.RoughCapThreeExponentFourUpper
 import Trial.Rules.RoughCapThreeExponentLimit
 import Trial.Rules.RoughCapThreeExponentRegularity
+import Trial.Rules.RoughCapThreeExponentSixPositiveSOS
 import Trial.Rules.RoughCapThreeFourEntryBetter
 import Trial.Rules.RoughCapThreeFourEntryLower
 import Trial.Rules.RoughCapThreeFourThirds
