@@ -420,7 +420,9 @@ relationship between the two gammas narrowly?"
   (`radialValue_deficit_pos_of_two_le`, `le_abs_of_radialValue_eq_abs_of_two_le`,
   `radialValue_two_eq_abs_iff`). `LedgerTwoPersonStructuralSeparation.lean`: restricted first
   offers capped at `G / 2` at horizon two (`fair_first_two_step_strictly_suboptimal`,
-  `personSymmetric_first_three_step_strictly_suboptimal`).
+  `personSymmetric_first_three_step_strictly_suboptimal`). `LedgerTwoPersonDeficitBound.lean`:
+  additive improvement `value 1 n (0,0) ≤ √n/2 − 1/32` for `n ≥ 2`
+  (`value_le_deficitBound`, `value_origin_le_sqrt_sub`).
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,

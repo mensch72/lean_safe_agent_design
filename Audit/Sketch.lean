@@ -1698,6 +1698,7 @@ import Trial.Rules.LedgerManyPersonComparison
 import Trial.Rules.LedgerManyPersonValue
 import Trial.Rules.LedgerSharp
 import Trial.Rules.LedgerSoft
+import Trial.Rules.LedgerTwoPersonDeficitBound
 import Trial.Rules.LedgerTwoPersonHalf
 import Trial.Rules.LedgerTwoPersonHorizonTwoGeneral
 import Trial.Rules.LedgerTwoPersonLimsup

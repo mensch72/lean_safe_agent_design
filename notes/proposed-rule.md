@@ -1385,6 +1385,10 @@ person-swap symmetric first offers cap the value at the horizon-two origin value
 (`personSymmetricFirstValue_three_eq_two`,
 `personSymmetric_first_three_step_strictly_suboptimal`), while centred first offers cannot exceed
 the exact three-step value (`centered_first_three_step_le_threeConstant`).
+`Trial/Rules/LedgerTwoPersonDeficitBound.lean`: for `n ≥ 2` the value satisfies
+`value 1 n D ≤ mid D + max |halfDiff D| (√(halfDiff D² + n/4) − 1/32)`
+(`value_le_deficitBound`), so at the origin `value 1 n (0, 0) ≤ √n / 2 − 1/32`
+(`value_origin_le_sqrt_sub`), an additive improvement of `value_sqrt_half` by `1/32`.
 
 
 **New on main (selection among fitting behaviours).** `Trial/Rules/EndlessHarmSelection.lean`: a
