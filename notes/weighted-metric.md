@@ -1902,6 +1902,15 @@ four-entry exponent-two coefficient cap directly from the sharp symmetric maximu
 `twoMaxUpper`, proving `sum_abs_menuCoeff_two_le_twoMaxUpper`, explicit rational cap,
 `MenuMeanBound (Fin 4) 4 2`, universal and sharp bounds, and strict improvement over the previous
 `54776759/40000000` cap.
+
+**New on main (four-action budget: packaged exponent-three `27/19` bound and width-`<10⁻¹²` exponent-two bracket).**
+`Trial/Rules/RoughCapFourThree27_19.lean` packages the `27/19` coefficient estimate via the
+bridge into `MenuMeanBound (Fin 4) 4 3 (27/19)`, `universalMenuBound_four_three_27_19`,
+`sharpMenuConstant_four_three_le_27_19`, and sandwiches against the symmetric four-entry witness
+with width `<1/50`. `RoughCapFourTwoBracketSharp.lean` certifies a rational bracket for
+`sharpMenuConstant 4 2` of width `<10⁻¹²`, proves comparison with the optimized five-entry witness
+`145071799/101351399`, and yields the separation
+`sharpMenuConstant_four_two_lt_sharpMenuConstant_five_two`.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

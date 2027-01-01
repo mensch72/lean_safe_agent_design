@@ -2023,11 +2023,13 @@ import Trial.Rules.RoughCapFourSymmetric
 import Trial.Rules.RoughCapFourSymmetricMaxTwo
 import Trial.Rules.RoughCapFourSymmetricThreeMax
 import Trial.Rules.RoughCapFourSymmetricTwoSharp
+import Trial.Rules.RoughCapFourThree27_19
 import Trial.Rules.RoughCapFourThreeCap
 import Trial.Rules.RoughCapFourThreeHighRefined
 import Trial.Rules.RoughCapFourThreeHighSeparation
 import Trial.Rules.RoughCapFourThreeOrder
 import Trial.Rules.RoughCapFourThreeSign
+import Trial.Rules.RoughCapFourTwoBracketSharp
 import Trial.Rules.RoughCapFourTwoCap
 import Trial.Rules.RoughCapFourTwoCapFromSymmetric
 import Trial.Rules.RoughCapFourTwoCapSharp
