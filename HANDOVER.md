@@ -870,6 +870,7 @@ relationship between the two gammas narrowly?"
   `RoughCapSixFourCap411250.lean`: six-action exponent-four cap tightened to `411/250`.
   `RoughCapSixFourCap8219.lean`: six-action exponent-four cap tightened to `8219/5000`.
   `RoughCapSixFourTighter.lean`: six-action exponent-four cap tightened to `8205127/5000000`.
+  `RoughCapSixFourFurther.lean`: six-action exponent-four cap tightened to `82051253/50000000`.
   `RoughCapSixFourSymmetricMax.lean`: unique symmetric six-action exponent-four maximizer on
   `r ≥ 2`, value bracket below `10⁻²⁰`, strictly improved witness.
   `RoughCapThreeSeven.lean`: three-action exponent-seven cap `1325335033/1000000000`, unique
