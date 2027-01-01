@@ -843,6 +843,8 @@ relationship between the two gammas narrowly?"
   bracket width below `10⁻²¹`.
   `RoughCapFourTwoActionTwentyTwoTight.lean`: unique two-action exponent-twenty-two maximizer and
   bracket width below `10⁻²³`.
+  `RoughCapFourTwoActionTwentyThreeTight.lean`: unique two-action exponent-twenty-three maximizer
+  and bracket width below `10⁻²³`.
   `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
   `RoughCapFourTwelveTwoMerge.lean`: K=12 exponent-two cap and bracket below `10⁻²⁶`.
   `RoughCapFourThirteenTwoMerge.lean`: K=13 exponent-two cap and bracket below `10⁻³⁰`.

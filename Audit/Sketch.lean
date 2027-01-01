@@ -2157,6 +2157,7 @@ import Trial.Rules.RoughCapFourTwoActionThirteenTight
 import Trial.Rules.RoughCapFourTwoActionThreeTight
 import Trial.Rules.RoughCapFourTwoActionTwelveTight
 import Trial.Rules.RoughCapFourTwoActionTwentyOneTight
+import Trial.Rules.RoughCapFourTwoActionTwentyThreeTight
 import Trial.Rules.RoughCapFourTwoActionTwentyTight
 import Trial.Rules.RoughCapFourTwoActionTwentyTwoTight
 import Trial.Rules.RoughCapFourTwoBracketNew
