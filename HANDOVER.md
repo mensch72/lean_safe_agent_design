@@ -488,6 +488,12 @@ relationship between the two gammas narrowly?"
   four-room circulant mode decomposition.
   `EndlessWeightedBranchingAffineOperator.lean`: affine branching as discounted harmonic equation,
   fundamental-matrix uniqueness and a non-constant two-room example.
+  `EndlessWeightedCyclicAdjointDuality.lean`: transpose adjoint harmonicity, fundamental-matrix
+  transpose, occupancy and pairing identities, cycle-product reversal, two-room example.
+  `EndlessWeightedCyclicEntropicTropical.lean`: log-sum-exp soft Bellman vs max-plus tropical
+  bounds, contraction and fixed-point existence/uniqueness.
+  `EndlessWeightedCyclicMonotoneIteration.lean`: monotone bottom/top box iterates, least/greatest
+  criteria, contraction convergence and exact one-room example.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

@@ -1436,6 +1436,21 @@ modes with the explicit four-mode decomposition and projection lemmas.
 harmonic equations with successor matrix `a i * P i j` and source `a i * r i * (v - 1)`, proves
 the fundamental-matrix solution/uniqueness, row-bound existence and an explicit non-constant
 two-room example.
+
+**New on main (weighted cyclic rooms: adjoint duality, entropic/tropical regularization, monotone iteration).**
+`Trial/Rules/EndlessWeightedCyclicAdjointDuality.lean` defines adjoint discounted harmonicity,
+proves the transpose characterization, the fundamental-matrix transpose and adjoint occupancy
+identities (`fundamentalMatrix_transpose`, `adjointDiscountedHarmonic_iff_eq_discountedOccupation`),
+the pairing identity `ν · b = π · w` (`dotProduct_source_eq_dotProduct_initial_of_adjoint`), cycle
+product reversal under transpose and det identities, with an explicit two-room weighted cycle and
+a naive-transpose counterexample. `EndlessWeightedCyclicEntropicTropical.lean` defines normalised
+weighted log-sum-exp `softSuccessor`, the max-plus `tropicalSuccessor`, their comparison bounds
+(`softSuccessor_le_tropical`, `tropical_add_log_div_le_softSuccessor`,
+`dist_softSuccessor_tropical_le`), Bellman maps with contraction in a bounded-discount box and
+existence/uniqueness of soft and tropical fixed points. `EndlessWeightedCyclicMonotoneIteration.lean`
+proves monotonicity of lower/upper box iterates, order bounds against every fixed point, least and
+greatest fixed-point criteria from convergent iteration, contraction convergence and an exact
+one-room numerical example.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
