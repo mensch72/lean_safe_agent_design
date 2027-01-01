@@ -262,6 +262,15 @@ relationship between the two gammas narrowly?"
   `UncertainIndependentHierarchy.lean`: product next law gives `TimeRule` for the random-duration
   hierarchy (`timeRule_randomL_of_independent`). `UncertainIndependentWaitCap.lean`: event/cap
   route (`lowOf_lowRuleUnit_independentRandMove_eq_eventRule`).
+  `UncertainDegenerateWait.lean`: constant discount on the joint support gives `TimeRule`
+  without independence (`timeRule_of_jointCountStep_of_const`, `timeRule_of_jointCountStep_zero_rate`).
+  `UncertainRandomWaitObserved.lean`: the situation-only rule at an off-edge observation holds
+  iff discount and continuation powerlessness are uncorrelated
+  (`timeRuleAt_randomL_observed_iff`, `timeRule_randomL_of_observedUncorrelated`).
+  `UncertainAggregateRandom.lean`: independent waits aggregate to the integral rule
+  (`timeRule_aggregateRandomL_of_independent`, `beliefs_timeRule_aggregateRandomL_of_independent`).
+  `UncertainGeneralizedFixedPoint.lean`: non-factorized `JointTimeRule` fixed point
+  (`affineBellman_contracting`, `exists_unique_jointTimeRule`, `dist_fixedPoint_fixedPoint_le`).
   `Trial/Power/UncertainMeasure.lean`: measure-theoretic posterior `posteriorIntegral`, Bayes
   identity `integral_posteriorIntegral`, sequential composition `posteriorIntegral_seq`.
   `UncertainMeasureMetric.lean`: integral level `levelPMeasure` and weighted distance

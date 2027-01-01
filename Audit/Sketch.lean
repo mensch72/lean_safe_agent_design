@@ -1397,6 +1397,7 @@ import Trial.Power.TrajCountSmallTrees
 import Trial.Power.TrajCountTree
 import Trial.Power.TrajCountTreeModel
 import Trial.Power.UncertainAggregateMeasure
+import Trial.Power.UncertainAggregateRandom
 import Trial.Power.UncertainAtomicMeasure
 import Trial.Power.UncertainAtomicTimeRule
 import Trial.Power.UncertainClash
@@ -1409,6 +1410,8 @@ import Trial.Power.UncertainCountableSummability
 import Trial.Power.UncertainCountableTime
 import Trial.Power.UncertainCountableTimeCounterexample
 import Trial.Power.UncertainCountableZero
+import Trial.Power.UncertainDegenerateWait
+import Trial.Power.UncertainGeneralizedFixedPoint
 import Trial.Power.UncertainGoals
 import Trial.Power.UncertainHierarchies
 import Trial.Power.UncertainHierarchyModelDiscount
@@ -1429,6 +1432,7 @@ import Trial.Power.UncertainModelDiscount
 import Trial.Power.UncertainModels
 import Trial.Power.UncertainPosteriorTime
 import Trial.Power.UncertainRandomCountBridge
+import Trial.Power.UncertainRandomWaitObserved
 import Trial.Power.UncertainSequentialLooks
 import Trial.Power.UncertainSupport
 import Trial.Power.UncertainTimeRuleFixedPoint

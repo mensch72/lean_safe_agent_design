@@ -1131,7 +1131,9 @@ with the joint likelihood, also when one of them has probability 0 (`seenChance_
 discount and numbers of humans. If each one's metric powers obey the rule `TimeRule` on a finite
 set of observations, then their mean of the order `η` obeys it on beliefs
 (`beliefs_hierarchy_timeRule`, `Trial/Power/UncertainHierarchies.lean`). The rule in each
-hierarchy is assumed there; whether the counts of a hierarchy with a random wait give it is open.
+hierarchy is assumed there; when the counts of a hierarchy with a random wait give it is
+partly answered below (independent waits, and the exact observed covariance criterion), and the
+general factorized case is open.
 
 **New on main.** The common-discount hypothesis is relaxed to model-dependent waits:
 `Trial/Power/UncertainHierarchyModelDiscount.lean` lifts `beliefs_timeRule_modelDiscount` to
@@ -1162,6 +1164,37 @@ obeys `TimeRule n.η n.κ (meanWaitDiscount n.ωr W) (transitionOf N)` (`timeRul
 edge-free `timeRule_randomL_of_independent_noEdge`). `Trial/Power/UncertainIndependentWaitCap.lean`:
 the event/cap route (`expect_independentRandMove_lowRuleUnit`,
 `lowOf_lowRuleUnit_independentRandMove_eq_eventRule`).
+
+**New on main (random waits: degenerate discounts, observed covariance, aggregation, non-factorized rule).**
+`Trial/Power/UncertainDegenerateWait.lean`: if the wait discount is constant on the support of
+the joint wait–landing law, the count step factors without independence
+(`expect_jointKernel_of_const`, `meanDiscount_eq_of_const`, `lowOf_countStep_of_const`,
+`timeRule_of_jointCountStep_of_const`); at rate zero every finite joint law has discount one
+(`disc_zero_rate`, `meanDiscount_zero_rate`), so `TimeRule` follows for arbitrary joint laws
+(`timeRule_of_jointCountStep_zero_rate`, `timeRule_of_jointCountStep_zero_rate_meanDiscount`).
+`Trial/Power/UncertainRandomWaitObserved.lean`: on a finite observation type with joint
+wait–landing laws `J`, the count-derived powerlessness at an off-edge observation is the
+expectation under `J` (`landingMarginal`, `observedMeanDiscount`, `observedTransition`,
+`lowOf_randomL_observedStep`), and the situation-only `TimeRule` equation holds there iff the
+wait discount and the continuation powerlessness are uncorrelated under `J`
+(`DiscountContinuationUncorrelated`, `expect_observedStep_iff`,
+`timeRuleAt_randomL_observed_iff`); hence the rule holds iff this holds at every off-edge
+observation (`timeRule_randomL_of_observedUncorrelated`, necessity
+`observedUncorrelated_of_timeRule_randomL`).
+`Trial/Power/UncertainAggregateRandom.lean`: independent waits with common kernels on a finite
+observation type aggregate the count-derived hierarchy powers to the integral `TimeRule` over an
+arbitrary probability space of models (`meanWaitDiscount_nonneg`, `meanWaitDiscount_le_one`,
+`timeRule_aggregateRandomL_of_independent`), and with model-dependent kernels the conclusion is
+the Bayesian survival and discount-weighted posterior formula
+(`randomModelP`, `randomModelL`, `randomModelDiscount`, `randomModelTransition`,
+`beliefs_timeRule_aggregateRandomL_of_independent`).
+`Trial/Power/UncertainGeneralizedFixedPoint.lean`: for a possibly non-factorized continuation
+kernel `A` with row sums `a s < 1`, the affine Bellman operator `affineBellman` is a contraction
+(`abs_affine_sub_le`, `affineBellman_contracting`), has a positive fixed point
+(`exists_pos_affineBellman_fixedPoint`), the general `JointTimeRule` has a unique solution
+(`exists_unique_jointTimeRule`), and fixed points of two such operators are Lipschitz stable
+(`dist_fixedPoint_fixedPoint_le`). No reduction of the non-factorized rule to the factorized
+`TimeRule` is claimed.
 
 **Infinitely many models.** The statements above ask for finitely many models. The model type may
 be any type, even infinite, if its belief is supported on a finite set `S` of models (`IsLawOn S
@@ -2801,7 +2834,12 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   the mean-discount step from counts fails for a correlated wait and landing
   (`UncertainCorrelatedWait`), and it follows from the counts when the wait and the next situation
   are independent (`UncertainIndependentWait`, `UncertainIndependentHierarchy`,
-  `UncertainIndependentWaitCap`).
+  `UncertainIndependentWaitCap`); the count step also gives it when the discount is constant on
+  the joint support (`UncertainDegenerateWait`), the situation-only rule holds at an off-edge
+  observation iff the wait discount and the continuation powerlessness are uncorrelated
+  (`UncertainRandomWaitObserved`), independent waits aggregate to the integral rule
+  (`UncertainAggregateRandom`), and a non-factorized correlated rule has a unique fixed point
+  (`UncertainGeneralizedFixedPoint`).
 * Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
   and what the robot is to do where there is none (Section 7.1).
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly
