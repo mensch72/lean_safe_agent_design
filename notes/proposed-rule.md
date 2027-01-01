@@ -1390,6 +1390,19 @@ the exact three-step value (`centered_first_three_step_le_threeConstant`).
 (`value_le_deficitBound`), so at the origin `value 1 n (0, 0) ≤ √n / 2 − 1/32`
 (`value_origin_le_sqrt_sub`), an additive improvement of `value_sqrt_half` by `1/32`.
 
+**New on main (two-person values: horizon-four lower bound and centred-state values).**
+`Trial/Rules/LedgerTwoPersonHorizonFourLower.lean`: the explicit second-step offer `fourOffer`
+certifies `(7 − √31)/2 * G ≤ value G 4 (0, 0)` for `G ≥ 0`
+(`fourCandidate_le_value_four_origin_unit`, `fourCandidate_le_value_four_origin`), a horizon-four
+lower bound with normalised ratio about `0.358`. `Trial/Rules/LedgerTwoPersonCenteredThree.lean`:
+the explicit offer `centeredThreeOffer` at `(1/2, −1/2)` certifies
+`(7 − √31)/2 ≤ value 1 3 (1/2, −1/2)` (`centeredThreeConstant_le_value_three_half_unit`), with
+exact two-step continuation values (`value_two_centeredThree_false`,
+`value_two_centeredThree_true`). `Trial/Rules/LedgerTwoPersonLargeOffset.lean`:
+`value_three_largeOffset_lower` gives `55/54 ≤ value 1 3 (53/54, −53/54)`, with rational
+continuations (`value_two_largeOffset_false`, `value_two_largeOffset_true`).
+
+
 
 **New on main (selection among fitting behaviours).** `Trial/Rules/EndlessHarmSelection.lean`: a
 general least-value API (`PicksLeastValueOn`, `PicksLeastValue`, `PicksLeastValueAt`,

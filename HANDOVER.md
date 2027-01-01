@@ -429,6 +429,10 @@ relationship between the two gammas narrowly?"
   `personSymmetric_first_three_step_strictly_suboptimal`). `LedgerTwoPersonDeficitBound.lean`:
   additive improvement `value 1 n (0,0) ≤ √n/2 − 1/32` for `n ≥ 2`
   (`value_le_deficitBound`, `value_origin_le_sqrt_sub`).
+  `LedgerTwoPersonCenteredThree.lean`: `(7 − √31)/2 ≤ value 1 3 (1/2, −1/2)`
+  (`centeredThreeConstant_le_value_three_half_unit`). `LedgerTwoPersonHorizonFourLower.lean`:
+  `fourCandidate_le_value_four_origin`. `LedgerTwoPersonLargeOffset.lean`:
+  `value_three_largeOffset_lower` (`55/54`).
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,
@@ -517,6 +521,11 @@ relationship between the two gammas narrowly?"
   `evenBoundsAtMost_two_iff`, `copying_menuCardLe_iff`. `RoughTwoActionTilted.lean`:
   `abs_pair_coeff_le_of_ordered`, `twoCoeff_bound`, `hasDerivAt_pairLogPath_raw`.
   `RoughPairTilted.lean`: `pairU_lower`, `pairU_upper`, `gradFst_eq_pairU`.
+  `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
+  `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
+  `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.
+  `RoughRelabel.lean`: `OpenHier.relabel`, `OpenHier.relabel.V`, `relabelPolicy_symm`.
+  `RoughMenuReachable.lean`: `menuVariant`, `near_rule_menuVariant`.
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks

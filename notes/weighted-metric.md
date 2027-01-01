@@ -1737,6 +1737,30 @@ hierarchies (`copying_menuCard`, `copying_menuCardLe`, `copying_not_menuCardLe`,
 `pairU_lower`, `pairU_sub_one_le`, `pairU_upper`, `abs_pairU_add_abs_one_sub_pairU_le_two`) and its
 identification with the logarithmic derivative components (`gradFst_eq_pairU`).
 
+**New on main (rough models with other robot actions).** `Trial/Rules/RoughMenuMismatch.lean`:
+`NearOtherActions` keeps every clause of `Near` except menu equality, comparing move and landing
+laws at shared actions (`NearOtherActions`, `MenuMismatch`); `near_iff_nearOtherActions_and_menu`
+shows `Near` is exactly `NearOtherActions` plus menu equality, and `menuMismatch_iff_not_near`
+that for a fixed `NearOtherActions` witness a menu mismatch is equivalent to failure of `Near`.
+The non-menu data still determine edge situations and where the robot has a choice
+(`NearOtherActions.atEdge`, `NearOtherActions.moves`). Explicit lawful hierarchies with different
+start menus are `model` and `world` (`menuHier_ok`, `model_ok`, `world_ok`, `model_sound`,
+`world_sound`). `Trial/Rules/RoughMatchedMenus.lean`: action-type transport `relabelActions` with
+its policy `relabelActionsPolicy` and invariance of lawfulness, soundness and counts
+(`OpenHier.Ok.relabelActions`, `OpenHier.Sound.relabelActions`, `OpenHier.V_relabelActions`,
+`softRule_relabelActions`), and consistency as the pointwise soft-rule equation
+(`consistent_iff_soft`). `Trial/Rules/RoughRelabel.lean`: transport along an action equivalence
+(`WayModel.relabel`, `Hierarchy.relabel`, `OpenHier.relabel`, `OpenHier.relabelPolicy`),
+invariance of the counts and rules (`OpenHier.relabel.V`, `OpenHier.relabel.P`,
+`OpenHier.relabel.VL`, `OpenHier.relabel.L`, `OpenHier.relabel.Q`), symmetry of the relabelling
+(`relabel_symm`, `relabelPolicy_symm`), consistency and laws (`consistent`, `laws_relabel`) and
+the metric soft choice (`metricPi_symm`). `Trial/Rules/RoughMenuReachable.lean`: changing only the
+robot menus (`menuVariant`), menu agreement below a rank horizon (`MenuAgreeBelow`), invariance of
+the counts and values below that horizon (`V_menuVariant`, `P_menuVariant`, `VL_menuVariant`,
+`Q_menuVariant`, `V_menuVariant_congr`, ...), and transfer of `near_rule` through a menu variant
+when the menus agree below the horizon (`consistent_menuVariant_below`, `near_rule_menuVariant`).
+
+
 
 **Chance in the wrong place.** Take the last choice of a play and one own action. The count is
 `V = 1 + ∑_y w_y^(1−ζ) q_y^ζ`, and the misplaced chance is `d = ∑_y |q_y − q'_y|`. Is the error of
