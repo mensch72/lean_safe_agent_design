@@ -2072,7 +2072,10 @@ Two sessions work on `main` at the moment, so fetch and merge before each batch.
   (`OpenHier.LotCosts.exactly_one_best`), so for mean costs, for the dearest action and for the
   power of persons if `ζ ≤ 1`; for `ζ > 1` there can be two (`Doors.two_best`). The overseer
   account is not convex: `Trial/Rules/HierOverseerConvexity.lean` proves
-  `overseer_lotCost_not_convex` on `matchData`. Still open: when
+  `overseer_lotCost_not_convex` on `matchData`; `HierOverseerLotteryObstruction.lean` gives the
+  Boolean-simplex obstruction for every threshold below `1/2`, and
+  `HierOverseerLotteryConvexity.lean` proves convexity with a single order
+  (`lotCost_steer_convex_of_singleton_orders`). Still open: when
   exactly one behaviour follows the complete rule of a team; common tables for power and the
   overseer; a continuum.
 - **Merge batch 143 (28 December, GATE-OK at 20:16 UTC): the last open points on population axioms,

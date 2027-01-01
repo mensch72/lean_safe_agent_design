@@ -2427,6 +2427,13 @@ With the deterministic default plan `truePlan` and the cell `second`, the cost a
 `q = (1/5, 4/5)` lie in the `1/5`-sublevel set, while their midpoint `(1/2, 1/2)` has cost `1/2`;
 hence that set is not convex (`overseer_lotCost_not_convex`). So the convexity hypothesis of
 `OpenHier.LotCosts.exactly_one_best` is not automatic for the overseer account.
+`Trial/Rules/HierOverseerLotteryObstruction.lean` isolates the obstruction on the Boolean simplex
+(`boolOverseerSet_not_convex`: every nonnegative threshold below `1/2` fails convexity) and
+transfers it to any cost agreeing there (`not_convex_of_cost_eq_on_laws`,
+`lotCost_not_convex_of_eq_on_laws`). `Trial/Rules/HierOverseerLotteryConvexity.lean`: with a
+single order the account is convex for every list of cells
+(`lotCost_steer_convex_of_singleton_orders`, `lotCost_steer_le_iff`,
+`lotCost_steer_convex_of_singleton`), so multiple orders are essential.
 
 **Several robots that pay for their lotteries** (`Trial/Rules/HierTeamLottery.lean`,
 `HierTeamReal.lean`; batch 142). What the lottery of one robot adds to the loss of a person depends
