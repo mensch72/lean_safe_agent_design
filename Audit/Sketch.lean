@@ -1467,9 +1467,12 @@ import Trial.Power.WideError
 import Trial.Power.WideFix
 import Trial.Power.WideGrid
 import Trial.Power.WideGridCounter
+import Trial.Power.WideGridErrorSources
 import Trial.Power.WideGridLimit
 import Trial.Power.WideGridLow
 import Trial.Power.WideGridNoZero
+import Trial.Power.WideGridSharpCell
+import Trial.Power.WideGridZeroBeta
 import Trial.Power.WideKeep
 import Trial.Power.WideLoop
 import Trial.Power.WideLoopLimit
@@ -1494,6 +1497,7 @@ import Trial.Power.WideMoveLocalSound
 import Trial.Power.WideMoveMeasurable
 import Trial.Power.WideMoveMeasurableExists
 import Trial.Power.WideMoveNonneg
+import Trial.Power.WideMoveOneActionError
 import Trial.Power.WideMovePick
 import Trial.Power.WideMovePicked
 import Trial.Power.WideMovePickedContinuity

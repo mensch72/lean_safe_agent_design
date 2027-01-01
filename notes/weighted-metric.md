@@ -2073,7 +2073,25 @@ most `S (1 + λ + … + λ^(n−1)) + λ^n e` bits (`follows_I_error`, `follows_
 `follows_L_error`), and each probability of the robot by a factor of at most `2β` times as many bits
 (`follows_error`). For `β = 0` this is the bound for a given behaviour (`gap_of_beta`). For models
 with wrong data the factor `λ` for each move cannot be avoided (`bothBounds_iff`); whether the
-errors of a grid can be as bad is open.
+errors of a grid can be as bad is partly settled below.
+
+**New on main (grid errors under the own rule).** `Trial/Power/WideGridErrorSources.lean`: at
+`β = 0` the own rule is the uniform law on the menu (`zeroSoftRule_isBehaviour`,
+`follows_zeroSoftRule`), the grid rule equals the continuum rule (`gridRule_eq_continuumRule_of_beta_zero`),
+and the actual individual and aggregate grid errors satisfy the fixed-behaviour bounds
+`e + rank·(a + s + v/ζ)` (`gridI_zeroSoftRule_error`, `gridP_zeroSoftRule_error`); when moves
+remain and `b + v + 2t > 0`, this is strictly below the general `gap` bound
+(`fixedI_lt_gap_of_beta_zero`, `gridI_zeroSoftRule_lt_gap`, `gridP_zeroSoftRule_lt_gap`).
+`Trial/Power/WideMoveOneActionError.lean`: with a single robot action the own-rule individual
+power error obeys the fixed-grid bound `e + rank·(a + s + v/ζ)`, independently of `β`, action
+variation and durations (`follows_I_error_of_subsingleton`, `isBehaviour_eq_one`,
+`varies_under_one`). `Trial/Power/WideGridZeroBeta.lean`: grid and continuum values do not depend
+on choices at terminal states (`gridV_congr_of_nonterminal`, `gridI_congr_of_nonterminal`,
+`gridP_congr_of_nonterminal`, `wideI_congr_of_nonterminal`, `wideP_congr_of_nonterminal`), and at
+`β = 0` both rules equal the uniform law (`follows_eq_uniformLaw`, `followsOn_eq_uniformLaw`,
+`varies_under_const`). `Trial/Power/WideGridSharpCell.lean`: an explicit one-move one-cell model
+with two density levels ratio `(N + 1)^2` (`density`, `high`, `low`, `variation`, `model_ok`,
+`model_varies`, `model_keeps`, `follows`, `followsOn`).
 
 *The size of the cells.* Let the logarithms of the data to base 2 have bounded slopes, let no
 landing be further than `δ` from the point of its cell, and let states at a distance of at most `δ`

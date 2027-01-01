@@ -429,6 +429,13 @@ relationship between the two gammas narrowly?"
   `RoughMcDiarmidSharpness.lean`: sharpness of `1/8` (`one_eighth_sharp`).
   `RoughHigherMomentsRefined.lean`: refined fourth-moment bounds
   (`drawMean_coordinateSum_fourth_le_bounds_refined`).
+  `Trial/Power/WideGridErrorSources.lean`: at `β = 0` the own-rule grid errors equal the
+  fixed-behaviour bounds and are strictly below the general `gap` when variation is positive
+  (`gridI_zeroSoftRule_lt_gap`). `WideMoveOneActionError.lean`: one robot action gives the fixed
+  grid bound independently of `β` (`follows_I_error_of_subsingleton`).
+  `WideGridZeroBeta.lean`: terminal-choice congruence and uniform law at `β = 0`.
+  `WideGridSharpCell.lean`: explicit one-cell two-density model
+  (`model_varies`, `model_keeps`).
   `Trial/Rules/RoughPowerLeast.lean`: the least power bound with chances and times wrong is
   `ruleP`, strictly below `powerSharp` from horizon two when `β, ε > 0`
   (`ruleP_lt_powerSharp_add_two`, `powerBounds_iff`). `RoughNearPowerSharpness.lean`:
