@@ -1822,6 +1822,7 @@ import Trial.Rules.RoughMcDiarmidDirect
 import Trial.Rules.RoughMcDiarmidSharpness
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
+import Trial.Rules.RoughMissingSoft
 import Trial.Rules.RoughNearPowerSharpness
 import Trial.Rules.RoughOverlappingShocks
 import Trial.Rules.RoughOverseerCounterexample
@@ -1840,12 +1841,15 @@ import Trial.Rules.RoughRangeVariance
 import Trial.Rules.RoughRule
 import Trial.Rules.RoughSharp
 import Trial.Rules.RoughSharpVariance
+import Trial.Rules.RoughSoftMissingZeroBeta
 import Trial.Rules.RoughSteps
 import Trial.Rules.RoughSymmetrisation
 import Trial.Rules.RoughTables
 import Trial.Rules.RoughTeam
+import Trial.Rules.RoughTightRecurrence
 import Trial.Rules.RoughTrees
 import Trial.Rules.RoughWorld
+import Trial.Rules.RoughZeroBetaMissing
 import Trial.Rules.SeveralOrder
 import Trial.Rules.SeveralOrderForm
 import Trial.Rules.SeveralPlay

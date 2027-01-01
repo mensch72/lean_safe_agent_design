@@ -1749,6 +1749,21 @@ depend only on these numbers and on `n` (`missingBound_iff`, `misplacedBound_iff
 corridor of `n` halls with two doors in each of them and very much to do at its end, and a model
 that does not know the right doors. In every hall the same share is missing again.
 
+**New on main (soft rule with missing waypoints or misplaced chance).**
+`Trial/Rules/RoughTightRecurrence.lean`: refined transfer recurrences `powerRec`, `longRec` and
+their inequalities (`steps_rule_rec`, `otherWays_steps_rule_rec`, `otherChances_steps_rule_rec`);
+for `β > 0` the generic `ruleBound` is strictly larger already at one move
+(`missing_power_one_lt_ruleBound`, `missing_long_one_lt_ruleBound`,
+`misplaced_power_one_lt_ruleBound`, `misplaced_long_one_lt_ruleBound`).
+`RoughMissingSoft.lean`: a one-sided recurrence for `StepNear` with zero direct `VL` error
+(`wayPower`, `wayLevel`, `steps_rule_way`), giving separate soft-rule error bounds for `levelI`,
+`P`, `L` and the policy probabilities. `RoughZeroBetaMissing.lean` and
+`RoughSoftMissingZeroBeta.lean`: at `β = 0` the soft-rule bound has no exponential factor
+(`ruleBound_of_beta_eq_zero`), and the least bounds for missing waypoints and misplaced chance
+under separate consistent policies are `n b/ζ` and `n b/min(ζ,1)`
+(`softMissingBound_iff_of_beta_eq_zero`, `softMisplacedBound_iff_of_beta_eq_zero`); the generic
+`ruleBound` is strictly improvable there too (`misplaced_ruleBound_improvable_of_beta_eq_zero`).
+
 **The direction.** A model that only lacks waypoints shows too little power, for each person and for
 all together, now and in the long run (`lacking_fixed`). For example, let the waypoints that it
 lacks make up at most a tenth of the count in every situation, and let `ζ = 2`. Then with ten moves
@@ -2330,6 +2345,9 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
   the least bounds if the robot has only a few actions; a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot
-  follows the soft rule.
+  follows the soft rule: on main refined transfer recurrences strictly improve `ruleBound` at one
+  move for `β > 0` (`RoughTightRecurrence`), a one-sided recurrence covers zero direct `VL` error
+  (`RoughMissingSoft`), and the `β = 0` least bounds `n b/ζ` and `n b/min(ζ,1)` are proved
+  (`RoughZeroBetaMissing`, `RoughSoftMissingZeroBeta`); the general-least recurrence remains open.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

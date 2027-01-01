@@ -428,7 +428,12 @@ relationship between the two gammas narrowly?"
   `ruleP_lt_powerSharp`, `gap_succ`. `RoughPowerSharpAudit.lean` and `RoughPowerSharpCompare.lean`:
   successor gap identities (`powerSharp_succ_sub_ruleP_succ`, `powerSharp_sub_ruleP`).
   `RoughPowerZeroBeta.lean`: for `β = 0` the least bound is `powerSharp`
-  (`powerSharp_least_of_beta_eq_zero`).
+  (`powerSharp_least_of_beta_eq_zero`). `RoughTightRecurrence.lean`: refined transfer recurrences
+  strictly improve `ruleBound` at one move for `β > 0`
+  (`missing_power_one_lt_ruleBound`). `RoughMissingSoft.lean`: one-sided soft-rule recurrence
+  (`steps_rule_way`). `RoughZeroBetaMissing.lean`, `RoughSoftMissingZeroBeta.lean`: `β = 0` least
+  bounds for missing waypoints and misplaced chance (`softMissingBound_iff_of_beta_eq_zero`,
+  `softMisplacedBound_iff_of_beta_eq_zero`).
   `Trial/Power/BirthsCountedDivisorScale.lean`: evaluation-only divisor scaling preserves CutOwn
   and SameOrder in both directions (`cutOwn_and_sameOrder_scaleDivisor_iff`).
   `BirthsCountedComparison.lean`: cross-multiplication criteria for counted lacks
