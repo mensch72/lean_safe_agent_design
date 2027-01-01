@@ -2021,6 +2021,7 @@ import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughBoundedDifferences
 import Trial.Rules.RoughCapFiveFiveEightFifths
+import Trial.Rules.RoughCapFiveFiveRefined
 import Trial.Rules.RoughCapFiveFourCap
 import Trial.Rules.RoughCapFiveFourSymmetricMax
 import Trial.Rules.RoughCapFiveFourSymmetricTight
