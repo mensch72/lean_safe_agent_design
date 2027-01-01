@@ -1862,6 +1862,7 @@ import Trial.Rules.LedgerTwoPersonExtremalLargeOffset
 import Trial.Rules.LedgerTwoPersonHalf
 import Trial.Rules.LedgerTwoPersonHorizonFiveIntervals
 import Trial.Rules.LedgerTwoPersonHorizonFourLower
+import Trial.Rules.LedgerTwoPersonHorizonFourRadial
 import Trial.Rules.LedgerTwoPersonHorizonTwoGeneral
 import Trial.Rules.LedgerTwoPersonJoinLower
 import Trial.Rules.LedgerTwoPersonLargeOffset
@@ -1870,6 +1871,7 @@ import Trial.Rules.LedgerTwoPersonLimsup
 import Trial.Rules.LedgerTwoPersonMetric
 import Trial.Rules.LedgerTwoPersonNormalForm
 import Trial.Rules.LedgerTwoPersonOffers
+import Trial.Rules.LedgerTwoPersonOptimalSecondOffer
 import Trial.Rules.LedgerTwoPersonQuadraticEnvelope
 import Trial.Rules.LedgerTwoPersonQuadraticThree
 import Trial.Rules.LedgerTwoPersonQuarticHalf
@@ -1886,6 +1888,7 @@ import Trial.Rules.LedgerTwoPersonSmallHorizons
 import Trial.Rules.LedgerTwoPersonStructuralSeparation
 import Trial.Rules.LedgerTwoPersonStructure
 import Trial.Rules.LedgerTwoPersonSynthesis
+import Trial.Rules.LedgerTwoPersonTailAttainment
 import Trial.Rules.LedgerTwoPersonThreeExact
 import Trial.Rules.LedgerTwoPersonThreeStep
 import Trial.Rules.LedgerTwoPersonUniformConstant

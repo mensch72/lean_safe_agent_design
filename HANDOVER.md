@@ -568,6 +568,12 @@ relationship between the two gammas narrowly?"
   exponent-three two-level sums and their link to `RoughCapThreeTwoLevelExact`.
   `RoughCapThreeSimplexVariational.lean`: continuity and scaling/relabeling invariance plus
   compact-simplex attainment.
+  `LedgerTwoPersonOptimalSecondOffer.lean`: centered horizon-three value equals `fourCandidate`
+  and `fourOffer` is optimal among all valid second offers.
+  `LedgerTwoPersonHorizonFourRadial.lean`: offset-`1/2` bounds `7/9 ≤ radialValue 1 4 (1/2) ≤ 43/48`,
+  saturation `|h| ≥ 2` and exact `radialValue 1 4 2 = 2`.
+  `LedgerTwoPersonTailAttainment.lean`: tail criterion for finite attainment of the supremum and
+  explicit `19/50` horizon-three corollaries.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the

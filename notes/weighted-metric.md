@@ -1621,6 +1621,18 @@ variational modules were updated to their fuller versions in the same batch.
 `Trial/Rules/RoughCapThreeSimplexVariational.lean` adds continuity of the coefficient sum in
 the counts and in the exponent, scaling/relabeling invariance, and the compact `stdSimplex`
 description of the three-action supremum with attainment.
+
+**New on main (two-person ledger: horizon-four radial and optimal second offer, tail attainment).**
+`Trial/Rules/LedgerTwoPersonOptimalSecondOffer.lean` proves that after the fair centered first
+offer the remaining value equals `fourCandidate` and that `fourOffer` is optimal among all valid
+second offers (`second_offer_le_fourOffer`, `fourOffer_optimal_second`), with rational interval
+bounds for `fourB` and offer parameters. `LedgerTwoPersonHorizonFourRadial.lean` certifies the
+horizon-four radial value at offset `1/2` by `7/9 ≤ radialValue 1 4 (1/2) ≤ 43/48`, proves
+exact saturation `radialValue 1 4 h = |h|` for `|h| ≥ 2`, and evaluates `radialValue 1 4 2 = 2`.
+`LedgerTwoPersonTailAttainment.lean` proves that any eventual tail bound strictly below a
+bounded sequence's supremum forces finite attainment, applies it to `shiftedOriginRatio` and
+`asymptoticConstantFromTwo < leastConstantFromTwo`, and gives the explicit `19/50` horizon-three
+corollaries.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
