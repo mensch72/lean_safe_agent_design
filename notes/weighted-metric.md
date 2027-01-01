@@ -1918,6 +1918,32 @@ is computed from the coupled level bound itself (`coupledBounds`, `coupledPower`
 domination `coupledPower ≤ powerRec`, `coupledLevel ≤ longRec`, `coupledHalf ≤ ruleHalf`
 (`coupled_le_tight`, `coupledHalf_le_ruleHalf`). The exact two-move least bound remains open.
 
+**New on main (soft-rule missing and misplaced bounds: infimum form, edge cases, normalization,
+coupled gap).** `Trial/Rules/RoughSoftMissingInfimum.lean`: the valid fixed-horizon numerical bounds
+form a nonempty upward-closed set, so their infimum `softMissingBoundInf` is valid and is the least
+bound (`leastSoftMissingBoundAt_inf`, `softMissingBoundInf_zero_delta`,
+`leastSoftMissingBoundAt_eq_zero_iff`, `softMissingBoundInf_two_pos`); at `β = 0` the infimum has
+the exact value `2 · bitsLost δ / ζ` at horizon two and both `wayPower` and `powerRec` are least
+(`softMissingBoundInf_two_of_beta_eq_zero`, `leastSoftMissingBoundAt_two_wayPower_of_beta_eq_zero`,
+`leastSoftMissingBoundAt_two_powerRec_of_beta_eq_zero`); `powerRec` is least at horizon two
+exactly when `β = 0` or `δ = 0` (`leastSoftMissingBoundAt_two_powerRec_iff`), with the degenerate
+cases `leastSoftMissingBoundAt_two_powerRec_zero_delta`,
+`leastSoftMissingBoundAt_two_wayPower_zero_delta`. `Trial/Rules/RoughNormalization.lean`: at
+`δ = 0` the least bound is zero at every horizon for every `β`
+(`m7_leastSoftMissingBoundAt_zero_delta`), the horizon-two bound has the explicit form
+`m7_softMissingBoundAt_two_explicit`, and `wayPower`, `wayLevel` vanish with zero input
+(`m7_wayPower_zero_input`). `Trial/Rules/RoughScaling.lean`: the one-sided bounds are homogeneous
+in their error inputs (`m7_wayBounds_homogeneous`, `m7_wayPower_homogeneous`,
+`m7_wayLevel_homogeneous`) and the soft rule is invariant under affine score changes
+(`m7_softRule_score_mul`, `m7_softRule_add_const`, `m7_softRule_sub_reference`).
+`Trial/Rules/RoughMisplacedFixedHorizon.lean`: fixed-horizon misplaced-chance predicates with the
+coupled recurrence as a valid bound; the exact least bound is linear at horizon zero and at every
+horizon when `β = 0` (`leastSoftMisplacedBoundAt_zero`,
+`leastSoftMisplacedBoundAt_of_beta_eq_zero`, `leastSoftMisplacedBoundAt_sandwich`), and at horizon
+two `coupledPower` is strictly below `powerRec` for `β > 0` (`coupledPower_two_eq`,
+`coupledPower_two_lt_powerRec_two_of_pos`, `powerRec_two_valid_but_not_least_misplaced`). The exact
+horizon-two value for `β > 0`, `δ > 0` remains open.
+
 
 **New on main (rough models with other robot actions).** `Trial/Rules/RoughMenuMismatch.lean`:
 `NearOtherActions` keeps every clause of `Near` except menu equality, comparing move and landing

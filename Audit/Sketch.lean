@@ -1904,10 +1904,12 @@ import Trial.Rules.RoughMenuMismatchQuantitative
 import Trial.Rules.RoughMenuReachable
 import Trial.Rules.RoughMenuScaleSeparation
 import Trial.Rules.RoughMisplacedCoupled
+import Trial.Rules.RoughMisplacedFixedHorizon
 import Trial.Rules.RoughMissing
 import Trial.Rules.RoughMissingLeast
 import Trial.Rules.RoughMissingSoft
 import Trial.Rules.RoughNearPowerSharpness
+import Trial.Rules.RoughNormalization
 import Trial.Rules.RoughOneActionBounds
 import Trial.Rules.RoughOverlappingShocks
 import Trial.Rules.RoughOverseerCounterexample
@@ -1931,8 +1933,10 @@ import Trial.Rules.RoughRecurrenceGap
 import Trial.Rules.RoughRecurrenceStrict
 import Trial.Rules.RoughRelabel
 import Trial.Rules.RoughRule
+import Trial.Rules.RoughScaling
 import Trial.Rules.RoughSharp
 import Trial.Rules.RoughSharpVariance
+import Trial.Rules.RoughSoftMissingInfimum
 import Trial.Rules.RoughSoftMissingZeroBeta
 import Trial.Rules.RoughSoftPolicyBounds
 import Trial.Rules.RoughSoftRuleSharp
