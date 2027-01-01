@@ -2362,6 +2362,13 @@ ladder with the scalar nested fixed point and product fixed point
 (`uniformNestedFixedPoints_iff_nestedFixedPoints`, `ladderValue_nestedFixedPoints`,
 `ladderValue_isFixedPt`, `eq_ladderValue_of_nestedFixedPoints`).
 
+**New on main (two-action exponent-thirty-two unique maximizer and bracket below `10⁻³²`).**
+`Trial/Rules/RoughCapFourTwoActionThirtyTwoTight.lean` proves the `pairU 31` rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 32` with bracket width below `10⁻³²` (`pairThirtyTwo_bracket_width_certificate_1e32`).
+**New on main (six-action exponent-four cap tightened to `102564063/62500000`).**
+`Trial/Rules/RoughCapSixFourTightenM8.lean` lowers the five-smaller-entry bound to `71724119/1000000000`, giving negative mass `40064063/125000000`, yielding `MenuMeanBound (Fin 6) 6 4 (102564063/62500000)`, `UniversalMenuBound 6 4 (102564063/62500000)`, and `sharpMenuConstant_six_four_lt_164102501_100000000`.
+**New on main (five-action exponent-five cap tightened to `376591173/250000000`).**
+`Trial/Rules/RoughCapFiveFiveScalarDualM9.lean` sharpens the three ordered negative bounds to `4536081/50000000`, `8404603/100000000`, and `9801837/125000000`, giving ordered sum `126591173/500000000`, yielding `MenuMeanBound (Fin 5) 5 5 (376591173/250000000)`, `UniversalMenuBound 5 5 (376591173/250000000)`, `sharpMenuConstant_five_five_lt_scalarSwarmM9`, and a bracket against the existing witness `646771187982277/488804488366149` of width below `1/5`.
+
 ### 7.2 When it is uncertain which of several models holds
 
 Let there be finitely many models, and let `p(m)` be the probability that the model `m` holds. In
