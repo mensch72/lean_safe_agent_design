@@ -2017,6 +2017,7 @@ import Trial.Rules.RoughCapThreeHigherExponentWitness
 import Trial.Rules.RoughCapThreeNegativeBound
 import Trial.Rules.RoughCapThreeSecondOrder
 import Trial.Rules.RoughCapThreeSharpBudget
+import Trial.Rules.RoughCapThreeSimplexVariational
 import Trial.Rules.RoughCapThreeStructure
 import Trial.Rules.RoughCapThreeSymmetry
 import Trial.Rules.RoughCapThreeTwoLevelBest

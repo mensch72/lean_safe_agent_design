@@ -1618,6 +1618,9 @@ the two-level coefficient sums at exponents two and three (`hasDerivAt_fTwo`,
 `hasDerivAt_fThree`) and connects them with `RoughCapThreeTwoLevelExact`
 (`coeffSum_eq_fTwo`, `coeffSum_eq_fThree`). The negative-bound, two-level classification and
 variational modules were updated to their fuller versions in the same batch.
+`Trial/Rules/RoughCapThreeSimplexVariational.lean` adds continuity of the coefficient sum in
+the counts and in the exponent, scaling/relabeling invariance, and the compact `stdSimplex`
+description of the three-action supremum with attainment.
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion
