@@ -1163,6 +1163,41 @@ edge value and slopes (`branchValue_isFixed_of_affine`, `branchValue_unique_of_a
 the ray is non-unique at `δ = 1/2` (`rayUnbounded_fixed`, `rayFixedPoints_nonunique`).
 `EndlessWeightedBranching.lean` sets up convex multi-successor (Markov) branching and Lipschitz
 estimates on the value box (`StochasticWeights`, `branchMap_mem_branchBox`, `dist_branchMap_le`).
+
+**New on main (branching rooms: infinite forest, quantitative dynamics, Banach kernel, target reading, symmetry reduction).**
+`Trial/Rules/EndlessWellFoundedRooms.lean` removes all finiteness and bounded-rank assumptions
+from the rare branching existence theorem: a non-dependent recursion on `measure G.rank` with
+the total helper `outsideBelow` gives `wellFoundedRoomValue` and
+`wellFoundedRoomValue_spec` (positivity, terminal interval, `RoomFixed`), hence
+`exists_wellFoundedRoomSolution`; uniqueness follows from the ranked layer, and the full binary
+tree on `List Bool` satisfies the uniform depth ladder (`eq_binaryBranchingLadderValue`).
+`EndlessBranchingInfiniteForest.lean` gives an independent well-founded forest construction
+(`forestSolutionWf`, `forestSolution`, `exists_forestSolution`), compatibility with finite layer
+solutions (`layerSolution_forestSolution`), uniqueness under `RoomUniqueOn`, contraction or
+strict monotonicity, the uniform ladder on infinite forests, and the full binary tree and
+infinite ray `ℕ` examples. `EndlessBranchingQuantitativeDynamics.lean` proves the affine
+one-step error identity and the geometric Picard error bound
+`abs_iterate_branchRoomMap_sub_branchValue_le` with convergence
+`tendsto_iterate_branchRoomMap_of_affine`, plus canonical `branchDepth`, the constant-slope
+formulas (`pathSlope_const_eq_pow_branchDepth`, `branchValue_const_eq_pow_branchDepth`), the
+uniform ladder identification and depth-decay bounds.
+`EndlessWeightedBranchingBanach.lean` supplies the Banach theorem for the weighted
+multi-successor kernel: `WeightedBranchContraction`, uniqueness
+`branchMap_fixedPoint_unique`, Picard iteration and a priori/a posteriori error bounds
+(`branchMap_picard`), existence `branchMap_fixedPoint_exists`, `branchFixed_unique_in_box`,
+and the homogeneous affine formula (`homogeneousValue_branchFixed`,
+`eq_homogeneousValue_of_branchFixed`, equal-discount specialisations).
+`EndlessBranchingTargetReading.lean` develops the target-reading branching model and its
+coupled fixed-point correspondence (`moveCoupledTargetBranch_fixedPoints`,
+`moveCoupledTargetBranch_of_fixedPoints`, `moveCoupledTargetBranch_canonical_iff_fixedPoints`,
+`moveCoupledTargetBranch_exists_iff_positive_fixedPoints`), comparison with level reading for
+constant weight, and ranked target solutions with uniqueness
+(`rankedTargetSolution_fixed`, `moveCoupledTargetBranch_unique_on_places_of_ranked`).
+`EndlessBranchingSymmetryReduction.lean` adds inverse relabellings
+(`roomSystemIsoSymm`, solution/uniqueness/existence transport), the layered star leaf-swap
+automorphism and orbit constancy, exact reduction of symmetric star solutions to two scalar
+equations, and the affine two-slope solution (`layeredStarAffineValue_isSolution`,
+`eq_layeredStarAffineValue_of_isSolution`, `layeredStarAffineValue_example`).
 **New on main (coherence of the finite-chain layers).** `Trial/Rules/EndlessChainScalarCoherence.lean`
 packs scalar chain data into the product-contraction data (`toProductData`) and proves that the
 backward scalar nested fixed points, the product map fixed points and the list-based recursion

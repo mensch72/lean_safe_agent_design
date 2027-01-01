@@ -363,6 +363,22 @@ relationship between the two gammas narrowly?"
   `rayFixedPoints_bounded_unique`, `rayUnbounded_fixed`, `rayFixedPoints_nonunique`).
   `EndlessWeightedBranching.lean`: convex multi-successor branching and Lipschitz estimates
   (`StochasticWeights`, `branchMap_mem_branchBox`, `dist_branchMap_le`).
+  `EndlessWellFoundedRooms.lean`: global well-founded branching recursion without finiteness
+  (`outsideBelow`, `chosenRoomValue`, `wellFoundedRoomValue`, `wellFoundedRoomValue_spec`,
+  `exists_wellFoundedRoomSolution`, uniqueness transfers, binary-tree ladder).
+  `EndlessBranchingInfiniteForest.lean`: independent well-founded forest solution, finite-layer
+  compatibility, uniqueness on contraction/strict monotonicity, infinite uniform ladder, binary
+  tree and infinite ray examples.
+  `EndlessBranchingQuantitativeDynamics.lean`: affine error identities, geometric Picard bound
+  `abs_iterate_branchRoomMap_sub_branchValue_le`, convergence, canonical `branchDepth`,
+  constant-slope and depth-decay formulas.
+  `EndlessWeightedBranchingBanach.lean`: Banach fixed point for the weighted multi-successor
+  kernel (`WeightedBranchContraction`, `branchMap_fixedPoint_unique`, `branchMap_picard`,
+  `branchMap_fixedPoint_exists`, `branchFixed_unique_in_box`, homogeneous affine formula).
+  `EndlessBranchingTargetReading.lean`: target-reading branching model, coupled correspondence,
+  comparison with level reading and ranked target solutions with uniqueness.
+  `EndlessBranchingSymmetryReduction.lean`: inverse relabelling and transport, layered star
+  leaf-swap orbit constancy, symmetric scalar reduction and affine two-slope solution.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
