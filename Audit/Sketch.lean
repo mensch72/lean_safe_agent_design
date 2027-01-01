@@ -91,6 +91,7 @@ import Trial.AxiomPool.OthersFixedReachable
 import Trial.AxiomPool.OthersFourSides
 import Trial.AxiomPool.OthersFourVoteAtOnce
 import Trial.AxiomPool.OthersFourVotePlay
+import Trial.AxiomPool.OthersGaugePotential
 import Trial.AxiomPool.OthersGeneralDummy
 import Trial.AxiomPool.OthersHistoryEnergy
 import Trial.AxiomPool.OthersHistoryMeanPayoff
@@ -105,6 +106,7 @@ import Trial.AxiomPool.OthersInfiniteSafety
 import Trial.AxiomPool.OthersIrrelevantOpponentMeanPayoff
 import Trial.AxiomPool.OthersJoined
 import Trial.AxiomPool.OthersJointProfile
+import Trial.AxiomPool.OthersLocalReachablePotentials
 import Trial.AxiomPool.OthersMajority
 import Trial.AxiomPool.OthersManyInfiniteReach
 import Trial.AxiomPool.OthersManyPlay
@@ -128,6 +130,7 @@ import Trial.AxiomPool.OthersPotentialDomainAudit
 import Trial.AxiomPool.OthersPotentialMeanPayoff
 import Trial.AxiomPool.OthersProfileEnergy
 import Trial.AxiomPool.OthersReachableDomainAudit
+import Trial.AxiomPool.OthersReachablePathPotential
 import Trial.AxiomPool.OthersReadings
 import Trial.AxiomPool.OthersRestrictedArena
 import Trial.AxiomPool.OthersRewardOnlyMeanPayoff
@@ -144,6 +147,7 @@ import Trial.AxiomPool.OthersTwoStateGeneral
 import Trial.AxiomPool.OthersTwoStateMeanPayoff
 import Trial.AxiomPool.OthersTwoStateSaddle
 import Trial.AxiomPool.OthersUniformCycleMean
+import Trial.AxiomPool.OthersUniformPotential
 import Trial.AxiomPool.OthersValue
 import Trial.AxiomPool.OthersVanishingDiscount
 import Trial.AxiomPool.OthersVoteMajorityK

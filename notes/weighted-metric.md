@@ -1695,9 +1695,32 @@ identical Cesàro averages and transports one-sided and combined certificate gua
 `meanPayoff_determinacy_of_restricted_potentials_at_maxMinValue`).
 `Trial/AxiomPool/OthersHistoryOptimality.lean`: a reachable negative closed walk yields a
 compatible simple negative cycle disjoint from a shortest prefix (`CompatibleNegativeCycle`,
-`exists_compatibleNegativeCycle`, `exists_simpleNegativeReachableClosedWalk`). Still open:
-existence of potentials for every arena (global single-μ certificates can fail on a strongly
-connected arena).
+`exists_compatibleNegativeCycle`, `exists_simpleNegativeReachableClosedWalk`).
+
+**New on main (mean-payoff potentials: uniform optimality, gauge invariance and per-start
+domains).** `Trial/AxiomPool/OthersUniformPotential.lean`: one frozen discounted greedy strategy
+pair is optimal from every start simultaneously (`exists_uniformMemorylessOptimal`); on a finite
+arena with constant `maxMinValue` the global infimum and supremum path potentials give matching
+certificates at that value (`exists_global_pathPotential_certificates_of_constant_maxMinValue`,
+and history determinacy `exists_history_determinacy_of_constant_maxMinValue`).
+`Trial/AxiomPool/OthersGaugePotential.lean`: state-dependent gauge changes telescope in
+finite-path weights and preserve one-sided certificates (`maxLowerCertificate_gaugeArena`,
+`exists_maxLowerCertificate_gaugeArena_iff`, and Min dual) and boundedness
+(`bddBelow_pathValues_shiftGaugeArena_iff`), so no gauge can create matching certificates on
+`m8SCCArena` (`m8SCC_no_matching_certificates_gaugeArena`); at the extreme reward bound
+`±totalAbsReward` one-sided certificates exist for every finite arena
+(`exists_oneSidedCertificates_of_finite`). `Trial/AxiomPool/OthersReachablePathPotential.lean`:
+a one-sided memoryless profile-value bound supplies the closed-walk signs
+(`allReachableClosedWalksNonNeg_shift_of_profileValue_ge`, and Min dual); the fixed-Max and
+fixed-Min reachable restrictions carry bounded path potentials and certificates at `maxMinValue G s`
+(`exists_maxLowerPotential_fixedMaxReachable`, `exists_minUpperPotential_fixedMinReachable`).
+`Trial/AxiomPool/OthersLocalReachablePotentials.lean`: exact infimum/supremum duality under
+reward negation (`lowerPotential_negArena`, `maxMinValue_swapNegArena`) and explicit per-start
+certificates on the fixed-Max and fixed-Min reachable domains
+(`exists_maxLowerCertificate_fixedMaxReachable`, `exists_minUpperCertificate_fixedMinReachable`,
+`exists_maxLocalPotential_and_history_optimal`). Still open: value-sensitive global single-μ
+certificates when `maxMinValue` is not constant; the per-start certificates live on
+strategy-reachable domains.
 
 **New on main (mean-payoff games: optimality against arbitrary history-dependent opponents).**
 `Trial/AxiomPool/OthersClosedWalkOptimality.lean`: if a memoryless lower value bound
@@ -2995,7 +3018,10 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   (`OthersRestrictedArena`) and the compatible negative cycle lemma (`OthersHistoryOptimality`).
   One-sided optimality against arbitrary history-dependent opponents is now on main
   (`OthersMeanPayoffHistoryOptimality`, `OthersClosedWalkOptimality`, `OthersFixedReachable`,
-  `OthersCesaroDual`, `OthersReachableDomainAudit`), and the two-player energy game is determined
+  `OthersCesaroDual`, `OthersReachableDomainAudit`), global potentials on constant-value arenas,
+  gauge invariance and per-start reachable-domain certificates (`OthersUniformPotential`,
+  `OthersGaugePotential`, `OthersReachablePathPotential`, `OthersLocalReachablePotentials`), and
+  the two-player energy game is determined
   with memoryless strategies (`OthersEnergyHistoryDeterminacy`, `OthersEnergyHistoryMax`,
   `OthersEnergyPotentialHistory`, `OthersHistoryStrategySemantics`); further on main:
   one-controller arbitrary finite arenas

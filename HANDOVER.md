@@ -665,6 +665,26 @@ relationship between the two gammas narrowly?"
   to dropping weighted summability (`seen_mul_lowOf_levelPCount_fails_without_weighted_summability`).
   `UncertainCountableTimeCounterexample.lean`: the time rule itself fails without summability
   (`beliefs_timeRule_tsum_fails_without_weighted_summability`).
+  `Trial/AxiomPool/OthersUniformPotential.lean`: uniform finite memoryless determinacy from one
+  frozen discounted greedy strategy pair (`exists_uniformMemorylessOptimal`), and global path
+  potential certificates on constant-value finite arenas
+  (`exists_global_pathPotential_certificates_of_constant_maxMinValue`,
+  `exists_history_determinacy_of_constant_maxMinValue`).
+  `Trial/AxiomPool/OthersGaugePotential.lean`: state-dependent gauge transformations preserve
+  one-sided certificates (`maxLowerCertificate_gaugeArena`,
+  `exists_maxLowerCertificate_gaugeArena_iff`, and Min dual) and boundedness
+  (`bddBelow_pathValues_shiftGaugeArena_iff`), cannot create matching certificates on
+  `m8SCCArena` (`m8SCC_no_matching_certificates_gaugeArena`), and one-sided certificates exist at
+  the extreme reward-bound normalization for every finite arena (`exists_oneSidedCertificates_of_finite`).
+  `Trial/AxiomPool/OthersReachablePathPotential.lean`: one-sided profile-value bounds supply the
+  closed-walk signs (`allReachableClosedWalksNonNeg_shift_of_profileValue_ge`, and Min dual) and
+  per-start bounded potentials on the fixed-Max and fixed-Min reachable domains
+  (`exists_maxLowerPotential_fixedMaxReachable`, `exists_minUpperPotential_fixedMinReachable`).
+  `Trial/AxiomPool/OthersLocalReachablePotentials.lean`: exact infimum/supremum duality under
+  reward negation (`lowerPotential_negArena`, `maxMinValue_swapNegArena`) and explicit per-start
+  certificates on strategy-reachable domains (`exists_maxLowerCertificate_fixedMaxReachable`,
+  `exists_minUpperCertificate_fixedMinReachable`, `exists_maxLocalPotential_and_history_optimal`).
+  Still open: value-sensitive global single-μ certificates when `maxMinValue` is not constant.
 
 **The two-rates and own-reference files in Lean (as written on 30 December 2026).**
 
