@@ -2070,7 +2070,9 @@ Two sessions work on `main` at the moment, so fetch and merge before each batch.
   by twice the sum of their errors and the error of the table (`Team.Affords.harm_world`). *One best
   lottery:* for each payment there is exactly one if what the robot can afford is convex
   (`OpenHier.LotCosts.exactly_one_best`), so for mean costs, for the dearest action and for the
-  power of persons if `ζ ≤ 1`; for `ζ > 1` there can be two (`Doors.two_best`). Still open: when
+  power of persons if `ζ ≤ 1`; for `ζ > 1` there can be two (`Doors.two_best`). The overseer
+  account is not convex: `Trial/Rules/HierOverseerConvexity.lean` proves
+  `overseer_lotCost_not_convex` on `matchData`. Still open: when
   exactly one behaviour follows the complete rule of a team; common tables for power and the
   overseer; a continuum.
 - **Merge batch 143 (28 December, GATE-OK at 20:16 UTC): the last open points on population axioms,

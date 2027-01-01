@@ -2419,6 +2419,15 @@ a robot that has to open one of two equally good doors, and that cannot afford t
 nearly always open the first door or nearly always the second one. Two payments can also be equally
 good. The promises do not depend on which best pair the robot takes.
 
+**New on main (the overseer account is not convex).** `Trial/Rules/HierOverseerConvexity.lean`:
+in the two-action, two-order example `matchData` the overseer sublevel set need not be convex.
+With the deterministic default plan `truePlan` and the cell `second`, the cost at `matchStart` is
+`lotCost truePlan (.inr .steer) p = max 0 (1 − max (p true) (p false))` (`lotCost_matchStart`,
+`orderStep_matchStart`, `canPrevent_truePlan_start`). The lotteries `p = (4/5, 1/5)` and
+`q = (1/5, 4/5)` lie in the `1/5`-sublevel set, while their midpoint `(1/2, 1/2)` has cost `1/2`;
+hence that set is not convex (`overseer_lotCost_not_convex`). So the convexity hypothesis of
+`OpenHier.LotCosts.exactly_one_best` is not automatic for the overseer account.
+
 **Several robots that pay for their lotteries** (`Trial/Rules/HierTeamLottery.lean`,
 `HierTeamReal.lean`; batch 142). What the lottery of one robot adds to the loss of a person depends
 on the lotteries of the others, and the loss is no sum over the robots. A robot does not know the
@@ -2493,8 +2502,8 @@ several limits at once, on a hierarchy of models, and the link to degrees of res
 9.10 compares the baselines.
 
 **[open]** When exactly one behaviour follows the complete rule of a team, and which payment a robot
-takes if two are equally good. Whether the orders of the overseer leave a convex set of lotteries.
-Common tables for the power of persons, for long-term power and for the overseer, if the robots have
+takes if two are equally good. (The orders of the overseer do not leave a convex set of
+lotteries: `HierOverseerConvexity`.) Common tables for the power of persons, for long-term power and for the overseer, if the robots have
 different models. The same on a continuum of states.
 
 ### 9.10 Doing and allowing, and the known test cases for side effects

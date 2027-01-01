@@ -1694,6 +1694,7 @@ import Trial.Rules.HierLack
 import Trial.Rules.HierLottery
 import Trial.Rules.HierMemory
 import Trial.Rules.HierOneBest
+import Trial.Rules.HierOverseerConvexity
 import Trial.Rules.HierOwed
 import Trial.Rules.HierPlan
 import Trial.Rules.HierPlanOwn
