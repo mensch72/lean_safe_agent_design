@@ -734,6 +734,9 @@ relationship between the two gammas narrowly?"
   caps with brackets below `10⁻¹⁶` / `2·10⁻¹⁶`.
   `RoughCapFourFiveThreeTighter.lean`: five-entry exponent-three cap `73706779912003/50000000000000`
   and width-`≈3.86e-14` bracket.
+  `RoughCapFourSixThreeNearOptimal.lean`: six-entry exponent-three width-`≈1.54e-19` bracket.
+  `RoughCapFourFiveTwoSymmetricMax.lean`: unique symmetric five-entry exponent-two maximizer,
+  value bracket `<10⁻¹⁹` and sharp-constant bracket `<2·10⁻¹⁵`.
   `EndlessConstantPower.lean`: uniqueness for constant power `P` at every situation (not only
   `P = 0`).
   `EndlessCommonValue.lean`: if one `W₀` solves `LowsOn` for every policy and count solution, the
