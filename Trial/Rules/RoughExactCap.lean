@@ -2,6 +2,7 @@ import Trial.Rules.RoughBoundaryProfile
 import Trial.Rules.RoughLogMeanBound
 import Trial.Rules.RoughBoundaryLayer
 import Trial.Rules.RoughExactCollapse
+import Trial.Rules.RoughStrictCap
 
 /-!
 # The exact two-action scalar upper bound
@@ -630,6 +631,100 @@ lemma pairU_sub_one_le_starDelta {t w : ℝ} (ht : 0 < t) (hw : 0 < w)
     have h' := key
     nlinarith [h']
   linarith [hnum]
+
+lemma pairU_sub_one_lt_starDelta {t w : ℝ} (ht : 0 < t) (hw : 0 < w)
+    (hwlt : w < 1) :
+    pairU t w - 1 < (yStar - 2) / 4 := by
+  let x : ℝ := -t * Real.log w
+  let u : ℝ := Real.sqrt w
+  have hlog : Real.log w ≤ 0 := Real.log_nonpos hw.le hwlt.le
+  have hx : 0 ≤ x := by
+    dsimp [x]
+    nlinarith [mul_nonneg ht.le (neg_nonneg.2 hlog)]
+  have hu : 0 ≤ u := Real.sqrt_nonneg _
+  have hu1 : u ≤ 1 := by
+    have hn := Real.sqrt_nonneg w
+    dsimp [u] at hn ⊢
+    nlinarith [Real.sq_sqrt hw.le]
+  have husq : u ^ 2 = w := Real.sq_sqrt hw.le
+  have hpow : w ^ t = Real.exp (-x) := by
+    rw [Real.rpow_def_of_pos hw]
+    dsimp [x]
+    congr 1
+    ring
+  have hmean := SafeAgents.Rough.StrictCap.three_mul_one_sub_lt_logMeanUpper_mul_neg_log hw hwlt
+  have hmulmean := mul_lt_mul_of_pos_left hmean (show 0 < t / 3 by positivity)
+  have hyx : t * (1 - w) < logMeanUpper w * x := by
+    calc
+      t * (1 - w) = t / 3 * (3 * (1 - w)) := by ring
+      _ < t / 3 * (3 * logMeanUpper w * (-Real.log w)) := hmulmean
+      _ = logMeanUpper w * x := by dsimp [x]; ring
+  have hq : logMeanUpper w = (1 + u ^ 2 + 4 * u) / 6 := by
+    dsimp [logMeanUpper, u]
+    rw [Real.sq_sqrt hw.le]
+    ring
+  rw [hq] at hyx
+  have hyx' : 6 * (t * (1 - w)) < (1 + u ^ 2 + 4 * u) * x := by
+    nlinarith [hyx]
+  have hcert := cert_nonneg hx hu hu1
+  have hcert' : (1 + u ^ 2 + 4 * u) * x ≤
+      d6 * (Real.exp x + 1) + e6 * u ^ 2 * (1 + Real.exp (-x)) := by
+    unfold cert at hcert
+    nlinarith [hcert]
+  let A := w ^ t
+  have hApos : 0 < A := Real.rpow_pos_of_pos hw t
+  have hAexpneg : A = Real.exp (-x) := hpow
+  have hAx : A * Real.exp x = 1 := by
+    rw [hAexpneg, ← Real.exp_add]
+    have : -x + x = 0 := by ring
+    rw [this, Real.exp_zero]
+  have hAne : A ≠ 0 := hApos.ne'
+  have hRHS : A * (d6 * (Real.exp x + 1) + e6 * u ^ 2 * (1 + Real.exp (-x))) =
+      6 * ((1 + A) * (1 + w * A) * ((yStar - 2) / 4) + A * w * (1 + A)) := by
+    have hex : Real.exp (-x) = A := hAexpneg.symm
+    have hinv : Real.exp x = A⁻¹ := eq_inv_of_mul_eq_one_right hAx
+    rw [hex, hinv]
+    have hwA : w = u ^ 2 := husq.symm
+    unfold d6 e6
+    rw [hwA]
+    field_simp [hAne]
+    ring
+  have key6 : 6 * A * (t * (1 - w)) <
+      6 * ((1 + A) * (1 + w * A) * ((yStar - 2) / 4) + A * w * (1 + A)) := by
+    calc
+      6 * A * (t * (1 - w)) = A * (6 * (t * (1 - w))) := by ring
+      _ < A * ((1 + u ^ 2 + 4 * u) * x) := mul_lt_mul_of_pos_left hyx' hApos
+      _ ≤ A * (d6 * (Real.exp x + 1) + e6 * u ^ 2 * (1 + Real.exp (-x))) :=
+        mul_le_mul_of_nonneg_left hcert' hApos.le
+      _ = 6 * ((1 + A) * (1 + w * A) * ((yStar - 2) / 4) + A * w * (1 + A)) := hRHS
+  have key : A * (t * (1 - w)) <
+      (1 + A) * (1 + w * A) * ((yStar - 2) / 4) + A * w * (1 + A) := by
+    linarith [key6]
+  have hD : 0 < (1 + A) * (1 + w * A) := by positivity
+  rw [RationalCap.pairU_sub_one_eq_quotient hw]
+  change A * (t * (1 - w) - w * (1 + A)) / ((1 + A) * (1 + w * A)) < (yStar - 2) / 4
+  rw [div_lt_iff₀ hD]
+  have hnum : A * (t * (1 - w) - w * (1 + A)) <
+      (yStar - 2) / 4 * ((1 + A) * (1 + w * A)) := by
+    nlinarith [key]
+  linarith [hnum]
+
+/-- Strict exact cap away from the degenerate boundary `w = 1`. -/
+theorem pairValue_lt_yStar_half_exact {t w : ℝ} (ht : 0 < t) (hw : 0 < w)
+    (hw1 : w ≤ 1) : pairValue t w < yStar / 2 := by
+  by_cases hweq : w = 1
+  · subst w
+    rw [pairValue_one]
+    linarith [two_lt_yStar]
+  · have hwlt : w < 1 := lt_of_le_of_ne hw1 hweq
+    rw [BoundaryLayer.pairValue_lt_yStar_half_iff ht hw hw1]
+    have h := pairU_sub_one_lt_starDelta ht hw hwlt
+    linarith
+
+/-- The sharp value is not attained by any admissible pair. -/
+theorem yStar_half_notMem_pairValueSet : yStar / 2 ∉ PairValueSet := by
+  rintro ⟨t, w, ht, hw, hw1, hval⟩
+  exact (lt_irrefl _) (hval ▸ pairValue_lt_yStar_half_exact ht hw hw1)
 
 /-- The sharp one-sided cap `pairU t w ≤ (yStar + 2) / 4`. -/
 theorem pairU_le_sharp {t w : ℝ} (ht : 0 < t) (hw : 0 < w) (hw1 : w ≤ 1) :

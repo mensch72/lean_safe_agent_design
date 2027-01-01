@@ -978,6 +978,7 @@ relationship between the two gammas narrowly?"
   its second derivative `pP2_nonneg` (polynomial `qStar`, `qT_sub_qT0`, `qR_nonneg`, `q0_nonneg`),
   `pairU_le_sharp`, `pairValue_le_yStar_half`, `sSup_pairValueSet_eq`, `sSup_twoCoeffValueSet_eq`,
   `exactCap`, and unconditional `leastInf_two_eq_selfPace_of_high_of_root_threshold_le`.
+  Also strict non-attainment (`pairValue_lt_yStar_half_exact`, `yStar_half_notMem_pairValueSet`).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.

@@ -2307,6 +2307,8 @@ gives `pairU t w ≤ (yStar + 2)/4` (`pairU_le_sharp`) and **`pairValue t w ≤ 
 (`sSup_pairValueSet_eq`, `sSup_twoCoeffValueSet_eq`), `ExactCap` holds unconditionally
 (`exactCap`), and the exact least two-action sequences `(1 + 2β)^n ε₀` follow for every
 `β ≥ (yStar − 2)/4` (`leastInf_two_eq_selfPace_of_high_of_root_threshold_le`).
+Moreover the cap is strict (`pairValue_lt_yStar_half_exact`) and `yStar / 2` is not attained
+(`yStar_half_notMem_pairValueSet`).
 
 **New on main (soft-rule missing waypoints: one-step and β = 0 least bounds, coupled recurrence).**
 `Trial/Rules/RoughSoftStructural.lean`: on one-action hierarchies the soft bound equals the
