@@ -2182,6 +2182,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK34TwoMerge.lean` certifies the K=34 envelope `66/(33+X²)-1/(1+X)`, constructs the symmetric 34-entry witness, and packages `MenuMeanBound (Fin 34) 34 2` with a bracket below `10⁻⁴³`.
 **New on main (thirty-five-entry exponent-two bracket below `10⁻⁴⁵`).**
 `Trial/Rules/RoughCapFourK35TwoMerge.lean` certifies the K=35 envelope `68/(34+X²)-1/(1+X)`, constructs the symmetric 35-entry witness, and packages `MenuMeanBound (Fin 35) 35 2` with a bracket below `10⁻⁴⁵`.
+**New on main (thirty-six-entry exponent-two bracket below `10⁻⁴⁶`).**
+`Trial/Rules/RoughCapFourK36TwoMerge.lean` certifies the K=36 envelope `70/(35+X²)-1/(1+X)`, constructs the symmetric 36-entry witness, and packages `MenuMeanBound (Fin 36) 36 2` with a bracket below `10⁻⁴⁶`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
@@ -2242,6 +2244,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapSixFiveTightM13.lean` sharpens the first ordered negative bound to `9072161899/100000000000`, giving four-negative sum `32678035799/100000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (82678035799/50000000000)`, `UniversalMenuBound 6 5 (82678035799/50000000000)`, `sharpMenuConstant_six_five_lt_tightM12`, and a bracket against the existing witness of width below `1/8`.
 **New on main (six-action exponent-five cap tightened to `4133901781/2500000000`).**
 `Trial/Rules/RoughCapSixFiveTightM14.lean` sharpens all four ordered negative bounds, giving four-negative sum `1633901781/5000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (4133901781/2500000000)`, `UniversalMenuBound 6 5 (4133901781/2500000000)`, `sharpMenuConstant_six_five_lt_tightM13`, and a bracket against the existing witness of width below `1/8`.
+**New on main (six-action exponent-five cap tightened to `8267803561/5000000000`).**
+`Trial/Rules/RoughCapSixFiveTightM15.lean` sharpens the second ordered negative bound to `420230141/5000000000`, giving four-negative sum `3267803561/10000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (8267803561/5000000000)`, `UniversalMenuBound 6 5 (8267803561/5000000000)`, `sharpMenuConstant_six_five_lt_tightM14`, and a bracket against the existing witness of width below `1/8`.
 **New on main (three-action exponent-sixteen cap and bracket width `10⁻¹⁵`).**
 `Trial/Rules/RoughCapThreeSixteen.lean` extends the classification to exponent sixteen, proves `(15/16)^31 ≤ 17/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 16 (1326978267481830/1000000000000000)`, `sharpMenuConstant_three_sixteen_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 16 < 4/3`.
 **New on main (three-action exponent-seventeen cap and bracket width `10⁻¹⁵`).**
