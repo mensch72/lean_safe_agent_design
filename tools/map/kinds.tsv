@@ -1211,3 +1211,5 @@ Trial/Power/Axioms/IndependentBitsOneDateNonlocal	verdicts		nonlocal endpoint ob
 Trial/Analyst/VersionsWeightGac	version		capabilities and power counts with unequal waiting weights: mean met-sum and rank-gap error bounds
 Trial/Levels/BracketInfoBeyond	verdicts		information-policy optima beyond separation: attainment iff for gamma and ReadsInfo/AllReadInfo sufficient conditions for gamma and mu caps
 Trial/Mind/InferenceExactDraws	verdicts		exact beliefs at own draws are labelled-fibre posteriors; indexed normalised beliefs are exact, with an unindexed counterexample
+Trial/Power/Axioms/RoughSoftWaitBoundary	verdicts		boundary s=1 scalar contraction criteria and joint bits/horizon unboundedness, without equality-case boundedness
+Trial/Analyst/VersionsWeightSharpness	version		sharpness witnesses for unequal-weight linear, capability and count bounds on a one-move form

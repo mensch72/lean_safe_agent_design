@@ -127,6 +127,8 @@ all lines up to 15:21 UTC are read, and the items above are changed accordingly)
 - `Trial/Analyst/VersionsWeightGac.lean`: P13 capability and count corollaries of the unequal-wait bound (`gac_weight_error_le_met`, `gac_weight_error_le_rank`, `capCount_weight_error_le_rank`, `capCountR_weight_error_le_rank`); sharpness and measurable reality remain open.
 - `Trial/Levels/BracketInfoBeyond.lean`: P05 conditions beyond `InfoSeparates` (`isLeast_coarseGamma_infoValues_iff`, `ReadsInfo`/`AllReadInfo` forms with `isLeast_coarseMu_infoCaps_of_readsInfo_allReadInfo`); tree-view identity, macro counts and splicing remain open.
 - `Trial/Mind/InferenceExactDraws.lean`: P07 exact-own-draw predicate bridge (`exactAtDraws_iff_drawPosterior`, indexed `indexedDrawBelief`/`exactAtDraws_indexedDrawBelief_of_wf`, unindexed counterexample `UnindexedCounter.no_exactBelief`); recursive Bayes fibre identity, `MacroSound` and set-valued elimination remain open.
+- `Trial/Power/Axioms/RoughSoftWaitBoundary.lean`: P01 boundary `s=1`: pointwise iff `2g≤1`, uniform iff `2g<1` (`strict_contraction_one_iff`, `uniform_contraction_one_iff`), joint bits/horizon unboundedness (`exists_meanWait_gt_of_boundary_of_two_g_lt`, `exists_meanWait_rate_gt_of_boundary_of_log_lt`); equality case and long-horizon bounds remain open.
+- `Trial/Analyst/VersionsWeightSharpness.lean`: P13 one-move sharpness witnesses for unequal-weight linear, capability and count bounds (`linValue_weight_error_sharp`, `gac_weight_error_le_met_instance`, `capCount_weight_error_eq_met_sum_one`, `capCountR_weight_error_eq_rank`, strict exponent-two `capCount_weight_error_lt_rank_two`); measurable reality remains open.
 
 ## Who works on what (2 January 2027, 15:21 UTC)
 

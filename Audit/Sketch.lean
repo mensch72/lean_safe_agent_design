@@ -16,6 +16,7 @@ import Trial.Analyst.VersionsErrorModel
 import Trial.Analyst.VersionsErrorWay
 import Trial.Analyst.VersionsWeightError
 import Trial.Analyst.VersionsWeightGac
+import Trial.Analyst.VersionsWeightSharpness
 import Trial.Analyst.VersionsLawReading
 import Trial.Analyst.VersionsLawReadingEx
 import Trial.Aspiration.RuleCounter
@@ -563,6 +564,7 @@ import Trial.Power.Axioms.RoughIndependentBitRepeatedWait
 import Trial.Power.Axioms.RoughIndependentBitSoftWait
 import Trial.Power.Axioms.RoughSoftWaitObstruction
 import Trial.Power.Axioms.RoughSoftWaitContraction
+import Trial.Power.Axioms.RoughSoftWaitBoundary
 import Trial.Power.Axioms.RoughSoftWaitStationary
 import Trial.Power.Axioms.RoughSoftWaitLimits
 import Trial.Power.Axioms.RoughSoftWaitRecurrence
