@@ -1817,6 +1817,8 @@ import Trial.Rules.FleetAddUp
 import Trial.Rules.FleetAnswers
 import Trial.Rules.FleetCapture
 import Trial.Rules.FleetCaptureModels
+import Trial.Rules.FleetCaptureMoving
+import Trial.Rules.FleetCaptureMovingModels
 import Trial.Rules.FleetChecker
 import Trial.Rules.FleetDomination
 import Trial.Rules.FleetHelp

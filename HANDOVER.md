@@ -63,7 +63,7 @@ fails and go on with another point. Each commit message names the item below, or
    | 18 wishes that change | `FleetWishes.lean` | swarm |
    | 19 try it in stages | `FleetStages.lean` | swarm |
    | 13 what a robot keeps secret costs power | `FleetSecrets.lean`, `FleetSecretsPaid.lean` | the older session: done |
-   | 16 an attacker who moves | `FleetCaptureMoving.lean` | **the older session** |
+   | 16 an attacker who moves | `FleetCaptureMoving.lean`, `FleetCaptureMovingModels.lean`, `FleetCaptureMovingPersons.lean` | the older session: (a) and (c) done, **(b) what each person keeps is under way** |
 
    First the statement with all its parts, tested on small cases, then the proof. A false statement
    goes with its counterexample into "Answers". Use the real objects where the task names them
@@ -132,16 +132,19 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   of the section above.
 - **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
   in, `MAP.md` and the declaration browser, and the section above, which it renews every three
-  hours. It writes Lean only in files that it names here: now **`FleetCaptureMoving.lean`** in
-  `Trial/Rules/` (task 16 of the report on fleets). Finished today: `FleetChecker`, `FleetModels`,
-  `FleetKnowledge`, `FleetTransfers`, `FleetWorlds`, `FleetWhole`, `FleetCapture`,
-  `FleetCaptureModels`, `FleetSecrets` and `FleetSecretsPaid` in `Trial/Rules/`. Section 15 of the private paper draft (`parts/10z-two-rates.tex`) is free: please
-  add to it only what a reader would miss. This session has a weekly limit, the swarm has none.
+  hours. It writes Lean only in files that it names here: now **`FleetCaptureMovingPersons.lean`** in
+  `Trial/Rules/` (task 16(b) of the report on fleets). Finished today, all in `Trial/Rules/`:
+  `FleetChecker`, `FleetModels`, `FleetKnowledge`, `FleetTransfers`, `FleetWorlds`, `FleetWhole`,
+  `FleetCapture`, `FleetCaptureModels`, `FleetCaptureMoving`, `FleetCaptureMovingModels`,
+  `FleetSecrets` and `FleetSecretsPaid`. Section 15 of the private paper draft
+  (`parts/10z-two-rates.tex`) is free: please add to it only what a reader would miss. This session
+  has a weekly limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
   `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9`, `f6d3aeea`, `0269392d`, `0a9b2a96`,
-  `da9ae7a8`, `79c7fe93`, `91a2b4c1`, `6fe4c62d`, `f23ae0c3`, and `93a80f02` together with the
-  files of task 13 (2 January, 19:12 UTC: 28031 declarations in `SafeAgents`, 81755 in `Trial`).
+  `da9ae7a8`, `79c7fe93`, `91a2b4c1`, `6fe4c62d`, `f23ae0c3`, `93a80f02` together with the files of
+  task 13, and `260ea8fe` together with the first two files of task 16 (2 January, 19:34 UTC: 28031
+  declarations in `SafeAgents`, 81892 in `Trial`).
   `MAP.md` and the declaration browser are at `f23ae0c3`.
 - **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
   sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module

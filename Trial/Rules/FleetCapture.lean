@@ -44,8 +44,8 @@ of this project.
 What is still asked: it has to be said beforehand which robots may be taken over together, for
 example at most two. If all robots have the same weak point, whoever finds it can take over all of
 them. Then the number in the table is the greatest harm that the whole fleet can do, and no account
-lowers it. A robot that has been taken over counts as lost: how to win it back is not dealt with
-here.
+lowers it. Here a robot that has been taken over counts as lost. `FleetCaptureMoving.lean` is about
+robots that are won back, and about an attacker who then moves on to other ones.
 -/
 
 namespace SafeAgents
