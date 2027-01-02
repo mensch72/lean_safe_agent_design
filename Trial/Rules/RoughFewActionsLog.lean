@@ -1,22 +1,25 @@
 import Trial.Rules.RoughFewActions
 import Trial.Rules.RoughCapThreeExponentLimit
+import Trial.Rules.RoughMenuGeneralLeast
 
 /-!
 # Few actions: an error grows in one step by at most about half the logarithm of their number
 
 If the robot may have any number of actions, an error in the counts of the actions can grow by the
 factor `2 s − 1` in one step, where `s = β/η` is the exponent of the tilted mean. This has no bound
-if `η` is small. `Trial/Rules/RoughFewActions.lean` has the exact factor `sharpMenuConstant K s` for a
-robot with at most `K ≥ 2` actions. This file says how large it is, with `a = ln (K − 1)`:
+if `η` is small. `Trial/Rules/RoughFewActions.lean` has the exact factor `sharpMenuConstant K s`
+for a robot with at most `K ≥ 2` actions. This file says how large it is, with `a = ln (K − 1)`:
 
 * **`sharpMenuConstant_le_log`**: it is at most `6/5 + a/2`, for every exponent. So a large ratio
-  `β/η` does little harm if the robot has few actions. For two actions the error grows by less than a
-  fifth in each step.
+  `β/η` does little harm if the robot has few actions. For two actions the error grows by less than
+  a fifth in each step.
 * `le_sharpMenuConstant_log`: it is at least `s a/(2 (s − 1) + a)`, which tends to `a/2` for large
   exponents. So the logarithm is needed.
-* **`evenBoundsAtMost_log`**: whole plays. If all moves of a situation take equally long and the robot
-  has at most `K` actions, the error of the long-term level grows with each move by at most the
-  greater one of the factors `1 + 2β` and `6/5 + a/2`, whatever `η` is.
+* **`evenBoundsAtMost_log`**: whole plays. If all moves of a situation take equally long and the
+  robot has at most `K` actions, the error of the long-term level grows with each move by at most
+  the greater one of the factors `1 + 2β` and `6/5 + a/2`, whatever `η` is.
+* `leastInf_eq_selfPace_of_log_le`: if `6/5 + a/2 ≤ 1 + 2β`, the least bounds are `(1 + 2β)^n ε₀`,
+  again whatever `η < β` is.
 
 **The proof.** In `excess (K − 1) s t` the two shares differ by at most a quarter of `−ln t`
 (`share_sub_le`). This gives the part `a/4`. What is left is an excess for two actions with another
@@ -252,5 +255,28 @@ theorem evenBoundsAtMost_log {m : MetricPar} {K : ℕ} {ε₀ : ℝ} (hK : 2 ≤
   · intro t ht hcard b q q' hq hq' hb
     exact (universalMenuBound_iff_sharpMenuConstant_le (by omega) h.le).2
       (sharpMenuConstant_le_log hK h).le Ar ht hcard hq hq' hb
+
+/-- **The least bounds if the robot's rule is decided enough for its number of actions.**
+
+* `m`: the numbers of the metric and of the robot's rule (implicit)
+* `K`: the greatest number of actions (implicit)
+* `ε₀`: how far, in bits, the data of the two models are apart (implicit)
+* `hζ`, `hξ`, `hη`, `hβ`, `hp₀`, `hω`: the exponents, the strength, the yardstick and the robot's
+  discount rate are positive
+* `h0`: `ε₀` is not negative
+* `hK`: there are at least 2 actions
+* `hs`: `η` is less than `β`
+* `h`: `6/5` plus half the logarithm of `K − 1` is at most `1 + 2β`
+
+Then the least bounds for the long-term level and for the power are both `(1 + 2β)^n ε₀` if `n`
+moves are left. They do not depend on `η`. -/
+theorem leastInf_eq_selfPace_of_log_le {m : MetricPar} {K : ℕ} {ε₀ : ℝ} (hζ : 0 < m.ζ)
+    (hξ : 0 < m.ξ) (hη : 0 < m.η) (hβ : 0 < m.β) (hp₀ : 0 < m.p₀) (hω : 0 < m.ωr) (h0 : 0 ≤ ε₀)
+    (hK : 2 ≤ K) (hs : m.η < m.β) (h : 6 / 5 + Real.log (K - 1) / 2 ≤ 1 + 2 * m.β) :
+    LeastInfimum.leastLevelBound m K ε₀ = (fun n => (1 + 2 * m.β) ^ n * ε₀) ∧
+      LeastInfimum.leastPowerBound m K ε₀ = (fun n => (1 + 2 * m.β) ^ n * ε₀) := by
+  have hs1 : 1 < m.β / m.η := (one_lt_div hη).2 hs
+  exact MenuGeneralM7.leastInf_eq_selfPace_of_sharpMenuConstant_le hζ hξ hη hβ hp₀ hω h0 hK hs1.le
+    ((sharpMenuConstant_le_log hK hs1).le.trans h)
 
 end SafeAgents.Rough.FewActions

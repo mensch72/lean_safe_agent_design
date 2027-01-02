@@ -179,13 +179,14 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
     stay, and `11/36` with two bits in each. With many bits the best plan uses them about evenly
     until about the same last date. For `a = 0.8`, `g = 0.9`, `η = 2ζ` and 32 bits half of them are
     used by stay 49, and the best single date is stay 79.
-  * *For all `η` and `ζ` the bits are used at most at a constant rate* **[by hand]**. In every plan
+  * *For all `η` and `ζ` the bits are used at most at a constant rate* **[Lean:
+    `usedBits_le_of_best_rates`, `leastLoss_holds_back`; `IndependentBitsWait.lean`]**. In every plan
     that is not worse than the best single date, at most `(ζ ω_H + ω_r ζ/η) t/ln 2 + c` bits are
     used before the time `t`, where `c` does not depend on the number of bits. So even with use in
     portions the mean wait grows in proportion to the number of bits, and no rates meet Axiom B.
     *Why.* Let `Λ` be minus the logarithm of the loss. Each term of the loss is at most the loss,
-    so `ln V_t ≥ (Λ − ω_r d t)/θ` at each stay `t`. Since `2^(b_t) = (V_t − 1)/(a V_(t+1))`, the bits
-    used from stay `t` on are, times `ln 2`, at least `ln V_t + ζ ω_H d (T − t)` minus a constant,
+    so `ln V_t ≥ (Λ − ω_r d t)/θ` at each stay `t`. Since `2^(b_t) = (V_t − 1)/(a V_(t+1))`, the
+    bits used from stay `t` on are, times `ln 2`, at least `ln V_t + ζ ω_H d (T − t)` minus a constant,
     where `T = Λ/(ω_r d)`. And `Λ` is at least `b ln 2` divided by `1/θ + ζ ω_H/ω_r`, minus a
     constant, since the best single date has a loss that small.
 * *Levelling off* (numbers only for `η = ζ`). If the bits level off with the amount that is used at
@@ -199,6 +200,8 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
   power as soon as it has about `ρ` times as many bits as the other options. So "at most the share
   `β` is held back" and "no promise of up to `q` times the other power is worth all later power"
   hold together for `q ≤ η ω_H/ω_r ≤ β/(1 − β)`.
+* *These are plans.* How long a robot waits that decides in each stay anew is another question, with
+  another answer: a bounded time if `β < η`, and often an exponential one otherwise (Section 8).
 * *But the rest is power on paper:* it is the promise of a release in the far future. So a wait in
   years has to be limited by the rule, not by the rates, for example by a limit on the loss of what
   people can do within a fixed time, such as the next year.
@@ -303,9 +306,38 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
   At the start nobody has counted on anything yet, so a release has no merit from the past. A robot
   that makes a new plan at each moment never opens the stock. Our rules decide step by step and
   foresee their own later choices. If `a + g > 1`, so for all short stays, such a robot puts off the
-  release of a small asset by one stay whenever it expects to release it then **[by hand]**. How
-  long the asset then stays closed is open. For a single person's pleasures this is known: people
-  put them off, because looking forward to them is worth something (Loewenstein 1987).
+  release of a small asset by one stay whenever it expects to release it then **[by hand]**. For a
+  single person's pleasures this is known: people put them off, because looking forward to them is
+  worth something (Loewenstein 1987).
+* *How long the soft rule then really waits* **[2 January 2027; by hand; numbers:
+  `tools/rates/soft_wait.py`]**. Let a resource open `b` independent bits once. In each stay the
+  robot releases it or holds it back, with chances in proportion to `2^(β L)`, and it foresees its
+  own later choices. Then the wait has little to do with the best date of Section 4. Let `s = β/η`.
+  * **If `β < η`, the mean wait is bounded, and the bound does not depend on `b`.** For two rates of
+    1 % a year, `ζ = η = 2` and stays of 20 years it is 1.2 stays for `s = 0.5` and 1.5 stays for
+    `s = 0.9`, for any number of bits.
+  * **If `β > η` and the stays are long, it grows exponentially with the bits**, about like
+    `2^(β b/(ζ (1 + β)))` stays. "Long" means `g^s (s − 1)^(s − 1)/s^s < 1 − g`, for large `s` about
+    `s ω_r d > 0.28`. For stays of 20 years and `s = 3` it is 1.6, 6.5, 32 and 118 stays for 4, 8,
+    12 and 16 bits.
+  * If `β > η` and the stays are short, both happen: a quick release keeps itself up, but so does a
+    slow one. For stays of one year and `s = 10` the mean wait is 1.2 stays for 4 and for 8 bits,
+    and 301 and 1501 stays for 12 and 16 bits.
+
+  *Why.* Let `ℓ_r` and `ℓ_h` be the losses after a release and after holding back, and `p` the
+  chance of a release, so `p/(1 − p) = (ℓ_h/ℓ_r)^s`. With many bits the count is large as long as
+  `p` is not tiny, and then `ℓ_h/ℓ_r` is nearly `R = g p/(1 − g (1 − p))` if `p` is the same in all
+  stays. For `s < 1` the equation `p/(1 − p) = R^s` has exactly one solution `p > 0`. For `s > 1` it
+  has one only if the stays are not long in the sense above. Otherwise `p` falls until the promise
+  itself is in doubt. Then `ℓ_h` is about the count `2^b p^ζ` to the power `−η/ζ`, so `p^(1 + β)` is
+  about `2^(−β b/ζ)`.
+
+  *A proof of the first part.* Let `n` stays be left, `R_n = ℓ_h/ℓ_r`, and `C = (1 − a)^(−θ) + g`.
+  One more stay makes `ℓ_r` greater by at most the factor `C`, and `ℓ_h` is at least `g` times the
+  mean loss of the next stay. So `R_n ≥ (g/C) (R_(n−1) + R_(n−1)^s)/(1 + R_(n−1)^s)`. For `s < 1`
+  and `r_n = min(1, R_n)` this gives `r_n ≥ κ r_(n−1)^s` with `κ = g/(2C)`, so
+  `r_n ≥ κ^(1/(1 − s))` for all `n`. This does not depend on `b`, nor on how the count treats
+  chance.
 * *Options that are hardly ever used.* An option that is used with the probability `p` counts in
   full before, and its later loss counts with the weight `p` only. So the loss in the case of use
   can be `1/p` times as great.

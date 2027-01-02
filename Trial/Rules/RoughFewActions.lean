@@ -3,8 +3,8 @@ import Trial.Rules.RoughCapThreeVariational
 /-!
 # How fast errors can grow in one step if the robot has few actions: the exact constant
 
-If the model is only roughly right, an error in the counts of the actions passes into the tilted mean
-over the robot's menu (`tiltedMean`), and for an exponent `s > 1` it can grow there. The least
+If the model is only roughly right, an error in the counts of the actions passes into the tilted
+mean over the robot's menu (`tiltedMean`), and for an exponent `s > 1` it can grow there. The least
 factor that works for all menus of at most `K` actions is `sharpMenuConstant K s`
 (`Trial/Rules/RoughCapThreeSharpBudget.lean`). This file computes it for every `K ≥ 2` and every
 real `s > 1`.
@@ -15,19 +15,20 @@ real `s > 1`.
   `excess N s t = (s − 1) N t^(s−1)/(1 + N t^(s−1)) − s N t^s/(1 + N t^s)`.
 * `sharpMenuConstant_eq_sSup`: the same with the least upper bound over `0 < t < 1`.
 * `sharpMenuConstant_le_iff` and `menuMeanBound_iff`: a factor `c` works if and only if
-  `1 + 2 · excess (K − 1) s t ≤ c` for all these `t`. So each numerical bound is an inequality in one
-  variable.
-* `le_coeffSum_worstMenu`: the worst menu has one action with the count 1 and `K − 1` equal ones with
-  the count `1/t`.
+  `1 + 2 · excess (K − 1) s t ≤ c` for all these `t`. So each numerical bound is an inequality in
+  one variable.
+* `le_coeffSum_worstMenu`: the worst menu has one action with the count 1 and `K − 1` equal ones
+  with the count `1/t`.
 * `tendsto_sharpMenuConstant`: with many actions the factor tends to `2 s − 1`. How large it is for
   few actions: `Trial/Rules/RoughFewActionsLog.lean`.
 
 **The proof.** The factor is the greatest sum `∑ |c_a|` of the coefficients
-`c_a = s d_a − (s − 1) n_a`, where `d` and `n` are the weights of the menu with the exponents `−s` and
-`1 − s` (`sharpMenuConstant_eq_sSup_canonicalCoeffValues`). The coefficients add up to 1, so the sum
-is `1 + 2 ((s − 1) n(A) − s d(A))`, where `A` are the actions with a negative coefficient. These are
-at most `K − 1`. For a given ratio of the sums of `q^(1−s)` inside and outside `A`, the weight `d(A)`
-is least if the actions in `A` are equal (power means) and there is only one action outside.
+`c_a = s d_a − (s − 1) n_a`, where `d` and `n` are the weights of the menu with the exponents `−s`
+and `1 − s` (`sharpMenuConstant_eq_sSup_canonicalCoeffValues`). The coefficients add up to 1, so
+the sum is `1 + 2 ((s − 1) n(A) − s d(A))`, where `A` are the actions with a negative coefficient.
+These are at most `K − 1`. For a given ratio of the sums of `q^(1−s)` inside and outside `A`, the
+weight `d(A)` is least if the actions in `A` are equal (power means) and there is only one action
+outside.
 -/
 
 namespace SafeAgents.Rough.FewActions
@@ -38,8 +39,8 @@ open SafeAgents SafeAgents.Rough
 open SafeAgents.Rough.FiniteMenuCap
 open SafeAgents.Rough.Cap3.SharpBudget SafeAgents.Rough.Cap3.VariationalM10
 
-/-- **Half of what one action beside `N` equal ones adds to the factor 1.** The single action has the
-count 1, each of the others the count `1/t`.
+/-- **Half of what one action beside `N` equal ones adds to the factor 1.** The single action has
+the count 1, each of the others the count `1/t`.
 
 * `N`: the number of the equal actions, as a real number
 * `s`: the exponent, the ratio `β/η` of the robot's rule
@@ -264,7 +265,8 @@ lemma exists_excess_pos {N : ℝ} (hN : 0 < N) {s : ℝ} (hs : 1 < s) :
     div_le_div_of_nonneg_left (by positivity) (by positivity) (by nlinarith)
   have a2 : N * (t * w) / (1 + N * (t * w)) ≤ N * (t * w) :=
     div_le_self (by positivity) (by nlinarith [mul_pos hN (mul_pos t0 w0)])
-  have a3 : (s - 1) * (N * w / (1 + N)) - s * (N * (t * w)) = N * w * ((s - 1) / (2 * (1 + N))) := by
+  have a3 : (s - 1) * (N * w / (1 + N)) - s * (N * (t * w)) =
+      N * w * ((s - 1) / (2 * (1 + N))) := by
     rw [ht]
     field_simp
     ring
@@ -497,7 +499,8 @@ section Constant
 * `hs`: it is greater than 1
 
 There is a `t` between 0 and 1 at which `excess (K − 1) s` is positive and at least as great as at
-every other `u > 0`, and the least factor `sharpMenuConstant K s` is `1 + 2 · excess (K − 1) s t`. -/
+every other `u > 0`, and the least factor `sharpMenuConstant K s` is
+`1 + 2 · excess (K − 1) s t`. -/
 theorem sharpMenuConstant_eq {K : ℕ} (hK : 2 ≤ K) {s : ℝ} (hs : 1 < s) :
     ∃ t ∈ Set.Ioo (0 : ℝ) 1, 0 < excess (K - 1) s t ∧
       (∀ u : ℝ, 0 < u → excess (K - 1) s u ≤ excess (K - 1) s t) ∧
@@ -542,8 +545,8 @@ theorem sharpMenuConstant_eq_sSup {K : ℕ} (hK : 2 ≤ K) {s : ℝ} (hs : 1 < s
 * `c`: a factor (implicit)
 * `hs`: the exponent is greater than 1
 
-The least factor is at most `c` if and only if `1 + 2 · excess (K − 1) s t ≤ c` for all `t` between 0
-and 1. -/
+The least factor is at most `c` if and only if `1 + 2 · excess (K − 1) s t ≤ c` for all `t` between
+0 and 1. -/
 theorem sharpMenuConstant_le_iff {K : ℕ} (hK : 2 ≤ K) {s c : ℝ} (hs : 1 < s) :
     sharpMenuConstant K s ≤ c ↔ ∀ t ∈ Set.Ioo (0 : ℝ) 1, 1 + 2 * excess (K - 1) s t ≤ c := by
   obtain ⟨t, ht, _, hmax, h⟩ := sharpMenuConstant_eq hK hs
@@ -558,8 +561,8 @@ theorem sharpMenuConstant_le_iff {K : ℕ} (hK : 2 ≤ K) {s c : ℝ} (hs : 1 < 
 * `c`: a factor (implicit)
 * `hs`: the exponent is greater than 1
 
-If the counts of the actions are wrong by at most `b` bits, the tilted mean over each menu of at most
-`K` actions is wrong by at most `c b` bits, for all `b` (`MenuMeanBound`), if and only if
+If the counts of the actions are wrong by at most `b` bits, the tilted mean over each menu of at
+most `K` actions is wrong by at most `c b` bits, for all `b` (`MenuMeanBound`), if and only if
 `1 + 2 · excess (K − 1) s t ≤ c` for all `t` between 0 and 1. -/
 theorem menuMeanBound_iff {K : ℕ} (hK : 2 ≤ K) {s c : ℝ} (hs : 1 < s) :
     MenuMeanBound (Fin K) K s c ↔ ∀ t ∈ Set.Ioo (0 : ℝ) 1, 1 + 2 * excess (K - 1) s t ≤ c :=
@@ -598,7 +601,8 @@ theorem tendsto_sharpMenuConstant {s : ℝ} (hs : 1 < s) :
   have toZero : Filter.Tendsto (fun K : ℕ => ((K : ℝ) - 1) ^ (-δ)) Filter.atTop (nhds 0) :=
     (tendsto_rpow_neg_atTop δ0).comp toTop
   have low : Filter.Tendsto (fun K : ℕ => 1 + 2 * ((s - 1) * (1 / (1 + ((K : ℝ) - 1) ^ (-δ))) -
-      s * (((K : ℝ) - 1) ^ (-δ) / (1 + ((K : ℝ) - 1) ^ (-δ))))) Filter.atTop (nhds (2 * s - 1)) := by
+      s * (((K : ℝ) - 1) ^ (-δ) / (1 + ((K : ℝ) - 1) ^ (-δ))))) Filter.atTop
+      (nhds (2 * s - 1)) := by
     have h1 : Filter.Tendsto (fun K : ℕ => 1 + ((K : ℝ) - 1) ^ (-δ)) Filter.atTop (nhds (1 + 0)) :=
       tendsto_const_nhds.add toZero
     have h2 := ((((tendsto_const_nhds (x := (1 : ℝ))).div h1 (by norm_num)).const_mul (s - 1)).sub

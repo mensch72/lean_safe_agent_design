@@ -455,6 +455,7 @@ Trial/Power/Axioms/FirstPRound	needed		the repair is `FirstTheoremPRoundMeanNonn
 Trial/Power/Axioms/FirstPRoundPaper	needed		its two hypotheses are theorems now, so the claim is false outright; uses FirstPRound
 Trial/Power/Axioms/FirstTRound	needed		the repair is `FirstTheoremTRoundSC` in SafeAgents/Power/Axioms/FirstTSC.lean
 Trial/Power/Axioms/FirstTheorems	tools		states three claims: two refuted in FirstIPVerdictUncond, one proved in FirstIP34E
+Trial/Power/Axioms/IndependentBitsWait	verdicts		independent bits: every least-loss plan, also one in portions, uses them at most at a constant rate, so no two rates bound the wait
 Trial/Power/Axioms/PaperP	verdicts
 Trial/Power/Axioms/PaperT8b	verdicts		a corollary of `PaperTLTerminal` in Findings
 Trial/Power/Axioms/Parallel	tools		its two claims hold emptily; the later form is `FirstTheoremIPZFaithful`

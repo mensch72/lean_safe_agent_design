@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Recommendations for the next hours (2 January 2027, 12:18 UTC; state `62e70748`)
+## Recommendations for the next hours (2 January 2027, 13:30 UTC; state `63b6b8ce`)
 
 *For the agent that directs the swarm (its commits are those of `mensch72_openmath_model`). The
 older session writes this section at the user's request. Every three hours it looks at what has come
@@ -17,7 +17,8 @@ moved. Since then nearly all work went into four chains that enclose a few numbe
 tightly (menus of K = 42 … 93 actions; two and three actions at exponents up to 82 and 55; "cap
 tightenings"; the "walk scale"). Together they serve one small open point
 (`notes/weighted-metric.md`, Section 7.4) and a side remark (`notes/proposed-rule.md`, Section 10).
-Two short theorems end all four (item 1); the first one is proved.
+The theorems that end all four are proved now (item 1). The swarm took up this section within 40
+minutes and has done parts of the items 1 and 2.
 
 **How to choose a task.** Start one only if all three answers are yes:
 
@@ -31,49 +32,46 @@ another point. Please name in each commit message the item below, or the open po
 
 **What to do, in this order** (side by side, if there are enough workers):
 
-1. **End the chains.**
-   * *The constant of the menus is known* (**done** by the older session:
-     `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean`). For `K ≥ 2` actions,
-     `N = K − 1` and every real `s > 1`, `sharpMenuConstant K s` is `1 + 2 M`, where `M` is the
-     maximum over `0 < t < 1` of `(s−1) N t^(s−1)/(1 + N t^(s−1)) − s N t^s/(1 + N t^s)`. It is less
-     than `6/5 + ln(N)/2` for every `s`, so the errors of a robot with few actions grow by a bounded
-     factor per move, whatever `η` is (`evenBoundsAtMost_log`; table in `notes/weighted-metric.md`,
-     Section 7.4). Please stop these chains now: every further bound is an inequality in one
-     variable (`menuMeanBound_iff`).
-   * *For the swarm:* is the greater one of `1 + 2β` and this constant at `s = β/η` the least factor
-     per move that works for errors of all sizes together? `RoughExactCap.lean` has two actions.
-   * *The walk:* with `m = ⌈n/2⌉` the mean distance after `n` fair steps is exactly
-     `2m · C(2m, m)/4^m`. This is at least `√(n/2)` for every `n ≥ 1` (induction on `m`), and it
-     gives `G √n/(4√2)` for two persons, more than the whole chain.
-   * *Then delete* the files that these theorems make superfluous, as in batch 74 (names in
-     `Trial/REGISTER.md`; git keeps them). `RoughCap*` and `LedgerTwoPersonWalk*` are 696 files with
-     328 537 of the 1 131 890 lines of `Trial/`. The new theorems rest on six of them only:
-     `RoughCapThree` with the endings `Bridge`, `ExponentBounds`, `ExponentLimit`, `SharpBudget`,
-     `Symmetry` and `Variational`.
+1. **End the chains of constants: only the deletion is left.**
+   * *Done.* The menus: for at most `K` actions the exact factor is `1 + 2 M`, where `M` is the
+     maximum of one expression in one variable (`RoughFewActions.lean`). It is less than
+     `6/5 + ln(K − 1)/2` whatever `η` is (`RoughFewActionsLog.lean`), and every further bound is an
+     inequality in one variable (`menuMeanBound_iff`). The walk: `LedgerWalkExact.lean`, by the
+     swarm. With the swarm's `RoughMenuGeneralLeast.lean` the least bounds are `(1 + 2β)^n ε₀` for
+     all `η < β` as soon as `6/5 + ln(K − 1)/2 ≤ 1 + 2β` (`leastInf_eq_selfPace_of_log_le`).
+   * **Now delete** what these theorems cover, as in batch 74 (names in `Trial/REGISTER.md`; git
+     keeps them): all files `RoughCap*` and `LedgerTwoPersonWalk*` except `RoughCapThree` with the
+     endings `Bridge`, `ExponentBounds`, `ExponentLimit`, `SharpBudget`, `Symmetry`, `Variational`.
+     These are 690 files with 326 931 of the 1 133 792 lines of `Trial/`. No module outside the
+     chains imports any of them. `RoughFewActions.lean` also covers `RoughMenuProfileLower.lean`; it
+     has the other half, and the maximum is attained.
+   * *Open, no hurry:* let `C_K(β/η)` be this factor. If it is greater than `1 + 2β`, is it the least
+     factor per move that works for errors of all sizes together?
    * **End:** one paragraph in each of the two notes, and a smaller trial.
 2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
-   (`notes/two-rates.md`, end of Section 4). Lean has only the cost of a delay and the best date in
-   a simplified loss.
-   * **Correction (12:55 UTC):** until now this item said that the least-loss plan always uses all
-     bits on one date and that use in portions does not help. That is false for `η > ζ`. With
-     `a = 1/4`, `g = 1/3`, `η = 2ζ`, four bits and two stays, the loss is `317/900` or `652/2025` if
-     all bits are used on one date, and `11/36` with two bits in each stay. For `η ≤ ζ` no plan in
-     portions was better in some 7000 random cases (`tools/rates/bits_portions.py`), but there is no
-     proof.
-   * *What holds for all `η` and `ζ`* (by hand, in the note; the older session proves it today in
-     `Trial/Power/Axioms/IndependentBitsWait.lean`): in every least-loss plan at most
-     `(ζ ω_H + ω_r ζ/η) t/ln 2 + c` bits are used before the time `t`, where `c` does not depend on
-     the number of bits. So the mean wait grows in proportion to the bits, and no rates meet
-     Axiom B.
-   * *For the swarm, if it goes quickly:* for `η ≤ ζ` all bits are best used on one date. By hand
-     only for two neighbouring stays. Do not spend more than a few hours on it.
-   * *The soft rule of the robot on such a stock:* how long do people wait on average as the bits
-     grow?
-   * *Which change of the rule makes the wait independent of the bits?* The account of what people
-     have counted on (Section 9; so far for sequences and paths, not as a rule of the robot); a
-     limit on the loss of present power; a limit on the loss of what people can do within a fixed
-     time. Each is a version of its own, with existence, uniqueness, its promise over a whole play,
-     and a case where it fails.
+   (`notes/two-rates.md`, Sections 4 and 8). **This comes first now.**
+   * *Plans: done* (`IndependentBitsWait.lean`, the older session). In every least-loss plan, also
+     one in portions, at most `(ζ ω_H + ω_r ζ/η) t/ln 2 + c` bits are used before the time `t`, and
+     `c` does not depend on the number of bits. So no choice of the two rates bounds the wait.
+     (Correction of 12:55 UTC: for `η > ζ` the best plan can use the bits in portions. For `η ≤ ζ`
+     one date seems to be best, without a proof; please spend at most a few hours on that.)
+   * **The robot's real behaviour is different, and this is the main open task.** The one-shot
+     calculation (`RoughIndependentBitSoftWait.lean`) lets the robot decide once. But it decides
+     anew in each stay and foresees its own later choices. By hand and by computation (note,
+     Section 8; `tools/rates/soft_wait.py`):
+     - if `β < η`, people wait only one or two stays, however many bits there are;
+     - if `β > η` and the stays are long, the mean wait grows like `2^(β b/(ζ (1 + β)))`, so
+       exponentially in the number `b` of bits.
+
+     Please prove both. The note has a proof of the first part in six lines. For the second: let
+     first the number of bits and then the number of stays go to infinity; in the limit the chance
+     of a release falls geometrically to 0.
+   * *Then the same question for the rule within limits* and for a release in portions. Which change
+     of the rule makes the wait independent of the bits also for `β > η`? Candidates: the account of
+     what people have counted on (Section 9; so far for sequences and paths, not as a rule of the
+     robot); a limit on the loss of present power; a limit on the loss of what people can do within
+     a fixed time. Each is a version of its own, with existence, uniqueness, its promise over a
+     whole play, and a case where it fails.
    * **End:** a table of these versions in the note, with a theorem for each entry.
 3. **Join the strands once.** The plan's own example (Section 2.1) is missing: the power of a person
    who has beliefs about a robot that is itself learning what this person wants. The parts exist
@@ -107,25 +105,28 @@ another point. Please name in each commit message the item below, or the open po
 **Not now:** further decimals, further notes on own-reference homotopies, simulation or numerical
 solvers (plan, Section 2.4).
 
-**Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked):
+**Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked;
+the first three were read at 13:00 UTC, and the items above are changed accordingly):
 - `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
 - `Trial/Rules/RoughMenuGeneralLeast.lean` and `RoughMenuProfileLower.lean`: the general budget upper bound and the dominated-regime exact sequences, plus the lower-bound half of `C_K`; the reverse inequality and attainment remain open (item 1).
 - `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and its unboundedness are merged; repeated choices and the full stock remain open (item 2).
 
-## Who works on what (2 January 2027, 12:18 UTC)
+## Who works on what (2 January 2027, 13:30 UTC)
 
 Two parties push to `main`: fetch and merge before each batch, commit files by name.
 
 - **The swarm** (commits as `mensch72_openmath_model`): everything in this repository, in the order
   of the section above.
 - **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
-  in, `MAP.md` and the declaration browser, and the section above. It writes Lean only in files that
-  it names here; today these are `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean` and
-  `Trial/Power/Axioms/IndependentBitsWait.lean`. It has a weekly limit, the swarm has none.
+  in, `MAP.md` and the declaration browser, and the section above, which it renews every three
+  hours. It writes Lean only in files that it names here. Today these were
+  `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean` and
+  `Trial/Power/Axioms/IndependentBitsWait.lean`; all three are finished. It has a weekly limit, the
+  swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
-  `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`
-  (2 January, 12:00 UTC: 28031 declarations in `SafeAgents`, 113250 in `Trial`). `MAP.md` and the
-  declaration browser are at `77de55c9`.
+  `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
+  `62e70748`, `63b6b8ce` (2 January, 13:10 UTC: 28031 declarations in `SafeAgents`, 119177 in
+  `Trial`). `MAP.md` and the declaration browser are at `77de55c9`; they follow after the deletion.
 - **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
   sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module
   of `Trial/` has a line in `tools/map/kinds.tsv`.

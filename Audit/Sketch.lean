@@ -521,6 +521,7 @@ import Trial.Power.Axioms.FirstTheorems
 import Trial.Power.Axioms.FixedStateValueScale
 import Trial.Power.Axioms.GeneralNoBanBoxTruncation
 import Trial.Power.Axioms.IndependentBitReleaseTime
+import Trial.Power.Axioms.IndependentBitsWait
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
