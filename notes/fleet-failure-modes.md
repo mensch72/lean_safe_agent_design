@@ -85,6 +85,24 @@ All **[Lean]**. `A_ij` is the allowance of robot `i` in the account `j`.
 | *What the robots know and the checkers do not.* With mean prices `b` hidden bits can multiply this bound by `2^b`, and by no more. If each checker takes the greatest price over all situations that look the same to it, the factor is gone. | `Told.harm_le_of_signals`, `Boxes.attained`; `Prices.Tested.harm_le_of_views` |
 | *Day after day* one allowance is enough, if the accounts are carried over. With constant strengths of the limits no promise lasts. | `Series.Fine.happens_le`; `Vase.no_promise` |
 | *People can rely on it.* A robot that tosses a coin between two equally good doors has to pay for the toss. Otherwise nearly all power could go. | `Doors.toss_costs`; `Doors.power_is_gone` |
+| *Power that others could take (task 4, in part).* Can a limit see what a group could do, rather than only what it is expected to do? For a finite nonempty family `M κ` with a common frame, if the same affordable behaviour pays the greatest charge over `κ`, then every `κ` and person `h` satisfies `(1 − A_h) V^κ_plan ≤ V^κ_real`, where `A_h = ∑_i u_ih m_ih`, `V^κ_plan = (M κ).V (OpenHier.keepTo d) h s`, and `V^κ_real = (M κ).realV (Team.spent f) (Team.lots f) h s m`. A finite worst/expected mixture inherits the same share for `0 ≤ t ≤ 1` and `A_h ≤ 1`. For capture, paying the rises of a worst capture value `N_F` gives `endMem harmEnd ≤ N_F(s) + ∑_i u_ij m_ij`; with worst-policy witnesses for all capture sets and payment of the uniform fleet charge, the same inequality holds for each `F` with `card F ≤ n`, using that `F`'s `N_F`. These capture bounds still assume `WorstCapture` and do not yet allow a takeover time depending on history. | `person_ge_all_conduct`; `mixedValue_ge`; `captureValue_accounts`; `fleetValue_accounts`; `takeover_le_captureValue` |
+| *One person and a crowd (task 9).* Can a limit on the sum let one person lose everything? Yes. For `N ≥ 1`, common initial power `P`, one person at `0`, and all others at `P + g`, a decreasing `φ` permits a non-rise exactly when `N ≥ 1 + (φ(0) − φ(P))/(φ(P) − φ(P + g))`, assuming `0 ≤ P` and `φ(P + g) < φ(P)`. For `φ(x) = 2^(−ξx)`, `ξ > 0`, and `g > 0`, the threshold is `1 + (2^(ξP) − 1)/(1 − 2^(−ξg))`. For the same exponential potential with `ξ > 0` and `g ≥ 0`, a non-rise bounds the loss by `P − Q ≤ (1/ξ) log₂(N − (N − 1)2^(−ξg))`, and the bound is attained. At zero allowance, per-person limits say exactly `X_h ≤ Y_h` for every `h` (planned `X`, resulting `Y`); adding the sum limit changes nothing, while the sum alone allows the checked three-person transfer. For positive `X`, total loss `(1 − A)X ≤ 0` is allowed exactly when `A ≥ 1`. | `crowd_nonrise_iff`; `exp_crowd_nonrise_iff`; `exp_loss_le`; `exp_loss_attained`; `eachLimit_zero_iff`; `bothLimit_zero_iff`; `eachLimit_total_loss_iff`; `sumLimit_allows_crowd_transfer` |
+| *When single limits add up (task 10).* When do individual charges cover joint damage? For `T ⊆ S`, require `D(S) − D(T) ≤ ∑_(i∈S∖T) c_i`. Final-set charges `c_i = D(S) − D(S.erase i)` cover every such rise exactly if `D` is supermodular; present-set charges `c_i = D(T ∪ {i}) − D(T)` cover every such rise exactly if `D` is submodular. Arrangement charges `max 0 (max {D(A ∪ {i}) − D(A) | i ∉ A})` always cover, without modularity or nonnegativity assumptions on `D`. The checked examples give zero present-set charges when at least two robots are required, and zero final-set charges for the two-robot door, while damage rises by one. The separate team corollary is `endMem harmEnd ≤ harmChance(plan) + ∑_i u_i,harm m_i,harm` under its affordability and payment hypotheses. | `coversGiven_iff_supermodular`; `coversHere_iff_submodular`; `coversArranged_always`; `allNeededDamage_nobody_charged`; `doorDamage_bool_nobody_charged`; `affords_harmChance_le_plan_add_accounts` |
+
+The new team formulas are conditional, not unconditional promises. Across the team results, the
+source hypotheses include finite robots, decidable robot and action equality, lawful and sound
+hierarchies, valid orders, positive `ξ` and `η`, a plan on the menus, nonnegative account units,
+affordability and payment, `δ < 1`, initial per-person account sums at most `δ`, and `m ≤ m₀`
+componentwise where those arguments occur. The person formula additionally uses finite nonempty
+people and conducts and common frames. The two capture account bounds require `T.Ok`,
+`T.hier.Sound`, decidable situation equality, their stated harm-account payment and `m ≤ m₀`,
+and the stated worst-capture witness; the uniform version requires witnesses for all capture
+sets. The fixed-situation comparison instead uses its stated `WorstCapture` and `CaptureLaws`
+hypotheses. Here `endMem harmEnd` abbreviates
+`T.hier.endMem (fun m s _ => Team.spent f m s) (Team.lots f) (T.robot o).harmEnd s m`,
+`harmChance(plan)` abbreviates `(T.robot o).harmChance (OpenHier.keepTo d) s`, and `N_F` is the
+chosen `captureValue T o F w d`. The two set-charge characterizations need only decidable
+equality of robot names; the arrangement maximum also uses a finite robot type.
 
 ## 4. What can go wrong
 
@@ -96,19 +114,65 @@ has to deliver it (Section 5); **other**: it needs other solutions. The lists of
 
 ### 4.1 The limits do not measure what matters
 
-1. **A crowd pays for one person** (proved with accounts for each person; task 9). "No loss for all"
-   permits that one person loses everything if enough others gain a little. With ξ = 2 it takes 760
-   million who gain 0.001 bits. Those who gain can be the principals, and whoever has no robot pays.
-   An account for each person prevents it. **[normative]** who gets one, and how much it holds.
-2. **Power that others could take away** (task 4). The fleet gives a group, such as owners,
-   overseers or a state, the means to block everybody else. If the model does not expect the group
-   to use them, nobody's power falls. For listed harms this gap is closed, since the promise holds
-   for the worst that people may do. For power it is open. Davidson et al. (2025) describe how a few
-   people could seize a state in this way. Pettit (1996) calls it domination: others *can*
-   interfere, whether they do or not.
-3. **Power that the fleet itself could take** (task 4). Year by year the robots gather tools, rights
-   and knowledge. Nobody's power falls, since nobody expects them to misuse these things. But if
-   some robots are taken over, or have learnt other aims, this decides how much damage they can do.
+1. **A crowd pays for one person** (proved for the finite-profile comparison; task 9). Can a
+   limit on the sum allow one person to lose everything? Yes. If everybody starts at `P`, person
+   `i₀` goes to `Q`, and the other `N − 1` people gain `g`, then for decreasing `φ`, `0 ≤ P`,
+   and `φ(P + g) < φ(P)`, the transfer with `Q = 0` is compatible with a non-rise exactly when
+   `N ≥ 1 + (φ(0) − φ(P))/(φ(P) − φ(P + g))`. For `φ(x) = 2^(−ξx)` (`ξ > 0`, `g > 0`) this is
+   `N ≥ 1 + (2^(ξP) − 1)/(1 − 2^(−ξg))`. More generally, for `g ≥ 0`, a non-rise implies
+   `P − Q ≤ (1/ξ) log₂(N − (N − 1)2^(−ξg))`, and `Q = P − (1/ξ) log₂(N − (N − 1)2^(−ξg))`
+   attains equality. At zero allowance, separate per-person accounts are exactly `X_h ≤ Y_h` for
+   all `h`; adding the sum account changes nothing, while the sum alone permits the checked
+   three-person example (`ξ = P = g = 1`, `N = 3`), and the same transfer is impossible for
+   `N = 2`. For the earlier illustration `ξ = 2`, `P = 10`, `g = 0.001`, the threshold is about
+   `7.56911385886 × 10^8`, so the least integer crowd size is `756,911,386` (roughly 760
+   million) **[numerically]**, not as a separate Lean theorem. Those who gain can be the
+   principals, and whoever has no robot pays. **[normative]** who gets an account, and how much
+   it holds. For positive `X`, total loss `(1 − A)X ≤ 0` is allowed exactly when `A ≥ 1`; for
+   nonnegative profiles, larger per-person allowances weaken the restriction. For one-step
+   lotteries with positive planned values, zero person-loss charges say exactly
+   `V_h(plan) ≤ personStep_h` for every `h`; the empty-team whole-play result is the
+   corresponding protective inequality, not a converse. Theorems: `crowd_nonrise_iff`,
+   `exp_crowd_nonrise_iff`, `exp_loss_le`, `exp_loss_attained`, `eachLimit_zero_iff`,
+   `bothLimit_zero_iff`, `eachLimit_total_loss_iff`, `eachLimit_mono`,
+   `all_personLoss_not_positive_iff`, `team_zero_allowance_person_ge`, `expThreshold_small`,
+   `three_person_transfer_eq`, `two_person_transfer_not_nonrise`,
+   `sumLimit_allows_crowd_transfer`, `bothLimit_zero_blocks_crowd_transfer`.
+
+2. **Power that others could take away** (proved in part; task 4). Can the metric notice means
+   that a group—such as owners, overseers or a state—could use against everybody else? This is
+   the domination gap: others *can* interfere, whether they do or not (Pettit 1996; Davidson et
+   al. 2025). For a finite nonempty family of conducts `κ`, with hierarchies `M κ` on a common
+   frame, paying the greatest charge over `κ` makes the per-person promise hold in every listed
+   hierarchy:
+   `(1 − A_h) (M κ).V (OpenHier.keepTo d) h s ≤ (M κ).realV (Team.spent f) (Team.lots f) h s m`,
+   where `A_h = ∑_i u_ih m_ih`. For `0 ≤ t ≤ 1` and `A_h ≤ 1`, the same share applies to the
+   finite mixture of the worst value and one expected conduct `κ₀`. In the separate
+   two-hierarchy algebra, expected loss is `p(V₀ − V₁)` and is zero at `p = 0`; if `V₀ ≥ 0` and
+   `V₁ = 0`, their minimum is `0`. The door example separately proves values `1` and `0` at the
+   last door on a common frame, but these results do not construct the requested one-hierarchy
+   chance-`p` example. This quantifies over a fixed finite family of hierarchies; it does not by
+   itself prove the separate history-dependent takeover theorem for the fleet, and it does not
+   cover an infinite family without further arguments. The exact hypotheses include lawfulness,
+   soundness, valid orders, positive `ξ` and `η`, affordability, payment, and the account
+   bounds. Theorems: `person_ge_all_conduct`, `mixedValue_ge`, `expectedRealV_loss`,
+   `expectedRealV_at_zero`, `worstRealV_eq_zero`, `doors_blocking_values`.
+
+3. **Power that the fleet itself could take** (proved in part; task 4). Can captured robots
+   become more dangerous as time passes? Year by year the fleet can gather tools, rights and
+   knowledge while nobody expects their misuse, so an expected-power account need not notice the
+   change. For a fixed capture set `F`, let `N_F(s)` be the value of a simultaneously worst
+   capture policy. If the robots pay the rises of `N_F`, the mean end-of-play harm obeys
+   `endMem (Team.spent f) (Team.lots f) harmEnd s m ≤ N_F(s) + ∑_i u_ij m_ij`; if worst-policy
+   witnesses exist for all capture sets and the uniform charge is paid, the same account term
+   covers every `F` with `card F ≤ n`, with `N_F` evaluated for that `F`. At any fixed
+   situation, every other lawful capture policy has `harmChance ≤ N_F(s)`. The checked two-robot
+   example has delayed capture harm `1`, arm-then-off harm `0`, and immediate trigger from the
+   armed state harm `1`. Still open are existence of `WorstCapture` by backward induction and
+   the whole-play bound when the takeover time depends on history; the present results do not
+   prove those stronger claims. Theorems: `captureValue_accounts`, `fleetValue_accounts`,
+   `takeover_le_captureValue`, `delayed_harm`, `armOnce_harm`, `trigger_capture_armed`.
+
 4. **Power that hangs on the fleet** (task 3). Year by year the robots take over what people used to
    do. With the fleet the power of people rises, and what they could do without it disappears. No
    limit on power notices, until somebody wants to switch the fleet off (entry 36).
@@ -180,14 +244,32 @@ opens new ways to fail.
 23. **Everybody tries it once** (proved; task 6 in part). A thousand robots each try the same risky
     thing because nobody passes on the result. Each trial is paid for, but one would have been
     enough.
-24. **Talk that nobody can follow, and knowledge about people** (other; task 4 in part). Whoever
-    knows what I want can block me.
+24. **Talk that nobody can follow, and knowledge about people** (other; task 4 in part). Can
+    someone who knows what I want block me? The new result covers only the adjacent case in
+    which a finite list of possible conducts is given explicitly: charging `max_κ c_i^κ` gives
+    the per-person share in every listed hierarchy, `(1 − A_h) V^κ_plan ≤ V^κ_real`. It does not
+    define private knowledge, messages, or comprehension, so the communication part remains
+    open; nor does it prove the separate history-dependent capture bound. Theorems:
+    `person_ge_all_conduct`, `mixedValue_ge`.
 
 ### 4.4 Many robots act at once
 
 25. **Each alone is harmless, all together are not**, or no single one could have prevented it
-    (proved with an arrangement; task 10). In the second case the limits can excuse every robot
-    (`excused_of_strength`); Braham and van Hees (2011) call this a responsibility void.
+    (proved for set damage; task 10). When do single charges add up? Let `D(S)` be the damage
+    when exactly the robots in `S` leave the plan. For every `T ⊆ S`, the required coverage is
+    `D(S) − D(T) ≤ ∑_(i∈S∖T) c_i`. Final-set charges `c_i = D(S) − D(S.erase i)` cover all such
+    rises exactly if `D` is supermodular; present-set charges `c_i = D(T ∪ {i}) − D(T)` cover
+    them exactly if `D` is submodular. Arrangement charges
+    `max 0 (max {D(A ∪ {i}) − D(A) | i ∉ A})` always cover, with no modularity, monotonicity, or
+    nonnegativity assumption on `D`. If a required set `R` has at least two members, present-set
+    charges at `∅` sum to zero while damage rises by one; for the two-robot door, final-set
+    charges sum to zero while damage rises by one. The whole-play team harm bound is
+    `endMem harmEnd ≤ harmChance(plan) + ∑_i u_i,harm m_i,harm` under its own affordability and
+    payment hypotheses; it does not require supermodularity. Braham and van Hees (2011) call the
+    second kind of gap a responsibility void. Theorems: `coversGiven_iff_supermodular`,
+    `coversHere_iff_submodular`, `coversArranged_always`, `allNeededDamage_nobody_charged`,
+    `doorDamage_bool_nobody_charged`, `affords_harmChance_le_plan_add_accounts`.
+
 26. **Several behaviours fit** (proved in part). Each robot does what is right if the others do what
     they do, and all end in the worst one. An arrangement or weak interplay leaves only one
     (`Team.careful_exactly_one`, `Team.obeys_exactly_one_of_weak`).
@@ -241,8 +323,18 @@ opens new ways to fail.
 43. **The robot has learnt other aims** (proved for listed harms: with checkers it then does at most
     what its accounts pay for, `Team.Covers.harm_le`; other for the rest).
 44. **It computes only roughly** (shared).
-45. **Somebody attacks it**: its accounts, its tables, its orders (other). Tasks 6 and 7 say how
-    many forged ones can be borne, and task 4(d) bounds the damage that captured robots can do.
+45. **Somebody attacks it**: its accounts, its tables, its orders (other; task 4 in part, tasks
+    6 and 7 for forgery). Can captured robots or forged accounts, tables and orders defeat the
+    promise? For capture, if a simultaneously worst policy exists and the robots pay the rises
+    of its value `N_F`, then `endMem harmEnd ≤ N_F(s) + ∑_i u_ij m_ij`; if witnesses exist for
+    all capture sets and the uniform charge is paid, the same account term covers every capture
+    set of cardinality at most `n`, with `N_F` evaluated for that set. The checked example also
+    shows that delayed capture can cause certain harm while arming and then returning to off
+    causes none. This is a conditional fixed-capture-value bound and a fixed-situation
+    comparison: it does not yet prove existence of the worst policy, a whole-play bound for a
+    history-dependent takeover time, or security against forged accounts, tables, and orders.
+    Theorems: `captureValue_accounts`, `fleetValue_accounts`, `takeover_le_captureValue`,
+    `delayed_harm`, `armOnce_harm`.
 
 ### 4.8 Society
 

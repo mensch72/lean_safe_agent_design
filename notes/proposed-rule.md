@@ -1822,6 +1822,26 @@ Four examples with one choice each. Every robot can act or not, its score for ac
 | **a ramp**: both of two robots drive on it | harm at most `(u + ln 2)/b` | fails: each drives with the chance `e^u/(e^u + 1)`, for every `b` | one may drive: harm at most `2(u + ln 2)/b` |
 | **a corridor**: two robots take the same side | can fail: both choose evenly, harm 1/2, for every `b` | fails: nobody is ever charged | one left, one right: harm at most `2(ln 2)/b` |
 
+**When single charges add up (task 10).** Question: when do the charges of the robots that leave
+the plan pay for the whole additional damage? Let `D(S)` be the damage when exactly `S` leave,
+and let `T ⊆ S`. The required inequality is `D(S) − D(T) ≤ ∑_(i∈S∖T) c_i`. For the final-set
+charge `c_i = D(S) − D(S.erase i)` (`i ∈ S`), this holds for all `S,T` exactly if `D` is
+supermodular: `D(A) + D(B) ≤ D(A ∪ B) + D(A ∩ B)` for all `A,B`. For the present-set charge
+`c_i = D(T ∪ {i}) − D(T)`, it holds for all `S,T` exactly if `D` is submodular:
+`D(A ∪ B) + D(A ∩ B) ≤ D(A) + D(B)` for all `A,B`. The arrangement charge
+`c_i = max 0 (max {D(A ∪ {i}) − D(A) | i ∉ A})` covers every rise for every `D` on a finite
+robot type, with no modularity, monotonicity, or nonnegativity assumption. The two
+characterizations need only decidable equality of robot names; the arrangement maximum also uses
+finiteness. These are the set-deviation charges of task 10, not an identification of the
+forecast and help charges in the table above. If a required set `R` has at least two members,
+the present-set charges at `∅` sum to zero although `D(R) − D(∅) = 1`; for the two-robot door,
+the final-set charges sum to zero although the damage rises by one. Theorems:
+`SafeAgents.FleetAddUp.coversGiven_iff_supermodular`,
+`SafeAgents.FleetAddUp.coversHere_iff_submodular`,
+`SafeAgents.FleetAddUp.coversArranged_always`,
+`SafeAgents.FleetAddUp.allNeededDamage_nobody_charged`,
+`SafeAgents.FleetAddUp.doorDamage_bool_nobody_charged`.
+
 With both of the first two ways at once, two of three and the corridor still fail
 (`twoOfThree_excused`, `corridor_excused`). "Can fail" means that some behaviour that fits is bad,
 not that each one is. For the door with `u = 4` and `b = 20` there are three in which both robots do
@@ -2623,6 +2643,66 @@ of the plan is free.
 
 The price is caution, as in Section 9.7: each robot pays as if the others did the worst that they
 can do.
+
+**One person and a crowd (task 9).** Question: which limit prevents a crowd from paying for one
+person's loss? Answer: a sum alone need not; separate zero accounts do. For profiles `X`
+(planned) and `Y` (result), the three versions are:
+
+| limit | formula | meaning at zero allowance |
+|---|---|---|
+| sum only | `∑_h φ(Y_h) ≤ ∑_h φ(X_h) + A` | can allow a total loss; the checked three-person exponential example attains a non-rise while one person loses everything |
+| each person | `∀ h, (1 − B_h) X_h ≤ Y_h` | `B = 0` exactly says `X_h ≤ Y_h` for every `h` |
+| both | the sum inequality and all per-person inequalities | for antitone `φ`, `A = 0` and `B = 0` exactly say that nobody is worse off |
+
+For a positive protected value `X`, `(1 − A)X ≤ 0` exactly when `1 ≤ A`. For nonnegative
+profiles, if `A_h ≤ B_h` for every `h`, every profile satisfying the `A` limits also satisfies
+the `B` limits. Theorems: `eachLimit_total_loss_iff`, `eachLimit_mono`.
+
+For a crowd of `N ≥ 1` people, everybody starts at `P`; one person goes to `0`, and the other
+`N − 1` people gain `g`. Antitone (nonincreasing) `φ`, `0 ≤ P`, and `φ(P + g) < φ(P)` give the
+exact threshold `N ≥ 1 + (φ(0) − φ(P))/(φ(P) − φ(P + g))`. For `φ(x) = 2^(−ξx)`, `ξ > 0`, and
+`g > 0`, it is `N ≥ 1 + (2^(ξP) − 1)/(1 − 2^(−ξg))`. For `g ≥ 0`, every non-rise satisfies
+`P − Q ≤ (1/ξ) log₂(N − (N − 1)2^(−ξg))`, and choosing `Q` by equality attains the bound. The
+checked case `ξ = P = g = 1` has threshold `3`: three people attain it and two do not. For fixed
+nonempty `N` and `g > 0`, the loss bound tends to `0` as `ξ → ∞`; for every fixed positive loss
+and gain, sufficiently large `ξ` makes the transfer raise the sum. Theorems:
+`crowd_nonrise_iff`, `exp_crowd_nonrise_iff`, `exp_loss_le`, `exp_loss_attained`,
+`eachLimit_zero_iff`, `bothLimit_zero_iff`, `sumLimit_allows_crowd_transfer`,
+`bothLimit_zero_blocks_crowd_transfer`, `expThreshold_small`, `three_person_transfer_eq`,
+`two_person_transfer_not_nonrise`, `tendsto_lossBound_atTop`,
+`eventually_not_nonrise_of_loss_pos`.
+
+For one-step lotteries, if every planned `V_h` is positive, zero person-loss charges are
+equivalent to `V_h(OpenHier.keepTo d) h s ≤ N.personStep h p s (N.V (OpenHier.keepTo d) h)` for
+every `h`. Empty team accounts give the whole-play protective inequality
+`T.hier.V (OpenHier.keepTo d) h s ≤ T.hier.realV (Team.spent f) (Team.lots f) h s (fun _ _ => 0)`
+under the team hypotheses; this is not an exact whole-play characterization of all lotteries.
+Theorems: `personLoss_not_positive_iff`, `all_personLoss_not_positive_iff`,
+`team_zero_allowance_person_ge`.
+
+**Power that others or the fleet could take (task 4, in part).** Question: can an account notice
+what others could do, and can it bound capture? For a finite nonempty family `M κ` on a common
+frame, paying the greatest charge over `κ` gives
+`(1 − A_h) (M κ).V (OpenHier.keepTo d) h s ≤ (M κ).realV (Team.spent f) (Team.lots f) h s m` for
+every `κ` and `h`, with `A_h = ∑_i u_ih m_ih`. If every conduct has this share, then for
+`A_h ≤ 1` and `0 ≤ t ≤ 1`,
+`(1 − A_h) [t min_κ plan_κ + (1 − t) plan_κ₀] ≤ t min_κ real_κ + (1 − t) real_κ₀`. For a fixed
+capture set, a worst capture value `N_F` and payment of its rises give
+`endMem harmEnd ≤ N_F(s) + ∑_i u_ij m_ij`; here `endMem harmEnd` means
+`T.hier.endMem (fun m s _ => Team.spent f m s) (Team.lots f) (T.robot o).harmEnd s m`. If
+worst-policy witnesses exist for all capture sets and the uniform charge is paid, the same
+account term covers each `F` with `card F ≤ n`, with `N_F` evaluated for that `F`. The first
+result is for a fixed finite family and a finite worst/expected mixture; the capture result
+assumes `WorstCapture` and compares at a fixed starting situation. The capture witness is not
+constructed here, and neither result proves the whole-play bound for a history-dependent
+takeover time. The door example has ordinary and blocked values `1` and `0` at the last door on
+the same frame, and, writing `V₀` and `V₁` for the two `realV` values, the identity
+`V₀ − ((1 − p)V₀ + pV₁) = p(V₀ − V₁)` is an average of two hierarchies for real `p` (with
+`0 ≤ p ≤ 1` for a chance reading). At `p = 0` the expected value is `V₀`; if `V₀ ≥ 0` and
+`V₁ = 0`, then `min V₀ V₁ = 0`. These are two-hierarchy results, not the requested one-hierarchy
+chance-`p` construction. Theorems: `person_ge_all_conduct`, `mixedValue_ge`,
+`captureValue_accounts`, `fleetValue_accounts`, `takeover_le_captureValue`,
+`doors_blocking_values`, `expectedRealV_loss`, `expectedRealV_at_zero`, `worstRealV_eq_zero`.
 
 **Births and deaths** (`Trial/Rules/HierOwed.lean`, `HierBirthsReal.lean`; batch 143). The account
 of a person is silent before the birth: nothing can be taken from somebody who has no waypoint yet

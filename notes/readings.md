@@ -260,6 +260,18 @@ behave as the robot expects.
 * *Definitions:* `WayModel`, `WayModel.aimQ` (`SafeAgents/Power/Compound.lean`); `WayModel.Sound`
   (`SafeAgents/Power/CompoundSound.lean`).
 
+**The worst that the others may do, in the fleet account.** Is power what a person has when
+others follow the expected behaviour, or what remains when they do the worst? A second reading
+replaces the value in a fixed hierarchy `M κ` by `V^worst_h(s) = min_κ V^κ_h(s)` over a finite
+nonempty set of conducts, and optionally uses `t V^worst_h + (1 − t) V^{κ₀}_h` for `0 ≤ t ≤ 1`.
+If every conduct satisfies `(1 − A) V^κ_plan ≤ V^κ_real`, then
+`(1 − A) V^worst_plan ≤ V^worst_real` for `A ≤ 1`, and the same mixture inequality holds. This
+is an additional reading of power, not a claim that the published metric already takes this
+minimum; the fleet result still assumes the listed family and its account hypotheses, and the
+separate capture-existence and history-dependent takeover questions remain open. Definitions and
+theorem names: `FleetDomination.worstValue`, `FleetDomination.mixedValue`,
+`FleetDomination.person_ge_all_conduct`, `FleetDomination.mixedValue_ge`.
+
 **How the models of the hierarchy work together.** A situation is a chain of current states, the
 finest model first. Only the finest model moves. When it ends, the next state of the coarser model
 is drawn from an exit law that reads only the last state of the finer one. Where a stretch is
