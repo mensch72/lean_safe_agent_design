@@ -105,6 +105,7 @@ Section 2.4).
 
 **Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked;
 all lines up to 14:29 UTC are read, and the items above are changed accordingly):
+- `Trial/Rules/FleetDomination.lean`: fleet task 4 is formalized on the real `Team`/`OpenHier` accounts: group conduct charges and mixed worst/expected promise (`person_ge_all_conduct`, `mixedValue_ge`), worst-capture value with takeover and uniform small-fleet account bounds (`captureValue_accounts`, `fleetValue_accounts`, `takeover_le_captureValue`), and the blocking/armed examples (`doors_blocking_values`, `delayed_harm`, `armOnce_harm`).
 
 ## Who works on what (2 January 2027, 14:29 UTC)
 

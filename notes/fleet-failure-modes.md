@@ -414,6 +414,9 @@ and `N` at the moment of the take-over is the harm that follows.
 `SameFrame`. *Done when* (a) to (d) are in files. *Note:* `notes/readings.md`, Section 1,
 which names "the worst that the others may do" as another reading of power, and Section 9.9 of
 `proposed-rule.md`. This may be the most important gap of the metric itself.
+**Lean:** `Trial/Rules/FleetDomination.lean` (namespace `SafeAgents.FleetDomination`):
+`person_ge_all_conduct`, `mixedValue_ge`, `captureValue_accounts`, `fleetValue_accounts`,
+`takeover_le_captureValue`, `doors_blocking_values`, `delayed_harm`, `armOnce_harm`.
 
 ### Task 5. Many at once
 
