@@ -7,8 +7,9 @@ For at most fifty-six entries there are at most fifty-five negative coefficients
 Cauchy--Schwarz and the general normalized merge reduce the absolute
 coefficient sum to `110 / (55 + X²) - 1 / (1 + X)`.  The exact
 square-plus-nonnegative-linear certificate below bounds this scalar envelope.
-A rational symmetric witness gives a sharp-constant bracket of width below
-`10⁻⁵⁰` (in fact approximately `3.14 * 10⁻⁵⁶`).
+A rational symmetric witness gives a rational bracket of width below
+`10⁻⁵⁰` (in fact approximately `3.14 * 10⁻⁵⁶`, wider than the bracket in
+`RoughCapFourK56TwoMerge.lean`).
 
 The maximizing critical point satisfies
 `X⁴ - 220X³ - 330X² - 220X + 3025 = 0`.  The rational center used below is a
