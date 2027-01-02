@@ -1793,6 +1793,8 @@ import Trial.Rules.FleetChecker
 import Trial.Rules.FleetDomination
 import Trial.Rules.FleetKnowledge
 import Trial.Rules.FleetModels
+import Trial.Rules.FleetOff
+import Trial.Rules.FleetSharing
 import Trial.Rules.FleetTransfers
 import Trial.Rules.FleetWhole
 import Trial.Rules.FleetWorlds

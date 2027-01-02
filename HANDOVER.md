@@ -105,6 +105,9 @@ numerical solvers (plan, Section 2.4).
 all lines up to 15:21 UTC are read, and the items above are changed accordingly):
 - `Trial/Steer/FleetOversight.lean`: fleet task 7 is merged (`isGreatest_eventGap_totalVariation`, `ruleGap_bestRule`, `sampleHitChance_eq`, `sampled_ruleGap_le`, `not_capturedAlone_and_othersCan_iff`, `oversightQuorum_exists_iff`, `relaySafe_exists_iff`, `team_observedLoss_endMean_le`).
 - `Trial/Rules/ChoiceSeeksErrors.lean`: fleet task 11 is merged (`overpayment_bounds`, `playOverpayment_bounds`, `play_account_cover`, `gaussianOverpayment_eq`, `overpayment_two_rademacher`).
+- `Trial/Rules/FleetOff.lean`: fleet task 3 is merged (`PublicStop.promise`, `historyStop_play_le_plan`, `endMem_stop_le`, `keepsAccount_stop`, `own_stop_explicit_iff`, `report_three_solutions`, `report_greatest_rarely_obeys`, `doors_toss_factor`, `fleetYears_level_rises`, `offYears_level_falls`, `yearSeries_fill_carriedAccount`); the shared `M × Bool` stopping lemma is available for the remaining task-4 takeover proof.
+- `Trial/Rules/FleetSharing.lean`: fleet task 6(a),(b) is merged (`kthLargest_guarantee_iff`, `no_price_rule_of_card_le_two_liars`, `general_byzantine_price_too_low_le`, `false_rejection_le`, `product_counterexample`, `false_rejection_count_le`, `harm_le_greatestRemaining`, `harm_le_paidReportPrices`).
+- `notes/open-points.md`: rows shortened to two or three plain sentences with theorem names last; fleet rows F03–F12 added and updated after the merged tasks (F03/F06/F08 closed, F04 partial, F05/F12 open).
 
 ## Who works on what (2 January 2027, 15:21 UTC)
 
