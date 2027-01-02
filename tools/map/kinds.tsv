@@ -1196,3 +1196,7 @@ Trial/Steer/VersionsHardest	version		steerability in which the hardest goal coun
 Trial/Steer/VersionsMoveOut	link		goals on moves are the goals on results that ignore the results
 Trial/Steer/VersionsMoveOutDoor	example		a robot that always pushes a door which may stay shut
 Trial/Steer/VersionsRequirement	version		the requirement as a power of the robot's power
+Trial/Rules/FleetMissingHarms	verdicts		listed-harm promise can miss a certain unlisted harm: finite WholeFleet.Delivered counterexample with the listed bound attained at zero and unlisted harm probability one
+Trial/Analyst/VersionsWeightError	version		waiting weights that differ along an interpretation map: WeightGapAt and a linear-metric error bound by the mean met sum, with mean move-law identity and nonnegativity
+Trial/Power/Axioms/RoughSoftWaitStationary	verdicts		horizon-first stationary continuation equations of the repeated soft rule and two-sided scalar wait-scale bounds, without convergence or limitE identification
+Trial/Levels/BracketInfo	verdicts		likelihood optima on information states: one-sided gamma and mu bounds, agreement under InfoSeparates, and a finite strict-gap example

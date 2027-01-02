@@ -155,19 +155,28 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
   may use, and everything becomes free on one date. Then the best date is after the time
   `(θ b ln 2 + ln(1 + ω_r/(η ω_H))) / (ω_r + η ω_H)`. For `η = ζ = 2` and two rates of 1 % a year
   these are 245, 2324 and 23118 years for 10, 100 and 1000 bits. So no rates meet Axiom B.
-* *Use in portions* **[corrected on 2 January 2027; numbers: `tools/rates/bits_portions.py`]**. An
-  earlier version said that portions never help. That is wrong: a part that is used earlier lowers
-  the power from then on until the last date, but it raises the power before.
-  * For `η ≤ ζ` one date seems to be best **[computed]**: no plan in portions was better in some
-    7000 random cases. **[by hand]** The bits of two neighbouring stays are best used in one of the
-    two, whatever happens in the other stays. (Let `x` be the factor of the first of them, `c` the
-    product of both factors, and `V` the count after both. In the variable `u = x/(x + a c V)` every
-    term of the loss is concave.)
-  * For `η > ζ` portions can be better. With `a = 1/4`, `g = 1/3`, `η = 2ζ`, four bits and two
-    stays, the loss is `317/900` or `652/2025` if all bits are used in the first or in the second
-    stay, and `11/36` with two bits in each. With many bits the best plan uses them about evenly
-    until about the same last date. For `a = 0.8`, `g = 0.9`, `η = 2ζ` and 32 bits half of them are
-    used by stay 49, and the best single date is stay 79.
+* *Use in portions.* An earlier version said that portions never help; that was wrong. The
+  checked statement is local, and the global one-date claim remains open.
+  * *The local endpoint theorem.* **Question:** can splitting the bits of two neighbouring stays
+    beat both endpoint splits? **Answer and formula:** for `0 ≤ θ ≤ 1`, no. Write
+    `L(x,y) = (1 + a*x*(1 + a*y*V))^(-θ) + g*(1 + a*y*V)^(-θ)`. For positive `a,V`,
+    nonnegative `g`, `c ≥ 1` and `x ∈ [1,c]`,
+    `min(L(1,c),L(c,1)) ≤ L(x,c/x)`.
+    The same concavity argument covers the module's abstract normalized finite prefixes. At
+    `θ = 1`, `a = g = 1`, `c = 2` and `V = 1/2`, the checked values are `L(1,2) = 5/6`,
+    `L(3/2,4/3) = 31/35` and `L(2,1) = 11/12`. This is not the still-open global
+    infinite-horizon one-date reduction for actual plans. *Names:*
+    `min_twoStayLoss_endpoints_le`, `min_twoStayLoss_endpoints_le_of_eta_le_zeta`,
+    `concaveOn_normalizedLossFrom`, `min_normalizedLossFrom_le`, `endpoint_attained_example`.
+  * *The endpoint claim fails at `θ = 2`.* At `θ = 2`, `a = 1/4`, `g = 1/3`, `c = 16` and `V = 1`,
+    the interior split `x = y = 4` beats both endpoints. Including the common tail `(1/3)^2`,
+    the interior value is `11/36`, while the `(x,y) = (16,1)` and `(1,16)` values are
+    `317/900` and `652/2025`. In the report's parameters this example has `η = 2ζ`; it does
+    not prove an asymptotic portions theorem for every `η > ζ`. A rerun of
+    `tools/rates/bits_portions.py` also reproduced its numerical growth example: for `a = 0.8`,
+    `g = 0.9`, `θ = 2` and 32 bits, half were used by stay 49 and the best single date was 79.
+    These script values are numerical evidence, not Lean theorems. *Name:*
+    `portions_counterexample_theta_two`.
   * *For all `η` and `ζ` the bits are used at most at a constant rate* **[Lean:
     `usedBits_le_of_best_rates`, `leastLoss_holds_back`; `IndependentBitsWait.lean`]**. In every plan
     that is not worse than the best single date, at most `(ζ ω_H + ω_r ζ/η) t/ln 2 + c` bits are
@@ -426,15 +435,18 @@ exponential lower-bound theorem in `b` must therefore specify its horizon growth
   while its later loss counts with weight `p`; the loss conditional on use can be `1/p` times as
   great **[by hand]**. No dedicated Lean theorem for this summary was found.
 * *Limits within limits do not replace Axiom A.* A promise that pays raises `L`, so it need not
-  touch a limit on the loss of `L` **[by hand]**. The rule-variant comparison remains open.
+  touch a limit on the loss of `L` **[by hand]**. The concrete account/metric integration of the rule variants
+  remains open; the rule-level table is in `notes/soft-wait-limits.md`.
 * *A fixed policy model does not by itself answer the question.* Its checked binding theorem gives
   an aggregate inequality under explicit hypotheses **[Lean]**. The always-release stock reading
   that withheld power remains “on paper” is **[by hand]**, not a consequence stated by that theorem.
 
 *Still open.* Matching exponential lower and upper bounds in a specified long-horizon regime,
-path-space convergence, `s = 1`, general short-stay bistability, and the rule-within-limits or
-release-in-portions table with existence, uniqueness, whole-play promise and failure case.
-Least-loss plan results must not be relabelled as theorems about the repeated robot rule.
+path-space convergence, `s = 1`, general short-stay bistability, and concrete integration of the
+rule variants with the intended carried-account increments, `OpenHier.hoursScore`/`hours_promise`,
+and present-power and fixed-time metrics. The rule-level existence/uniqueness/promise/failure
+table is now in `notes/soft-wait-limits.md`; it is not that concrete integration. Least-loss plan
+results must not be relabelled as theorems about the repeated robot rule.
 
 ### 8.5 Lean declarations and their exact scopes (names last)
 
@@ -454,10 +466,18 @@ Least-loss plan results must not be relabelled as theorems about the repeated ro
   `exists_limitE_linear_tail_of_longStayMargin_pos`, `exists_meanWait_gt_quarter_of_longStay`,
   `not_eventually_exponential_lower_bound_fixed_horizon`, `longStayRho_half_two`.
 * *Rule limits and portions.* `Trial/Power/Axioms/RoughSoftWaitLimits.lean`:
-  `meanWaitWithSup_le_exp_of_logOdds_ge`, `uniform_const_wait_bound_iff`,
-  `countedOnRule_waitSup_le_exp`, `presentLimitRule_waitSup_le_exp`,
-  `fixedTimeLimitRule_waitSup_le_exp`, `portionsRule_waitSup_le_exp`, and their
+  `follows_existsUnique`, `meanWaitWithSup_le_exp_of_logOdds_ge`, `meanWaitWith_const_closed`,
+  `tendsto_meanWaitWith_const_neg`, `uniform_const_wait_bound_iff`,
+  `carriedAccount_existsUnique`, `carriedAccountRule_waitSup_le_exp_of_credit_ge`,
+  `corrected_offsetCredit`, `countedOnRule_waitSup_le_exp`, `presentLimitRule_waitSup_le_exp`,
+  `fixedTimeLimitRule_waitSup_le_exp`, `portionsRule_waitSup_le_exp`, and the explicit
   zero-credit/zero-loss/original failure cases; scope in `notes/soft-wait-limits.md`.
+* *Stationary continuation equations.* `Trial/Power/Axioms/RoughSoftWaitStationary.lean`:
+  `continuationStep`, `IsStationary`, `stationary_V`, `stationary_L`, `stationary_E`,
+  `stationary_holdCount_eq`, `stationary_lossRatio_eq`, `stationary_meanWait_eq`,
+  `exists_waitScale_bounds_of_scalarStationary`; these solve the horizon-first scalar balance with
+  its positive finite-bit correction and give two-sided wait-scale bounds, without identifying
+  `limitE` or asserting convergence; scope in `notes/soft-wait-stationary.md`.
 * *Other formal companions.* `Trial/Power/Axioms/TwoRatesWait.lean`:
   `waitHier_promise_not_pays`, `waitHier_promise_pays_eventually`, `waitHier_axiomA_witness`.
   `Trial/Power/PolicyModelBinding.lean`: `bindingGainsNothing`,

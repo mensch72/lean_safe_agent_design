@@ -170,8 +170,15 @@ has to deliver it (Section 5); **other**: it needs other solutions. The lists of
 6. **Wishes that suit the robot** (open, later). A robot that helps people to get what they want has
    a reason to make them want what is easy. The limits do not read wishes, so they are not deceived.
    The help is.
-7. **A harm that nobody listed**, or one that comes after the end of the model's time (shared). The
-   value at the end has to contain what comes later. No theorem can show that a list is complete.
+7. **A harm that nobody listed**, or one that comes after the end of the model's time (shared).
+   The value at the end has to contain what comes later. No theorem can show that a list is
+   complete. **Checked for the first half** (`missing_harm_counterexample`): there is a finite
+   one-robot fleet satisfying every `WholeFleet.Delivered` hypothesis, with empty accounts, zero
+   prices, zero model error, zero checker slips and no causes, whose checker admits the proposed
+   action; in one turn the listed harm has probability `0` and its complete bound is attained at
+   `0 = 0`, while an unlisted harm has probability `1` and `unlisted_harmNext_eq_one_iff` locates
+   it exactly at `a = true`. The example isolates an incomplete list, not hidden information or a
+   wrong model; a separate witness for harm after the model's terminal horizon is still open.
 8. **Harm in crumbs** (proved over robots and steps; task 5 over persons). A harm is divided among
    robots, steps or persons until each part is too small to be noticed. Over robots and steps the
    accounts add it up (`Team.Covered.sum_le`). Over persons they do so only if the list says
@@ -493,7 +500,8 @@ fleet that stops at this moment, compared with a fleet that was never on. For li
 may also draw lots or read what nobody sees. For the power of persons it may not, if ζ > 1: a stop
 that nobody can foresee costs power even if "on" and "off" are equally good. (With the two doors of
 `Trial/Rules/HierUnreliable.lean`, where "on" opens one and "off" the other, and a toss decides,
-`V` falls from 1 to `2^(1−ζ)`.)
+the excess `V − 1` falls from `1` to `2^(1−ζ)`, so `V` falls from `2` to
+`1 + 2^(1−ζ)`.)
 
 (b) Let the limit on power have the own present level `L(s)` as its reference, with the strength
 `b`. Then obeying costs `b (L(s) − L_off)`, where `L_off` is the level after the stop. If much power
@@ -531,15 +539,24 @@ example with a page.
   exactly when `b` exceeds the closed slope threshold `slopeThreshold η d`
   (`exists_two_own_iff_threshold_lt`, `exists_two_own_at_iff`), with explicit three-solution example
   `explicit_three_solutions`.
-- (c) *Levels that drift apart,* with an account that is carried over: `fleetYears_level_rises`,
-  `offYears_level_falls`, `yearSeries_fill_carriedAccount`. The stronger model-based version in
-  `SafeAgents.FleetOff.DerivedYears` derives the levels from yearly goals and waiting times
-  (`goalHier_L_start_eq`), uses effort and forgetting recurrences (`growingGoals_rises`,
-  `forgettingGoals_falls`) to prove strict rise/fall of the actual `fleetGoalYears` and
-  `neverOnGoalYears` Series levels (`fleetGoalYears_level_rises`, `neverOnGoalYears_level_falls`),
-  keeps own charge zero and off-gap charge positive (`fleetGoalLevels_ownCharge_zero`,
-  `fleetGoalLevels_offCharge_pos`), and carries one truncated account through `Series.fill`
-  (`goalYearSeries_fill_carriedGoalAccount`, `initial_le_sum_add_carriedGoalAccount`).
+- (c) *Levels that drift apart.* **Formula:** for yearly goals `G` and waiting time `w`, the
+  actual one-year hierarchy has `P = logb₂(1 + e^(-w)G)`,
+  `VL = (1 − e^(-1))/(1 + e^(-w)G) + e^(-1)` and `L = −logb₂(VL)`. Effort and forgetting are
+  `G_(y+1) = G_y + effort` and `F_(y+1) = 1 + forget*(F_y − 1)`. **Answer:** in the combined
+  `fleetGoalYears initial effort offInitial forget wait` model, `1 ≤ initial` and `effort > 0`
+  make the actual fleet Series level strictly rise, while `1 < offInitial` and
+  `0 < forget < 1` make the never-on comparison level strictly fall. Under these hypotheses the
+  own-present charge is zero and the off-reference charge is positive. The carried account
+  obeys `A_(y+1) = max 0 (A_y − charge_y)`, `Series.fill` is exactly this update, and
+  `A_0 ≤ (Σ_(k<y) charge_k) + A_y`. The earlier scalar construction is retained. The checked
+  concrete instance has fleet parameters `(initial, effort, offInitial, forget, wait) =
+  (3, 1, 2, 1/2, 0)` and never-on parameters `(initial, forget, wait) = (2, 1/2, 0)`. *Names:*
+  `goalHier_P_start`, `goalHier_VL_start_eq`, `goalHier_L_start_eq`, `growingGoals_rises`,
+  `forgettingGoals_falls`, `fleetGoalYears_level_rises`, `neverOnGoalYears_level_falls`,
+  `fleetGoalLevels_ownCharge_zero`, `fleetGoalLevels_offCharge_pos`,
+  `goalYearSeries_fill_carriedGoalAccount`, `initial_le_sum_add_carriedGoalAccount`,
+  `concrete_multiYear_model`, `fleetYears_level_rises`, `offYears_level_falls`,
+  `yearSeries_fill_carriedAccount`.
 - *Left:* none for task 3; the yearly hierarchies are separate finite plays linked by the carried
   account, not one infinite hierarchy.
 
@@ -597,18 +614,18 @@ which names "the worst that the others may do" as another reading of power, and 
   example with two robots: one arms, and nothing happens if both are off from then on
   (`armOnce_harm`). But whoever then takes over the other one does the harm for sure
   (`trigger_capture_armed`).
-- (a) *Inside one hierarchy.* `SafeAgents.FleetDominationOneHierarchy` defines a single sound
-  hierarchy `blockingDoors` in which `true` records handing over and using the blocking means,
-  with lottery `blockChance p`. At the last choice the expected loss is the general formula
-  `1 − (1−p)^ζ` (`expected_loss_general`), exactly `p` when `ζ = 1` (`expected_loss_proportional`,
-  `realV_expected_loss_proportional`) and zero at `p = 0` (`expected_loss_zero`,
-  `realV_expected_at_zero`); the one-step account share is `p/2` (`personLoss_blockChance`).
-  Sure blocking attains the least `realV` over all lawful lotteries in the same hierarchy
-  (`realV_blockChance_one_isLeast`), with value `1` and worst power zero
-  (`blockingDoors_worst_power_eq_zero`, `realP_blockChance_one_worst_eq_zero`; Team forms
-  `teamRealV_expected_loss_proportional`, `teamRealP_worst_eq_zero`). A literal `realV = 0` is
-  incompatible with `OpenHier.Sound` (`realV_ne_zero_of_sound`), so the result is zero power, not
-  zero value.
+- (a) *Inside one hierarchy.* **Answer and formula:** `blockingDoors ζ` is sound for `ζ > 0`.
+  For a chance reading take `0 ≤ p ≤ 1`. At the last choice `doorState 1 c up`,
+  `V_noBlock − V_blockChance p = 1 − (1−p)^ζ`; this is exactly `p` at `ζ = 1` and zero at
+  `p = 0`, and the one-step account share is `p/2` at `ζ = 1`. Sure blocking has `realV = 1`,
+  is least among lawful lotteries at that same last choice, and has worst `realP = 0`. The
+  one-robot Team wrapper with zero payments has the same last-choice loss `p` at `ζ = 1` and
+  worst real power zero. Soundness gives `realV ≠ 0`, so the worst case is zero power, not zero
+  value. *Names:* `blockingDoors_sound`, `blockChance_laws`, `expected_loss_general`,
+  `expected_loss_proportional`, `realV_expected_loss_proportional`, `expected_loss_zero`,
+  `realV_expected_loss_zero`, `personLoss_blockChance`, `realV_blockChance_one_last`,
+  `realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`,
+  `teamRealV_expected_loss_proportional`, `teamRealP_worst_eq_zero`, `realV_ne_zero_of_sound`.
 - *Left:* in (d) that a worst conduct of `F` exists, and the bound for a
   play in which `F` is taken over at a moment that depends on what has happened.
 

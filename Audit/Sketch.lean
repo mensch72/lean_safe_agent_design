@@ -14,6 +14,7 @@ import Trial.Analyst.VersionsErrorEx
 import Trial.Analyst.VersionsErrorGac
 import Trial.Analyst.VersionsErrorModel
 import Trial.Analyst.VersionsErrorWay
+import Trial.Analyst.VersionsWeightError
 import Trial.Analyst.VersionsLawReading
 import Trial.Analyst.VersionsLawReadingEx
 import Trial.Aspiration.RuleCounter
@@ -334,6 +335,7 @@ import Trial.GoalFree.WideWaits
 import Trial.Groups.GroupInfoEx
 import Trial.Groups.Pooling
 import Trial.Groups.PoolingEx
+import Trial.Levels.BracketInfo
 import Trial.Levels.DiscreteClocks
 import Trial.Levels.DiscreteClocksEx
 import Trial.Levels.DiscreteCount
@@ -552,6 +554,7 @@ import Trial.Power.Axioms.RoughIndependentBitRepeatedWait
 import Trial.Power.Axioms.RoughIndependentBitSoftWait
 import Trial.Power.Axioms.RoughSoftWaitObstruction
 import Trial.Power.Axioms.RoughSoftWaitContraction
+import Trial.Power.Axioms.RoughSoftWaitStationary
 import Trial.Power.Axioms.RoughSoftWaitLimits
 import Trial.Power.Axioms.RoughSoftWaitRecurrence
 import Trial.Power.Axioms.SumForm
@@ -1796,6 +1799,7 @@ import Trial.Rules.FleetChecker
 import Trial.Rules.FleetDomination
 import Trial.Rules.FleetKnowledge
 import Trial.Rules.FleetMany
+import Trial.Rules.FleetMissingHarms
 import Trial.Rules.FleetModels
 import Trial.Rules.FleetOff
 import Trial.Rules.FleetSharing

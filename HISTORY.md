@@ -3010,3 +3010,26 @@ metadata fetched for this audit confirms the author, title, journal, volume, iss
 1987 publication; its publisher resource identifies pages 666–684. The behavioural gloss—postponing
 pleasures because anticipation has value—remains a historical interpretation, not a Lean claim;
 the full paper text was not audited here.
+
+## Merged-results documentation audit (2 January 2027; HEAD `6c4e92516`)
+
+- Audited `RoughSoftWaitLimits`, `IndependentBitsOneDate`, `WholePlaySelection`,
+  `RuleLimitsJoint`, `TeamCoveredWhole`, `FleetOff.DerivedYears` and
+  `FleetDominationOneHierarchy` against the fleet report, notes and open-points. Drafted
+  question/answer/formula-first corrections for the local one-date theorem, finite recurrent
+  selection and fallback, conditional joint soft bounds, hard-account team promises, derived
+  yearly formulas and the one-hierarchy blocking scope. No mathematical gap was closed by this
+  documentation pass, and no repository file was edited.
+- Found stale or missing documentation: the P27/P03 rows were fused; P03 and weighted-metric
+  Section 8 predated `WholePlaySelection`; the verification appendix cited HEAD `8ada57e2e` and
+  called merged files absent; fleet task 3(a) confused `V` with `V−1`; F04 and several other
+  fleet rows were absent. The assigned diffs repair F04/P03 but do not supply the out-of-scope
+  F07/F09/F10/F11 rows.
+- Verification: `.ultramath/smyeoeb2z/m9/Audit.lean` contains 140 fully qualified `#check`
+  commands. Both `bash scripts/check.sh .ultramath/smyeoeb2z/m9/Audit.lean` and
+  `lake env lean -DautoImplicit=false .ultramath/smyeoeb2z/m9/Audit.lean` exited 0. All 13
+  representative `#print axioms` reports contained only `propext`, `Classical.choice` and
+  `Quot.sound`. `python3 tools/rates/bits_portions.py` also exited 0; its output is in
+  `.ultramath/smyeoeb2z/m9/bits-portions-output.txt` and is used only as labelled numerical
+  evidence, not as a Lean proof. This was a focused audit, not a new full-table or deleted-module
+  verification.

@@ -90,9 +90,20 @@ count of `N` goals is wrong by at most `N (1 - (1 - b)^ζ) ≤ N ζ b` for `ζ �
 `capCountR_sub_le_mul`), hence by at most `ζ n q ε` per goal (`capCountR_error_le`), and by at most
 `N b^ζ` for `0 ≤ ζ ≤ 1` (`capCountR_sub_le_of_le_one`).
 
+**Waiting weights that differ** **[Lean]** (`Trial/Analyst/VersionsWeightError.lean`). If the
+weights of a real move and its image differ by at most `ε(x)` at the real state `x`
+(`WeightGapAt`), and the contributions, continuation factors and terminal values agree along the
+map, then every linear metric errs by at most `R` times the mean over the plays of reality of the
+weighted sum of `ε` (`linValue_weight_error_le_met`), where `R` bounds one move's worth in the
+model. The sum (`metSum`) charges each state at most once for a move that leaves it and weights
+what follows by `w * κ` of that move. A uniform gap is the constant case
+(`weightGap_iff_weightGapAt_const`), a smaller gap implies a larger one (`WeightGapAt.mono`,
+`WeightGap.mono`), the mean move-law identity is `expect_moveLaw_map`, and `metSum_nonneg` gives
+nonnegativity.
+
 **Scope.** The maps keep the number of moves; a model with coarser steps needs the macro models of
-`notes/two-level-models.md`. Not covered: weights that differ along the map (a model with other
-waiting times), and a measurable reality.
+`notes/two-level-models.md`. Not covered: capability and power-count corollaries of the
+unequal-weight linear bound, its sharpness, and a measurable reality.
 
 ## 3. Two AI players
 

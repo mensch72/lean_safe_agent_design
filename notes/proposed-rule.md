@@ -2702,16 +2702,20 @@ the same frame, and, writing `V₀` and `V₁` for the two `realV` values, the i
 `0 ≤ p ≤ 1` for a chance reading). At `p = 0` the expected value is `V₀`; if `V₀ ≥ 0` and
 `V₁ = 0`, then `min V₀ V₁ = 0`. The one-hierarchy blocking construction in
 `SafeAgents.FleetDominationOneHierarchy` gives `blockingDoors ζ` with `true` for hand-over and use
-and lottery `blockChance p`; at the last choice the expected loss is `1 − (1−p)^ζ`
-(`expected_loss_general`), exactly `p` at `ζ = 1`, zero at `p = 0`, and sure blocking attains the
-least `realV = 1` with worst power zero (`realV_blockChance_one_isLeast`,
-`realP_blockChance_one_worst_eq_zero`; a literal `realV = 0` contradicts `OpenHier.Sound`,
-`realV_ne_zero_of_sound`). The remaining open points are capture existence and history-dependent
+and lottery `blockChance p`; for a chance reading take `0 ≤ p ≤ 1`. At the last choice
+`doorState 1 c up`, the expected loss is `1 − (1−p)^ζ`, exactly `p` at `ζ = 1` and zero at
+`p = 0`. Sure blocking attains the least `realV = 1` at that same last choice, with worst power
+zero. The one-robot Team wrapper with zero payments has the same last-choice proportional loss
+and zero worst real power. A literal `realV = 0` contradicts `OpenHier.Sound`, so the result is
+zero power, not zero value. The remaining open points are capture existence and history-dependent
 takeover, not this one-hierarchy example. Theorems: `person_ge_all_conduct`, `mixedValue_ge`,
 `captureValue_accounts`, `fleetValue_accounts`, `takeover_le_captureValue`,
 `doors_blocking_values`, `expectedRealV_loss`, `expectedRealV_at_zero`, `worstRealV_eq_zero`,
-`blockingDoors`, `expected_loss_general`, `personLoss_blockChance`,
-`realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`, `V_ne_zero_of_sound`.
+`blockingDoors`, `blockingDoors_sound`, `blockChance_laws`, `expected_loss_general`,
+`expected_loss_proportional`, `realV_expected_loss_proportional`, `expected_loss_zero`,
+`realV_expected_loss_zero`, `personLoss_blockChance`, `realV_blockChance_one_last`,
+`realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`,
+`teamRealV_expected_loss_proportional`, `teamRealP_worst_eq_zero`, `realV_ne_zero_of_sound`.
 
 **Births and deaths** (`Trial/Rules/HierOwed.lean`, `HierBirthsReal.lean`; batch 143). The account
 of a person is silent before the birth: nothing can be taken from somebody who has no waypoint yet
@@ -3211,6 +3215,17 @@ and path sums over a harm family are invariant under relabelling and adjoining a
 (`backward_degreeSums_relabel`, `backward_degreeSums_dummy_agent`, `contributionSum_family_relabel`,
 `planReachable_family_relabel`).
 
+**Question 10, the picked responsibility identity (2 January 2027).** Question: what does the
+picked rule's harm reading add up to along a play? Answer: when `v.harm = D.harmLeast`, each of
+the four backward responsibility degrees on a robot-tree path `pa` is exactly the path sum, not
+merely bounded by it. Writing `degree pa` for any one of `Rb_lbods`, `Rb_quwods`, `Rb_odquws`
+and `Rb_odquwns` on that path, the identity is
+
+    degree pa = ((D.choices pa).map fun c => v.harm (D.policy p) c.1 c.2).sum.
+
+This uses the theorem's owner-group, label-preservation and rank hypotheses. *Name:*
+`picked_responsibility` (`Trial/Rules/RuleLimitsJoint.lean`).
+
 **Question 9: the three soft-assist constraints together** (31 December 2026).
 `Trial/Rules/ProposalSoftAssistJoint.lean`: `JointBounds` collects soft bounds — a bounded expected
 drop of aggregate long-term power, a bounded probability that a listed prevention capability falls
@@ -3226,3 +3241,39 @@ aggregate power and prevention data do not determine responsibility — the gate
 changing model of the human's response has worst-case readings from `0` to `1`
 (`gateSoftAssistBounded_not_unique`, `joint_responsibility_cap_iff_forecast_cap`,
 `joint_zero_responsibility_iff_forecast_zero`, `helped_and_worst_readings_separate`).
+
+**Question 9, the finite-state picked answer (2 January 2027).** Question: do power,
+steerability and responsibility hold together for the rule within limits? Answer: for a
+finite-state `Proposal` satisfying the own-level, continuity, reading and lawful-pick hypotheses,
+`own_picked_joint` gives a picked `p`, unique at every nonterminal state:
+
+    ∃ p, D.Picked b v k p ∧
+      (∀ p', D.Picked b v k p' → ∀ s, D.model.terminal s = false → p' s = p s).
+
+The same theorem also gives `Question9.JointBounds` for every horizon and start state, but that
+third conjunct additionally assumes a clearing action at every nonterminal state and all the
+numerical bounds. Those extra assumptions are not needed for existence and uniqueness, and are
+not automatic: the original home example has a state with no clearing action, and dropping the
+pick's laws allows two picked behaviours. The kept example attains the joint certificate with `U = 1`,
+`N = 5`, `κ = 1`, `ε = 1/10`, `B = 1` and `δ = 1/2`. *Names:* `own_picked_joint`,
+`home_no_clearing_action`, `home_badPick_two_picked`, `homeKept_own_picked_joint`.
+
+**Question 9, hard team accounts (2 January 2027).** Question: can one hard-account team
+behaviour carry the three concern charges and responsibility charges, and is it unique? Answer:
+for a lawful team with an on-menu arrangement `d`, `exists_covered_share_joint` constructs a `q`
+covered for the joint charge and for each component. Under the soundness and arrangement
+hypotheses of `covered_promise`, for any covered `q` and nonnegative remaining accounts `m`,
+writing `L_account`, `Steer_account` and `Harm_account` for the actual spent/covered quantities,
+`covered_promise` has the form
+
+    L_plan − (1/η) logb₂(1 + (Σᵢ mᵢ.power)/VL_plan) ≤ L_account
+    Steer_account ≤ Steer_plan + Σᵢ mᵢ.steer
+    Harm_account ≤ Harm_plan + Σᵢ mᵢ.harm.
+
+Hard-account `q` need not be unique: in the zero-charge pile example two covered behaviours
+give probabilities `1` and `0` to the same action at the same target. The soft thrifty behaviour,
+by contrast, is unique wherever all accounts are positive. The separate team-vouches theorem
+gives joint bounds, with uniqueness on the turn-taking class. *Names:*
+`exists_covered_share_joint`, `covered_promise`, `pile_covered_not_unique`,
+`exists_thrifty_unique`, `team_vouches_joint`, `team_vouches_unique`
+(`Trial/Rules/TeamCoveredWhole.lean` and `Trial/Rules/RuleLimitsJoint.lean`).

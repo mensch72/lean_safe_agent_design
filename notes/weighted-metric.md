@@ -893,11 +893,31 @@ with positive probability, or else it leads to situations of lower rank only (`.
   later never comes. Nobody can be in the same place twice in this world (`.stage_lt`). So the cause
   is that plays have no end, not that situations recur.
 
-So where plays may go on for ever the note's rule may need one more sentence that tells which
-consistent policy is meant, and cutting the plays off later and later does not always single one
-out. With infinitely many situations there may be none at all. Open: whether `steady_exactly_one`
-holds when moves from a situation take different times. Section 8 of `notes/proposed-rule.md` has
-the same questions for the rule there.
+**Question:** where recurrent plays have several consistent policies, which one does the rule
+mean, and what happens if none fits? **Answer:** on a finite transition-closed set `F` with
+finite human type and the `WholeRule` hypotheses, fitting behaviours are nonempty and compact;
+every harm continuous on that set has a least-harm fitting behaviour, without `SameTime`.
+If steady policies agree on moves, the selection is unique. Here `Fits` is the fitting predicate,
+`harm` the real-valued objective and `fallback` the stated default. The selection sentence has the
+exact two-branch form
+
+    (∃ b', Fits b') →
+      (SelectsWhole Fits harm fallback b ↔
+        Fits b ∧ ∀ c, Fits c → harm b ≤ harm c)
+    (¬ ∃ b', Fits b') → (SelectsWhole Fits harm fallback b ↔ b = fallback).
+
+The Boolean small cases give two selections under a tie and exactly one under a strict minimum.
+The explicit room with durations `1` and `2` attains unique selection while `¬SameTime` holds,
+and the Team specialisations give the same finite recurrent results for joint actions. In the
+Garden whole-play world no policy satisfies `WholePlayFits`; the stated uniform fallback then
+satisfies `SelectsWhole`, and no least-harm fitting policy exists. That fallback is a normative
+choice, not a proof that the fallback fits. Arbitrary endless existence and general all-model
+uniqueness remain open; for finite `F`, arbitrary-coupling uniqueness also remains open. *Names:*
+`selectsWhole_iff_of_exists`, `selectsWhole_iff_of_none`, `small_tie_not_unique`,
+`small_strict_unique`, `WholeRule.exists_fits`, `WholeRule.isCompact_fits`, `WholeRule.exists_picksLeastHarm_wholePlay`,
+`WholeRule.existsUnique_selectsWhole_of_policyUnique`, `numericRoom_selectsWhole_unique`,
+`exists_picksLeastHarm_teamWholePlay`, `existsUnique_selectsWhole_teamOfPolicyUnique`,
+`garden_noFitting_selection`.
 
 For that question (31 December 2026): `Trial/Rules/EndlessRoomDifferent.lean` is the
 action-dependent-duration counterpart of `EndlessRoom.lean` (`d : Bool → ℝ`), with `sound`,
@@ -906,7 +926,8 @@ showing that `d true ≠ d false` is incompatible with `SameTime`; in its one-ro
 fixed-point equation `u^(b+1) + A u − D u^b − C = 0` has at most one positive root for `0 ≤ b ≤ 1`
 (`normalizedRoomEquation_root_unique`). `Trial/Rules/EndlessRuleContinuation.lean` proves the base
 case `β = 0` under `TimeRuns` alone: exactly one consistent policy (`steady_exactly_one_of_beta_eq_zero`).
-The case `0 < β ≤ η` with moves of different times remains open. Further: `EndlessRuleZeroBeta.lean`
+The general case `0 < β ≤ η` with moves of different times
+remains open; the no-waypoint room is settled below. Further: `EndlessRuleZeroBeta.lean`
 writes the rule at `β = 0` as the uniform law on the menu (`ruleOf_eq_uniform_of_beta_eq_zero`);
 `EndlessRoomRoots.lean` ties steady policies of the action-dependent-duration room to the one-room
 equation (a steady policy gives a positive root, `roomEquation_of_steady`, and a positive root
@@ -3670,8 +3691,15 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   (`UncertainRandomWaitObserved`), independent waits aggregate to the integral rule
   (`UncertainAggregateRandom`), and a non-factorized correlated rule has a unique fixed point
   (`UncertainGeneralizedFixedPoint`).
-* Where plays may go on for ever: which of several consistent policies the robot's rule is to mean,
-  and what the robot is to do where there is none (Section 7.1).
+* Where plays may go on for ever: arbitrary endless existence and a general all-model
+  uniqueness/selection theorem remain open (Section 7.1). Finite recurrent least-harm selection,
+  unique selection under `PolicyUnique` without `SameTime`, a mixed-duration attaining example,
+  Team corollaries and an explicit no-fitting fallback are now checked in
+  `Trial/Rules/WholePlaySelection.lean`; the fallback remains a normative choice, and the Garden
+  world has no least-harm fitting policy. *Names:* `WholeRule.exists_picksLeastHarm_wholePlay`,
+  `WholeRule.existsUnique_selectsWhole_of_policyUnique`, `numericRoom_selectsWhole_unique`,
+  `exists_picksLeastHarm_teamWholePlay`, `existsUnique_selectsWhole_teamOfPolicyUnique`,
+  `garden_noFitting_selection`.
 * Births and deaths, beyond Section 6: at one moment and over time, lists of axioms leave exactly
   one version each, and over time they do so for every metric of one moment in which a common gain
   counts in full, and with a critical level for all exponents. The powers in the counterexamples are
