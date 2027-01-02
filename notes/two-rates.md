@@ -361,6 +361,14 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
   uniform contraction witness `0 < ρ < 1` with `g φ_s(X) ≤ ρ X` for every `X > 0`, the file proves
   the iterated large-bit limit and that the mean wait is unbounded over finite bit counts and finite
   horizons; the exponential scale and a path-space convergence statement remain open.
+  **[Lean: `RoughSoftWaitContraction.lean`]** The explicit long-stay inequality
+  `g^s (s−1)^(s−1)/s^s < 1−g` is equivalent to strict scalar contraction
+  (`strict_contraction_iff_longStayMargin_pos`), gives the explicit witness
+  `ρ(g,s)=max{g, 1−δ(g,s)/2}` (`g_phi_le_longStayRho_mul`) and explicit-rate unboundedness
+  (`exists_meanWait_gt_of_longStay`), together with linear wait tails; it also shows no positive
+  exponential lower bound can hold eventually in `b` at a fixed horizon
+  (`not_eventually_exponential_lower_bound_fixed_horizon`). The full scope is in
+  `notes/soft-wait-contraction.md`.
 * *Options that are hardly ever used.* An option that is used with the probability `p` counts in
   full before, and its later loss counts with the weight `p` only. So the loss in the case of use
   can be `1/p` times as great.

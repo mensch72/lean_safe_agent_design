@@ -624,6 +624,11 @@ likely.
 `RoughOverlappingShocks.lean`. For `q` put in the promise of Section 3 for one group. *Done when*
 table, bound and comparison are theorems for all `N`, `k`, `G`. *Note:* a new section in
 `proposed-rule.md`, "Which harms belong on the list".
+**Done, [Lean]:** `Trial/Rules/FleetMany.lean` (namespace `SafeAgents.Events.FleetMany`):
+`bounds_of_each_person`, `bounds_of_somebody`, `bounds_of_mean`, `bounds_of_tail` and the
+`*_sharp_*` sharpness laws; `chance_many_groups_le`, `chance_many_victims_le`,
+`chance_many_victims_with_common_le`; `common_mean_lt_indep_iff`, `common_tail_lt_indep_iff`,
+`sharing_tradeoff_two`, `sharing_thousand`; Team corollary `team_endMean_tail_le_div`.
 
 ### Task 6. To share what robots know, but not their errors
 

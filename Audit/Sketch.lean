@@ -550,6 +550,7 @@ import Trial.Power.Axioms.ReciprocalGeomSum
 import Trial.Power.Axioms.RoughIndependentBitRepeatedWait
 import Trial.Power.Axioms.RoughIndependentBitSoftWait
 import Trial.Power.Axioms.RoughSoftWaitObstruction
+import Trial.Power.Axioms.RoughSoftWaitContraction
 import Trial.Power.Axioms.RoughSoftWaitRecurrence
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
@@ -1792,6 +1793,7 @@ import Trial.Rules.FleetAddUp
 import Trial.Rules.FleetChecker
 import Trial.Rules.FleetDomination
 import Trial.Rules.FleetKnowledge
+import Trial.Rules.FleetMany
 import Trial.Rules.FleetModels
 import Trial.Rules.FleetOff
 import Trial.Rules.FleetSharing
