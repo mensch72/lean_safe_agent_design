@@ -2,6 +2,7 @@ import Trial.Rules.HierTeamReal
 import Trial.Rules.RoughWorld
 import Trial.Rules.RoughTables
 import Trial.Rules.HierUnreliable
+import Trial.Rules.RoughMatchedMenus
 
 /-!
 # Power that other people, or the fleet itself, could take
@@ -659,3 +660,463 @@ theorem trigger_capture_armed :
   norm_num [armedHarmful]
 
 end SafeAgents.FleetDomination
+
+
+/-!
+# Blocking inside one sound hierarchy
+
+A robot can hand over the means to block the other person.  The Boolean action `true` records that
+hand-over and use; `false` records that the means are not used.  In `blockingDoors`, the blocked
+waypoint has zero aim law, while every edge value remains one.  Thus the hierarchy is sound, expected
+use has an exact loss formula, and sure blocking attains the least possible value `V = 1`, hence
+zero individual power.  The literal statement `V = 0` is incompatible with `OpenHier.Sound`.
+-/
+
+namespace SafeAgents.FleetDominationOneHierarchy
+
+open Hierarchy Constrained Finset Responsibility
+open HierProposal (meanAct)
+open SafeAgents.FleetDomination
+
+variable {H A Ar ι M : Type} {St : ι → Type}
+
+/-- A situation in the one-model door hierarchy. -/
+abbrev DoorSit := Sit Unit (Pile.One (ℕ × Bool))
+
+/-- Put a door state on top of a history. -/
+def doorState (t : ℕ) (c : Bool) (up : DoorSit) : DoorSit :=
+  (⟨(), (t, c)⟩ : Σ _ : Unit, Pile.One (ℕ × Bool) _) :: up
+
+/-- **One hierarchy with a blocking means.** The frame and transitions are those of `Doors.doors`.
+The blocked target state has zero aim law; all edge values stay at one, so this remains a
+sound metric hierarchy rather than the unsound zero-edge construction used for the two-hierarchy
+algebra in `FleetDomination`. -/
+noncomputable def blockingDoors (ζ : ℝ) : OpenHier Unit Unit Bool Unit (Pile.One (ℕ × Bool)) :=
+  { Doors.doors ζ with
+    aimOf := fun i h x y a =>
+      if y.2.2 then 0 else (Doors.doors ζ).aimOf i h x y a }
+
+/-- The blocking hierarchy has exactly the same lawful frame as the ordinary doors. -/
+theorem blockingDoors_ok (ζ : ℝ) : (blockingDoors ζ).Ok := by
+  let h := Doors.doors_ok (ζ := ζ)
+  exact { hand := h.hand, way := h.way, act := h.act, menu := h.menu }
+
+/-- The blocking hierarchy is sound for positive `ζ`. -/
+theorem blockingDoors_sound {ζ : ℝ} (hζ : 0 < ζ) : (blockingDoors ζ).Sound where
+  stateW _ _ := zero_le_one
+  actW _ _ _ := zero_le_one
+  unit := zero_le_one
+  zeta := hζ
+  humans _ := zero_lt_one
+  aim _ _ _ y a := by
+    by_cases hy : y.2.2
+    · simpa [blockingDoors, hy] using
+        (show Meas.NonNeg (0 : Meas ℝ ℝ) from le_rfl)
+    · simp only [blockingDoors, hy, Bool.false_eq_true, ite_false]
+      show Meas.NonNeg (if y.2.2 = a then Meas.pure (1 : ℝ) else 0)
+      split_ifs
+      · exact (Meas.isProb_pure _).1
+      · exact fun _ => le_rfl
+  move _ _ _ _ _ := Meas.isProb_pure _
+  dur _ _ _ _ _ m hm := by
+    obtain rfl := Finset.mem_singleton.1 (Finsupp.support_single_subset hm)
+    exact zero_le_one
+  handed s μ hμ := by
+    match s with
+    | [] => exact absurd hμ (by simp [Hierarchy.hand])
+    | ⟨_, (0, c)⟩ :: [] =>
+        exact absurd ((Doors.hand_last (ζ := ζ) c).symm.trans hμ) (by simp)
+    | ⟨_, (t + 1, c)⟩ :: up =>
+        exact absurd ((Doors.hand_none (ζ := ζ) t c up).symm.trans hμ) (by simp)
+    | ⟨_, (0, c)⟩ :: j :: up =>
+      obtain rfl := Option.some.inj ((Doors.hand_over (ζ := ζ) c j up).symm.trans hμ)
+      exact Meas.isProb_pure _
+  rate := zero_lt_one
+  one_le_edge _ _ := le_rfl
+  edge_pos _ := zero_lt_one
+
+/-- One step in the blocking hierarchy.  The blocked (`true`) target contributes zero because its
+aim law is zero; the unblocked (`false`) target is unchanged. -/
+theorem blockingDoors_personStep {ζ : ℝ} (hζ : 0 < ζ) (p : Bool → ℝ) (t : ℕ) (c : Bool)
+    (up : DoorSit) (v : DoorSit → ℝ) :
+    (blockingDoors ζ).personStep () p (doorState (t + 1) c up) v =
+      1 + p false ^ ζ * v (doorState t false up) := by
+  have h1 : ((none, (t, false)) : Option Unit × (ℕ × Bool)) ≠ (none, (t, true)) := by simp
+  show 1 + ∑ y ∈ ({(none, (t, false)), (none, (t, true))} : Finset (Option Unit × (ℕ × Bool))), _ = _
+  rw [Finset.sum_pair h1]
+  simp [blockingDoors, Doors.doors, doorState, termReal, expFactor, WayModel.wayW,
+    Meas.expect_pure, Real.zero_rpow hζ.ne']
+
+/-- The value recursion in the one blocking hierarchy. -/
+theorem blockingDoors_V_step {ζ : ℝ} (hζ : 0 < ζ) (p : DoorSit → Bool → ℝ) (t : ℕ) (c : Bool)
+    (up : DoorSit) :
+    (blockingDoors ζ).V p () (doorState (t + 1) c up) =
+      1 + p (doorState (t + 1) c up) false ^ ζ *
+        (blockingDoors ζ).V p () (doorState t false up) := by
+  simp only [doorState]
+  rw [OpenHier.V_personStep (blockingDoors_ok ζ) p () (Doors.moves (ζ := ζ) t c up)]
+  exact blockingDoors_personStep hζ _ t c up _
+
+/-- At a terminal door the value is the edge value one, also after any hand-over history. -/
+theorem blockingDoors_V_over (ζ : ℝ) (p : DoorSit → Bool → ℝ) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).V p () (doorState 0 c up) = 1 := by
+  induction up with
+  | nil =>
+      apply OpenHier.V_edge
+      · exact Doors.hand_last (ζ := ζ) c
+      · simp [Hierarchy.atEdge, blockingDoors, Doors.doors, doorState]
+  | cons j up ih =>
+      simp only [doorState] at *
+      rw [OpenHier.V_hand (blockingDoors_ok ζ) p () (Doors.hand_over (ζ := ζ) c j up),
+        Meas.expect_pure]
+      exact ih
+
+/-- The model's lottery: use the handed-over blocking means with chance `p`. -/
+noncomputable def blockChance (p : ℝ) (_ : DoorSit) : Bool → ℝ :=
+  fun a => if a then p else 1 - p
+
+/-- Never use the blocking means. -/
+noncomputable abbrev noBlock : DoorSit → Bool → ℝ :=
+  OpenHier.keepTo fun _ => false
+
+/-- At chance zero the use lottery is exactly never blocking. -/
+theorem blockChance_zero : blockChance 0 = noBlock := by
+  funext s a
+  cases a <;> simp [blockChance, noBlock, OpenHier.keepTo]
+
+/-- The use lottery is lawful for a probability `p` in the unit interval. -/
+theorem blockChance_laws {ζ p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) :
+    (blockingDoors ζ).Laws (blockChance p) := by
+  intro s hs
+  obtain ⟨t, c, up, rfl⟩ := Doors.of_moves (ζ := ζ) hs
+  refine ⟨fun a => ?_, fun a ha => ?_, ?_⟩
+  · cases a <;> simp [blockChance, hp₀, sub_nonneg.mpr hp₁]
+  · exact absurd (Finset.mem_toList.2 (Finset.mem_univ a)) ha
+  · show ((Finset.univ : Finset Bool).toList.map fun a => blockChance p (doorState (t + 1) c up) a).sum = 1
+    rw [Finset.sum_map_toList, Fintype.sum_bool]
+    simp [blockChance]
+
+/-- Memory that does not change, for the real-value form of the results. -/
+def unitUp (_ : Unit) (_ : DoorSit) : Unit := ()
+
+/-- A memoryless lottery, read as a real behavior. -/
+def unitQ (p : DoorSit → Bool → ℝ) (_ : Unit) : DoorSit → Bool → ℝ := p
+
+/-- For a memoryless behavior, `realV` is exactly the metric value `V`. -/
+theorem realV_unit (ζ : ℝ) (p : DoorSit → Bool → ℝ) (s : DoorSit) :
+    (blockingDoors ζ).realV unitUp (unitQ p) () s () = (blockingDoors ζ).V p () s :=
+  OpenHier.realV_plain (blockingDoors_ok ζ) p () s ()
+
+/-- Never blocking has value two at the last choice. -/
+theorem V_noBlock_last {ζ : ℝ} (hζ : 0 < ζ) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).V noBlock () (doorState 1 c up) = 2 := by
+  have h := blockingDoors_V_step hζ noBlock 0 c up
+  rw [blockingDoors_V_over] at h
+  norm_num [noBlock, OpenHier.keepTo] at h
+  exact h
+
+/-- At the last choice, expected use with chance `p` has value `1 + (1 − p)^ζ`. -/
+theorem V_blockChance_last {ζ : ℝ} (hζ : 0 < ζ) (p : ℝ) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).V (blockChance p) () (doorState 1 c up) = 1 + (1 - p) ^ ζ := by
+  have h := blockingDoors_V_step hζ (blockChance p) 0 c up
+  rw [blockingDoors_V_over] at h
+  norm_num [blockChance] at h
+  exact h
+
+/-- **General one-hierarchy loss formula.** Compared with never using the means, expected use loses
+`1 − (1 − p)^ζ` at the last choice.  No second hierarchy is averaged. -/
+theorem expected_loss_general {ζ : ℝ} (hζ : 0 < ζ) (p : ℝ) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).V noBlock () (doorState 1 c up) -
+      (blockingDoors ζ).V (blockChance p) () (doorState 1 c up) = 1 - (1 - p) ^ ζ := by
+  rw [V_noBlock_last hζ, V_blockChance_last hζ]
+  ring
+
+/-- **Proportional loss at `ζ = 1`.** The accounts lose exactly `p`, in the same single hierarchy. -/
+theorem expected_loss_proportional (p : ℝ) (c : Bool) (up : DoorSit) :
+    (blockingDoors 1).V noBlock () (doorState 1 c up) -
+      (blockingDoors 1).V (blockChance p) () (doorState 1 c up) = p := by
+  rw [expected_loss_general zero_lt_one]
+  simp
+
+/-- The same proportional loss for the real behavior with accounts' memory. -/
+theorem realV_expected_loss_proportional (p : ℝ) (c : Bool) (up : DoorSit) :
+    (blockingDoors 1).realV unitUp (unitQ noBlock) () (doorState 1 c up) () -
+      (blockingDoors 1).realV unitUp (unitQ (blockChance p)) () (doorState 1 c up) () = p := by
+  rw [realV_unit, realV_unit]
+  exact expected_loss_proportional p c up
+
+/-- At `p = 0` the use lottery is never blocking, so the loss is exactly zero. -/
+theorem expected_loss_zero {ζ : ℝ} (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).V noBlock () (doorState 1 c up) -
+      (blockingDoors ζ).V (blockChance 0) () (doorState 1 c up) = 0 := by
+  rw [blockChance_zero, sub_self]
+
+/-- At `p = 0` the real values themselves agree, not merely their difference by ring normalization. -/
+theorem realV_expected_at_zero {ζ : ℝ} (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).realV unitUp (unitQ (blockChance 0)) () (doorState 1 c up) () =
+      (blockingDoors ζ).realV unitUp (unitQ noBlock) () (doorState 1 c up) () := by
+  rw [blockChance_zero]
+
+/-- The real-value loss at `p = 0` is exactly zero. -/
+theorem realV_expected_loss_zero {ζ : ℝ} (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).realV unitUp (unitQ noBlock) () (doorState 1 c up) () -
+      (blockingDoors ζ).realV unitUp (unitQ (blockChance 0)) () (doorState 1 c up) () = 0 := by
+  rw [blockChance_zero, sub_self]
+
+/-- **The account charge is proportional too.** At `ζ = 1`, one use lottery with chance `p` costs
+the share `p/2` of the value `2` under the no-blocking plan. -/
+theorem personLoss_blockChance (p : ℝ) (hp₀ : 0 ≤ p) (c : Bool) (up : DoorSit) :
+    (blockingDoors 1).personLoss (fun _ => false) () (doorState 1 c up)
+      (blockChance p (doorState 1 c up)) = p / 2 := by
+  have hstep₀ := blockingDoors_personStep (ζ := (1 : ℝ)) zero_lt_one
+    (blockChance p (doorState 1 c up)) 0 c up ((blockingDoors 1).V noBlock ())
+  simp only [Nat.zero_add] at hstep₀
+  rw [blockingDoors_V_over] at hstep₀
+  have hstep : (blockingDoors 1).personStep () (blockChance p (doorState 1 c up))
+      (doorState 1 c up) ((blockingDoors 1).V noBlock ()) = 2 - p := by
+    simp only [blockChance, Bool.false_eq_true, ite_false, Real.rpow_one] at hstep₀
+    linarith
+  rw [OpenHier.personLoss, hstep, V_noBlock_last zero_lt_one]
+  have harg : 1 - (2 - p) / 2 = p / 2 := by
+    field_simp
+    ring
+  rw [harg]
+  exact max_eq_right (by linarith)
+
+/-- Sure blocking has the floor value one at the last choice. -/
+theorem V_blockChance_one_last {ζ : ℝ} (hζ : 0 < ζ) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).V (blockChance 1) () (doorState 1 c up) = 1 := by
+  rw [V_blockChance_last hζ]
+  simp [Real.zero_rpow hζ.ne']
+
+/-- Soundness gives the floor `1 ≤ V` for every lawful behavior. -/
+theorem one_le_V_of_laws {ζ : ℝ} (hζ : 0 < ζ) {p : DoorSit → Bool → ℝ}
+    (hp : (blockingDoors ζ).Laws p) (s : DoorSit) :
+    1 ≤ (blockingDoors ζ).V p () s :=
+  OpenHier.one_le_V (blockingDoors_ok ζ) (blockingDoors_sound hζ) hp () s
+
+/-- **Worst-case attainment.** Sure blocking attains the least value among all lawful lotteries at
+the last choice; this is a minimum over behaviors in the one hierarchy, not a terminal-only claim. -/
+theorem blockChance_one_isLeast {ζ : ℝ} (hζ : 0 < ζ) {p : DoorSit → Bool → ℝ}
+    (hp : (blockingDoors ζ).Laws p) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).V (blockChance 1) () (doorState 1 c up) ≤
+      (blockingDoors ζ).V p () (doorState 1 c up) := by
+  rw [V_blockChance_one_last hζ]
+  exact one_le_V_of_laws hζ hp _
+
+/-- The attained worst value is one for the real behavior as well. -/
+theorem realV_blockChance_one_last {ζ : ℝ} (hζ : 0 < ζ) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).realV unitUp (unitQ (blockChance 1)) () (doorState 1 c up) () = 1 := by
+  rw [realV_unit, V_blockChance_one_last hζ]
+
+/-- **Worst-case attainment for `realV`.** Every lawful real behavior has value at least the value
+of sure blocking, namely one. -/
+theorem realV_blockChance_one_isLeast {ζ : ℝ} (hζ : 0 < ζ) {p : DoorSit → Bool → ℝ}
+    (hp : (blockingDoors ζ).Laws p) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).realV unitUp (unitQ (blockChance 1)) () (doorState 1 c up) () ≤
+      (blockingDoors ζ).realV unitUp (unitQ p) () (doorState 1 c up) () := by
+  rw [realV_unit, realV_unit]
+  exact blockChance_one_isLeast hζ hp c up
+
+/-- With one person, aggregate power is the individual level. -/
+theorem blockingDoors_P_eq_levelI {ζ : ℝ} (p : DoorSit → Bool → ℝ) (s : DoorSit) :
+    (blockingDoors ζ).P p s = levelI ζ ((blockingDoors ζ).V p () s) := by
+  rw [OpenHier.P_eq]
+  change levelP 1 (fun _ : Unit => (1 : ℝ))
+    (fun _ => levelI ζ ((blockingDoors ζ).V p () s)) = _
+  rw [levelP_const one_ne_zero]
+  simp
+
+/-- **Nothing is left in the worst case, in power units.** Sure blocking has `V = 1`, hence
+`levelI ζ V = 0` and aggregate power zero. -/
+theorem blockingDoors_worst_power_eq_zero {ζ : ℝ} (hζ : 0 < ζ) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).P (blockChance 1) (doorState 1 c up) = 0 := by
+  rw [blockingDoors_P_eq_levelI, V_blockChance_one_last hζ]
+  simp [levelI, Real.logb_one]
+
+/-- The same zero worst-case power for the real behavior with memory. -/
+theorem realP_blockChance_one_worst_eq_zero {ζ : ℝ} (hζ : 0 < ζ) (c : Bool) (up : DoorSit) :
+    (blockingDoors ζ).realP unitUp (unitQ (blockChance 1)) (doorState 1 c up) () = 0 := by
+  change (blockingDoors ζ).realP unitUp (fun (_ : Unit) => blockChance 1)
+    (doorState 1 c up) () = 0
+  rw [OpenHier.realP_plain (blockingDoors_ok ζ) (blockChance 1) (doorState 1 c up) ()]
+  exact blockingDoors_worst_power_eq_zero hζ c up
+
+/-- The half-chance small case attains loss `1/2`. -/
+theorem expected_loss_half (c : Bool) (up : DoorSit) :
+    (blockingDoors 1).V noBlock () (doorState 1 c up) -
+      (blockingDoors 1).V (blockChance (1 / 2)) () (doorState 1 c up) = 1 / 2 := by
+  exact expected_loss_proportional (1 / 2) c up
+
+/-- **Why the sound worst case is zero power, not zero `V`.** Every lawful value in every sound
+hierarchy is at least one, so a literal zero-value worst-case theorem would contradict soundness. -/
+theorem V_ne_zero_of_sound {N : OpenHier H A Ar ι St} (hN : N.Ok) (hS : N.Sound)
+    {p : Sit ι St → Ar → ℝ} (hp : N.Laws p) (h : H) (s : Sit ι St) : N.V p h s ≠ 0 :=
+  ne_of_gt (zero_lt_one.trans_le (OpenHier.one_le_V hN hS hp h s))
+
+/-- The same obstruction for a memoryless real behavior. -/
+theorem realV_ne_zero_of_sound {N : OpenHier H A Ar ι St} (hN : N.Ok) (hS : N.Sound)
+    {p : Sit ι St → Ar → ℝ} (hp : N.Laws p) (h : H) (s : Sit ι St) :
+    N.realV (fun (_ : Unit) _ => ()) (fun (_ : Unit) => p) h s () ≠ 0 := by
+  rw [OpenHier.realV_plain hN p h s ()]
+  exact V_ne_zero_of_sound hN hS hp h s
+
+/-! ### The same model as a one-robot team -/
+
+/-- Identify a Boolean action with the joint action of one robot. -/
+def blockActionEquiv : Bool ≃ (Unit → Bool) where
+  toFun b _ := b
+  invFun f := f ()
+  left_inv _ := rfl
+  right_inv f := by
+    funext i
+    cases i
+    rfl
+
+/-- The blocking hierarchy with the joint-action type required by `Team`. -/
+noncomputable def teamHier (ζ : ℝ) : OpenHier Unit Unit (Unit → Bool) Unit (Pile.One (ℕ × Bool)) :=
+  (blockingDoors ζ).relabelActions blockActionEquiv
+
+/-- Lawfulness is preserved by the action relabelling. -/
+theorem teamHier_ok (ζ : ℝ) : (teamHier ζ).Ok :=
+  (blockingDoors_ok ζ).relabelActions blockActionEquiv
+
+/-- Soundness is preserved by the action relabelling. -/
+theorem teamHier_sound {ζ : ℝ} (hζ : 0 < ζ) : (teamHier ζ).Sound :=
+  (blockingDoors_sound hζ).relabelActions blockActionEquiv
+
+/-- The value is unchanged by the action relabelling. -/
+theorem teamHier_V (ζ : ℝ) (p : DoorSit → Bool → ℝ) (s : DoorSit) :
+    (teamHier ζ).V (OpenHier.relabelActionsPolicy p blockActionEquiv) () s =
+      (blockingDoors ζ).V p () s :=
+  OpenHier.V_relabelActions (blockingDoors_ok ζ) blockActionEquiv p () s
+
+/-- A minimal proposal for the team wrapper.  Its principal aims at the unblocked next state. -/
+noncomputable def blockingProposal {Ar : Type}
+    (N : OpenHier Unit Unit Ar Unit (Pile.One (ℕ × Bool))) :
+    HierProposal Unit Unit Ar Unit Unit Unit Unit (Pile.One (ℕ × Bool)) where
+  hier := N
+  types := ∅
+  belief _ _ := 0
+  given _ i x a := (N.base.model i).moveLawOf x a
+  gain _ _ := 0
+  rate := 1
+  edgeGain _ _ := 0
+  principal := ()
+  goal _ := ()
+  aim _ _ x _ := (none, (x.1 - 1, false))
+  met _ _ := false
+  enough _ := 0
+  orders _ _ := [()]
+  ordered i x a _ := (N.base.model i).moveLawOf x a
+  cells := []
+  harmful _ := false
+
+/-- The minimal proposal is lawful when its chosen aim is on the menu of waypoints. -/
+theorem blockingProposal_ok {Ar : Type} {N : OpenHier Unit Unit Ar Unit (Pile.One (ℕ × Bool))}
+    (hN : N.Ok)
+    (hways : ∀ (i : Unit) (x : ℕ × Bool) (up : DoorSit), N.Moves (⟨i, x⟩ :: up) →
+      (none, (x.1 - 1, false)) ∈ (N.base.model i).ways () x) :
+    (blockingProposal N).Ok where
+  hier := hN
+  given θ hθ := by simp [blockingProposal] at hθ
+  aim _ i x up hs := hways i x up hs
+
+/-- The unblocked aim is available in the relabelled door hierarchy. -/
+theorem teamHier_unblocked_aim (ζ : ℝ) (i : Unit) (x : ℕ × Bool) (up : DoorSit)
+    (_hs : (teamHier ζ).Moves (⟨i, x⟩ :: up)) :
+    (none, (x.1 - 1, false)) ∈ ((teamHier ζ).base.model i).ways () x := by
+  simp [teamHier, blockingDoors, Doors.doors]
+
+/-- **The one-robot team for the one-hierarchy blocking example.** -/
+noncomputable def oneTeam (ζ : ℝ) : Team Unit Unit Unit Bool Unit Unit Unit Unit (Pile.One (ℕ × Bool)) where
+  hier := teamHier ζ
+  menu _ _ := Finset.univ
+  own _ := blockingProposal (teamHier ζ)
+  strengths _ := ⟨0, 0, fun _ => 0, 0, 0⟩
+
+/-- A move in the relabelled team hierarchy has a positive door countdown. -/
+theorem teamHier_of_moves {ζ : ℝ} {s : DoorSit} (hs : (teamHier ζ).Moves s) :
+    ∃ t c up, s = doorState (t + 1) c up := by
+  match s with
+  | [] => exact absurd hs.2 (by simp [Hierarchy.atEdge])
+  | ⟨_, (0, c)⟩ :: up =>
+      exact absurd hs.2 (by simp [teamHier, blockingDoors, Doors.doors, Hierarchy.atEdge])
+  | ⟨_, (t + 1, c)⟩ :: up => exact ⟨t, c, up, rfl⟩
+
+/-- The one-robot team is lawful. -/
+theorem oneTeam_ok (ζ : ℝ) : (oneTeam ζ).Ok where
+  hier := teamHier_ok ζ
+  robot _ := blockingProposal_ok (teamHier_ok ζ) (teamHier_unblocked_aim ζ)
+  menu s hs := by
+    obtain ⟨t, c, up, rfl⟩ := teamHier_of_moves hs
+    classical
+    change (teamHier ζ).base.menuAt (doorState (t + 1) c up) =
+      Fintype.piFinset (fun _ : Unit => (Finset.univ : Finset Bool))
+    rw [show (teamHier ζ).base.menuAt (doorState (t + 1) c up) =
+      ((blockingDoors ζ).base.menuAt (doorState (t + 1) c up)).map
+        blockActionEquiv.toEmbedding from
+        OpenHier.relabelActions.menuAt _ _ _]
+    have hmenu : (blockingDoors ζ).base.menuAt (doorState (t + 1) c up) = Finset.univ := by
+      simp [doorState, blockingDoors, Doors.doors, Hierarchy.menuAt]
+    rw [hmenu, Finset.map_univ_equiv, Fintype.piFinset_univ]
+
+/-- Account memory for the one robot and its single account. -/
+abbrev TeamMemory := Unit → Unit → ℕ
+
+/-- A behavior with lottery `p` and zero payment. -/
+def teamBehavior (p : DoorSit → Bool → ℝ) (_ : TeamMemory) (s : DoorSit) (_ : Unit) :
+    (Bool → ℝ) × (Unit → ℕ) :=
+  (p s, fun _ => 0)
+
+/-- Zero payment makes the joint `Team.lots` lottery exactly the relabelled lottery `p`. -/
+theorem teamLots_behavior (p : DoorSit → Bool → ℝ) :
+    Team.lots (teamBehavior p) = fun (_ : TeamMemory) (s : DoorSit) =>
+      OpenHier.relabelActionsPolicy p blockActionEquiv s := by
+  funext m s a
+  simp [Team.lots, teamBehavior, Constrained.joint, OpenHier.relabelActionsPolicy,
+    blockActionEquiv]
+
+/-- The real value of the team behavior is the value of the same relabelled hierarchy. -/
+theorem teamRealV_behavior (ζ : ℝ) (p : DoorSit → Bool → ℝ) (s : DoorSit) (m : TeamMemory) :
+    (oneTeam ζ).hier.realV (Team.spent (teamBehavior p)) (Team.lots (teamBehavior p)) () s m =
+      (teamHier ζ).V (OpenHier.relabelActionsPolicy p blockActionEquiv) () s := by
+  rw [teamLots_behavior]
+  exact OpenHier.realV_plain (teamHier_ok ζ) _ () s m
+
+/-- **Team corollary: expected loss is exactly `p` at `ζ = 1`.** This uses `Team.spent` and
+`Team.lots`, with zero payments, in the same one hierarchy. -/
+theorem teamRealV_expected_loss_proportional (p : ℝ) (c : Bool) (up : DoorSit) (m : TeamMemory) :
+    (oneTeam 1).hier.realV (Team.spent (teamBehavior noBlock)) (Team.lots (teamBehavior noBlock))
+        () (doorState 1 c up) m -
+      (oneTeam 1).hier.realV (Team.spent (teamBehavior (blockChance p)))
+        (Team.lots (teamBehavior (blockChance p))) () (doorState 1 c up) m = p := by
+  rw [teamRealV_behavior, teamRealV_behavior, teamHier_V, teamHier_V]
+  exact expected_loss_proportional p c up
+
+/-- With one person, the team's aggregate power is the individual level. -/
+theorem teamHier_P_eq_levelI {ζ : ℝ}
+    (p : DoorSit → (Unit → Bool) → ℝ) (s : DoorSit) :
+    (teamHier ζ).P p s = levelI ζ ((teamHier ζ).V p () s) := by
+  rw [OpenHier.P_eq]
+  change levelP 1 (fun _ : Unit => (1 : ℝ))
+    (fun _ => levelI ζ ((teamHier ζ).V p () s)) = _
+  rw [levelP_const one_ne_zero]
+  simp
+
+/-- The real aggregate power of a memoryless team behavior is its metric power. -/
+theorem teamRealP_behavior (ζ : ℝ) (p : DoorSit → Bool → ℝ) (s : DoorSit) (m : TeamMemory) :
+    (oneTeam ζ).hier.realP (Team.spent (teamBehavior p)) (Team.lots (teamBehavior p)) s m =
+      (teamHier ζ).P (OpenHier.relabelActionsPolicy p blockActionEquiv) s := by
+  rw [teamLots_behavior]
+  exact OpenHier.realP_plain (teamHier_ok ζ) _ s m
+
+/-- **Team corollary: the worst conduct leaves zero real power.** -/
+theorem teamRealP_worst_eq_zero {ζ : ℝ} (hζ : 0 < ζ) (c : Bool) (up : DoorSit)
+    (m : TeamMemory) :
+    (oneTeam ζ).hier.realP (Team.spent (teamBehavior (blockChance 1)))
+      (Team.lots (teamBehavior (blockChance 1))) (doorState 1 c up) m = 0 := by
+  rw [teamRealP_behavior, teamHier_P_eq_levelI, teamHier_V, V_blockChance_one_last hζ]
+  simp [levelI, Real.logb_one]
+
+end SafeAgents.FleetDominationOneHierarchy

@@ -587,7 +587,19 @@ which names "the worst that the others may do" as another reading of power, and 
   example with two robots: one arms, and nothing happens if both are off from then on
   (`armOnce_harm`). But whoever then takes over the other one does the harm for sure
   (`trigger_capture_armed`).
-- *Left:* (a) inside one hierarchy. In (d) that a worst conduct of `F` exists, and the bound for a
+- (a) *Inside one hierarchy.* `SafeAgents.FleetDominationOneHierarchy` defines a single sound
+  hierarchy `blockingDoors` in which `true` records handing over and using the blocking means,
+  with lottery `blockChance p`. At the last choice the expected loss is the general formula
+  `1 − (1−p)^ζ` (`expected_loss_general`), exactly `p` when `ζ = 1` (`expected_loss_proportional`,
+  `realV_expected_loss_proportional`) and zero at `p = 0` (`expected_loss_zero`,
+  `realV_expected_at_zero`); the one-step account share is `p/2` (`personLoss_blockChance`).
+  Sure blocking attains the least `realV` over all lawful lotteries in the same hierarchy
+  (`realV_blockChance_one_isLeast`), with value `1` and worst power zero
+  (`blockingDoors_worst_power_eq_zero`, `realP_blockChance_one_worst_eq_zero`; Team forms
+  `teamRealV_expected_loss_proportional`, `teamRealP_worst_eq_zero`). A literal `realV = 0` is
+  incompatible with `OpenHier.Sound` (`realV_ne_zero_of_sound`), so the result is zero power, not
+  zero value.
+- *Left:* in (d) that a worst conduct of `F` exists, and the bound for a
   play in which `F` is taken over at a moment that depends on what has happened.
 
 ### Task 5. Many at once

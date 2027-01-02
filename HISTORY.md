@@ -2902,3 +2902,111 @@ choices that compiling forced, for the user.
 - **Check of Section 2.10 applied** (11 December 2026, about 18:10 UTC): see the state at the top.
   Nothing autonomous is left; the hourly check-in is still active (deleting it was refused; left to
   the user). Waiting for the user: the review of the private draft of part (e).
+
+
+# Section 8 history and numerical log
+
+This log keeps chronology, computations, older proof constants, and bibliography out of the
+answer-first text of Section 8 of `notes/two-rates.md`. Formal claims were checked against the Lean
+declarations on main at 2 January 2027.
+
+## Chronology
+
+* **30 December 2026.** The original Section 8 collected binding during a wait, the positive initial
+  ban, step-by-step deferral, rarely used options, limits within limits, and fixed policy models.
+  
+* **2 January 2027.** The repeated soft-rule model and `tools/rates/soft_wait.py` were added. The
+  bounded case and exponential scale were initially hand arguments; the old hand proof used
+  `C = (1-a)^(-θ) + g`.
+* **Merged at this HEAD.** `Trial/Power/Axioms/RoughSoftWaitContraction.lean` derives the explicit
+  uniform witness from the long-stay inequality, proves the attained minimum and linear wait tails,
+  and refutes eventual exponential lower bounds at each fixed horizon. `notes/soft-wait-contraction.md`
+  records that module's scope.
+* **Section 8 restructure.** The replacement puts the question, answer and formulas first,
+  declaration names last, updates the contraction and limit-order claims, and keeps this log
+  separate.
+
+## Verification runs
+
+The cited Lean modules were checked with `scripts/check.sh` and direct `lake env lean`, both
+exiting 0 with only standard axioms.
+
+The following existing scripts also exited **0**, with `PYTHONDONTWRITEBYTECODE=1`:
+
+```bash
+python3 tools/rates/two_rates.py
+python3 tools/rates/soft_wait.py
+```
+
+Selected outputs are below. The audit applies the principal Lean declarations to the replacement
+claims and reports only `propext`, `Classical.choice`, and `Quot.sound` for the printed principal
+axioms.
+
+## Initial-ban computations
+
+For `ζ = η = 2` and `ω_r = 1/100` per year, `two_rates.py` printed:
+
+| `ω_H` | 0.0075 | 0.01 | 0.0217 | 0.05 |
+|---|---:|---:|---:|---:|
+| approximate `1/ω_H` in years | 133 | 100 | 46 | 20 |
+| ban `T₀` in years | 39.2 | 30.5 | 15.0 | 6.7 |
+| longest promise weight in years | 200 | 100 | 30 | 11 |
+| bits held back | 1.0 | 1.16 | 1.64 | 2.2 |
+
+The old note rounded the bans to `39, 30, 15, 7`. These are script values, not additional Lean
+theorems.
+
+## Repeated-soft-rule computations
+
+For `ζ = η = 2`, both rates `1%` per year, and 40000 backward stays, `soft_wait.py` printed the
+following selected rows (mean wait in stays for `b = 4, 8, 12, 16`):
+
+| stay `d` (years) | `s = β/η` | 4 bits | 8 bits | 12 bits | 16 bits | printed growth per bit / hand value |
+|---|---:|---:|---:|---:|---:|---:|
+| 20 | 0.5 | 1.09 | 1.21 | 1.22 | 1.22 | — |
+| 20 | 0.9 | 1.17 | 1.44 | 1.48 | 1.48 | — |
+| 20 | 1.5 | 1.29 | 2.02 | 2.24 | 2.26 | — |
+| 20 | 3 | 1.56 | 6.53 | 31.80 | 118.30 | 0.474 / 0.429 |
+| 20 | 10 | 2.34 | 16.35 | 72.12 | 271.98 | 0.479 / 0.476 |
+| 5 | 3 | 1.26 | 1.41 | 1.42 | 1.42 | — |
+| 5 | 10 | 2.29 | 31.25 | 177.31 | 703.97 | 0.497 / 0.476 |
+| 1 | 0.5 | 1.01 | 1.01 | 1.01 | 1.01 | — |
+| 1 | 0.9 | 1.01 | 1.02 | 1.02 | 1.02 | — |
+| 1 | 3 | 1.05 | 1.06 | 1.06 | 1.06 | — |
+| 1 | 10 | 1.18 | 1.25 | 301.11 | 1501.19 | — |
+
+A separate call to the same `mean_wait` function, also with 40000 stays, gave:
+
+| `d` (years) | `s` | `b` | computed wait |
+|---:|---:|---:|---:|
+| 20 | 0.9 | 100 | 1.483391 |
+| 60 | 0.9 | 100 | 4.908248 |
+| 120 | 0.9 | 30 | 81.607929 |
+| 120 | 0.9 | 60 | 1960.734048 |
+| 120 | 0.9 | 100 | 1960.831765 |
+
+All these values use floating-point arithmetic and the script's cutoffs. A finite table is not a
+proof of convergence or asymptotic order, and the old phrase “for any number of bits” must not be
+read as exact equality of all finite-`b` waits. The formal bounded theorem instead gives one
+inequality for all nonnegative real `b` and all finite horizons.
+
+## Older hand constant and related-note wording
+
+The old hand proof in Section 8 displayed `C = (1-a)^(-θ) + g`; the checked recurrence proof uses
+`2+g`. Both constants appear in their own arguments, but no comparison between them is needed or
+asserted in the replacement.
+
+`notes/soft-wait-obstruction.md` says that it and the recurrence note “cover both sides of the
+`s = 1` boundary”. The precise formal scopes are `s < 1` (bounded), `s > 1` with the uniform
+long-stay contraction hypothesis (unbounded over bits and finite horizons), and no settled case
+`s = 1` in the audited declarations. Thus “both sides” must not be read as all `s > 1` or as a
+boundary-case theorem. That related note was outside this one-section task and was not edited.
+
+## Historical bibliography
+
+The original section cited [George Loewenstein (1987), “Anticipation and the Valuation of Delayed
+Consumption”](https://doi.org/10.2307/2232929), *The Economic Journal* 97(387), 666–684. Crossref
+metadata fetched for this audit confirms the author, title, journal, volume, issue, and September
+1987 publication; its publisher resource identifies pages 666–684. The behavioural gloss—postponing
+pleasures because anticipation has value—remains a historical interpretation, not a Lean claim;
+the full paper text was not audited here.

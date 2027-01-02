@@ -108,6 +108,7 @@ all lines up to 15:21 UTC are read, and the items above are changed accordingly)
 - `notes/open-points.md`: rows shortened to two or three plain sentences with theorem names last; fleet rows F03–F12 added and updated after the merged tasks (F03/F06/F08 closed, F04 partial, F05/F12 open).
 - `Trial/Rules/FleetMany.lean`: fleet task 5 is merged (`bounds_of_each_person`, `bounds_of_somebody`, `bounds_of_mean`, `bounds_of_tail` with sharpness; `chance_many_groups_le`, `chance_many_victims_with_common_le`; `common_mean_lt_indep_iff`, `common_tail_lt_indep_iff`, `sharing_tradeoff_two`, `team_endMean_tail_le_div`).
 - `Trial/Power/Axioms/RoughSoftWaitContraction.lean`: the uniform contraction witness is derived from the explicit long-stay inequality with explicit `ρ(g,s)` (`strict_contraction_iff_longStayMargin_pos`, `g_phi_le_longStayRho_mul`, `exists_meanWait_gt_of_longStay`), with linear wait tails and the fixed-horizon exponential obstruction; matching exponential long-horizon bounds and the rule-variant table remain open (HANDOVER item 3).
+- `Trial/Rules/FleetDomination.lean` task 4(a): one-hierarchy blocking model `SafeAgents.FleetDominationOneHierarchy.blockingDoors` with expected loss `1−(1−p)^ζ`, proportional loss `p` at `ζ=1`, zero at `p=0`, least `realV=1` and worst power zero (`realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`); literal zero `realV` contradicts `OpenHier.Sound`.
 
 ## Who works on what (2 January 2027, 15:21 UTC)
 

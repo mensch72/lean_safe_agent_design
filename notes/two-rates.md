@@ -290,94 +290,173 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
 
 ## 8. What no choice of the rates does
 
-* *Some gain from binding stays.* For every finite `ω_H` a promise pays if its later loss is small
-  enough. Only its growth with the wait can be excluded.
-* *The ban at the start stays.* `T₀ > 0` for all rates. For `ζ = η = 2` and `1/ω_r = 100` years
-  **[computed]**:
+*Question.* Which incentives survive every choice of the two rates `ω_H` and `ω_r`? When the
+robot decides again in each stay under the soft rule, how long does it hold a resource that opens
+`b` independent bits?
 
-  | `1/ω_H` in years | 133 | 100 | 46 | 20 |
-  |---|---|---|---|---|
-  | ban in years | 39 | 30 | 15 | 7 |
-  | a promise counts for at most … years | 200 | 100 | 30 | 11 |
-  | bits held back afterwards | 1 | 1.16 | 1.64 | 2.2 |
+*Answer.* The least-loss stock plan and the repeated soft rule are different calculations. For
+positive `ζ`, `η`, `ω_H`, `ω_r` and stock `R > 0`, the continuous stock plan has
 
-  At the start nobody has counted on anything yet, so a release has no merit from the past. A robot
-  that makes a new plan at each moment never opens the stock. Our rules decide step by step and
-  foresee their own later choices. If `a + g > 1`, so for all short stays, such a robot puts off the
-  release of a small asset by one stay whenever it expects to release it then **[by hand]**. For a
-  single person's pleasures this is known: people put them off, because looking forward to them is
-  worth something (Loewenstein 1987).
-* *How long the soft rule then really waits* **[2 January 2027; by hand; numbers:
-  `tools/rates/soft_wait.py`]**. Let a resource open `b` independent bits once. In each stay the
-  robot releases it or holds it back, with chances in proportion to `2^(β L)`, and it foresees its
-  own later choices. Then the wait has little to do with the best date of Section 4. Let `s = β/η`.
-  * **If `β < η`, the mean wait is bounded, and the bound does not depend on `b`.** For two rates of
-    1 % a year, `ζ = η = 2` and stays of 20 years it is 1.2 stays for `s = 0.5` and 1.5 stays for
-    `s = 0.9`, for any number of bits. But a bounded wait can still be long: for `s = 0.9` it is 4.9
-    stays if a stay takes 60 years, and 1961 stays if it takes 120 years.
-  * **If `β > η` and the stays are long, it grows exponentially with the bits**, about like
-    `2^(β b/(ζ (1 + β)))` stays. "Long" means `g^s (s − 1)^(s − 1)/s^s < 1 − g`, for large `s` about
-    `s ω_r d > 0.28`. For stays of 20 years and `s = 3` it is 1.6, 6.5, 32 and 118 stays for 4, 8,
-    12 and 16 bits.
-  * If `β > η` and the stays are short, both happen: a quick release keeps itself up, but so does a
-    slow one. For stays of one year and `s = 10` the mean wait is 1.2 stays for 4 and for 8 bits,
-    and 301 and 1501 stays for 12 and 16 bits.
+    T₀ = ln(1 + η/ζ + ω_r/(ζω_H))/(ω_r + ηω_H) > 0,
+    Δbits = (1/ζ) log₂(1 + (ζ+η)ω_H/ω_r) > 0.
 
-  *The model.* Let `n` stays be left. Without the bits the count and the loss are
-  `W_n = 1 + a W_(n−1)` and `M_n = W_n^(−θ) + g M_(n−1)` with `W_0 = M_0 = 1`. If the robot releases
-  the resource now, they are `V_r = 1 + a 2^b W_(n−1)` and `ℓ_r = V_r^(−θ) + g M_(n−1)`. If it holds
-  the resource back, they are `V_h = 1 + a V(n−1)` and `ℓ_h = V_h^(−θ) + g ℓ(n−1)`. Here `V(n−1)`
-  and `ℓ(n−1)` contain the robot's own later choices: `V(0) = ℓ(0) = 1`,
-  `p_n = ℓ_h^s/(ℓ_h^s + ℓ_r^s)`, `V(n) = p_n^ζ V_r + (1 − p_n)^ζ V_h` and
-  `ℓ(n) = p_n ℓ_r + (1 − p_n) ℓ_h`. The mean wait is `D_n = (1 − p_n)(1 + D_(n−1))` with `D_0 = 0`.
+At every `t ≥ T₀`, `Δbits` is the free-use-minus-plan difference in bits. The plan is least loss
+among plans using at most `R`, with positive value at every `t > 0` and integrable loss; no
+continuous uniqueness assertion is made **[Lean]**. These formulas do not describe the repeated
+soft rule below.
 
-  *Why.* Let `ℓ_r` and `ℓ_h` be the losses after a release and after holding back, and `p` the
-  chance of a release, so `p/(1 − p) = (ℓ_h/ℓ_r)^s`. With many bits the count is large as long as
-  `p` is not tiny, and then `ℓ_h/ℓ_r` is nearly `R = g p/(1 − g (1 − p))` if `p` is the same in all
-  stays. For `s < 1` the equation `p/(1 − p) = R^s` has exactly one solution `p > 0`. For `s > 1` it
-  has one only if the stays are not long in the sense above. Otherwise `p` falls until the promise
-  itself is in doubt. Then `ℓ_h` is about the count `2^b p^ζ` to the power `−η/ζ`, so `p^(1 + β)` is
-  about `2^(−β b/ζ)`.
+For that rule's exact finite-horizon recurrence, with positive `β`, `η`, `ζ`, `ω_H`, `ω_r`, `d`
+and `s = β/η`:
 
-  *A proof of the first part.* Let `n` stays be left, `R_n = ℓ_h/ℓ_r`, and `C = (1 − a)^(−θ) + g`.
-  One more stay makes `ℓ_r` greater by at most the factor `C`, and `ℓ_h` is at least `g` times the
-  mean loss of the next stay. So `R_n ≥ (g/C) (R_(n−1) + R_(n−1)^s)/(1 + R_(n−1)^s)`. For `s < 1`
-  and `r_n = min(1, R_n)` this gives `r_n ≥ κ r_(n−1)^s` with `κ = g/(2C)`, so
-  `r_n ≥ κ^(1/(1 − s))` for all `n`. This does not depend on `b`, nor on how the count treats
-  chance. So `p_n` is at least a number `p_* > 0` in all stays, and the mean wait is at most
-  `1/p_*`. **[Lean: `RoughSoftWaitRecurrence.lean`; `meanWait_rate_independentBits_bounded`]**
-  The formal proof uses the same recurrence with the constant `2 + g` in place of `C` (both are
-  right) and proves the bound for every finite horizon and for the supremum of the finite-horizon waits,
-  without assuming convergence.
+* If `β < η`, one explicit bound holds for every nonnegative real `b` and every finite horizon,
+  independently of both, and also for the supremum over horizons **[Lean]**.
+* If `β > η` and `A(g,s) = g^s(s−1)^(s−1)/s^s < 1−g`, strict scalar contraction has an explicit
+  uniform factor. No bound is uniform over natural bit counts and finite horizons; linear wait
+  tails follow in the iterated limit below **[Lean]**.
+* At each fixed finite horizon, no lower bound `c 2^(kb)` with `c,k > 0` holds eventually as
+  natural `b → ∞` **[Lean]**.
 
-  *A proof that no bound holds for all `b` if `s > 1` and the stays are long.* Let first `b` go to
-  infinity, for a fixed `n ≥ 2`. The counts before the release then go to infinity, and `R_n` goes
-  to `g (M_(n−2)/M_(n−1)) φ(R_(n−1))` with `φ(R) = (R + R^s)/(1 + R^s)`. For large `n` the quotient
-  of the `M` goes to 1. The condition on `g` says just that `g φ(R) < R` for all `R > 0`, and for
-  small `R` the value `φ(R)` is nearly `R`. So in the limit `R_n` falls to 0 about like `g^n`, and
-  the sum of all `p_n ≤ R_n^s` is finite. Hence `D_n ≥ c n` in the limit, with the product `c > 0`
-  of all `1 − p_n`, and for each `n` there are so many bits that the mean wait is at least `c n/2`.
-  **[Lean: `RoughSoftWaitObstruction.lean`; `exists_meanWait_gt_of_uniform_long`]** Under the
-  uniform contraction witness `0 < ρ < 1` with `g φ_s(X) ≤ ρ X` for every `X > 0`, the file proves
-  the iterated large-bit limit and that the mean wait is unbounded over finite bit counts and finite
-  horizons; the exponential scale and a path-space convergence statement remain open.
-  **[Lean: `RoughSoftWaitContraction.lean`]** The explicit long-stay inequality
-  `g^s (s−1)^(s−1)/s^s < 1−g` is equivalent to strict scalar contraction
-  (`strict_contraction_iff_longStayMargin_pos`), gives the explicit witness
-  `ρ(g,s)=max{g, 1−δ(g,s)/2}` (`g_phi_le_longStayRho_mul`) and explicit-rate unboundedness
-  (`exists_meanWait_gt_of_longStay`), together with linear wait tails; it also shows no positive
-  exponential lower bound can hold eventually in `b` at a fixed horizon
-  (`not_eventually_exponential_lower_bound_fixed_horizon`). The full scope is in
-  `notes/soft-wait-contraction.md`.
-* *Options that are hardly ever used.* An option that is used with the probability `p` counts in
-  full before, and its later loss counts with the weight `p` only. So the loss in the case of use
-  can be `1/p` times as great.
-* *The limits of the rule within limits do not stand in for A.* A promise that pays raises `L`, so
-  it touches no limit on the loss of `L`.
-* *A fixed policy model does not help either.* If power is computed as if the robot always released
-  everything, A costs nothing (`bindingGainsNothing`). But then the metric does not see that
-  something is withheld. The stock is never opened, and people have their power on paper.
+Thus the quoted scale `2^(βb/(ζ(1+β)))` needs a horizon growing with `b`, a long-horizon limit,
+or a suitable supremum. Matching lower and upper bounds at that scale remain **open**. The
+fixed-horizon obstruction does not refute such a long-horizon theorem and says nothing about an
+upper bound.
 
+### 8.1 The repeated soft rule: exact model and formulas
+
+Put
+
+    a = exp(−ζω_H d),    g = exp(−ω_r d),    θ = η/ζ,    s = β/η,    X = 2^b.
+
+A backward state is `(W_n, M_n, V_n, L_n, D_n)`, initially
+`(1, 1, 1, 1, 0)`. At state `n`, define
+
+    v^r_n = 1 + aXW_n,       v^h_n = 1 + aV_n,
+    ℓ^r_n = (v^r_n)^(−θ) + gM_n,
+    ℓ^h_n = (v^h_n)^(−θ) + gL_n,       R_n = ℓ^h_n/ℓ^r_n.
+
+The release probability `p_n` and holding probability `h_n` are
+
+    p_n = R_n^s/(1 + R_n^s),    h_n = 1/(1 + R_n^s),    p_n + h_n = 1.
+
+The next backward state is
+
+    W_(n+1) = 1 + aW_n,
+    M_(n+1) = W_(n+1)^(−θ) + gM_n,
+    V_(n+1) = p_n^ζ v^r_n + h_n^ζ v^h_n,
+    L_(n+1) = p_n ℓ^r_n + h_n ℓ^h_n,
+    D_(n+1) = h_n(1 + D_n).
+
+`D_n` is the mean-wait functional after `n` prepended stays in this finite-horizon backward
+induction. These are the real-arithmetic equations computed by the soft-wait script, without its
+floating-point cutoffs. They are not, by themselves, a path-space expectation theorem for an
+infinite play or for the full path-dependent stock metric **[Lean scope]**.
+
+### 8.2 Bounded wait when `β < η`
+
+*Answer and formula.* Assume valid recurrence parameters, `0 < s < 1` and `X ≥ 1`. Define
+
+    φ_s(R) = (R + R^s)/(1 + R^s),
+    κ = g/(2(2+g)),    r_* = κ^(1/(1−s)),    q = 1/(1 + r_*^s).
+
+Then `0 < r_* ≤ 1`, `0 < q < 1`, and for every finite horizon `n`,
+
+    D_n ≤ q/(1−q) = 1/r_*^s.
+
+The right-hand side contains only `g` and `s`. In rate notation, positive `β`, `η`, `ζ`, `ω_H`,
+`ω_r` and `d` with `β < η` therefore give one bound for all nonnegative real `b` and all natural
+`n`. The same explicit bound applies to the supremum of the finite-horizon waits; no convergence
+of those waits is assumed **[Lean]**.
+
+### 8.3 Long stays when `β > η`: criterion, witness and wait tails
+
+*Exact criterion.* For `g > 0` and `s > 1`, put
+
+    δ(g,s) = 1 − g − A(g,s),    H(X) = 1 − g + X^s − gX^(s−1).
+
+Then
+
+    (∀ X > 0, g φ_s(X) < X)    iff    δ(g,s) > 0.
+
+If moreover `g < 1` and `δ(g,s) > 0`, the explicit factor
+
+    ρ(g,s) = max{g, 1 − δ(g,s)/2}
+
+satisfies `0 < ρ < 1` and `g φ_s(X) ≤ ρX` for every `X > 0` **[Lean]**. The minimum of `H` is
+attained at `c(g,s) = g(s−1)/s`, where `H(c(g,s)) = δ(g,s)`. In the small case `g = 1/2`, `s = 2`,
+
+    A = 1/16,    δ = 7/16,    ρ = 25/32,    c = 1/4.
+
+*Wait consequence.* Under the standing valid-parameter hypotheses, `s > 1` and `A(g,s) < 1−g`,
+
+    for every B : ℝ there are b n : ℕ such that B < D_n(b)    **[Lean]**.
+
+Here `D_n(b)` uses the natural-power specialization `X = 2^b`. The rate-and-stay form substitutes
+`g = exp(−ω_rd)` and `s = β/η`, with `η < β` and the same inequality **[Lean]**.
+
+*The order of limits matters.* For each fixed `n`, the actual waits converge as natural `b → ∞`
+to a finite scalar sequence `D*_n` **[Lean]**. Under the long-stay hypothesis there is a tail `L`,
+independent of `j` and `b`, such that
+
+    j/2 ≤ D*_(L+j)    for every j,
+
+and for every `j > 0` there is a natural `b` such that `j/4 < D_(L+j)(b)`. The order is **tail
+first, then `j`, then `b`**, with `b` allowed to depend on `j` **[Lean]**. This linear lower bound
+in the iterated limit “bits first, then horizon” is not exponential in `b`, chooses `b` after `j`
+rather than giving one bit threshold for all `j`, and does not assert a limit as `n → ∞` for fixed
+`b`.
+
+*Fixed-horizon obstruction.* For every fixed `n` and every `c,k > 0`,
+
+    not eventually in b:    c 2^(kb) ≤ D_n(b)    **[Lean]**.
+
+Indeed `D_n(b)` converges to the finite `D*_n`, while `c2^(kb)` tends to infinity. Any eventual
+exponential lower-bound theorem in `b` must therefore specify its horizon growth or limit order.
+
+### 8.4 Other cautions, with their evidence separated
+
+* *Binding during a wait is conditional.* The formal results separate non-payment when `a < g`
+  and the later loss is large enough from eventual payment when `g ≤ a < 1`; they do not justify
+  one unqualified binding slogan **[Lean scope]**.
+* *The initial-ban interpretation is separate.* Positivity of `T₀` and `Δbits` is checked.
+  Continual re-planning never opening the stock and the one-stay deferral argument remain hand
+  interpretations, not consequences of the stock-plan theorem **[by hand]**. Chronology and
+  bibliography are in the separate log.
+* *Options that are hardly ever used.* An option used with probability `p` counts in full before,
+  while its later loss counts with weight `p`; the loss conditional on use can be `1/p` times as
+  great **[by hand]**. No dedicated Lean theorem for this summary was found.
+* *Limits within limits do not replace Axiom A.* A promise that pays raises `L`, so it need not
+  touch a limit on the loss of `L` **[by hand]**. The rule-variant comparison remains open.
+* *A fixed policy model does not by itself answer the question.* Its checked binding theorem gives
+  an aggregate inequality under explicit hypotheses **[Lean]**. The always-release stock reading
+  that withheld power remains “on paper” is **[by hand]**, not a consequence stated by that theorem.
+
+*Still open.* Matching exponential lower and upper bounds in a specified long-horizon regime,
+path-space convergence, `s = 1`, general short-stay bistability, and the rule-within-limits or
+release-in-portions table with existence, uniqueness, whole-play promise and failure case.
+Least-loss plan results must not be relabelled as theorems about the repeated robot rule.
+
+### 8.5 Lean declarations and their exact scopes (names last)
+
+* *Stock plan.* `Trial/Power/Axioms/TwoRates.lean`: `theoremC_T0_pos`, `bits_held_pos`.
+  `Trial/Power/Axioms/TheoremCStock.lean`: `ban_rates`, `theoremC_continuous`, `theoremC_bits`;
+  the comparison class and `t ≥ T₀` scope are as stated above.
+* *Recurrence and bounded case.* `Trial/Power/Axioms/RoughSoftWaitRecurrence.lean`:
+  `meanWait_le_inv_softFixedLower_rpow`, `meanWait_rate_independentBits_bounded`,
+  `meanWaitSup_independentBits_bounded`. The model definitions and supporting ratio lemmas are
+  inventoried in the audit.
+* *Iterated limit and explicit contraction.* `Trial/Power/Axioms/RoughSoftWaitObstruction.lean`:
+  `tendsto_state_E`, `exists_meanWait_gt_of_uniform_long`.
+  `Trial/Power/Axioms/RoughSoftWaitContraction.lean`:
+  `strict_contraction_iff_longStayMargin_pos`, `longStayMargin_le_expression`,
+  `expression_critical_eq_longStayMargin`, `g_phi_le_longStayRho_mul`,
+  `exists_meanWait_gt_of_longStay`, `exists_meanWait_rate_gt_of_longStay`,
+  `exists_limitE_linear_tail_of_longStayMargin_pos`, `exists_meanWait_gt_quarter_of_longStay`,
+  `not_eventually_exponential_lower_bound_fixed_horizon`, `longStayRho_half_two`.
+  The exact small-case identities are also checked in `Section8Audit.lean`.
+* *Other formal companions.* `Trial/Power/Axioms/TwoRatesWait.lean`:
+  `waitHier_promise_not_pays`, `waitHier_promise_pays_eventually`, `waitHier_axiomA_witness`.
+  `Trial/Power/PolicyModelBinding.lean`: `bindingGainsNothing`,
+  `bindingGainsNothing_of_ignoresMetrics`; neither is specifically an always-release stock theorem.
 ## 9. A rule that keeps its promises step by step (an idea, not checked)
 
 The wish to bind and the ban at the start have the same reason: when the robot decides, it does not

@@ -2700,10 +2700,18 @@ takeover time. The door example has ordinary and blocked values `1` and `0` at t
 the same frame, and, writing `V₀` and `V₁` for the two `realV` values, the identity
 `V₀ − ((1 − p)V₀ + pV₁) = p(V₀ − V₁)` is an average of two hierarchies for real `p` (with
 `0 ≤ p ≤ 1` for a chance reading). At `p = 0` the expected value is `V₀`; if `V₀ ≥ 0` and
-`V₁ = 0`, then `min V₀ V₁ = 0`. These are two-hierarchy results, not the requested one-hierarchy
-chance-`p` construction. Theorems: `person_ge_all_conduct`, `mixedValue_ge`,
+`V₁ = 0`, then `min V₀ V₁ = 0`. The one-hierarchy blocking construction in
+`SafeAgents.FleetDominationOneHierarchy` gives `blockingDoors ζ` with `true` for hand-over and use
+and lottery `blockChance p`; at the last choice the expected loss is `1 − (1−p)^ζ`
+(`expected_loss_general`), exactly `p` at `ζ = 1`, zero at `p = 0`, and sure blocking attains the
+least `realV = 1` with worst power zero (`realV_blockChance_one_isLeast`,
+`realP_blockChance_one_worst_eq_zero`; a literal `realV = 0` contradicts `OpenHier.Sound`,
+`realV_ne_zero_of_sound`). The remaining open points are capture existence and history-dependent
+takeover, not this one-hierarchy example. Theorems: `person_ge_all_conduct`, `mixedValue_ge`,
 `captureValue_accounts`, `fleetValue_accounts`, `takeover_le_captureValue`,
-`doors_blocking_values`, `expectedRealV_loss`, `expectedRealV_at_zero`, `worstRealV_eq_zero`.
+`doors_blocking_values`, `expectedRealV_loss`, `expectedRealV_at_zero`, `worstRealV_eq_zero`,
+`blockingDoors`, `expected_loss_general`, `personLoss_blockChance`,
+`realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`, `V_ne_zero_of_sound`.
 
 **Births and deaths** (`Trial/Rules/HierOwed.lean`, `HierBirthsReal.lean`; batch 143). The account
 of a person is silent before the birth: nothing can be taken from somebody who has no waypoint yet

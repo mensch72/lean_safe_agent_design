@@ -268,9 +268,15 @@ If every conduct satisfies `(1 − A) V^κ_plan ≤ V^κ_real`, then
 `(1 − A) V^worst_plan ≤ V^worst_real` for `A ≤ 1`, and the same mixture inequality holds. This
 is an additional reading of power, not a claim that the published metric already takes this
 minimum; the fleet result still assumes the listed family and its account hypotheses, and the
-separate capture-existence and history-dependent takeover questions remain open. Definitions and
-theorem names: `FleetDomination.worstValue`, `FleetDomination.mixedValue`,
-`FleetDomination.person_ge_all_conduct`, `FleetDomination.mixedValue_ge`.
+separate capture-existence and history-dependent takeover questions remain open. The one-hierarchy
+blocking example is `SafeAgents.FleetDominationOneHierarchy.blockingDoors`, with chance-`p`
+lottery `blockChance`, expected loss `1 − (1−p)^ζ`, and least `realV = 1` with worst power zero
+(`realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`; zero `realV` is
+incompatible with `OpenHier.Sound`). Definitions and theorem names: `FleetDomination.worstValue`,
+`FleetDomination.mixedValue`, `FleetDomination.person_ge_all_conduct`,
+`FleetDomination.mixedValue_ge`, `FleetDominationOneHierarchy.blockingDoors`,
+`expected_loss_general`, `realV_blockChance_one_isLeast`,
+`realP_blockChance_one_worst_eq_zero`.
 
 **How the models of the hierarchy work together.** A situation is a chain of current states, the
 finest model first. Only the finest model moves. When it ends, the next state of the coarser model
