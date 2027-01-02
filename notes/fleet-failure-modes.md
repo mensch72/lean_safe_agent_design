@@ -380,7 +380,6 @@ rise at a hand-over, though the fine table does not.
 *Build on* task 1, `HierProposal.KeepsLimits.harm_learner_single` (the factor `1/w`, by the same
 argument). *Done when* (a) to (d) are theorems over whole plays. *Note:* Section 9.8 of
 `proposed-rule.md`.
-
 **Done, [Lean]:** `Trial/Rules/FleetKnowledge.lean`.
 
 - (a) *The factor.* `Told.harm_le_of_signals`: after `b` signals with `N` values each, which may
@@ -566,6 +565,10 @@ action may make the harmful course harder to tell from the harmless one without 
 *Build on* `StratSetting`, `prevCapOpt`, `Trial/Steer/EventObserve.lean`, `StrategicJointPrev.lean`,
 `Trial/Rules/HierGroups.lean`. *Done when* (a) to (d) are theorems and the new number is compared
 with `prevCapOpt`. *Note:* `notes/steerability.md`.
+**Lean:** `Trial/Steer/FleetOversight.lean` (namespace `SafeAgents.FleetOversight`):
+`isGreatest_eventGap_totalVariation`, `ruleGap_bestRule`, `sampleHitChance_eq`,
+`sampled_ruleGap_le`, `not_capturedAlone_and_othersCan_iff`, `oversightQuorum_exists_iff`,
+`not_forge_and_not_swallow_iff`, `relaySafe_exists_iff`, `team_observedLoss_endMean_le`.
 
 ### Task 8. Accounts that change hands, and models that change
 
@@ -638,6 +641,9 @@ in the place of `n e`.
 
 *Build on* `Trial/Rules/RoughApart.lean`. *Done when* it is proved for one choice and for a play
 with accounts. *Note:* Section 9.8 of `proposed-rule.md`.
+**Lean:** `Trial/Rules/ChoiceSeeksErrors.lean` (namespace `SafeAgents.ChoiceSeeksErrors`):
+`overpayment_bounds`, `playOverpayment_bounds`, `play_account_cover`, `gaussianOverpayment_eq`,
+`overpayment_two_rademacher`.
 
 ### Task 12. One inequality with all terms
 

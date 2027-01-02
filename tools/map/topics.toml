@@ -297,7 +297,7 @@ ask = "What can go wrong with a whole fleet of robots that assist within limits,
 main = []
 also = ["SafeAgents.Prices.Tested.harm_le", "SafeAgents.Prices.tested_of_promise", "SafeAgents.Fleet.Lawful.harm_le_of_small_slips", "SafeAgents.Team.Covers.harm_le", "SafeAgents.Told.harm_le_of_signals", "SafeAgents.Prices.Tested.harm_le_of_views"]
 order = "`FleetChecker`: a small checker between a black box and the robots, a program that tests its prices, and the promise for every black box. `FleetModels`: the same with tables from a hierarchy of models, if several models may be right. `FleetKnowledge`: what a robot can gain from knowing more than its checker, and prices that prevent it. `FleetDomination`: power that other people or the fleet itself could take. `FleetAddUp`: when single limits add up (`Supermodular`/`Submodular` charges). `CrowdOne`: one person's loss paid by a crowd, and per-person accounts. The promises for robots that follow the rule themselves are in the topic before (`HierTeam…`)."
-modules = ["Rules/Fleet*", "Rules/CrowdOne"]
+modules = ["Rules/Fleet*", "Rules/CrowdOne", "Rules/ChoiceSeeksErrors", "Steer/FleetOversight"]
 
 [[topic]]
 part = "Rules of the robot"

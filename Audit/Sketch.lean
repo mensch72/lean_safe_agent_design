@@ -1629,6 +1629,7 @@ import Trial.Rules.BirthsCopies
 import Trial.Rules.Budget
 import Trial.Rules.ChainHier
 import Trial.Rules.ChainHierExample
+import Trial.Rules.ChoiceSeeksErrors
 import Trial.Rules.ClosedSits
 import Trial.Rules.ConstrainedContinuity
 import Trial.Rules.ConstrainedCounter
@@ -2325,6 +2326,7 @@ import Trial.Steer.EventEx
 import Trial.Steer.EventImage
 import Trial.Steer.EventLiteral
 import Trial.Steer.EventObserve
+import Trial.Steer.FleetOversight
 import Trial.Steer.EventSteer
 import Trial.Steer.SequentialWorst
 import Trial.Steer.StrategicDiscount

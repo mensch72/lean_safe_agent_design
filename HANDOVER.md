@@ -103,6 +103,8 @@ numerical solvers (plan, Section 2.4).
 
 **Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked;
 all lines up to 15:21 UTC are read, and the items above are changed accordingly):
+- `Trial/Steer/FleetOversight.lean`: fleet task 7 is merged (`isGreatest_eventGap_totalVariation`, `ruleGap_bestRule`, `sampleHitChance_eq`, `sampled_ruleGap_le`, `not_capturedAlone_and_othersCan_iff`, `oversightQuorum_exists_iff`, `relaySafe_exists_iff`, `team_observedLoss_endMean_le`).
+- `Trial/Rules/ChoiceSeeksErrors.lean`: fleet task 11 is merged (`overpayment_bounds`, `playOverpayment_bounds`, `play_account_cover`, `gaussianOverpayment_eq`, `overpayment_two_rademacher`).
 
 ## Who works on what (2 January 2027, 15:21 UTC)
 
