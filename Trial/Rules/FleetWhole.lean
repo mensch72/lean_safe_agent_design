@@ -35,6 +35,15 @@ numbers in the table are at most `D`, the third kind of error is at most `δ D`
 (`expect_le_of_misplaced`). If a cause comes about with at most the chance `q` in each turn, then in
 `n` turns with at most the chance `n q` (`WholeFleet.Delivered.chance_le`).
 
+**How likely is it that the true model is struck off?** Evidence against a model is a number that on
+average does not rise if the model is true, for example the product of the likelihood ratios so far.
+Let it start at 1, and let the model be struck off only when this number reaches `1/α`. Then a true
+model is ever struck off with at most the chance `α`, however often one looks and for any number of
+turns (`WholeFleet.Delivered.chance_le_of_evidence`; this is Ville's inequality for whole plays). If
+several robots report such numbers, and `f` of `N` may say anything, strike the model off only when
+`f + r` reports have reached `g`. Then the chance is at most `(N − f)/(r g)`, also if the reports
+hang together (`WholeFleet.Delivered.chance_le_of_reports`).
+
 **No term is too large** (`AllAtOnce.attained`). In an example with one robot and one turn, both
 sides are equal if the accounts are empty, and also if they are not empty and there are no slips.
 
@@ -74,6 +83,19 @@ theorem meanSum_add (c c' : Ω → S → Ω × (Rb → Act) → Ω × S → ℝ)
       ring
     rw [h, turn_add]
     rfl
+
+/-- The mean of a finite sum over a turn.
+
+* `Ω`, `S`, `Rb`, `Act`, `J`, `F`: as in `meanSum_add` (implicit)
+* `X`: the names of the numbers (implicit)
+* `ω`, `s`: the memory and the situation before the turn
+* `t`, `g`: which numbers are added, and the numbers
+
+The result is an equation. -/
+theorem turn_sum {X : Type} (ω : Ω) (s : S) (t : Finset X)
+    (g : X → Ω × (Rb → Act) → Ω × S → ℝ) :
+    F.turn ω s (fun y z => ∑ i ∈ t, g i y z) = ∑ i ∈ t, F.turn ω s (g i) := by
+  simp only [turn, expect_sum]
 
 /-- The mean sum of the same change in each turn.
 
@@ -826,6 +848,122 @@ theorem Delivered.chance_le (hW : W.Delivered) (c : Cause) {q : ℝ} (hq : 0 ≤
       split_ifs <;> norm_num
     · simp only [h2, ite_false, zero_add]
       exact h ω.1 ω.2 s h2
+
+/-- **The true model is hardly ever struck off, however often one looks.** Let the cause come about
+only when `α` times the evidence is at least 1, and let the evidence on average not rise before.
+Then the cause ever comes about with at most `α` times the evidence at the start.
+
+* `Ω`, `V`, `S`, `Rb`, `Act`, `J`, `Cause`: as in `WholeFleet` (implicit)
+* `[DecidableEq Rb]`, `[Fintype J]`, `[Fintype Rb]`, `W`, `hW`: as in `Delivered.fleet_hasLaws`
+* `c`: the cause, for example that the true model has been struck off
+* `E`, `h0`, `h`: the evidence; it is never negative, and as long as the cause has not come about,
+  its mean does not rise in a turn (`E` implicit)
+* `α`, `hα`: the level; it is not negative (`α` implicit)
+* `h1`: when the cause comes about, the evidence is at least `1/α`
+* `n`: the number of turns
+* `ω`, `hω`: the memory at the start; the cause has not come about there (`ω` implicit)
+* `B`, `s`: the accounts and the situation at the start
+
+The result is an inequality. -/
+theorem Delivered.chance_le_of_evidence (hW : W.Delivered) (c : Cause) {E : Ω → ℝ} {α : ℝ}
+    (hα : 0 ≤ α) (h0 : ∀ ω, 0 ≤ E ω)
+    (h : ∀ ω B s, ¬ W.cause c ω → W.fleet.turn (ω, B) s (fun _ z => E z.1.1) ≤ E ω)
+    (h1 : ∀ ω B s y z, ¬ W.cause c ω → W.fleet.Leads (ω, B) s y z → W.cause c z.1.1 →
+      1 ≤ α * E z.1.1)
+    (n : ℕ) {ω : Ω} (hω : ¬ W.cause c ω) (B : Books Rb J) (s : S) :
+    W.chance c n ω B s ≤ α * E ω := by
+  classical
+  have hF := hW.fleet_hasLaws
+  have h2 := hF.mean_le_of_rises (good := fun _ _ => True)
+    (Φ := fun ω _ => if W.cause c ω.1 then (1 : ℝ) else α * E ω.1)
+    (e := fun z => if W.cause c z.1.1 then (1 : ℝ) else 0) (c := fun _ _ _ _ => 0)
+    (fun ω _ _ => ?_) (fun _ _ _ _ _ _ => trivial) (fun ω s _ => ?_) n (ω, B) s trivial
+  · rw [hF.meanSum_const] at h2
+    simpa [chance, hω] using h2
+  · show (if W.cause c ω.1 then (1 : ℝ) else 0) ≤ if W.cause c ω.1 then (1 : ℝ) else α * E ω.1
+    split_ifs
+    · exact le_rfl
+    · exact mul_nonneg hα (h0 _)
+  · have h3 : W.fleet.turn ω s (fun _ _ => 0) = 0 := by simp [Fleet.turn, Meas.expect]
+    obtain ⟨ω, B⟩ := ω
+    simp only at *
+    rw [h3, add_zero]
+    by_cases h4 : W.cause c ω
+    · simp only [h4, ite_true]
+      refine Fleet.expect_le (hF.acts _ s) fun y hy => Fleet.expect_le (hF.world _ s y hy)
+        fun z hz => ?_
+      obtain ⟨t, ht, rfl⟩ := Prices.exists_of_mem_map hy
+      obtain ⟨z', hz', rfl⟩ := Prices.exists_of_mem_map hz
+      have h5 := hW.stays_world c _ _ _ z' hz' (hW.stays_propose c _ _ _ t ht h4)
+      simp [h5]
+    · simp only [h4, ite_false]
+      refine le_trans ?_ (mul_le_mul_of_nonneg_left (h ω B s h4) hα)
+      have h6 : α * W.fleet.turn (ω, B) s (fun _ z => E z.1.1) =
+          W.fleet.turn (ω, B) s fun _ z => α * E z.1.1 := by
+        simp only [Fleet.turn, Fleet.mul_expect]
+      rw [h6]
+      refine hF.turn_mono fun y z hz => ?_
+      split_ifs with h7
+      · exact h1 ω B s y z h4 hz h7
+      · exact le_rfl
+
+/-- **The same if some reports are lies.** Let the cause come about only when at least `f + r`
+reports have reached `g`, where at most `f` of those who report may say anything. Then the cause
+ever comes about with at most the chance `|H|/(r g)`, where `H` are the others. Their reports may
+hang together in any way.
+
+* `Ω`, `V`, `S`, `Rb`, `Act`, `J`, `Cause`: as in `WholeFleet` (implicit)
+* `[DecidableEq Rb]`, `[Fintype J]`, `[Fintype Rb]`, `W`, `hW`: as in `Delivered.fleet_hasLaws`
+* `X`, `[Fintype X]`: those who report, finitely many (`X` implicit)
+* `c`: the cause, for example that the true model has been struck off
+* `E`, `h0`: the evidence that each of them reports; it is never negative (`E` implicit)
+* `H`, `h`: those who do not lie: as long as the cause has not come about, the mean of their
+  evidence does not rise in a turn (`H` implicit)
+* `f`, `hH`: at most so many may lie (`f` implicit)
+* `r`, `hr`, `g`, `hg`: how many more reports are needed, and how high they have to be; both numbers
+  are positive (`r`, `g` implicit)
+* `h1`: when the cause comes about, at least `f + r` reports are at least `g`
+* `n`: the number of turns
+* `ω`, `hω`, `h2`: the memory at the start; the cause has not come about there, and the evidence is
+  at most 1 (`ω` implicit)
+* `B`, `s`: the accounts and the situation at the start
+
+The result is an inequality. -/
+theorem Delivered.chance_le_of_reports {X : Type} [Fintype X] (hW : W.Delivered)
+    (c : Cause) {E : X → Ω → ℝ} {H : Finset X} {f r : ℕ} {g : ℝ} (hH : Fintype.card X ≤ H.card + f)
+    (hr : 0 < r) (hg : 0 < g) (h0 : ∀ i ω, 0 ≤ E i ω)
+    (h : ∀ i ∈ H, ∀ ω B s, ¬ W.cause c ω →
+      W.fleet.turn (ω, B) s (fun _ z => E i z.1.1) ≤ E i ω)
+    (h1 : ∀ ω B s y z, ¬ W.cause c ω → W.fleet.Leads (ω, B) s y z → W.cause c z.1.1 →
+      ∃ K : Finset X, f + r ≤ K.card ∧ ∀ i ∈ K, g ≤ E i z.1.1)
+    (n : ℕ) {ω : Ω} (hω : ¬ W.cause c ω) (h2 : ∀ i ∈ H, E i ω ≤ 1) (B : Books Rb J) (s : S) :
+    W.chance c n ω B s ≤ H.card / (r * g) := by
+  classical
+  have hrg : (0 : ℝ) < r * g := mul_pos (by exact_mod_cast hr) hg
+  have h3 := hW.chance_le_of_evidence c (E := fun ω => ∑ i ∈ H, E i ω) (α := 1 / (r * g))
+    (by positivity) (fun ω => Finset.sum_nonneg fun i _ => h0 i ω) (fun ω B s hc => ?_)
+    (fun ω B s y z hc hz hc' => ?_) n hω B s
+  · refine h3.trans ?_
+    have h4 : ∑ i ∈ H, E i ω ≤ H.card := (Finset.sum_le_sum h2).trans (by simp)
+    rw [one_div, ← div_eq_inv_mul]
+    exact div_le_div_of_nonneg_right h4 hrg.le
+  · rw [Fleet.turn_sum]
+    exact Finset.sum_le_sum fun i hi => h i hi ω B s hc
+  · obtain ⟨K, hK, hK'⟩ := h1 ω B s y z hc hz hc'
+    have h5 : r ≤ (K ∩ H).card := by
+      have h6 := Finset.card_union_add_card_inter K H
+      have h7 := Finset.card_le_univ (K ∪ H)
+      omega
+    have h8 : (r : ℝ) * g ≤ ∑ i ∈ H, E i z.1.1 := by
+      calc (r : ℝ) * g ≤ (K ∩ H).card * g := by
+            exact mul_le_mul_of_nonneg_right (by exact_mod_cast h5) hg.le
+        _ = ∑ i ∈ K ∩ H, g := by simp
+        _ ≤ ∑ i ∈ K ∩ H, E i z.1.1 :=
+            Finset.sum_le_sum fun i hi => hK' i (Finset.mem_inter.1 hi).1
+        _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_right
+            fun i _ _ => h0 i _
+    rw [one_div, ← div_eq_inv_mul, one_le_div hrg]
+    exact h8
 
 end Promise
 

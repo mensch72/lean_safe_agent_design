@@ -2024,8 +2024,9 @@ forecast, so that it learns which world it is in from what it sees. Then `δ = 0
 the worlds it keeps the limit on harm as if the world were known (`KeepsLimits.harm_learner`). In a
 single world to which it gave the weight `w`, the chance of harm is at most `1/w` times that number
 (`KeepsLimits.harm_learner_single`, and `.harm_unknown_single` for a rough model). So learning alone
-promises little about a world that the robot held to be very unlikely.
-**[open]** No example is given in which a robot that keeps the limits reaches the factor `1/w`.
+promises little about a world that the robot held to be very unlikely. A black box with checkers
+reaches the factor (`MadeUp.costs_attained`, Section 9.9). **[open]** An example in which a robot
+reaches it that follows the rule itself.
 
 **Errors that have nothing to do with each other** (batch 137; `Trial/Rules/RoughApart.lean`). For
 each moment of the play, or for each situation that cannot recur, an error is drawn by chance,
@@ -2779,6 +2780,65 @@ the dear actions just when they are dangerous.
   (`Prices.AsDearAs.same_play`).
 * *What greatest prices cost.* Each action is as dear as in its worst case, also for a robot that
   knows nothing. And somebody has to say what the robots may know.
+
+**If accounts change hands** (`Trial/Rules/FleetTransfers.lean`; task 8 of the same report). Robots
+come and go, they pass on parts of their accounts, and they get better models.
+
+* *Any bookkeeping will do in which the sum never rises* (`Fleet.HasLaws.mean_le_of_books`). The sum
+  is taken over all accounts and over all that is on its way between them, and in each turn it falls
+  by at least what is paid. `Books.run` is a program for this. Then the promise holds, whoever
+  decides what is sent, and whether it arrives (`Prices.Tested.harm_le_moving`). So a new robot may
+  start with a part of its maker's account, and a new version with the account of the old one. The
+  sender has to subtract before it sends. If it waits for a receipt, the sum rises by the amount
+  (`Books.total_sendLate`).
+* *Fresh allowances leave no promise* (`Heirs.no_promise`). If each new robot brings an allowance
+  `A` of its own, the harm has after `n` generations the chance `1 − (1 − A)^n`, though no robot
+  ever overdraws its account (`Heirs.right`).
+* *New tables* add the mean sum of the jumps from the old table to the new one (`Prices.moving_le`),
+  and this is attained (`Surprise.attained`). If each new table is right on average, given all that
+  has happened, they add nothing (`Prices.moving_le_of_fair`). To strike a candidate off the list
+  can only lower the table (`OpenHier.worstPlanned_some_le`, `Team.harm_le_of_fewer`).
+
+**If nobody knows which of several worlds is the real one** (`Trial/Rules/FleetWorlds.lean`; task
+6(c)). Let `w` be the weight of the real world, `f` the chance of the harm there under the plan, and
+`A` the sum of the allowances. How likely the harm can be in the real world depends on what an
+action costs:
+
+| an action costs | the harm has in the real world at most the chance | theorem |
+|---|---|---|
+| its mean rise over the worlds, so what it saves in one world pays for another | `f + (A + F)/w`, where `F` is what the plan risks in the other worlds, times their weights | `Told.harm_le_of_savings`; attained: `MadeUp.savings_attained` |
+| in each world the rise there, times the weight of this world | `f + A/w` | `Told.harm_le_of_costs`; attained: `MadeUp.costs_attained` |
+| in each world the whole rise there | `f + A` | `Prices.harm_le_in_each`; on a hierarchy of models `Team.harm_le_in_each` |
+
+In the first row a world that somebody made up is enough for a disaster. Say that in this world
+doing nothing ends in disaster, and that it gets half of the weight. Then an action that prevents
+the disaster there and brings one in the real world costs nothing (`MadeUp.disaster_for_nothing`).
+In the last row the weights play no role. So nobody can talk the robots into a harm by inventing
+worlds. But whoever invents a world in which helping is dangerous can keep them from helping. Only
+the plan is free in every world. All this is for a world that stays the same during the whole play.
+If it may change from turn to turn, the plan is judged by the worst world (`Team.Covers.harm_le`).
+
+**All terms at once** (`Trial/Rules/FleetWhole.lean`; task 12). Let `N` robots have checkers. Then
+after `n` turns a harm has at most the chance (`WholeFleet.Delivered.harm_le`)
+
+`f + A + G + J + n·(δ + σ + N·ε·b) + ∑_c P(c)`.
+
+Here `f` is the chance under the plan, by the first table. `A` is all that is in the accounts or on
+its way at the start, and `G` the mean of what is granted later. `J` is the mean sum of the jumps
+when tables are replaced. In each turn the tables err by at most `δ`, those who have no checkers can
+add at most `σ`, and each checker slips with at most the chance `ε`, where one action costs at most
+`b`. `P(c)` is the chance that a cause `c` has come about after which nothing is promised. Examples
+are that the true model has been struck off the list, that a key has been stolen, or that an error
+which all robots share shows itself. No term is too large (`AllAtOnce.attained`; for the jumps
+`Surprise.attained`). Section 5 of the report says who has to keep each of these numbers small.
+
+*How likely the true model is struck off.* Let the evidence against a model be a number that starts
+at 1 and on average does not rise if the model is true, for example the product of the likelihood
+ratios so far. If a model is struck off only when this number reaches `1/α`, then a true one is ever
+struck off with at most the chance `α`, for any number of turns and however often one looks
+(`WholeFleet.Delivered.chance_le_of_evidence`). If `f` of `N` robots that report such numbers may
+lie, let a model be struck off only when `f + r` reports have reached `g`. Then the chance is at
+most `(N − f)/(r·g)`, also if the reports hang together (`.chance_le_of_reports`).
 
 *What this does not give.* The promise is as good as the plan: where the plan does harm, the robot
 may do as much. Except for the complete rule, what speaks for another action than the one of the
