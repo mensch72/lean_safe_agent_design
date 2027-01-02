@@ -2311,7 +2311,8 @@ Two sessions work on `main` at the moment, so fetch and merge before each batch.
   is begun: what is finished is committed and pushed, and this file is made true. The user's
   instructions on resumption: "make sure to always automatically resume all sessions when the limit
   resets!", "and keep autoresuming", "when a 5-hour limit lifts, always resume automatically (set a
-  trigger!)" (ruling 125). A scheduled task wakes this session every hour at minute 13, since 27
+  trigger!)" (ruling 125). A scheduled task wakes this session every three hours at minute 13
+  (every hour until 2 January 2027, to save credits), since 27
   December, 21:54 UTC ("Safe agents: resume after a five-hour limit",
   `trig_01TvLHsH1b5ZxQPoZGtpZiZ6`): if work was cut off it goes on, if it is under way the message
   needs no answer. At 95 % of the week the session switches it off (`update_trigger`, `enabled:
