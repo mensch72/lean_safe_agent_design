@@ -1637,6 +1637,7 @@ import Trial.Rules.ConstrainedPriority
 import Trial.Rules.ConstrainedShape
 import Trial.Rules.ConstrainedVerdictsNo
 import Trial.Rules.ConstrainedVerdictsNoFun
+import Trial.Rules.CrowdOne
 import Trial.Rules.Damage
 import Trial.Rules.DamageExample
 import Trial.Rules.DamageRule
@@ -1786,6 +1787,7 @@ import Trial.Rules.EndlessWeightedCyclicTropicalConvergenceExample
 import Trial.Rules.EndlessWeightedDeterministicBridge
 import Trial.Rules.EndlessWellFoundedRooms
 import Trial.Rules.FinestState
+import Trial.Rules.FleetAddUp
 import Trial.Rules.FleetChecker
 import Trial.Rules.FleetDomination
 import Trial.Rules.FleetModels

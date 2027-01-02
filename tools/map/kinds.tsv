@@ -870,6 +870,8 @@ Trial/Rules/FinestState	verdicts		only the state of the finest model matters in 
 Trial/Rules/FleetChecker	version		a small program that checks what a black box wants each robot of a fleet to do, a program that tests its prices, and what the two promise for every black box
 Trial/Rules/FleetModels	version		the same checker with tables and prices from a hierarchy of models, if it is not known which of several models is right: no error term, as long as the truth is a mixture of the candidates
 Trial/Rules/FleetDomination	verdicts		power that other people or the fleet itself could take: group charges, worst/expected mixture, capture accounts and takeover examples
+Trial/Rules/FleetAddUp	verdicts		single limits add up exactly for supermodular final-set charges or submodular present-set charges; arrangement charges always cover
+Trial/Rules/CrowdOne	verdicts		one person against a crowd: exact threshold, sharp loss bound, per-person veto and allowance comparison
 Trial/Rules/HierAccount	version		the rule that assists within limits with allowances instead of strengths: the promises do not grow with the number of choices
 Trial/Rules/HierAccountDegree	version		a hard limit on a hierarchy: in every single play the degree of responsibility of the robot is at most its allowance
 Trial/Rules/HierAccountNeeded	needed		an example with a vase: no constant strength of a limit gives a promise for any number of choices

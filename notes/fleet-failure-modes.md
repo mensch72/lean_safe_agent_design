@@ -570,6 +570,10 @@ change?
 
 *Done when* (a) to (c) are theorems, with a table: limit on the sum, limit for each person, both.
 *Note:* `notes/proposed-rule.md`, Section 9.9.
+**Lean:** `Trial/Rules/CrowdOne.lean` (namespace `SafeAgents.CrowdOne`):
+`crowd_nonrise_iff`, `exp_crowd_nonrise_iff`, `exp_loss_le`, `exp_loss_attained`,
+`eachLimit_zero_iff`, `bothLimit_zero_iff`, `all_personLoss_not_positive_iff`,
+`team_zero_allowance_person_ge`.
 
 ### Task 10. When single limits add up
 
@@ -585,6 +589,10 @@ whatever the others do, always covers it.
 *Build on* `Trial/Rules/TeamHarm.lean`, `TeamExamples.lean`, `Team.rise_le_charges`. *Done when*
 there are two theorems with "exactly if", and the table in Section 9.7 of `proposed-rule.md` has
 them.
+**Lean:** `Trial/Rules/FleetAddUp.lean` (namespace `SafeAgents.FleetAddUp`):
+`coversGiven_iff_supermodular`, `coversHere_iff_submodular`, `coversArranged_always`,
+`allNeededDamage_nobody_charged`, `doorDamage_bool_nobody_charged`,
+`affords_harmChance_le_plan_add_accounts`.
 
 ### Task 11. The choice looks for the errors
 

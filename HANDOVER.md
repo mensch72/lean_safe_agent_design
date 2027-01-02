@@ -106,6 +106,8 @@ Section 2.4).
 **Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked;
 all lines up to 14:29 UTC are read, and the items above are changed accordingly):
 - `Trial/Rules/FleetDomination.lean`: fleet task 4 is formalized on the real `Team`/`OpenHier` accounts: group conduct charges and mixed worst/expected promise (`person_ge_all_conduct`, `mixedValue_ge`), worst-capture value with takeover and uniform small-fleet account bounds (`captureValue_accounts`, `fleetValue_accounts`, `takeover_le_captureValue`), and the blocking/armed examples (`doors_blocking_values`, `delayed_harm`, `armOnce_harm`).
+- `Trial/Rules/FleetAddUp.lean`: fleet task 10 is merged (`coversGiven_iff_supermodular`, `coversHere_iff_submodular`, `coversArranged_always`, examples where nobody is charged, and the Team corollary `affords_harmChance_le_plan_add_accounts`).
+- `Trial/Rules/CrowdOne.lean`: fleet task 9 is merged (`crowd_nonrise_iff`, `exp_crowd_nonrise_iff`, sharp `exp_loss_le`/`exp_loss_attained`, per-person veto and allowance comparisons `eachLimit_zero_iff`, `bothLimit_zero_iff`, `all_personLoss_not_positive_iff`, `team_zero_allowance_person_ge`).
 
 ## Who works on what (2 January 2027, 14:29 UTC)
 
