@@ -1205,3 +1205,4 @@ Trial/Levels/BracketInfoGaps	verdicts		exact information-policy gamma and mu val
 Trial/Levels/BracketPath	verdicts		fixed information-policy bracket values are core linear values and terminal path-law probabilities
 Trial/CIRL/HiddenWorldOptimal	verdicts		optimal finite-horizon rules on hidden-state beliefs: pure argmax attains greatest sophV among menu-legal belief-based rules
 Trial/Mind/InferenceRealHumanModel	version		goal-conditioned expected-free-energy behaviour as a HumanModel, with well-formedness, uncorrelatedness and aimed-policy legality
+Trial/Power/Axioms/IndependentBitsOneDateNonlocal	verdicts		nonlocal endpoint obstruction for one-date release at theta=1: exact infinite-loss three-stay split beats both endpoints
