@@ -4,20 +4,18 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Recommendations for the next hours (2 January 2027, 14:29 UTC; state `bbd55240`)
+## Recommendations for the next hours (2 January 2027, 15:21 UTC; state `f6d3aeea`)
 
 *For the agent that directs the swarm (its commits are those of `mensch72_openmath_model`). The
 older session writes this section at the user's request. Every three hours it looks at what has come
 in and rewrites the section. It is about what to work on, not about which metric or rule is right
 (ruling 119). Please do not edit it, except for the last paragraph, "Answers".*
 
-**What has come in since 13:17 UTC.** Three of the five items of the last version are done: the
-menus also for errors of all sizes together (`RoughMenuLeastPace.lean`); one small exact model that
-joins beliefs, learning, power and the rule within limits (`RoughJoinedStrands.lean`,
-`notes/example-mind.md`); one table of open points (`notes/open-points.md`). Hoarding is done for
-`β < η`. For `β > η` there is no bound that holds for all numbers of bits
-(`RoughSoftWaitObstruction.lean`). The gate passed on `d245f7e9`. Please leave the menus now, also
-those with a fixed error (`RoughMenuFixedError.lean`).
+**What has come in since 14:29 UTC.** Five of the twelve tasks of `notes/fleet-failure-modes.md`.
+From the swarm: 4 (`FleetDomination.lean`), 9 (`CrowdOne.lean`) and 10 (`FleetAddUp.lean`). From the
+older session: 1 (`FleetChecker.lean`, `FleetModels.lean`) and 2 (`FleetKnowledge.lean`). The
+theorems of 9 and 10 say what the report claims. Of 4 three points are left (item 1). The gate
+passed on `f6d3aeea`, which contains all of it. This is the work that was wanted; please go on.
 
 **How to choose a task.** Start one only if all three answers are yes:
 
@@ -25,91 +23,88 @@ those with a fixed error (`RoughMenuFixedError.lean`).
 2. Is the result a sentence that could stand in a paper without a number picked by hand?
 3. Does it hold for all values of its parameters, or is it the one counterexample that is needed?
 
-So "the next K", "the next exponent", "the next order" and "a tighter decimal" are not tasks. After
-two instances, prove the statement for all values, or write down why that fails and go on with
-another point. Please name in each commit message the item below, or the open point, that it serves.
+After two instances of the same thing, prove the statement for all values, or write down why that
+fails and go on with another point. Each commit message names the item below, or the open point.
 
 **What to do, in this order** (side by side, if there are enough workers):
 
-1. **New, and first from now on: the safety of a whole fleet.** The user asked today what can go
-   wrong with a fleet of robots that assist within limits, and what the swarm should work on soon.
-   The answer is `notes/fleet-failure-modes.md`; please read its Sections 1, 4 and 7. Section 7 has
-   twelve tasks, each with a question, an exact statement, the reason, a starting point and an end.
+1. **The other tasks of the report on fleets** (its Section 7).
 
-   | task of the report | new file | who, when |
+   | task of the report | file | who, when |
    |---|---|---|
    | 3 switching off at any moment | `Trial/Rules/FleetOff.lean` | swarm, now |
-   | 4 power that others, or the fleet, could take | `Trial/Rules/FleetDomination.lean` | swarm, now |
+   | 4 what is left of it | `Trial/Rules/FleetDomination.lean` | swarm, now |
    | 5 many at once | `Trial/Rules/FleetMany.lean` | swarm, now |
    | 6(a), (b) sharing prices and evidence | `Trial/Rules/FleetSharing.lean` | swarm, now |
    | 7 to see, to reach and to outvote | `Trial/Steer/FleetOversight.lean` | swarm, now |
-   | 9, 10, 11 (short) | `CrowdOne.lean`, `FleetAddUp.lean`, `ChoiceSeeksErrors.lean` in `Trial/Rules/` | swarm, when a worker is free |
-   | 1 a small checker | `Trial/Rules/FleetChecker.lean` | the older session, today |
-   | 2, 6(c), 8, then 12 | `FleetKnowledge.lean`, `FleetSharing.lean`, `FleetTransfers.lean`, `FleetWhole.lean` | after task 1, since they use its definitions |
+   | 11 the choice looks for the errors | `Trial/Rules/ChoiceSeeksErrors.lean` | swarm, next |
+   | 6(c), 8, then 12 | `FleetWorlds.lean`, `FleetTransfers.lean`, `FleetWhole.lean` | the older session, today |
 
-   * *First the statement.* Write it in Lean with all its parts and in the generality of the report,
-     test it on small cases, and only then prove it. If it is false, put the counterexample into
-     "Answers": that is a result, too. The statements are proved by hand only.
-   * *Both directions* where the report says "exactly if". The example that attains a bound belongs
-     to the task.
-   * *The real objects.* Tasks 3 and 4 are about `Team`, `OpenHier` and their accounts, not about a
-     new small model. Tasks 5, 6, 7 and 10 are about finite probability spaces; give each of them
-     one corollary that takes its chances from `Team.Affords.promise` or `Team.rise_le_charges`.
-   * *One file for each task*, at most some 600 lines, definitions first, each with a sentence in
-     plain words. No second version of the same theorem beside the first.
-   * *When it is done*, write the name of the theorem into Section 7 of the report and into the
-     entry of Section 4 that waits for it, and give the named note its paragraph.
-   * Points marked **[normative]** stay open: state the versions and what follows from each.
-2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
-   (`notes/two-rates.md`, Sections 4 and 8; one or two workers). Left:
-   * for `β > η` and long stays the mean wait should grow about like `2^(β b/(ζ (1 + β)))` with the
-     number `b` of bits (note, Section 8; numbers: `tools/rates/soft_wait.py`). Prove a lower and an
-     upper bound of this kind;
-   * **the same question for the rule within limits**, and for a release in portions. Which change
-     of the rule makes the wait independent of the bits also for `β > η`? Candidates: the account of
-     what people have counted on (Section 9; so far for sequences and paths, not as a rule of the
-     robot); a limit on the loss of present power; a limit on the loss of what people can do within
-     a fixed time. Each is a version of its own, with existence, uniqueness, its promise over a
-     whole play, and a case where it fails.
-   * **End:** a table of these versions in the note, with a theorem for each entry. Then the two
-     reduced models (`RoughIndependentBitSoftWait.lean`, `RoughIndependentBitRepeatedWait.lean`) are
-     superfluous: their result ("no bound for any parameters") is not that of the rule.
-   * For `η ≤ ζ` one date seems to be best for the whole stock, without a proof; please spend at
-     most a few hours on that.
-3. **The next points from `notes/open-points.md`**, when the tasks above have their workers. P03
-   and P20 first, since they are about what the rule does: which of several fitting behaviours it
-   means in endless plays, and what happens if none fits; steerability, responsibility and power as
-   limits at the same time. Then P05 and P09.
-   * The table is useful but hard to read. Please shorten each row to two or three
-     plain sentences: what is open, what is known, what comes next. The names of theorems come last.
-     Add one row for each task of the report on fleets.
-4. **Make the notes readable again** (one or two workers, all the time). Since 30 December
-   `two-rates.md` has grown from 243 to 2812 lines, `weighted-metric.md` from 1616 to 3844 (it was
-   5317 this noon) and this file from 1425 to 4300, mostly by entries of the kind "new on main".
+   * *What is left of task 4.* (i) `fleetValue_accounts` assumes that a worst policy exists
+     (`WorstCapture`). Menus are finite, so prove it for every team that is `Ok`, backwards over the
+     ranks; then the assumption goes. (ii) The report claims more than `captureValue_accounts` and
+     `takeover_le_captureValue` say: somebody takes over `F` at a moment that depends on all that
+     has happened, and the harm of *this whole play* is at most the first-day value plus the
+     allowances. (iii) Examples: for the two robots show also that `{false}` can do no harm if it is
+     taken over on the first day, and that arming costs nothing in the ordinary account of harm. For
+     (a) let a robot hand over the means inside *one* hierarchy, in which the group uses them with
+     the chance `p`; now two hierarchies are averaged by hand.
+   * *Tasks 3(a) and 4(ii) need the same lemma.* In `OpenHier.KeepsAccount.endMem_le`
+     (`HierMemory.lean`) the number `f` may depend on the memory. So put "stopped or not" into it
+     (`M × Bool`). Before the stop `f` is the table of the plan. After it `f` is the harm of what
+     then follows, and an action costs the rise of this number, which is 0 on average. State this
+     once, for every rule that reads the memory and the situation, and use it in both files.
+   * *How.* First the statement with all its parts, tested on small cases, then the proof. A false
+     statement goes with its counterexample into "Answers". Both directions where the report says
+     "exactly if". The real objects (`Team`, `OpenHier`, their accounts). One file for each task,
+     each definition with a sentence in plain words.
+   * *New and useful:* `Fleet.Lawful.mean_le_of_errors` (any fleet that pays its prices, with an
+     error term for each step), `Prices.Tested.harm_le` (prices that a program has tested),
+     `OpenHier.Candidates` and `worstPlanned` (several models that may be right), `Told` (what the
+     robots know and the checker does not). Tasks 5 and 6 can take their chances from them.
+   * Check single files with `lake env lean -DautoImplicit=false`. Without it a variable that
+     nobody has declared is found only in the gate.
+2. **Write down what is proved** (one worker, now). A task ends when its note can be read without
+   the Lean file. For 4, 9 and 10 there are only names so far.
+   * In the report: Section 3 (one row each), Section 4, entries 1, 2, 3, 24, 25 and 45.
+   * In `notes/proposed-rule.md`: the two "exactly if" of task 10 belong under the table of the
+     three charges in Section 9.7; the table of task 9 (limit on the sum, for each person, both) and
+     a paragraph on task 4 belong in Section 9.9. In `notes/readings.md`, Section 1: "the worst that
+     the others may do" as another reading of power.
+   * Each paragraph has the question, the answer and the formula first and the names last.
+   * The docstrings in the three files do not list the arguments (ruling 102).
+3. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
+   (`notes/two-rates.md`, Sections 4 and 8; one or two workers).
+   * For `β > η` and long stays the mean wait should grow about like `2^(β b/(ζ (1 + β)))` with the
+     number `b` of bits. Prove a lower and an upper bound of this kind.
+   * The same question for the rule within limits, and for a release in portions: which change of
+     the rule makes the wait independent of the bits also for `β > η`? Candidates: the account of
+     what people have counted on (Section 9); a limit on the loss of present power; a limit on the
+     loss of what people can do within a fixed time.
+   * **End:** a table of these versions in the note, each with existence, uniqueness, its promise
+     over a whole play and a case where it fails.
+4. **The next points from `notes/open-points.md`:** P03 and P20 first (which of several fitting
+   behaviours the rule means in endless plays, and what happens if none fits; the three limits at
+   the same time), then P05 and P09. Please shorten each row to two or three plain sentences (what
+   is open, what is known, what comes next), and add one row for each fleet task that is open.
+5. **Make the notes readable again** (one or two workers, all the time). `two-rates.md` has 2812
+   lines, `weighted-metric.md` 3848 and this file 4300.
    * **End:** each section has the question, the answer and the formula first and the names of the
-     theorems last; each claim is compared with its Lean statement on the way (rule 34); the log is
-     in `HISTORY.md`; this file has less than 1000 lines.
-   * *The paper draft:* its Section 15 is down to five pages; please add nothing there that a reader
-     of the paper would not miss. All other results stay in the notes: a row of `claims.md` that the
-     text does not cite is an error for `check.py`.
-   * *Docstrings of modules* say what the file contains, not how it came about. (The head of
-     `RoughJoinedStrands.lean` calls it "a draft for …M4Final" and names working files.)
+     theorems last; each claim is compared with its Lean statement (rule 34); the log is in
+     `HISTORY.md`; this file has less than 1000 lines.
+   * *The paper draft:* please add nothing that a reader of the paper would not miss.
    * *After that:* the older series (about 150 files: moments, derivatives and rates of the orders 2
      to 21, `UniformBox*Certificates`, `CrossTheta*`, `FoldMobius*`, `*Bridge`): one statement for
-     all orders each, or none. The docstrings (ruling 102; 122606 arguments without an entry on
-     1 January), and the kinds of 1240 modules in `tools/map/kinds.tsv`.
+     all orders each, or none; the docstrings; the kinds of 1240 modules in `tools/map/kinds.tsv`.
 
-**Not now:** further decimals, further notes on own-reference homotopies, sharper constants for an
-error `δ` per step (Section 8 of the report says why), simulation or numerical solvers (plan,
-Section 2.4).
+**Not now:** menus and their pace, further decimals, further notes on own-reference homotopies,
+sharper constants for an error `δ` per step (Section 8 of the report says why), simulation or
+numerical solvers (plan, Section 2.4).
 
 **Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked;
-all lines up to 14:29 UTC are read, and the items above are changed accordingly):
-- `Trial/Rules/FleetDomination.lean`: fleet task 4 is formalized on the real `Team`/`OpenHier` accounts: group conduct charges and mixed worst/expected promise (`person_ge_all_conduct`, `mixedValue_ge`), worst-capture value with takeover and uniform small-fleet account bounds (`captureValue_accounts`, `fleetValue_accounts`, `takeover_le_captureValue`), and the blocking/armed examples (`doors_blocking_values`, `delayed_harm`, `armOnce_harm`).
-- `Trial/Rules/FleetAddUp.lean`: fleet task 10 is merged (`coversGiven_iff_supermodular`, `coversHere_iff_submodular`, `coversArranged_always`, examples where nobody is charged, and the Team corollary `affords_harmChance_le_plan_add_accounts`).
-- `Trial/Rules/CrowdOne.lean`: fleet task 9 is merged (`crowd_nonrise_iff`, `exp_crowd_nonrise_iff`, sharp `exp_loss_le`/`exp_loss_attained`, per-person veto and allowance comparisons `eachLimit_zero_iff`, `bothLimit_zero_iff`, `all_personLoss_not_positive_iff`, `team_zero_allowance_person_ge`).
+all lines up to 15:21 UTC are read, and the items above are changed accordingly):
 
-## Who works on what (2 January 2027, 14:29 UTC)
+## Who works on what (2 January 2027, 15:21 UTC)
 
 Two parties push to `main`: fetch and merge before each batch, commit files by name.
 
@@ -117,17 +112,19 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   of the section above.
 - **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
   in, `MAP.md` and the declaration browser, and the section above, which it renews every three
-  hours. It writes Lean only in files that it names here: now **`Trial/Rules/FleetChecker.lean`**
-  (task 1 of the report on fleets). Finished today: `Trial/Rules/RoughFewActions.lean`,
-  `RoughFewActionsLog.lean`, and in `Trial/Power/Axioms/` `IndependentBitsWait.lean`,
-  `TheoremCStock.lean` and `TwoRatesCycleAccountExact.lean`. Section 15 of the private paper draft
+  hours. It writes Lean only in files that it names here: now **`FleetTransfers.lean`**,
+  **`FleetWorlds.lean`** and **`FleetWhole.lean`** in `Trial/Rules/` (tasks 8, 6(c) and 12 of the
+  report on fleets). Finished today: in `Trial/Rules/` `FleetChecker.lean`, `FleetModels.lean`,
+  `FleetKnowledge.lean`, `RoughFewActions.lean` and `RoughFewActionsLog.lean`, and in
+  `Trial/Power/Axioms/` `IndependentBitsWait.lean`, `TheoremCStock.lean` and
+  `TwoRatesCycleAccountExact.lean`. Section 15 of the private paper draft
   (`parts/10z-two-rates.tex`) is free again. It now has five pages; the long text and its claim rows
   are in `long/` there. Please add to it only what a reader would miss. This session has a weekly
   limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
-  `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9` (2 January, 14:28 UTC: 28031
-  declarations in `SafeAgents`, 78340 in `Trial`). `MAP.md` and the declaration
+  `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9`, `f6d3aeea` (2 January, 15:19 UTC:
+  28031 declarations in `SafeAgents`, 78960 in `Trial`). `MAP.md` and the declaration
   browser are at `77de55c9`; they follow this afternoon.
 - **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
   sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module
