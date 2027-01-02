@@ -123,6 +123,9 @@ wrong, what is blocked). All lines up to 18:20 UTC are read; they are now at the
 - `notes/two-rates.md` Section 11 replaced by a checked 417-line answer-first version (331 declaration checks in `CheckTwoRatesSection11.lean`).
 - `FleetAnswers.lean`: task 15, performative harm bound (`Prices.Tested.harm_le_performative`), continuous/no/two fixed-point examples (`bestRule_no_fixedPoint`, `squareRule_two_fixedPoints`), contraction uniqueness and `n ℓM ε` model error.
 - `FleetHelp.lean`: task 17, actual campaign lotteries with monotone concave optimal help (`optimalHelp_concaveOn`), allowance share (`optimalHelp_share_vector`), and marginal bound `U(A) ≤ U(0) + ρ A` (`optimalHelp_le_zero_add_of_marginal`).
+- `FleetAlarm.lean`: task 14, stopped-course alarm/no-alarm bounds (`false_alarm_le_of_stop`, `chance_no_alarm_le_of_stop`, `protocolHarm_le_of_stop`); `FleetStages.lean`: task 19, expected harms ≤ ρ (`staged_mean_le`) and allowance price ρ c (`staged_count_le`).
+- `VersionsMeasurableReality.lean`: P13 measurable-form exactness (`KCommutes.linValue_eq`, `KCommutes.gac_eq`); unequal-weight measurable error bounds open. `IndependentBitsOneDateAdjacent.lean`: P26 actual infinite-loss adjacent reduction for `0≤θ≤1` (`exists_oneDate_le_adjacent`).
+- Notes: small notes merged into two-rates, weighted-metric, analyst, mind, assistance-games, active-inference, aspiration, model-revision and model-families; 19 small files deleted; open-points shortened.
 
 ## Who works on what (2 January 2027, 18:33 UTC)
 

@@ -107,16 +107,38 @@ sum of the gaps with the factor killed on hits (`gac_weight_error_le_met`), or t
 errs by at most `ζ` times the plain sum of per-goal mean sums (`capCount_weight_error_le_met_sum`)
 or by `ζ * N * rank x * ε₀` (`capCount_weight_error_le_rank`), with real exponent `ζ ≥ 1` giving
 `N (1 - (1 - rank x * ε₀)^ζ)` (`capCountR_weight_error_le_rank`). The power-sum Lipschitz lemmas
-are `abs_sum_pow_sub_le`, `abs_pow_sub_pow_le_mul` and `pow_sub_pow_le_nat_mul`. Sharpness is
-checked on a deterministic one-move form with reality weight `1-ε` and model weight `1`
-(`Trial/Analyst/VersionsWeightSharpness.lean`): the linear bound, capability met-sum/rank bound,
-exponent-one natural-count met-sum/rank bound and real-exponent `ζ≥1` rank bound are attained at
-`ε`, while at natural exponent two the rank bound is strict for every `0<ε≤1`; see
-`notes/p13-weight-sharpness.md`.
+are `abs_sum_pow_sub_le`, `abs_pow_sub_pow_le_mul` and `pow_sub_pow_le_nat_mul`.
 
-**Scope.** The maps keep the number of moves; a model with coarser steps needs the macro models of
-`notes/two-level-models.md`. Not covered: sharpness of the unequal-weight bounds, and a measurable
-reality.
+**Sharpness of the unequal-weight bounds.** **Question:** are the linear, capability and
+power-count bounds attained? **Answer:** a deterministic one-move, one-goal form with the identity
+map, reality weight `1−ε` and model weight `1` gives exact witnesses, but not a universal
+sharpness theorem. For every `ε ≥ 0`, the linear error equals its met-sum bound and both are `ε`;
+for `0 ≤ ε ≤ 1` the capability met-sum bound is attained and the error equals the plain-sum and
+rank expressions, also `ε`. *Names:* `linValue_weight_error_sharp`,
+`linValue_weight_error_eq_met`, `gac_weight_error_eq_met`, `gac_weight_error_eq_met_sum`,
+`gac_weight_error_eq_rank`.
+
+For the one-goal natural power count at exponent one and `0 ≤ ε ≤ 1`, the met-sum bound and the
+rank expression are attained, both equal to `ε`. At natural exponent two and `0 < ε ≤ 1`, the
+error is `2ε − ε²`, strictly below the linearised rank bound `2ε`: non-attainment, not a
+counterexample to the inequality. For real exponent `ζ ≥ 1` and `0 ≤ ε ≤ 1`, the real-count rank
+bound is attained with common value `1 − (1 − ε)^ζ`. *Names:*
+`capCount_weight_error_eq_met_sum_one`, `capCount_weight_error_eq_rank_one`,
+`capCount_weight_error_lt_rank_two`, `capCountR_weight_error_eq_rank`.
+
+**Measurable reality.** On measurable forms (`KernelForm`), if a measurable state map commutes
+with the closed laws and carries flags, weights, terminal values and goals, then the linear metric
+and goal-attainment capability at a state equal those at its image (`KCommutes.linValue_eq`,
+`KCommutes.gac_eq`), with `measurableSet_hit` for the hit set and `measurable_move` for the
+induced move map. This is the exactness half; unequal-weight error bounds on this layer remain
+open.
+
+**Scope.** These are one-move, one-goal witnesses. The finite natural-exponent constructions are
+generic over the ordered scalar field; the real-exponent result is specialised to `ℝ`. They do
+not give multi-move or multi-goal sharpness, a complete equality characterisation at natural
+exponents greater than one, or unequal-weight error bounds on a measurable reality. The maps keep
+the number of moves; a model with coarser steps needs the macro models of
+`notes/two-level-models.md`.
 
 ## 3. Two AI players
 
@@ -263,7 +285,7 @@ memory, or never.
 
 ## 10. Open
 
-* Weights that differ along the map, and a measurable reality.
+* Measurable reality for unequal waiting weights, and general multi-move/multi-goal sharpness; the one-move witnesses and their exact scope are in Section 2.
 * For the partial map with a tolerance, the two parts of `n ε + p` are attained separately (the
   chain of Section 2 to first order, the example of Section 9), not shown to be attained together.
 * The discounted form of `p` (leaving counts less the later it happens) and the form that counts

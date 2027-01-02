@@ -1226,3 +1226,7 @@ Trial/Mind/SatisficeMacroRelation	verdicts		macro soundness from an explicit one
 Trial/Rules/FleetPostHorizon	verdicts		finite WholeFleet.Delivered witness for harm occurring only after a one-turn terminal horizon
 Trial/Rules/FleetAnswers	verdicts		models that answer the behaviour they cause: performative harm bound, finite fixed point, no/two fixed point examples, contraction and model error
 Trial/Rules/FleetHelp	verdicts		what limits cost in help: actual campaign lotteries, monotone concave optimal help, share bounds and marginal upper bound
+Trial/Analyst/VersionsMeasurableReality	version		measurable-reality exactness for interpretation maps: linear values and capabilities along measurable state maps
+Trial/Power/Axioms/IndependentBitsOneDateAdjacent	verdicts		actual infinite bitsLoss for a split across the first two stays: a one-date plan is no worse for theta in [0,1]
+Trial/Rules/FleetAlarm	verdicts		alarm thresholds on stopped courses: false alarm, no-alarm alternative bound, sharpness and off-switch harm bound
+Trial/Rules/FleetStages	verdicts		staged risky trials: expected harms at most rho under known earlier harm-free results, unordered N h and allowance price rho c

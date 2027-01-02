@@ -19,6 +19,7 @@ import Trial.Analyst.VersionsWeightGac
 import Trial.Analyst.VersionsWeightSharpness
 import Trial.Analyst.VersionsLawReading
 import Trial.Analyst.VersionsLawReadingEx
+import Trial.Analyst.VersionsMeasurableReality
 import Trial.Aspiration.RuleCounter
 import Trial.Aspiration.RuleExists
 import Trial.Aspiration.SetValuedCounter
@@ -539,6 +540,7 @@ import Trial.Power.Axioms.FixedStateValueScale
 import Trial.Power.Axioms.GeneralNoBanBoxTruncation
 import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.IndependentBitsOneDate
+import Trial.Power.Axioms.IndependentBitsOneDateAdjacent
 import Trial.Power.Axioms.IndependentBitsOneDateNonlocal
 import Trial.Power.Axioms.IndependentBitsOneDateGlobalCounterexample
 import Trial.Power.Axioms.IndependentBitsWait
@@ -1814,6 +1816,7 @@ import Trial.Rules.EndlessWeightedDeterministicBridge
 import Trial.Rules.EndlessWellFoundedRooms
 import Trial.Rules.FinestState
 import Trial.Rules.FleetAddUp
+import Trial.Rules.FleetAlarm
 import Trial.Rules.FleetAnswers
 import Trial.Rules.FleetCapture
 import Trial.Rules.FleetCaptureModels
@@ -1829,6 +1832,7 @@ import Trial.Rules.FleetPostHorizon
 import Trial.Rules.FleetSecrets
 import Trial.Rules.FleetSecretsPaid
 import Trial.Rules.FleetSharing
+import Trial.Rules.FleetStages
 import Trial.Rules.FleetTransfers
 import Trial.Rules.FleetWhole
 import Trial.Rules.FleetWorlds

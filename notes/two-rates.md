@@ -168,6 +168,24 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
     infinite-horizon one-date reduction for actual plans. *Names:*
     `min_twoStayLoss_endpoints_le`, `min_twoStayLoss_endpoints_le_of_eta_le_zeta`,
     `concaveOn_normalizedLossFrom`, `min_normalizedLossFrom_le`, `endpoint_attained_example`.
+* *Nonlocal endpoints do not inherit the local theorem.* **Question:** can the adjacent-stay endpoint argument be applied across an arbitrary gap? **Answer:** no, even at `θ = 1`, although this does not refute the global one-date conjecture. For the actual infinite-horizon `bitsLoss`, take `a = 1/5`, `g = 1/2` and the six-bit plan `twoDate 5 1`, which releases five bits at stay zero and one at stay two. Then
+
+      bitsLoss (1/5) (1/2) 1 (twoDate 5 1) = 78019/90870,
+      bitsLoss (1/5) (1/2) 1 (twoDate 6 0) = 73/85,
+      bitsLoss (1/5) (1/2) 1 (twoDate 0 6) = 37804/43945,
+
+  and the split is strictly better than both endpoints. The evaluations use the actual infinite-sum identity: for a feasible plan vanishing from stay `N`,
+
+      bitsLoss a g θ b = (∑ t ∈ range N, g^t * bitsCount a b t ^ (-θ)) +
+        (g^N * (1-g)⁻¹) * ((1-a)⁻¹) ^ (-θ).
+
+  This compares only stays zero and two, not every possible one-date plan. *Names:* `bitsLoss_eq_prefix_add_tail`, `nonlocal_endpoint_counterexample`.
+* *The global one-date reduction fails outside the stated exponent range.* **Question:** does the local `θ = 2` counterexample also beat every one-date plan for the actual infinite sum? **Answer:** yes. At `a = 1/4`, `g = 1/3` and `θ = 2`, the feasible four-bit plan `splitPlan = firstTwo 2 2` releases two bits in each of stays zero and one and has
+
+      bitsLoss (1/4) (1/3) 2 splitPlan = 9603/39200
+      < bitsLoss (1/4) (1/3) 2 (oneDate 4 T)
+
+  for every natural `T`. The first two one-date losses are `3537/11552` at `T = 0` and `2796507/11101472` at `T = 1`; for `T ≥ 2`, termwise history comparison makes the stay-zero term alone at least `2304/6241`, already strictly above `9603/39200`. Thus the global reduction is false at `θ = 2` (the rate case `η = 2ζ`); the requested range `0 ≤ θ ≤ 1` remains open. *Names:* `global_oneDate_counterexample_theta_two`, `bitsLoss_splitPlan_lt_oneDate`, `not_global_oneDate_reduction_theta_two`.
   * *The endpoint claim fails at `θ = 2`.* At `θ = 2`, `a = 1/4`, `g = 1/3`, `c = 16` and `V = 1`,
     the interior split `x = y = 4` beats both endpoints. Including the common tail `(1/3)^2`,
     the interior value is `11/36`, while the `(x,y) = (16,1)` and `(1,16)` values are
@@ -200,6 +218,19 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
   hold together for `q ≤ η ω_H/ω_r ≤ β/(1 − β)`.
 * *These are plans.* How long a robot waits that decides in each stay anew is another question, with
   another answer: a bounded time if `β < η`, and often an exponential one otherwise (Section 8).
+* *Two reduced repeated-choice models.* **Question:** what follows if the one-shot soft choice is repeated, rather than using the five-field recurrence of Section 8.1? **Answer:** there are two distinct conditional models. In the stationary hold-then-choose-again model, a hold costs `T_b` and returns to the same choice point. With `q_b` the holding probability and `E₀ = 0`, `E_(n+1) = q_b(T_b + E_n)`, so
+
+      E_n = q_b T_b geomSum q_b n  →  q_b T_b/(1 − q_b)     (0 ≤ q_b < 1).
+
+  For `P.Ok`, positive `A`, `ωr`, `θ` and nonnegative `b`, `1/2 < q_b < 1`; every fixed positive horizon and the limit have no upper bound uniform in `b`. In the finite-stock depletion model, at remaining stock `k` the one-shot choice releases one bit immediately on `use` or after `T_k` on `hold`, then continues at stock `k−1`. Writing `w_k` for the one-shot mean wait, `W₀ = 0` and `W_(n+1) = w_(n+1) + W_n`. The one-shot bounds `T_k/2 < w_k < T_k` add to `S_n/2 < W_n < S_n` for `n > 0`, where `S_n = Σ_(k=1..n) T_k`. The release time is affine, `T_b = B₀ + sb`, with
+
+      B₀ = log(1 + ωr/(θA))/(ωr + θA),     s = θ log 2/(ωr + θA).
+
+  Hence `S_n = nB₀ + s n(n+1)/2`, and for every `n ≥ 1`,
+
+      (s/4)n² < W_n < (B₀+s)n².
+
+  These are reduced repeated-choice and stock-depletion calculations, not the Section 8.1 recurrence and not path-space expectation theorems for the full path-dependent stock metric. *Names:* `repeatedHoldMeanWait_eq_geomSum`, `tendsto_independentBitRepeatedHoldMeanWait`, `independentBitRepeatedHoldMeanWait_unbounded_fixed_horizon`, `independentBitRepeatedHoldMeanWaitLimit_unbounded`, `sequentialBitMeanWait_strict_bounds`, `sequentialBitReleaseTimeSum_eq`, `sequentialBitMeanWait_quadratic_bounds`.
 * *But the rest is power on paper:* it is the promise of a release in the far future. So a wait in
   years has to be limited by the rule, not by the rates, for example by a limit on the loss of what
   people can do within a fixed time, such as the next year.
@@ -325,12 +356,9 @@ and `s = β/η`:
 * At each fixed finite horizon, no lower bound `c 2^(kb)` with `c,k > 0` holds eventually as
   natural `b → ∞` **[Lean]**.
 
-Thus the quoted scale `2^(βb/(ζ(1+β)))` needs a horizon growing with `b`, a long-horizon limit,
-or a suitable supremum. Matching lower and upper bounds at that scale remain **open**. The
-fixed-horizon obstruction does not refute such a long-horizon theorem and says nothing about an
-upper bound. **Which limit ends the waiting is the question of Section 8.5**: none on long-term
-power, but one on what people can do soon. What follows from a lower bound on the log-odds of a
-release is in `notes/soft-wait-limits.md`.
+Thus the quoted scale`, through the end of that paragraph, with:
+
+Thus the quoted scale `2^(βb/(ζ(1+β)))` needs a horizon growing with `b`, a long-horizon limit, or a suitable supremum. Matching lower and upper bounds at that scale remain **open** for the actual recurrence. The fixed-horizon obstruction does not refute such a long-horizon theorem and says nothing about an upper bound. **Which limit ends the waiting is the question of Section 8.5**: none on long-term power, but one on what people can do soon. The generic log-odds criterion in Section 8.4 supplies a bound only after a concrete correction proves the required floor; the six concrete rows in Section 8.5 remain by hand.
 
 ### 8.1 The repeated soft rule: exact model and formulas
 
@@ -378,6 +406,12 @@ The right-hand side contains only `g` and `s`. In rate notation, positive `β`, 
 `n`. The same explicit bound applies to the supremum of the finite-horizon waits; no convergence
 of those waits is assumed **[Lean]**.
 
+*Why the bound is uniform.* The state comparison `releaseLoss P (step P σ) ≤ (2+g) releaseLoss P σ` and the mean-loss update give the indexed ratio recurrence
+
+    R' ≥ (g/(2+g)) · (R + R^s)/(1 + R^s).
+
+At the initial state, `X ≥ 1` implies `R₀ ≥ 1`. With `κ = g/(2(2+g))` and `r_* = κ^(1/(1−s))`, the scalar identity `κ r_*^s = r_*` and induction give `R_n ≥ r_*` for every `n`. Consequently `hold_n ≤ q < 1`, and the wait recurrence yields the displayed bound, independently of `X`, `b` and `n`. *Names:* `releaseLoss_step_le`, `initial_lossRatio_ge_one`, `lossRatio_step_ge`, `softFixedLower_le_lossRatio_state`, `meanWait_le_inv_softFixedLower_rpow`.
+
 ### 8.3 Long stays when `β > η`: criterion, witness and wait tails
 
 *Exact criterion.* For `g > 0` and `s > 1`, put
@@ -403,6 +437,8 @@ attained at `c(g,s) = g(s−1)/s`, where `H(c(g,s)) = δ(g,s)`. In the small cas
 
 Here `D_n(b)` uses the natural-power specialization `X = 2^b`. The rate-and-stay form substitutes
 `g = exp(−ω_rd)` and `s = β/η`, with `η < β` and the same inequality **[Lean]**.
+
+*Proof order.* For each fixed horizon, the actual waits converge as natural `b → ∞` to the finite scalar `limitE n`. Under the uniform contraction hypothesis, the limiting ratios tend geometrically to zero, the limiting holding probabilities tend to one, and `limitE n` is unbounded. Given `B`, first choose a horizon `n` with `B < limitE n`, then choose a sufficiently large finite `b` by fixed-horizon convergence. This is why `b` may depend on the chosen horizon and why the argument gives no eventual exponential lower bound at fixed horizon. *Names:* `tendsto_state_E`, `tendsto_limitR_of_uniform_long`, `unbounded_limitE_of_uniform_long`.
 
 *The order of limits matters.* For each fixed `n`, the actual waits converge as natural `b → ∞`
 to a finite scalar sequence `D*_n` **[Lean]**. Under the long-stay hypothesis there is a tail `L`,
@@ -435,27 +471,45 @@ exponential lower-bound theorem in `b` must therefore specify its horizon growth
 * *Options that are hardly ever used.* An option used with probability `p` counts in full before,
   while its later loss counts with weight `p`; the loss conditional on use can be `1/p` times as
   great **[by hand]**. No dedicated Lean theorem for this summary was found.
-* *Limits within limits do not replace Axiom A.* A promise that pays raises `L`, so it need not
-  touch a limit on the loss of `L` **[by hand]**. The concrete account/metric integration of the rule variants
-  remains open; the rule-level table is in `notes/soft-wait-limits.md`.
+* *A log-odds floor is sufficient, but is not yet derived from the concrete metrics.* **Question:** what does a corrected release rule prove once its reachable log-odds are bounded below? **Answer and formula:** if every reachable corrected log-odds `x_n` satisfies `-M ≤ x_n`, then
+
+      hold_n ≤ exp M/(1 + exp M),     E_n ≤ exp M,     sup_n E_n ≤ exp M.
+
+  No convergence of `E_n` is assumed. Every deterministic corrected log-odds rule has exactly one whole backward behaviour; this is finite-horizon backward induction, not a general endless-play selection theorem. For a family with constant log-odds `x_i`, a bound uniform in both `i` and finite horizon holds **iff** there is one `M` with `-M ≤ x_i` for every `i`; no such converse is claimed for nonstationary rules. The explicit certificate
+
+      offsetCredit M base = max 0 (-M − base)
+      corrected base (offsetCredit M base) = floorLogOdds M base
+
+  attains the floor, but does not derive it from `OpenHier.hoursScore`, a present-power metric or a fixed-time metric. The present-loss, fixed-time-loss and portion wrappers are applications of this same criterion, not independent integrations. *Names:* `follows_existsUnique`, `meanWaitWithSup_le_exp_of_logOdds_ge`, `uniform_const_wait_bound_iff`, `corrected_offsetCredit`.
+* *Constant log-odds show where the bound is sharp.* For constant `x`,
+
+      E_n = exp(-x) * (1 − holdOfLogOdds x ^ n).
+
+  Thus `x = 0` gives `E_n = 1 − (1/2)^n`, while `x = −M` gives `E_n → exp M`; the general `exp M` bound is therefore sharp in the long-horizon constant-log-odds case. This is separate from the sufficient floor condition for nonstationary rules. *Names:* `meanWaitWith_const_closed`, `meanWaitWith_const_zero`, `tendsto_meanWaitWith_const_neg`.
+* *The carried-account recursion is checked; its intended increments are not integrated.* For arbitrary `ρ,u`, the account `m₀ = u₀`, `m_(n+1) = u_(n+1) + ρ_n m_n` exists and is unique. If its dated credit satisfies `κm_t ≥ −M − originalLogOdds` on every reachable state, the same `sup_n E_n ≤ exp M` bound follows. This does not show that the intended counted-on increments, or any concrete present/fixed-time loss, supply that inequality. *Names:* `carriedAccount_existsUnique`, `carriedAccountRule_waitSup_le_exp_of_credit_ge`.
+* *Stationary continuation equations are horizon-first.* **Question:** what equations does a fixed point of the continuation fields satisfy? **Answer and formula:** write `p = releaseProb`, `h = holdProb`, `v^r = releaseCount`, `v^h = holdCount` and `ℓ^r = releaseLoss`. At a fixed point with `W,M` held fixed,
+
+      V = p^ζ v^r + h^ζ v^h,     L = p ℓ^r + h ℓ^h,     E = h(1+E).
+
+  For valid parameters and an invariant state, `1 − a h^ζ > 0`, and solving these equations gives
+
+      v^h = (1 + a p^ζ v^r)/(1 − a h^ζ),
+      R = g φ_s(R) + (v^h)^(-θ)/ℓ^r,     E = 1/R^s.
+
+  These are continuation fixed-point equations, not an identification with the finite-horizon sequence `state P n` or the bits-first `limitE`. *Names:* `stationary_V`, `stationary_L`, `stationary_E`, `stationary_holdCount_eq`, `stationary_lossRatio_eq`, `stationary_meanWait_eq`.
+* *The stationary exponential scale is not the actual long-horizon theorem.* Under the scalar theorem's explicit stationary, contraction, `R ≤ 1` and dominant-release-count hypotheses, there are positive `c,C`, independent of `X` and `R`, such that
+
+      c · waitScale X s ζ θ ≤ 1/R^s ≤ C · waitScale X s ζ θ,
+      waitScale X s ζ θ = X^(sθ/(1+sζθ)).
+
+  With `X = 2^b`, `s = β/η` and `θ = η/ζ`, the exponent is `β/(ζ(1+β))`, so the scale is `2^(βb/(ζ(1+β)))`. **Scope:** the theorem asserts no convergence and does not identify this fixed point with `state P n` or `limitE`; it therefore does not prove matching long-horizon bounds for the actual recurrence. *Names:* `exists_waitScale_bounds_of_scalarStationary`.
 * *A fixed policy model does not by itself answer the question.* Its checked binding theorem gives
   an aggregate inequality under explicit hypotheses **[Lean]**. The always-release stock reading
   that withheld power remains “on paper” is **[by hand]**, not a consequence stated by that theorem.
 
-*Boundary `s = 1`.* At `s = 1`, pointwise strict scalar contraction is exactly `2g ≤ 1`, while a
-uniform factor `ρ < 1` exists exactly when `2g < 1` (`strict_contraction_one_iff`,
-`uniform_contraction_one_iff`), with `g = 1/2` as the sharp equality witness; the rate criterion is
-`log 2 < ωr*d`. Under `2g < 1`, mean waits are unbounded over jointly chosen bits and horizons
-(`exists_meanWait_gt_of_boundary_of_two_g_lt`, `exists_meanWait_rate_gt_of_boundary_of_log_lt`);
-the equality case is not decided. See `notes/soft-wait-boundary.md`.
+*Boundary `s = 1`.* **Answer and formula:** `φ(1,R) = 2R/(1+R)`; pointwise strict scalar contraction at every positive ratio holds exactly when `2g ≤ 1`; one uniform factor `ρ < 1` exists exactly when `2g < 1`. Thus `g = 1/2` is the sharp equality witness: every positive ratio contracts strictly, but no single uniform factor works. For `g = exp(−ωr d)`, the uniform criterion is `log 2 < ωr d`. If `β = η` and `log 2 < ωr d`, then for every real `B` there are finite natural `b,n` with `B < meanWait (rateParams β η ζ ωH ωr d b) n`; the proof uses the iterated bits-first/horizon-second order. The equality case `log 2 = ωr d` is undecided, and no eventual exponential lower bound at fixed horizon follows. *Names:* `phi_one_eq`, `strict_contraction_one_iff`, `uniform_contraction_one_iff`, `exists_meanWait_rate_gt_of_boundary_of_log_lt`.
 
-*Still open.* Matching exponential lower and upper bounds in a specified long-horizon regime,
-path-space convergence, the boundary equality case `log 2 = ωr*d`, general short-stay bistability,
-and concrete integration of the rule variants with the intended carried-account increments,
-`OpenHier.hoursScore`/`hours_promise`, and present-power and fixed-time metrics. The rule-level
-existence/uniqueness/promise/failure table is now in `notes/soft-wait-limits.md`; it is not that
-concrete integration. Least-loss plan results must not be relabelled as theorems about the
-repeated robot rule.
+*Still open.* For the actual Section 8.1 recurrence: matching exponential lower and upper bounds in a specified long-horizon regime, path-space convergence, the boundary equality case `log 2 = ωr d`, and general short-stay bistability. For rule changes: derive the reachable log-odds floor from the intended account increments and from concrete `OpenHier.hoursScore`/`hours_promise`, present-power and fixed-time metrics. The six rows and the limsup/liminf and mean-wait proposals in Section 8.5 remain by hand until `Trial/Power/Axioms/RoughSoftWaitWhichLimit.lean` proves them; the stationary scale result above does not close those gaps.
 
 ### 8.5 Which limit ends the waiting?
 
@@ -514,44 +568,13 @@ be about the mean wait.
 
 ### 8.6 Lean declarations and their exact scopes (names last)
 
-* *Stock plan.* `Trial/Power/Axioms/TwoRates.lean`: `theoremC_T0_pos`, `bits_held_pos`.
-  `Trial/Power/Axioms/TheoremCStock.lean`: `ban_rates`, `theoremC_continuous`, `theoremC_bits`;
-  the comparison class and `t ≥ T₀` scope are as stated above.
-* *Recurrence and bounded case.* `Trial/Power/Axioms/RoughSoftWaitRecurrence.lean`:
-  `meanWait_le_inv_softFixedLower_rpow`, `meanWait_rate_independentBits_bounded`,
-  `meanWaitSup_independentBits_bounded`. The model definitions and supporting ratio lemmas are
-  inventoried in the audit.
-* *Iterated limit and explicit contraction.* `Trial/Power/Axioms/RoughSoftWaitObstruction.lean`:
-  `tendsto_state_E`, `exists_meanWait_gt_of_uniform_long`.
-  `Trial/Power/Axioms/RoughSoftWaitContraction.lean`:
-  `strict_contraction_iff_longStayMargin_pos`, `longStayMargin_le_expression`,
-  `expression_critical_eq_longStayMargin`, `g_phi_le_longStayRho_mul`,
-  `exists_meanWait_gt_of_longStay`, `exists_meanWait_rate_gt_of_longStay`,
-  `exists_limitE_linear_tail_of_longStayMargin_pos`, `exists_meanWait_gt_quarter_of_longStay`,
-  `not_eventually_exponential_lower_bound_fixed_horizon`, `longStayRho_half_two`.
-* *Boundary `β = η`.* `Trial/Power/Axioms/RoughSoftWaitBoundary.lean`: `phi_one_eq`,
-  `strict_contraction_one_iff`, `uniform_contraction_one_iff`, `strict_contraction_one_half`,
-  `not_uniform_contraction_one_half`, `two_exp_neg_lt_one_iff`,
-  `exists_meanWait_gt_of_uniform_long_of_pos`, `exists_meanWait_gt_of_boundary_of_two_g_lt`,
-  `rateParams_s_eq_one_of_eq`, `rate_boundary_uniform_contraction_iff`,
-  `exists_meanWait_rate_gt_of_boundary_of_log_lt`; scope in `notes/soft-wait-boundary.md`.
-* *Rule limits and portions.* `Trial/Power/Axioms/RoughSoftWaitLimits.lean`:
-  `follows_existsUnique`, `meanWaitWithSup_le_exp_of_logOdds_ge`, `meanWaitWith_const_closed`,
-  `tendsto_meanWaitWith_const_neg`, `uniform_const_wait_bound_iff`,
-  `carriedAccount_existsUnique`, `carriedAccountRule_waitSup_le_exp_of_credit_ge`,
-  `corrected_offsetCredit`, `countedOnRule_waitSup_le_exp`, `presentLimitRule_waitSup_le_exp`,
-  `fixedTimeLimitRule_waitSup_le_exp`, `portionsRule_waitSup_le_exp`, and the explicit
-  zero-credit/zero-loss/original failure cases; scope in `notes/soft-wait-limits.md`.
-* *Stationary continuation equations.* `Trial/Power/Axioms/RoughSoftWaitStationary.lean`:
-  `continuationStep`, `IsStationary`, `stationary_V`, `stationary_L`, `stationary_E`,
-  `stationary_holdCount_eq`, `stationary_lossRatio_eq`, `stationary_meanWait_eq`,
-  `exists_waitScale_bounds_of_scalarStationary`; these solve the horizon-first scalar balance with
-  its positive finite-bit correction and give two-sided wait-scale bounds, without identifying
-  `limitE` or asserting convergence; scope in `notes/soft-wait-stationary.md`.
-* *Other formal companions.* `Trial/Power/Axioms/TwoRatesWait.lean`:
-  `waitHier_promise_not_pays`, `waitHier_promise_pays_eventually`, `waitHier_axiomA_witness`.
-  `Trial/Power/PolicyModelBinding.lean`: `bindingGainsNothing`,
-  `bindingGainsNothing_of_ignoresMetrics`; neither is specifically an always-release stock theorem.
+* *Stock plan.* `Trial/Power/Axioms/TwoRates.lean`: `theoremC_T0_pos`, `bits_held_pos`. `Trial/Power/Axioms/TheoremCStock.lean`: `ban_rates`, `theoremC_continuous`, `theoremC_bits`; the comparison class and `t ≥ T₀` scope are as stated above.
+* *Recurrence and bounded case.* `Trial/Power/Axioms/RoughSoftWaitRecurrence.lean`: `releaseLoss_step_le`, `initial_lossRatio_ge_one`, `lossRatio_step_ge`, `softFixedLower_le_lossRatio_state`, `meanWait_le_inv_softFixedLower_rpow`, `meanWait_independentBits_bounded`, `meanWaitSup_independentBits_bounded`, `meanWait_rate_independentBits_bounded`.
+* *Long stays and fixed horizons.* `Trial/Power/Axioms/RoughSoftWaitObstruction.lean`: `tendsto_state_E`, `tendsto_limitR_of_uniform_long`, `unbounded_limitE_of_uniform_long`, `exists_meanWait_gt_of_uniform_long`. `Trial/Power/Axioms/RoughSoftWaitContraction.lean`: `strict_contraction_iff_longStayMargin_pos`, `g_phi_le_longStayRho_mul`, `exists_meanWait_gt_of_longStay`, `exists_meanWait_rate_gt_of_longStay`, `exists_limitE_linear_tail_of_longStayMargin_pos`, `exists_meanWait_gt_quarter_of_longStay`, `not_eventually_exponential_lower_bound_fixed_horizon`.
+* *Boundary.* `Trial/Power/Axioms/RoughSoftWaitBoundary.lean`: `phi_one_eq`, `strict_contraction_one_iff`, `uniform_contraction_one_iff`, `rate_boundary_uniform_contraction_iff`, `exists_meanWait_rate_gt_of_boundary_of_log_lt`; scope in Section 8.4.
+* *Rule corrections.* `Trial/Power/Axioms/RoughSoftWaitLimits.lean`: `follows_existsUnique`, `meanWaitWithSup_le_exp_of_logOdds_ge`, `uniform_const_wait_bound_iff`, `meanWaitWith_const_closed`, `meanWaitWith_const_zero`, `tendsto_meanWaitWith_const_neg`, `corrected_offsetCredit`, `carriedAccount_existsUnique`, `carriedAccountRule_waitSup_le_exp_of_credit_ge`; scope in Section 8.4.
+* *Stationary continuation balance.* `Trial/Power/Axioms/RoughSoftWaitStationary.lean`: `stationary_V`, `stationary_L`, `stationary_E`, `stationary_holdCount_eq`, `stationary_lossRatio_eq`, `stationary_meanWait_eq`, `exists_waitScale_bounds_of_scalarStationary`; these are horizon-first scalar results, not convergence or actual long-horizon theorems.
+* *Other formal companions.* `Trial/Power/Axioms/TwoRatesWait.lean`: `waitHier_promise_not_pays`, `waitHier_promise_pays_eventually`, `waitHier_axiomA_witness`. `Trial/Power/PolicyModelBinding.lean`: `bindingGainsNothing`, `bindingGainsNothing_of_ignoresMetrics`; neither is specifically an always-release stock theorem.
 ## 9. A rule that keeps its promises step by step (an idea, not checked)
 
 The wish to bind and the ban at the start have the same reason: when the robot decides, it does not

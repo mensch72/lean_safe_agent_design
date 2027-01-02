@@ -821,3 +821,32 @@ impossible (`resetAt_order`). Examples: `keepOld_not_orderIndependent`,
 7. `reachableStates` is not evaluated by the kernel; explicit state lists with `closedB` replace
    it in the examples. (14 December 2026: since ruling 76 the kernel evaluates it; the examples
    keep their lists.)
+
+
+## Exact beliefs at own draws (2 January 2027)
+
+**Question.** What does `Mind.ExactAtDraws` mean as a conditional-law condition, and when can one
+belief function be exact at every own draw? **Answer and formula.** Over a commutative semiring
+with decidable label and state equality, for every form, policy, horizon and labelling,
+
+    ExactAtDraws G σ r n x₀ T lab bel ↔
+      ∀ k < T, DrawPosterior G σ r n x₀ k lab bel.
+
+`DrawPosterior` says that each `bel l e` is a posterior of the pre-event-state image of the
+labelled fibre of `ownDrawLaw k`. The equivalence needs no well-formedness, probability,
+nonnegativity or positive-mass hypothesis, and zero-mass fibres need no special case. `drawFibre`
+is the labelled, projected list fibre, `normalisedDrawBelief` normalises it, and `indexedDrawBelief`
+uses the first label component to select the draw. Over the required ordered-field scalar, if the
+label records the draw index on every charged point (`LabelsDrawIndex`), these normalised fibres
+give an exact belief; in a well-formed model with a policy legal at its draws and `WaitWF D`,
+`ownDrawLaw_isSubProb` supplies the nonnegativity.
+
+The index condition cannot be dropped in general: the checked two-draw, constant-label example has
+certain pre-event states `A` then `B`, and no belief function is exact at both draws
+(`SafeAgents.Mind.UnindexedCounter.no_exactBelief`). What remains open is the bridge from the
+memory produced by recursive `bayes` or `ownInput … bayes` to these indexed fibres:
+`ownInput_bayes_isBeliefAt` is an occupation-measure theorem and does not prove that identity. The
+macro relation and set-valued elimination parts of P07 are in `notes/active-inference.md`
+Section 11c and `notes/aspiration.md` Section 10. *Names:* `exactAtDraws_iff_drawPosterior`,
+`drawPosterior_normalisedDrawBelief`, `exactAtDraws_indexedDrawBelief_of_wf`,
+`SafeAgents.Mind.UnindexedCounter.no_exactBelief`.

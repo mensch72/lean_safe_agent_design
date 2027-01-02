@@ -1087,6 +1087,39 @@ changed to meet the bars.
 - `reachableStates` is the kernel-evaluable listing by rank (ruling 76), so the kernel checks of
   Section 6.4 list the states with it where the states have decidable equality.
 
+## 11. Optimal finite-horizon rules on hidden-state beliefs (2 January 2027)
+
+**Question.** Can the sophisticated hidden-belief recursion `Mind.sophV` be optimised over finite
+action menus, and which belief-based rules does the pure argmax rule dominate? **Answer.** Yes,
+for every finite horizon over an ordered field: a pure argmax rule `optRule` is a legal menu
+policy and its value `optV` is the greatest among all belief-based rules that satisfy
+`MenuPolicy` at every belief, label and action-value function, including every fixed menu-legal
+procedure. Writing `optQ` for the action value,
+
+    Q*(b,e,β,a) = c(b,e,β,a) + E_{ω ~ predObs(b,e,β,a)} [V*(U(b,ω))],
+
+and `V*` is the `normalise(b) bind pre` expectation of `max_{a ∈ menu(p)} Q*` at `r`'s moves and
+of the policy expectation of `V*` at the other movers, with value `0` at horizon zero and on an
+empty menu (`optV_zero`, `optV_succ`). The hypotheses are `Field K`, `LinearOrder K`,
+`IsStrictOrderedRing K`; arbitrary state, observation and waiting-law types; non-negative draw,
+action and landing laws; a non-negativity-preserving belief update; and a non-negative initial
+belief. The comparison class consists of rules
+`FinDist K X → S.E → S.B → (S.A → K) → FinDist K S.A`; no rank law or event-game well-formedness
+is needed for this algebraic dynamic-programming theorem.
+
+**Path law.** `Trial/CIRL/HiddenWorldPath.lean` proves that for the own-action Bayes update, a
+sensor satisfying `Mind.SeesOwnPlay`, a well-formed form, a policy at the draws and a point-mass
+start, the finite-horizon `optV` (for a horizon at least the start rank) equals the expected
+own-move cost of its induced procedure under the library's complete path law on `Mind.withMind`;
+this is the attained greatest path-law value among all fixed menu-legal belief procedures.
+
+**Scope.** Arbitrary history-dependent policies, infinite horizons (or horizons below the start
+rank), update rules or sensors other than `ownInput r dec bayes` with `SeesOwnPlay`, and general
+different-model exchange, messages, several principals and changing labels remain open. *Names:*
+`isGreatest_optV`, `sophV_le_optV`, `sophFixed_le_optV`, `optV_zero`, `optV_succ`, `optRule`,
+`optQ`, `isGreatest_optV_fixedPathValue`, `fixedValue_eq_pathLaw`, `optV_eq_fixedPathValue`,
+`fixedPathValue_le_optV`.
+
 ## References
 
 - Hadfield-Menell, D., Dragan, A., Abbeel, P. and Russell, S. (2016) 'Cooperative inverse

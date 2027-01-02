@@ -623,26 +623,23 @@ hypotheses, `efeHumanModel_wf` proves `HumanModel.WF`, `efeHumanModel_uncorrelat
 `efeHumanModel_uncorrelatedAtDraws` prove uncorrelatedness, `efeHumanModel_aimed_eq` identifies the
 aimed policy at `r`'s moves with `efeGoalPolicy`, and `efeHumanModel_aimed_isPolicy` proves
 legality for every listed goal. The profile-lifting facts for arbitrary `D` are
-`InfoPolicy.liftInfo_ofProfile_anyD` and `InfoPolicy.ofProfile_isPolicyOn_anyD`. This closes the
-human-model instantiation part of P07, not `ExactAtDraws`, `MacroSound`, set-valued elimination or
-a `PaperSetting` claim.
+`InfoPolicy.liftInfo_ofProfile_anyD` and `InfoPolicy.ofProfile_isPolicyOn_anyD`. This closes the human-model instantiation part of P07. The own-draw characterisation and the macro-model relation are in Sections 11b–11c, and retained-subtype elimination is in `notes/aspiration.md` Section 10; no `PaperSetting` consequence is claimed.
 
 
 ## 11b. Exact beliefs at own draws (2 January 2027)
 
-**Question.** What does `Mind.ExactAtDraws` mean in terms of conditional laws, and when does one belief function work at every own draw? **Answer.** `Trial/Mind/InferenceExactDraws.lean` proves `exactAtDraws_iff_drawPosterior`: exactness at own draws is equivalent to every belief `bel l e` being a posterior of the pre-event-state image of the labelled fibre of the own-draw law (`DrawPosterior`), with no positivity, probability or well-formedness hypothesis and no special zero-mass case. Normalising those fibres gives exact beliefs when the label records the draw index (`LabelsDrawIndex`, `indexedDrawBelief`, `exactAtDraws_indexedDrawBelief`), and `ownDrawLaw_isSubProb` discharges the nonnegativity hypothesis in well-formed models (`exactAtDraws_indexedDrawBelief_of_wf`). The index condition is necessary for one unindexed belief function: `SafeAgents.Mind.UnindexedCounter.no_exactBelief` gives a two-draw example with a constant label for which no belief function is exact at both draws. This does not identify the recursive `bayes` or `ownInput … bayes` memory with these fibres; `MacroSound` and set-valued elimination remain open.
+**Question.** What does `Mind.ExactAtDraws` mean as a conditional-law condition, and when can one belief function be exact at every own draw? **Answer and formula.** Over a commutative semiring with decidable label and state equality, for every form, policy, horizon and labelling,
 
+    ExactAtDraws G σ r n x₀ T lab bel ↔
+      ∀ k < T, DrawPosterior G σ r n x₀ k lab bel.
 
-## 11c. Set-valued elimination for rank-local recursions (2 January 2027)
+`DrawPosterior` says that each `bel l e` is a posterior of the pre-event-state image of the labelled fibre of `ownDrawLaw k`. The equivalence needs no well-formedness, probability, nonnegativity or positive-mass hypothesis, and zero-mass fibres need no special case. `drawFibre` is the labelled, projected list fibre, `normalisedDrawBelief` normalises it, and `indexedDrawBelief` uses the first label component to select the draw. Over the required ordered-field scalar, if the label records the draw index on every charged point, these normalised fibres give an exact belief; in a well-formed model with a policy legal at its draws and `WaitWF D`, `ownDrawLaw_isSubProb` supplies the required nonnegativity. The index condition cannot be dropped in general: the checked two-draw, constant-label example has certain pre-event states `A` then `B`, and no belief function is exact at both draws. The remaining bridge is to identify the memory produced by recursive `bayes` or `ownInput … bayes` with these indexed fibres; `ownInput_bayes_isBeliefAt` is an occupation-measure theorem and does not prove that identity. The full own-draw account is in `notes/mind.md`. Macro soundness from an explicit relation is now closed in Section 11c, and retained-subtype elimination is closed in `notes/aspiration.md` Section 10. *Names:* `exactAtDraws_iff_drawPosterior`, `drawPosterior_normalisedDrawBelief`, `exactAtDraws_indexedDrawBelief_of_wf`, `SafeAgents.Mind.UnindexedCounter.no_exactBelief`.
 
-A rank-local recursion `F` can be eliminated onto the subtype `{x // x ∉ Z}` of retained states
-without changing its fixed point there: `Trial/Aspiration/SetValuedElimination.lean` defines
-`SetElim.expand`, `SetElim.step` and `SetElim.value`, with `value_eq_restrict` proving
-`value rank F Z bot = fun x => v x.1` for any fixed point `v`, plus `value_eq`, `value_unique` and
-`step_local`; no probability, nonnegativity, convexity or bottom-value hypothesis is used. For
-linear steps, `expand_linStep` and `value_linStep` identify the construction with the existing
-`elimConst`/`elimKernel` and `linSolve` construction. For feasibility families,
-`SetSpec.eliminatedFeas_eq` and `SetSpec.eliminatedFeas_apply` prove the eliminated family is the
-restriction of `P.feas` under `G.RankLaw` and `P.σ.OnMenu G`. This is a retained-subtype
-formulation, not a new coarse `EventGameForm`/`SetSpec`, and it does not derive `MacroSound`; see
-`notes/set-valued-elimination.md`.
+## 11c. Macro soundness from an explicit micro/macro relation (2 January 2027)
+
+**Question.** Can `SetSpec.MacroSound` be derived from a relation between two models rather than assumed for given macro sets? **Answer and formula.** `Trial/Mind/SatisficeMacroRelation.lean` defines `SetSpec.MacroRefines P Q p` between a micro model on `X` and a macro model on `Y` along `p : X → Y`. Its eight conditions identify the pre-draw and landing laws through `p`, agree on free movers, event updates, contributions and continuation factors, and require the macro continuation and menu to be contained in their micro counterparts. The landing, action and full-step set inclusions need no well-formedness, positivity or convexity hypothesis. The main consequence is
+
+    P.MacroRefines Q p → H.RankLaw → Q.σ.OnMenu H →
+      P.MacroSound p Q.feas.
+
+With both rank laws and both menu hypotheses, `Q.feas (p x) ⊆ P.feas x` for every micro state `x`. With micro `G.WF`, `P.σ.IsPolicyAtDraws G`, singleton continuation sets, `IsStrictOrderedRing K` and `WaitWF D`, an aspiration meeting `Q.feas (p x₀)` is met by a micro policy with history memory. This closes the model-relation part of P07; it does not prove the recursive-Bayes own-draw fibre identity, a separately presented coarse elimination model, or a `PaperSetting` consequence. *Names:* `SetSpec.macroSound_of_refines`, `SetSpec.MacroRefines.subset_feas`, `SetSpec.MacroRefines.guarantee`.

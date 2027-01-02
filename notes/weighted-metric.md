@@ -2586,18 +2586,24 @@ all `b` and all menus of at most `K` actions is (`sharpMenuConstant_eq`)
 | 100 actions | 1.796 | 2.192 | 2.483 | 2.621 | 2.673 | 2.688 |
 | any number | 2 | 3 | 5 | 9 | 19 | no bound |
 
-**[closed]** For `K ≥ 2` and `1 ≤ β/η`, `max(1 + 2β, C_K(β/η))` is the least factor per move
-that works for errors of all sizes together (`Trial/Rules/RoughMenuLeastPace.lean`:
-`uniformLevelPace_iff_sharpMenuPace_le`; attainment for both level and power with the same
-exponential in `sharpMenuPace_evenBoundsAtMost_self`, and the opposite-regime form
-`uniformLevelPace_iff_sharpMenuConstant_le_of_gt`). The statement is for a pace that works for all
-edge error sizes `ε₀ ≥ 0` together. For a fixed `ε₀ > 0`, `Trial/Rules/RoughMenuFixedError.lean`
-shows in the opposite regime that there is `δ > 0` such that every `ε₀ ∈ (0, δ)` already has
-`(1 + 2β) ε₀ < leastLevelBound m K ε₀ 1` (`exists_threshold_fixedError_level_one_gt_selfPace`),
-so the all-horizon self-paced pair equality fails throughout that small-error regime
-(`not_leastInf_eq_selfPace_threshold_of_opposite`); exact values for larger or prescribed errors and
-`n ≥ 2` remain open. Details and scope are in `notes/menu-least-pace.md` and
-`notes/menu-fixed-error.md`.
+**Uniform pace over all error sizes [closed].** **Question:** for `K ≥ 2` and `s = β/η ≥ 1`, what is the least factor per move that works for errors of all sizes together? **Answer and formula:** in the positive equal-length metric setting (`0 < ζ, ξ, η, β, p₀, ωr`),
+
+    UniformLevelPace m K g  ↔  sharpMenuPace m K ≤ g,
+    sharpMenuPace m K = max (1 + 2β) (C_K(β/η)).
+
+The sharp pace is attained and gives the same exponential bound for both level and power:
+
+    EvenBoundsAtMost m K ε₀
+      (fun n => sharpMenuPace m K ^ n * ε₀)
+      (fun n => sharpMenuPace m K ^ n * ε₀).
+
+In the opposite regime `1 + 2β < C_K(β/η)`, the characterisation reduces to `UniformLevelPace m K g ↔ C_K(β/η) ≤ g`. This is a statement uniform over every edge error `ε₀ ≥ 0`, not an identification of the pointwise least sequences at one fixed error. *Names:* `uniformLevelPace_iff_sharpMenuPace_le`, `sharpMenuPace_evenBoundsAtMost_self`, `uniformLevelPace_iff_sharpMenuConstant_le_of_gt`.
+
+**Fixed error size [small-error obstruction closed; exact sequences open].** **Question:** in that opposite regime, do the pointwise least level and power sequences still equal `(1 + 2β)^n ε₀` for a fixed `ε₀ > 0`? **Answer:** no throughout a nonempty small-error regime. There is `δ > 0` such that every `ε₀ ∈ (0,δ)` satisfies
+
+    (1 + 2β) ε₀ < leastLevelBound m K ε₀ 1.
+
+Thus the all-horizon level-and-power pair equality already fails at horizon one through the level component. No horizon-one power gap is claimed. Exact values for larger or prescribed errors and at horizons `n ≥ 2` remain open. The witness uses zero-duration moves, which the current `EvenMoves` and `Sound` predicates allow; a positive-duration-only variant has not been analysed. *Names:* `exists_threshold_fixedError_level_one_gt_selfPace`, `not_leastInf_eq_selfPace_threshold_of_opposite`.
 
 **New on main (the walk and the general menu bound).** `Trial/Rules/LedgerWalkExact.lean` proves the
 exact mean distance of the fair ledger walk, `walk n 0 = 2 m · C(2m, m)/4^m` with `m = (n + 1)/2`
@@ -3671,26 +3677,13 @@ rule: a loss that lasts only for a short time is a small part of a bit if much l
   Durations with any law and plays that may never end are covered (Section 2). Which axioms are
   needed is settled where every play ends (Section 6); whether each of them is still needed if the
   limits of cut plays are asked as well is open, since a rival formula need not have such limits.
-* Models that are uncertain among several (Section 7.2): infinitely many models beyond a belief
-  supported on a finite set — the countable case is done (Bayes update, time rule for `η ≠ 0` and
-  `η = 0`, model-dependent discounts, and the summability obstructions); on a general measurable
-  model space the Bayes update (`UncertainMeasure`), the integral level and weighted distance
-  (`UncertainMeasureMetric`), the atomic bridge (`UncertainAtomicMeasure`), integrability
-  counterexamples (`UncertainMeasureCounterexample`), the aggregate time rule
-  (`UncertainAggregateMeasure`), its posterior and model-discount forms (`UncertainPosteriorTime`,
-  `UncertainMeasureModelDiscount`, `UncertainAtomicTimeRule`) and the failure without integrability
-  (`UncertainMeasureSharpness`) are on main; and the rule on a
-  hierarchy: the model-dependent discounts lift (`UncertainHierarchyModelDiscount`), the
-  factorized `TimeRule` has a unique fixed point for any finite state space (`UncertainTimeRuleFixedPoint`),
-  the mean-discount step from counts fails for a correlated wait and landing
-  (`UncertainCorrelatedWait`), and it follows from the counts when the wait and the next situation
-  are independent (`UncertainIndependentWait`, `UncertainIndependentHierarchy`,
-  `UncertainIndependentWaitCap`); the count step also gives it when the discount is constant on
-  the joint support (`UncertainDegenerateWait`), the situation-only rule holds at an off-edge
-  observation iff the wait discount and the continuation powerlessness are uncorrelated
-  (`UncertainRandomWaitObserved`), independent waits aggregate to the integral rule
-  (`UncertainAggregateRandom`), and a non-factorized correlated rule has a unique fixed point
-  (`UncertainGeneralizedFixedPoint`).
+* **Models that are uncertain among several (Section 7.2).** **Question:** when do models-last aggregation and the random-wait time rule survive general model spaces, edge observations, and coupled wait/landing laws? **Answer:** the countable and general-measurable-space Bayes and integral-level results hold under their stated measurability, probability and integrability hypotheses; the non-integrability counterexamples remain scope boundaries. For independent aggregate waits, off-edge product laws give the common aggregate `TimeRule`; an edge observation additionally requires the explicit continuation equation. More generally, for a common observed joint wait/landing law `J`, the per-model condition `DiscountContinuationUncorrelated` replaces the product-law hypothesis. For the models-last aggregate present and long-term levels `P̄,L̄`, the conclusion is
+
+      TimeRule n.η n.κ (observedMeanDiscount n.ωr J) (observedTransition J) P̄ L̄.
+
+  With model-dependent kernels or joint laws, the conclusion is instead the Bayesian survival/discount-weighted posterior integral, not one common `TimeRule`. **Open:** an aggregate converse allowing cancellation between models, and the extra coupling/factorisation hypotheses needed to identify the factorized rule with the non-factorized fixed point. *Names:* `timeRule_aggregateRandomL_of_independent_edge`, `beliefs_timeRule_aggregateRandomL_of_independent_edge`, `timeRule_aggregateRandomL_of_observedUncorrelated`, `beliefs_timeRule_aggregateRandomL_of_observedUncorrelated`.
+
+The long historical module inventory removed from this bullet should move to `HISTORY.md`, not remain as a second reading list in Section 8.
 * Where plays may go on for ever: arbitrary endless existence and a general all-model
   uniqueness/selection theorem remain open (Section 7.1). Finite recurrent least-harm selection,
   unique selection under `PolicyUnique` without `SameTime`, a mixed-duration attaining example,
@@ -3858,19 +3851,6 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   (`OthersTwoStateGeneral`) and the discounted periodic limits (`OthersDiscountedDeterminacy`), and
   finite memoryless determinacy for every two-state arena with arbitrary transitions and rewards
   (`OthersTwoStateDeterminacy`, `OthersBlockSaddle`, `OthersTwoStateExamples`).
-* A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
-  the least bounds over several moves if the robot has only a few actions (for the mean of one move
-  the least factor is known, `RoughFewActions.lean`); a model in which the robot has other actions
-  than in the world; the least bounds for missing waypoints and misplaced chance if the robot
-  follows the soft rule: on main refined transfer recurrences strictly improve `ruleBound` at one
-  move for `β > 0` (`RoughTightRecurrence`), a one-sided recurrence covers zero direct `VL` error
-  (`RoughMissingSoft`), and the `β = 0` least bounds `n b/ζ` and `n b/min(ζ,1)` are proved
-  (`RoughZeroBetaMissing`, `RoughSoftMissingZeroBeta`); the refined recurrences are strictly below
-  `ruleBound` at every positive horizon (`RoughRecurrenceStrict`), the one-sided recurrence is
-  sharper from two moves (`RoughRecurrenceCompare`), the refined bound is valid but not least at
-  two moves (`RoughRecurrenceGap`), on one-action hierarchies the soft bounds equal the fixed-model
-  least bounds (`RoughUnitSoftBounds`), and the `2β` uniform soft-rule constant and additive policy
-  error `1 − 2^(−E)` are exact (`RoughSoftRuleSharp`, `RoughSoftPolicyBounds`); the general-least
-  recurrence remains open.
+* **A model that is only roughly right (Section 7.4).** **Question:** what error growth is least for rough menus and for soft missing-waypoint or misplaced-chance errors? **Answer:** the uniform all-error menu pace is exactly `max (1 + 2β) (C_K(β/η))`, while the fixed-error self-pace equality fails throughout the small-error opposite regime, as stated in Section 7.4. Refined soft transfer recurrences strictly improve `ruleBound` at positive horizons under their stated positive-parameter hypotheses, but the refined two-move power bound is valid and not least. **Open:** exact fixed-error sequences for larger errors and horizons `n ≥ 2`, a robot menu different from the world's menu, and the general least soft missing/misplaced recurrence. *Names:* `uniformLevelPace_iff_sharpMenuPace_le`, `exists_threshold_fixedError_level_one_gt_selfPace`, `powerRec_two_valid_but_not_least`.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

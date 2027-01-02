@@ -736,12 +736,7 @@ link in use; and a bracket, which is a set of possibilities in the sense of Sect
 
 - `[open]` Quantities that are not linear: optima over the modeller's own policies in a family, and
   the metric with ρ ≠ 1.
-- `[open]` How the count of a coarse model and that of a finer one are related, if the finer one has
-  targets inside a coarse step. `ModelFamily.Consistent` asks that the terms of the coarse count are
-  the summary of those of the finer one, which says when the numbers agree, but not when a coarse
-  model is of that kind. For the metric over levels, `hierarchy-metric.md`, Section 3, has axioms on
-  refinement with their verdicts. One of them, (H1), fails because the goals that end inside a
-  step are new.
+- `[open]` How the count of a coarse model and that of a finer one are related when the finer one has targets inside a coarse step. Section 9.9 now characterises finite joined-family cut sums, but their identification with a separately defined canonical trajectory-goal type or an external path law, and spliced-model consistency, remain open. `ModelFamily.Consistent` says when the numbers agree, not when a coarse model has that form; for the metric over levels, `hierarchy-metric.md` Section 3 still records the refinement verdicts, including the failure of (H1) because goals ending inside a step are new.
 - `[open]` Error bounds for a family that is consistent up to ε. For one map on a part of the states
   there are bounds in `SafeAgents/Analyst/Partial.lean`.
 - `[open]` The rule of a metric is here a function of the place. A rule that depends on the past,
@@ -770,6 +765,17 @@ apply to it as they stand; only the question of well-posedness is a different on
   the sum over all sequences is finite exactly if the family is well posed *and* its value is
   nowhere negative (`ModelFamily.sums_bounded_iff`). The value is then that sum
   (`ModelFamily.value_eq_iSup`).
+- **Count-specific finite-cut aggregation [Lean].** **Question:** when are the finite joined-play sums bounded, and what is their supremum? **Answer and formula:** let `F = countFamily M L term p₀ disc h` over `ℝ`, with finite model and state types, probability entry laws, nonnegative waypoint terms, `F.HandEnds r` (no circle consisting only of hand-overs), and positive `b ⟨i,x⟩` at every terminal unused exit. Then
+
+      (∀ p, BddAbove (Set.range fun n =>
+        cutSolve (F.joinPay r b) (F.joinKern r) 0 n p)) ↔
+          WellPosed ℝ (F.joinKern r) ∧ ∀ p, 0 ≤ F.value r b p.
+
+  Under those two right-hand conditions, at every place `p`,
+
+      F.value r b p = ⨆ n, cutSolve (F.joinPay r b) (F.joinKern r) 0 n p.
+
+  No row-sum bound, `WayModel.RankLaw`, `WayModel.Sound` or acyclicity of ordinary moves is assumed; `HandEnds` restricts hand-over-only circles. Nonnegativity of the value is not redundant: `not_WellPosedIsCount` gives a well-posed family with negative unique value and unbounded finite-cut sums. This aggregates plays of the joined family; it does not identify its cuts with an external canonical trajectory-goal type or path law, and does not prove spliced-model consistency. *Names:* `SafeAgents.countFamily_sums_bounded_iff`, `SafeAgents.countFamily_value_eq_iSup`, `SafeAgents.not_WellPosedIsCount`.
 - **A certificate.** For such a family, a function that is nowhere negative and lies above one step
   of the joined system at every place shows that the family is well posed and that the value lies
   between 0 and the function (`ModelFamily.value_le_of_upper`); links may lead back. For ζ ≥ 1,

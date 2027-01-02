@@ -482,7 +482,7 @@ Neither blocks the step, since the statements are written for every value of the
   state policies (`isLeast_coarseGamma`, `isLeast_coarseMu`); for a mover who observes less, the
   minimum is a lower bound (`optValue_le_policy`). The ranges do not determine the difference of γ
   at two states (`not_RangesDetermineDifference`), and so not the degrees, which are built from such
-  differences [by hand]. That these optima are γ and μ of the tree view is not proved.
+  differences [by hand]. Section 10 now records the exact non-separating counterexamples, fixed-policy path-law identities, attainment conditions and a one-sided root `γ` bound. The reverse root inequality/equality, internal-node conditional-value identities and the information-policy minimax `μ` tree identity remain open.
 - Sequence goals across the pair (finding 8); candidate (iii), the vector of moments for ρ ≠ 1;
   metrics that are not linear in the weight of a step.
 - Belief updating (Stage 5; the other half of plan Section 5.7); EMPO metrics on models with
@@ -713,3 +713,49 @@ question D11 for the note of Checkpoint 2; no change of the core is made.
 file is not yet in the audit, and question D11 carries no record of the finding; the entries in
 the audit, in `Trial/README.md`, in `NAMES.md` and in `notes/questions.md` (D25, D26) are made by
 the main session with the port.
+
+## 10. Information policies and responsibility trees (2 January 2027)
+
+### 10.1 Non-separating information gives no universal comparison
+
+**Question.** Must information-policy `γ/μ` agree with the state-wise values without `InfoSeparates`? **Answer:** no, and the two minimax orientations can fail in opposite directions. In the checked five-state `HiddenInfo` model, every legal information policy has root value `1/2`, while
+
+    γ_state = 0 < 1/2 = min Γ_info,
+    μ_state(nobody, player) = 1 > 1/2 = min M_info,
+    μ_state(player, nobody) = 0 < 1/2 = min M_info.
+
+Thus hiding maximisers can lower the cap and hiding minimisers can raise it. This does not refute the proved one-sided bounds. *Names:* `SafeAgents.HiddenInfo.infoGamma_gap_root`, `SafeAgents.HiddenInfo.infoMuCaps_gap_directions`.
+
+### 10.2 A fixed information policy has the lifted core value
+
+**Question.** What is a fixed information policy's value under the model's own reading? **Answer and formula:** for arbitrary weights, contributions, factors, boundary, group and information policy `τ`,
+
+    infoValue G σ bd grp τ (G.ownRead w cm κ) =
+      linValue G w (σ.updateGroup grp (G.liftInfo grp τ)) cm κ bd.
+
+The underlying no-optimiser identity needs only `Semiring K` and `LinearOrder K`. For a terminal indicator, unit weights, zero contributions and unit factors, the value is exactly the path-law probability of reaching the indicator under the lifted policy, under the stated field, ordered-ring, waiting-law, well-formedness and policy-legality hypotheses. These fixed-policy identities do not identify information-policy optima with responsibility-tree optima or prove an internal-node conditional-value identity. *Names:* `SafeAgents.EventGameForm.optValue_fixed_eq_linValue`, `SafeAgents.EventGameForm.infoValue_eq_linValue`, `SafeAgents.EventGameForm.infoValue_terminal_eq_pathLaw`.
+
+### 10.3 Attainment is exact; separation is sufficient
+
+**Question.** When is the state-wise guaranteed likelihood the least information-policy value? **Answer and formula:** under the module's well-formedness, menu and step-reading hypotheses,
+
+    IsLeast (G.infoGammaValues σ bad who R x) (G.coarseGamma σ bad who R x) ↔
+      ∃ τ : InfoPolicy S K, (σ.updateGroup who (G.liftInfo who τ)).IsPolicyAtDraws G ∧
+        G.infoValue σ (fun x => if bad x then 1 else 0) who τ R x =
+          G.coarseGamma σ bad who R x.
+
+An optimal state policy that reads the group's information supplies such a `τ`. For the minimax cap, under the additional `OneSource` and policy-legality hypotheses, an optimal minimising state policy reading its group's information prevents the cap from rising, and `AllReadInfo` for the maximisers prevents it from falling; the combined theorem gives equality under both conditions. `InfoSeparates` is a sufficient source of these reading conditions, not a necessary one, and Section 10.1 shows that no universal equality follows without them. *Names:* `SafeAgents.EventGameForm.isLeast_coarseGamma_infoValues_iff`, `SafeAgents.EventGameForm.isLeast_coarseMu_infoGroupMuCaps_of_readsInfo`, `SafeAgents.EventGameForm.isLeast_coarseMu_infoCaps_of_readsInfo_allReadInfo`.
+
+### 10.4 The root tree-view result is one-sided
+
+**Question.** How far does the fixed-policy path identity identify state-wise `γ` with responsibility-tree `γ`? **Answer and formula:** for a well-formed `G`, legal `π`, opened set `opened`, responsibility group `Gr`, pure opened-mover profile and label-based ambiguity resolution, the closed-profile core terminal value equals the corresponding tree likelihood. The state-wise guaranteed likelihood lower-bounds every such tree likelihood without `OneSource`, tree-shapedness or a recall hypothesis. If `G.TreeShaped x₀` and `G.AmbiguityObservesState` also hold, every tree resolution has a closed-profile core-value representative. Put
+
+    O = Resp.closeProfileOpen S opened,
+    γ_tree = Responsibility.gamma (treeOwner S (occLabels G opened x₀)) Gr
+      (fun H => bad (endState x₀ H) = true) (treeView G opened π x₀) .here.
+
+With `ownRead 1 0 1` abbreviating unit weights, zero contributions and unit factors, the root conclusion is
+
+    G.coarseGamma (G.lift π) bad O (G.ownRead 1 0 1) x₀ ≤ γ_tree
+
+The reverse inequality `γ_tree ≤ G.coarseGamma (G.lift π) bad O (G.ownRead 1 0 1) x₀` is not proved: it needs an optimal state policy representable by a pure label-based tree profile. Internal-node identities, the minimax `μ` tree identity, spliced-model consistency and partial-overlap design remain open. *Names:* `SafeAgents.Resp.linValue_terminal_eq_like_treeView_closeProfile`, `SafeAgents.Resp.coarseGamma_le_like_treeView_closeProfile`, `SafeAgents.Resp.exists_linValue_closeProfile_eq_like_treeView_of_treeShaped`, `SafeAgents.Resp.coarseGamma_le_gamma_treeView_root`.

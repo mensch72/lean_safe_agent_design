@@ -362,8 +362,7 @@ ones is attained. In an example with two actions every behaviour below a thresho
 choose at random (`TwoActs.only_randomised`). *Macro aspirations*
 (`Trial/Mind/SatisficeMacro.lean`): macro sets that lie, state by state, in one step of the
 recursion of the micro model lie in its feasibility sets, so an aspiration that meets the macro set
-of the start is met in the micro model (`MacroSound.guarantee`). The macro sets are given; no macro
-model is in the statement. Open: this condition derived from a relation between the two models.
+of the start is met in the micro model (`MacroSound.guarantee`). The macro sets were originally given, with no macro model in the statement. *State (2 January 2027):* an explicit `SetSpec.MacroRefines` relation now derives the condition and the aspiration guarantee; see `notes/active-inference.md` Section 11c (`SetSpec.macroSound_of_refines`, `SetSpec.MacroRefines.guarantee`).
 
 *Met in every play (26 December 2026).* The aspiration of this step is met on average. A stricter
 version asks that the total of every possible play lies in the set. Some policy does this exactly if
@@ -388,3 +387,21 @@ policies is stated with `SourceDetermined`; the guarantee follows from completen
 history-dependent policies without using convexity; a memory written by the action cannot depend
 on the landing state, so the paper's action-to-state step moves to the next evaluation of the
 policy.
+
+## 10. Set-valued elimination on retained states (2 January 2027)
+
+**Question.** Can a rank-local recursion be solved only on retained states while preserving its original fixed point there? **Answer and formula.** Yes. For `F : X → (X → β) → β` satisfying `RankLocal rank F`, a decidable eliminated set `Z`, and any fixed point `v x = F x v`, `Trial/Aspiration/SetValuedElimination.lean` proves
+
+    SetElim.value rank F Z bot =
+      fun x : {x // x ∉ Z} => v x.1.
+
+The construction expands each original step through eliminated successors but uses candidate values only at retained successors. The eliminated operator is rank-local, has its defining equation and has a unique solution; no probability, nonnegativity, convexity, well-formedness or bottom-value hypothesis is needed. For `RankDecreasing rank k` over the required semiring and module, expansion agrees with the existing Schur-complement construction:
+
+    SetElim.expand rank (linStep c k) Z w x =
+      elimConst rank c k Z x + (elimKernel rank k Z x).expect w,
+
+and `SetElim.value_linStep` identifies the eliminated fixed point with `linSolve`. For feasibility sets, with the module's `Field K`, `LinearOrder K`, `AddCommGroup V` and `Module K V` assumptions, the only model-specific hypotheses are `G.RankLaw` and `P.σ.OnMenu G`, and
+
+    P.eliminatedFeas Z bot = fun x => P.feas x.1.
+
+**Scope.** This is elimination onto a retained subtype, not a new `EventGameForm` or `SetSpec` on a separately presented coarse state type. Iterated-elimination transitivity and the recursive-Bayes own-draw fibre identity remain open; macro soundness from an explicit model relation is instead closed in `notes/active-inference.md` Section 11c. No `PaperSetting` consequence is claimed. *Names:* `SetElim.value_eq_restrict`, `SetElim.expand_linStep`, `SetElim.value_linStep`, `SetSpec.eliminatedFeas_eq`.

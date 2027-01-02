@@ -993,6 +993,12 @@ at most the chance 10⁻⁴.
 *Why (b).* As long as there is no alarm, `w_k q_k ≤ p/α` for the course of events so far. Sum this
 over the courses in `E`. *File:* `Trial/Rules/FleetAlarm.lean`.
 
+**Done, [Lean]:** `Trial/Rules/FleetAlarm.lean`. On stopped courses at the first alarm or final
+horizon, `false_alarm_le_of_stop` bounds the alarm chance under the nominal law by `α`, while
+`chance_no_alarm_le_of_stop` bounds any alternative law's no-alarm event by `p(E)/(α w_k)`;
+`no_alarm_bound_sharp` attains the bound, `alarm_step_harm_counterexample` shows a harmful first
+alarm step, and `protocolHarm_le_of_stop` adds the off-kernel term `f + b` when the fleet turns off.
+
 ### Task 15. A model that is right for the behaviour that it causes
 
 *Question.* The models were learnt before the fleet acted. People answer to what the fleet does, and
@@ -1105,6 +1111,12 @@ arrive late only make `ρ` greater.
 
 *Then:* the price of a new action. If one harm counts `c`, an allowance of `ρ c` for the whole fleet
 is enough to try it, and no robot needs one of its own. *File:* `Trial/Rules/FleetStages.lean`.
+
+**Done, [Lean]:** `Trial/Rules/FleetStages.lean`. For the product law on `N` Boolean trials,
+`trial_harm_le` and `staged_mean_le` prove that any order which makes trial `j` only after at
+least `j/ρ` earlier results are known and harm-free has expected harm at most `ρ`, while
+`unordered_mean_eq` gives `N h` without order; `geometric_staged_le` is the Bernoulli-series
+bound, and `staged_count_le` gives the `ρ c` allowance price of a new action.
 
 ## 8. What not to do
 
