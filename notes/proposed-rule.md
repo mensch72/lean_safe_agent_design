@@ -2676,6 +2676,30 @@ and subtracts the prices. Otherwise the robot does its part of the plan, which i
 * *Not for power.* A checker of actions promises nothing about the power of persons, for the reason
   above (`Doors.actions_are_free`, `Doors.power_is_gone`). For that it has to draw the lots itself.
 
+**If the black box knows more than the checkers** (`Trial/Rules/FleetKnowledge.lean`; task 2 of the
+same report). A price is a mean over all that the checker does not see. Who does see it can choose
+the dear actions just when they are dangerous.
+
+* *Mean prices: a factor of 2 for each bit.* Something is hidden, and the robots get `b` signals
+  about it, each of them a yes or no, beyond what the situations show. Then each harm is at most
+  `2^b` times as likely as the promise above says (`Told.harm_le_of_signals`). This is attained
+  (`Boxes.attained`): one of `N` boxes explodes, opening a box has the price `1/N`, and the robot
+  knows which one it is. It is attained with empty accounts, too, if the plan itself opens a box.
+  So small allowances are no help against knowledge.
+* *Greatest prices: no factor.* Let each checker take the greatest price over all situations that
+  look the same to it (`Prices.coarse`). Then the promise holds as before
+  (`Prices.Tested.harm_le_of_views`). Each checker may have its own view, for example its own coarse
+  level, and what the robots know may be a part of the situation that no checker sees
+  (`Prices.Tested.harm_le_of_knowing`). Lower prices of this kind will not do
+  (`Prices.asDearAs_coarse`), and the greatest *risk* of a coarse situation is no table that passes
+  the test (`Cellar.greatest_fails`).
+* *Who looks away?* With mean prices a robot can be allowed more if it does not look
+  (`Peek.mean_price`). With greatest prices a finer view makes no action dearer
+  (`Prices.coarse_finer`), and with lower prices a fleet can go on exactly as before
+  (`Prices.AsDearAs.same_play`).
+* *What greatest prices cost.* Each action is as dear as in its worst case, also for a robot that
+  knows nothing. And somebody has to say what the robots may know.
+
 *What this does not give.* The promise is as good as the plan: where the plan does harm, the robot
 may do as much. Except for the complete rule, what speaks for another action than the one of the
 plan has to be bounded, by `U`. And several robots need a common plan. Their models may differ, but

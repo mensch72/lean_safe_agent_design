@@ -25,11 +25,13 @@ the sum of their allowances, plus the errors of their models. This holds whateve
 and steering have promises of the same kind (Section 3). So the approach fails in one of two ways: a
 condition is false, or the limits do not measure what matters.
 
-**Seven failures are grave and open, and mathematics can do something about each of them:**
+**Seven failures are grave, and mathematics can do something about each of them.** (For 1 and 7 it
+has done so since this report was first written, and for most of 3.)
 
 1. The part of a robot that proposes actions follows other aims, or knows more than the part that
-   checks them. Each bit that it knows and the checker does not can double the harm (tasks 1, 2).
-   Task 1 is done: other aims alone do no harm beyond the allowances.
+   checks them (tasks 1, 2; done). Other aims alone do no harm beyond the allowances. Each bit that
+   the robot knows and the checker does not can double the harm, unless the prices are the greatest
+   ones over all that the robot may know.
 2. People come to depend on the fleet. Then the limit on power itself speaks against a stop order
    (task 3).
 3. The fleet gives a small group the means to rule over everybody else, or it gathers such means
@@ -80,6 +82,7 @@ All **[Lean]**. `A_ij` is the allowance of robot `i` in the account `j`.
 | *Rough models* with errors `δ_i` and a common table with the error `δ'` add `n (2 ∑_i δ_i + δ')` in `n` steps. With a table of its own for each robot there is no such bound. | `Team.Affords.harm_world`; `Pile.own_tables_fail` |
 | *Any table will do* that passes a local check in each situation. It need not come from the robot's model. | `OpenHier.KeepsAccount.endMem_le` |
 | *A black box may propose the actions,* with any memory, aims and common lots, if a small program checks each of them against the accounts. The world may be any mixture of several candidate models. There is no error term. | `Prices.Tested.harm_le`, `Team.Covers.harm_le` |
+| *What the robots know and the checkers do not.* With mean prices `b` hidden bits can multiply this bound by `2^b`, and by no more. If each checker takes the greatest price over all situations that look the same to it, the factor is gone. | `Told.harm_le_of_signals`, `Boxes.attained`; `Prices.Tested.harm_le_of_views` |
 | *Day after day* one allowance is enough, if the accounts are carried over. With constant strengths of the limits no promise lasts. | `Series.Fine.happens_le`; `Vase.no_promise` |
 | *People can rely on it.* A robot that tosses a coin between two equally good doors has to pay for the toss. Otherwise nearly all power could go. | `Doors.toss_costs`; `Doors.power_is_gone` |
 
@@ -137,9 +140,11 @@ has to deliver it (Section 5); **other**: it needs other solutions. The lists of
 12. **The choice looks for the errors** (task 11). A table can be right on average and still wrong
     on average for the action that is taken, because the robot prefers actions whose price the table
     puts too low. Smith and Winkler (2006) call this the optimizer's curse.
-13. **A level that hides** (task 2). A coarse level sees the mean over many fine situations, and a
-    disaster in one of them disappears in the mean. And a robot that would have to pay more if it
-    looked closely has a reason not to look.
+13. **A level that hides** (proved for listed harms). A coarse level sees the mean over many fine
+    situations, and a disaster in one of them disappears in the mean. And a robot that would have to
+    pay more if it looked closely has a reason not to look. With the greatest price over the fine
+    situations both are gone (`Prices.Tested.harm_le_of_views`, `Prices.coarse_finer`). But then
+    each action is as dear as in its worst case.
 14. **People are not as expected** (proved for harm; shared for the rest). They trust the robots too
     much, resist them or exploit them.
 15. **The fleet changes the world that its models describe** (open, later). The models were learnt
@@ -162,12 +167,16 @@ opens new ways to fail.
 20. **A world that somebody made up** (task 6). A robot hears of a world in which doing nothing ends
     in disaster. If it averages over possible worlds, what it "saves" there pays for harm in the
     true one.
-21. **Words change their meaning** (task 2 in part; shared). "Harm" on the level of one robot is not
-    the same set of situations as on the level of another.
-22. **The checker knows less than the robot** (task 2). What the robots tell each other does not
-    reach the part that checks them. Then harm hides in the averages of the checker. In the theorem
-    of task 1 this is the only thing that is asked about the part that proposes: the candidates have
-    to contain the law of what follows *given all that it knows*.
+21. **Words change their meaning** (proved if all prices come from one fine table; shared). "Harm"
+    on the level of one robot is not the same set of situations as on the level of another. Each
+    checker may divide the situations in its own way (`Prices.Tested.harm_le_of_views`).
+22. **The checker knows less than the robot** (proved; shared). What the robots tell each other does
+    not reach the part that checks them. Then harm hides in the averages of the checker. In the
+    theorem of task 1 this is the only thing that is asked about the part that proposes: the
+    candidates have to contain the law of what follows *given all that it knows*. Each bit that is
+    left out can double the harm, also if all accounts are empty (`Boxes.attained`). There are two
+    ways out: the checkers are told what the robots are told, or the prices are the greatest ones.
+    For the second somebody has to list what the robots may know.
 23. **Everybody tries it once** (proved; task 6 in part). A thousand robots each try the same risky
     thing because nobody passes on the result. Each trial is paid for, but one would have been
     enough.
@@ -192,10 +201,10 @@ opens new ways to fail.
     penalties grow. For one such act in a hundred years they have to exceed the gain by 40. Constant
     strengths do not keep a promise for ever, accounts do.
 31. **Robots without limits beside them** (proved, `Team.beside`; shared).
-32. **Robots conspire** (proved for listed harms, `Prices.Tested.harm_le`; task 2 for what they
-    know). The theorems ask nothing about why a robot chooses what it chooses. For harms they may
-    also draw their lots together. What they all know must not be more than the model says. For the
-    power of persons separate lots are still assumed, and there the lots themselves have a price.
+32. **Robots conspire** (proved for listed harms, `Prices.Tested.harm_le`). The theorems ask nothing
+    about why a robot chooses what it chooses. For harms they may also draw their lots together.
+    What they know together counts as in entry 22. For the power of persons separate lots are still
+    assumed, and there the lots themselves have a price.
 
 ### 4.5 The fleet cannot be steered
 
@@ -253,6 +262,7 @@ in this year beyond that of the plan. Then the theorems say:
 |---|---|---|---|---|
 | C5 | robots that follow the rule | a slip with at most the chance 10⁻¹² per choice, or, if a single action can raise the chance of the disaster by at most `B`, with at most the chance `10⁻¹²/B` | a small checker with a proof (task 1, done); hardware; robots that each reach little; training and interpretability for the rest | not in tests: 95 % confidence takes 3·10¹² trials without a slip. With `B = 10⁻⁶` it takes 3·10⁶, which can be done |
 | C3, C4, C7 | models, tables, sensors | with errors δ: below 5·10⁻¹³ per step and robot. Nobody has such a model. With candidates: in each step the world has to be one of the models on a list, and then there is no error term | validation with data that the fleet has not made itself; several teams; margins; "stop if all candidates fail" | partly |
+| C7 | what the robots know, and the checkers do not | no bit: one bit can double the harm. With greatest prices: a complete list of what the robots may know | checkers that read all that the robots read; robots that cannot send hidden messages | **no** |
 | C2 | the list of harms, and the same meaning for all robots | no number | public debate, audits, reports of incidents | **no** |
 | C6 | every robot, copy and helper has an account | the part of the allowances that is outside the register | law; identities for robots; markets for agents with audits (Tomašev et al. 2025) | partly |
 | C6, C9 | accounts, tables and orders that cannot be forged | at most `f` false ones among `2f + 1` | cryptography, security | partly |
@@ -370,6 +380,26 @@ rise at a hand-over, though the fine table does not.
 *Build on* task 1, `HierProposal.KeepsLimits.harm_learner_single` (the factor `1/w`, by the same
 argument). *Done when* (a) to (d) are theorems over whole plays. *Note:* Section 9.8 of
 `proposed-rule.md`.
+
+**Done, [Lean]:** `Trial/Rules/FleetKnowledge.lean`.
+
+- (a) *The factor.* `Told.harm_le_of_signals`: after `b` signals with `N` values each, which may
+  also depend on what the robots have done, the harm is at most `N^b` times the bound of task 1. For
+  one signal the factor is the sum of the greatest chances of its values
+  (`Told.harm_le_of_signal`), for example `2r` for a yes or no that is right with the chance
+  `r ≥ 1/2` (`Told.signalFactor_bit`). `Boxes.attained`: the factor is attained. This is so even for
+  empty accounts, if the plan, too, opens a box. So small allowances are no help against knowledge.
+- (b), (d) *Greatest prices.* `Prices.coarse` takes the greatest price over all that looks the same.
+  Then the promise holds without a factor, each checker may have its own view
+  (`Prices.Tested.harm_le_of_views`), and what the robots know may be a part of the situation that
+  no checker sees (`Prices.Tested.harm_le_of_knowing`). These are the least prices of this kind
+  (`Prices.asDearAs_coarse`). The greatest *risk* of a coarse situation does not pass the test
+  (`Cellar.greatest_fails`).
+- (c) *Looking away* pays with mean prices (`Peek.mean_price`) and not with greatest ones
+  (`Peek.greatest_price`, `Prices.coarse_finer`, `Prices.AsDearAs.same_play`).
+- *With the models of this project:* `Team.Covers.of_dearer`.
+- *Known ideas.* The logarithm of the factor is known as the maximal leakage of a channel (Issa et
+  al. 2020), and for secrets that are equally likely as min-entropy leakage (Smith 2009).
 
 ### Task 3. A fleet that can be switched off at any moment
 
@@ -660,6 +690,8 @@ nature (unless they are on the list of harms), and fleets that are built to do h
   [arXiv:2502.14143](https://arxiv.org/abs/2502.14143)
 * Hanley, Lippman-Hand (1983). If nothing goes wrong, is everything all right? *JAMA* 249(13), 1743.
   [doi](https://doi.org/10.1001/jama.1983.03330370053031)
+* Issa, Wagner, Kamath (2020). An operational approach to information leakage. *IEEE Trans.
+  Information Theory* 66(3), 1625–1657. [doi](https://doi.org/10.1109/tit.2019.2962804)
 * Kalra, Paddock (2016). Driving to safety. [doi](https://doi.org/10.7249/rr1478)
 * Kleinberg, Raghavan (2021). Algorithmic monoculture and social welfare. *PNAS* 118(22).
   [doi](https://doi.org/10.1073/pnas.2018340118)
@@ -682,6 +714,8 @@ nature (unless they are on the list of harms), and fleets that are built to do h
   [doi](https://doi.org/10.1109/ms.2001.936213)
 * Shafer, Shen, Vereshchagin, Vovk (2011). Test martingales, Bayes factors and p-values.
   *Statistical Science* 26(1), 84–101. [doi](https://doi.org/10.1214/10-sts347)
+* Smith (2009). On the foundations of quantitative information flow. *FOSSACS*, 288–302.
+  [doi](https://doi.org/10.1007/978-3-642-00596-1_21)
 * Smith, Winkler (2006). The optimizer's curse. *Management Science* 52(3), 311–322.
   [doi](https://doi.org/10.1287/mnsc.1050.0451)
 * Tomašev, Franklin, Jacobs, Krier, Osindero (2025). Distributional AGI safety.
