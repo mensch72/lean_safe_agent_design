@@ -1966,6 +1966,7 @@ import Trial.Rules.RoughCapFourLedgerWalkFortyOne6302514511881291253009860810533
 import Trial.Rules.RoughCapFourLedgerWalkFortyTwo7626370838582463617025889166580337136
 import Trial.Rules.RoughCapFourLedgerWalkFortyThree13928885350463754870035749977113454657
 import Trial.Rules.RoughCapFourLedgerWalkFortyFour49413026889973728227133139097920701107
+import Trial.Rules.RoughCapFourLedgerWalkFortyFive63341912240437483097168889075034155764
 import Trial.Rules.LedgerTwoPersonWalkEight93904224442838432783
 import Trial.Rules.LedgerTwoPersonWalkEight187969255081293573324
 import Trial.Rules.LedgerTwoPersonWalkEight281873479524132006107
@@ -2166,6 +2167,7 @@ import Trial.Rules.RoughCapFiveFourPrecision101M10
 import Trial.Rules.RoughCapFiveFourPrecision102M9
 import Trial.Rules.RoughCapFiveFourPrecision120M1
 import Trial.Rules.RoughCapFiveFourAnalyticOptimizationM1
+import Trial.Rules.RoughCapFiveFourAnalyticTightenedM9
 import Trial.Rules.RoughCapFiveFourTightenM4
 import Trial.Rules.RoughCapFiveFourTightenM9R1
 import Trial.Rules.RoughCapFiveFourTighter
@@ -2273,6 +2275,7 @@ import Trial.Rules.RoughCapFourFourSixRatio3807ExactTightenM8
 import Trial.Rules.RoughCapFourFourSixScalarSlackM10
 import Trial.Rules.RoughCapFourFourSixBootstrapM10
 import Trial.Rules.RoughCapFourFourSixScalarRebalanceM11
+import Trial.Rules.RoughCapFourFourSixRatioHalfScalarM12
 import Trial.Rules.RoughCapFourFourSixExactNegativeM8
 import Trial.Rules.RoughCapFourFourSixExactScalarM8
 import Trial.Rules.RoughCapFourFourSixGlobalMajorantM8
@@ -2359,6 +2362,7 @@ import Trial.Rules.RoughCapFourK85TwoMergeM1
 import Trial.Rules.RoughCapFourK86TwoMergeM7
 import Trial.Rules.RoughCapFourK87TwoMergeM5
 import Trial.Rules.RoughCapFourK88TwoMergeM2
+import Trial.Rules.RoughCapFourK89TwoMergeM5
 import Trial.Rules.RoughCapFourNineTwoMerge
 import Trial.Rules.RoughCapFourNineteenTwoMerge
 import Trial.Rules.RoughCapFourRootUltra
@@ -2455,6 +2459,7 @@ import Trial.Rules.RoughCapFourTwoActionSeventyFourM6
 import Trial.Rules.RoughCapFourTwoActionSeventyFiveM6
 import Trial.Rules.RoughCapFourTwoActionSeventySixM6
 import Trial.Rules.RoughCapFourTwoActionSeventySevenM4
+import Trial.Rules.RoughCapFourTwoActionSeventyEightM10
 import Trial.Rules.RoughCapFourTwoActionFortyTwoM7
 import Trial.Rules.RoughCapFourTwoActionThirtySevenM5
 import Trial.Rules.RoughCapFourTwoActionThirtySixM2
@@ -2553,6 +2558,7 @@ import Trial.Rules.RoughCapSixFourCrossReuseM17M10
 import Trial.Rules.RoughCapSixFourCrossReusePrecision60M10
 import Trial.Rules.RoughCapSixFourCrossReusePrecision100M10
 import Trial.Rules.RoughCapSixFourPrecisionTightenB3
+import Trial.Rules.RoughCapSixFourPrecisionTightenC1
 import Trial.Rules.RoughCapSixFourTighter
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
@@ -2659,6 +2665,7 @@ import Trial.Rules.RoughCapThreeFortyEightFreshM2
 import Trial.Rules.RoughCapThreeFortyNineM7
 import Trial.Rules.RoughCapThreeFiftyM5
 import Trial.Rules.RoughCapThreeFiftyOneM6
+import Trial.Rules.RoughCapThreeFiftyTwoM1
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives
