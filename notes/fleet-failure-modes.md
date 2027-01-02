@@ -976,6 +976,17 @@ behaviour by at most `ε`, the term `n·δ` of Section 5 is at most `n·ℓ_M·�
 *Build on* `Prices.Tested.harm_le`, `WholeRule.exists_fits` (`WholePlaySelection.lean`, for the
 fixed point), Perdomo et al. (2020). *File:* `Trial/Rules/FleetAnswers.lean`.
 
+**Done, [Lean]:** `Trial/Rules/FleetAnswers.lean`. (a) A behaviour-dependent candidate list
+`cand q` and world `world q` satisfy the listed-harm bound without any fixed-point assumption
+(`Prices.Tested.harm_le_performative`). (b) On finitely many situations, a continuous composite
+answer map `q ↦ R (M q)` has a fitting behaviour (`FleetAnswers.exists_fits_of_continuous`,
+`WholeRule.exists_performative_fits_of_ruleMap_eq`); best response can have none
+(`bestRule_no_fixedPoint`), and a continuous square response has two
+(`squareRule_two_fixedPoints`). (c) Lipschitz constants with `ℓM ℓR < 1` give a unique fitting
+behaviour (`existsUnique_isFitting`), geometric convergence of versions
+(`dist_iterate_fitting_le`, `tendsto_versionMap_isFitting`), and model error at most `ℓM` times
+each behaviour change, summed to `n ℓM ε` (`versionError_le`, `sum_versionError_le`).
+
 ### Task 16. An attacker who moves
 
 *Question.* Task 4(d) is about robots that are taken over once and for all. What if some are won
@@ -1006,6 +1017,16 @@ harms, if `A ≥ λ C` in each component: then at least the share `λ`.
 keep to the plan".
 
 *File:* `Trial/Rules/FleetHelp.lean`. *Note:* Section 9.9 of `proposed-rule.md`.
+
+**Done, [Lean]:** `Trial/Rules/FleetHelp.lean`. Campaigns are finite lotteries over initial
+backgrounds of an actual fleet, with mean allowance and mean terminal help (`Problem`,
+`Feasible`, `meanAllowance`, `meanHelp`, `optimalHelp`). (a) `optimalHelp_mono` and
+`optimalHelp_concave`/`optimalHelp_concaveOn` prove monotonicity and concavity, including lotteries
+over allowances. (b) `optimalHelp_share_vector` gives the componentwise share bound for several
+limits, and `optimalHelp_one_share` the one-harm chord
+`U(A) ≥ U(0) + (A/C)(U(C) − U(0))`. (c) `expect_play_le_planned_add`,
+`meanHelp_le_planned_add` and `optimalHelp_le_zero_add_of_marginal` give
+`U(A) ≤ U(0) + ρ A` from the one-step marginal bound and zero-allowance planned continuation.
 
 ### Task 18. Wishes that change
 

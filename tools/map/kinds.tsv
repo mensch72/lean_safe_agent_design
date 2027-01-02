@@ -1222,3 +1222,5 @@ Trial/Power/Axioms/IndependentBitsOneDateGlobalCounterexample	verdicts		global o
 Trial/CIRL/HiddenWorldPath	verdicts		path-law value of the optimal finite-horizon hidden-belief rule and greatest fixed-procedure path-law value
 Trial/Mind/SatisficeMacroRelation	verdicts		macro soundness from an explicit one-sided micro/macro refinement relation, with feasibility inclusion and aspiration guarantee
 Trial/Rules/FleetPostHorizon	verdicts		finite WholeFleet.Delivered witness for harm occurring only after a one-turn terminal horizon
+Trial/Rules/FleetAnswers	verdicts		models that answer the behaviour they cause: performative harm bound, finite fixed point, no/two fixed point examples, contraction and model error
+Trial/Rules/FleetHelp	verdicts		what limits cost in help: actual campaign lotteries, monotone concave optimal help, share bounds and marginal upper bound

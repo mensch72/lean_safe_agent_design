@@ -121,6 +121,8 @@ wrong, what is blocked). All lines up to 18:20 UTC are read; they are now at the
 - `SatisficeMacroRelation.lean`: P07, `MacroSound` from a one-sided micro/macro refinement (`SetSpec.macroSound_of_refines`, `subset_feas`, `guarantee`). Open: recursive Bayes own-draw fibre identity, coarse elimination, `PaperSetting`.
 - `FleetPostHorizon.lean`: entry 7 second half, a delayed harm after a one-turn horizon (`post_horizon_harm_counterexample`): listed harm and bound zero after two turns, post-horizon harm one.
 - `notes/two-rates.md` Section 11 replaced by a checked 417-line answer-first version (331 declaration checks in `CheckTwoRatesSection11.lean`).
+- `FleetAnswers.lean`: task 15, performative harm bound (`Prices.Tested.harm_le_performative`), continuous/no/two fixed-point examples (`bestRule_no_fixedPoint`, `squareRule_two_fixedPoints`), contraction uniqueness and `n ℓM ε` model error.
+- `FleetHelp.lean`: task 17, actual campaign lotteries with monotone concave optimal help (`optimalHelp_concaveOn`), allowance share (`optimalHelp_share_vector`), and marginal bound `U(A) ≤ U(0) + ρ A` (`optimalHelp_le_zero_add_of_marginal`).
 
 ## Who works on what (2 January 2027, 18:33 UTC)
 
