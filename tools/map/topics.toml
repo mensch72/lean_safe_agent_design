@@ -295,8 +295,8 @@ name = "Fleets of robots that nobody can look into"
 notes = ["fleet-failure-modes", "proposed-rule"]
 ask = "What can go wrong with a whole fleet of robots that assist within limits, and what can still be promised if the part that proposes actions is a black box?"
 main = []
-also = ["SafeAgents.Prices.Tested.harm_le", "SafeAgents.Prices.tested_of_promise", "SafeAgents.Fleet.Lawful.harm_le_of_small_slips"]
-order = "`FleetChecker`: a small checker between a black box and the robots, a program that tests its prices, and the promise for every black box. The promises for robots that follow the rule themselves are in the topic before (`HierTeam…`)."
+also = ["SafeAgents.Prices.Tested.harm_le", "SafeAgents.Prices.tested_of_promise", "SafeAgents.Fleet.Lawful.harm_le_of_small_slips", "SafeAgents.Team.Covers.harm_le"]
+order = "`FleetChecker`: a small checker between a black box and the robots, a program that tests its prices, and the promise for every black box. `FleetModels`: the same with tables from a hierarchy of models, if several models may be right. `FleetDomination`: power that other people or the fleet itself could take. The promises for robots that follow the rule themselves are in the topic before (`HierTeam…`)."
 modules = ["Rules/Fleet*"]
 
 [[topic]]

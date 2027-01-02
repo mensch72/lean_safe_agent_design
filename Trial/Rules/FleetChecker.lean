@@ -23,7 +23,8 @@ does its part of a plan, and the plan is free.
 * **`Prices.Tested.harm_le`**: if the test is passed, then after any number of turns the chance of
   each harm is at most the number in the table at the start plus the sum of the robots' allowances.
   This holds whatever makes the proposals, for real chances, and for every world in which the law of
-  the next situation is a mixture of the candidates, whatever has happened before.
+  the next situation is a mixture of the candidates, whatever has happened before. `Prices.guard_le`
+  is the same for tables with real numbers.
   `Prices.Tested.planned_le`: the same for the table itself, at each moment.
 * `Prices.tested_of_promise`: the test asks for no more than this promise needs. `Crew.attained`: no
   smaller bound is right in general.
@@ -212,6 +213,26 @@ theorem check_allowed [Fintype J] (P : Prices S Rb Act J) (s : S) (m : Rb → J 
   split_ifs with h
   · exact Or.inl h.1
   · exact Or.inr rfl
+
+/-- **A robot that keeps to the plan pays nothing**, and the checkers do not disturb it.
+
+* `S`, `Rb`, `Act`, `J`: the situations, the robots, the actions of one robot, the limits (implicit)
+* `P`: the plan and the prices (implicit)
+* `[Fintype J]`: finitely many limits
+* `h0`: the plan has the price 0
+* `s`: the situation
+* `m`: what is in the accounts
+
+The result is an equation. -/
+theorem checkAll_plan [Fintype J] (h0 : ∀ j s i, P.price j s i (P.plan s i) = 0) (s : S)
+    (m : Rb → J → ℚ) : P.checkAll s m (P.plan s) = (P.plan s, m) := by
+  refine Prod.ext (funext fun i => ?_) (funext fun i => ?_)
+  · simp only [checkAll, check]
+    split_ifs <;> rfl
+  · simp only [checkAll, check]
+    split_ifs
+    · exact funext fun j => by simp [h0]
+    · rfl
 
 /-- **No robot ever spends more than its allowance**, whatever situations come, whatever the robots
 want, and whatever the others do.
@@ -766,9 +787,51 @@ variable [Fintype J] [Fintype Rb] {P : Prices S Rb Act J}
   {propose : Ω → (Rb → J → ℚ) → S → Meas ℝ (Ω × (Rb → Act))}
   {world : Ω → S → (Rb → Act) → Meas ℝ (Ω × S)}
 
-/-- **The promise for a black box with checkers.** After any number of turns, the chance of each
-harm is at most the number in its table at the start plus the sum of the robots' allowances. Nothing
-is asked about the black box. It may have any memory and common lots, and it may aim at the harm.
+/-- **The promise for a black box with checkers, for any right table.** After any number of turns,
+what is counted is on average at most the number in the table at the start plus the sum of the
+robots' allowances. Nothing is asked about the black box. It may have any memory and common lots,
+and it may aim at the harm.
+
+* `Ω`: what the black box remembers, and what is hidden in the world (implicit)
+* `S`, `Rb`, `Act`, `J`: the situations, the robots, the actions of one robot, the limits (implicit)
+* `[Fintype J]`, `[Fintype Rb]`: finitely many limits and robots
+* `P`, `h0`: the prices; the plan is free (`P` implicit)
+* `propose`, `hp`: the black box; its chances are probabilities
+* `world`, `hw`: what follows; its chances are probabilities
+* `j`, `u`, `v`: the limit, what is counted, and the table, both with real numbers (implicit)
+* `hu`: the table is at least what is counted
+* `hv`: for each past, and for all that the black box knows, a joint action raises the mean of the
+  table by at most the sum of the prices
+* `m`, `hm`: the allowance of each robot for each limit; none is negative
+* `ω`, `s`: what the black box knows at the start, and the situation
+* `n`: the number of turns
+
+The result is an inequality. -/
+theorem guard_le (h0 : ∀ j s i, P.price j s i (P.plan s i) ≤ 0)
+    (hp : ∀ ω m s, Meas.IsProb (propose ω m s))
+    (hw : ∀ ω s a, P.Allowed s a → Meas.IsProb (world ω s a)) {j : J} {u v : S → ℝ}
+    (hu : ∀ s, u s ≤ v s) (hv : ∀ ω s a, P.Allowed s a →
+      Meas.expect (world ω s a) (fun z => v z.2) ≤ v s + ∑ i, (P.price j s i (a i) : ℝ))
+    {m : Rb → J → ℚ} (hm : ∀ i j, 0 ≤ m i j) (ω : Ω) (s : S) (n : ℕ) :
+    Meas.expect ((P.guard propose world).play n (ω, m) s) (fun z => u z.2) ≤
+      v s + ∑ i, (m i j : ℝ) := by
+  have hR : (P.guard propose world).Checked P := fun ω s hω y hy i => by
+    obtain ⟨y', -, rfl⟩ := exists_of_mem_map hy
+    exact check_right h0 s i (hω i) (y'.2 i)
+  have hF : (P.guard propose world).Lawful := by
+    refine ⟨fun ω s => (hp ω.1 ω.2 s).map _, fun ω s y hy => ?_, fun ω s y hy z hz => ?_⟩
+    · obtain ⟨y', -, rfl⟩ := exists_of_mem_map hy
+      exact (hw _ s _ (P.check_allowed s ω.2 y'.2)).map _
+    · obtain ⟨z', -, rfl⟩ := exists_of_mem_map hz
+      rfl
+  have hf : (P.guard propose world).Passes P j u v := ⟨hu, fun ω s a ha => by
+    simp only [guard, Meas.expect_map]
+    exact hv ω.1 s a ha⟩
+  exact hF.harm_le hR hf n (ω := (ω, m)) hm s
+
+/-- **The promise for a black box with checkers, for tables that a program has tested.** After any
+number of turns, the chance of each harm is at most the number in its table at the start plus the
+sum of the robots' allowances, whatever makes the proposals.
 
 * `Ω`: what the black box remembers, and what is hidden in the world (implicit)
 * `S`, `Rb`, `Act`, `J`: the situations, the robots, the actions of one robot, the limits (implicit)
@@ -790,24 +853,13 @@ theorem Tested.harm_le (hP : P.Tested cand e f) (hp : ∀ ω m s, Meas.IsProb (p
     {m : Rb → J → ℚ} (hm : ∀ i j, 0 ≤ m i j) (ω : Ω) (s : S) (n : ℕ) (j : J) :
     Meas.expect ((P.guard propose world).play n (ω, m) s) (fun z => (e j z.2 : ℝ)) ≤
       ((f j s + ∑ i, m i j : ℚ) : ℝ) := by
-  have hR : (P.guard propose world).Checked P := fun ω s hω y hy i => by
-    obtain ⟨y', -, rfl⟩ := exists_of_mem_map hy
-    exact check_right hP.plan s i (hω i) (y'.2 i)
-  have hF : (P.guard propose world).Lawful := by
-    refine ⟨fun ω s => (hp ω.1 ω.2 s).map _, fun ω s y hy => ?_, fun ω s y hy z hz => ?_⟩
-    · obtain ⟨y', -, rfl⟩ := exists_of_mem_map hy
-      exact (hw _ s _ (P.check_allowed s ω.2 y'.2)).1.map _
-    · obtain ⟨z', -, rfl⟩ := exists_of_mem_map hz
-      rfl
-  have hf : (P.guard propose world).Passes P j (fun s => (e j s : ℝ)) fun s => (f j s : ℝ) := by
-    refine ⟨fun s => by exact_mod_cast hP.final j s, fun ω s a ha => ?_⟩
-    have h1 := (hw ω.1 s a ha).2.expect_le fun c hc => hP.step s a ha c hc j
-    rw [Meas.expect_map] at h1
-    simp only [guard, Meas.expect_map]
-    exact_mod_cast h1
-  have h := hF.harm_le hR hf n (ω := (ω, m)) hm s
   push_cast
-  exact h
+  refine guard_le hP.plan hp (fun ω s a ha => (hw ω s a ha).1) (j := j)
+    (u := fun s => (e j s : ℝ)) (v := fun s => (f j s : ℝ))
+    (fun s => by exact_mod_cast hP.final j s) (fun ω s a ha => ?_) hm ω s n
+  have h1 := (hw ω s a ha).2.expect_le fun c hc => hP.step s a ha c hc j
+  rw [Meas.expect_map] at h1
+  exact_mod_cast h1
 
 /-- **The same promise for the tables themselves, at each moment.** So if a table says how bad each
 situation is as long as all robots keep to the plan from then on, then this is on average never

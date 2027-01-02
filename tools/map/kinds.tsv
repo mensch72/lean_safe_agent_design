@@ -868,6 +868,7 @@ Trial/Rules/EndlessRuleSwing	needed		although exactly one policy is consistent i
 Trial/Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne cannot be weakened
 Trial/Rules/FinestState	verdicts		only the state of the finest model matters in a proper situation; the soft rule is its own forecast
 Trial/Rules/FleetChecker	version		a small program that checks what a black box wants each robot of a fleet to do, a program that tests its prices, and what the two promise for every black box
+Trial/Rules/FleetModels	version		the same checker with tables and prices from a hierarchy of models, if it is not known which of several models is right: no error term, as long as the truth is a mixture of the candidates
 Trial/Rules/FleetDomination	verdicts		power that other people or the fleet itself could take: group charges, worst/expected mixture, capture accounts and takeover examples
 Trial/Rules/HierAccount	version		the rule that assists within limits with allowances instead of strengths: the promises do not grow with the number of choices
 Trial/Rules/HierAccountDegree	version		a hard limit on a hierarchy: in every single play the degree of responsibility of the robot is at most its allowance
