@@ -1213,3 +1213,4 @@ Trial/Levels/BracketInfoBeyond	verdicts		information-policy optima beyond separa
 Trial/Mind/InferenceExactDraws	verdicts		exact beliefs at own draws are labelled-fibre posteriors; indexed normalised beliefs are exact, with an unindexed counterexample
 Trial/Power/Axioms/RoughSoftWaitBoundary	verdicts		boundary s=1 scalar contraction criteria and joint bits/horizon unboundedness, without equality-case boundedness
 Trial/Analyst/VersionsWeightSharpness	version		sharpness witnesses for unequal-weight linear, capability and count bounds on a one-move form
+Trial/Aspiration/SetValuedElimination	verdicts		set-valued elimination for rank-local recursions onto a retained subtype, preserving fixed points and agreeing with linear elimination

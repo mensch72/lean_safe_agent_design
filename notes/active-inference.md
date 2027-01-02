@@ -631,3 +631,18 @@ a `PaperSetting` claim.
 ## 11b. Exact beliefs at own draws (2 January 2027)
 
 **Question.** What does `Mind.ExactAtDraws` mean in terms of conditional laws, and when does one belief function work at every own draw? **Answer.** `Trial/Mind/InferenceExactDraws.lean` proves `exactAtDraws_iff_drawPosterior`: exactness at own draws is equivalent to every belief `bel l e` being a posterior of the pre-event-state image of the labelled fibre of the own-draw law (`DrawPosterior`), with no positivity, probability or well-formedness hypothesis and no special zero-mass case. Normalising those fibres gives exact beliefs when the label records the draw index (`LabelsDrawIndex`, `indexedDrawBelief`, `exactAtDraws_indexedDrawBelief`), and `ownDrawLaw_isSubProb` discharges the nonnegativity hypothesis in well-formed models (`exactAtDraws_indexedDrawBelief_of_wf`). The index condition is necessary for one unindexed belief function: `SafeAgents.Mind.UnindexedCounter.no_exactBelief` gives a two-draw example with a constant label for which no belief function is exact at both draws. This does not identify the recursive `bayes` or `ownInput … bayes` memory with these fibres; `MacroSound` and set-valued elimination remain open.
+
+
+## 11c. Set-valued elimination for rank-local recursions (2 January 2027)
+
+A rank-local recursion `F` can be eliminated onto the subtype `{x // x ∉ Z}` of retained states
+without changing its fixed point there: `Trial/Aspiration/SetValuedElimination.lean` defines
+`SetElim.expand`, `SetElim.step` and `SetElim.value`, with `value_eq_restrict` proving
+`value rank F Z bot = fun x => v x.1` for any fixed point `v`, plus `value_eq`, `value_unique` and
+`step_local`; no probability, nonnegativity, convexity or bottom-value hypothesis is used. For
+linear steps, `expand_linStep` and `value_linStep` identify the construction with the existing
+`elimConst`/`elimKernel` and `linSolve` construction. For feasibility families,
+`SetSpec.eliminatedFeas_eq` and `SetSpec.eliminatedFeas_apply` prove the eliminated family is the
+restriction of `P.feas` under `G.RankLaw` and `P.σ.OnMenu G`. This is a retained-subtype
+formulation, not a new coarse `EventGameForm`/`SetSpec`, and it does not derive `MacroSound`; see
+`notes/set-valued-elimination.md`.

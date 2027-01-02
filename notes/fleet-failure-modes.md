@@ -594,7 +594,7 @@ and `N` at the moment of the take-over is the harm that follows.
 which names "the worst that the others may do" as another reading of power, and Section 9.9 of
 `proposed-rule.md`. This may be the most important gap of the metric itself.
 
-**Done in part, [Lean]:** `Trial/Rules/FleetDomination.lean`.
+**Done, [Lean]:** `Trial/Rules/FleetDomination.lean`, `Trial/Rules/FleetCapture.lean` and `Trial/Rules/FleetCaptureModels.lean`.
 
 - (a) *Example.* If two hierarchies, one with and one without the block, are mixed with the chance
   `p`, a person loses `p·(V₀ − V₁)` on average, and nothing for `p = 0` (`expectedRealV_loss`,
@@ -626,8 +626,15 @@ which names "the worst that the others may do" as another reading of power, and 
   `realV_expected_loss_zero`, `personLoss_blockChance`, `realV_blockChance_one_last`,
   `realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`,
   `teamRealV_expected_loss_proportional`, `teamRealP_worst_eq_zero`, `realV_ne_zero_of_sound`.
-- *Left:* in (d) that a worst conduct of `F` exists, and the bound for a
-  play in which `F` is taken over at a moment that depends on what has happened.
+- (d) *Takeover at any moment* (`Trial/Rules/FleetCapture.lean`, `FleetCaptureModels.lean`):
+  the old accounts fail (`Trap.tested_cheap`, `Trap.cheap_harm`); with the table for every set of
+  seized robots and tested prices, the harm is bounded whoever is taken over and when
+  (`Prices.seized_le`, `Prices.TestedAgainst.harm_le`, `Prices.testedAgainst_nobody`,
+  `Prices.withSeized`, `Prices.withSeized_step`). Model hierarchies, exactness, first-day and
+  waiting bounds are `Team.CoversAgainst.harm_le`, `Team.seized_attained`,
+  `Team.worstSeized_first_day`, `Team.worstSeized_le_sum`, `Wait.tested`, `Wait.harm_sure`; the
+  worst capture conduct exists by `Team.exists_worstCapture`. *Left:* none for task 4; winning
+  robots back and more simultaneous takeovers than planned are outside the table.
 
 ### Task 5. Many at once
 
