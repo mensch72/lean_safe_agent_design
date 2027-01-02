@@ -328,8 +328,9 @@ and `s = β/η`:
 Thus the quoted scale `2^(βb/(ζ(1+β)))` needs a horizon growing with `b`, a long-horizon limit,
 or a suitable supremum. Matching lower and upper bounds at that scale remain **open**. The
 fixed-horizon obstruction does not refute such a long-horizon theorem and says nothing about an
-upper bound. Rule-level corrections (counted-on account, present-power loss limit, fixed-time loss
-limit, portions) and their failure cases are in `notes/soft-wait-limits.md`.
+upper bound. **Which limit ends the waiting is the question of Section 8.5**: none on long-term
+power, but one on what people can do soon. What follows from a lower bound on the log-odds of a
+release is in `notes/soft-wait-limits.md`.
 
 ### 8.1 The repeated soft rule: exact model and formulas
 
@@ -456,7 +457,62 @@ existence/uniqueness/promise/failure table is now in `notes/soft-wait-limits.md`
 concrete integration. Least-loss plan results must not be relabelled as theorems about the
 repeated robot rule.
 
-### 8.5 Lean declarations and their exact scopes (names last)
+### 8.5 Which limit ends the waiting?
+
+*Question.* If `β > η` and the stays are long, the soft rule holds back `b` independent bits for a
+time that grows without bound in `b`. Which limit makes this time independent of `b`?
+
+*Answer* **[by hand; computed for about 25 sets of numbers with up to 300 bits]**. What counts is
+the number that is limited, more than the strength of the limit. A limit on the long-term level `L`
+does not help at all: waiting raises `L`, and this is why the robot waits. A limit on what people
+can do *soon* ends the waiting with any strength, and so does any account that remembers what the
+waiting has already cost.
+
+Write the log-odds of a release as `s ln R + c`, where `c` is what the limit adds, and let
+`v^r, v^h, R, a, g, s, X` be as in Section 8.1.
+
+| limit on | `c` | is the mean wait bounded for all `b`? |
+|---|---|---|
+| nothing | 0 | no; it grows about like `2^(β b/(ζ (1 + β)))` |
+| the loss of the long-term level `L` | `(b_L/η) log₂ max(1, R)` | no, whatever `b_L` |
+| the loss of what people can do within the present stay | `(b_P/ζ) log₂ ((1 + aX)/(1 + a))` | yes, for every `b_P > 0` |
+| the loss of present power `P`, in bits | `(b_P/ζ) log₂ (v^r/v^h)` | no if `b_P < (β/η − 1) ln 2`; only the exponent falls, to `β/(ζ (1 + β + b_P/ln 2))`. Yes if `b_P > (β/η − 1) ln 2 · max(1, ω_r/ω_H)`. In between it grows at most linearly |
+| a soft account of the present power that the waiting has cost so far | `κ` times the sum of these losses | yes, for every `κ > 0` |
+| a hard account of `A` bits of it | no waiting when it is empty | yes: for `ζ ≥ 1` and many bits about `A ln 2/ω_H` of time at most, whatever `β`, `η` and `b` |
+
+*Why.* (i) *Level.* Where waiting pays, `R < 1`, and the limit adds nothing. (ii) *Present stay.* By
+waiting people lose all `b` bits for this stay, so `c` grows like `b_P b/ζ`. As long as the robot
+releases with at least the chance 1/2 later on, `R` is at least about `g/2`. So for many bits the
+chance now is at least 1/2, too, and this goes on backwards over all stays. (iii) *Present power.*
+Let a release have the small chance `p` in each stay. Then `R` is about `g p/(1 − g)` and `v^h/v^r`
+about `a p^ζ/(1 − a)`, so `p = C · p^(s − b_P/ln 2)`. If the exponent is above 1, `p` can fall to 0;
+if it is below 1, it cannot. The factor `max(1, ω_r/ω_H)` is there because, with each stay more
+that is still to come, `R` can fall by the factor `g`, while `v^h/v^r` falls only by the factor
+`a`. With `q = ln(1/p)`, `α = ln(1/R)` and `υ = ln(v^r/v^h)` the quantity
+`(β/η − 1) α − b_P υ/(ζ ln 2)` falls with each stay as long as it is positive, and once it is
+negative it stays so; then `q` is bounded. (iv) *Accounts.*
+For `ζ ≥ 1` and many bits each stay of waiting costs at least about `(1/ζ) log₂(1/a) = ω_H d/ln 2`
+bits. So a hard account is empty after `A ln 2/(ω_H d)` stays. A soft one adds more with each stay,
+and from a stay on that does not depend on `b` a release has at least the chance 1/2.
+
+*Consequence.* Hoarding passes each limit on long-term power, however strong it is. A rule that is
+meant to exclude it needs a limit, or an account, for the power that people have *now*.
+
+*To be proved* (file `Trial/Power/Axioms/RoughSoftWaitWhichLimit.lean`): each row with the `c` that
+stands in it, on the recurrence of Section 8.1 and for all values of the parameters. The theorems of
+`RoughSoftWaitLimits.lean` are the frame for this: they say what follows once the log-odds have a
+lower bound. There `c` is any function, so they do not yet say which limit gives such a bound.
+
+*Long horizons.* For `β < 1` the two-sided bound
+`c 2^(β b/(ζ (1 + β))) ≤ D_n ≤ C 2^(β b/(ζ (1 + β)))` for all large `n` should follow from `limsup`
+and `liminf` of `R_n` alone: with `r = liminf R_n`, `r̄ = limsup R_n` and `x = X^(−θ)` the
+recurrence gives `r̄ ≤ C x r^(−β)` and `r ≥ c x r̄^(−β)`, so `r̄^(1 − β²) ≤ C' x^(1 − β)`. For
+`β > 1` the chances `p_n` do not settle: in computations they go round in cycles as the horizon
+grows (`β = 8`, `η = ζ = 2`, `a = g = 0.1`, 20 bits: `R_n` between 0.02 and 2), while the mean wait
+keeps its order of size. So `R_n` does not converge in general, and the theorem for `β ≥ 1` has to
+be about the mean wait.
+
+### 8.6 Lean declarations and their exact scopes (names last)
 
 * *Stock plan.* `Trial/Power/Axioms/TwoRates.lean`: `theoremC_T0_pos`, `bits_held_pos`.
   `Trial/Power/Axioms/TheoremCStock.lean`: `ban_rates`, `theoremC_continuous`, `theoremC_bits`;
