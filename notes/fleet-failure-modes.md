@@ -527,11 +527,16 @@ example with a page.
 - (b) *The own level as the reference.* `own_stop_explicit_iff` is the exact equation for the levels
   that fit. With the numbers of the example three behaviours fit (`report_three_solutions`), and the
   one with the greatest level obeys with at most the chance 1/50000
-  (`report_greatest_rarely_obeys`).
+  (`report_greatest_rarely_obeys`). More generally two behaviours exist for some assistance value
+  exactly when `b` exceeds the closed slope threshold `slopeThreshold η d`
+  (`exists_two_own_iff_threshold_lt`, `exists_two_own_at_iff`), with explicit three-solution example
+  `explicit_three_solutions`.
 - (c) *Levels that drift apart,* with an account that is carried over: `fleetYears_level_rises`,
   `offYears_level_falls`, `yearSeries_fill_carriedAccount`.
-- *Left:* in (b) for which numbers more than one behaviour fits. In (c) a model from which the
-  levels follow; now they are put in by hand.
+- *Left:* in (c) a model from which the levels follow; now they are put in by hand. A checked
+  one-year goal model exists as `SafeAgents.FleetOff.DerivedYears.goalHier`, whose level follows
+  from goals and waiting time (`goalHier_L_start_eq`), but the multi-year rising/falling coupling is
+  still to be built.
 
 ### Task 4. Power that others could take away
 

@@ -319,7 +319,8 @@ and `s = β/η`:
 Thus the quoted scale `2^(βb/(ζ(1+β)))` needs a horizon growing with `b`, a long-horizon limit,
 or a suitable supremum. Matching lower and upper bounds at that scale remain **open**. The
 fixed-horizon obstruction does not refute such a long-horizon theorem and says nothing about an
-upper bound.
+upper bound. Rule-level corrections (counted-on account, present-power loss limit, fixed-time loss
+limit, portions) and their failure cases are in `notes/soft-wait-limits.md`.
 
 ### 8.1 The repeated soft rule: exact model and formulas
 
@@ -452,7 +453,11 @@ Least-loss plan results must not be relabelled as theorems about the repeated ro
   `exists_meanWait_gt_of_longStay`, `exists_meanWait_rate_gt_of_longStay`,
   `exists_limitE_linear_tail_of_longStayMargin_pos`, `exists_meanWait_gt_quarter_of_longStay`,
   `not_eventually_exponential_lower_bound_fixed_horizon`, `longStayRho_half_two`.
-  The exact small-case identities are also checked in `Section8Audit.lean`.
+* *Rule limits and portions.* `Trial/Power/Axioms/RoughSoftWaitLimits.lean`:
+  `meanWaitWithSup_le_exp_of_logOdds_ge`, `uniform_const_wait_bound_iff`,
+  `countedOnRule_waitSup_le_exp`, `presentLimitRule_waitSup_le_exp`,
+  `fixedTimeLimitRule_waitSup_le_exp`, `portionsRule_waitSup_le_exp`, and their
+  zero-credit/zero-loss/original failure cases; scope in `notes/soft-wait-limits.md`.
 * *Other formal companions.* `Trial/Power/Axioms/TwoRatesWait.lean`:
   `waitHier_promise_not_pays`, `waitHier_promise_pays_eventually`, `waitHier_axiomA_witness`.
   `Trial/Power/PolicyModelBinding.lean`: `bindingGainsNothing`,

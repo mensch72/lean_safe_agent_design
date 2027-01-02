@@ -551,6 +551,7 @@ import Trial.Power.Axioms.RoughIndependentBitRepeatedWait
 import Trial.Power.Axioms.RoughIndependentBitSoftWait
 import Trial.Power.Axioms.RoughSoftWaitObstruction
 import Trial.Power.Axioms.RoughSoftWaitContraction
+import Trial.Power.Axioms.RoughSoftWaitLimits
 import Trial.Power.Axioms.RoughSoftWaitRecurrence
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss

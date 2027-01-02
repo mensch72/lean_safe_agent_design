@@ -671,3 +671,618 @@ open OpenHier
 theorem doors_toss_factor {ζ : ℝ} (hζ : 1 < ζ) (c : Bool) (up : Sit Unit (Pile.One (ℕ × Bool))) : (Doors.doors ζ).V (keepTo fun _ => false) () (doorState 1 c up) - 1 = 1 ∧ (Doors.doors ζ).V Doors.toss () (doorState 1 c up) - 1 = (2 : ℝ) ^ (1 - ζ) ∧ (Doors.doors ζ).V Doors.toss () (doorState 1 c up) - 1 < (Doors.doors ζ).V (keepTo fun _ => false) () (doorState 1 c up) - 1 := by
   rw [doors_toss_one_morning, doors_steady_one_morning (zero_lt_one.trans hζ)]; refine ⟨by ring, by ring, ?_⟩; have h := Doors.ratio_lt hζ; have h0 := Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 2) (1 - ζ); linarith
 end SafeAgents.FleetOff
+
+
+/-!
+# Fleet task 3(b): when the own present level has several behaviours
+
+The own-level equation is rewritten as a crossing equation.  Its slope has a closed-form
+minimum, which gives an exact parameter threshold for the existence of two behaviours.
+-/
+
+namespace SafeAgents.FleetOff.OwnMultiplicity
+
+open Hierarchy Constrained Finset Set
+open OpenHier
+open SafeAgents.FleetOff.OwnStop
+
+/-- The assistance value that makes `r` an own-level solution, away from the endpoints. -/
+noncomputable def crossing (η b d r : ℝ) : ℝ :=
+  b * r + Real.log (((2 : ℝ) ^ (-(η * r)) - (2 : ℝ) ^ (-(η * d))) /
+    (1 - (2 : ℝ) ^ (-(η * r))))
+
+/-- Minus the derivative of the logarithmic part of `crossing`. -/
+noncomputable def slope (η d r : ℝ) : ℝ :=
+  η * Real.log 2 * (2 : ℝ) ^ (-(η * r)) * (1 - (2 : ℝ) ^ (-(η * d))) /
+    (((2 : ℝ) ^ (-(η * r)) - (2 : ℝ) ^ (-(η * d))) *
+      (1 - (2 : ℝ) ^ (-(η * r))))
+
+/-- The least possible slope, attained at `r = d / 2`. -/
+noncomputable def slopeThreshold (η d : ℝ) : ℝ :=
+  η * Real.log 2 * (1 + (2 : ℝ) ^ (-(η * (d / 2)))) /
+    (1 - (2 : ℝ) ^ (-(η * (d / 2))))
+
+theorem two_rpow_pos (x : ℝ) : 0 < (2 : ℝ) ^ x := Real.rpow_pos_of_pos (by norm_num) _
+
+theorem two_rpow_lt_one {x : ℝ} (hx : x < 0) : (2 : ℝ) ^ x < 1 := by
+  have h := (Real.rpow_lt_rpow_left_iff (by norm_num : (1 : ℝ) < 2)).2 hx
+  simpa using h
+
+theorem two_rpow_le_one {x : ℝ} (hx : x ≤ 0) : (2 : ℝ) ^ x ≤ 1 := by
+  have h := (Real.rpow_le_rpow_left_iff (by norm_num : (1 : ℝ) < 2)).2 hx
+  simpa using h
+
+theorem two_rpow_lt_iff {x y : ℝ} : (2 : ℝ) ^ x < (2 : ℝ) ^ y ↔ x < y :=
+  Real.rpow_lt_rpow_left_iff (by norm_num)
+
+theorem two_rpow_le_iff {x y : ℝ} : (2 : ℝ) ^ x ≤ (2 : ℝ) ^ y ↔ x ≤ y :=
+  Real.rpow_le_rpow_left_iff (by norm_num)
+
+theorem mid_rpow_sq {η d : ℝ} :
+    ((2 : ℝ) ^ (-(η * (d / 2)))) ^ 2 = (2 : ℝ) ^ (-(η * d)) := by
+  rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+  congr 1
+  ring
+
+/-- The fixed-point equation says precisely that the powerlessness weight is the
+sigmoid mixture. -/
+theorem own_stop_weight_iff {g η b d r : ℝ} (hη : 0 < η) (hb : 0 < b) (hd : 0 < d) :
+    own (stopPar b d) (stopPoint g η d) r ↔
+      0 ≤ r ∧ r ≤ d ∧ (2 : ℝ) ^ (-(η * r)) =
+        Real.sigmoid (g - b * r) +
+          (1 - Real.sigmoid (g - b * r)) * (2 : ℝ) ^ (-(η * d)) := by
+  rw [own_stop_explicit_iff hη hb hd]
+  have hpos : 0 < Real.sigmoid (g - b * r) +
+      (1 - Real.sigmoid (g - b * r)) * (2 : ℝ) ^ (-(η * d)) := by
+    have h₀ := Real.sigmoid_pos (g - b * r)
+    have h₁ := Real.sigmoid_lt_one (g - b * r)
+    have h₂ := two_rpow_pos (-(η * d))
+    positivity
+  constructor
+  · rintro ⟨hr₀, hrd, h⟩
+    refine ⟨hr₀, hrd, ?_⟩
+    have hl : Real.logb 2 (Real.sigmoid (g - b * r) +
+        (1 - Real.sigmoid (g - b * r)) * (2 : ℝ) ^ (-(η * d))) = -(η * r) := by
+      have h' := congrArg (fun x : ℝ => -(η * x)) h
+      field_simp [hη.ne'] at h'
+      simpa only [mul_comm b r] using h'.symm
+    exact (Real.logb_eq_iff_rpow_eq (by norm_num) (by norm_num) hpos).1 hl
+  · rintro ⟨hr₀, hrd, h⟩
+    refine ⟨hr₀, hrd, ?_⟩
+    have hl : Real.logb 2 (Real.sigmoid (g - b * r) +
+        (1 - Real.sigmoid (g - b * r)) * (2 : ℝ) ^ (-(η * d))) = -(η * r) :=
+      (Real.logb_eq_iff_rpow_eq (by norm_num) (by norm_num) hpos).2 h
+    calc
+      r = -(1 / η) * (-(η * r)) := by field_simp [hη.ne']
+      _ = -(1 / η) * Real.logb 2 (Real.sigmoid (g - b * r) +
+          (1 - Real.sigmoid (g - b * r)) * (2 : ℝ) ^ (-(η * d))) := by rw [hl]
+
+/-- Sigmoid as the odds `exp x / (1 + exp x)`. -/
+theorem sigmoid_eq_exp_div (x : ℝ) :
+    Real.sigmoid x = Real.exp x / (1 + Real.exp x) := by
+  rw [Real.sigmoid_def, Real.exp_neg]
+  field_simp [(Real.exp_pos x).ne', (Real.exp_pos (-x)).ne'] ; ring
+
+/-- The odds of a sigmoid are `exp x`. -/
+theorem exp_eq_sigmoid_odds (x : ℝ) :
+    Real.exp x = Real.sigmoid x / (1 - Real.sigmoid x) := by
+  rw [sigmoid_eq_exp_div]
+  have he := Real.exp_pos x
+  field_simp [he.ne'] ; ring
+
+/-- A nondegenerate sigmoid mixture lies strictly between its two endpoint weights. -/
+theorem sigmoid_mixture_mem {q x : ℝ} (_hq₀ : 0 < q) (hq₁ : q < 1) :
+    q < Real.sigmoid x + (1 - Real.sigmoid x) * q ∧
+      Real.sigmoid x + (1 - Real.sigmoid x) * q < 1 := by
+  have hs₀ := Real.sigmoid_pos x
+  have hs₁ := Real.sigmoid_lt_one x
+  have h₁ : 0 < (1 - q) * Real.sigmoid x := mul_pos (sub_pos.2 hq₁) hs₀
+  have h₂ : 0 < (1 - q) * (1 - Real.sigmoid x) := mul_pos (sub_pos.2 hq₁) (sub_pos.2 hs₁)
+  constructor <;> nlinarith
+
+/-- Every own-level solution is strictly inside the endpoint interval. -/
+theorem own_stop_interior {g η b d r : ℝ} (hη : 0 < η) (hb : 0 < b) (hd : 0 < d)
+    (h : own (stopPar b d) (stopPoint g η d) r) : r ∈ Ioo 0 d := by
+  rw [own_stop_weight_iff hη hb hd] at h
+  rcases h with ⟨hr₀, hrd, hw⟩
+  have hq₀ := two_rpow_pos (-(η * d))
+  have hq₁ : (2 : ℝ) ^ (-(η * d)) < 1 := two_rpow_lt_one (by nlinarith [mul_pos hη hd])
+  have hm := sigmoid_mixture_mem (x := g - b * r) hq₀ hq₁
+  rw [← hw] at hm
+  constructor
+  · have he : -(η * r) < (0 : ℝ) := two_rpow_lt_iff.1 (by simpa using hm.2)
+    have hp : 0 < η * r := by linarith
+    exact (mul_pos_iff_of_pos_left hη).1 hp
+  · have he : -(η * d) < -(η * r) := two_rpow_lt_iff.1 hm.1
+    have hp : η * r < η * d := by linarith
+    exact lt_of_mul_lt_mul_left hp hη.le
+
+/-- Away from the endpoints, the own-level equation is exactly the crossing equation. -/
+theorem own_stop_crossing_iff {g η b d r : ℝ} (hη : 0 < η) (hb : 0 < b) (hd : 0 < d) :
+    own (stopPar b d) (stopPoint g η d) r ↔
+      r ∈ Ioo 0 d ∧ g = crossing η b d r := by
+  have hq₀ := two_rpow_pos (-(η * d))
+  have hq₁ : (2 : ℝ) ^ (-(η * d)) < 1 := two_rpow_lt_one (by nlinarith [mul_pos hη hd])
+  have hqne : 1 - (2 : ℝ) ^ (-(η * d)) ≠ 0 := (sub_pos.2 hq₁).ne'
+  constructor
+  · intro h
+    have hr := own_stop_interior hη hb hd h
+    refine ⟨hr, ?_⟩
+    rw [own_stop_weight_iff hη hb hd] at h
+    rcases h with ⟨-, -, hw⟩
+    have hw₁ : (2 : ℝ) ^ (-(η * r)) < 1 := by
+      rw [hw]
+      exact (sigmoid_mixture_mem (x := g - b * r) hq₀ hq₁).2
+    have hs_eq : Real.sigmoid (g - b * r) =
+        ((2 : ℝ) ^ (-(η * r)) - (2 : ℝ) ^ (-(η * d))) /
+          (1 - (2 : ℝ) ^ (-(η * d))) := by
+      apply (eq_div_iff hqne).2
+      nlinarith [hw]
+    have hs_ne : 1 - Real.sigmoid (g - b * r) =
+        (1 - (2 : ℝ) ^ (-(η * r))) / (1 - (2 : ℝ) ^ (-(η * d))) := by
+      apply (eq_div_iff hqne).2
+      nlinarith [hw]
+    have he : Real.exp (g - b * r) =
+        ((2 : ℝ) ^ (-(η * r)) - (2 : ℝ) ^ (-(η * d))) /
+          (1 - (2 : ℝ) ^ (-(η * r))) := by
+      rw [exp_eq_sigmoid_odds, hs_ne, hs_eq]
+      field_simp [hqne, (sub_pos.2 hw₁).ne']
+    have hl := congrArg Real.log he
+    rw [Real.log_exp] at hl
+    unfold crossing
+    linarith
+  · rintro ⟨hr, hg⟩
+    have hw₁ : (2 : ℝ) ^ (-(η * r)) < 1 :=
+      two_rpow_lt_one (by nlinarith [mul_pos hη hr.1])
+    have hwq : (2 : ℝ) ^ (-(η * d)) < (2 : ℝ) ^ (-(η * r)) := by
+      apply two_rpow_lt_iff.2
+      nlinarith [mul_lt_mul_of_pos_left hr.2 hη]
+    have hp : 0 < ((2 : ℝ) ^ (-(η * r)) - (2 : ℝ) ^ (-(η * d))) /
+        (1 - (2 : ℝ) ^ (-(η * r))) := div_pos (sub_pos.2 hwq) (sub_pos.2 hw₁)
+    have hx : g - b * r = Real.log (((2 : ℝ) ^ (-(η * r)) - (2 : ℝ) ^ (-(η * d))) /
+        (1 - (2 : ℝ) ^ (-(η * r)))) := by
+      rw [hg]
+      unfold crossing
+      ring
+    have he : Real.exp (g - b * r) = ((2 : ℝ) ^ (-(η * r)) - (2 : ℝ) ^ (-(η * d))) /
+        (1 - (2 : ℝ) ^ (-(η * r))) := by rw [hx, Real.exp_log hp]
+    have ho := (exp_eq_sigmoid_odds (g - b * r)).symm.trans he
+    have hs₀ := Real.sigmoid_pos (g - b * r)
+    have hs₁ := Real.sigmoid_lt_one (g - b * r)
+    have hc := (div_eq_div_iff (sub_pos.2 hs₁).ne' (sub_pos.2 hw₁).ne').1 ho
+    have hs_eq : Real.sigmoid (g - b * r) =
+        ((2 : ℝ) ^ (-(η * r)) - (2 : ℝ) ^ (-(η * d))) /
+          (1 - (2 : ℝ) ^ (-(η * d))) := by
+      apply (eq_div_iff hqne).2
+      nlinarith [hc]
+    apply (own_stop_weight_iff hη hb hd).2
+    refine ⟨hr.1.le, hr.2.le, ?_⟩
+    rw [hs_eq]
+    field_simp [hqne]
+    <;> ring
+
+/-- The derivative of the exponential weight. -/
+theorem hasDerivAt_two_weight (η r : ℝ) :
+    HasDerivAt (fun x : ℝ => (2 : ℝ) ^ (-(η * x)))
+      (-(η * Real.log 2) * (2 : ℝ) ^ (-(η * r))) r := by
+  have h := ((hasDerivAt_id r).const_mul (-η)).const_rpow (by norm_num : (0 : ℝ) < 2)
+  simp only [id_eq, neg_mul] at h
+  convert h using 1 <;> ring
+
+/-- The crossing derivative is `b` minus `slope`. -/
+theorem hasDerivAt_crossing {η b d r : ℝ} (hη : 0 < η) (hd : 0 < d)
+    (hr : r ∈ Ioo 0 d) :
+    HasDerivAt (crossing η b d) (b - slope η d r) r := by
+  have hw₁ : (2 : ℝ) ^ (-(η * r)) < 1 :=
+    two_rpow_lt_one (by nlinarith [mul_pos hη hr.1])
+  have hwq : (2 : ℝ) ^ (-(η * d)) < (2 : ℝ) ^ (-(η * r)) := by
+    apply two_rpow_lt_iff.2
+    nlinarith [mul_lt_mul_of_pos_left hr.2 hη]
+  have hqne : 1 - (2 : ℝ) ^ (-(η * d)) ≠ 0 := by
+    have : (2 : ℝ) ^ (-(η * d)) < 1 :=
+      two_rpow_lt_one (by nlinarith [mul_pos hη hd])
+    exact (sub_pos.2 this).ne'
+  have hw := hasDerivAt_two_weight η r
+  have hnum := hw.sub (hasDerivAt_const r ((2 : ℝ) ^ (-(η * d))))
+  have hden := (hasDerivAt_const r (1 : ℝ)).sub hw
+  have hdiv := hnum.div hden (sub_pos.2 hw₁).ne'
+  have hlog := hdiv.log (div_ne_zero (sub_pos.2 hwq).ne' (sub_pos.2 hw₁).ne')
+  have hbr : HasDerivAt (fun x : ℝ => b * x) b r := by
+    simpa using (hasDerivAt_id r).const_mul b
+  have h := hbr.add hlog
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.div_apply, id_eq] at h
+  unfold crossing slope
+  convert h using 1 <;>
+    field_simp [hqne, (sub_pos.2 hwq).ne', (sub_pos.2 hw₁).ne'] <;> ring
+
+/-- The algebraic minimum of the slope, with its equality case. -/
+theorem slope_algebra_bound {a w s : ℝ} (ha : 0 < a) (hs : 0 < s) (hs₁ : s < 1)
+    (hwq : s ^ 2 < w) (hw₁ : w < 1) :
+    a * (1 + s) / (1 - s) ≤ a * w * (1 - s ^ 2) / ((w - s ^ 2) * (1 - w)) := by
+  have hden : 0 < (w - s ^ 2) * (1 - w) := mul_pos (sub_pos.2 hwq) (sub_pos.2 hw₁)
+  apply (div_le_div_iff₀ (sub_pos.2 hs₁) hden).2
+  have key : 0 ≤ a * (1 + s) * (w - s) ^ 2 :=
+    mul_nonneg (mul_nonneg ha.le (by linarith)) (sq_nonneg (w - s))
+  nlinarith
+
+/-- Equality in the algebraic slope bound occurs only at `w = s`. -/
+theorem slope_algebra_eq_iff {a w s : ℝ} (ha : 0 < a) (hs : 0 < s) (hs₁ : s < 1)
+    (hwq : s ^ 2 < w) (hw₁ : w < 1) :
+    a * w * (1 - s ^ 2) / ((w - s ^ 2) * (1 - w)) = a * (1 + s) / (1 - s) ↔ w = s := by
+  have hden : 0 < (w - s ^ 2) * (1 - w) := mul_pos (sub_pos.2 hwq) (sub_pos.2 hw₁)
+  constructor
+  · intro h
+    have hc := (div_eq_div_iff hden.ne' (sub_pos.2 hs₁).ne').1 h
+    have key : a * (1 + s) * (w - s) ^ 2 = 0 := by nlinarith [hc]
+    have hf : a * (1 + s) ≠ 0 := mul_ne_zero ha.ne' (by linarith)
+    have hsq : (w - s) ^ 2 = 0 := (mul_eq_zero.1 key).resolve_left hf
+    exact sub_eq_zero.1 (sq_eq_zero_iff.1 hsq)
+  · intro hws
+    rw [hws]
+    have hs' : 0 < s - s ^ 2 := by nlinarith [mul_pos hs (sub_pos.2 hs₁)]
+    field_simp [ha.ne', hs.ne', hs'.ne', (sub_pos.2 hs₁).ne']
+    <;> ring
+
+/-- The closed threshold is a lower bound for the slope everywhere inside `(0,d)`. -/
+theorem slopeThreshold_le_slope {η d r : ℝ} (hη : 0 < η) (hd : 0 < d)
+    (hr : r ∈ Ioo 0 d) : slopeThreshold η d ≤ slope η d r := by
+  have ha : 0 < η * Real.log 2 := mul_pos hη (Real.log_pos (by norm_num))
+  have hs : 0 < (2 : ℝ) ^ (-(η * (d / 2))) := two_rpow_pos _
+  have hs₁ : (2 : ℝ) ^ (-(η * (d / 2))) < 1 :=
+    two_rpow_lt_one (by nlinarith [mul_pos hη hd])
+  have hwq : ((2 : ℝ) ^ (-(η * (d / 2)))) ^ 2 < (2 : ℝ) ^ (-(η * r)) := by
+    rw [mid_rpow_sq]
+    apply two_rpow_lt_iff.2
+    nlinarith [mul_lt_mul_of_pos_left hr.2 hη]
+  have hw₁ : (2 : ℝ) ^ (-(η * r)) < 1 :=
+    two_rpow_lt_one (by nlinarith [mul_pos hη hr.1])
+  have h := slope_algebra_bound ha hs hs₁ hwq hw₁
+  rw [mid_rpow_sq] at h
+  exact h
+
+/-- The slope equals its threshold exactly at the midpoint. -/
+theorem slope_eq_threshold_iff {η d r : ℝ} (hη : 0 < η) (hd : 0 < d)
+    (hr : r ∈ Ioo 0 d) : slope η d r = slopeThreshold η d ↔ r = d / 2 := by
+  have ha : 0 < η * Real.log 2 := mul_pos hη (Real.log_pos (by norm_num))
+  have hs : 0 < (2 : ℝ) ^ (-(η * (d / 2))) := two_rpow_pos _
+  have hs₁ : (2 : ℝ) ^ (-(η * (d / 2))) < 1 :=
+    two_rpow_lt_one (by nlinarith [mul_pos hη hd])
+  have hwq : ((2 : ℝ) ^ (-(η * (d / 2)))) ^ 2 < (2 : ℝ) ^ (-(η * r)) := by
+    rw [mid_rpow_sq]
+    apply two_rpow_lt_iff.2
+    nlinarith [mul_lt_mul_of_pos_left hr.2 hη]
+  have hw₁ : (2 : ℝ) ^ (-(η * r)) < 1 :=
+    two_rpow_lt_one (by nlinarith [mul_pos hη hr.1])
+  have h := slope_algebra_eq_iff ha hs hs₁ hwq hw₁
+  rw [mid_rpow_sq] at h
+  constructor
+  · intro he
+    have hw : (2 : ℝ) ^ (-(η * r)) = (2 : ℝ) ^ (-(η * (d / 2))) := h.1 he
+    have he' := (Real.strictMono_rpow_of_base_gt_one (by norm_num : (1 : ℝ) < 2)).injective hw
+    have hp : η * r = η * (d / 2) := by linarith
+    exact mul_left_cancel₀ hη.ne' hp
+  · rintro rfl
+    exact h.2 rfl
+
+/-- The crossing map is continuous on the open endpoint interval. -/
+theorem continuousOn_crossing {η b d : ℝ} (hη : 0 < η) (hd : 0 < d) :
+    ContinuousOn (crossing η b d) (Ioo 0 d) := by
+  intro r hr
+  exact (hasDerivAt_crossing (b := b) hη hd hr).continuousAt.continuousWithinAt
+
+/-- Below the threshold, two ordered crossings cannot have the same value. -/
+theorem not_two_crossing_of_le_threshold {η b d r₁ r₂ : ℝ}
+    (hη : 0 < η) (hd : 0 < d) (hb : b ≤ slopeThreshold η d)
+    (hr₁ : r₁ ∈ Ioo 0 d) (hr₂ : r₂ ∈ Ioo 0 d) (hlt : r₁ < r₂)
+    (heq : crossing η b d r₁ = crossing η b d r₂) : False := by
+  have hsub : Icc r₁ r₂ ⊆ Ioo 0 d := by
+    intro x hx
+    exact ⟨hr₁.1.trans_le hx.1, hx.2.trans_lt hr₂.2⟩
+  have hcont : ContinuousOn (crossing η b d) (Icc r₁ r₂) :=
+    (continuousOn_crossing (b := b) hη hd).mono hsub
+  have hdiff : DifferentiableOn ℝ (crossing η b d) (interior (Icc r₁ r₂)) := by
+    rw [interior_Icc]
+    intro x hx
+    exact (hasDerivAt_crossing (b := b) hη hd (hsub (Ioo_subset_Icc_self hx))).differentiableAt.differentiableWithinAt
+  have hnonpos : ∀ x ∈ interior (Icc r₁ r₂), deriv (crossing η b d) x ≤ 0 := by
+    rw [interior_Icc]
+    intro x hx
+    have hx' := hsub (Ioo_subset_Icc_self hx)
+    rw [(hasDerivAt_crossing (b := b) hη hd hx').deriv]
+    have hs := slopeThreshold_le_slope hη hd hx'
+    linarith
+  have anti : AntitoneOn (crossing η b d) (Icc r₁ r₂) :=
+    antitoneOn_of_deriv_nonpos (convex_Icc r₁ r₂) hcont hdiff hnonpos
+  have hconst : ∀ x ∈ Ioo r₁ r₂, crossing η b d x = crossing η b d r₁ := by
+    intro x hx
+    have hxi : x ∈ Icc r₁ r₂ := ⟨hx.1.le, hx.2.le⟩
+    have h₁ := anti (left_mem_Icc.2 hlt.le) hxi hx.1.le
+    have h₂ := anti hxi (right_mem_Icc.2 hlt.le) hx.2.le
+    rw [heq] at h₁
+    linarith
+  have hzero : ∀ c ∈ Ioo r₁ r₂, b - slope η d c = 0 := by
+    intro c hc
+    have hevent : crossing η b d =ᶠ[nhds c] fun _ => crossing η b d r₁ :=
+      Filter.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hc) fun x hx => hconst x hx
+    have hd0 : HasDerivAt (crossing η b d) 0 c :=
+      (hasDerivAt_const c (crossing η b d r₁)).congr_of_eventuallyEq hevent
+    exact (hasDerivAt_crossing (b := b) hη hd
+      (hsub (Ioo_subset_Icc_self hc))).unique hd0
+  let c₁ := (2 * r₁ + r₂) / 3
+  let c₂ := (r₁ + 2 * r₂) / 3
+  have hc₁ : c₁ ∈ Ioo r₁ r₂ := by dsimp [c₁]; constructor <;> linarith
+  have hc₂ : c₂ ∈ Ioo r₁ r₂ := by dsimp [c₂]; constructor <;> linarith
+  have hcne : c₁ < c₂ := by dsimp [c₁, c₂]; linarith
+  have hm₁ : c₁ = d / 2 := by
+    apply (slope_eq_threshold_iff hη hd (hsub (Ioo_subset_Icc_self hc₁))).1
+    have hs := slopeThreshold_le_slope hη hd (hsub (Ioo_subset_Icc_self hc₁))
+    have hz := hzero c₁ hc₁
+    linarith
+  have hm₂ : c₂ = d / 2 := by
+    apply (slope_eq_threshold_iff hη hd (hsub (Ioo_subset_Icc_self hc₂))).1
+    have hs := slopeThreshold_le_slope hη hd (hsub (Ioo_subset_Icc_self hc₂))
+    have hz := hzero c₂ hc₂
+    linarith
+  linarith
+
+/-- At or below the closed threshold, every assistance value has at most one behaviour. -/
+theorem own_stop_eq_of_le_threshold {g η b d r₁ r₂ : ℝ}
+    (hη : 0 < η) (hb₀ : 0 < b) (hd : 0 < d) (hb : b ≤ slopeThreshold η d)
+    (h₁ : own (stopPar b d) (stopPoint g η d) r₁)
+    (h₂ : own (stopPar b d) (stopPoint g η d) r₂) : r₁ = r₂ := by
+  have hc₁ := (own_stop_crossing_iff (g := g) hη hb₀ hd).1 h₁
+  have hc₂ := (own_stop_crossing_iff (g := g) hη hb₀ hd).1 h₂
+  have heq : crossing η b d r₁ = crossing η b d r₂ := hc₁.2.symm.trans hc₂.2
+  rcases lt_trichotomy r₁ r₂ with hlt | heq' | hgt
+  · exact (not_two_crossing_of_le_threshold hη hd hb hc₁.1 hc₂.1 hlt heq).elim
+  · exact heq'
+  · exact (not_two_crossing_of_le_threshold hη hd hb hc₂.1 hc₁.1 hgt heq.symm).elim
+
+/-- A strictly increasing map has nonnegative derivative at an interior point. -/
+theorem nonneg_of_strictMonoOn_hasDerivAt {f : ℝ → ℝ} {s : Set ℝ} {x f' : ℝ}
+    (hopen : IsOpen s) (hf : StrictMonoOn f s) (hx : x ∈ s)
+    (hd : HasDerivAt f f' x) : 0 ≤ f' := by
+  have ht := hd.tendsto_slope.mono_left (nhdsGT_le_nhdsNE x)
+  apply ge_of_tendsto ht
+  have hmem : ∀ᶠ y in nhdsWithin x (Ioi x), y ∈ s :=
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds (hopen.mem_nhds hx)
+  filter_upwards [eventually_mem_nhdsWithin, hmem] with y hy hys
+  rw [slope_def_field]
+  exact (div_pos (sub_pos.2 (hf hx hys hy)) (sub_pos.2 hy)).le
+
+/-- A strictly decreasing map has nonpositive derivative at an interior point. -/
+theorem nonpos_of_strictAntiOn_hasDerivAt {f : ℝ → ℝ} {s : Set ℝ} {x f' : ℝ}
+    (hopen : IsOpen s) (hf : StrictAntiOn f s) (hx : x ∈ s)
+    (hd : HasDerivAt f f' x) : f' ≤ 0 := by
+  have ht := hd.tendsto_slope.mono_left (nhdsGT_le_nhdsNE x)
+  apply le_of_tendsto ht
+  have hmem : ∀ᶠ y in nhdsWithin x (Ioi x), y ∈ s :=
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds (hopen.mem_nhds hx)
+  filter_upwards [eventually_mem_nhdsWithin, hmem] with y hy hys
+  rw [slope_def_field]
+  exact (div_neg_of_neg_of_pos (sub_neg.2 (hf hx hys hy)) (sub_pos.2 hy)).le
+
+/-- Near zero the slope is at least `1 / (2r)`, from `w ≥ 1/2` and `1-w ≤ ar`. -/
+theorem one_div_two_mul_le_slope {a w q r : ℝ} (ha : 0 < a) (hr : 0 < r)
+    (hw : 1 / 2 ≤ w) (hw₁ : w < 1) (hwq : q < w) (hone : 1 - w ≤ a * r) :
+    1 / (2 * r) ≤ a * w * (1 - q) / ((w - q) * (1 - w)) := by
+  have hw₀ : 0 < w := by linarith
+  have har : 0 ≤ a * r := by positivity
+  have hw2 : 1 ≤ 2 * w := by linarith
+  have hkey := mul_le_mul_of_nonneg_left hw2 har
+  have hbase : 1 / (2 * r) ≤ a * w / (1 - w) := by
+    apply (div_le_div_iff₀ (by positivity : 0 < 2 * r) (sub_pos.2 hw₁)).2
+    nlinarith
+  have hfactor : 1 ≤ (1 - q) / (w - q) := by
+    apply (le_div_iff₀ (sub_pos.2 hwq)).2
+    linarith
+  have hbase₀ : 0 ≤ a * w / (1 - w) :=
+    div_nonneg (by positivity) (sub_pos.2 hw₁).le
+  calc
+    1 / (2 * r) ≤ a * w / (1 - w) := hbase
+    _ = (a * w / (1 - w)) * 1 := (mul_one _).symm
+    _ ≤ (a * w / (1 - w)) * ((1 - q) / (w - q)) :=
+      mul_le_mul_of_nonneg_left hfactor hbase₀
+    _ = a * w * (1 - q) / ((w - q) * (1 - w)) := by
+      field_simp [(sub_pos.2 hwq).ne', (sub_pos.2 hw₁).ne']
+
+/-- The closed slope threshold is positive. -/
+theorem slopeThreshold_pos {η d : ℝ} (hη : 0 < η) (hd : 0 < d) :
+    0 < slopeThreshold η d := by
+  have ha : 0 < η * Real.log 2 := mul_pos hη (Real.log_pos (by norm_num))
+  have hs : 0 < (2 : ℝ) ^ (-(η * (d / 2))) := two_rpow_pos _
+  have hs₁ : (2 : ℝ) ^ (-(η * (d / 2))) < 1 :=
+    two_rpow_lt_one (by nlinarith [mul_pos hη hd])
+  exact div_pos (mul_pos ha (by linarith)) (sub_pos.2 hs₁)
+
+/-- Above the threshold there is an explicit interior point with negative derivative. -/
+theorem exists_negative_crossing_derivative {η b d : ℝ}
+    (hη : 0 < η) (hd : 0 < d) (hb : slopeThreshold η d < b) :
+    ∃ r ∈ Ioo 0 d, b - slope η d r < 0 := by
+  have hb₀ : 0 < b := (slopeThreshold_pos hη hd).trans hb
+  let r := min (d / 4) (min (1 / (2 * η)) (1 / (4 * b)))
+  have hr₀ : 0 < r := by
+    exact lt_min (by linarith) (lt_min (by positivity) (by positivity))
+  have hrle : r ≤ d / 4 := min_le_left _ _
+  have hr : r ∈ Ioo 0 d := ⟨hr₀, by linarith⟩
+  have hrη : r ≤ 1 / (2 * η) := (min_le_right _ _).trans (min_le_left _ _)
+  have hrb : r ≤ 1 / (4 * b) := (min_le_right _ _).trans (min_le_right _ _)
+  have hηr : η * r ≤ 1 / 2 := by
+    calc
+      η * r ≤ η * (1 / (2 * η)) := mul_le_mul_of_nonneg_left hrη hη.le
+      _ = 1 / 2 := by field_simp [hη.ne']
+  have hw : 1 / 2 ≤ (2 : ℝ) ^ (-(η * r)) := by
+    have he : (-1 : ℝ) ≤ -(η * r) := by linarith
+    have h := (Real.rpow_le_rpow_left_iff (by norm_num : (1 : ℝ) < 2)).2 he
+    norm_num [Real.rpow_neg_one] at h
+    exact h
+  have hw₁ : (2 : ℝ) ^ (-(η * r)) < 1 :=
+    two_rpow_lt_one (by nlinarith [mul_pos hη hr.1])
+  have hwq : (2 : ℝ) ^ (-(η * d)) < (2 : ℝ) ^ (-(η * r)) := by
+    apply two_rpow_lt_iff.2
+    nlinarith [mul_lt_mul_of_pos_left hr.2 hη]
+  have hexp : (2 : ℝ) ^ (-(η * r)) = Real.exp (-(η * Real.log 2 * r)) := by
+    rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]
+    congr 1
+    ring
+  have hone : 1 - (2 : ℝ) ^ (-(η * r)) ≤ η * Real.log 2 * r := by
+    rw [hexp]
+    have h := Real.add_one_le_exp (-(η * Real.log 2 * r))
+    linarith
+  have ha : 0 < η * Real.log 2 := mul_pos hη (Real.log_pos (by norm_num))
+  have hs := one_div_two_mul_le_slope ha hr.1 hw hw₁ hwq hone
+  have hs' : 1 / (2 * r) ≤ slope η d r := by simpa only [slope] using hs
+  have hbr : b * r ≤ 1 / 4 := by
+    calc
+      b * r ≤ b * (1 / (4 * b)) := mul_le_mul_of_nonneg_left hrb hb₀.le
+      _ = 1 / 4 := by field_simp [hb₀.ne']
+  have hbfrac : b < 1 / (2 * r) := by
+    apply (lt_div_iff₀ (by positivity : 0 < 2 * r)).2
+    nlinarith
+  exact ⟨r, hr, by linarith⟩
+
+/-- At the midpoint the derivative is positive exactly above the threshold. -/
+theorem positive_crossing_derivative_mid {η b d : ℝ} (hη : 0 < η) (hd : 0 < d)
+    (hb : slopeThreshold η d < b) : 0 < b - slope η d (d / 2) := by
+  have hr : d / 2 ∈ Ioo (0 : ℝ) d := ⟨by linarith, by linarith⟩
+  rw [(slope_eq_threshold_iff hη hd hr).2 rfl]
+  exact sub_pos.2 hb
+
+/-- Above the threshold the crossing map takes one value at two distinct points. -/
+theorem exists_two_crossing_of_threshold_lt {η b d : ℝ}
+    (hη : 0 < η) (hd : 0 < d) (hb : slopeThreshold η d < b) :
+    ∃ r₁ r₂ : ℝ, r₁ ∈ Ioo 0 d ∧ r₂ ∈ Ioo 0 d ∧ r₁ ≠ r₂ ∧
+      crossing η b d r₁ = crossing η b d r₂ := by
+  by_contra h
+  have hinj : InjOn (crossing η b d) (Ioo 0 d) := by
+    intro r₁ hr₁ r₂ hr₂ heq
+    by_contra hne
+    apply h
+    exact ⟨r₁, r₂, hr₁, hr₂, hne, heq⟩
+  have hm := ContinuousOn.strictMonoOn_of_injOn_Ioo (f := crossing η b d) hd
+    (continuousOn_crossing (b := b) hη hd) hinj
+  rcases hm with hmono | hanti
+  · obtain ⟨r, hr, hneg⟩ := exists_negative_crossing_derivative hη hd hb
+    have hd' := hasDerivAt_crossing (b := b) hη hd hr
+    have hn := nonneg_of_strictMonoOn_hasDerivAt isOpen_Ioo hmono hr hd'
+    linarith
+  · have hr : d / 2 ∈ Ioo (0 : ℝ) d := ⟨by linarith, by linarith⟩
+    have hd' := hasDerivAt_crossing (b := b) hη hd hr
+    have hn := nonpos_of_strictAntiOn_hasDerivAt isOpen_Ioo hanti hr hd'
+    have hp := positive_crossing_derivative_mid hη hd hb
+    linarith
+
+/-- Above the threshold some assistance value has two distinct own-level behaviours. -/
+theorem exists_two_own_of_threshold_lt {η b d : ℝ}
+    (hη : 0 < η) (hd : 0 < d) (hb : slopeThreshold η d < b) :
+    ∃ g r₁ r₂ : ℝ, own (stopPar b d) (stopPoint g η d) r₁ ∧
+      own (stopPar b d) (stopPoint g η d) r₂ ∧ r₁ ≠ r₂ := by
+  have hb₀ : 0 < b := (slopeThreshold_pos hη hd).trans hb
+  obtain ⟨r₁, r₂, hr₁, hr₂, hne, heq⟩ := exists_two_crossing_of_threshold_lt hη hd hb
+  refine ⟨crossing η b d r₁, r₁, r₂, ?_, ?_, hne⟩
+  · exact (own_stop_crossing_iff hη hb₀ hd).2 ⟨hr₁, rfl⟩
+  · exact (own_stop_crossing_iff hη hb₀ hd).2 ⟨hr₂, heq⟩
+
+/-- For a fixed assistance value, two behaviours are exactly two crossings of that value. -/
+theorem exists_two_own_at_iff {g η b d : ℝ} (hη : 0 < η) (hb : 0 < b) (hd : 0 < d) :
+    (∃ r₁ r₂ : ℝ, own (stopPar b d) (stopPoint g η d) r₁ ∧
+      own (stopPar b d) (stopPoint g η d) r₂ ∧ r₁ ≠ r₂) ↔
+    ∃ r₁ r₂ : ℝ, r₁ ∈ Ioo 0 d ∧ r₂ ∈ Ioo 0 d ∧ r₁ ≠ r₂ ∧
+      crossing η b d r₁ = g ∧ crossing η b d r₂ = g := by
+  constructor
+  · rintro ⟨r₁, r₂, h₁, h₂, hne⟩
+    have hc₁ := (own_stop_crossing_iff (g := g) hη hb hd).1 h₁
+    have hc₂ := (own_stop_crossing_iff (g := g) hη hb hd).1 h₂
+    exact ⟨r₁, r₂, hc₁.1, hc₂.1, hne, hc₁.2.symm, hc₂.2.symm⟩
+  · rintro ⟨r₁, r₂, hr₁, hr₂, hne, hc₁, hc₂⟩
+    exact ⟨r₁, r₂, (own_stop_crossing_iff hη hb hd).2 ⟨hr₁, hc₁.symm⟩,
+      (own_stop_crossing_iff hη hb hd).2 ⟨hr₂, hc₂.symm⟩, hne⟩
+
+/-- **Exact multiplicity threshold.** Some assistance value has two behaviours iff `b`
+exceeds the closed slope threshold. -/
+theorem exists_two_own_iff_threshold_lt {η b d : ℝ}
+    (hη : 0 < η) (hb₀ : 0 < b) (hd : 0 < d) :
+    (∃ g r₁ r₂ : ℝ, own (stopPar b d) (stopPoint g η d) r₁ ∧
+      own (stopPar b d) (stopPoint g η d) r₂ ∧ r₁ ≠ r₂) ↔
+      slopeThreshold η d < b := by
+  constructor
+  · rintro ⟨g, r₁, r₂, h₁, h₂, hne⟩
+    by_contra h
+    exact hne (own_stop_eq_of_le_threshold hη hb₀ hd (le_of_not_gt h) h₁ h₂)
+  · exact exists_two_own_of_threshold_lt hη hd
+
+/-- Sigmoid of a logarithm is a rational function of its positive argument. -/
+theorem sigmoid_log {x : ℝ} (hx : 0 < x) :
+    Real.sigmoid (Real.log x) = x / (1 + x) := by
+  rw [sigmoid_eq_exp_div, Real.exp_log hx]
+
+/-- Assistance strength for the explicit three-solution example. -/
+noncomputable def exampleB : ℝ := Real.log (7 / 2)
+
+/-- Assistance value for the explicit three-solution example. -/
+noncomputable def exampleG : ℝ := 2 * Real.log (7 / 4)
+
+theorem exampleB_pos : 0 < exampleB := Real.log_pos (by norm_num [exampleB])
+
+theorem exampleG_eq : exampleG = Real.log (49 / 16) := by
+  unfold exampleG
+  rw [show 2 * Real.log (7 / 4) = Real.log ((7 / 4) ^ 2) by
+    rw [Real.log_pow] ; norm_num]
+  congr 1
+  norm_num
+
+theorem exampleB_mul_nat (n : ℕ) : exampleB * n = Real.log ((7 / 2) ^ n) := by
+  rw [exampleB, Real.log_pow, mul_comm]
+
+/-- The first explicit own-level solution, at `r = 1`. -/
+theorem explicit_own_one :
+    own (stopPar exampleB 4) (stopPoint exampleG 1 4) 1 := by
+  apply (own_stop_weight_iff (by norm_num) exampleB_pos (by norm_num)).2
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  have harg : exampleG - exampleB * 1 = Real.log (7 / 8) := by
+    rw [exampleG_eq, show exampleB * (1 : ℝ) = Real.log ((7 / 2) ^ 1) by
+      simpa using exampleB_mul_nat 1]
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  rw [harg, sigmoid_log (by norm_num : (0 : ℝ) < 7 / 8)]
+  norm_num [Real.rpow_neg, Real.rpow_natCast]
+
+/-- The second explicit own-level solution, at `r = 2`. -/
+theorem explicit_own_two :
+    own (stopPar exampleB 4) (stopPoint exampleG 1 4) 2 := by
+  apply (own_stop_weight_iff (by norm_num) exampleB_pos (by norm_num)).2
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  have harg : exampleG - exampleB * 2 = Real.log (1 / 4) := by
+    rw [exampleG_eq, show exampleB * (2 : ℝ) = Real.log ((7 / 2) ^ 2) by
+      simpa using exampleB_mul_nat 2]
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  rw [harg, sigmoid_log (by norm_num : (0 : ℝ) < 1 / 4)]
+  norm_num [Real.rpow_neg, Real.rpow_natCast]
+
+/-- The third explicit own-level solution, at `r = 3`. -/
+theorem explicit_own_three :
+    own (stopPar exampleB 4) (stopPoint exampleG 1 4) 3 := by
+  apply (own_stop_weight_iff (by norm_num) exampleB_pos (by norm_num)).2
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  have harg : exampleG - exampleB * 3 = Real.log (1 / 14) := by
+    rw [exampleG_eq, show exampleB * (3 : ℝ) = Real.log ((7 / 2) ^ 3) by
+      simpa using exampleB_mul_nat 3]
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    congr 1
+    norm_num
+  rw [harg, sigmoid_log (by norm_num : (0 : ℝ) < 1 / 14)]
+  norm_num [Real.rpow_neg, Real.rpow_natCast]
+
+/-- One parameter set with three distinct behaviours, at levels one, two and three. -/
+theorem explicit_three_solutions :
+    ∃ g r₁ r₂ r₃ : ℝ, r₁ < r₂ ∧ r₂ < r₃ ∧
+      own (stopPar exampleB 4) (stopPoint g 1 4) r₁ ∧
+      own (stopPar exampleB 4) (stopPoint g 1 4) r₂ ∧
+      own (stopPar exampleB 4) (stopPoint g 1 4) r₃ := by
+  exact ⟨exampleG, 1, 2, 3, by norm_num, by norm_num,
+    explicit_own_one, explicit_own_two, explicit_own_three⟩
+
+end SafeAgents.FleetOff.OwnMultiplicity
