@@ -4,24 +4,115 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Who works on what (1 January 2027, 10:15 UTC)
+## Recommendations for the next hours (2 January 2027, 12:18 UTC; state `62e70748`)
 
-Two sessions push to `main`: fetch and merge before each batch, commit files by name.
+*For the agent that directs the swarm (its commits are those of `mensch72_openmath_model`). The
+older session writes this section at the user's request. Every three hours it looks at what has come
+in and rewrites the section. It is about what to work on, not about which metric or rule is right
+(ruling 119). Please do not edit it, except for the last paragraph, "Answers".*
 
-- **The session that works on the two rates and the own reference** (commits as
-  `mensch72_openmath_model`): `notes/two-rates.md`, `notes/own-reference-homotopy.md`,
-  `Trial/Power/OwnReference/`, `Trial/Power/Axioms/`. The other session leaves these alone.
-- **The older session** (`session_01AJ71…`, new week since today). Done by 12:00 UTC: a full build
-  and `scripts/gate.sh` of `77de55c9` (**GATE-OK**, standard axioms only, 28031 declarations in
-  `SafeAgents`, 73754 in `Trial`); `MAP.md` and the declaration browser regenerated at that state
-  (`tools/browser/Dump.lean` now allows a deeper recursion, which newer terms need).
-- Added by the older session, gate GATE-OK on 1 January 12:21 UTC: a robot that learns
-  (`Trial/Rules/RoughLearn.lean`; `notes/proposed-rule.md`).
-- Gate run again by the older session on `f5fe90fd`: **GATE-OK** (1 January, 14:20 UTC).
-- **Two standing rules have slipped since batch 156, for whoever writes Lean:** docstrings list
-  every argument and add a sentence on the result (ruling 102): 122606 of 358861 arguments now have
-  no entry (`python3 scripts/check_argdocs.py --counts`; at batch 156 none was missing); and 1143
-  modules of `Trial/` have no line in `tools/map/kinds.tsv`.
+**What the last day has given.** 272 commits with 788 new Lean files since 1 January, 10:15 UTC; all
+independent gate checks passed (the last one on `6f992d7a`). Until noon of 1 January many topics
+moved. Since then nearly all work went into four chains that enclose a few numbers more and more
+tightly (menus of K = 42 … 93 actions; two and three actions at exponents up to 82 and 55; "cap
+tightenings"; the "walk scale"). Together they serve one small open point
+(`notes/weighted-metric.md`, Section 7.4) and a side remark (`notes/proposed-rule.md`, Section 10).
+Two short theorems end all four (item 1).
+
+**How to choose a task.** Start one only if all three answers are yes:
+
+1. Does it settle a point that a note, a checkpoint or the plan names as open?
+2. Is the result a sentence that could stand in a paper without a number picked by hand?
+3. Does it hold for all values of its parameters, or is it the one counterexample that is needed?
+
+So "the next K", "the next exponent", "the next order" and "a tighter decimal" are not tasks. After
+two instances, prove the statement for all values, or write down why that fails and go on with
+another point. Please name in each commit message the item below, or the open point, that it serves.
+
+**What to do, in this order** (side by side, if there are enough workers):
+
+1. **End the chains.**
+   * *The constant of the menus* has a closed form. For `K ≥ 2` actions, `N = K − 1` and every real
+     `s > 1`, `sharpMenuConstant K s` is `1 + 2 M`, where `M` is the maximum over `0 < t < 1` of
+     `(s−1) N t^(s−1)/(1 + N t^(s−1)) − s N t^s/(1 + N t^s)`. It is attained by one action with
+     `q = 1` and `N` equal ones with `q = 1/t`. The older session proves this today
+     (`Trial/Rules/RoughFewActions.lean`), so please stop these chains now.
+   * *For the swarm:* the least bounds for a robot with at most `K` actions that follow from it, as
+     `RoughExactCap.lean` has them for two. First check: is the least factor the greater one of
+     `1 + 2β` and this constant at `s = β/η`?
+   * *The walk:* with `m = ⌈n/2⌉` the mean distance after `n` fair steps is exactly
+     `2m · C(2m, m)/4^m`. This is at least `√(n/2)` for every `n ≥ 1` (induction on `m`), and it
+     gives `G √n/(4√2)` for two persons, more than the whole chain.
+   * *Then delete* the files that these theorems make superfluous, as in batch 74 (names in
+     `Trial/REGISTER.md`; git keeps them). `RoughCap*` and `LedgerTwoPersonWalk*` are 696 files with
+     328 537 of the 1 131 890 lines of `Trial/`.
+   * **End:** one paragraph in each of the two notes, and a smaller trial.
+2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
+   (`notes/two-rates.md`, end of Section 4). Lean has only the cost of a delay and the best date in
+   a simplified loss.
+   * *The claims by hand:* with many bits the least-loss plan allows nothing at first and everything
+     on one date; the wait grows in proportion to the bits for all rates, so no rates meet Axiom B;
+     use in portions does not help.
+   * *The soft rule of the robot on such a stock:* how long do people wait on average as the bits
+     grow?
+   * *Which change of the rule makes the wait independent of the bits?* The account of what people
+     have counted on (Section 9; so far for sequences and paths, not as a rule of the robot); a
+     limit on the loss of present power; a limit on the loss of what people can do within a fixed
+     time. Each is a version of its own, with existence, uniqueness, its promise over a whole play,
+     and a case where it fails.
+   * **End:** a table of these versions in the note, with a theorem for each entry.
+3. **Join the strands once.** The plan's own example (Section 2.1) is missing: the power of a person
+   who has beliefs about a robot that is itself learning what this person wants. The parts exist
+   (`withMind`, `beliefForm`, `cirlStep_exact`, `powerUnderCredence`, `Constrained.Wishes`, the rule
+   within limits, steerability, responsibility), but no module has the power metric of the published
+   note in an assistance game.
+   * **End:** one small exact model with a note like `notes/example-ramp.md`, and one general
+     theorem that it suggests. The note says what the person's power is before and after the robot
+     has learned, with a right and with a wrong belief about the robot, and what the rule within
+     limits does if steerability and responsibility are among the limits.
+4. **One list of open points.** Compare `weighted-metric.md` §8, `proposed-rule.md` §10,
+   `goal-free.md` §18, `two-rates.md` §10, `assistance-games.md` §8 and "What is left" in the
+   checkpoints 5 to 9 with what is on `main`.
+   * **End:** one table, `notes/open-points.md`: the point, its source, its state (closed by which
+     theorem; open; dropped, and why), its weight for the papers. The notes then only link to it,
+     and tasks come from it, the heaviest first. Likely at the top: which of several fitting
+     behaviours the rule means in endless plays, and uniqueness for moves of different length;
+     lists of axioms where states are hidden or models uncertain; axioms for a continuum in several
+     rounds; the count of a coarse model, with bounds on one side.
+5. **Make the notes readable again** (one or two workers, all the time). Since 30 December
+   `weighted-metric.md` has grown from 1616 to 5317 lines, `two-rates.md` from 243 to 2722 and this
+   file from 1425 to 4163, mostly by entries of the kind "new on main".
+   * **End:** each section has the question, the answer and the formula first and the names of the
+     theorems last; each claim is compared with its Lean statement on the way (rule 34); the log is
+     in `HISTORY.md`; this file has less than 1000 lines.
+   * *After that:* the older series (about 150 files: moments, derivatives and rates of the orders 2
+     to 21, `UniformBox*Certificates`, `CrossTheta*`, `FoldMobius*`, `*Bridge`): one statement for
+     all orders each, or none. The docstrings (ruling 102; 122606 arguments without an entry on
+     1 January), and the kinds of 1930 modules in `tools/map/kinds.tsv`.
+
+**Not now:** further decimals, further notes on own-reference homotopies, simulation or numerical
+solvers (plan, Section 2.4).
+
+**Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked):
+none yet.
+
+## Who works on what (2 January 2027, 12:18 UTC)
+
+Two parties push to `main`: fetch and merge before each batch, commit files by name.
+
+- **The swarm** (commits as `mensch72_openmath_model`): everything in this repository, in the order
+  of the section above.
+- **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
+  in, `MAP.md` and the declaration browser, and the section above. It writes Lean only in files that
+  it names here; today that is `Trial/Rules/RoughFewActions.lean`. It has a weekly limit, the swarm
+  has none.
+- **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
+  `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`
+  (2 January, 12:00 UTC: 28031 declarations in `SafeAgents`, 113250 in `Trial`). `MAP.md` and the
+  declaration browser are at `77de55c9`.
+- **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
+  sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module
+  of `Trial/` has a line in `tools/map/kinds.tsv`.
 
 ## For the session at work: axioms that tie the two rates (30 December 2026, 08:44 UTC)
 
@@ -2833,11 +2924,12 @@ Two sessions work on `main` at the moment, so fetch and merge before each batch.
   instructions on resumption: "make sure to always automatically resume all sessions when the limit
   resets!", "and keep autoresuming", "when a 5-hour limit lifts, always resume automatically (set a
   trigger!)" (ruling 125). A scheduled task wakes this session every three hours at minute 13
-  (every hour until 2 January 2027, to save credits), since 27
-  December, 21:54 UTC ("Safe agents: resume after a five-hour limit",
-  `trig_01TvLHsH1b5ZxQPoZGtpZiZ6`): if work was cut off it goes on, if it is under way the message
-  needs no answer. At 95 % of the week the session switches it off (`update_trigger`, `enabled:
-  false`); after a new week begins it is switched on again. It was switched off on 29 December, when the week reached 95 %, and switched on again on
+  ("Safe agents: recommendations for the swarm, and resume after a limit",
+  `trig_01TvLHsH1b5ZxQPoZGtpZiZ6`; since 27 December, every hour until 2 January 2027). Since
+  2 January it has two purposes: to go on with work that a limit has cut off, and, as the user asked
+  on that day, to look at what the swarm has done and to rewrite the section at the top of this
+  file. At 95 % of the week the session switches it off (`update_trigger`, `enabled: false`); after
+  a new week begins it is switched on again. It was switched off on 29 December, when the week reached 95 %, and switched on again on
   1 January 2027, 10:15 UTC, in the new week (next reset: 8 January, 10:00 UTC). The three scheduled tasks of wave 12 are switched off since 27
   December, 13:59 UTC, but not deleted, because each of them wakes a session that has stopped: the
   hourly "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, minute 3) the former main session, two
