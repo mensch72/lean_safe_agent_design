@@ -1786,6 +1786,7 @@ import Trial.Rules.EndlessWeightedCyclicTropicalConvergenceExample
 import Trial.Rules.EndlessWeightedDeterministicBridge
 import Trial.Rules.EndlessWellFoundedRooms
 import Trial.Rules.FinestState
+import Trial.Rules.FleetChecker
 import Trial.Rules.HierAccount
 import Trial.Rules.HierAccountDegree
 import Trial.Rules.HierAccountNeeded
