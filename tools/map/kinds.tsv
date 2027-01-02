@@ -461,6 +461,7 @@ Trial/Power/Axioms/PaperT8b	verdicts		a corollary of `PaperTLTerminal` in Findin
 Trial/Power/Axioms/Parallel	tools		its two claims hold emptily; the later form is `FirstTheoremIPZFaithful`
 Trial/Power/Axioms/RoughIndependentBitSoftWait	verdicts		mean wait under the one-shot soft rule for independent bits
 Trial/Power/Axioms/RoughIndependentBitRepeatedWait	verdicts		repeated soft choices: stationary hold-then-rechoose and finite-stock depletion bounds
+Trial/Power/Axioms/RoughSoftWaitRecurrence	verdicts		the exact backward recurrence of the repeated soft rule and the uniform bound on mean wait for beta < eta
 Trial/Power/Axioms/SumForm	verdicts
 Trial/Power/Axioms/TheoremCStock	verdicts		the least-loss plan of a stock, stated once: how long nothing is used (in rounds, in continuous time, and the limit between them) and how many bits are held back
 Trial/Power/Bases	needed		the definitions are in `SafeAgents/Power/Axioms/Bases.lean`, the repair in BasesMin.lean
@@ -1018,7 +1019,6 @@ Trial/Rules/RoughEvenGrows	verdicts		an example with many equal actions, and the
 Trial/Rules/RoughFewActions	verdicts		the exact factor by which an error can grow in one step if the robot has at most `K` actions
 Trial/Rules/RoughFewActionsLog	verdicts		if the robot has at most `K` actions, an error grows in one step by at most about half the logarithm of `K`, whatever `η` is
 Trial/Rules/RoughMenuGeneralLeast	verdicts		upper budget bounds from the sharp menu constant and exact least sequences in the dominated regime
-Trial/Rules/RoughMenuProfileLower	verdicts		the one-versus-many lower-bound half of the menu constant
 Trial/Rules/RoughFixed	verdicts		a sharper bound for the error of the long-term level if the robot does the same in both models
 Trial/Rules/RoughFixedGrows	verdicts		two examples without a choice for the robot, and the least bounds if it does the same in both models
 Trial/Rules/RoughLearn	verdicts		a robot that learns: the harm limit on average and in a single world

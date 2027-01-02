@@ -4101,10 +4101,8 @@ two-person no-lot bound with factor `1/(4√2)` (`two_person_no_lot_lower_bound_
 sandwiches the exact least sequences between the two-action lower bound and this pace
 (`leastInf_sharpMenu_sandwich`), and identifies the least sequences with the self-paced ones whenever
 `sharpMenuConstant K (β/η) ≤ 1 + 2β` (`leastInf_eq_selfPace_of_sharpMenuConstant_le`); the opposite
-regime is not asserted here. `Trial/Rules/RoughMenuProfileLower.lean` computes the one-versus-many
-profile's coefficient sum as `1 + 2M` when `M ≥ 0` and proves the lower-bound half
-`1 + 2 · profileSup (K − 1) s ≤ sharpMenuConstant K s`
-(`one_add_two_mul_profileSup_le_sharpMenuConstant_of_two_le`).
+regime is not asserted here. `Trial/Rules/RoughFewActions.lean` has both halves of the closed form
+and attainment; `RoughMenuProfileLower.lean` is deleted.
 
 **New on main (equal-length rough models: boundary factor, action budgets, two-action tilted-mean estimates).**
 `Trial/Rules/RoughEvenBoundary.lean`: on the critical line `β = η (1 + β)` the tilted-mean factor

@@ -548,6 +548,7 @@ import Trial.Power.Axioms.PlanValueMonotonicity
 import Trial.Power.Axioms.ReciprocalGeomSum
 import Trial.Power.Axioms.RoughIndependentBitRepeatedWait
 import Trial.Power.Axioms.RoughIndependentBitSoftWait
+import Trial.Power.Axioms.RoughSoftWaitRecurrence
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
 import Trial.Power.Axioms.StockFixedStateStockStrict
@@ -2080,7 +2081,6 @@ import Trial.Rules.RoughMenuLeastBounds
 import Trial.Rules.RoughMenuMismatch
 import Trial.Rules.RoughMenuMismatchQuantitative
 import Trial.Rules.RoughMenuNormalize
-import Trial.Rules.RoughMenuProfileLower
 import Trial.Rules.RoughMenuReachable
 import Trial.Rules.RoughMenuScaleSeparation
 import Trial.Rules.RoughMisplacedCoupled

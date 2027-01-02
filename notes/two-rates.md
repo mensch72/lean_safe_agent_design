@@ -345,7 +345,10 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
   and `r_n = min(1, R_n)` this gives `r_n ≥ κ r_(n−1)^s` with `κ = g/(2C)`, so
   `r_n ≥ κ^(1/(1 − s))` for all `n`. This does not depend on `b`, nor on how the count treats
   chance. So `p_n` is at least a number `p_* > 0` in all stays, and the mean wait is at most
-  `1/p_*`.
+  `1/p_*`. **[Lean: `RoughSoftWaitRecurrence.lean`; `meanWait_rate_independentBits_bounded`]**
+  The formal proof uses the same recurrence with the explicit constant `2 + g` in place of `C` and
+  proves the bound for every finite horizon and for the supremum of the finite-horizon waits,
+  without assuming convergence.
 
   *A proof that no bound holds for all `b` if `s > 1` and the stays are long.* Let first `b` go to
   infinity, for a fixed `n ≥ 2`. The counts before the release then go to infinity, and `R_n` goes
@@ -1075,6 +1078,14 @@ strict `S_n/2 < W_n < S_n` and quadratic bounds `s n²/4 < W_n < (B₀ + s) n²`
 remaining full path-dependent stock gap are in `notes/independent-bits-repeated-wait.md`. In both
 models the chances are those of a one-shot choice. In the rule itself they depend on the robot's own
 later choices, and then the wait is bounded for `β < η` (Section 8).
+
+`Trial/Power/Axioms/RoughSoftWaitRecurrence.lean` (namespace
+`SafeAgents.TwoRates.RoughSoftWaitRecurrence`) formalizes the five-field backward recurrence above
+and proves the `β < η` bound with the explicit constant `2 + g` in place of the displayed `C`:
+`releaseLoss_step_le`, `lossRatio_step_ge`, `meanWait_le_inv_softFixedLower_rpow`,
+`meanWaitSup_le_softHoldBound_div`, and `meanWait_rate_independentBits_bounded`. Full scope and
+formulas are in `notes/soft-wait-recurrence.md`. The `β > η` growth, convergence and path-space
+claims remain open.
 
 `TwoRatesBindingGain.lean` (namespace `SafeAgents.TwoRates`): a small later loss still makes a
 promise pay. The one-stay promise sum is strictly positive whenever the promised continuation
