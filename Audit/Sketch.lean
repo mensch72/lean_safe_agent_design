@@ -563,6 +563,7 @@ import Trial.Power.Axioms.RoughIndependentBitRepeatedWait
 import Trial.Power.Axioms.RoughIndependentBitSoftWait
 import Trial.Power.Axioms.RoughSoftWaitObstruction
 import Trial.Power.Axioms.RoughSoftWaitContraction
+import Trial.Power.Axioms.RoughSoftWaitBoundary
 import Trial.Power.Axioms.RoughSoftWaitStationary
 import Trial.Power.Axioms.RoughSoftWaitLimits
 import Trial.Power.Axioms.RoughSoftWaitRecurrence

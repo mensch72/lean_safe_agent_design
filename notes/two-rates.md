@@ -441,12 +441,20 @@ exponential lower-bound theorem in `b` must therefore specify its horizon growth
   an aggregate inequality under explicit hypotheses **[Lean]**. The always-release stock reading
   that withheld power remains “on paper” is **[by hand]**, not a consequence stated by that theorem.
 
+*Boundary `s = 1`.* At `s = 1`, pointwise strict scalar contraction is exactly `2g ≤ 1`, while a
+uniform factor `ρ < 1` exists exactly when `2g < 1` (`strict_contraction_one_iff`,
+`uniform_contraction_one_iff`), with `g = 1/2` as the sharp equality witness; the rate criterion is
+`log 2 < ωr*d`. Under `2g < 1`, mean waits are unbounded over jointly chosen bits and horizons
+(`exists_meanWait_gt_of_boundary_of_two_g_lt`, `exists_meanWait_rate_gt_of_boundary_of_log_lt`);
+the equality case is not decided. See `notes/soft-wait-boundary.md`.
+
 *Still open.* Matching exponential lower and upper bounds in a specified long-horizon regime,
-path-space convergence, `s = 1`, general short-stay bistability, and concrete integration of the
-rule variants with the intended carried-account increments, `OpenHier.hoursScore`/`hours_promise`,
-and present-power and fixed-time metrics. The rule-level existence/uniqueness/promise/failure
-table is now in `notes/soft-wait-limits.md`; it is not that concrete integration. Least-loss plan
-results must not be relabelled as theorems about the repeated robot rule.
+path-space convergence, the boundary equality case `log 2 = ωr*d`, general short-stay bistability,
+and concrete integration of the rule variants with the intended carried-account increments,
+`OpenHier.hoursScore`/`hours_promise`, and present-power and fixed-time metrics. The rule-level
+existence/uniqueness/promise/failure table is now in `notes/soft-wait-limits.md`; it is not that
+concrete integration. Least-loss plan results must not be relabelled as theorems about the
+repeated robot rule.
 
 ### 8.5 Lean declarations and their exact scopes (names last)
 
@@ -465,6 +473,12 @@ results must not be relabelled as theorems about the repeated robot rule.
   `exists_meanWait_gt_of_longStay`, `exists_meanWait_rate_gt_of_longStay`,
   `exists_limitE_linear_tail_of_longStayMargin_pos`, `exists_meanWait_gt_quarter_of_longStay`,
   `not_eventually_exponential_lower_bound_fixed_horizon`, `longStayRho_half_two`.
+* *Boundary `β = η`.* `Trial/Power/Axioms/RoughSoftWaitBoundary.lean`: `phi_one_eq`,
+  `strict_contraction_one_iff`, `uniform_contraction_one_iff`, `strict_contraction_one_half`,
+  `not_uniform_contraction_one_half`, `two_exp_neg_lt_one_iff`,
+  `exists_meanWait_gt_of_uniform_long_of_pos`, `exists_meanWait_gt_of_boundary_of_two_g_lt`,
+  `rateParams_s_eq_one_of_eq`, `rate_boundary_uniform_contraction_iff`,
+  `exists_meanWait_rate_gt_of_boundary_of_log_lt`; scope in `notes/soft-wait-boundary.md`.
 * *Rule limits and portions.* `Trial/Power/Axioms/RoughSoftWaitLimits.lean`:
   `follows_existsUnique`, `meanWaitWithSup_le_exp_of_logOdds_ge`, `meanWaitWith_const_closed`,
   `tendsto_meanWaitWith_const_neg`, `uniform_const_wait_bound_iff`,
