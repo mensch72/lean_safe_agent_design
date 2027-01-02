@@ -235,7 +235,7 @@ variable [Fintype J] {P : Prices S Rb Act J}
 * `P`: the plan and the prices (implicit)
 * `propose`, `hp`, `world`, `hw`: the black box and what follows; no chance is negative
 * `u`, `hu`: the number
-* the other arguments: the number of turns, the memory, the accounts and the situation at the start
+* `n`, `ω`, `m`, `s`: the number of turns, the memory, the accounts and the situation at the start
 
 The result is an inequality. -/
 theorem Prices.guard_mean_nonneg {world : Ω → S → (Rb → Act) → Meas ℝ (Ω × S)}
@@ -260,7 +260,7 @@ of somebody who sees only the situations.
 * `hg`: what the black box does in its own memory does not raise the factor that may still come
 * `hw`, `hw₀`: no chance is negative
 * `u`, `hu`: the number whose mean is taken; it is not negative
-* the other arguments: the number of turns, the memory, the accounts and the situation at the start
+* `n`, `ω`, `m`, `s`: the number of turns, the memory, the accounts and the situation at the start
 
 The result is an inequality. -/
 theorem Told.mean_le (h : Told post world world₀ g) (hp : ∀ ω m s y, 0 ≤ propose ω m s y)
@@ -737,8 +737,7 @@ noncomputable def post (s : Place N) (k : Fin N) : ℝ :=
 
 * `N`: the number of boxes (implicit)
 * `k`: the box
-* `_`: there is nothing to be remembered
-* `s`, `a`: the situation and what the robot does
+* the other arguments: a memory for which there is no use, the situation, and what the robot does
 
 The result is a law. -/
 noncomputable def world (k : Fin N) (_ : Unit) (s : Place N) (a : Unit → Option (Fin N)) :
@@ -958,7 +957,7 @@ much is left in the accounts.
 * `F`, `hF`, `hR`: a fleet; its chances are probabilities, and its books are right for the dearer
   prices
 * `u`: a number whose mean is taken: it can depend on all that has happened
-* the other arguments: the number of turns, the background, what is in the accounts of the cheaper
+* `n`, `ω`, `m`, `s`: the number of turns, the background, what is in the accounts of the cheaper
   checkers, and the situation at the start; no account is overdrawn, and the accounts of the cheaper
   checkers hold at least as much
 
@@ -1004,8 +1003,8 @@ variable [Fintype S] {C : Rb → Type} [∀ i, DecidableEq (C i)]
 /-- **The situations that look the same** to the checker of a robot.
 
 * `S`, `Rb`, `C`: the situations, the robots, what each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `view`: what the checker of each robot sees of a situation
 * `i`, `s`: the robot and the situation
 
@@ -1016,8 +1015,8 @@ def alike (view : (i : Rb) → S → C i) (i : Rb) (s : S) : Finset S :=
 /-- Which situations look the same.
 
 * `S`, `Rb`, `C`: the situations, the robots, what each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `view`: what the checker of each robot sees of a situation (implicit)
 * `i`, `s`, `s'`: the robot and two situations (implicit)
 
@@ -1029,8 +1028,8 @@ theorem mem_alike {view : (i : Rb) → S → C i} {i : Rb} {s s' : S} :
 /-- Each situation looks like itself.
 
 * `S`, `Rb`, `C`: the situations, the robots, what each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `view`: what the checker of each robot sees of a situation
 * `i`, `s`: the robot and the situation
 
@@ -1043,8 +1042,8 @@ that look the same. An action has a price only if it has one in each of them. Th
 
 * `S`, `Rb`, `Act`, `J`, `C`: the situations, the robots, the actions of one robot, the limits, what
   each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `P`: the prices for checkers that see everything
 * `view`: what the checker of each robot sees of a situation
 
@@ -1059,8 +1058,8 @@ variable {P : Prices S Rb Act J} {view : (i : Rb) → S → C i}
 /-- If two situations look the same, then the same situations look like them.
 
 * `S`, `Rb`, `C`: the situations, the robots, what each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `view`: what the checker of each robot sees of a situation (implicit)
 * `i`, `s`, `s'`, `h`: the robot and two situations that look the same
 
@@ -1073,8 +1072,8 @@ theorem alike_eq {i : Rb} {s s' : S} (h : view i s = view i s') :
 
 * `S`, `Rb`, `Act`, `J`, `C`: the situations, the robots, the actions of one robot, the limits, what
   each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `P`, `view`: the prices, and what the checker of each robot sees
 
 The result is a proposition. -/
@@ -1087,8 +1086,8 @@ theorem coarse_asDear (P : Prices S Rb Act J) (view : (i : Rb) → S → C i) :
 
 * `S`, `Rb`, `Act`, `J`, `C`: the situations, the robots, the actions of one robot, the limits, what
   each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `P`, `view`: the prices, and what the checker of each robot sees (implicit)
 * `i`, `s`, `s'`, `h`: the robot and two situations that look the same to its checker
 * `j`, `x`: the limit and the action
@@ -1102,8 +1101,8 @@ theorem coarse_price_eq {i : Rb} {s s' : S} (h : view i s = view i s') (j : J) (
 
 * `S`, `Rb`, `Act`, `J`, `C`: the situations, the robots, the actions of one robot, the limits, what
   each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `[Fintype J]`: finitely many limits
 * `P`, `view`: the prices, and what the checker of each robot sees (implicit)
 * `i`, `s`, `s'`, `h`, `hd`: the robot and two situations that look the same to its checker, with
@@ -1124,8 +1123,8 @@ as `P`, and that depends only on what the checkers see, is at least as dear as `
 
 * `S`, `Rb`, `Act`, `J`, `C`: the situations, the robots, the actions of one robot, the limits, what
   each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `P`, `view`: the prices, and what the checker of each robot sees (implicit)
 * `P'`, `h`: other prices, at least as dear as `P`
 * `hk`, `hp`: they depend only on what the checkers see
@@ -1144,8 +1143,8 @@ theorem asDearAs_coarse {P' : Prices S Rb Act J} (h : P'.AsDearAs P)
 
 * `S`, `Rb`, `Act`, `J`, `C`: the situations, the robots, the actions of one robot, the limits, what
   each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `P`, `view`: the prices, and what the checker of each robot sees (implicit)
 * `hd`: each robot's part of the plan depends only on what its checker sees
 * `h0`: the plan costs nothing
@@ -1164,11 +1163,11 @@ away (see `AsDearAs.same_play`).
 
 * `S`, `Rb`, `Act`, `J`, `C`: the situations, the robots, the actions of one robot, the limits, what
   each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `P`, `view`: the prices, and what the checker of each robot sees (implicit)
-* `C'`, `view'`, `[∀ i, DecidableEq (C' i)]`, `h`: a finer view: what looks the same in it looks the
-  same in the other
+* `C'`, `view'`, `[(i : Rb) → DecidableEq (C' i)]`, `h`: a finer view: what looks the same in it
+  looks the same in the other
 
 The result is that the prices for the coarser view are at least as dear. -/
 theorem coarse_finer {C' : Rb → Type} [∀ i, DecidableEq (C' i)] {view' : (i : Rb) → S → C' i}
@@ -1190,8 +1189,8 @@ checker may have its own view, for example its own coarse level of a hierarchy o
 * `Ω`: what the black box remembers, and what is hidden in the world (implicit)
 * `S`, `Rb`, `Act`, `J`, `C`: the situations, the robots, the actions of one robot, the limits, what
   each checker can see (implicit)
-* `[Fintype S]`, `[∀ i, DecidableEq (C i)]`: finitely many situations; equality of what a checker
-  sees is decided
+* `[Fintype S]`, `[(i : Rb) → DecidableEq (C i)]`: finitely many situations; equality of what a
+  checker sees is decided
 * `[Fintype J]`, `[Fintype Rb]`: finitely many limits and robots
 * `P`, `cand`, `e`, `f`, `hP`: the prices, the candidates, what is counted, the tables; they have
   passed the test
@@ -1315,7 +1314,7 @@ def prices : Prices (Option Bool) Unit Unit Unit where
 /-- What follows: one cellar in a hundred is flooded.
 
 * `s`: the situation
-* `_`: what the robot does
+* the second argument: what the robot does
 
 The result is a list with one law. -/
 def cand (s : Option Bool) (_ : Unit → Unit) : List (FinDist ℚ (Option Bool)) :=
@@ -1325,8 +1324,8 @@ def cand (s : Option Bool) (_ : Unit → Unit) : List (FinDist ℚ (Option Bool)
 
 /-- What is counted: 1 in a flooded cellar, else 0.
 
-* `_`: the only limit
-* `s`: the situation
+* the first argument: the only limit
+* the second argument: the situation
 
 The result is a number. -/
 def harm (_ : Unit) (s : Option Bool) : ℚ := if s = some true then 1 else 0
@@ -1342,8 +1341,8 @@ def fine (j : Unit) (s : Option Bool) : ℚ := if s = none then 1 / 100 else har
 /-- The table for a level that only knows whether the robot is inside, with the greatest risk:
 1/100 outside, 1 inside.
 
-* `_`: the only limit
-* `s`: the situation
+* the first argument: the only limit
+* the second argument: the situation
 
 The result is a number. -/
 def greatest (_ : Unit) (s : Option Bool) : ℚ := if s = none then 1 / 100 else 1

@@ -133,8 +133,9 @@ theorem nextLaw_isProb (hN : N.Ok) (hS : N.Sound) {s : Sit ι St} {a : Ar}
 * `N`, `hN`, `hS`: the hierarchy of models; it is well formed, and its chances are probabilities
 * `s`, `hs`: the situation; the play has not ended
 * `a`, `ha`: what the robots do; where they choose, it is on the menu
+* `s'`: a situation that can follow
 
-The result is a statement on all situations that can follow. -/
+The result is an inequality. -/
 theorem nextLaw_rank (hN : N.Ok) (hS : N.Sound) {s : Sit ι St} (hs : N.ended s = false) {a : Ar}
     (ha : N.Moves s → a ∈ N.base.menuAt s) :
     ∀ s' ∈ (N.nextLaw s a).support, N.base.rank s' < N.base.rank s := by
@@ -217,8 +218,9 @@ theorem Candidates.isProb (hC : N.Candidates C) (k : κ) {s : Sit ι St} {a : Ar
 * `N`, `C`, `hC`: the hierarchy that fixes the situations, and the candidates
 * `k`, `s`, `hs`: a candidate and a situation in which the play has not ended
 * `a`, `ha`: what the robots do; where they choose, it is on the menu
+* `s'`: a situation that can follow
 
-The result is a statement on all situations that can follow. -/
+The result is an inequality. -/
 theorem Candidates.lower (hC : N.Candidates C) (k : κ) {s : Sit ι St} (hs : N.ended s = false)
     {a : Ar} (ha : N.Moves s → a ∈ N.base.menuAt s) :
     ∀ s' ∈ ((C k).nextLaw s a).support, N.base.rank s' < N.base.rank s := by
@@ -510,8 +512,7 @@ variable (T C e d) in
   the principal), the names of the models, of the candidates and of the limits, the states of each
   model (implicit)
 * `T`: the team
-* `[Fintype Rb]`, `[DecidableEq Rb]`, `[Fintype κ]`, `[Nonempty κ]`: finitely many robots and
-  candidates, equality of robots is decided, and there is a candidate
+* `[Fintype κ]`, `[Nonempty κ]`: finitely many candidates, at least one
 * `C`: the candidates
 * `e`: what is counted at the end for each limit
 * `d`: the arrangement: what each robot does in each situation

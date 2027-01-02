@@ -1793,6 +1793,7 @@ import Trial.Rules.FleetChecker
 import Trial.Rules.FleetDomination
 import Trial.Rules.FleetKnowledge
 import Trial.Rules.FleetModels
+import Trial.Rules.FleetTransfers
 import Trial.Rules.HierAccount
 import Trial.Rules.HierAccountDegree
 import Trial.Rules.HierAccountNeeded

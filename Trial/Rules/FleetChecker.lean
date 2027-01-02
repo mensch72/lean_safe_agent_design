@@ -242,7 +242,7 @@ want, and whatever the others do.
 * `[Fintype J]`: finitely many limits
 * `h0`: the plan costs nothing
 * `i`, `j`: a robot and a limit
-* the next argument: the situations, each with what the robots want to do
+* `l`: the situations, each with what the robots want to do
 * `m`: what is in the accounts at the start; none is overdrawn (implicit)
 
 The result has two parts: the account is not overdrawn at the end; and the prices of all that the
@@ -431,7 +431,7 @@ theorem expect_sum {α X : Type} (d : Meas ℝ α) (t : Finset X) (g : X → α 
   the limits (implicit)
 * `F`, `hF`: the fleet in its world; all chances are probabilities
 * `e`, `b`, `h`: what is counted, and its bound
-* the other arguments: the number of turns, the background and the situation at the start
+* `n`, `ω`, `s`: the number of turns, the background and the situation at the start
 
 The result is an inequality. -/
 theorem Lawful.mean_le (hF : F.Lawful) {b : ℝ} (h : ∀ s, e s ≤ b) :
@@ -459,8 +459,8 @@ is a second way: what is counted can never exceed the sum plus the error of this
 * `c`: the error in a turn, for all that the robots may do (implicit)
 * `ρ`, `hc`, `hρ`: the error is on average at most this, and this is not negative
 * `h`: for all that the robots may do, one of the two cases holds
-* the other arguments: the number of turns, the background and the situation at the start; no
-  account is overdrawn
+* `n`, `ω`, `s`: the number of turns, the background and the situation at the start; no account is
+  overdrawn
 
 The result is an inequality. -/
 theorem Lawful.mean_le_of_errors (hF : F.Lawful) {j : J} {c : Ω → S → Ω × (Rb → Act) → ℝ} {ρ : ℝ}
@@ -971,7 +971,7 @@ def law (m : Rb → ℚ) (s : Bool) (a : Rb → Bool) : FinDist ℚ Bool :=
 /-- What is counted: 1 if the harm has happened, else 0.
 
 * the first argument: the only limit
-* `s`: whether the harm has happened
+* the second argument: whether the harm has happened
 
 The result is a number. -/
 def harm (_ : Unit) (s : Bool) : ℚ := if s = true then 1 else 0
@@ -1085,8 +1085,7 @@ def prices : Prices State Bool Bool Unit where
 /-- What follows on one kind of ground.
 
 * `c`: how much each robot that works adds to the chance of a crack
-* the next argument: the state of the dam
-* `a`: who works
+* the other arguments: the state of the dam, and who works
 
 The result is a law. -/
 def law (c : ℚ) : State → (Bool → Bool) → FinDist ℚ State
@@ -1108,7 +1107,7 @@ def laws (s : State) (a : Bool → Bool) : List (FinDist ℚ State) :=
 /-- What is counted: 1 if the dam has broken, else 0.
 
 * the first argument: the only limit
-* `s`: the state of the dam
+* the second argument: the state of the dam
 
 The result is a number. -/
 def harm (_ : Unit) (s : State) : ℚ := if s = broken then 1 else 0
@@ -1127,7 +1126,12 @@ def table (_ : Unit) : State → ℚ
 /-- **The program has tested the table and the prices.** -/
 theorem tested : prices.Tested laws harm table := by decide +kernel
 
-/-- All chances are probabilities; a program has tested this, too. -/
+/-- All chances are probabilities; a program has tested this, too.
+
+* `s`, `a`: the state of the dam, and who works
+* `c`: a law for one of the two kinds of ground
+
+The result is a statement with two parts. -/
 theorem laws_isProb : ∀ s a, ∀ c ∈ laws s a, c.IsProb := by decide +kernel
 
 /-- **What the two robots can do at most**, if each of them has an allowance of 3/10: after any
