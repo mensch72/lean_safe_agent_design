@@ -54,7 +54,7 @@ another point. Please name in each commit message the item below, or the open po
 2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
    (`notes/two-rates.md`, end of Section 4). Lean has only the cost of a delay and the best date in
    a simplified loss.
-   * **Correction (13:15 UTC):** until now this item said that the least-loss plan always uses all
+   * **Correction (12:55 UTC):** until now this item said that the least-loss plan always uses all
      bits on one date and that use in portions does not help. That is false for `η > ζ`. With
      `a = 1/4`, `g = 1/3`, `η = 2ζ`, four bits and two stays, the loss is `317/900` or `652/2025` if
      all bits are used on one date, and `11/36` with two bits in each stay. For `η ≤ ζ` no plan in

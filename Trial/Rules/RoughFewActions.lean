@@ -17,8 +17,10 @@ real `s > 1`.
 * `sharpMenuConstant_le_iff` and `menuMeanBound_iff`: a factor `c` works if and only if
   `1 + 2 · excess (K − 1) s t ≤ c` for all these `t`. So each numerical bound is an inequality in one
   variable.
-* `coeffSum_worstMenu`: the worst menu has one action with the count 1 and `K − 1` equal ones with
+* `le_coeffSum_worstMenu`: the worst menu has one action with the count 1 and `K − 1` equal ones with
   the count `1/t`.
+* `tendsto_sharpMenuConstant`: with many actions the factor tends to `2 s − 1`. How large it is for
+  few actions: `Trial/Rules/RoughFewActionsLog.lean`.
 
 **The proof.** The factor is the greatest sum `∑ |c_a|` of the coefficients
 `c_a = s d_a − (s − 1) n_a`, where `d` and `n` are the weights of the menu with the exponents `−s` and
@@ -556,9 +558,9 @@ theorem sharpMenuConstant_le_iff {K : ℕ} (hK : 2 ≤ K) {s c : ℝ} (hs : 1 < 
 * `c`: a factor (implicit)
 * `hs`: the exponent is greater than 1
 
-If the counts of the actions are wrong by a factor of at most `b`, the tilted mean over each menu of
-at most `K` actions is wrong by a factor of at most `b^c`, for all `b` (`MenuMeanBound`), if and only
-if `1 + 2 · excess (K − 1) s t ≤ c` for all `t` between 0 and 1. -/
+If the counts of the actions are wrong by at most `b` bits, the tilted mean over each menu of at most
+`K` actions is wrong by at most `c b` bits, for all `b` (`MenuMeanBound`), if and only if
+`1 + 2 · excess (K − 1) s t ≤ c` for all `t` between 0 and 1. -/
 theorem menuMeanBound_iff {K : ℕ} (hK : 2 ≤ K) {s c : ℝ} (hs : 1 < s) :
     MenuMeanBound (Fin K) K s c ↔ ∀ t ∈ Set.Ioo (0 : ℝ) 1, 1 + 2 * excess (K - 1) s t ≤ c :=
   (menuMeanBound_fin_iff_sharpMenuConstant_le (by omega) hs.le).trans
