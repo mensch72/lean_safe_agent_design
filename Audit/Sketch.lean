@@ -2157,6 +2157,7 @@ import Trial.Rules.RoughCapFourFourFiveTighterM3NextNext
 import Trial.Rules.RoughCapFourFourFiveTighterM4Next
 import Trial.Rules.RoughCapFourFourFiveTighterM5NextNext
 import Trial.Rules.RoughCapFourFourFiveTighterM6NextNext
+import Trial.Rules.RoughCapFourFourFiveTighterM6NextNextNextM1
 import Trial.Rules.RoughCapFourFourFiveTighterM8
 import Trial.Rules.RoughCapFourFourFiveTighterM9
 import Trial.Rules.RoughCapFourFourOrdered

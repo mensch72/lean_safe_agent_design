@@ -1241,6 +1241,8 @@ relationship between the two gammas narrowly?"
   `12644323481943/8926369080553`.
   `RoughCapFourFourFiveTighterM6NextNext.lean`: four-action exponent-five cap refined to
   `291231425574823/205597333558331`.
+  `RoughCapFourFourFiveTighterM6NextNextNextM1.lean`: four-action exponent-five cap refined to
+  `3402536468532253/2402049929482911`.
   `RoughCapFourFourSixCap.lean`: first four-action exponent-six cap `77/50`.
   `RoughCapFourFourSixGlobalMajorantM8.lean`: four-action exponent-six cap tightened to
   `38459/25000`.
