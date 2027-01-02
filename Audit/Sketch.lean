@@ -2081,6 +2081,7 @@ import Trial.Rules.RoughMenuConditions
 import Trial.Rules.RoughMenuDerivative
 import Trial.Rules.RoughMenuGeneralLeast
 import Trial.Rules.RoughMenuLeastBounds
+import Trial.Rules.RoughMenuLeastPace
 import Trial.Rules.RoughMenuMismatch
 import Trial.Rules.RoughMenuMismatchQuantitative
 import Trial.Rules.RoughMenuNormalize
