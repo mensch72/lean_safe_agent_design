@@ -2681,41 +2681,43 @@ under the team hypotheses; this is not an exact whole-play characterization of a
 Theorems: `personLoss_not_positive_iff`, `all_personLoss_not_positive_iff`,
 `team_zero_allowance_person_ge`.
 
-**Power that others or the fleet could take (task 4, in part).** Question: can an account notice
-what others could do, and can it bound capture? For a finite nonempty family `M κ` on a common
-frame, paying the greatest charge over `κ` gives
-`(1 − A_h) (M κ).V (OpenHier.keepTo d) h s ≤ (M κ).realV (Team.spent f) (Team.lots f) h s m` for
-every `κ` and `h`, with `A_h = ∑_i u_ih m_ih`. If every conduct has this share, then for
-`A_h ≤ 1` and `0 ≤ t ≤ 1`,
-`(1 − A_h) [t min_κ plan_κ + (1 − t) plan_κ₀] ≤ t min_κ real_κ + (1 − t) real_κ₀`. For a fixed
-capture set, a worst capture value `N_F` and payment of its rises give
-`endMem harmEnd ≤ N_F(s) + ∑_i u_ij m_ij`; here `endMem harmEnd` means
-`T.hier.endMem (fun m s _ => Team.spent f m s) (Team.lots f) (T.robot o).harmEnd s m`. If
-worst-policy witnesses exist for all capture sets and the uniform charge is paid, the same
-account term covers each `F` with `card F ≤ n`, with `N_F` evaluated for that `F`. The first
-result is for a fixed finite family and a finite worst/expected mixture; the capture result
-assumes `WorstCapture` and compares at a fixed starting situation. The capture witness is not
-constructed here, and neither result proves the whole-play bound for a history-dependent
-takeover time. The door example has ordinary and blocked values `1` and `0` at the last door on
-the same frame, and, writing `V₀` and `V₁` for the two `realV` values, the identity
-`V₀ − ((1 − p)V₀ + pV₁) = p(V₀ − V₁)` is an average of two hierarchies for real `p` (with
-`0 ≤ p ≤ 1` for a chance reading). At `p = 0` the expected value is `V₀`; if `V₀ ≥ 0` and
-`V₁ = 0`, then `min V₀ V₁ = 0`. The one-hierarchy blocking construction in
-`SafeAgents.FleetDominationOneHierarchy` gives `blockingDoors ζ` with `true` for hand-over and use
-and lottery `blockChance p`; for a chance reading take `0 ≤ p ≤ 1`. At the last choice
-`doorState 1 c up`, the expected loss is `1 − (1−p)^ζ`, exactly `p` at `ζ = 1` and zero at
-`p = 0`. Sure blocking attains the least `realV = 1` at that same last choice, with worst power
-zero. The one-robot Team wrapper with zero payments has the same last-choice proportional loss
-and zero worst real power. A literal `realV = 0` contradicts `OpenHier.Sound`, so the result is
-zero power, not zero value. The remaining open points are capture existence and history-dependent
-takeover, not this one-hierarchy example. Theorems: `person_ge_all_conduct`, `mixedValue_ge`,
-`captureValue_accounts`, `fleetValue_accounts`, `takeover_le_captureValue`,
-`doors_blocking_values`, `expectedRealV_loss`, `expectedRealV_at_zero`, `worstRealV_eq_zero`,
-`blockingDoors`, `blockingDoors_sound`, `blockChance_laws`, `expected_loss_general`,
-`expected_loss_proportional`, `realV_expected_loss_proportional`, `expected_loss_zero`,
-`realV_expected_loss_zero`, `personLoss_blockChance`, `realV_blockChance_one_last`,
-`realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`,
-`teamRealV_expected_loss_proportional`, `teamRealP_worst_eq_zero`, `realV_ne_zero_of_sound`.
+**Power that others or the fleet could take (task 4 of the report on fleets).** *Question.* The
+fleet can give a group the means to rule over everybody else, or gather such means itself. As long
+as nobody is expected to use them, nobody's power falls, and no account pays. Which account notices?
+
+*Others.* Let `κ` run over a finite list of what the group may do, and let `V^κ_h` be the number
+behind the power of person `h` if it does `κ`. If each robot pays the greatest of its charges over
+all `κ`, then, whatever the group does,
+
+`(1 − A_h) · V^κ_h(plan) ≤ V^κ_h(really)`, with the sum `A_h` of the allowances for `h`.
+
+So the same holds for the worst of the `V^κ_h`, and for a mixture of the worst and one expected case
+(if `A_h ≤ 1`). *Example.* A robot hands over the key to the last of several doors. If it is used
+with the chance `p`, a person loses `1 − (1 − p)^ζ` of the number for this door: nothing for
+`p = 0`. In the worst case no power is left.
+
+*Robots that somebody takes over.* These do what they like, and it is open when it happens and to
+which robots. **The limits on harm do not protect against this.** It costs nothing to build
+something that is dangerous only in the wrong hands: one robot sets a trap, which is free; another
+one is taken over; and the harm is sure, although all accounts are empty. The remedy is a second
+number for each harm: how likely is it if somebody takes over robots in the worst way, now or later,
+while all others keep to the plan? If each robot pays for what it adds to this number, the harm is
+at most as likely as the number says on the first day, plus the allowances of the robots that were
+not taken over. So the fleet does not become more dangerous with time.
+
+* It has to be said beforehand which robots may be taken over together, for example at most two. If
+  all have the same weak point, these are all robots, and no account lowers the number.
+* If it is known who will be taken over, the first day is the worst one. If not, somebody can wait
+  until it is clear who will be useful. This helps by at most the number of the largest sets, and
+  with two robots it can help by the factor 2.
+* The number can be computed backwards from the models, it is not exaggerated, and there are prices
+  for it that a small program can test.
+* Not covered: robots that are won back, and more robots than planned for.
+
+*Theorems:* `person_ge_all_conduct`, `mixedValue_ge`, `expected_loss_general`
+(`Trial/Rules/FleetDomination.lean`); `Trap.cheap_harm`, `Prices.TestedAgainst.harm_le`,
+`Wait.harm_sure` (`FleetCapture.lean`); `Team.CoversAgainst.harm_le`, `Team.seized_attained`,
+`Team.worstSeized_first_day`, `Team.worstSeized_le_sum` (`FleetCaptureModels.lean`).
 
 **Births and deaths** (`Trial/Rules/HierOwed.lean`, `HierBirthsReal.lean`; batch 143). The account
 of a person is silent before the birth: nothing can be taken from somebody who has no waypoint yet

@@ -260,23 +260,18 @@ behave as the robot expects.
 * *Definitions:* `WayModel`, `WayModel.aimQ` (`SafeAgents/Power/Compound.lean`); `WayModel.Sound`
   (`SafeAgents/Power/CompoundSound.lean`).
 
-**The worst that the others may do, in the fleet account.** Is power what a person has when
-others follow the expected behaviour, or what remains when they do the worst? A second reading
-replaces the value in a fixed hierarchy `M κ` by `V^worst_h(s) = min_κ V^κ_h(s)` over a finite
-nonempty set of conducts, and optionally uses `t V^worst_h + (1 − t) V^{κ₀}_h` for `0 ≤ t ≤ 1`.
-If every conduct satisfies `(1 − A) V^κ_plan ≤ V^κ_real`, then
-`(1 − A) V^worst_plan ≤ V^worst_real` for `A ≤ 1`, and the same mixture inequality holds. This
-is an additional reading of power, not a claim that the published metric already takes this
-minimum; the fleet result still assumes the listed family and its account hypotheses, and the
-separate capture-existence and history-dependent takeover questions remain open. The one-hierarchy
-blocking example is `SafeAgents.FleetDominationOneHierarchy.blockingDoors`, with chance-`p`
-lottery `blockChance`, expected loss `1 − (1−p)^ζ`, and least `realV = 1` with worst power zero
-(`realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`; zero `realV` is
-incompatible with `OpenHier.Sound`). Definitions and theorem names: `FleetDomination.worstValue`,
-`FleetDomination.mixedValue`, `FleetDomination.person_ge_all_conduct`,
-`FleetDomination.mixedValue_ge`, `FleetDominationOneHierarchy.blockingDoors`,
-`expected_loss_general`, `realV_blockChance_one_isLeast`,
-`realP_blockChance_one_worst_eq_zero`.
+**The worst that the others may do.** Is power what a person has if the others do what is expected
+of them, or what is left if they do the worst? The metric takes the first. The second reading
+replaces `V_h` by `min_κ V^κ_h`, where `κ` runs over a finite list of what the others may do, and a
+mixture `t · min_κ V^κ_h + (1 − t) · V^κ₀_h` lies between the two. The difference is great where
+somebody has got the means to block everybody else and is not expected to use them: then power in
+the first reading has not changed, and in the second one nothing is left.
+
+* *In Lean:* The promise of the rule within limits holds in each of these readings, if each robot
+  pays the greatest charge over the list (`notes/proposed-rule.md`, Section 9.9).
+  `FleetDomination.person_ge_all_conduct`, `FleetDomination.mixedValue_ge`; the example:
+  `realP_blockChance_one_worst_eq_zero` (`Trial/Rules/FleetDomination.lean`).
+* *Definitions:* `FleetDomination.worstValue`, `FleetDomination.mixedValue`.
 
 **How the models of the hierarchy work together.** A situation is a chain of current states, the
 finest model first. Only the finest model moves. When it ends, the next state of the coarser model

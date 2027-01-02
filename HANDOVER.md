@@ -113,7 +113,7 @@ wrong, what is blocked). All lines up to 18:20 UTC are read; they are now at the
   (`isGreatest_optV_fixedPathValue`). Open: rules that read the past, endless plays, exchange.
 - `BracketTreeRoot.lean`, `FamilyCountAggregation.lean`: P05, one half of the tree identity at the
   root (`coarseGamma_le_gamma_treeView_root`); counts of linked models as suprema of finite sums
-  (`countFamily_value_eq_iSup`). Open: the other half, spliced models, models that overlap in part.
+  (`countFamily_value_eq_iSup`). Open: the other half, spliced models, models that overlap partly.
 - `IndependentBitsOneDateGlobalCounterexample.lean`: P26, at `θ = 2` two dates beat every single
   date (`not_global_oneDate_reduction_theta_two`). Open: `0 ≤ θ ≤ 1`.
 - `UncertainAggregateRandomEdge.lean`, `UncertainAggregateRandomCoupled.lean`: P14, the time rule of

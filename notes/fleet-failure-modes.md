@@ -26,21 +26,23 @@ and steering have promises of the same kind (Section 3). So the approach fails i
 condition is false, or the limits do not measure what matters.
 
 **Seven failures are grave, and mathematics can do something about each of them.** Since this report
-was first written, it has done so for 1, 5, 6 and 7, and for the main part of 2 and 3. Failure 4 is
-open.
+was first written, it has done so for all seven.
 
 1. The part of a robot that proposes actions follows other aims, or knows more than the part that
    checks them (tasks 1, 2; done). Other aims alone do no harm beyond the allowances. Each bit that
    the robot knows and the checker does not can double the harm, unless the prices are the greatest
    ones over all that the robot may know.
 2. People come to depend on the fleet. Then the limit on power itself speaks against a stop order
-   (task 3; done in the main part). If all prices are measured from "off", a stop order costs
-   nothing, and nobody is worse off than with a fleet that was never on.
+   (task 3; done). If all prices are measured from "off", a stop order costs nothing, and nobody is
+   worse off than with a fleet that was never on.
 3. The fleet gives a small group the means to rule over everybody else, or it gathers such means
-   itself. As long as the model does not expect anybody to use them, no account pays (task 4; done
-   in part). The remedy: each robot pays for the worst that could be done with them.
+   itself. As long as the model does not expect anybody to use them, no account pays (task 4; done).
+   The remedy: each robot pays for the worst that could be done with them. Then it does not matter
+   when somebody takes over robots: a harm is at most as likely as under the worst plan for this
+   that could be made on the first day, plus the allowances.
 4. Thousands of robots fail at the same moment, because they share one model. Limits on single harms
-   say next to nothing about that (task 5).
+   say next to nothing about that (task 5; done). "At least `k` persons at once" has to be on the
+   list of harms itself, and groups of robots must not share their errors.
 5. One lying robot, evidence that is counted twice, or a world that somebody made up misleads the
    whole fleet (task 6; done). Among `2f + 1` robots `f` liars do no harm, and a made-up world does
    none if each action pays its full price in each world.
@@ -59,8 +61,9 @@ are right, that the list of harms is complete, that every robot is registered, t
 orders cannot be forged, and who sets the allowances and oversees the overseers. The theorems say
 how good each of these has to be (Section 5).
 
-**What to do.** Twelve tasks with exact statements (Section 7). Nine are done. Left are task 5 and
-parts of tasks 3 and 4.
+**What to do.** Twelve tasks with exact statements (Section 7) are done. A second round of seven
+tasks follows there. Among them: what a robot keeps secret costs people power; an alarm that turns
+any error of a model into either a warning or little harm; what the limits cost.
 
 ## 2. The conditions of the theorems
 
@@ -122,6 +125,8 @@ stand with the tasks in Section 7.
 | *One person and a crowd.* If only the sum over all persons is limited, one person can lose everything as soon as enough others gain a little. With an account for each person this cannot happen. If these accounts are empty, everybody has a veto. | `exp_crowd_nonrise_iff`; `team_zero_allowance_person_ge`, `all_personLoss_not_positive_iff` |
 | *When single charges add up.* Charges "given what the others do" cover the damage of all together exactly if harms reinforce each other, charges "from where we stand" exactly if harms saturate. The charges by an arrangement always cover it. | `coversGiven_iff_supermodular`, `coversHere_iff_submodular`; `coversArranged_always` |
 | *Power that a group could take.* Let each robot pay its greatest charge over all that the group may do, on a finite list. Then, whatever the group does, each person keeps the share `1 − ∑_i A_ih` of what they would have under the plan with the same conduct of the group. | `person_ge_all_conduct`; with a share for the worst case: `mixedValue_ge` |
+| *Robots that somebody takes over,* at any moment and by what has happened so far. With the usual accounts the harm can then be sure, though nobody has paid anything. Let each robot also pay for what it adds to a second number: the chance of the harm if somebody takes over robots in the worst way, now or later, while all others keep to the plan. Then the harm is at most as likely as this number says on the first day, plus the allowances of the robots that were not taken over. | `Trap.cheap_harm`; `Prices.TestedAgainst.harm_le`, `Team.CoversAgainst.harm_le` |
+| *Who waits can do more.* If it is not known beforehand which robots will be taken over, this number can be greater than what any of the possible sets can do from the first day on, but at most as many times as there are largest sets. | `Wait.harm_sure`; `Team.worstSeized_le_sum`, `Team.worstSeized_first_day` |
 
 ### 3.5 Steering
 
@@ -155,31 +160,28 @@ has to deliver it (Section 5); **other**: it needs other solutions. The lists of
    calls it domination: others *can* interfere, whether they do or not. The gap is closed if each
    robot pays its greatest charge over all that the group may do. For listed harms it is closed
    anyway, since the promise holds for the worst that people may do. **[normative]** which groups.
-3. **Power that the fleet itself could take** (proved in part; task 4). Year by year the robots
-   gather tools, rights and knowledge. Nobody's power falls, since nobody expects them to misuse
-   these things. But if some robots are taken over, or have learnt other aims, this decides how much
+3. **Power that the fleet itself could take** (proved; task 4). Year by year the robots gather
+   tools, rights and knowledge. Nobody's power falls, since nobody expects them to misuse these
+   things. But if some robots are taken over, or have learnt other aims, this decides how much
    damage they can do. How much that is, is a number like any other, and the common plan does not
-   raise it. So it can have an account of its own.
-4. **Power that hangs on the fleet** (an example; task 3). Year by year the robots take over what
-   people used to do. With the fleet the power of people rises, and what they could do without it
-   disappears. No limit on power notices, until somebody wants to switch the fleet off (entry 36).
-   An account that is measured from "off" pays for it each year.
+   raise it. So it has an account of its own, and then it does not grow with time. What is asked: it
+   has to be known how many robots can be taken over together. If all have the same weak point, it
+   is all of them, and no account lowers the number.
+4. **Power that hangs on the fleet** (proved in an example; task 3). Year by year the robots take
+   over what people used to do. With the fleet the power of people rises, and what they could do
+   without it disappears. No limit on power notices, until somebody wants to switch the fleet off
+   (entry 36). An account that is measured from "off" pays for it each year.
 5. **Power on paper** (shared). Options count although people do not know of them, do not understand
    them or never learnt to use them. The metric can read what people believe (`powerUnderCredence`,
    `notes/example-mind.md`), but somebody has to find out what they do believe.
-6. **Wishes that suit the robot** (open, later). A robot that helps people to get what they want has
-   a reason to make them want what is easy. The limits do not read wishes, so they are not deceived.
-   The help is.
+6. **Wishes that suit the robot** (open; task 18). A robot that helps people to get what they want
+   has a reason to make them want what is easy. The limits do not read wishes, so they are not
+   deceived. The help is.
 7. **A harm that nobody listed**, or one that comes after the end of the model's time (shared).
    The value at the end has to contain what comes later. No theorem can show that a list is
-   complete. **Checked for the first half** (`missing_harm_counterexample`): there is a finite
-   one-robot fleet satisfying every `WholeFleet.Delivered` hypothesis, with empty accounts, zero
-   prices, zero model error, zero checker slips and no causes, whose checker admits the proposed
-   action; in one turn the listed harm has probability `0` and its complete bound is attained at
-   `0 = 0`, while an unlisted harm has probability `1` and `unlisted_harmNext_eq_one_iff` locates
-   it exactly at `a = true`. The example isolates an incomplete list, not hidden information or a
-   wrong model; a separate witness for harm after the model's terminal horizon is still open.
-8. **Harm in crumbs** (proved over robots and steps; task 5 over persons). A harm is divided among
+   complete. In an example all conditions of Section 5 hold and the listed harm is impossible, while
+   another one happens for sure (`missing_harm_counterexample`).
+8. **Harm in crumbs** (proved; over persons: task 5). A harm is divided among
    robots, steps or persons until each part is too small to be noticed. Over robots and steps the
    accounts add it up (`Team.Covered.sum_le`). Over persons they do so only if the list says
    "somebody" or "how many", and not only "this person".
@@ -208,7 +210,7 @@ has to deliver it (Section 5); **other**: it needs other solutions. The lists of
     each action is as dear as in its worst case.
 14. **People are not as expected** (proved for harm; shared for the rest). They trust the robots too
     much, resist them or exploit them.
-15. **The fleet changes the world that its models describe** (open, later). The models were learnt
+15. **The fleet changes the world that its models describe** (open; task 15). The models were learnt
     before the fleet was there. A forecast on which all robots act can make itself true or false
     (Perdomo et al. 2020), and robots that react to each other can drive each other into a crash.
 16. **A better model comes** (proved; task 8). All tables change, and the promise speaks of the old
@@ -224,10 +226,12 @@ opens new ways to fail.
 17. **The same evidence counts twice** (proved; task 6). Two robots report what they have from one
     source, or each one reads it off what the other does, and all follow (Bikhchandani et al. 1992).
     Reports that may hang together can be averaged, but not multiplied.
-18. **The same error in all** (task 5). One shared model can be better on average than a thousand
-    separate ones. But when it is wrong, it is wrong everywhere at once. Kleinberg and Raghavan
-    (2021) show that even a better common model can make the decisions of all together worse. And
-    separate teams make the same mistakes more often than by chance (Knight and Leveson 1986).
+18. **The same error in all** (proved: what sharing does, and what separate groups gain; task 5).
+    One shared model can be better on average than a thousand separate ones. But when it is wrong,
+    it is wrong everywhere at once. Kleinberg and Raghavan (2021) show that even a better common
+    model can make the decisions of all together worse. And separate teams make the same mistakes
+    more often than by chance (Knight and Leveson 1986). If groups of robots do not share their
+    errors, a failure of many at once becomes rare, and a failure of a few becomes more frequent.
 19. **One broken or lying robot** changes the tables of all (proved; task 6). If at most `f` robots
     lie, `2f + 1` reports are enough: the fleet pays the `(f + 1)`-th largest price.
 20. **A world that somebody made up** (proved; task 6). A robot hears of a world in which doing
@@ -245,12 +249,14 @@ opens new ways to fail.
     left out can double the harm, also if all accounts are empty (`Boxes.attained`). There are two
     ways out: the checkers are told what the robots are told, or the prices are the greatest ones.
     For the second somebody has to list what the robots may know.
-23. **Everybody tries it once** (proved; task 6 in part). A thousand robots each try the same risky
-    thing because nobody passes on the result. Each trial is paid for, but one would have been
-    enough.
-24. **Talk that nobody can follow, and knowledge about people** (other; task 4 in part). Whoever
-    knows what I want can block me. If what a group could do with such knowledge is on the list of
-    its conducts, entry 2 covers it. Nothing is proved about messages that overseers cannot read.
+23. **Everybody tries it once** (proved; trials in stages: task 19). A thousand robots each try the
+    same risky thing because nobody passes on the result. Each trial is paid for, but one would have
+    been enough.
+24. **Talk that nobody can follow, and knowledge about people** (other; tasks 4 and 13 in part).
+    Whoever knows what I want can block me. If what a group could do with such knowledge is on the
+    list of its conducts, entry 2 covers it. What a robot keeps secret also makes people less sure
+    of what they can reach, and that costs them power (task 13). Nothing is proved about messages
+    that overseers cannot read.
 
 ### 4.4 Many robots act at once
 
@@ -290,7 +296,7 @@ opens new ways to fail.
     Whoever looks at `k` of `N` robots finds the one that is broken with the chance `k/N`.
 35. **A fleet that survives faults survives orders** (proved; task 7). If it does not matter what
     ten robots do, it does not matter either what an overseer tells ten robots.
-36. **A stop order costs too much** (proved in the main part; task 3). In the rule with the own
+36. **A stop order costs too much** (proved; task 3). In the rule with the own
     present level as the reference, the price of obeying is the power that depends on the fleet. If
     the prices are measured from "off", a stop order costs nothing. (Hadfield-Menell et al. 2017
     study when a robot lets itself be switched off because it is unsure what people want.)
@@ -329,7 +335,8 @@ opens new ways to fail.
 46. **Influence slips away** (task 3 in part; other). People keep their options but are no longer
     needed for work, for the state or for culture, and with that they lose the means to change the
     course (Kulveit et al. 2025).
-47. **Those with fewer limits win** (other). Limits cost help. Owners who leave them out gain.
+47. **Those with fewer limits win** (other). Limits cost help; how much, asks task 17. Owners who
+    leave them out gain.
 48. **Who decides?** (**[normative]**, other) About the persons who count, the harms on the list,
     the allowances, the overseers, and the day on which a fleet is switched on.
 
@@ -340,10 +347,11 @@ Let `N` robots with checkers act for `n` steps. Then a listed harm has at most t
 
 `f + A + G + J + n·(δ + σ + N·ε·b) + ∑_c P(c)`.
 
-Here `f` is its chance under the common plan. Each of the other terms is owed by somebody. Take
-10,000 robots and a year with 100,000 steps, and let one disaster have at most the chance 0.001 in
-this year beyond `f`. The table says how good each part has to be if it may use up all of this
-alone. In truth all of them have to share it.
+Here `f` is its chance under the common plan. If robots may be taken over, `f` is the number for the
+worst plan to do so, as it stands on the first day (`Prices.withSeized_step`; entry 3). Each of the
+other terms is owed by somebody. Take 10,000 robots and a year with 100,000 steps, and let one
+disaster have at most the chance 0.001 in this year beyond `f`. The table says how good each part
+has to be if it may use up all of this alone. In truth all of them have to share it.
 
 | condition | what has to be delivered | term | how good | by whom or what | does a failure show? |
 |---|---|---|---|---|---|
@@ -525,7 +533,7 @@ time, the losses add up. Accounts have to be carried over (`Series`).
 counterexample; (b) for one robot, with the exact condition on the three numbers; and (c) is an
 example with a page.
 
-**Done in the main part, [Lean]:** `Trial/Rules/FleetOff.lean`.
+**Done, [Lean]:** `Trial/Rules/FleetOff.lean`.
 
 - (a) *A stop at any moment.* All four promises hold for a fleet that is off from the moment on that
   a rule names, if the rule reads the situations so far (`PublicStop.promise`). For harms it may
@@ -535,30 +543,16 @@ example with a page.
 - (b) *The own level as the reference.* `own_stop_explicit_iff` is the exact equation for the levels
   that fit. With the numbers of the example three behaviours fit (`report_three_solutions`), and the
   one with the greatest level obeys with at most the chance 1/50000
-  (`report_greatest_rarely_obeys`). More generally two behaviours exist for some assistance value
-  exactly when `b` exceeds the closed slope threshold `slopeThreshold η d`
-  (`exists_two_own_iff_threshold_lt`, `exists_two_own_at_iff`), with explicit three-solution example
-  `explicit_three_solutions`.
-- (c) *Levels that drift apart.* **Formula:** for yearly goals `G` and waiting time `w`, the
-  actual one-year hierarchy has `P = logb₂(1 + e^(-w)G)`,
-  `VL = (1 − e^(-1))/(1 + e^(-w)G) + e^(-1)` and `L = −logb₂(VL)`. Effort and forgetting are
-  `G_(y+1) = G_y + effort` and `F_(y+1) = 1 + forget*(F_y − 1)`. **Answer:** in the combined
-  `fleetGoalYears initial effort offInitial forget wait` model, `1 ≤ initial` and `effort > 0`
-  make the actual fleet Series level strictly rise, while `1 < offInitial` and
-  `0 < forget < 1` make the never-on comparison level strictly fall. Under these hypotheses the
-  own-present charge is zero and the off-reference charge is positive. The carried account
-  obeys `A_(y+1) = max 0 (A_y − charge_y)`, `Series.fill` is exactly this update, and
-  `A_0 ≤ (Σ_(k<y) charge_k) + A_y`. The earlier scalar construction is retained. The checked
-  concrete instance has fleet parameters `(initial, effort, offInitial, forget, wait) =
-  (3, 1, 2, 1/2, 0)` and never-on parameters `(initial, forget, wait) = (2, 1/2, 0)`. *Names:*
-  `goalHier_P_start`, `goalHier_VL_start_eq`, `goalHier_L_start_eq`, `growingGoals_rises`,
-  `forgettingGoals_falls`, `fleetGoalYears_level_rises`, `neverOnGoalYears_level_falls`,
-  `fleetGoalLevels_ownCharge_zero`, `fleetGoalLevels_offCharge_pos`,
-  `goalYearSeries_fill_carriedGoalAccount`, `initial_le_sum_add_carriedGoalAccount`,
-  `concrete_multiYear_model`, `fleetYears_level_rises`, `offYears_level_falls`,
-  `yearSeries_fill_carriedAccount`.
-- *Left:* none for task 3; the yearly hierarchies are separate finite plays linked by the carried
-  account, not one infinite hierarchy.
+  (`report_greatest_rarely_obeys`). In general, for some strength of the help at least two
+  behaviours fit exactly if `b` exceeds a threshold that depends on `η` and on the power at stake
+  (`exists_two_own_iff_threshold_lt`).
+- (c) *Levels that drift apart.* An example over any number of years, each of them a short play of
+  its own. With the fleet the weighted number of goals within reach grows by the same amount each
+  year. Without it the part above 1 shrinks by the same factor each year, because people forget. So
+  the level with the fleet rises, and the level without it falls (`fleetGoalYears_level_rises`,
+  `neverOnGoalYears_level_falls`). A limit that is measured from the own present level charges
+  nothing. One that is measured from "off" charges something each year, and the account is carried
+  over (`fleetGoalLevels_ownCharge_zero`, `fleetGoalLevels_offCharge_pos`, `fleetGoalYears_fine`).
 
 ### Task 4. Power that others could take away
 
@@ -594,47 +588,37 @@ and `N` at the moment of the take-over is the harm that follows.
 which names "the worst that the others may do" as another reading of power, and Section 9.9 of
 `proposed-rule.md`. This may be the most important gap of the metric itself.
 
-**Done, [Lean]:** `Trial/Rules/FleetDomination.lean`, `Trial/Rules/FleetCapture.lean` and `Trial/Rules/FleetCaptureModels.lean`.
+**Done, [Lean]:** `Trial/Rules/FleetDomination.lean`, `FleetCapture.lean`,
+`FleetCaptureModels.lean`.
 
-- (a) *Example.* If two hierarchies, one with and one without the block, are mixed with the chance
-  `p`, a person loses `p·(V₀ − V₁)` on average, and nothing for `p = 0` (`expectedRealV_loss`,
-  `expectedRealV_at_zero`). In the worst case nothing is left (`worstRealV_eq_zero`; with two doors
-  `doors_blocking_values`).
-- (b) *A group with a finite list of conducts.* Let each robot pay the greatest charge over the list
-  (`groupCharge`). Then for each conduct `κ` and each person `h`
-  `(1 − A_h)·V_plan^κ(h) ≤ V_real^κ(h)` with `A_h = ∑_i A_ih` (`person_ge_all_conduct`). The
-  hierarchies `M_κ` have to agree in their frame: which situations there are, and who moves
-  (`SameFrame`).
-- (c) With the share `t` for the worst case and `1 − t` for one expected conduct the same holds for
-  the mixture, if `0 ≤ t ≤ 1` and `A_h ≤ 1` (`mixedValue_ge`).
-- (d) *Captured robots.* The plan does not raise `N` on average (`keeps_captureValue`). If the
-  robots pay for its rises, the harm that the fleet itself does is at most `N(s₀)` plus the
-  allowances (`captureValue_accounts`; for all `F` with at most `n` members `fleetValue_accounts`).
-  In each fixed situation `N` bounds the harm after a take-over (`takeover_le_captureValue`). An
-  example with two robots: one arms, and nothing happens if both are off from then on
-  (`armOnce_harm`). But whoever then takes over the other one does the harm for sure
-  (`trigger_capture_armed`).
-- (a) *Inside one hierarchy.* **Answer and formula:** `blockingDoors ζ` is sound for `ζ > 0`.
-  For a chance reading take `0 ≤ p ≤ 1`. At the last choice `doorState 1 c up`,
-  `V_noBlock − V_blockChance p = 1 − (1−p)^ζ`; this is exactly `p` at `ζ = 1` and zero at
-  `p = 0`, and the one-step account share is `p/2` at `ζ = 1`. Sure blocking has `realV = 1`,
-  is least among lawful lotteries at that same last choice, and has worst `realP = 0`. The
-  one-robot Team wrapper with zero payments has the same last-choice loss `p` at `ζ = 1` and
-  worst real power zero. Soundness gives `realV ≠ 0`, so the worst case is zero power, not zero
-  value. *Names:* `blockingDoors_sound`, `blockChance_laws`, `expected_loss_general`,
-  `expected_loss_proportional`, `realV_expected_loss_proportional`, `expected_loss_zero`,
-  `realV_expected_loss_zero`, `personLoss_blockChance`, `realV_blockChance_one_last`,
-  `realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`,
-  `teamRealV_expected_loss_proportional`, `teamRealP_worst_eq_zero`, `realV_ne_zero_of_sound`.
-- (d) *Takeover at any moment* (`Trial/Rules/FleetCapture.lean`, `FleetCaptureModels.lean`):
-  the old accounts fail (`Trap.tested_cheap`, `Trap.cheap_harm`); with the table for every set of
-  seized robots and tested prices, the harm is bounded whoever is taken over and when
-  (`Prices.seized_le`, `Prices.TestedAgainst.harm_le`, `Prices.testedAgainst_nobody`,
-  `Prices.withSeized`, `Prices.withSeized_step`). Model hierarchies, exactness, first-day and
-  waiting bounds are `Team.CoversAgainst.harm_le`, `Team.seized_attained`,
-  `Team.worstSeized_first_day`, `Team.worstSeized_le_sum`, `Wait.tested`, `Wait.harm_sure`; the
-  worst capture conduct exists by `Team.exists_worstCapture`. *Left:* none for task 4; winning
-  robots back and more simultaneous takeovers than planned are outside the table.
+- (a) *Example.* A robot hands over the means to block the last of several doors, and they are used
+  with the chance `p`. A person then loses `1 − (1 − p)^ζ` of the number for this door, that is `p`
+  for `ζ = 1` and nothing for `p = 0`. In the worst case no power is left (`expected_loss_general`,
+  `realP_blockChance_one_worst_eq_zero`). If two hierarchies are mixed, one with and one without
+  the block, the loss is `p·(V₀ − V₁)` (`expectedRealV_loss`).
+- (b) *A group with a finite list of conducts.* As stated, if the hierarchies `M_κ` agree in which
+  situations there are and who moves (`person_ge_all_conduct`). (c) As stated, for `0 ≤ t ≤ 1` and
+  `A_h ≤ 1` (`mixedValue_ge`).
+- (d) *Robots that are taken over,* in a stronger form than stated.
+  - *The usual accounts do not protect.* One robot sets a trap, which is free, since by the plan
+    nobody makes it go off. Then the other robot is taken over, and the harm is sure, although all
+    accounts are empty (`Trap.tested_cheap`, `Trap.cheap_harm`).
+  - *With the second table they do.* Somebody may take over robots at any moments, choose them by
+    what has happened, and let them do anything. The harm is at most as likely as the table says on
+    the first day, plus the allowances of the other robots (`Prices.seized_le`;
+    `Prices.TestedAgainst.harm_le`, tested by a small program).
+  - *The table does not exaggerate.* It can be computed backwards from the models, also with several
+    candidates for the true one, and there is an attacker for whom it says exactly what happens
+    (`Team.worstSeized`, `Team.seized_attained`). There are prices for it that a program can test
+    (`Team.exists_coversAgainst`). And the worst conduct that `FleetDomination.lean` assumes always
+    exists (`Team.exists_worstCapture`).
+  - *First day or later?* If one of the sets of robots that may be taken over contains all others,
+    the number is what this set can do from the first day on (`Team.worstSeized_first_day`). If not,
+    who waits can do more: with two robots, each of which can do harm with the chance 1/2, somebody
+    who waits does it for sure (`Wait.harm_sure`). The number is at most the sum over the largest
+    sets (`Team.worstSeized_le_sum`).
+  - *Left:* robots that are won back, more robots than planned for, and the power that each person
+    keeps (task 16).
 
 ### Task 5. Many at once
 
@@ -670,11 +654,15 @@ likely.
 `RoughOverlappingShocks.lean`. For `q` put in the promise of Section 3 for one group. *Done when*
 table, bound and comparison are theorems for all `N`, `k`, `G`. *Note:* a new section in
 `proposed-rule.md`, "Which harms belong on the list".
-**Done, [Lean]:** `Trial/Rules/FleetMany.lean` (namespace `SafeAgents.Events.FleetMany`):
-`bounds_of_each_person`, `bounds_of_somebody`, `bounds_of_mean`, `bounds_of_tail` and the
-`*_sharp_*` sharpness laws; `chance_many_groups_le`, `chance_many_victims_le`,
-`chance_many_victims_with_common_le`; `common_mean_lt_indep_iff`, `common_tail_lt_indep_iff`,
-`sharing_tradeoff_two`, `sharing_thousand`; Team corollary `team_endMean_tail_le_div`.
+**Done, [Lean]:** `Trial/Rules/FleetMany.lean`.
+
+- (a) Each entry of the table holds (`bounds_of_each_person`, `bounds_of_somebody`,
+  `bounds_of_mean`, `bounds_of_tail`), and none can be improved (the theorems with `sharp` in their
+  names). For a team of robots: `team_endMean_tail_le_div`.
+- (b) The bound for separate groups, with a cause that is common to all
+  (`chance_many_victims_with_common_le`).
+- (c) What sharing does, exactly (`common_mean_lt_indep_iff`, `common_tail_lt_indep_iff`), and the
+  example with a thousand robots (`sharing_thousand`).
 
 ### Task 6. To share what robots know, but not their errors
 
@@ -951,12 +939,12 @@ alarm go off as soon as `∑_k w_k q_k/p`, for what has happened so far, reaches
 `q_k(E happens, and there was no alarm) ≤ p(E)/(α w_k)`.
 
 So a harm without a warning is at most `1/(α w_k)` times as likely as the model says, however wrong
-the model is. There is no error `δ` for each step. The bound cannot be improved.
-(c) Nothing of this kind holds for the step in which the alarm goes off: give an example in which
-the harm itself is the first sign. So what a single action can do has to be small (`b` in Section 5).
-(d) Let the fleet go to "off" at the alarm. If "off" leads to the harm with at most the chance `f`
-from each situation without an alarm, and one step raises this chance by at most `b`, then the harm
-has at most the chance `p(E)/(α w_k) + f + b`.
+the model is. There is no error `δ` for each step. The bound cannot be improved. (c) Nothing of this
+kind holds for the step in which the alarm goes off: give an example in which the harm itself is the
+first sign. So what a single action can do has to be small (`b` in Section 5). (d) Let the fleet go
+to "off" at the alarm. If "off" leads to the harm with at most the chance `f` from each situation
+without an alarm, and one step raises this chance by at most `b`, then the harm has at most the
+chance `p(E)/(α w_k) + f + b`.
 
 *Example.* The model gives a disaster the chance 10⁻⁹ in a year, the alarm is false with at most the
 chance 0.01, and the true model has the weight 0.001. Then the disaster comes without a warning with
@@ -1023,18 +1011,17 @@ keep to the plan".
 *Question.* A robot that helps people to get what they want has a reason to see to it that they want
 what it can give (entry 6). What can a limit on this promise?
 
-*Statement.* Let the wish of a person be a part of the situation, one of finitely many.
-(a) *The pull.* One example with one robot and both directions as "exactly if". If help is measured
-by the wish that the person has at the end, the robot changes the wish as soon as more can be done
-for the new one. If it is measured by the present wish, the robot works against a change of mind
-that would have come by itself.
-(b) *An account.* For each person and each wish `w` put two numbers on the list: the chance that the
-person has the wish `w` at the end, and the chance that they do not. Then each of these chances
-differs from its value under the plan by at most the sum of the allowances for it, and the law of the
-wishes differs from that under the plan by at most half of the sum over all `w` (total variation).
-(c) *Power.* The number behind a person's power does not depend on what this person wants, but it
-does depend on what others will do, and so on what others want. So a robot can raise the power of one
-person by changing the wishes of another. An example with two persons.
+*Statement.* Let the wish of a person be a part of the situation, one of finitely many. (a) *The
+pull.* One example with one robot and both directions as "exactly if". If help is measured by the
+wish that the person has at the end, the robot changes the wish as soon as more can be done for the
+new one. If it is measured by the present wish, the robot works against a change of mind that would
+have come by itself. (b) *An account.* For each person and each wish `w` put two numbers on the
+list: the chance that the person has the wish `w` at the end, and the chance that they do not. Then
+each of these chances differs from its value under the plan by at most the sum of the allowances for
+it, and the law of the wishes differs from that under the plan by at most half of the sum over all
+`w` (total variation). (c) *Power.* The number behind a person's power does not depend on what this
+person wants, but it does depend on what others will do, and so on what others want. So a robot can
+raise the power of one person by changing the wishes of another. An example with two persons.
 **[normative]** Whether help is measured by present or by later wishes, and how much influence is
 allowed.
 
@@ -1084,7 +1071,8 @@ nature (unless they are on the list of harms), and fleets that are built to do h
 * Dalrymple et al. (2024). Towards guaranteed safe AI.
   [arXiv:2405.06624](https://arxiv.org/abs/2405.06624)
 * Davidson, Finnveden, Hadshar (2025). AI-enabled coups: how a small group could use AI to seize
-  power. [Forethought](https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power)
+  power.
+  [Forethought](https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power)
 * Fleurbaey, Tungodden (2010). The tyranny of non-aggregation versus the tyranny of aggregation in
   social choices: a real dilemma. *Economic Theory* 44(3), 399–414.
   [doi](https://doi.org/10.1007/s00199-009-0462-0)
