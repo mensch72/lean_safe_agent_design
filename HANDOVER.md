@@ -32,13 +32,11 @@ fails and go on with another point. Each commit message names the item below, or
 
    | task of the report | file | who, when |
    |---|---|---|
-   | 3 switching off at any moment | `Trial/Rules/FleetOff.lean` | swarm, now |
-   | 4 what is left of it | `Trial/Rules/FleetDomination.lean` | swarm, now |
    | 5 many at once | `Trial/Rules/FleetMany.lean` | swarm, now |
-   | 6(a), (b) sharing prices and evidence | `Trial/Rules/FleetSharing.lean` | swarm, now |
-   | 7 to see, to reach and to outvote | `Trial/Steer/FleetOversight.lean` | swarm, now |
-   | 11 the choice looks for the errors | `Trial/Rules/ChoiceSeeksErrors.lean` | swarm, next |
-   | 6(c), 8, then 12 | `FleetWorlds.lean`, `FleetTransfers.lean`, `FleetWhole.lean` | the older session, today |
+   | 4(a) the means to block, inside one hierarchy | `Trial/Rules/FleetDomination.lean` | swarm, now |
+   | 3(b) for which numbers more than one behaviour fits; 3(c) a model from which the levels follow | `Trial/Rules/FleetOff.lean` | swarm, now |
+   | 4(d) robots that are taken over at any moment | `Trial/Rules/FleetCapture.lean` (new) | **the older session, from 16:30 UTC** |
+   | 1, 2, 6, 7, 8, 9, 10, 11, 12; 3(a); 4(b), (c) | done | — |
 
    * *What is left of task 4.* (i) `fleetValue_accounts` assumes that a worst policy exists
      (`WorstCapture`). Menus are finite, so prove it for every team that is `Ok`, backwards over the
