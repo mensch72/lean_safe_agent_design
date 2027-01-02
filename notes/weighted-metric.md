@@ -2342,6 +2342,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK65TwoMergeM3.lean` certifies the K=65 envelope `128/(64+X²)-1/(1+X)`, constructs the symmetric 65-entry witness, and packages `MenuMeanBound (Fin 65) 65 2` with a bracket below `10⁻⁵⁰`.
 **New on main (sixty-six-entry exponent-two bracket below `10⁻⁵⁰`).**
 `Trial/Rules/RoughCapFourK66TwoMergeM1.lean` certifies the K=66 envelope `130/(65+X²)-1/(1+X)`, constructs the symmetric 66-entry witness, and packages `MenuMeanBound (Fin 66) 66 2` with a bracket below `10⁻⁵⁰`.
+**New on main (sixty-seven-entry exponent-two bracket below `10⁻⁵⁰`).**
+`Trial/Rules/RoughCapFourK67TwoMergeM1.lean` certifies the K=67 envelope `132/(66+X²)-1/(1+X)`, constructs the symmetric 67-entry witness, and packages `MenuMeanBound (Fin 67) 67 2` with a bracket below `10⁻⁵⁰`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
@@ -2733,7 +2735,7 @@ ladder with the scalar nested fixed point and product fixed point
 **New on main (six-action exponent-four cap tightened to `164102496268125729/100000000000000000`).**
 `Trial/Rules/RoughCapSixFourCrossReuseM13.lean` lowers the five-smaller-entry scalar bound to `717241120794335/10000000000000000`, giving negative sum `64102496268125729/200000000000000000`, yielding `MenuMeanBound (Fin 6) 6 4 (164102496268125729/100000000000000000)`, `UniversalMenuBound 6 4 (164102496268125729/100000000000000000)`, strictly below M12 by `1/1000000000000000`.
 **New on main (six-action exponent-four cap tightened to `164102496268124793/100000000000000000`).**
-`Trial/Rules/RoughCapSixFourCrossReuseM14.lean` lowers the three-smaller-entry and four-smaller-entry scalar bounds with exact quotient-plus-remainder certificates, giving negative sum `64102496268124793/200000000000000000`, yielding `MenuMeanBound (Fin 6) 6 4 (164102496268124793/100000000000000000)`, `UniversalMenuBound 6 4 (164102496268124793/100000000000000000)`, strictly below M13 by `936/100000000000000000`.
+`Trial/Rules/RoughCapSixFourCrossReuseM14.lean` lowers three of the four ordered scalar bounds with exact quotient-plus-remainder certificates, giving negative sum `64102496268124775/200000000000000000`, yielding `MenuMeanBound (Fin 6) 6 4 (164102496268124775/100000000000000000)`, `UniversalMenuBound 6 4 (164102496268124775/100000000000000000)`, strictly below M13 by `954/100000000000000000`.
 **New on main (five-action exponent-five cap tightened to `376591173/250000000`).**
 `Trial/Rules/RoughCapFiveFiveScalarDualM9.lean` sharpens the three ordered negative bounds to `4536081/50000000`, `8404603/100000000`, and `9801837/125000000`, giving ordered sum `126591173/500000000`, yielding `MenuMeanBound (Fin 5) 5 5 (376591173/250000000)`, `UniversalMenuBound 5 5 (376591173/250000000)`, `sharpMenuConstant_five_five_lt_scalarSwarmM9`, and a bracket against the existing witness `646771187982277/488804488366149` of width below `1/5`.
 **New on main (five-action exponent-five cap tightened to `1506364689/1000000000`).**
