@@ -3,21 +3,21 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 2248 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 2366 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
-The modules stand under 58 topics. The mark in front of a module:
+The modules stand under 59 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 359: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 362: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 190: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 208: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 123: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 132: worked numbers, or a test that a definition can be computed
   * **tools**, 197: lemmas and constructions that other files use
   * **covered**, 2: all that it proves of any interest is a special case of the theorem named
-  * no mark, 1143: not sorted yet
+  * no mark, 1240: not sorted yet
 
 ## Topics
 
@@ -32,7 +32,7 @@ The modules stand under 58 topics. The mark in front of a module:
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
 | [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 42 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 90 |
-| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 185 |
+| [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 210 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 82 |
 | **Power without goals** | | | | |
 | [One choice with finitely many outcomes](#one-choice-with-finitely-many-outcomes) | Which axioms that name no goal leave exactly the individual power of the note? | 1 | 15 | 10 |
@@ -51,16 +51,17 @@ The modules stand under 58 topics. The mark in front of a module:
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [Own-reference fixed points and their homotopies](#own-reference-fixed-points-and-their-homotopies) | Where is the robot's own long-term power a fixed point of its choice, and how does that fixed point move with the strength and the parameters? |  |  | 410 |
 | [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 96 |
-| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 86 |
+| [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 95 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 74 |
-| [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 96 |
+| [Fleets of robots that nobody can look into](#fleets-of-robots-that-nobody-can-look-into) | What can go wrong with a whole fleet of robots that assist within limits, and what can still be promised if the part that proposes actions is a black box? |  |  | 6 |
+| [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 166 |
 | [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 30 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
-| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 256 |
+| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 263 |
 | [Moves that take time: the SemiMarkov and the Tick domain](#moves-that-take-time-the-semimarkov-and-the-tick-domain) | The same where moves have durations. | 5 |  | 35 |
 | [Goals as trajectories: which count of possibilities](#goals-as-trajectories-which-count-of-possibilities) | If a goal is a course of events, which weighted count of courses do the axioms leave? | 3 | 12 | 38 |
 | [Renaming, and the order of simultaneous events](#renaming-and-the-order-of-simultaneous-events) | Do the metrics ignore names, and the order in which simultaneous moves are written? |  | 4 | 22 |
@@ -75,7 +76,7 @@ The modules stand under 58 topics. The mark in front of a module:
 | **Beliefs and inference** | | | | |
 | [What an AI player remembers and believes](#what-an-ai-player-remembers-and-believes) | When is the memory of an AI player a posterior, and when do two AI players agree? | 1 | 7 | 19 |
 | [Models inside models](#models-inside-models) | Does a model code that may contain itself have exactly one value? | 1 | 7 | 3 |
-| [Assistance games](#assistance-games) | Can an assistance game be solved with the belief as the robot's memory? | 2 | 8 | 10 |
+| [Assistance games](#assistance-games) | Can an assistance game be solved with the belief as the robot's memory? | 2 | 8 | 11 |
 | [Active inference, and how to be satisfied with enough](#active-inference-and-how-to-be-satisfied-with-enough) | How do the forms of the expected free energy compare, and what does a rule guarantee that stops at enough? | 2 | 6 | 20 |
 | **Hierarchies of models** | | | | |
 | [Two-level models and options](#two-level-models-and-options) | When is a coarse model exact for policies over options of the fine one? | 2 | 7 | 13 |
@@ -678,7 +679,7 @@ How far off are the metric and the robot's behaviour if the chances in the model
 * [`GoalFree.roughOrder_iff`](Trial/GoalFree/RoughLeast.lean#L292): The metrics without goals that have a bound for small errors in the chances.
 * [`GoalFree.lotRough_family_iff`](Trial/GoalFree/RoughLots.lean#L251): The individual power from the effect of errors in a seen lot.
 * [`GoalFree.shift_not_bdd`](Trial/GoalFree/RoughMissing.lean#L164): No metric with the axioms on options and on seen lots has a bound for misplaced chance, however little of it there is.
-* **Read first**: A robot that assists within limits, or several of them, in a world that the model describes only roughly: `RoughWorld` (how the errors of the steps add up), `RoughLimits` (one robot), `RoughForecast` (it is not known which world holds), `RoughApart` (errors that have nothing to do with each other), `RoughTeam` (wrong forecasts of each other, different models), `RoughTables` (an example), `RoughAccount` (robots with accounts). The metric and its own rule: `RoughNumbers` (what right up to a factor means), `RoughHier` and `RoughRule` (the complete metric and the rule of the note), `RoughSharp` (a sharper bound), `RoughBoth` (better bounds if chances and times are wrong, too), `RoughTrees` and `RoughBothLeast` (an example, and that these bounds are the least ones), `RoughGrows`, `RoughGrowsWorld`, `RoughGrowsRule`, `RoughGrowsFactor` (an example in which the errors have to grow with every move), `RoughGrowsLevel` (one for `η ≤ 1`, in which they grow faster), `RoughGrowsLeast` (the least bounds for power and long-term level), `RoughEven` (all moves of a situation take equally long), `RoughEvenGrows` (the example and the least bounds for this case), `RoughFixed` (the same behaviour in both models: a sharper bound for the long-term level), `RoughFixedGrows` (two examples and the least bounds for this case), `RoughShift` (chance in the wrong place), `RoughSteps` (errors of single steps, whatever they come from), `RoughMissing` and `RoughMissingLeast` (wrong volumes, missing waypoints, misplaced chance over a whole play, with the least bounds). For metrics without goals: `Rough` (bounds), `RoughCases` (Klyubin's empowerment has none), `RoughLeast` (the least bounds, and which metrics have one), `RoughLots` (errors in a seen lot), `RoughMissing` (misplaced chance).
+* **Read first**: A robot that assists within limits, or several of them, in a world that the model describes only roughly: `RoughWorld` (how the errors of the steps add up), `RoughLimits` (one robot), `RoughForecast` (it is not known which world holds), `RoughLearn` (a robot that learns which world it is in), `RoughApart` (errors that have nothing to do with each other), `RoughTeam` (wrong forecasts of each other, different models), `RoughTables` (an example), `RoughAccount` (robots with accounts). The metric and its own rule: `RoughNumbers` (what right up to a factor means), `RoughHier` and `RoughRule` (the complete metric and the rule of the note), `RoughSharp` (a sharper bound), `RoughBoth` (better bounds if chances and times are wrong, too), `RoughTrees` and `RoughBothLeast` (an example, and that these bounds are the least ones), `RoughGrows`, `RoughGrowsWorld`, `RoughGrowsRule`, `RoughGrowsFactor` (an example in which the errors have to grow with every move), `RoughGrowsLevel` (one for `η ≤ 1`, in which they grow faster), `RoughGrowsLeast` (the least bounds for power and long-term level), `RoughEven` (all moves of a situation take equally long), `RoughEvenGrows` (the example and the least bounds for this case), `RoughFixed` (the same behaviour in both models: a sharper bound for the long-term level), `RoughFixedGrows` (two examples and the least bounds for this case), `RoughShift` (chance in the wrong place), `RoughSteps` (errors of single steps, whatever they come from), `RoughMissing` and `RoughMissingLeast` (wrong volumes, missing waypoints, misplaced chance over a whole play, with the least bounds). For metrics without goals: `Rough` (bounds), `RoughCases` (Klyubin's empowerment has none), `RoughLeast` (the least bounds, and which metrics have one), `RoughLots` (errors in a seen lot), `RoughMissing` (misplaced chance).
 * Notes: [`weighted-metric`](notes/weighted-metric.md), [`goal-free`](notes/goal-free.md), [`error-bounds`](notes/error-bounds.md).
 
 | | in the trial, `Trial/` | what it holds |
@@ -695,13 +696,19 @@ How far off are the metric and the robot's behaviour if the chances in the model
 | verdicts | [`Rules/RoughBothLeast`](Trial/Rules/RoughBothLeast.lean) | The least bounds if chances, times and end values are wrong (the bounds of `RoughBoth` are the least ones) |
 | verdicts | [`Rules/RoughEven`](Trial/Rules/RoughEven.lean) | If all moves of a situation take equally long, errors grow more slowly (slower growth of the errors if all moves of a situation take equally long) |
 | verdicts | [`Rules/RoughEvenGrows`](Trial/Rules/RoughEvenGrows.lean) | With many equal actions, errors can grow fast although all moves take equally long (an example with many equal actions, and the least bounds if all moves take equally long) |
+| verdicts | [`Rules/RoughFewActions`](Trial/Rules/RoughFewActions.lean) | How fast errors can grow in one step if the robot has few actions: the exact constant (the exact factor by which an error can grow in one step if the robot has at most `K` actions) |
+| verdicts | [`Rules/RoughFewActionsLog`](Trial/Rules/RoughFewActionsLog.lean) | Few actions: an error grows in one step by at most about half the logarithm of their number (if the robot has at most `K` actions, an error grows in one step by at most about half the logarithm of `K`, whatever `η` is) |
 | verdicts | [`Rules/RoughFixed`](Trial/Rules/RoughFixed.lean) | The same behaviour in two models that are close: a sharper bound for the long-term level (a sharper bound for the error of the long-term level if the robot does the same in both models) |
 | verdicts | [`Rules/RoughFixedGrows`](Trial/Rules/RoughFixedGrows.lean) | The same behaviour in two models that are close to each other: these bounds are the least ones (two examples without a choice for the robot, and the least bounds if it does the same in both models) |
 | verdicts | [`Rules/RoughForecast`](Trial/Rules/RoughForecast.lean) | If it is not known which world holds, only the forecast counts (if it is not known which world holds, only the forecast counts on average) |
 | verdicts | [`Rules/RoughGrowsFactor`](Trial/Rules/RoughGrowsFactor.lean) | With the soft rule, the error has to grow by a factor with every move (with the soft rule the error has to grow by a factor with every move; the least bounds) |
 | verdicts | [`Rules/RoughGrowsLeast`](Trial/Rules/RoughGrowsLeast.lean) | The least bounds for the errors of power and long-term level (the least bounds for the errors of power and long-term level, for all exponents) |
 | verdicts | [`Rules/RoughGrowsLevel`](Trial/Rules/RoughGrowsLevel.lean) | For a small exponent of the long-term level, errors can grow faster (for a small exponent of the long-term level its errors can grow faster than by 1 + 2β) |
+| verdicts | [`Rules/RoughLearn`](Trial/Rules/RoughLearn.lean) | A robot that learns keeps its harm limit on average, not in each world (a robot that learns: the harm limit on average and in a single world) |
 | verdicts | [`Rules/RoughLimits`](Trial/Rules/RoughLimits.lean) | What a robot's limits promise in the world if its model is only roughly right (what the limits of a robot promise in the world if its model is only roughly right) |
+| verdicts | [`Rules/RoughMenuFixedError`](Trial/Rules/RoughMenuFixedError.lean) | Fixed-error obstruction to self-paced least menu bounds (a fixed-small-error obstruction to self-paced pointwise least menu bounds in the opposite regime) |
+| verdicts | [`Rules/RoughMenuGeneralLeast`](Trial/Rules/RoughMenuGeneralLeast.lean) | General action-budget bounds from the sharp menu constant (upper budget bounds from the sharp menu constant and exact least sequences in the dominated regime) |
+| verdicts | [`Rules/RoughMenuLeastPace`](Trial/Rules/RoughMenuLeastPace.lean) | The least uniform factor per move for a bounded menu, and its realization (the exact least uniform per-move factor over all edge error sizes, and the one-step menu realization) |
 | verdicts | [`Rules/RoughMissing`](Trial/Rules/RoughMissing.lean) | What wrong volumes, missing waypoints and misplaced chance cost in a single step (what wrong volumes, missing waypoints and misplaced chance cost per move and over a whole play) |
 | verdicts | [`Rules/RoughMissingLeast`](Trial/Rules/RoughMissingLeast.lean) | Missing waypoints and misplaced chance: the bounds cannot be better (a corridor with two doors in every hall: the bounds for missing waypoints and misplaced chance are the least ones) |
 | verdicts | [`Rules/RoughRule`](Trial/Rules/RoughRule.lean) | How far off the metric and the robot are if the model is only roughly right (how far off the metric and the robot are if the model is only roughly right) |
@@ -725,13 +732,21 @@ How far off are the metric and the robot's behaviour if the chances in the model
 |  | [`Rules/RoughAzuma`](Trial/Rules/RoughAzuma.lean) | Azuma--Hoeffding for history-dependent finite errors |
 |  | [`Rules/RoughBernstein`](Trial/Rules/RoughBernstein.lean) | Variance-sensitive exponential concentration for independent finite draws |
 |  | [`Rules/RoughBlockCombinatorics`](Trial/Rules/RoughBlockCombinatorics.lean) | Finite block partitions: cardinalities, influences, and dependency rows |
+|  | [`Rules/RoughBoundaryContinuity`](Trial/Rules/RoughBoundaryContinuity.lean) | Boundary continuity of the least fixed-horizon soft bounds |
 |  | [`Rules/RoughBoundaryLayer`](Trial/Rules/RoughBoundaryLayer.lean) | Boundary and piecewise lemmas for the two-action scalar value |
 |  | [`Rules/RoughBoundaryProfile`](Trial/Rules/RoughBoundaryProfile.lean) | Global maximum of the one-variable boundary profile |
 |  | [`Rules/RoughBoundedDifferences`](Trial/Rules/RoughBoundedDifferences.lean) | The sharp bounded-differences variance bound for independent finite draws |
+|  | [`Rules/RoughCapThreeBridge`](Trial/Rules/RoughCapThreeBridge.lean) | Infinitesimal–finite bridge for the three-action tilted mean |
+|  | [`Rules/RoughCapThreeExponentBounds`](Trial/Rules/RoughCapThreeExponentBounds.lean) | Exponent bounds for the three-action sharp menu constant |
+|  | [`Rules/RoughCapThreeExponentLimit`](Trial/Rules/RoughCapThreeExponentLimit.lean) | Exponent dependence of the two-action sharp menu constant |
+|  | [`Rules/RoughCapThreeSharpBudget`](Trial/Rules/RoughCapThreeSharpBudget.lean) | Sharp universal menu constants and their budget structure |
+|  | [`Rules/RoughCapThreeSymmetry`](Trial/Rules/RoughCapThreeSymmetry.lean) | Coefficient-level symmetry and normalization for three-action menus |
+|  | [`Rules/RoughCapThreeVariational`](Trial/Rules/RoughCapThreeVariational.lean) | Variational structure of finite-menu coefficient sums |
 |  | [`Rules/RoughCommonShock`](Trial/Rules/RoughCommonShock.lean) | A common shock over an arbitrary finite number of steps |
 |  | [`Rules/RoughContinuumTables`](Trial/Rules/RoughContinuumTables.lean) | Common tables for finitely many robots on a continuum of states |
 |  | [`Rules/RoughCoordinateBridge`](Trial/Rules/RoughCoordinateBridge.lean) | Coordinate bridge for the two-action scalar quantities |
 |  | [`Rules/RoughCopyingBudgetObstruction`](Trial/Rules/RoughCopyingBudgetObstruction.lean) | The copying lower bounds need unbounded action menus |
+|  | [`Rules/RoughCoupledStrict`](Trial/Rules/RoughCoupledStrict.lean) | Strict coupled-recurrence gaps at every horizon from two onward |
 |  | [`Rules/RoughCoupledWay`](Trial/Rules/RoughCoupledWay.lean) | The coupled recurrence gives no new missing-waypoint bound |
 |  | [`Rules/RoughCubicCap`](Trial/Rules/RoughCubicCap.lean) | A cubic logarithmic-mean bound and the scalar cap `5 / 4` |
 |  | [`Rules/RoughCubicCapCollapse`](Trial/Rules/RoughCubicCapCollapse.lean) | Exact two-action collapse from the cubic cap `5 / 4` |
@@ -741,16 +756,21 @@ How far off are the metric and the robot's behaviour if the chances in the model
 |  | [`Rules/RoughEqualityCases`](Trial/Rules/RoughEqualityCases.lean) | Equality cases for the finite-law range and Efron--Stein variance bounds |
 |  | [`Rules/RoughErrorCalculus`](Trial/Rules/RoughErrorCalculus.lean) | Composition and accumulation of rough-model errors |
 |  | [`Rules/RoughEvenBoundary`](Trial/Rules/RoughEvenBoundary.lean) | The critical line `β = η (1 + β)` and parameter monotonicity |
+|  | [`Rules/RoughExactCap`](Trial/Rules/RoughExactCap.lean) | The exact two-action scalar upper bound |
 |  | [`Rules/RoughExactCollapse`](Trial/Rules/RoughExactCollapse.lean) | Transfer of the exact two-action cap through the paced iteration |
 |  | [`Rules/RoughExactSupremum`](Trial/Rules/RoughExactSupremum.lean) | The exact two-action scalar supremum |
 |  | [`Rules/RoughExpInterval`](Trial/Rules/RoughExpInterval.lean) | Outward Taylor intervals for the real exponential |
+|  | [`Rules/RoughExplicitMenuGrowth`](Trial/Rules/RoughExplicitMenuGrowth.lean) | Copy-chain growth with an explicit exact menu budget |
 |  | [`Rules/RoughExponentialLib`](Trial/Rules/RoughExponentialLib.lean) | Equality-aware exponential and rational inequalities |
+|  | [`Rules/RoughFiniteBudgetHorizon`](Trial/Rules/RoughFiniteBudgetHorizon.lean) | Finite-budget horizon bounds approach the unrestricted equal-length bounds |
 |  | [`Rules/RoughFiniteMenu`](Trial/Rules/RoughFiniteMenu.lean) | Exact computations for the finite menu-mismatch hierarchy |
+|  | [`Rules/RoughFiniteMenuCap`](Trial/Rules/RoughFiniteMenuCap.lean) | Finite-menu coefficient caps and their paced consequences |
 |  | [`Rules/RoughGenericCapTransfer`](Trial/Rules/RoughGenericCapTransfer.lean) | Generic scalar-cap transfer to two-action collapse |
 |  | [`Rules/RoughGenericCollapse`](Trial/Rules/RoughGenericCollapse.lean) | Transfer of an arbitrary two-action scalar cap through the paced iteration |
 |  | [`Rules/RoughHigherMoments`](Trial/Rules/RoughHigherMoments.lean) | Higher moments of independent finite sums |
 |  | [`Rules/RoughHigherMomentsRefined`](Trial/Rules/RoughHigherMomentsRefined.lean) | Refined fourth moments of independent finite sums |
 |  | [`Rules/RoughHistoryErrors`](Trial/Rules/RoughHistoryErrors.lean) | History-dependent errors with conditional mean zero |
+|  | [`Rules/RoughHorizonGrowth`](Trial/Rules/RoughHorizonGrowth.lean) | Horizon asymptotics for fixed action budgets |
 |  | [`Rules/RoughHorizonOne`](Trial/Rules/RoughHorizonOne.lean) | The exact first-step two-action baseline |
 |  | [`Rules/RoughLatentApart`](Trial/Rules/RoughLatentApart.lean) | Independent errors conditional on a finite latent shock |
 |  | [`Rules/RoughLeastInfimum`](Trial/Rules/RoughLeastInfimum.lean) | Least equal-length error bounds as pointwise infima |
@@ -761,9 +781,11 @@ How far off are the metric and the robot's behaviour if the chances in the model
 |  | [`Rules/RoughMcDiarmidSharpness`](Trial/Rules/RoughMcDiarmidSharpness.lean) | Sharpness of the one-coordinate McDiarmid constant `1 / 8` |
 |  | [`Rules/RoughMenuCoeff`](Trial/Rules/RoughMenuCoeff.lean) |  |
 |  | [`Rules/RoughMenuConditions`](Trial/Rules/RoughMenuConditions.lean) | One-sided menu inclusion is not menu matching |
+|  | [`Rules/RoughMenuDerivative`](Trial/Rules/RoughMenuDerivative.lean) |  |
 |  | [`Rules/RoughMenuLeastBounds`](Trial/Rules/RoughMenuLeastBounds.lean) | Least rough bounds under menu mismatch |
 |  | [`Rules/RoughMenuMismatch`](Trial/Rules/RoughMenuMismatch.lean) | Rough hierarchies with different robot menus |
 |  | [`Rules/RoughMenuMismatchQuantitative`](Trial/Rules/RoughMenuMismatchQuantitative.lean) | Quantitative consequences of different robot menus |
+|  | [`Rules/RoughMenuNormalize`](Trial/Rules/RoughMenuNormalize.lean) | Reindexing and canonical finite menus |
 |  | [`Rules/RoughMenuReachable`](Trial/Rules/RoughMenuReachable.lean) | Robot menus that differ only above a rank horizon |
 |  | [`Rules/RoughMenuScaleSeparation`](Trial/Rules/RoughMenuScaleSeparation.lean) | Scaling edge values when the robot menus differ |
 |  | [`Rules/RoughMisplacedCoupled`](Trial/Rules/RoughMisplacedCoupled.lean) | A coupled recurrence for one-step power and long-term errors |
@@ -858,11 +880,15 @@ How far off are the metric and the robot's behaviour if the chances in the model
 |  | [`Rules/RoughSoftPolicyBounds`](Trial/Rules/RoughSoftPolicyBounds.lean) | Additive policy-error bounds from the refined soft-rule recurrences |
 |  | [`Rules/RoughSoftRuleSharp`](Trial/Rules/RoughSoftRuleSharp.lean) | The exact uniform soft-rule probability bound |
 |  | [`Rules/RoughSoftStructural`](Trial/Rules/RoughSoftStructural.lean) | Fixed-horizon soft missing-waypoint bounds: degenerate cases and comparative statics |
+|  | [`Rules/RoughStrictCap`](Trial/Rules/RoughStrictCap.lean) | Strictness of the `6/5` scalar cap |
 |  | [`Rules/RoughStripCertificate`](Trial/Rules/RoughStripCertificate.lean) | A rational tangent/Bernstein certificate for the bounded strip |
+|  | [`Rules/RoughStructuralMenus`](Trial/Rules/RoughStructuralMenus.lean) | Structural reductions and obstructions for finite rough menus |
 |  | [`Rules/RoughSupremumAssembly`](Trial/Rules/RoughSupremumAssembly.lean) | Set-level assembly of the exact two-action supremum |
 |  | [`Rules/RoughSymmetrisation`](Trial/Rules/RoughSymmetrisation.lean) | Symmetrisation by two independent finite draws |
 |  | [`Rules/RoughTightRecurrence`](Trial/Rules/RoughTightRecurrence.lean) | A tighter growth recurrence for the soft rule |
 |  | [`Rules/RoughTiltOnlyHigh`](Trial/Rules/RoughTiltOnlyHigh.lean) | The exact least high-regime pace depending only on the tilt |
+|  | [`Rules/RoughTripleBounds`](Trial/Rules/RoughTripleBounds.lean) | Three-action coefficient bounds |
+|  | [`Rules/RoughTripleMenu`](Trial/Rules/RoughTripleMenu.lean) | A three-action menu beyond the exact two-action cap |
 |  | [`Rules/RoughTwoActionScalar`](Trial/Rules/RoughTwoActionScalar.lean) | Two-action tilted means: a finite perturbation estimate |
 |  | [`Rules/RoughTwoActionTilted`](Trial/Rules/RoughTwoActionTilted.lean) |  |
 |  | [`Rules/RoughUniformTwoAction`](Trial/Rules/RoughUniformTwoAction.lean) | A uniform two-action bound from the paced iteration layer |
@@ -2179,6 +2205,7 @@ What does the rule become with several harms, principals or overseers, and what 
 | verdicts | [`Rules/LedgerLimits`](Trial/Rules/LedgerLimits.lean) | Without a lot somebody can lack an amount of the order `√n` (without a lot the loss has to grow like the square root of the number of choices) |
 | verdicts | [`Rules/LedgerMany`](Trial/Rules/LedgerMany.lean) | With many persons somebody can lack an amount of the order `√(n log N)` (with N persons the loss has to grow like the square root of n log N) |
 | verdicts | [`Rules/LedgerSharp`](Trial/Rules/LedgerSharp.lean) | The exact constant of the least loss with a record (the factor in the bound for the loss with a record is the least one that holds for any number of persons) |
+| verdicts | [`Rules/LedgerWalkExact`](Trial/Rules/LedgerWalkExact.lean) | Exact mean absolute distance of the fair ledger walk (the exact mean distance of the fair ledger walk and the square-root lower bound) |
 | verdicts | [`Rules/PrincipalsPlayGain`](Trial/Rules/PrincipalsPlayGain.lean) | What a person gains by exaggerating, over a whole play (what a person gains by exaggerating over a whole play) |
 | verdicts | [`Rules/PrincipalsPlayShare`](Trial/Rules/PrincipalsPlayShare.lean) | Shares of a whole play, and ways to help that only look ahead (shares of a whole play exclude rules that only look ahead; a threat) |
 | verdicts | [`Rules/PrincipalsSay`](Trial/Rules/PrincipalsSay.lean) | Several principals at one choice: what exaggerating gains, and what everybody is assured of (for the two rules of Principals) |
@@ -2208,8 +2235,11 @@ What does the rule become with several harms, principals or overseers, and what 
 |  | [`Rules/LedgerTwoPersonCenteredThreeUpper`](Trial/Rules/LedgerTwoPersonCenteredThreeUpper.lean) | Oriented reduction of the horizon-three objective at `h = 1/2` |
 |  | [`Rules/LedgerTwoPersonDeficitBound`](Trial/Rules/LedgerTwoPersonDeficitBound.lean) | An additive improvement of the two-person square-root bound |
 |  | [`Rules/LedgerTwoPersonDeficitThree`](Trial/Rules/LedgerTwoPersonDeficitThree.lean) | A stronger square-root deficit at horizon three |
+|  | [`Rules/LedgerTwoPersonExtremalLargeOffset`](Trial/Rules/LedgerTwoPersonExtremalLargeOffset.lean) | Extremal reduced offers in the large-offset regime |
 |  | [`Rules/LedgerTwoPersonHalf`](Trial/Rules/LedgerTwoPersonHalf.lean) | A quadratic-variance upper bound for the two-person shortfall game |
+|  | [`Rules/LedgerTwoPersonHorizonFiveIntervals`](Trial/Rules/LedgerTwoPersonHorizonFiveIntervals.lean) | Rational certificates for the horizon-five two-person radial value |
 |  | [`Rules/LedgerTwoPersonHorizonFourLower`](Trial/Rules/LedgerTwoPersonHorizonFourLower.lean) | An explicit horizon-four lower bound |
+|  | [`Rules/LedgerTwoPersonHorizonFourRadial`](Trial/Rules/LedgerTwoPersonHorizonFourRadial.lean) | Certified horizon-four radial values |
 |  | [`Rules/LedgerTwoPersonHorizonTwoGeneral`](Trial/Rules/LedgerTwoPersonHorizonTwoGeneral.lean) | The exact horizon-two value at arbitrary states |
 |  | [`Rules/LedgerTwoPersonJoinLower`](Trial/Rules/LedgerTwoPersonJoinLower.lean) | Explicit lower bounds at the horizon-three joining point |
 |  | [`Rules/LedgerTwoPersonLargeOffset`](Trial/Rules/LedgerTwoPersonLargeOffset.lean) | A rational exact-value candidate on the large-offset centred line |
@@ -2218,11 +2248,16 @@ What does the rule become with several harms, principals or overseers, and what 
 |  | [`Rules/LedgerTwoPersonMetric`](Trial/Rules/LedgerTwoPersonMetric.lean) | Metric and one-dimensional structure of the two-person value |
 |  | [`Rules/LedgerTwoPersonNormalForm`](Trial/Rules/LedgerTwoPersonNormalForm.lean) | An exact shift normal form for two-person offers |
 |  | [`Rules/LedgerTwoPersonOffers`](Trial/Rules/LedgerTwoPersonOffers.lean) | Two-person offers: the exact one-step value and a class distinction |
+|  | [`Rules/LedgerTwoPersonOptimalSecondOffer`](Trial/Rules/LedgerTwoPersonOptimalSecondOffer.lean) | The optimal second offer after a fair centered first offer |
+|  | [`Rules/LedgerTwoPersonQuadraticEnvelope`](Trial/Rules/LedgerTwoPersonQuadraticEnvelope.lean) | A recursive quadratic envelope for the two-person ledger |
 |  | [`Rules/LedgerTwoPersonQuadraticThree`](Trial/Rules/LedgerTwoPersonQuadraticThree.lean) | A quadratic variance certificate at horizon three |
 |  | [`Rules/LedgerTwoPersonQuarticHalf`](Trial/Rules/LedgerTwoPersonQuarticHalf.lean) | Quartic horizon-three certificate at the centred half-state |
 |  | [`Rules/LedgerTwoPersonRadialExact`](Trial/Rules/LedgerTwoPersonRadialExact.lean) | The exact two-step value on the nonzero centred line |
 |  | [`Rules/LedgerTwoPersonRadialTwo`](Trial/Rules/LedgerTwoPersonRadialTwo.lean) | The exact radial two-step operator |
+|  | [`Rules/LedgerTwoPersonRatioStructure`](Trial/Rules/LedgerTwoPersonRatioStructure.lean) | Initial oscillation and attainment structure of the normalized origin ratios |
+|  | [`Rules/LedgerTwoPersonReducedGeometry`](Trial/Rules/LedgerTwoPersonReducedGeometry.lean) | Geometry of reduced two-person offers |
 |  | [`Rules/LedgerTwoPersonReducedNormalForm`](Trial/Rules/LedgerTwoPersonReducedNormalForm.lean) | A three-coordinate normal form for two-action offers |
+|  | [`Rules/LedgerTwoPersonSaturationThree`](Trial/Rules/LedgerTwoPersonSaturationThree.lean) | The sharp horizon-three saturation threshold |
 |  | [`Rules/LedgerTwoPersonShiftFamilyLower`](Trial/Rules/LedgerTwoPersonShiftFamilyLower.lean) | A three-parameter offer family and explicit horizon-three lower bounds |
 |  | [`Rules/LedgerTwoPersonSlack`](Trial/Rules/LedgerTwoPersonSlack.lean) | A slack criterion for the two-person shortfall game |
 |  | [`Rules/LedgerTwoPersonSlackSharpness`](Trial/Rules/LedgerTwoPersonSlackSharpness.lean) | Sharp necessary conditions for radial slack saturation |
@@ -2230,11 +2265,11 @@ What does the rule become with several harms, principals or overseers, and what 
 |  | [`Rules/LedgerTwoPersonStructuralSeparation`](Trial/Rules/LedgerTwoPersonStructuralSeparation.lean) | Restricted first offers in the two-person shortfall game |
 |  | [`Rules/LedgerTwoPersonStructure`](Trial/Rules/LedgerTwoPersonStructure.lean) | Structural properties of the two-person shortfall value |
 |  | [`Rules/LedgerTwoPersonSynthesis`](Trial/Rules/LedgerTwoPersonSynthesis.lean) | Checked two-person consequences of the ledger estimates |
+|  | [`Rules/LedgerTwoPersonTailAttainment`](Trial/Rules/LedgerTwoPersonTailAttainment.lean) | Eventual tail bounds and finite attainment of the ledger constant |
 |  | [`Rules/LedgerTwoPersonThreeExact`](Trial/Rules/LedgerTwoPersonThreeExact.lean) | The exact three-step value at the origin |
 |  | [`Rules/LedgerTwoPersonThreeStep`](Trial/Rules/LedgerTwoPersonThreeStep.lean) | A three-step lower bound for the two-person shortfall value |
 |  | [`Rules/LedgerTwoPersonUniformConstant`](Trial/Rules/LedgerTwoPersonUniformConstant.lean) | Sharpness of the uniform two-person square-root constant |
 |  | [`Rules/LedgerTwoPersonValue`](Trial/Rules/LedgerTwoPersonValue.lean) | The finite-horizon two-person shortfall game |
-|  | [`Rules/LedgerTwoPersonWalkEight`](Trial/Rules/LedgerTwoPersonWalkEight.lean) | A sharper two-person lower bound from eighth-order walk moments |
 
 ### A principal whose wishes are uncertain
 
@@ -2410,6 +2445,28 @@ The note's rule and the proposed rule on a hierarchy of models: does exactly one
 |  | [`Rules/HierOverseerLotteryConvexity`](Trial/Rules/HierOverseerLotteryConvexity.lean) | Convex sublevel sets of the overseer account with a single order |
 |  | [`Rules/HierOverseerLotteryObstruction`](Trial/Rules/HierOverseerLotteryObstruction.lean) | A convexity obstruction for overseer lottery costs |
 
+### Fleets of robots that nobody can look into
+
+What can go wrong with a whole fleet of robots that assist within limits, and what can still be promised if the part that proposes actions is a black box?
+
+* [`Prices.Tested.harm_le`](Trial/Rules/FleetChecker.lean#L832): The promise for a black box with checkers, for tables that a program has tested.
+* [`Prices.tested_of_promise`](Trial/Rules/FleetChecker.lean#L883): The test asks for no more than this promise needs.
+* [`Fleet.Lawful.harm_le_of_small_slips`](Trial/Rules/FleetChecker.lean#L592): Checkers that may fail, and robots that cannot do much in one turn.
+* [`Team.Covers.harm_le`](Trial/Rules/FleetModels.lean#L641): The promise for a black box with checkers, if several models may be right.
+* [`Told.harm_le_of_signals`](Trial/Rules/FleetKnowledge.lean#L608): The promise of the checkers if the black box gets `b` signals with `N` values each, one after another, also if it can choose its questions.
+* [`Prices.Tested.harm_le_of_views`](Trial/Rules/FleetKnowledge.lean#L1185): The promise for checkers that do not see everything.
+* **Read first**: `FleetChecker`: a small checker between a black box and the robots, a program that tests its prices, and the promise for every black box. `FleetModels`: the same with tables from a hierarchy of models, if several models may be right. `FleetKnowledge`: what a robot can gain from knowing more than its checker, and prices that prevent it. `FleetDomination`: power that other people or the fleet itself could take. `FleetAddUp`: when single limits add up (`Supermodular`/`Submodular` charges). `CrowdOne`: one person's loss paid by a crowd, and per-person accounts. The promises for robots that follow the rule themselves are in the topic before (`HierTeam…`).
+* Notes: [`fleet-failure-modes`](notes/fleet-failure-modes.md), [`proposed-rule`](notes/proposed-rule.md).
+
+| | in the trial, `Trial/` | what it holds |
+|---|---|---|
+| version | [`Rules/FleetChecker`](Trial/Rules/FleetChecker.lean) | A small checker, and as little else to trust as possible (a small program that checks what a black box wants each robot of a fleet to do, a program that tests its prices, and what the two promise for every black box) |
+| version | [`Rules/FleetKnowledge`](Trial/Rules/FleetKnowledge.lean) | What the checker does not know (what a robot can gain from knowing more than its checker: a factor of 2 for each bit, which is attained; with the greatest prices over all that the checker cannot tell apart there is no factor, and no reason to look away) |
+| version | [`Rules/FleetModels`](Trial/Rules/FleetModels.lean) | The small checker for robots with a hierarchy of models, and for several candidate models (the same checker with tables and prices from a hierarchy of models, if it is not known which of several models is right: no error term, as long as the truth is a mixture of the candidates) |
+| verdicts | [`Rules/CrowdOne`](Trial/Rules/CrowdOne.lean) | One person and a crowd (one person against a crowd: exact threshold, sharp loss bound, per-person veto and allowance comparison) |
+| verdicts | [`Rules/FleetAddUp`](Trial/Rules/FleetAddUp.lean) | When single limits add up (single limits add up exactly for supermodular final-set charges or submodular present-set charges; arrangement charges always cover) |
+| verdicts | [`Rules/FleetDomination`](Trial/Rules/FleetDomination.lean) | Power that other people, or the fleet itself, could take (power that other people or the fleet itself could take: group charges, worst/expected mixture, capture accounts and takeover examples) |
+
 ### The note's rule and the proposed rule where situations recur
 
 Does some behaviour fit its own consequences where a play may never end, and is it the only one?
@@ -2463,6 +2520,17 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 | tools | [`Rules/VersionsSoft`](Trial/Rules/VersionsSoft.lean) | Soft rules whose scores read numbers that are continuous only while every action keeps a chance (fixed points of soft rules) |
 | tools | [`Rules/VersionsStay`](Trial/Rules/VersionsStay.lean) | The best chance that a play never ends in a given set, where situations recur (the greatest chance never to end badly) |
 | tools | [`Rules/VersionsStayCont`](Trial/Rules/VersionsStayCont.lean) | The best chance that a play never ends badly depends continuously on what stays possible (it is continuous if every action keeps a chance) |
+|  | [`Rules/EndlessBoundarySolutionFiber`](Trial/Rules/EndlessBoundarySolutionFiber.lean) | The off-closed-set fiber of boundary coupled solutions |
+|  | [`Rules/EndlessBranchingAffineCoupling`](Trial/Rules/EndlessBranchingAffineCoupling.lean) | Coupled uniqueness on ranked branching graphs |
+|  | [`Rules/EndlessBranchingDynamics`](Trial/Rules/EndlessBranchingDynamics.lean) | Branching level-reading rooms: dynamics and comparative statics |
+|  | [`Rules/EndlessBranchingInfiniteForest`](Trial/Rules/EndlessBranchingInfiniteForest.lean) | Infinite well-founded branching forests |
+|  | [`Rules/EndlessBranchingLevelReadingKernel`](Trial/Rules/EndlessBranchingLevelReadingKernel.lean) | Level-reading rooms on a finite branching graph |
+|  | [`Rules/EndlessBranchingOptionCoupling`](Trial/Rules/EndlessBranchingOptionCoupling.lean) | Level-reading rooms on a finite branching graph |
+|  | [`Rules/EndlessBranchingQuantitativeDynamics`](Trial/Rules/EndlessBranchingQuantitativeDynamics.lean) | Quantitative dynamics and homogeneous depth bounds for branching rooms |
+|  | [`Rules/EndlessBranchingRankedRooms`](Trial/Rules/EndlessBranchingRankedRooms.lean) | Level-reading rooms on a finite rank-decreasing branching graph |
+|  | [`Rules/EndlessBranchingSymmetry`](Trial/Rules/EndlessBranchingSymmetry.lean) | Relabelling symmetry for branching level-reading rooms |
+|  | [`Rules/EndlessBranchingSymmetryReduction`](Trial/Rules/EndlessBranchingSymmetryReduction.lean) | Symmetry reduction for layered branching stars |
+|  | [`Rules/EndlessBranchingTargetReading`](Trial/Rules/EndlessBranchingTargetReading.lean) | Target-reading rooms on branching graphs |
 |  | [`Rules/EndlessChain`](Trial/Rules/EndlessChain.lean) | Two one-way coupled rooms with action-dependent durations |
 |  | [`Rules/EndlessChainComparativeStatics`](Trial/Rules/EndlessChainComparativeStatics.lean) | Comparative statics of the constant-half two-room chain |
 |  | [`Rules/EndlessChainGeneralLadder`](Trial/Rules/EndlessChainGeneralLadder.lean) | The explicit ladder for a uniform finite chain |
@@ -2475,6 +2543,7 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 |  | [`Rules/EndlessChainNonunique`](Trial/Rules/EndlessChainNonunique.lean) | A continuous level reading with two fixed points |
 |  | [`Rules/EndlessChainProductContraction`](Trial/Rules/EndlessChainProductContraction.lean) | Simultaneous product map and contraction uniqueness |
 |  | [`Rules/EndlessChainReconstruction`](Trial/Rules/EndlessChainReconstruction.lean) | Reconstruction of a coupled two-room solution from its home values |
+|  | [`Rules/EndlessChainScalarCoherence`](Trial/Rules/EndlessChainScalarCoherence.lean) | Coherence between the scalar, product and uniform finite-chain layers |
 |  | [`Rules/EndlessChainTwoRoomNonunique`](Trial/Rules/EndlessChainTwoRoomNonunique.lean) | Two distinct coupled solutions in one two-room level-reading chain |
 |  | [`Rules/EndlessCommonValue`](Trial/Rules/EndlessCommonValue.lean) | Uniqueness with situation-dependent power and a common long-term value |
 |  | [`Rules/EndlessCommonValueAction`](Trial/Rules/EndlessCommonValueAction.lean) | A common long-term value is an action-wise fixed-point condition |
@@ -2483,10 +2552,16 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 |  | [`Rules/EndlessCountPowerInvariance`](Trial/Rules/EndlessCountPowerInvariance.lean) | Policy independence of count solutions and present power |
 |  | [`Rules/EndlessCoupledDirect`](Trial/Rules/EndlessCoupledDirect.lean) | Direct long-term-power formulations of coupled uniqueness |
 |  | [`Rules/EndlessCoupledEdgeParameter`](Trial/Rules/EndlessCoupledEdgeParameter.lean) | The explicit positive root in the critical one-room case |
+|  | [`Rules/EndlessCoupledQuantitativeStability`](Trial/Rules/EndlessCoupledQuantitativeStability.lean) | Quantitative stability of one-room coupled level reading |
+|  | [`Rules/EndlessCoupledReadingBoundary`](Trial/Rules/EndlessCoupledReadingBoundary.lean) | Boundary regimes of the coupled level-reading room |
+|  | [`Rules/EndlessCoupledSteadyEquivalence`](Trial/Rules/EndlessCoupledSteadyEquivalence.lean) | Exact reduction between steady and coupled uniqueness |
 |  | [`Rules/EndlessCoupledVaryingCounterexample`](Trial/Rules/EndlessCoupledVaryingCounterexample.lean) | The varying-power two-policy room written directly in long-term levels |
 |  | [`Rules/EndlessCoupledZeroEta`](Trial/Rules/EndlessCoupledZeroEta.lean) | The boundary `η = 0`: levels disappear, while the move rule can remain unique |
 |  | [`Rules/EndlessCyclicAffine`](Trial/Rules/EndlessCyclicAffine.lean) | Algebraic fixed points of a uniform cyclic room system |
+|  | [`Rules/EndlessCyclicComparativeStatics`](Trial/Rules/EndlessCyclicComparativeStatics.lean) | Comparative statics of extreme weighted cyclic solutions |
+|  | [`Rules/EndlessCyclicCut`](Trial/Rules/EndlessCyclicCut.lean) | Cutting a cyclic level-reading system at room zero |
 |  | [`Rules/EndlessCyclicLevelReadingKernel`](Trial/Rules/EndlessCyclicLevelReadingKernel.lean) | A finite cyclic arrangement of level-reading rooms |
+|  | [`Rules/EndlessCyclicRankedComparison`](Trial/Rules/EndlessCyclicRankedComparison.lean) | Cyclic branching rooms versus ranked rooms |
 |  | [`Rules/EndlessCyclicScalarFixedPoints`](Trial/Rules/EndlessCyclicScalarFixedPoints.lean) | Scalar fixed points for a cyclic level-reading arrangement |
 |  | [`Rules/EndlessFixedPointInversion`](Trial/Rules/EndlessFixedPointInversion.lean) | Exact inversion of the one-room self-referential fixed-point equation |
 |  | [`Rules/EndlessHarm`](Trial/Rules/EndlessHarm.lean) | Policy-dependent harm where a situation recurs |
@@ -2497,18 +2572,25 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 |  | [`Rules/EndlessHarmLeastValue`](Trial/Rules/EndlessHarmLeastValue.lean) | Least-value selection for finite and compact families of behaviours |
 |  | [`Rules/EndlessHarmSelection`](Trial/Rules/EndlessHarmSelection.lean) | Least-value selection among behaviours that fit |
 |  | [`Rules/EndlessHarmSymmetry`](Trial/Rules/EndlessHarmSymmetry.lean) | A general least-value selection sentence: invariance, symmetry, and ties |
+|  | [`Rules/EndlessInfiniteRay`](Trial/Rules/EndlessInfiniteRay.lean) | The infinite one-way ray of uniform level-reading rooms |
+|  | [`Rules/EndlessIntervalSlopeUniqueness`](Trial/Rules/EndlessIntervalSlopeUniqueness.lean) | Interval-only contraction and explicit level-slope uniqueness |
 |  | [`Rules/EndlessLevelReadingBoundary`](Trial/Rules/EndlessLevelReadingBoundary.lean) | Boundary and sharpness results for the scalar self-referential room map |
 |  | [`Rules/EndlessLevelReadingDiscontinuous`](Trial/Rules/EndlessLevelReadingDiscontinuous.lean) | Continuity is necessary: an explicit discontinuous level reading |
 |  | [`Rules/EndlessLevelReadingIteration`](Trial/Rules/EndlessLevelReadingIteration.lean) | Quantitative scalar theory for the level-reading move law |
 |  | [`Rules/EndlessLevelReadingKernel`](Trial/Rules/EndlessLevelReadingKernel.lean) | The level-reading transition kernel reduced to its scalar fixed point |
 |  | [`Rules/EndlessLogisticLevelContraction`](Trial/Rules/EndlessLogisticLevelContraction.lean) | A nonconstant level-reading law with an explicit contracting scalar room |
+|  | [`Rules/EndlessMissingWaypointWeightedTarget`](Trial/Rules/EndlessMissingWaypointWeightedTarget.lean) | Weighted target reading with terminal and missing successors |
 |  | [`Rules/EndlessMultiRoom`](Trial/Rules/EndlessMultiRoom.lean) | A no-waypoint room with finitely many leave actions |
+|  | [`Rules/EndlessOpenFiberCardinality`](Trial/Rules/EndlessOpenFiberCardinality.lean) | Global fibers and unread coordinates |
+|  | [`Rules/EndlessOpenLevelResidual`](Trial/Rules/EndlessOpenLevelResidual.lean) | Residual bounds in the actual level coordinate |
 |  | [`Rules/EndlessParametricRoot`](Trial/Rules/EndlessParametricRoot.lean) | Continuous dependence of a unique positive root on a parameter |
+|  | [`Rules/EndlessPolicyFiber`](Trial/Rules/EndlessPolicyFiber.lean) | Policy fibers of coupled level-reading rooms |
 |  | [`Rules/EndlessPoweredChain`](Trial/Rules/EndlessPoweredChain.lean) | One-way chains with situation-dependent power |
 |  | [`Rules/EndlessPoweredCommonCharacterization`](Trial/Rules/EndlessPoweredCommonCharacterization.lean) | Common long-term values in the powered self-loop/exit chain |
 |  | [`Rules/EndlessPoweredRoomConstant`](Trial/Rules/EndlessPoweredRoomConstant.lean) | Room-wise constant durations: an exact common-value dichotomy |
 |  | [`Rules/EndlessPoweredSeparation`](Trial/Rules/EndlessPoweredSeparation.lean) | Unique steady policies need not have a common long-term value |
 |  | [`Rules/EndlessPoweredUnique`](Trial/Rules/EndlessPoweredUnique.lean) | Backward uniqueness for the one-way chain with fixed situation-dependent power |
+|  | [`Rules/EndlessReadingTaxonomyStar`](Trial/Rules/EndlessReadingTaxonomyStar.lean) | A coupled reading-mechanism separation on one three-room star |
 |  | [`Rules/EndlessRoomDifferent`](Trial/Rules/EndlessRoomDifferent.lean) | A room whose two robot actions may take different times |
 |  | [`Rules/EndlessRoomReduction`](Trial/Rules/EndlessRoomReduction.lean) | Why the positive-exponent rule is not a value-reparameterisation of the zero-exponent rule |
 |  | [`Rules/EndlessRoomRoots`](Trial/Rules/EndlessRoomRoots.lean) | The scalar fixed-point equation for the action-dependent-duration room |
@@ -2520,6 +2602,7 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 |  | [`Rules/EndlessRuleZeroBeta`](Trial/Rules/EndlessRuleZeroBeta.lean) | The explicit form of the rule at zero exponent |
 |  | [`Rules/EndlessSelfReferentialLevel`](Trial/Rules/EndlessSelfReferentialLevel.lean) | A self-referential long-term-power rule, reduced to the endless fixed point |
 |  | [`Rules/EndlessSelfReferentialMoveLaws`](Trial/Rules/EndlessSelfReferentialMoveLaws.lean) | Self-referential move laws in a one-room model |
+|  | [`Rules/EndlessSymmetryBreakingStar`](Trial/Rules/EndlessSymmetryBreakingStar.lean) | Spontaneous symmetry breaking on a layered three-room star |
 |  | [`Rules/EndlessTargetReadingChain`](Trial/Rules/EndlessTargetReadingChain.lean) | Target-reading two-room chain |
 |  | [`Rules/EndlessTargetReadingFin`](Trial/Rules/EndlessTargetReadingFin.lean) | Finite-function interface for target-reading chains |
 |  | [`Rules/EndlessTargetReadingLadder`](Trial/Rules/EndlessTargetReadingLadder.lean) | Arbitrary finite target-reading ladders: the scalar layer |
@@ -2528,6 +2611,50 @@ Does some behaviour fit its own consequences where a play may never end, and is 
 |  | [`Rules/EndlessVaryingPowerCommon`](Trial/Rules/EndlessVaryingPowerCommon.lean) | A varying-power chain with a common long-term value |
 |  | [`Rules/EndlessVaryingPowerCounterexample`](Trial/Rules/EndlessVaryingPowerCounterexample.lean) | A varying-power room with two steady policies |
 |  | [`Rules/EndlessVaryingPowerCriterion`](Trial/Rules/EndlessVaryingPowerCriterion.lean) | An exact common-value criterion for the three-state varying-power chain |
+|  | [`Rules/EndlessWaypointReadingTaxonomy`](Trial/Rules/EndlessWaypointReadingTaxonomy.lean) | Reading-mechanism taxonomy for coupled level-reading rooms |
+|  | [`Rules/EndlessWaypointTargetReading`](Trial/Rules/EndlessWaypointTargetReading.lean) | Waypoint-target branching rooms |
+|  | [`Rules/EndlessWeightedBranching`](Trial/Rules/EndlessWeightedBranching.lean) | Weighted branching room data |
+|  | [`Rules/EndlessWeightedBranchingAffineOperator`](Trial/Rules/EndlessWeightedBranchingAffineOperator.lean) | Affine operator form of weighted branching rooms |
+|  | [`Rules/EndlessWeightedBranchingBanach`](Trial/Rules/EndlessWeightedBranchingBanach.lean) | Banach fixed point for weighted multi-successor branching rooms |
+|  | [`Rules/EndlessWeightedBranchingOrderSharpness`](Trial/Rules/EndlessWeightedBranchingOrderSharpness.lean) | Order structure and sharpness at unit Lipschitz constant |
+|  | [`Rules/EndlessWeightedBranchingPerturbation`](Trial/Rules/EndlessWeightedBranchingPerturbation.lean) | Perturbation and Lipschitz dependence of weighted branching fixed points |
+|  | [`Rules/EndlessWeightedBranchingStability`](Trial/Rules/EndlessWeightedBranchingStability.lean) | Quantitative stability of weighted branching fixed points |
+|  | [`Rules/EndlessWeightedBranchingSymmetry`](Trial/Rules/EndlessWeightedBranchingSymmetry.lean) | Symmetry reduction for weighted multi-successor branching rooms |
+|  | [`Rules/EndlessWeightedCyclicAdjointDuality`](Trial/Rules/EndlessWeightedCyclicAdjointDuality.lean) | Adjoint and time-reversal duality for weighted cyclic affine rooms |
+|  | [`Rules/EndlessWeightedCyclicCirculantFourier`](Trial/Rules/EndlessWeightedCyclicCirculantFourier.lean) |  |
+|  | [`Rules/EndlessWeightedCyclicCirculantSpectral`](Trial/Rules/EndlessWeightedCyclicCirculantSpectral.lean) |  |
+|  | [`Rules/EndlessWeightedCyclicCoupling`](Trial/Rules/EndlessWeightedCyclicCoupling.lean) | Coupled rooms on a finite cycle with stochastic successor weights |
+|  | [`Rules/EndlessWeightedCyclicDirichlet`](Trial/Rules/EndlessWeightedCyclicDirichlet.lean) | Dirichlet energy for symmetric weighted cyclic successor rows |
+|  | [`Rules/EndlessWeightedCyclicDiscountAsymptotics`](Trial/Rules/EndlessWeightedCyclicDiscountAsymptotics.lean) | Finite discount expansions for weighted cyclic operators |
+|  | [`Rules/EndlessWeightedCyclicDiscountLimit`](Trial/Rules/EndlessWeightedCyclicDiscountLimit.lean) | Discount limits and quantitative resolvent continuity |
+|  | [`Rules/EndlessWeightedCyclicEntropicTropical`](Trial/Rules/EndlessWeightedCyclicEntropicTropical.lean) | Entropic and tropical Bellman operators for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicFixedLattice`](Trial/Rules/EndlessWeightedCyclicFixedLattice.lean) | Fixed-point lattice structure of a monotone weighted cyclic room |
+|  | [`Rules/EndlessWeightedCyclicInverse`](Trial/Rules/EndlessWeightedCyclicInverse.lean) | Inverse realizability for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicInversePositivity`](Trial/Rules/EndlessWeightedCyclicInversePositivity.lean) | Inverse positivity and comparison for discounted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicJensen`](Trial/Rules/EndlessWeightedCyclicJensen.lean) | Jensen gaps and convex propagation for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicKernel`](Trial/Rules/EndlessWeightedCyclicKernel.lean) | Weighted multi-successor cyclic level-reading rooms: scalar kernel |
+|  | [`Rules/EndlessWeightedCyclicMinimax`](Trial/Rules/EndlessWeightedCyclicMinimax.lean) | Mixed-strategy minimax semantics for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicMinimaxDynamics`](Trial/Rules/EndlessWeightedCyclicMinimaxDynamics.lean) | Finite-horizon dynamics for cyclic matrix games |
+|  | [`Rules/EndlessWeightedCyclicMonotoneIteration`](Trial/Rules/EndlessWeightedCyclicMonotoneIteration.lean) | Monotone bottom and top iteration for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicNonlinearSoft`](Trial/Rules/EndlessWeightedCyclicNonlinearSoft.lean) | Nonlinear room maps and soft Bellman derivative identities |
+|  | [`Rules/EndlessWeightedCyclicOccupancyConservation`](Trial/Rules/EndlessWeightedCyclicOccupancyConservation.lean) | Occupancy, hitting probabilities, and conservation on finite room graphs |
+|  | [`Rules/EndlessWeightedCyclicOperator`](Trial/Rules/EndlessWeightedCyclicOperator.lean) | Linear-operator semantics of weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicOrder`](Trial/Rules/EndlessWeightedCyclicOrder.lean) | Order and conservation laws for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicPositiveMaximum`](Trial/Rules/EndlessWeightedCyclicPositiveMaximum.lean) | A positive-matrix maximum principle for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicResolventStability`](Trial/Rules/EndlessWeightedCyclicResolventStability.lean) | Resolvent stability of weighted cyclic affine systems |
+|  | [`Rules/EndlessWeightedCyclicRotation`](Trial/Rules/EndlessWeightedCyclicRotation.lean) | Rotation symmetry and closed forms for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicSharpness`](Trial/Rules/EndlessWeightedCyclicSharpness.lean) | Sharpness and rotation counterexamples for weighted cyclic rooms |
+|  | [`Rules/EndlessWeightedCyclicSingularDiscount`](Trial/Rules/EndlessWeightedCyclicSingularDiscount.lean) | Singular discount limits with a stationary projection |
+|  | [`Rules/EndlessWeightedCyclicSingularSplitting`](Trial/Rules/EndlessWeightedCyclicSingularSplitting.lean) | Singular discount asymptotics for weighted cyclic operators |
+|  | [`Rules/EndlessWeightedCyclicSoftVariational`](Trial/Rules/EndlessWeightedCyclicSoftVariational.lean) | Variational and comparative statics for soft cyclic Bellman values |
+|  | [`Rules/EndlessWeightedCyclicStochasticShapley`](Trial/Rules/EndlessWeightedCyclicStochasticShapley.lean) | Stochastic multi-room zero-sum games and Shapley operators |
+|  | [`Rules/EndlessWeightedCyclicStochasticShapleyContest`](Trial/Rules/EndlessWeightedCyclicStochasticShapleyContest.lean) | Shapley operators and stationary saddle policies for stochastic room games |
+|  | [`Rules/EndlessWeightedCyclicStructured`](Trial/Rules/EndlessWeightedCyclicStructured.lean) | Structured equal-discount weighted cycles |
+|  | [`Rules/EndlessWeightedCyclicTheory`](Trial/Rules/EndlessWeightedCyclicTheory.lean) | Scalar and coupled theory of weighted cyclic level-reading rooms |
+|  | [`Rules/EndlessWeightedCyclicTropicalConvergence`](Trial/Rules/EndlessWeightedCyclicTropicalConvergence.lean) | Zero-temperature convergence of weighted cyclic Bellman values |
+|  | [`Rules/EndlessWeightedCyclicTropicalConvergenceExample`](Trial/Rules/EndlessWeightedCyclicTropicalConvergenceExample.lean) | Zero-temperature convergence for weighted cyclic Bellman fixed points |
+|  | [`Rules/EndlessWeightedDeterministicBridge`](Trial/Rules/EndlessWeightedDeterministicBridge.lean) | Deterministic specialization and extraction between ranked and weighted branching |
+|  | [`Rules/EndlessWellFoundedRooms`](Trial/Rules/EndlessWellFoundedRooms.lean) | Level-reading rooms on well-founded branching forests |
 
 ### Aspirations instead of maximisation
 
@@ -2940,9 +3067,16 @@ Do the paper's axioms leave its metrics, level by level?
 | verdicts | [`Power/Axioms/Findings`](Trial/Power/Axioms/Findings.lean) | Which axioms the EMPO paper's metrics meet and which they fail, level by level |
 | verdicts | [`Power/Axioms/FirstIPVerdictZSat`](Trial/Power/Axioms/FirstIPVerdictZSat.lean) | Formula (2) for individual power meets the axioms that single it out on general models (so the theorem of FirstIPVerdictZMain is not empty) |
 | verdicts | [`Power/Axioms/FirstLNecPaper`](Trial/Power/Axioms/FirstLNecPaper.lean) | The EMPO paper's metrics meet the axioms that leave the form of long-term power open (so `firstL_forms_not_selected` is not empty) |
+| verdicts | [`Power/Axioms/IndependentBitsWait`](Trial/Power/Axioms/IndependentBitsWait.lean) | Independent bits: every least-loss plan holds most of them back (independent bits: every least-loss plan, also one in portions, uses them at most at a constant rate, so no two rates bound the wait) |
 | verdicts | [`Power/Axioms/PaperP`](Trial/Power/Axioms/PaperP.lean) | Which axioms present power of the form −log₂ ∑ f(individual power) meets |
 | verdicts | [`Power/Axioms/PaperT8b`](Trial/Power/Axioms/PaperT8b.lean) | At the end of two games of equal length the EMPO paper's long-term power adds (a corollary of `PaperTLTerminal` in Findings) |
+| verdicts | [`Power/Axioms/RoughIndependentBitRepeatedWait`](Trial/Power/Axioms/RoughIndependentBitRepeatedWait.lean) | Repeated soft choices: an explicit hold-then-choose-again model (repeated soft choices: stationary hold-then-rechoose and finite-stock depletion bounds) |
+| verdicts | [`Power/Axioms/RoughIndependentBitSoftWait`](Trial/Power/Axioms/RoughIndependentBitSoftWait.lean) | Mean waiting under a soft rule for independent bits (mean wait under the one-shot soft rule for independent bits) |
+| verdicts | [`Power/Axioms/RoughSoftWaitObstruction`](Trial/Power/Axioms/RoughSoftWaitObstruction.lean) | The long-stay obstruction for the repeated soft rule (the long-stay obstruction: unbounded mean wait over bits and horizons for s > 1 under a uniform contraction witness) |
+| verdicts | [`Power/Axioms/RoughSoftWaitRecurrence`](Trial/Power/Axioms/RoughSoftWaitRecurrence.lean) | The repeated soft rule on independent bits: the exact backward recurrence (the exact backward recurrence of the repeated soft rule and the uniform bound on mean wait for beta < eta) |
 | verdicts | [`Power/Axioms/SumForm`](Trial/Power/Axioms/SumForm.lean) | Which axioms individual power of the form log₂ ∑ φ(capability) meets |
+| verdicts | [`Power/Axioms/TheoremCStock`](Trial/Power/Axioms/TheoremCStock.lean) | Theorem C, stated once: how long a stock is held back (the least-loss plan of a stock, stated once: how long nothing is used (in rounds, in continuous time, and the limit between them) and how many bits are held back) |
+| verdicts | [`Power/Axioms/TwoRatesCycleAccountExact`](Trial/Power/Axioms/TwoRatesCycleAccountExact.lean) | Exactly when the accounts on a finite graph are bounded (exactly when the accounts of what people have counted on are bounded on a finite graph: no round at a state reached with credit has a product above one, or the product one and a gain) |
 | verdicts | [`Power/LimitI`](Trial/Power/LimitI.lean) | How far the EMPO paper's individual power misses the composition axiom |
 | verdicts | [`Power/LimitPTL`](Trial/Power/LimitPTL.lean) | How far the EMPO paper's present and long-term power miss the composition axioms |
 | verdicts | [`Power/RoundCopy`](Trial/Power/RoundCopy.lean) | The EMPO paper's formulas do not change if the state also counts the rounds (the axiom is `AxiomRoundCopy` in `SafeAgents/Power/Axioms/RoundCopy.lean`) |
@@ -3664,6 +3798,7 @@ Can an assistance game be solved with the belief as the robot's memory?
 | version | [`CIRL/VersionsHesitate`](Trial/CIRL/VersionsHesitate.lean) | How long somebody hesitates tells something, too (waiting in short steps: the time until an act enters the belief) |
 | version | [`CIRL/VersionsTeam`](Trial/CIRL/VersionsTeam.lean) | A best pair of rules, if both read the same reward (principal and robot choose both rules together, with the same reward; example: VersionsTeamEx) |
 | version | [`CIRL/VersionsWishes`](Trial/CIRL/VersionsWishes.lean) | Wishes that change during the play (moves may change what the principal wants; the belief about the present wish, with an example) |
+| verdicts | [`CIRL/RoughJoinedStrands`](Trial/CIRL/RoughJoinedStrands.lean) | A person's beliefs about a robot that learns the person's wish (a small exact assistance-game model with beliefs about a robot learning a wish, power before and after, and the rule within limits) |
 | example | [`CIRL/VersionsBeliefEx`](Trial/CIRL/VersionsBeliefEx.lean) | Two errors of the plain belief that cancel (two errors that cancel) |
 | example | [`CIRL/VersionsBeliefTwo`](Trial/CIRL/VersionsBeliefTwo.lean) | Two buttons: a small assistance game in which the plain belief errs twice (the model that VersionsBeliefEx uses) |
 | example | [`CIRL/VersionsTeamEx`](Trial/CIRL/VersionsTeamEx.lean) | Two examples on best pairs of rules (for VersionsTeam: lots can help if one player meets the same information twice; and acting to show a wish) |
@@ -4078,7 +4213,7 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 
 ## Same definition, two names
 
-221 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+238 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
@@ -4097,11 +4232,12 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `Constrained.Rating.meanBy` (`Trial/Rules/AppraisalLaws`) | `Ledger.TwoPersonOffers.avg` (`Trial/Rules/LedgerTwoPersonOffers`) | the same words for different types |
 | `Constrained.SwitchOwn.stopFixedUnit` (`Trial/Power/OwnReference/SwitchGeneralStop`) | `SwitchOwnTopological.ComparativeStatics.fixedUnit` (`Trial/Power/OwnReference/AggregationComparativeStatics`) |  |
 | `Constrained.discCount` (`Trial/Rules/Promise`) | `TwoRates.geomTail` (`Trial/Power/Axioms/TwoRates`) |  |
-| `Constrained.joint` (`Trial/Rules/TeamRule`) | `Others.apart` (`Trial/AxiomPool/OthersAtOnce`), `Others.DummySides.profileLot` (`Trial/AxiomPool/OthersDummySides`), `Others.Majority.profileLot` (`Trial/AxiomPool/OthersMajority`), `Others.ManyContest.piLot` (`Trial/AxiomPool/OthersManyPlay`), `Others.Parity.profileLot` (`Trial/AxiomPool/OthersParityTables`) |  |
+| `Constrained.joint` (`Trial/Rules/TeamRule`) | `Others.apart` (`Trial/AxiomPool/OthersAtOnce`), `OpenHier.WeightedCyclicAdjointDuality.directedCycleProduct` (`Trial/Rules/EndlessWeightedCyclicAdjointDuality`), `Others.DummySides.profileLot` (`Trial/AxiomPool/OthersDummySides`), `Others.Majority.profileLot` (`Trial/AxiomPool/OthersMajority`), `Others.ManyContest.piLot` (`Trial/AxiomPool/OthersManyPlay`), `Others.Parity.profileLot` (`Trial/AxiomPool/OthersParityTables`) | in rounds and on hierarchies |
 | `Constrained.shortfall` (`SafeAgents/Rules/ConstrainedFamily`) | `SwitchOwnTopological.charge` (`Trial/Power/OwnReference/SwitchOwnTopological`) |  |
 | `CountObject.onSemiMarkov` (`SafeAgents/Power/CountSM`) | `IPObject.onRound` (`SafeAgents/Power/Axioms/OnRound`) | the same words for different types |
 | `CountedAggTime.lowAt` (`Trial/Power/BirthsCountedAggTime`) | `CountedTime.lowAt` (`Trial/Power/BirthsCountedTime`) | the same words for different types |
 | `CountedExtension.extendAliveWith` (`Trial/Power/BirthsCountedExtension`) | `CountedLife.extendPower` (`Trial/Power/BirthsCountedLifeVerdicts`) | the same words for different types |
+| `CrowdOne.NoWorse` (`Trial/Rules/CrowdOne`) | `OpenHier.InversePositivity.M9.VectorLE` (`Trial/Rules/EndlessWeightedCyclicInversePositivity`) | in rounds and on hierarchies |
 | `EventGameForm.Succ` (`SafeAgents/Core/Fin`) | `SMInstT.Link` (`SafeAgents/Power/Axioms/SMInstTLinked`) | the same words for different types |
 | `EventGameForm.Timed` (`SafeAgents/Models/Domains/SemiMarkov`) | `KernelForm.Timed` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.capCount` (`SafeAgents/Analyst/Interp`) | `EventGameForm.capCountR` (`Trial/Analyst/RealExp`) | whole and real exponents |
@@ -4118,6 +4254,7 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `EventGameForm.pathLawFrom` (`SafeAgents/Core/Fin`) | `KernelForm.pathLawFrom` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.weight` (`SafeAgents/Core/Fin`) | `KernelForm.weight` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `Events.BlockCombinatorics.inducedDraw` (`Trial/Rules/RoughBlockCombinatorics`) | `Events.BlockCorrelation.induced` (`Trial/Rules/RoughBoundedDifferences`), `Events.RandomBlocks.inducedErrors` (`Trial/Rules/RoughRandomBlocks`), `Ledger.ManyPersonComparison.liftState` (`Trial/Rules/LedgerManyPersonComparison`) |  |
+| `FleetDomination.mixedValue` (`Trial/Rules/FleetDomination`) | `OpenHier.SelfReferentialMoveLaws.mixedDiscount` (`Trial/Rules/EndlessSelfReferentialMoveLaws`) | in rounds and on hierarchies |
 | `FunctionalRules.logistic` (`Trial/Power/OwnReference/FunctionalRules`) | `StockChain.OwnFixedPoint.NoDiscount.stockLogistic` (`Trial/Power/OwnReference/StockOwnNoDiscount`) |  |
 | `GoalFree.AxiomsShared` (`SafeAgents/GoalFree/Situations`) | `GoalFree.ProspectShared` (`SafeAgents/GoalFree/Prospects`) | one list for two classes of situations |
 | `GoalFree.chainNext` (`Trial/GoalFree/RevealChain`) | `Steerability.weightOneTwo` (`Trial/Steer/StrategicFleetIndep`) | the same words for different types |
@@ -4146,16 +4283,23 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `Ledger.TwoPersonMetric.scaleState` (`Trial/Rules/LedgerTwoPersonMetric`) | `Ledger.TwoPersonStructure.scaleState` (`Trial/Rules/LedgerTwoPersonStructure`) |  |
 | `Ledger.TwoPersonNormalForm.ShiftVector.validVectors` (`Trial/Rules/LedgerTwoPersonNormalForm`) | `Ledger.TwoPersonReducedNormalForm.ReducedVector.validVectors` (`Trial/Rules/LedgerTwoPersonReducedNormalForm`) | the same words for different types |
 | `Ledger.TwoPersonNormalForm.ShiftVector.vectorBox` (`Trial/Rules/LedgerTwoPersonNormalForm`) | `Ledger.TwoPersonReducedNormalForm.ReducedVector.vectorBox` (`Trial/Rules/LedgerTwoPersonReducedNormalForm`) | the same words for different types |
+| `Ledger.TwoPersonShiftFamilyLower.familyOffer` (`Trial/Rules/LedgerTwoPersonShiftFamilyLower`) | `Ledger.ExactFour.RadialM10.radialOffer` (`Trial/Rules/LedgerTwoPersonHorizonFourRadial`) |  |
 | `Ledger.byBit` (`Trial/Rules/LedgerMany`) | `Ledger.ManyPersonComparison.pullbackOffer` (`Trial/Rules/LedgerManyPersonComparison`) | the same words for different types |
 | `LevelCEndPow.randSpec` (`SafeAgents/Power/Axioms/LevelCEndPow`) | `selCVRand` (`Trial/Power/LevelCSelection`) | data of examples |
 | `Lives.humans` (`Trial/Power/WeightedLives`) | `RandomCountBridge.pairsLaw` (`Trial/Power/UncertainRandomCountBridge`) | the same words for different types |
 | `Mind.forgetReading` (`Trial/Mind/VersionsSensor`) | `SeveralEx.dropA` (`Trial/Analyst/SeveralEx`) | the same words for different types |
 | `Mind.iidChance` (`SafeAgents/Mind/Code`) | `NoisySensor.act` (`SafeAgents/Analyst/BeliefImage`), `SMGadget.pol` (`SafeAgents/Power/Axioms/SMGadgets`), `SMMulti.pol` (`SafeAgents/Power/Axioms/SMMultiGadget`), `TickGadget.pol` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickMulti.pol` (`SafeAgents/Power/Axioms/P5aExpTickGadget`), `TickWaitGadget.pol` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`), `Mind.Coin.chance` (`SafeAgents/Mind/Belief`) | data of examples |
 | `Move.forget` (`SafeAgents/Aspiration/Rule`) | `Move.fst` (`SafeAgents/Models/Domains/RoundCopy`), `Mind.Move.forgetInfo` (`SafeAgents/Mind/Belief`) | the same words for different types |
-| `Museum.at'` (`Trial/Power/RefineTimeExample`) | `Pile.sit` (`Trial/Rules/RoughTables`), `Rough.sit` (`Trial/Rules/RoughGrowsWorld`), `Rough.spot` (`Trial/Rules/RoughTrees`), `RoughMenu.sit` (`Trial/Rules/RoughMenuMismatch`), `OpenHier.CyclicLevelReadingKernel.cyclicSit` (`Trial/Rules/EndlessCyclicLevelReadingKernel`), `OpenHier.GeneralChainLevelReadingKernel.sit` (`Trial/Rules/EndlessChainLevelReadingKernelN`) | in rounds and on hierarchies |
+| `Museum.at'` (`Trial/Power/RefineTimeExample`) | `Pile.sit` (`Trial/Rules/RoughTables`), `Rough.sit` (`Trial/Rules/RoughGrowsWorld`), `Rough.spot` (`Trial/Rules/RoughTrees`), `RoughMenu.sit` (`Trial/Rules/RoughMenuMismatch`), `OpenHier.BranchingLevelReadingKernel.branchSit` (`Trial/Rules/EndlessBranchingLevelReadingKernel`), `OpenHier.BranchingOptionCoupling.sit` (`Trial/Rules/EndlessBranchingOptionCoupling`), `OpenHier.CyclicLevelReadingKernel.cyclicSit` (`Trial/Rules/EndlessCyclicLevelReadingKernel`), `OpenHier.GeneralChainLevelReadingKernel.sit` (`Trial/Rules/EndlessChainLevelReadingKernelN`), `Rough.MenuLeastPaceM1.spot` (`Trial/Rules/RoughMenuLeastPace`) | in rounds and on hierarchies |
+| `OpenHier.BranchingInfiniteForest.constantDiscounts` (`Trial/Rules/EndlessBranchingInfiniteForest`) | `OpenHier.WeightedDeterministicBridge.constRoomDiscounts` (`Trial/Rules/EndlessWeightedDeterministicBridge`) | in rounds and on hierarchies |
+| `OpenHier.BranchingLevelReadingKernel.branchRoomMap` (`Trial/Rules/EndlessBranchingLevelReadingKernel`) | `OpenHier.GeneralChainRecursion.roomMap` (`Trial/Rules/EndlessChainGeneralRecursion`) | in rounds and on hierarchies |
+| `OpenHier.BranchingLevelReadingKernel.branchVals` (`Trial/Rules/EndlessBranchingLevelReadingKernel`) | `OpenHier.GeneralChainLevelReadingKernel.chainValsN` (`Trial/Rules/EndlessChainLevelReadingKernelN`) | in rounds and on hierarchies |
+| `OpenHier.BranchingLevelReadingKernel.uniformPolicyBranch` (`Trial/Rules/EndlessBranchingLevelReadingKernel`) | `OpenHier.BranchingOptionCoupling.uniformPolicy` (`Trial/Rules/EndlessBranchingOptionCoupling`), `OpenHier.CyclicLevelReadingKernel.cyclicUniformPolicy` (`Trial/Rules/EndlessCyclicLevelReadingKernel`), `OpenHier.GeneralChainLevelReadingKernel.uniformPolicyN` (`Trial/Rules/EndlessChainLevelReadingKernelN`), `Others.CorrelatedMany.fairLaws` (`Trial/AxiomPool/OthersCorrelatedMany`), `Others.Majority.uniformLaw` (`Trial/AxiomPool/OthersMajority`) | in rounds and on hierarchies |
+| `OpenHier.BranchingOptionCoupling.outside` (`Trial/Rules/EndlessBranchingOptionCoupling`) | `OpenHier.BranchingRankedRooms.outside` (`Trial/Rules/EndlessBranchingRankedRooms`), `OpenHier.BranchingDynamics.BranchRoomGraph.outside` (`Trial/Rules/EndlessBranchingDynamics`) | in rounds and on hierarchies |
 | `OpenHier.ChainLevelReadingKernel.canonicalChainLevel` (`Trial/Rules/EndlessChainLevelReadingKernel`) | `OpenHier.ChainNonunique.chainCanonicalLevel` (`Trial/Rules/EndlessChainNonunique`) | in rounds and on hierarchies |
 | `OpenHier.ChainLevelReadingKernel.chainLevelData` (`Trial/Rules/EndlessChainLevelReadingKernel`) | `OpenHier.TargetReadingChain.targetLevelData` (`Trial/Rules/EndlessTargetReadingChain`) | in rounds and on hierarchies |
-| `OpenHier.CyclicLevelReadingKernel.cyclicUniformPolicy` (`Trial/Rules/EndlessCyclicLevelReadingKernel`) | `OpenHier.GeneralChainLevelReadingKernel.uniformPolicyN` (`Trial/Rules/EndlessChainLevelReadingKernelN`), `Others.CorrelatedMany.fairLaws` (`Trial/AxiomPool/OthersCorrelatedMany`), `Others.Majority.uniformLaw` (`Trial/AxiomPool/OthersMajority`) | in rounds and on hierarchies |
+| `OpenHier.CyclicLevelReadingKernel.cyclicDomain` (`Trial/Rules/EndlessCyclicLevelReadingKernel`) | `OpenHier.WeightedBranchingKernel.branchBox` (`Trial/Rules/EndlessWeightedBranching`) | in rounds and on hierarchies |
+| `OpenHier.CyclicLevelReadingKernel.cyclicRoomMap` (`Trial/Rules/EndlessCyclicLevelReadingKernel`) | `OpenHier.WeightedCyclicKernel.weightedCyclicRoomMap` (`Trial/Rules/EndlessWeightedCyclicKernel`), `OpenHier.WeightedCyclicTheory.weightedCyclicRoomMap` (`Trial/Rules/EndlessWeightedCyclicTheory`) | in rounds and on hierarchies |
 | `OpenHier.CyclicScalarFixedPoints.cyclicDomain` (`Trial/Rules/EndlessCyclicScalarFixedPoints`) | `OpenHier.GeneralChainProductContraction.generalChainDomain` (`Trial/Rules/EndlessChainGeneralProductContraction`) | in rounds and on hierarchies |
 | `OpenHier.EndlessChain.chainData` (`Trial/Rules/EndlessChain`) | `OpenHier.EndlessTripleChain.tripleData` (`Trial/Rules/EndlessTripleChain`) | in rounds and on hierarchies |
 | `OpenHier.EndlessChain.chainModel` (`Trial/Rules/EndlessChain`) | `OpenHier.EndlessTripleChain.tripleModel` (`Trial/Rules/EndlessTripleChain`), `OpenHier.FeedbackCycle.cycleModel` (`Trial/Rules/EndlessConstantBaseline`) | in rounds and on hierarchies |
@@ -4169,6 +4313,11 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `OpenHier.StrictDiscountGeneral.RoomCase.generalLanding` (`Trial/Rules/EndlessRuleGeneralObstruction`) | `OpenHier.TimeRunsObstruction.RoomCase.landing` (`Trial/Rules/EndlessRuleObstruction`) | in rounds and on hierarchies |
 | `OpenHier.StrictDiscountGeneral.mean` (`Trial/Rules/EndlessRuleGeneralObstruction`) | `OpenHier.StrictDiscountObstruction.discountMean` (`Trial/Rules/EndlessRuleStrictObstruction`) | in rounds and on hierarchies |
 | `OpenHier.StrictDiscountObstruction.RoomCase.halfMoveStep` (`Trial/Rules/EndlessRuleStrictObstruction`) | `OpenHier.TimeRunsObstruction.RoomCase.moveStep` (`Trial/Rules/EndlessRuleObstruction`) | in rounds and on hierarchies |
+| `OpenHier.WeightedCyclicKernel.WeightedCyclicFixedPoints` (`Trial/Rules/EndlessWeightedCyclicKernel`) | `OpenHier.WeightedCyclicTheory.WeightedCyclicFixedPoints` (`Trial/Rules/EndlessWeightedCyclicTheory`) | in rounds and on hierarchies |
+| `OpenHier.WeightedCyclicKernel.weightedCyclicProductMap` (`Trial/Rules/EndlessWeightedCyclicKernel`) | `OpenHier.WeightedCyclicTheory.weightedCyclicProductMap` (`Trial/Rules/EndlessWeightedCyclicTheory`) | in rounds and on hierarchies |
+| `OpenHier.WeightedCyclicOrder.WeightedCyclicFixed` (`Trial/Rules/EndlessWeightedCyclicOrder`) | `OpenHier.WeightedCyclicSharpness.WeightedCyclicFixed` (`Trial/Rules/EndlessWeightedCyclicSharpness`) | in rounds and on hierarchies |
+| `OpenHier.WeightedCyclicOrder.weightedCyclicBranchMap` (`Trial/Rules/EndlessWeightedCyclicOrder`) | `OpenHier.WeightedCyclicSharpness.weightedCyclicMap` (`Trial/Rules/EndlessWeightedCyclicSharpness`) | in rounds and on hierarchies |
+| `OpenHier.WeightedCyclicRotation.uniformSuccessorWeights` (`Trial/Rules/EndlessWeightedCyclicRotation`) | `OpenHier.TropicalConvergence.M8.uniformWeights` (`Trial/Rules/EndlessWeightedCyclicTropicalConvergenceExample`) | in rounds and on hierarchies |
 | `OpenHier.atHarm` (`SafeAgents/Rules/HierRounds`) | `Constrained.inSet` (`Trial/Rules/DamageSeveral`) | in rounds and on hierarchies |
 | `OpenHier.follow` (`SafeAgents/Rules/HierWorst`) | `Constrained.Proposal.answerBy` (`SafeAgents/Rules/ProposalKnown`) | in rounds and on hierarchies |
 | `OpenHier.predicted` (`SafeAgents/Rules/HierDegree`) | `OpenHier.asModel` (`Trial/Rules/HierAppraisal`) | in rounds and on hierarchies |
@@ -4176,7 +4325,6 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `OpenOthers.Bound.gain` (`Trial/Levels/VersionsLeast`) | `Others.Blind.matchingTable` (`Trial/AxiomPool/OthersRobotBlind`), `Others.DummySides.xorTable` (`Trial/AxiomPool/OthersDummySides`), `Others.FiniteMatrixObstruction.matchingPayoff` (`Trial/AxiomPool/OthersFiniteMatrixObstruction`) |  |
 | `Others.CesaroDual.negPlay` (`Trial/AxiomPool/OthersCesaroDual`) | `Others.MeanPayoffHistoryOptimality.playNegSwap` (`Trial/AxiomPool/OthersMeanPayoffHistoryOptimality`) | the same words for different types |
 | `Others.CorrelatedMany.hiddenTable` (`Trial/AxiomPool/OthersCorrelatedMany`) | `Others.ManySides.agreeTable` (`Trial/AxiomPool/OthersManySides`) | the same words for different types |
-| `Others.DiscountedLimit.totalReward` (`Trial/AxiomPool/OthersDiscountedLimit`) | `Others.HistoryMeanPayoff.rewardSum` (`Trial/AxiomPool/OthersHistoryMeanPayoff`) |  |
 | `Others.DiscountedSaddle.greedyMaxAction` (`Trial/AxiomPool/OthersDiscountedSaddle`) | `Others.VanishingDiscount.greedyMaxAction` (`Trial/AxiomPool/OthersVanishingDiscount`) |  |
 | `Others.DiscountedSaddle.greedyMinAction` (`Trial/AxiomPool/OthersDiscountedSaddle`) | `Others.VanishingDiscount.greedyMinAction` (`Trial/AxiomPool/OthersVanishingDiscount`) |  |
 | `Others.DiscountedSaddle.profileDiscounted` (`Trial/AxiomPool/OthersDiscountedSaddle`) | `Others.VanishingDiscount.profileDiscounted` (`Trial/AxiomPool/OthersVanishingDiscount`) |  |
@@ -4272,9 +4420,12 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `TwoRates.CycleAccount.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccount`) | `TwoRates.CycleAccountBellman.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccountBellman`), `TwoRates.CycleAccountUnbounded.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
 | `TwoRates.CycleAccount.playTransfer` (`Trial/Power/Axioms/TwoRatesCycleAccount`) | `TwoRates.CycleAccountUnbounded.transfer` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
 | `TwoRates.CycleAccountBellman.prod` (`Trial/Power/Axioms/TwoRatesCycleAccountBellman`) | `TwoRates.CycleAccountUnbounded.prod` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
+| `TwoRates.RoughSoftWaitObstruction.natParams` (`Trial/Power/Axioms/RoughSoftWaitObstruction`) | `TwoRates.RoughSoftWaitRecurrence.bitParams` (`Trial/Power/Axioms/RoughSoftWaitRecurrence`) | the same words for different types |
 | `TwoRates.accountAlong` (`Trial/Power/Axioms/TwoRatesGeneralAccount`) | `TwoRates.playAccount` (`Trial/Power/Axioms/TwoRatesPlayAccount`) |  |
 | `TwoRates.accountWeight` (`Trial/Power/Axioms/TwoRatesGeneralAccount`) | `TwoRates.Section9VaryingAccount.suffixProd` (`Trial/Power/Axioms/TwoRatesVaryingAccount`), `TwoRates.SectionNineChoice.discProd` (`Trial/Power/Axioms/TwoRatesStoppingChoice`) |  |
+| `TwoRates.geomSum` (`Trial/Power/Axioms/TwoRates`) | `OpenHier.DiscountAsymptotics.M9.neumannPartial` (`Trial/Rules/EndlessWeightedCyclicDiscountAsymptotics`) | in rounds and on hierarchies |
 | `TwoRates.twoRoundMinimizer` (`Trial/Power/Axioms/TwoRoundMinimizerStatics`) | `TwoRates.StockStatics.twoRoundMinimizer` (`Trial/Power/Axioms/TwoRoundMinimizerStockStatics`) |  |
+| `TwoRates.usedBits` (`Trial/Power/Axioms/IndependentBitsWait`) | `Others.DiscountedLimit.totalReward` (`Trial/AxiomPool/OthersDiscountedLimit`), `Others.HistoryMeanPayoff.rewardSum` (`Trial/AxiomPool/OthersHistoryMeanPayoff`) |  |
 | `TwoSt` (`Trial/Levels/FamilyExamples`) | `SharpTwoPoint.count` (`Trial/Rules/RoughPersonLevelSharp`) | the same words for different types |
 | `Uncertain.Countable.IsLawTsum` (`Trial/Power/UncertainCountable`) | `Uncertain.CountableGeometricExample.CountableLaw` (`Trial/Power/UncertainCountableExample`) | the same words for different types |
 | `Uncertain.Countable.beliefAfterTsum` (`Trial/Power/UncertainCountable`) | `Uncertain.CountableGeometricExample.beliefAfterTsum` (`Trial/Power/UncertainCountableExample`) | the same words for different types |
@@ -4287,11 +4438,12 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `VoteManyPlay.JointOkK` (`Trial/AxiomPool/OthersFourVoteAtOnce`) | `VoteWholePlay.JointOk` (`Trial/AxiomPool/OthersVoteWholePlay`) | the same words for different types |
 | `VoteManyPlay.purePlan` (`Trial/AxiomPool/OthersManyVotePlay`) | `VoteWholePlay.ownAlways` (`Trial/AxiomPool/OthersVoteWholePlay`) | the same words for different types |
 | `WayModel.relabel` (`Trial/Rules/RoughRelabel`) | `WayModel.relabelActions` (`Trial/Rules/RoughMatchedMenus`) |  |
-| `WeightsOK` (`SafeAgents/Power/Axioms/Weighted`) | `OpenHier.CyclicLevelReadingKernel.CyclicPositiveValues` (`Trial/Rules/EndlessCyclicLevelReadingKernel`), `OpenHier.GeneralChainRecursion.PositiveValues` (`Trial/Rules/EndlessChainGeneralRecursion`) | in rounds and on hierarchies |
+| `WeightsOK` (`SafeAgents/Power/Axioms/Weighted`) | `OpenHier.BranchingLevelReadingKernel.BranchPositive` (`Trial/Rules/EndlessBranchingLevelReadingKernel`), `OpenHier.CyclicLevelReadingKernel.CyclicPositiveValues` (`Trial/Rules/EndlessCyclicLevelReadingKernel`), `OpenHier.GeneralChainRecursion.PositiveValues` (`Trial/Rules/EndlessChainGeneralRecursion`), `OpenHier.WeightedCyclicKernel.WeightedCyclicPositive` (`Trial/Rules/EndlessWeightedCyclicKernel`) | in rounds and on hierarchies |
 | `WholeAgg.AggHierAxioms` (`SafeAgents/Power/WholeAggHier`) | `Counted.Axioms` (`Trial/Power/BirthsCountedAgg`) | the same words for different types |
 | `WholeCount.famCount` (`SafeAgents/Power/WholeCountFamily`) | `WholeCount.timeFam` (`Trial/Power/RandNeededCountFam`) | for sure and for random times |
 | `WholeCount.termSum` (`SafeAgents/Power/WholeCountCore`) | `Births.kindSum` (`Trial/Power/BirthsViewLists`) | the same words for different types |
 | `WholeLow.IsMoveLaw` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.IsEndLaw` (`Trial/Power/VersionsEndWeight`), `WholeLow.IsTopLaw` (`Trial/Power/WholeLowTop`), `Uncertain.DegenerateWaitTimeRule.IsJointLaw` (`Trial/Power/UncertainDegenerateWait`) | without and with the value `∞` |
+| `WholeLow.lowOf` (`SafeAgents/Power/WholeLowRule`) | `CrowdOne.expPotential` (`Trial/Rules/CrowdOne`) |  |
 | `WholeLow.twoMoves` (`SafeAgents/Power/WholeLowRule`) | `WholeLow.twoMovesTop` (`Trial/Power/WholeLowTop`) | without and with the value `∞` |
 | `WideModel.Keeps` (`Trial/Power/WideGrid`) | `WideOpen.Keeps` (`Trial/Power/WideLoop`) | the same words for different types |
 | `WideModel.Near` (`Trial/Power/WideError`) | `WideOpen.Near` (`Trial/Power/WideOwnError`) | the same words for different types |

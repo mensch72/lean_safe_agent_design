@@ -125,7 +125,7 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
   `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9`, `f6d3aeea` (2 January, 15:19 UTC:
   28031 declarations in `SafeAgents`, 78960 in `Trial`). `MAP.md` and the declaration
-  browser are at `77de55c9`; they follow this afternoon.
+  browser are at `f6d3aeea`, too.
 - **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
   sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module
   of `Trial/` has a line in `tools/map/kinds.tsv`.
