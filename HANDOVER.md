@@ -1426,6 +1426,8 @@ relationship between the two gammas narrowly?"
   unique two-level maximizer on `[53/50,∞)` and bracket width `10⁻⁴⁰`.
   `RoughCapThreeFortySixFreshM7.lean`: three-action exponent-forty-six cap `13272882843214926355931516624948101351769/10000000000000000000000000000000000000000`,
   unique two-level maximizer on `[53/50,∞)` and bracket width `10⁻⁴⁰`.
+  `RoughCapThreeFortySevenFreshM6.lean`: three-action exponent-forty-seven cap `13272900161097810494174686371142599179190/10000000000000000000000000000000000000000`,
+  unique two-level maximizer on `[21/20,∞)` and bracket width `10⁻⁴⁰`.
   `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
   `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.
   `RoughCapFiveFourSymmetricTight.lean`: symmetric five-action exponent-four maximizer and

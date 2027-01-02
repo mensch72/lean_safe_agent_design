@@ -2621,6 +2621,7 @@ import Trial.Rules.RoughCapThreeFortyThreeM8Precision40
 import Trial.Rules.RoughCapThreeFortyFourM8Precision40
 import Trial.Rules.RoughCapThreeFortyFiveM10Precision40
 import Trial.Rules.RoughCapThreeFortySixFreshM7
+import Trial.Rules.RoughCapThreeFortySevenFreshM6
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives
