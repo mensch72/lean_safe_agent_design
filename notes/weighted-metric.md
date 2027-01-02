@@ -2306,6 +2306,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK59TwoMerge.lean` certifies the K=59 envelope `116/(58+X²)-1/(1+X)`, constructs the symmetric 59-entry witness, and packages `MenuMeanBound (Fin 59) 59 2` with a bracket below `10⁻⁵⁰` (width about `8.63 * 10⁻⁵⁶`).
 **New on main (sixty-entry exponent-two bracket below `10⁻⁵⁰`).**
 `Trial/Rules/RoughCapFourK60TwoMergeM5.lean` certifies the K=60 envelope `118/(59+X²)-1/(1+X)`, constructs the symmetric 60-entry witness, and packages `MenuMeanBound (Fin 60) 60 2` with a bracket below `10⁻⁵⁰` (width about `7.44 * 10⁻⁵⁵`).
+**New on main (sixty-one-entry exponent-two bracket below `10⁻⁵⁰`).**
+`Trial/Rules/RoughCapFourK61TwoMergeM1.lean` certifies the K=61 envelope `120/(60+X²)-1/(1+X)`, constructs the symmetric 61-entry witness, and packages `MenuMeanBound (Fin 61) 61 2` with a bracket below `10⁻⁵⁰`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
@@ -2575,6 +2577,8 @@ ladder with the scalar nested fixed point and product fixed point
 `Trial/Rules/RoughCapSixFiveCrossProfileM7.lean` sharpens the ordered `k = 2` scalar bound by `5/10^16` and gives four-negative aggregate bound `653560711656969/2000000000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (1653560711656969/1000000000000000)`, `UniversalMenuBound 6 5 (1653560711656969/1000000000000000)`, and a bracket against the existing witness of width below `1/8`.
 **New on main (six-action exponent-five cap tightened to `2066950889571211/1250000000000000`).**
 `Trial/Rules/RoughCapSixFiveCrossProfileM8.lean` lowers the ordered `k = 2` scalar bound to `420230140621947/5000000000000000`, giving four-negative aggregate bound `816950889571211/2500000000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (2066950889571211/1250000000000000)`, `UniversalMenuBound 6 5 (2066950889571211/1250000000000000)`, and a bracket against the existing witness of width below `1/8`.
+**New on main (six-action exponent-five cap tightened to `82678035582848439/50000000000000000`).**
+`Trial/Rules/RoughCapSixFiveTightenM3.lean` lowers the ordered `k = 1` scalar bound to `9072161841274699/100000000000000000` and gives four-negative aggregate `32678035582848439/100000000000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (82678035582848439/50000000000000000)`, `UniversalMenuBound 6 5 (82678035582848439/50000000000000000)`, strictly below CrossProfileM8 by `1/50000000000000000`.
 
 **New on main (two-action exponent-thirty-two unique maximizer and bracket below `10⁻³²`).**
 `Trial/Rules/RoughCapFourTwoActionThirtyTwoTight.lean` proves the `pairU 31` rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 32` with bracket width below `10⁻³²` (`pairThirtyTwo_bracket_width_certificate_1e32`).
@@ -2608,6 +2612,8 @@ ladder with the scalar nested fixed point and product fixed point
 `Trial/Rules/RoughCapFourTwoActionFortySixM10.lean` proves the `pairU 45` rational formula, critical polynomial classification, unique maximizer, and packages rational bracket fractions and compact endpoints for `sharpMenuConstant 2 46` with width exactly `10⁻⁵⁰`.
 **New on main (two-action exponent-forty-seven unique maximizer and compact bracket width `10⁻⁵⁰`).**
 `Trial/Rules/RoughCapFourTwoActionFortySevenM7.lean` proves the `pairU 46` rational formula, critical polynomial classification, unique maximizer, and packages rational bracket fractions and compact endpoints for `sharpMenuConstant 2 47` with width exactly `10⁻⁵⁰`.
+**New on main (two-action exponent-forty-seven bracket tightened to width `10⁻⁵⁴`).**
+`Trial/Rules/RoughCapFourTwoActionFortySevenM6.lean` proves the `pairU 46` formula and unique maximizer and refines the compact bracket to `1199658331975460472994774150900820147593770273115205196/10^54 <= sharpMenuConstant 2 47 <= 1199658331975460472994774150900820147593770273115205197/10^54`, width exactly `10⁻⁵⁴`.
 **New on main (six-action exponent-four cap tightened to `102564063/62500000`).**
 `Trial/Rules/RoughCapSixFourTightenM8.lean` lowers the five-smaller-entry bound to `71724119/1000000000`, giving negative mass `40064063/125000000`, yielding `MenuMeanBound (Fin 6) 6 4 (102564063/62500000)`, `UniversalMenuBound 6 4 (102564063/62500000)`, and `sharpMenuConstant_six_four_lt_164102501_100000000`.
 **New on main (six-action exponent-four cap tightened to `820512503/500000000`).**
@@ -2640,6 +2646,8 @@ ladder with the scalar nested fixed point and product fixed point
 `Trial/Rules/RoughCapFiveFiveScalarDualRefineM4.lean` sharpens the three ordered negative bounds to `22680404603221/250000000000000`, `21011507031193/250000000000000`, and `78414694767783/1000000000000000`, giving ordered sum `253182341305439/1000000000000000`, yielding `MenuMeanBound (Fin 5) 5 5 (753182341305439/500000000000000)`, `UniversalMenuBound 5 5 (753182341305439/500000000000000)`, `sharpMenuConstant_five_five_lt_dual_m4`, and a bracket against the existing witness of width below `1/5`.
 **New on main (five-action exponent-five cap tightened to `753182341305339/500000000000000`).**
 `Trial/Rules/RoughCapFiveFiveScalarDualRefineM7.lean` sharpens the second ordered negative bound to `164152398681/1953125000000` and gives ordered sum `253182341305339/1000000000000000`, yielding `MenuMeanBound (Fin 5) 5 5 (753182341305339/500000000000000)`, `UniversalMenuBound 5 5 (753182341305339/500000000000000)`, strict improvement by `1/5000000000000`, and a bracket against the existing witness of width below `1/5`.
+**New on main (five-action exponent-five cap tightened to `753182341305089/500000000000000`).**
+`Trial/Rules/RoughCapFiveFiveScalarDualTightenM2.lean` lowers the three ordered negative scalar bounds to `90721618412814/1000000000000000`, `84046028124582/1000000000000000`, and `78414694767693/1000000000000000`, giving sum `253182341305089/1000000000000000`, yielding `MenuMeanBound (Fin 5) 5 5 (753182341305089/500000000000000)`, `UniversalMenuBound 5 5 (753182341305089/500000000000000)`, and strict improvement by `1/2000000000000`.
 
 ### 7.2 When it is uncertain which of several models holds
 
