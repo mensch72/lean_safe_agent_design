@@ -115,6 +115,7 @@ solvers (plan, Section 2.4).
 all lines up to 13:17 UTC are read, and the items above are changed accordingly):
 - `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
 - `Trial/Rules/RoughMenuGeneralLeast.lean` and `RoughMenuProfileLower.lean`: the general budget upper bound and the dominated-regime exact sequences, plus the lower-bound half of `C_K`; the reverse inequality and attainment remain open (item 1).
+- Item 1 deletion: 690 `Trial/Rules/RoughCap*` and `LedgerTwoPersonWalk*` files are removed, keeping the six `RoughCapThree` files named in item 1; the names are in `Trial/REGISTER.md`.
 - `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean` and `RoughIndependentBitRepeatedWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and unboundedness, plus stationary repeated-hold and finite-stock depletion formulas are merged; the full path-dependent stock remains open (item 2).
 
 ## Who works on what (2 January 2027, 13:17 UTC)
