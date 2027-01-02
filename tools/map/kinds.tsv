@@ -458,6 +458,7 @@ Trial/Power/Axioms/FirstTheorems	tools		states three claims: two refuted in Firs
 Trial/Power/Axioms/PaperP	verdicts
 Trial/Power/Axioms/PaperT8b	verdicts		a corollary of `PaperTLTerminal` in Findings
 Trial/Power/Axioms/Parallel	tools		its two claims hold emptily; the later form is `FirstTheoremIPZFaithful`
+Trial/Power/Axioms/RoughIndependentBitSoftWait	verdicts		mean wait under the one-shot soft rule for independent bits
 Trial/Power/Axioms/SumForm	verdicts
 Trial/Power/Bases	needed		the definitions are in `SafeAgents/Power/Axioms/Bases.lean`, the repair in BasesMin.lean
 Trial/Power/BirthsAhead	verdicts		births to come: a metric that ranks groups alike before and after they are born inherits the conflicts of one moment
@@ -921,6 +922,7 @@ Trial/Rules/LedgerAheadShare	version		shares of what a person would get alone, w
 Trial/Rules/LedgerEven	version		who has got least first: totals that stay close; no way has both close totals and shares
 Trial/Rules/LedgerLimits	verdicts		without a lot the loss has to grow like the square root of the number of choices
 Trial/Rules/LedgerMany	verdicts		with N persons the loss has to grow like the square root of n log N
+Trial/Rules/LedgerWalkExact	verdicts		the exact mean distance of the fair ledger walk and the square-root lower bound
 Trial/Rules/LedgerSharp	verdicts		the factor in the bound for the loss with a record is the least one that holds for any number of persons
 Trial/Rules/LedgerSoft	version		help with a record and with probabilities near those of the lot
 Trial/Rules/Losses	version		three charges side by side, each characterised by axioms
@@ -1011,6 +1013,8 @@ Trial/Rules/RoughBothLeast	verdicts		the bounds of `RoughBoth` are the least one
 Trial/Rules/RoughEven	verdicts		slower growth of the errors if all moves of a situation take equally long
 Trial/Rules/RoughEvenGrows	verdicts		an example with many equal actions, and the least bounds if all moves take equally long
 Trial/Rules/RoughFewActions	verdicts		the exact factor by which an error can grow in one step if the robot has at most `K` actions
+Trial/Rules/RoughMenuGeneralLeast	verdicts		upper budget bounds from the sharp menu constant and exact least sequences in the dominated regime
+Trial/Rules/RoughMenuProfileLower	verdicts		the one-versus-many lower-bound half of the menu constant
 Trial/Rules/RoughFixed	verdicts		a sharper bound for the error of the long-term level if the robot does the same in both models
 Trial/Rules/RoughFixedGrows	verdicts		two examples without a choice for the robot, and the least bounds if it does the same in both models
 Trial/Rules/RoughLearn	verdicts		a robot that learns: the harm limit on average and in a single world

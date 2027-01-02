@@ -545,6 +545,7 @@ import Trial.Power.Axioms.PlanUseHorizonMonotonicity
 import Trial.Power.Axioms.PlanUseStatics
 import Trial.Power.Axioms.PlanValueMonotonicity
 import Trial.Power.Axioms.ReciprocalGeomSum
+import Trial.Power.Axioms.RoughIndependentBitSoftWait
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
 import Trial.Power.Axioms.StockFixedStateStockStrict
@@ -1977,6 +1978,7 @@ import Trial.Rules.LedgerTwoPersonWalkEight281873479524132006107
 import Trial.Rules.LedgerTwoPersonWalkEight9748023441
 import Trial.Rules.LedgerTwoPersonWalkEightOptimized
 import Trial.Rules.LedgerTwoPersonWalkEightScaled
+import Trial.Rules.LedgerWalkExact
 import Trial.Rules.Losses
 import Trial.Rules.OverseerPlans
 import Trial.Rules.OverseerPlansExample
@@ -2759,10 +2761,12 @@ import Trial.Rules.RoughMcDiarmidSharpness
 import Trial.Rules.RoughMenuCoeff
 import Trial.Rules.RoughMenuConditions
 import Trial.Rules.RoughMenuDerivative
+import Trial.Rules.RoughMenuGeneralLeast
 import Trial.Rules.RoughMenuLeastBounds
 import Trial.Rules.RoughMenuMismatch
 import Trial.Rules.RoughMenuMismatchQuantitative
 import Trial.Rules.RoughMenuNormalize
+import Trial.Rules.RoughMenuProfileLower
 import Trial.Rules.RoughMenuReachable
 import Trial.Rules.RoughMenuScaleSeparation
 import Trial.Rules.RoughMisplacedCoupled
