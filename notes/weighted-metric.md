@@ -2250,6 +2250,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK47TwoMerge.lean` certifies the K=47 envelope `92/(46+X²)-1/(1+X)`, constructs the symmetric 47-entry witness, and packages `MenuMeanBound (Fin 47) 47 2` with a bracket below `10⁻⁵⁰`.
 **New on main (forty-eight-entry exponent-two bracket below `10⁻⁵⁰`).**
 `Trial/Rules/RoughCapFourK48TwoMerge.lean` certifies the K=48 envelope `94/(47+X²)-1/(1+X)`, constructs the symmetric 48-entry witness, and packages `MenuMeanBound (Fin 48) 48 2` with a bracket below `10⁻⁵⁰`.
+**New on main (forty-nine-entry exponent-two bracket below `10⁻⁵⁰`).**
+`Trial/Rules/RoughCapFourK49TwoMerge.lean` certifies the K=49 envelope `96/(48+X²)-1/(1+X)`, constructs the symmetric 49-entry witness, and packages `MenuMeanBound (Fin 49) 49 2` with a bracket below `10⁻⁵⁰`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
@@ -2437,6 +2439,8 @@ ladder with the scalar nested fixed point and product fixed point
 `Trial/Rules/RoughCapThreeTwenty.lean` extends the two-level classification to exponent twenty on `[9/8,∞)`, proves `(19/20)^39 ≤ 18/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 20 (1327107391470230/1000000000000000)`, `sharpMenuConstant_three_twenty_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 20 < 4/3`.
 **New on main (three-action exponent twenty-one cap and bracket width `10⁻¹⁵`).**
 `Trial/Rules/RoughCapThreeTwentyOne.lean` extends the two-level classification to exponent twenty-one on `[9/8,∞)`, proves `(20/21)^41 ≤ 18/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 21 (1327128482701167/1000000000000000)`, `sharpMenuConstant_three_twentyOne_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 21 < 4/3`.
+**New on main (three-action exponent twenty-two cap and bracket width `10⁻¹⁵`).**
+`Trial/Rules/RoughCapThreeTwentyTwo.lean` extends the two-level classification to exponent twenty-two on `[9/8,∞)`, proves `(21/22)^43 ≤ 18/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 22 (1327146700061821/1000000000000000)`, `sharpMenuConstant_three_twentyTwo_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 22 < 4/3`.
 
 **New on main (six-action exponent-five cap tightened to `826780355887/500000000000`).**
 `Trial/Rules/RoughCapSixFiveJointM16.lean` sharpens the `k=2` scalar bound to `84046028127/1000000000000`, giving ordered negative sum `326780355887/1000000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (826780355887/500000000000)`, `UniversalMenuBound 6 5 (826780355887/500000000000)`, `sharpMenuConstant_six_five_lt_refinedM4`, and a bracket against the audited symmetric witness of width below `1/8`.

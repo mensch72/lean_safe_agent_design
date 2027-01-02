@@ -2178,6 +2178,7 @@ import Trial.Rules.RoughCapFourK45TwoMerge
 import Trial.Rules.RoughCapFourK46TwoMerge
 import Trial.Rules.RoughCapFourK47TwoMerge
 import Trial.Rules.RoughCapFourK48TwoMerge
+import Trial.Rules.RoughCapFourK49TwoMerge
 import Trial.Rules.RoughCapFourNineTwoMerge
 import Trial.Rules.RoughCapFourNineteenTwoMerge
 import Trial.Rules.RoughCapFourRootUltra
@@ -2372,6 +2373,7 @@ import Trial.Rules.RoughCapThreeTightBracketsM3
 import Trial.Rules.RoughCapThreeTwelve
 import Trial.Rules.RoughCapThreeTwenty
 import Trial.Rules.RoughCapThreeTwentyOne
+import Trial.Rules.RoughCapThreeTwentyTwo
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives
