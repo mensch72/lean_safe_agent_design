@@ -551,6 +551,7 @@ import Trial.Power.Axioms.RoughIndependentBitSoftWait
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
 import Trial.Power.Axioms.StockFixedStateStockStrict
+import Trial.Power.Axioms.TheoremCStock
 import Trial.Power.Axioms.TwoRates
 import Trial.Power.Axioms.TwoRatesAccount
 import Trial.Power.Axioms.TwoRatesAccountAcyclic

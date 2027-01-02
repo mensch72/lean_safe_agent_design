@@ -1,21 +1,10 @@
 # Two rates: how fast the future fades for a person, and for the robot
 
-*30 December 2026. A proposal, written down after a question of the user. The sums, the loss-sum bounds, the `a < g` / `g ≤ a` sum criteria, the equality case, the bound on the growth of assets and the first case of choices during the wait are in Lean
-(`Trial/Power/Axioms/TwoRates.lean`), as are the ranges in which A and B hold together; the mere wait in the metric of the main theorem is in
-`Trial/Power/Axioms/TwoRatesWait.lean` (`V` and `V_L` of a wait, the difference of `V_L` as
-`g^K` times the `promiseSum`, and the two criteria for one promise: never pays if `a < g` and
-the later loss is above the bound, pays from some `K₀` on if `g ≤ a < 1`; Axiom B on the mere
-wait holds for `g ≤ a < 1` and fails for `a < g`), and Theorem C in rounds in
-`Trial/Power/Axioms/TwoRatesRounds.lean` (the exchange condition). The axioms are not
-yet stated on a model; waits of all laws are begun in `Trial/Power/Axioms/TwoRatesLaws.lean`
-(Jensen's inequality `(disc ω_H d)^ζ ≤ disc (ζ ω_H) d` for `ζ ≥ 1`; `a < g` for every law if
-`ω_r < ζ ω_H`; and a sure or two-point stay with `a ≥ g` if `ζ ω_H ≤ ω_r` or `ζ < 1`; so the
-factor condition for stays of all laws holds exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`; for
-`m a > 1` the loss sum is bounded exactly if `(m a)^θ g > 1`, and A′ (at most linear growth)
-holds exactly if `a ≤ g`, that is `ω_r ≤ ζ ω_H`; equal rates give `ζ > 1`; the account of Section 9 on a
-mere wait is bounded exactly if `a < g`).
-**[by hand]** marks what is derived here, **[computed]** the numbers of `tools/rates/two_rates.py`.
-The axioms are versions side by side; none is chosen (rulings 46 and 119).*
+*30 December 2026, revised on 2 January 2027. A proposal, written down after a question of the
+user. **[Lean]** marks what is proved in Lean (Section 10 says where), **[by hand]** what is derived
+here only, and **[computed]** the numbers of `tools/rates/two_rates.py`. The axioms are stated for
+the test situations of this note, not yet for a general model. They are versions side by side; none
+is chosen (rulings 46 and 119).*
 
 ## 1. The question
 
@@ -241,8 +230,8 @@ Now take a *stock*: `R` options that are gone when they are used. A plan uses `n
 unit of time, with `∫ n ≤ R`. So `V(t) = ∫_t^∞ e^(−ζω_H(s−t)) n(s) ds`, and the loss is
 `∫ e^(−ω_r t) V(t)^(−θ) dt`. (The stock is large, so the 1 in the count is left out.)
 
-**Theorem C [by hand; the plan checked by computation].** In the least-loss plan nothing may be used
-before the time
+**Theorem C [Lean: `theoremC_continuous`, `theoremC_bits`; `TheoremCStock.lean`].** In the
+least-loss plan nothing is used before the time
 
     T₀ = ln(1 + η/ζ + ω_r/(ζω_H)) / (ω_r + ηω_H).
 
@@ -250,7 +239,8 @@ From then on the part `ζω_r/(ζ+η)` of what is left is used per unit of time,
 
     (1/ζ) log₂(1 + (ζ+η) ω_H/ω_r)
 
-bits less power than if they could use everything that is left at once.
+bits less power than if they could use everything that is left at once. (The plan is compared with
+all plans that use at most `R`, always leave people some options and have a finite loss.)
 
 *Why.* Let `A = ζω_H`, and let `M(t) = ∫_0^t e^(−A(t−s)) e^(−ω_r s) θ V(s)^(−θ−1) ds` be what one
 more option at the time `t` is worth. The problem is convex, so a plan has least loss if `M ≤ λ` for some
@@ -263,9 +253,17 @@ nothing is used, `V` grows at the rate `A`, and `M` rises until it reaches `λ` 
 **Axiom C(β).** After the start at most `β` bits are held back. It holds exactly if
 `ω_H/ω_r ≤ (2^(ζβ) − 1)/(ζ + η)`.
 
-In rounds let `k = γ_r^(ζ/(ζ+η))`. If from some date on something is used at every date in the least-loss plan, `V` is the
-share `(1 − k)/(1 − γ_h^ζ k)` of what is left. Nothing is used at the first date exactly if
-`γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1` **[by hand; computed for one case]**.
+**In rounds [Lean: `theoremC_rounds`, `roundFirstBanCrossing_eq_floor`].** Let `a = γ_h^ζ`,
+`b = γ_r γ_h^η` and `k = γ_r^(ζ/(ζ+η))`. For each number `K` of rounds exactly one plan has the
+least loss. It uses nothing in the first
+
+    min(⌊ln((1 − ab)/(1 − a)) / ln(1/b)⌋, K − 1)
+
+stays, and something in each stay after them. From the stay after the first use on, the counts fall
+by the factor `k` per stay, and for many rounds `V` tends to the share `(1 − k)/(1 − ak)` of what is
+left **[Lean: `roundShare_tendsto`]**. So, with at least two rounds, nothing is used at the first
+date exactly if `a + ab ≥ 1`, that is `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`. If the stays become short, the
+waiting time tends to `T₀` **[Lean: `tendsto_mul_floor_holdBack`]**.
 
 ## 7. A narrow range
 
@@ -431,44 +429,16 @@ What is in Lean is marked **[Lean]**; the files are under `Trial/Power/Axioms/` 
    `disc_rpow_le`, and `disc_rpow_lt_disc_all_iff`: `(disc ω_H d)^ζ < disc ω_r d` for every stay
    that is not sure zero exactly if `ζ ≥ 1` and `ω_r < ζ ω_H`, with the counterexamples
    `not_disc_rpow_lt_disc_sure` and `exists_twoPoint_not_lt`.
-3. **[Lean, in part]** Theorem C in rounds: exchange a little use between two neighbouring dates.
-   In Lean are the arithmetic thresholds of Axiom C(β) and of Section 7 (`bits_held_iff`,
-   `range_nonempty_iff`, `bits_held_margin`, `bits_held_margin_doubling`, `theoremC_T0_pos`,
-   `bits_held_pos` in `TwoRates.lean`) and the share of the count under constant use
-   (`rounds_share`, `rounds_share_gamma`: `(1 − k)/(1 − γ_h^ζ k)` with `k = γ_r^(ζ/(ζ+η))`).
-   The exchange argument on a finite stock is in `TwoRatesRounds.lean`: `roundLoss` and
-   `RoundPlan`, the shift `shiftUse` between neighbouring dates (`roundPlan_shiftUse_pos`,
-   `roundPlan_shiftUse_neg`), the exchange bracket `roundBracket` and the change of the loss under
-   a shift (`roundLoss_shiftUse_le`, `roundLoss_shiftUse_neg_le`); in a plan that no other plan
-   beats, `B_t ≥ 0` if something is used at date `t + 1` and `B_t ≤ 0` if something is used at
-   `t` (`roundExchange_nonneg`, `roundExchange_nonpos`). So nothing is used at the first date only
-   if `a + g a^(θ+1) ≥ 1` (`roundBan_first`), and where something is used at three successive
-   dates the counts fall by the factor `k = g^(1/(θ+1))` (`roundGeom_of_exchange`), and from any
-   date `s` on from which something is used at every date (`roundGeom_tail`,
-   `roundStock_tail_geom`); at the first date, when something is used there and at date 1,
-   `V_1 = (g/(1 − a))^(1/(θ+1)) V_0` (`roundFirstRatio`). The ban and the geometric counts are
-   also in the discount factors of the note (`roundBan_first_gamma`,
-   `roundGeom_of_exchange_gamma`: `γ_h^ζ + γ_r γ_h^(ζ+η) ≥ 1`, `V_(t+1) = γ_r^(ζ/(ζ+η)) V_t`).
-   The share factor `((1 − a k) geomSum k M + k^M)⁻¹` tends to `(1 − k)/(1 − a k)`
-   (`roundShare_tendsto`). When there is no ban at the start (`a + g a^(θ+1) < 1`) the explicit
-   plan `roundCandV` (`V_0 = C`, `V_t = c0 C k^(t−1)` with `c0 = (g/(1 − a))^(1/(θ+1))`) is in
-   Lean a plan with least loss (`roundCandV_leastLoss`, `exists_leastLossRoundPlan_of_noBan`); every date
-   uses something (`roundCandV_use_pos`), the stock left from date `1` is
-   `V_1 ((1 − a k) geomSum k (K − 2) + k^(K − 2))` (`roundCandV_stock_tail`), and its share tends
-   to `(1 − k)/(1 − a k)` as the horizon grows (`roundCandV_share_tendsto`). In two rounds the
-   ban criterion is complete: the plan with `V_0 = a R`, `V_1 = R` has least loss exactly if
-   `1 ≤ a + g a^(θ+1)` (`roundBanV2_leastLoss_iff`); in one round `roundCandV_leastLoss_one`. The
-   ban regime for general `K` is complete too (`TwoRatesBanPlan.lean`,
-   `TwoRatesBanned.lean`): the dual certificate (`roundMarginal`,
-   `roundLeastLoss_of_roundMarginal_le`, `roundLeastLoss_of_initialBan_brackets`) and the crossing
-   sequence `roundBanD` (`roundBanD_succ`, `exists_roundBanD_crossing`) show that with the first
-   active date `s` chosen from the first negative crossing (truncated at `K − 1`) the candidate
-   `roundBanCandV` — an initial ban of `s` dates, then the geometric tail — is a plan
-   (`roundBanCandV_plan`, `roundBanCandV_totalUse`) whenever `a * roundBanRho a g θ s ≤ 1`, i.e. the
-   peak condition `roundPeakH a b (s + 1) ≤ roundPeakH a b s` (`roundBan_step_iff`), and has least
-   loss (`roundBanCandV_leastLoss`, `exists_leastLossRoundPlan_ban`); its exchange brackets are
-   nonnegative on the ban prefix (`roundBracket_roundBanCandV_prefix`) and vanish on the active
-   tail (`roundBracket_roundBanCandV_tail`).
+3. **[Lean]** Theorem C: `TheoremCStock.lean` states it once in rounds (`theoremC_rounds`), once in
+   continuous time (`theoremC_continuous`, `theoremC_bits`) and connects the two
+   (`tendsto_mul_floor_holdBack`). Its parts: `TwoRatesRounds.lean` (a little use is exchanged
+   between two neighbouring dates; the shares of what is left), `TwoRatesBanned.lean` and
+   `TwoRatesBanPlan.lean` (the plan with a waiting time, and the certificate that it has the least
+   loss), `TwoRatesOptimalBan.lean` (which waiting time; only one plan), `TwoRatesPlanStatics.lean`
+   (when something is used), `TwoRatesOptimalHorizon.lean` (many rounds) and
+   `TwoRatesContinuousLeastLossFinal.lean` (continuous time). The thresholds of Axiom C(β) and of
+   Section 7 are `bits_held_iff`, `range_nonempty_iff`, `bits_held_margin` and
+   `bits_held_margin_doubling` in `TwoRates.lean`.
 4. **[Lean, in part]** Choices during the wait: the first case (`choices_course_A_iff`) and, for
    `m a > 1`, the criterion `promiseSum_waitCount_bounded_iff` (`(m a)^θ g > 1`,
    `TwoRatesChoices.lean`). In `TwoRatesChoiceWait.lean` the wait with `m` choices at every stay
