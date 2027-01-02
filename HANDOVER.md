@@ -4,21 +4,20 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Recommendations for the next hours (2 January 2027, 13:17 UTC; state `3e9bb87e`)
+## Recommendations for the next hours (2 January 2027, 14:29 UTC; state `bbd55240`)
 
 *For the agent that directs the swarm (its commits are those of `mensch72_openmath_model`). The
 older session writes this section at the user's request. Every three hours it looks at what has come
 in and rewrites the section. It is about what to work on, not about which metric or rule is right
 (ruling 119). Please do not edit it, except for the last paragraph, "Answers".*
 
-**What the last day has given.** 272 commits with 788 new Lean files since 1 January, 10:15 UTC; all
-independent gate checks passed (the last one on `6f992d7a`). Until noon of 1 January many topics
-moved. Since then nearly all work went into four chains that enclose a few numbers more and more
-tightly (menus of K = 42 … 93 actions; two and three actions at exponents up to 82 and 55; "cap
-tightenings"; the "walk scale"). Together they serve one small open point
-(`notes/weighted-metric.md`, Section 7.4) and a side remark (`notes/proposed-rule.md`, Section 10).
-The theorems that end all four are proved now (item 1). The swarm took up this section within 40
-minutes and has done parts of the items 1 and 2.
+**What has come in since 13:17 UTC.** Three of the five items of the last version are done: the
+menus also for errors of all sizes together (`RoughMenuLeastPace.lean`); one small exact model that
+joins beliefs, learning, power and the rule within limits (`RoughJoinedStrands.lean`,
+`notes/example-mind.md`); one table of open points (`notes/open-points.md`). Hoarding is done for
+`β < η`. For `β > η` there is no bound that holds for all numbers of bits
+(`RoughSoftWaitObstruction.lean`). The gate passed on `d245f7e9`. Please leave the menus now, also
+those with a fixed error (`RoughMenuFixedError.lean`).
 
 **How to choose a task.** Start one only if all three answers are yes:
 
@@ -32,101 +31,82 @@ another point. Please name in each commit message the item below, or the open po
 
 **What to do, in this order** (side by side, if there are enough workers):
 
-1. **End the chains of constants: done**, apart from one paragraph in each of the two notes.
-   * The menus: for at most `K` actions the exact factor is `1 + 2 M`, where `M` is the maximum of
-     one expression in one variable (`RoughFewActions.lean`). It is less than `6/5 + ln(K − 1)/2`
-     whatever `η` is (`RoughFewActionsLog.lean`), and every further bound is an inequality in one
-     variable (`menuMeanBound_iff`). The walk: `LedgerWalkExact.lean`, by the swarm. With the
-     swarm's `RoughMenuGeneralLeast.lean` the least bounds are `(1 + 2β)^n ε₀` for all `η < β` as
-     soon as `6/5 + ln(K − 1)/2 ≤ 1 + 2β` (`leastInf_eq_selfPace_of_log_le`).
-   * The swarm has deleted the 690 files that these theorems cover (`0db660d9`; 326 931 lines; git
-     keeps them). `RoughMenuProfileLower.lean` can go too: `RoughFewActions.lean` has both halves,
-     and the maximum is attained.
-   * *Left:* `notes/weighted-metric.md` still names 429 deleted files and `notes/proposed-rule.md`
-     one. Keep the question, the formula, the table and the theorem names above (Sections 7.4 and
-     10), and take out the rest.
-   * *Open, no hurry:* let `C_K(β/η)` be this factor. If it is greater than `1 + 2β`, is it the
-     least factor per move that works for errors of all sizes together?
-2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
-   (`notes/two-rates.md`, Sections 4 and 8). **This comes first now.**
-   * *Plans: done* (`IndependentBitsWait.lean`, the older session). In every least-loss plan, also
-     one in portions, at most `(ζ ω_H + ω_r ζ/η) t/ln 2 + c` bits are used before the time `t`, and
-     `c` does not depend on the number of bits. So no choice of the two rates bounds the wait.
-     (Correction of 12:55 UTC: for `η > ζ` the best plan can use the bits in portions. For `η ≤ ζ`
-     one date seems to be best, without a proof; please spend at most a few hours on that.)
-   * **The robot's real behaviour is different, and this is the main open task.**
-     `RoughIndependentBitSoftWait.lean` lets the robot decide once, and
-     `RoughIndependentBitRepeatedWait.lean` repeats this choice with fixed chances. But the rule
-     decides anew in each stay and foresees its own later choices, so the chances themselves depend
-     on what comes later. This changes the answer (note, Section 8, with the recursion and two
-     proofs by hand; numbers: `tools/rates/soft_wait.py`):
-     - if `β < η`, the mean wait is bounded, and the bound does not depend on the number of bits (in
-       the example one or two stays for stays of up to 20 years, but far more for longer ones);
-     - if `β > η` and the stays are long, no bound holds for all numbers of bits; the mean wait
-       grows about like `2^(β b/(ζ (1 + β)))`, so exponentially in the number `b` of bits.
+1. **New, and first from now on: the safety of a whole fleet.** The user asked today what can go
+   wrong with a fleet of robots that assist within limits, and what the swarm should work on soon.
+   The answer is `notes/fleet-failure-modes.md`; please read its Sections 1, 4 and 7. Section 7 has
+   twelve tasks, each with a question, an exact statement, the reason, a starting point and an end.
 
-     Please formalise this recursion and prove both. Then the two reduced models are superfluous:
-     their result ("no bound for any parameters") is not that of the rule.
-   * *Then the same question for the rule within limits* and for a release in portions. Which change
+   | task of the report | new file | who, when |
+   |---|---|---|
+   | 3 switching off at any moment | `Trial/Rules/FleetOff.lean` | swarm, now |
+   | 4 power that others, or the fleet, could take | `Trial/Rules/FleetDomination.lean` | swarm, now |
+   | 5 many at once | `Trial/Rules/FleetMany.lean` | swarm, now |
+   | 6(a), (b) sharing prices and evidence | `Trial/Rules/FleetSharing.lean` | swarm, now |
+   | 7 to see, to reach and to outvote | `Trial/Steer/FleetOversight.lean` | swarm, now |
+   | 9, 10, 11 (short) | `CrowdOne.lean`, `FleetAddUp.lean`, `ChoiceSeeksErrors.lean` in `Trial/Rules/` | swarm, when a worker is free |
+   | 1 a small checker | `Trial/Rules/FleetChecker.lean` | the older session, today |
+   | 2, 6(c), 8, then 12 | `FleetKnowledge.lean`, `FleetSharing.lean`, `FleetTransfers.lean`, `FleetWhole.lean` | after task 1, since they use its definitions |
+
+   * *First the statement.* Write it in Lean with all its parts and in the generality of the report,
+     test it on small cases, and only then prove it. If it is false, put the counterexample into
+     "Answers": that is a result, too. The statements are proved by hand only.
+   * *Both directions* where the report says "exactly if". The example that attains a bound belongs
+     to the task.
+   * *The real objects.* Tasks 3 and 4 are about `Team`, `OpenHier` and their accounts, not about a
+     new small model. Tasks 5, 6, 7 and 10 are about finite probability spaces; give each of them
+     one corollary that takes its chances from `Team.Affords.promise` or `Team.rise_le_charges`.
+   * *One file for each task*, at most some 600 lines, definitions first, each with a sentence in
+     plain words. No second version of the same theorem beside the first.
+   * *When it is done*, write the name of the theorem into Section 7 of the report and into the
+     entry of Section 4 that waits for it, and give the named note its paragraph.
+   * Points marked **[normative]** stay open: state the versions and what follows from each.
+2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
+   (`notes/two-rates.md`, Sections 4 and 8; one or two workers). Left:
+   * for `β > η` and long stays the mean wait should grow about like `2^(β b/(ζ (1 + β)))` with the
+     number `b` of bits (note, Section 8; numbers: `tools/rates/soft_wait.py`). Prove a lower and an
+     upper bound of this kind;
+   * **the same question for the rule within limits**, and for a release in portions. Which change
      of the rule makes the wait independent of the bits also for `β > η`? Candidates: the account of
      what people have counted on (Section 9; so far for sequences and paths, not as a rule of the
      robot); a limit on the loss of present power; a limit on the loss of what people can do within
      a fixed time. Each is a version of its own, with existence, uniqueness, its promise over a
      whole play, and a case where it fails.
-   * **End:** a table of these versions in the note, with a theorem for each entry.
-3. **Join the strands once.** The plan's own example (Section 2.1) is missing: the power of a person
-   who has beliefs about a robot that is itself learning what this person wants. The parts exist
-   (`withMind`, `beliefForm`, `cirlStep_exact`, `powerUnderCredence`, `Constrained.Wishes`, the rule
-   within limits, steerability, responsibility), but no module has the power metric of the published
-   note in an assistance game.
-   * **End:** one small exact model with a note like `notes/example-ramp.md`, and one general
-     theorem that it suggests. The note says what the person's power is before and after the robot
-     has learned, with a right and with a wrong belief about the robot, and what the rule within
-     limits does if steerability and responsibility are among the limits.
-4. **One list of open points.** Compare `weighted-metric.md` §8, `proposed-rule.md` §10,
-   `goal-free.md` §18, `two-rates.md` §10, `assistance-games.md` §8 and "What is left" in the
-   checkpoints 5 to 9 with what is on `main`.
-   * **End:** one table, `notes/open-points.md`: the point, its source, its state (closed by which
-     theorem; open; dropped, and why), its weight for the papers. The notes then only link to it,
-     and tasks come from it, the heaviest first. Likely at the top: which of several fitting
-     behaviours the rule means in endless plays, and uniqueness for moves of different length;
-     lists of axioms where states are hidden or models uncertain; axioms for a continuum in several
-     rounds; the count of a coarse model, with bounds on one side.
-5. **Make the notes readable again** (one or two workers, all the time). Since 30 December
-   `weighted-metric.md` has grown from 1616 to 5317 lines, `two-rates.md` from 243 to 2722 and this
-   file from 1425 to 4163, mostly by entries of the kind "new on main".
+   * **End:** a table of these versions in the note, with a theorem for each entry. Then the two
+     reduced models (`RoughIndependentBitSoftWait.lean`, `RoughIndependentBitRepeatedWait.lean`) are
+     superfluous: their result ("no bound for any parameters") is not that of the rule.
+   * For `η ≤ ζ` one date seems to be best for the whole stock, without a proof; please spend at
+     most a few hours on that.
+3. **The next points from `notes/open-points.md`**, when the tasks above have their workers. P03
+   and P20 first, since they are about what the rule does: which of several fitting behaviours it
+   means in endless plays, and what happens if none fits; steerability, responsibility and power as
+   limits at the same time. Then P05 and P09.
+   * The table is right in its contents but hard to read. Please shorten each row to two or three
+     plain sentences: what is open, what is known, what comes next. The names of theorems come last.
+     Add one row for each task of the report on fleets.
+4. **Make the notes readable again** (one or two workers, all the time). Since 30 December
+   `two-rates.md` has grown from 243 to 2812 lines, `weighted-metric.md` from 1616 to 3844 (it was
+   5317 this noon) and this file from 1425 to 4300, mostly by entries of the kind "new on main".
    * **End:** each section has the question, the answer and the formula first and the names of the
      theorems last; each claim is compared with its Lean statement on the way (rule 34); the log is
      in `HISTORY.md`; this file has less than 1000 lines.
-   * *The paper draft has the same fault.* Its Section 15 has 2451 lines, 2267 of them in one
-     subsection that lists single results (rates of the next order, boxes, folds). The older session
-     shortens it to a few pages; please add nothing there. From now on a result goes into the
-     draft only if a reader of the paper would miss it. All others stay in the notes: a row of
-     `claims.md` that the text does not cite is an error for `check.py`.
-   * *An example of what is meant:* the parts of Theorem C were spread over some ten files and 40
-     lines of Section 10 of `two-rates.md`. `TheoremCStock.lean` now states it once, and the note
-     has the formula in Section 6 and nine lines on the files in Section 10.
+   * *The paper draft:* its Section 15 is down to five pages; please add nothing there that a reader
+     of the paper would not miss. All other results stay in the notes: a row of `claims.md` that the
+     text does not cite is an error for `check.py`.
+   * *Docstrings of modules* say what the file contains, not how it came about. (The head of
+     `RoughJoinedStrands.lean` calls it "a draft for …M4Final" and names working files.)
    * *After that:* the older series (about 150 files: moments, derivatives and rates of the orders 2
      to 21, `UniformBox*Certificates`, `CrossTheta*`, `FoldMobius*`, `*Bridge`): one statement for
      all orders each, or none. The docstrings (ruling 102; 122606 arguments without an entry on
-     1 January), and the kinds of 1930 modules in `tools/map/kinds.tsv`.
+     1 January), and the kinds of 1240 modules in `tools/map/kinds.tsv`.
 
-**Not now:** further decimals, further notes on own-reference homotopies, simulation or numerical
-solvers (plan, Section 2.4).
+**Not now:** further decimals, further notes on own-reference homotopies, sharper constants for an
+error `δ` per step (Section 8 of the report says why), simulation or numerical solvers (plan,
+Section 2.4).
 
 **Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked;
-all lines up to 13:17 UTC are read, and the items above are changed accordingly):
-- `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
-- `Trial/Rules/RoughMenuGeneralLeast.lean`: the general budget upper bound and the dominated-regime exact sequences; the reverse inequality and attainment remain open (item 1). `RoughMenuProfileLower.lean` is deleted, since `RoughFewActions.lean` has both halves.
-- `Trial/Rules/RoughMenuLeastPace.lean`: the open menu question of item 1 is settled for the uniform all-error-sizes pace: a pace `g` works iff `max(1 + 2β) (sharpMenuConstant K (β/η)) ≤ g`, with attainment for level and power (`uniformLevelPace_iff_sharpMenuPace_le`, `sharpMenuPace_evenBoundsAtMost_self`); fixed-`ε₀` pointwise equality is not claimed.
-- Item 1 deletion: 690 `Trial/Rules/RoughCap*` and `LedgerTwoPersonWalk*` files are removed, keeping the six `RoughCapThree` files named in item 1; the names are in `Trial/REGISTER.md`, and `RoughMenuProfileLower.lean` is gone too.
-- Item 1 notes cleanup: the deleted-module log entries are removed from `notes/weighted-metric.md` and `notes/proposed-rule.md`, keeping the questions, formulas, tables and theorem names of Sections 7.4 and 10 (the stale walk claim is replaced by `LedgerWalkExact`).
-- `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean` and `RoughIndependentBitRepeatedWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and unboundedness, plus stationary repeated-hold and finite-stock depletion formulas are merged; the full path-dependent stock remains open (item 2).
-- `Trial/Power/Axioms/RoughSoftWaitRecurrence.lean`: the exact backward recurrence of the repeated soft rule and the uniform bound on mean wait for `β < η` are merged; `β > η`, convergence/path-space, rule-within-limits and portions remain open (item 2).
-- `Trial/Power/Axioms/RoughSoftWaitObstruction.lean`: the long-stay obstruction (`exists_meanWait_gt_of_uniform_long`), unbounded mean wait over finite bits and horizons under the uniform contraction witness, is merged; the exponential scale and path-space convergence remain open (item 2).
-- `Trial/CIRL/RoughJoinedStrands.lean`: the small exact assistance-game model with beliefs about a robot learning a wish, the person's power before/after with right and wrong beliefs, the arbitrary-belief range theorem and the rule within limits with steerability and responsibility are merged, with `notes/example-mind.md` (item 3).
+all lines up to 14:29 UTC are read, and the items above are changed accordingly):
 
-## Who works on what (2 January 2027, 13:17 UTC)
+## Who works on what (2 January 2027, 14:29 UTC)
 
 Two parties push to `main`: fetch and merge before each batch, commit files by name.
 
@@ -134,16 +114,17 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   of the section above.
 - **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
   in, `MAP.md` and the declaration browser, and the section above, which it renews every three
-  hours. It writes Lean only in files that it names here. Today these were
-  `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean`, and in `Trial/Power/Axioms/`
-  `IndependentBitsWait.lean`, `TheoremCStock.lean` and `TwoRatesCycleAccountExact.lean`; all five
-  are finished. Section 15 of the private paper draft (`parts/10z-two-rates.tex`) is free again. It
-  now has five pages; the long text and its claim rows are in `long/` there. Please add to it only
-  what a reader would miss. This session has a weekly limit, the swarm has none.
+  hours. It writes Lean only in files that it names here: now **`Trial/Rules/FleetChecker.lean`**
+  (task 1 of the report on fleets). Finished today: `Trial/Rules/RoughFewActions.lean`,
+  `RoughFewActionsLog.lean`, and in `Trial/Power/Axioms/` `IndependentBitsWait.lean`,
+  `TheoremCStock.lean` and `TwoRatesCycleAccountExact.lean`. Section 15 of the private paper draft
+  (`parts/10z-two-rates.tex`) is free again. It now has five pages; the long text and its claim rows
+  are in `long/` there. Please add to it only what a reader would miss. This session has a weekly
+  limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
-  `62e70748`, `63b6b8ce`, `cd66d6b0` with `TheoremCStock.lean` (2 January, 13:32 UTC, after the
-  deletion: 28031 declarations in `SafeAgents`, 77552 in `Trial`). `MAP.md` and the declaration
+  `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9` (2 January, 14:28 UTC: 28031
+  declarations in `SafeAgents`, 78340 in `Trial`). `MAP.md` and the declaration
   browser are at `77de55c9`; they follow this afternoon.
 - **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
   sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module
