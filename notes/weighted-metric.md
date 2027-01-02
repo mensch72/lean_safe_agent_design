@@ -2570,9 +2570,13 @@ that works for errors of all sizes together (`Trial/Rules/RoughMenuLeastPace.lea
 `uniformLevelPace_iff_sharpMenuPace_le`; attainment for both level and power with the same
 exponential in `sharpMenuPace_evenBoundsAtMost_self`, and the opposite-regime form
 `uniformLevelPace_iff_sharpMenuConstant_le_of_gt`). The statement is for a pace that works for all
-edge error sizes `ε₀ ≥ 0` together. For a fixed `ε₀ > 0` the pointwise least bounds are not claimed
-to equal the sharp pace; the note's expectation that they are smaller is consistent with this
-result. Details and scope are in `notes/menu-least-pace.md`.
+edge error sizes `ε₀ ≥ 0` together. For a fixed `ε₀ > 0`, `Trial/Rules/RoughMenuFixedError.lean`
+shows in the opposite regime that there is `δ > 0` such that every `ε₀ ∈ (0, δ)` already has
+`(1 + 2β) ε₀ < leastLevelBound m K ε₀ 1` (`exists_threshold_fixedError_level_one_gt_selfPace`),
+so the all-horizon self-paced pair equality fails throughout that small-error regime
+(`not_leastInf_eq_selfPace_threshold_of_opposite`); exact values for larger or prescribed errors and
+`n ≥ 2` remain open. Details and scope are in `notes/menu-least-pace.md` and
+`notes/menu-fixed-error.md`.
 
 **New on main (the walk and the general menu bound).** `Trial/Rules/LedgerWalkExact.lean` proves the
 exact mean distance of the fair ledger walk, `walk n 0 = 2 m · C(2m, m)/4^m` with `m = (n + 1)/2`

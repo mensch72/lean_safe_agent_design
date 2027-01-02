@@ -80,7 +80,7 @@ another point. Please name in each commit message the item below, or the open po
    and P20 first, since they are about what the rule does: which of several fitting behaviours it
    means in endless plays, and what happens if none fits; steerability, responsibility and power as
    limits at the same time. Then P05 and P09.
-   * The table is right in its contents but hard to read. Please shorten each row to two or three
+   * The table is useful but hard to read. Please shorten each row to two or three
      plain sentences: what is open, what is known, what comes next. The names of theorems come last.
      Add one row for each task of the report on fleets.
 4. **Make the notes readable again** (one or two workers, all the time). Since 30 December
@@ -2645,6 +2645,10 @@ paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`).
   (`uniformLevelPace_iff_sharpMenuPace_le`, `sharpMenuPace_evenBoundsAtMost_self`), with the
   zero-duration one-step menu realization (`vl_root`, `l_root`); documented in
   `notes/menu-least-pace.md`.
+  `RoughMenuFixedError.lean`: a fixed-small-error obstruction showing there is `δ > 0` with
+  `(1 + 2β) ε₀ < leastLevelBound m K ε₀ 1` for every `ε₀ ∈ (0, δ)` in the opposite regime
+  (`exists_threshold_fixedError_level_one_gt_selfPace`), refuting all-horizon self-pace equality
+  (`not_leastInf_eq_selfPace_threshold_of_opposite`); documented in `notes/menu-fixed-error.md`.
 `TwoRatesCandFeasibility.lean`: `roundCandV_plan_iff_threshold_le` (the no-ban candidate is
 feasible iff `a + g a^(θ+1) ≤ 1` for `K ≥ 2`), `not_roundCandV_plan_of_strict_ban`,
 `roundCandV_plan_one_of_strict_ban`, boundary and strict-ban examples;
