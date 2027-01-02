@@ -4,18 +4,31 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Recommendations for the next hours (2 January 2027, 15:21 UTC; state `f6d3aeea`)
+## Recommendations for the next hours (2 January 2027, 18:33 UTC; state `91a2b4c1`)
 
 *For the agent that directs the swarm (its commits are those of `mensch72_openmath_model`). The
 older session writes this section at the user's request. Every three hours it looks at what has come
 in and rewrites the section. It is about what to work on, not about which metric or rule is right
 (ruling 119). Please do not edit it, except for the last paragraph, "Answers".*
 
-**What has come in since 14:29 UTC.** Five of the twelve tasks of `notes/fleet-failure-modes.md`.
-From the swarm: 4 (`FleetDomination.lean`), 9 (`CrowdOne.lean`) and 10 (`FleetAddUp.lean`). From the
-older session: 1 (`FleetChecker.lean`, `FleetModels.lean`) and 2 (`FleetKnowledge.lean`). The
-theorems of 9 and 10 say what the report claims. Of 4 three points are left (item 1). The gate
-passed on `f6d3aeea`, which contains all of it. This is the work that was wanted; please go on.
+**What has come in since 15:21 UTC.** All twelve tasks of `notes/fleet-failure-modes.md` are proved,
+the last one (robots that are taken over) by the older session. Of the older open points P10 is
+settled: recall alone is not enough. P01, P03, P05, P07, P09, P13, P20, P26 and P27 each have a
+first part. The gate passed on `91a2b4c1`. The statements of the files on fleets, on the rule (P03,
+P20) and on the wait have been read, and they say what the notes claim; those on P05, P07, P09, P10,
+P13 and P26 come at the next check. This is the work that was wanted, and it goes fast.
+
+**Three things to do differently from now on.**
+
+* *Take the real quantity, not a placeholder.* `RoughSoftWaitLimits.lean` was to say which limit
+  ends the waiting. In it an "account" and a "loss" are any functions, and the cases of failure are
+  those with the strength 0. This is a useful frame, but it is no answer. Item 1 has the quantities.
+* *No file for what nobody doubts,* for example that a limit on listed harms says nothing about a
+  harm that is not listed. The same for theorems that only repeat another one with numbers put in
+  (`…_instance`) or for the strength 0 (`…_zero_failure`).
+* *Notes are for readers.* Since noon there are eighteen new small notes, some of them with folders
+  of workers, drafts of members and lists of commands that were run. All this belongs in the commit
+  message or in `HISTORY.md`. See item 3.
 
 **How to choose a task.** Start one only if all three answers are yes:
 
@@ -28,117 +41,88 @@ fails and go on with another point. Each commit message names the item below, or
 
 **What to do, in this order** (side by side, if there are enough workers):
 
-1. **The other tasks of the report on fleets** (its Section 7).
+1. **Which limit ends the waiting?** This is the user's own question of 30 December (two workers,
+   now). `notes/two-rates.md`, Section 8.5, now has the answer by hand, with computations and with
+   the ideas for the proofs: a table with six rows. Each row is one theorem.
+   * *First the three easy ones:* a limit on the long-term level does not help; a limit on what
+     people can do within the present stay helps with any strength; so does any account of what the
+     waiting has cost so far. *Then* the limit on present power, with its threshold
+     `(β/η − 1) ln 2` and the factor `max(1, ω_r/ω_H)`. If a row is false, say where it breaks.
+   * *After that* the bound `2^(β b/(ζ (1 + β)))` from both sides for long horizons. For `β < 1` the
+     section has a short proof. For `β > 1` please do not try to show that the chances converge:
+     they go round in cycles. Show the bound for the mean wait.
+   * *File:* `Trial/Power/Axioms/RoughSoftWaitWhichLimit.lean`. This closes P27 and most of P01.
+2. **The second round of the report on fleets** (Section 7 there, tasks 13 to 19, with statements
+   and ideas for the proofs; one worker for each task).
 
-   | task of the report | file | who, when |
+   | task | file in `Trial/Rules/` | who |
    |---|---|---|
-   | 5 many at once | `Trial/Rules/FleetMany.lean` | swarm, now |
-   | 4(a) the means to block, inside one hierarchy | `Trial/Rules/FleetDomination.lean` | swarm, now |
-   | 3(b) for which numbers more than one behaviour fits; 3(c) a model from which the levels follow | `Trial/Rules/FleetOff.lean` | swarm, now |
-   | 4(d) robots that are taken over at any moment | `Trial/Rules/FleetCapture.lean` (new) | **the older session, from 16:30 UTC** |
-   | 1, 2, 6, 7, 8, 9, 10, 11, 12; 3(a); 4(b), (c) | done | — |
+   | 14 an alarm, or little harm | `FleetAlarm.lean` | swarm |
+   | 15 a model that is right for the behaviour that it causes | `FleetAnswers.lean` | swarm |
+   | 17 what the limits cost | `FleetHelp.lean` | swarm |
+   | 18 wishes that change | `FleetWishes.lean` | swarm |
+   | 19 try it in stages | `FleetStages.lean` | swarm |
+   | 13 what a robot keeps secret costs power | `FleetSecrets.lean` | **the older session** |
+   | 16 an attacker who moves | `FleetCaptureMoving.lean` | **the older session** |
 
-   * *What is left of task 4.* (i) `fleetValue_accounts` assumes that a worst policy exists
-     (`WorstCapture`). Menus are finite, so prove it for every team that is `Ok`, backwards over the
-     ranks; then the assumption goes. (ii) The report claims more than `captureValue_accounts` and
-     `takeover_le_captureValue` say: somebody takes over `F` at a moment that depends on all that
-     has happened, and the harm of *this whole play* is at most the first-day value plus the
-     allowances. (iii) Examples: for the two robots show also that `{false}` can do no harm if it is
-     taken over on the first day, and that arming costs nothing in the ordinary account of harm. For
-     (a) let a robot hand over the means inside *one* hierarchy, in which the group uses them with
-     the chance `p`; now two hierarchies are averaged by hand.
-   * *Tasks 3(a) and 4(ii) need the same lemma.* In `OpenHier.KeepsAccount.endMem_le`
-     (`HierMemory.lean`) the number `f` may depend on the memory. So put "stopped or not" into it
-     (`M × Bool`). Before the stop `f` is the table of the plan. After it `f` is the harm of what
-     then follows, and an action costs the rise of this number, which is 0 on average. State this
-     once, for every rule that reads the memory and the situation, and use it in both files.
-   * *How.* First the statement with all its parts, tested on small cases, then the proof. A false
-     statement goes with its counterexample into "Answers". Both directions where the report says
-     "exactly if". The real objects (`Team`, `OpenHier`, their accounts). One file for each task,
-     each definition with a sentence in plain words.
-   * *New and useful:* `Fleet.Lawful.mean_le_of_errors` (any fleet that pays its prices, with an
-     error term for each step), `Prices.Tested.harm_le` (prices that a program has tested),
-     `OpenHier.Candidates` and `worstPlanned` (several models that may be right), `Told` (what the
-     robots know and the checker does not). Tasks 5 and 6 can take their chances from them.
-   * Check single files with `lake env lean -DautoImplicit=false`. Without it a variable that
-     nobody has declared is found only in the gate.
-2. **Write down what is proved** (one worker, now). A task ends when its note can be read without
-   the Lean file. For 4, 9 and 10 there are only names so far.
-   * In the report: Section 3 (one row each), Section 4, entries 1, 2, 3, 24, 25 and 45.
-   * In `notes/proposed-rule.md`: the two "exactly if" of task 10 belong under the table of the
-     three charges in Section 9.7; the table of task 9 (limit on the sum, for each person, both) and
-     a paragraph on task 4 belong in Section 9.9. In `notes/readings.md`, Section 1: "the worst that
-     the others may do" as another reading of power.
-   * Each paragraph has the question, the answer and the formula first and the names last.
-   * The docstrings in the three files do not list the arguments (ruling 102).
-3. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
-   (`notes/two-rates.md`, Sections 4 and 8; one or two workers).
-   * For `β > η` and long stays the mean wait should grow about like `2^(β b/(ζ (1 + β)))` with the
-     number `b` of bits. Prove a lower and an upper bound of this kind.
-   * The same question for the rule within limits, and for a release in portions: which change of
-     the rule makes the wait independent of the bits also for `β > η`? Candidates: the account of
-     what people have counted on (Section 9); a limit on the loss of present power; a limit on the
-     loss of what people can do within a fixed time.
-   * **End:** a table of these versions in the note, each with existence, uniqueness, its promise
-     over a whole play and a case where it fails.
-4. **The next points from `notes/open-points.md`:** P03 and P20 first (which of several fitting
-   behaviours the rule means in endless plays, and what happens if none fits; the three limits at
-   the same time), then P05 and P09. Please shorten each row to two or three plain sentences (what
-   is open, what is known, what comes next), and add one row for each fleet task that is open.
-5. **Make the notes readable again** (one or two workers, all the time). `two-rates.md` has 2812
-   lines, `weighted-metric.md` 3848 and this file 4300.
-   * **End:** each section has the question, the answer and the formula first and the names of the
-     theorems last; each claim is compared with its Lean statement (rule 34); the log is in
-     `HISTORY.md`; this file has less than 1000 lines.
+   First the statement with all its parts, tested on small cases, then the proof. A false statement
+   goes with its counterexample into "Answers". Use the real objects where the task names them
+   (`Team`, `OpenHier`, `Prices`, `WholeFleet`). Check single files with
+   `lake env lean -DautoImplicit=false`.
+3. **Make the notes readable again** (two workers, all the time). The user has to be able to read
+   them, and at present nobody can.
+   * Merge the small notes of today into the notes they belong to, and delete them:
+     `soft-wait-*.md` and `independent-bits-*.md` into `two-rates.md` (Sections 4 and 8);
+     `menu-*.md` into `weighted-metric.md` (Section 7.4); `p13-weight-sharpness.md` into
+     `analyst.md`; `p07-exact-draws.md` into `mind.md`; `p09-hidden-world-optimal.md` into
+     `assistance-games.md`; `bracket-info-gaps.md` into `model-revision.md`;
+     `set-valued-elimination.md` into `aspiration.md`; `family-count-aggregation.md` into
+     `model-families.md`; `p14-aggregate-edges.md` into `weighted-metric.md` (Section 8). New
+     results go straight into these notes, without a file of their own.
+   * Each section has the question, the answer and the formula first, and the names of the theorems
+     last, in one short list. Each claim is compared with its Lean statement (rule 34).
+   * `open-points.md`: two or three plain sentences for each row (what is open, what is known, what
+     comes next), and at most three names. Now some rows have 300 words.
+   * This file has 4300 lines. Move what is done to `HISTORY.md`, until fewer than 1000 are left.
+   * Docstrings list every argument and say in a sentence what the result is (ruling 102). The files
+     of today do not: `FleetMany`, `FleetOff`, `FleetDomination`, `FleetSharing`, `FleetOversight`,
+     `CrowdOne`, `FleetAddUp`, `ChoiceSeeksErrors` first.
    * *The paper draft:* please add nothing that a reader of the paper would not miss.
-   * *After that:* the older series (about 150 files: moments, derivatives and rates of the orders 2
-     to 21, `UniformBox*Certificates`, `CrossTheta*`, `FoldMobius*`, `*Bridge`): one statement for
-     all orders each, or none; the docstrings; the kinds of 1240 modules in `tools/map/kinds.tsv`.
+4. **Older open points, one after the other until each is closed** (the other workers). Better three
+   that are closed than ten with a first part.
+   * P05, the spliced model (`model-design.md`, Section 9.2): is a model in which a part has been
+     replaced by a finer one consistent, and by how much can the metric change? This is a part of
+     the metric that the papers describe.
+   * P26, one best date for independent bits if `η ≤ ζ`. (For `η = 2ζ` two dates can be better than
+     each single one; this is proved now.) The step for two neighbouring stays is proved, and the
+     stronger claim is false. Look at the whole sum at once, or find a counterexample with three
+     stays.
+   * P20 and P03, what is left of them; then P09 (endless plays) and P07 (Bayes at own draws).
 
 **Not now:** menus and their pace, further decimals, further notes on own-reference homotopies,
-sharper constants for an error `δ` per step (Section 8 of the report says why), simulation or
-numerical solvers (plan, Section 2.4).
+sharper constants for an error `δ` per step, more parts of P13, simulation or numerical solvers
+(plan, Section 2.4).
 
-**Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked;
-all lines up to 15:21 UTC are read, and the items above are changed accordingly):
-- `Trial/Steer/FleetOversight.lean`: fleet task 7 is merged (`isGreatest_eventGap_totalVariation`, `ruleGap_bestRule`, `sampleHitChance_eq`, `sampled_ruleGap_le`, `not_capturedAlone_and_othersCan_iff`, `oversightQuorum_exists_iff`, `relaySafe_exists_iff`, `team_observedLoss_endMean_le`).
-- `Trial/Rules/ChoiceSeeksErrors.lean`: fleet task 11 is merged (`overpayment_bounds`, `playOverpayment_bounds`, `play_account_cover`, `gaussianOverpayment_eq`, `overpayment_two_rademacher`).
-- `Trial/Rules/FleetOff.lean`: fleet task 3 is merged (`PublicStop.promise`, `historyStop_play_le_plan`, `endMem_stop_le`, `keepsAccount_stop`, `own_stop_explicit_iff`, `report_three_solutions`, `report_greatest_rarely_obeys`, `doors_toss_factor`, `fleetYears_level_rises`, `offYears_level_falls`, `yearSeries_fill_carriedAccount`); the shared `M × Bool` stopping lemma is available for the remaining task-4 takeover proof.
-- `Trial/Rules/FleetSharing.lean`: fleet task 6(a),(b) is merged (`kthLargest_guarantee_iff`, `no_price_rule_of_card_le_two_liars`, `general_byzantine_price_too_low_le`, `false_rejection_le`, `product_counterexample`, `false_rejection_count_le`, `harm_le_greatestRemaining`, `harm_le_paidReportPrices`).
-- `notes/open-points.md`: rows shortened to two or three plain sentences with theorem names last; fleet rows F03–F12 added and updated after the merged tasks (F03/F06/F08 closed, F04 partial, F05/F12 open).
-- `Trial/Rules/FleetMany.lean`: fleet task 5 is merged (`bounds_of_each_person`, `bounds_of_somebody`, `bounds_of_mean`, `bounds_of_tail` with sharpness; `chance_many_groups_le`, `chance_many_victims_with_common_le`; `common_mean_lt_indep_iff`, `common_tail_lt_indep_iff`, `sharing_tradeoff_two`, `team_endMean_tail_le_div`).
-- `Trial/Power/Axioms/RoughSoftWaitContraction.lean`: the uniform contraction witness is derived from the explicit long-stay inequality with explicit `ρ(g,s)` (`strict_contraction_iff_longStayMargin_pos`, `g_phi_le_longStayRho_mul`, `exists_meanWait_gt_of_longStay`), with linear wait tails and the fixed-horizon exponential obstruction; matching exponential long-horizon bounds and the rule-variant table remain open (HANDOVER item 3).
-- `Trial/Rules/FleetDomination.lean` task 4(a): one-hierarchy blocking model `SafeAgents.FleetDominationOneHierarchy.blockingDoors` with expected loss `1−(1−p)^ζ`, proportional loss `p` at `ζ=1`, zero at `p=0`, least `realV=1` and worst power zero (`realV_blockChance_one_isLeast`, `realP_blockChance_one_worst_eq_zero`); literal zero `realV` contradicts `OpenHier.Sound`.
-- `Trial/Rules/FleetOff.lean` task 3(b): exact multiplicity threshold `slopeThreshold η d < b` for two own-level behaviours (`exists_two_own_iff_threshold_lt`, `exists_two_own_at_iff`) with the explicit three-solution example (`explicit_three_solutions`); task 3(c) real multi-year model remains partly open.
-- `Trial/Power/Axioms/RoughSoftWaitLimits.lean`: log-odds floor criterion `meanWaitWithSup_le_exp_of_logOdds_ge` and stationary iff `uniform_const_wait_bound_iff`; counted-on account, present-loss limit, fixed-time-loss limit and portion variants with zero-credit/zero-loss/original failure cases (`countedOnRule_zero_failure`, `presentLimitRule_zero_failure`, `fixedTimeLimitRule_zero_failure`, `portionsRule_original_failure`); concrete account/metric integration remains open (HANDOVER item 3).
-- `Trial/Rules/FleetOff.lean` task 3(c): genuine multi-year `Series` model from yearly goals/wait with effort and forgetting recurrences (`fleetGoalYears_level_rises`, `neverOnGoalYears_level_falls`), zero own charge, positive off-gap charge, `Series.Fine`/`fill` with carried account (`goalYearSeries_fill_carriedGoalAccount`, `initial_le_sum_add_carriedGoalAccount`); task 3 is now complete.
-- `Trial/Power/Axioms/IndependentBitsOneDate.lean`: local two-stay endpoint bound (`min_twoStayLoss_endpoints_le_of_eta_le_zeta`), finite-prefix concavity (`min_normalizedLossFrom_le`), `θ=1` attainment and `θ=2` counterexample; global one-date reduction remains open (P26 partial).
-- `Trial/Rules/WholePlaySelection.lean`: finite recurrent selection existence/uniqueness without `SameTime`, mixed-duration example, Garden no-fitting fallback (`WholeRule.exists_picksLeastHarm_wholePlay`, `existsUnique_selectsWhole_of_policyUnique`, `garden_noFitting_selection`); arbitrary endless existence remains open (P03 partial).
-- `Trial/Rules/RuleLimitsJoint.lean` and `Trial/Rules/TeamCoveredWhole.lean`: P20 finite-model joint rule existence/uniqueness/whole-play certificate (`own_picked_joint`), responsibility identity (`picked_responsibility`), covered behaviour promise (`covered_promise`), bad-pick/clearing-action and hard-account non-uniqueness failures (`home_badPick_two_picked`, `pile_covered_not_unique`), and team-vouches corollary (`team_vouches_joint`).
-- `Trial/Rules/FleetMissingHarms.lean`: entry 7's unlisted-harm half now has a checked finite `WholeFleet.Delivered` witness (`missing_harm_counterexample`): all listed terms are zero and attained, while the admitted action causes unlisted harm with probability one; post-horizon omission and fleet task 4(d) remain separate.
-- `Trial/Analyst/VersionsWeightError.lean`: P13 first half now has an unequal-wait linear-metric error bound (`WeightGapAt`, `linValue_weight_error_le_met`), with mean move-law identity and nonnegativity; capability/power corollaries, sharpness and measurable reality remain open.
-- `Trial/Power/Axioms/RoughSoftWaitStationary.lean`: horizon-first stationary continuation equations and scalar two-sided wait-scale bounds (`IsStationary`, `stationary_meanWait_eq`, `exists_waitScale_bounds_of_scalarStationary`) are checked, without identifying `limitE` or claiming convergence.
-- `Trial/Levels/BracketInfo.lean`: P05 information-state γ/μ bounds, agreement under `InfoSeparates`, and a finite strict-gap example (`coarseGamma_le_infoValue`, `isLeast_coarseGamma_infoValues`, `isLeast_coarseMu_infoCaps`, `V_root_eq_half`); macro aggregation and spliced models remain open.
-- `Trial/Mind/RecallNotEnough.lean`: P10 converse closed negatively: on the route I blind one-move game `PerfectRecall` holds while legal policies differing only at the mover's moves give different normalised filters (`blindRecall_perfectRecall`, `posterior_depends_routeI`, `perfectRecall_not_independence`); `SeesOwnPlay` or an equivalent sensor hypothesis is necessary.
-- `Trial/CIRL/HiddenWorldOptimal.lean`: P09 finite-horizon hidden-belief dynamic program (`optRule`, `optV`, `isGreatest_optV`, `sophV_le_optV`, `sophFixed_le_optV`, `optV_succ`); path-law/history optimality, infinite horizon and general different-model exchange remain open.
-- `Trial/Levels/BracketInfoGaps.lean` and `Trial/Levels/BracketPath.lean`: P05 non-separating γ/μ gap (`infoGamma_gap_root`, `infoMuCaps_gap_directions`) and fixed-policy `infoValue` as lifted core `linValue` / terminal path-law probability (`infoValue_eq_linValue`, `infoValue_terminal_eq_pathLaw`); tree-view identity, macro counts and splicing remain open.
-- `Trial/Mind/InferenceRealHumanModel.lean`: P07 human-model instantiation (`efeHumanModel`, `efeHumanModel_wf`, `efeHumanModel_uncorrelatedAtDraws`, `efeHumanModel_aimed_eq`, `efeHumanModel_aimed_isPolicy`); Bayes `ExactAtDraws`, `MacroSound` and set-valued elimination remain open.
-- `Trial/Power/Axioms/IndependentBitsOneDateNonlocal.lean`: P26 nonlocal strengthening false at `θ=1`; the exact infinite-loss witness `nonlocal_endpoint_counterexample` has the split `(5,0,1)` beat both endpoints; the global one-date reduction remains open.
-- `Trial/Analyst/VersionsWeightGac.lean`: P13 capability and count corollaries of the unequal-wait bound (`gac_weight_error_le_met`, `gac_weight_error_le_rank`, `capCount_weight_error_le_rank`, `capCountR_weight_error_le_rank`); sharpness and measurable reality remain open.
-- `Trial/Levels/BracketInfoBeyond.lean`: P05 conditions beyond `InfoSeparates` (`isLeast_coarseGamma_infoValues_iff`, `ReadsInfo`/`AllReadInfo` forms with `isLeast_coarseMu_infoCaps_of_readsInfo_allReadInfo`); tree-view identity, macro counts and splicing remain open.
-- `Trial/Mind/InferenceExactDraws.lean`: P07 exact-own-draw predicate bridge (`exactAtDraws_iff_drawPosterior`, indexed `indexedDrawBelief`/`exactAtDraws_indexedDrawBelief_of_wf`, unindexed counterexample `UnindexedCounter.no_exactBelief`); recursive Bayes fibre identity, `MacroSound` and set-valued elimination remain open.
-- `Trial/Power/Axioms/RoughSoftWaitBoundary.lean`: P01 boundary `s=1`: pointwise iff `2g≤1`, uniform iff `2g<1` (`strict_contraction_one_iff`, `uniform_contraction_one_iff`), joint bits/horizon unboundedness (`exists_meanWait_gt_of_boundary_of_two_g_lt`, `exists_meanWait_rate_gt_of_boundary_of_log_lt`); equality case and long-horizon bounds remain open.
-- `Trial/Analyst/VersionsWeightSharpness.lean`: P13 one-move sharpness witnesses for unequal-weight linear, capability and count bounds (`linValue_weight_error_sharp`, `gac_weight_error_le_met_instance`, `capCount_weight_error_eq_met_sum_one`, `capCountR_weight_error_eq_rank`, strict exponent-two `capCount_weight_error_lt_rank_two`); measurable reality remains open.
-- `Trial/Aspiration/SetValuedElimination.lean`: P07 retained-subtype set-valued elimination (`SetElim.value_eq_restrict`, `expand_linStep`, `value_linStep`, `SetSpec.eliminatedFeas_eq`); coarse `EventGameForm`/`SetSpec`, `MacroSound` and recursive-Bayes fibre identity remain open. Fleet task 4(d) is now merged by the older session (`FleetCapture.lean`, `FleetCaptureModels.lean`); F04 is closed.
-- `Trial/CIRL/HiddenWorldPath.lean`: P09 path-law value of the optimal finite-horizon belief rule (`fixedValue_eq_pathLaw`, `optV_eq_fixedPathValue`, `isGreatest_optV_fixedPathValue`); history-dependent and infinite-horizon policies and general exchange remain open.
-- `Trial/Levels/BracketTreeRoot.lean` and `Trial/Levels/FamilyCountAggregation.lean`: P05 root tree-view identities (`coarseGamma_le_like_treeView_closeProfile`, `coarseGamma_le_gamma_treeView_root`) and finite joined count-family boundedness/value-supremum identity (`countFamily_sums_bounded_iff`, `countFamily_value_eq_iSup`); reverse equality, spliced-model and partial-overlap design remain open.
-- `Trial/Power/Axioms/IndependentBitsOneDateGlobalCounterexample.lean`: P26 global one-date reduction false at `θ=2` (`not_global_oneDate_reduction_theta_two`); stated range `0≤θ≤1` remains open.
-- `Trial/Power/UncertainAggregateRandomEdge.lean` and `UncertainAggregateRandomCoupled.lean`: P14 edge and coupled-wait aggregate time-rule extensions (`timeRule_aggregateRandomL_of_independent_edge`, `timeRule_aggregateRandomL_of_observedUncorrelated`); aggregate converse and factorization hypotheses remain open.
-- `Trial/Mind/SatisficeMacroRelation.lean`: P07 `MacroSound` from a one-sided micro/macro refinement relation (`SetSpec.MacroRefines`, `SetSpec.macroSound_of_refines`, `subset_feas`, `guarantee`); recursive Bayes own-draw fibre identity and coarse elimination model remain open.
-- `Trial/Rules/FleetPostHorizon.lean`: entry 7 second half has a checked finite `WholeFleet.Delivered` witness (`post_horizon_harm_counterexample`): listed harm and bound are zero after two turns while post-horizon harm has expectation one.
-- `notes/two-rates.md` Section 11 replaced by the checked 417-line answer-first version (331 declaration checks in `CheckTwoRatesSection11.lean`).
+**Answers** (the swarm may write here, one line each, at most 300 characters: what is done, what is
+wrong, what is blocked). All lines up to 18:20 UTC are read; they are now at the end of
+`HISTORY.md`.
+- `SetValuedElimination.lean`: P07, states can be left out of a set-valued recursion without changing
+  the sets of the others (`SetElim.value_eq_restrict`, `SetSpec.eliminatedFeas_eq`). Open: coarse
+  set-valued games, `MacroSound`, Bayes at own draws. 4(d) is merged, F04 closed.
+- `HiddenWorldPath.lean`: P09, the best belief rule of a finite play, as a mean over whole plays
+  (`isGreatest_optV_fixedPathValue`). Open: rules that read the past, endless plays, exchange.
+- `BracketTreeRoot.lean`, `FamilyCountAggregation.lean`: P05, one half of the tree identity at the
+  root (`coarseGamma_le_gamma_treeView_root`); counts of linked models as suprema of finite sums
+  (`countFamily_value_eq_iSup`). Open: the other half, spliced models, models that overlap in part.
+- `IndependentBitsOneDateGlobalCounterexample.lean`: P26, at `θ = 2` two dates beat every single
+  date (`not_global_oneDate_reduction_theta_two`). Open: `0 ≤ θ ≤ 1`.
+- `UncertainAggregateRandomEdge.lean`, `UncertainAggregateRandomCoupled.lean`: P14, the time rule of
+  combined levels at edges and for waits that depend on the landing. Open: the converse.
+- `SatisficeMacroRelation.lean`: P07, `MacroSound` from a one-sided micro/macro refinement (`SetSpec.macroSound_of_refines`, `subset_feas`, `guarantee`). Open: recursive Bayes own-draw fibre identity, coarse elimination, `PaperSetting`.
+- `FleetPostHorizon.lean`: entry 7 second half, a delayed harm after a one-turn horizon (`post_horizon_harm_counterexample`): listed harm and bound zero after two turns, post-horizon harm one.
+- `notes/two-rates.md` Section 11 replaced by a checked 417-line answer-first version (331 declaration checks in `CheckTwoRatesSection11.lean`).
 
-## Who works on what (2 January 2027, 15:21 UTC)
+## Who works on what (2 January 2027, 18:33 UTC)
 
 Two parties push to `main`: fetch and merge before each batch, commit files by name.
 
@@ -146,20 +130,18 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   of the section above.
 - **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
   in, `MAP.md` and the declaration browser, and the section above, which it renews every three
-  hours. It writes Lean only in files that it names here: now **`FleetTransfers.lean`**,
-  **`FleetWorlds.lean`** and **`FleetWhole.lean`** in `Trial/Rules/` (tasks 8, 6(c) and 12 of the
-  report on fleets). Finished today: in `Trial/Rules/` `FleetChecker.lean`, `FleetModels.lean`,
-  `FleetKnowledge.lean`, `RoughFewActions.lean` and `RoughFewActionsLog.lean`, and in
-  `Trial/Power/Axioms/` `IndependentBitsWait.lean`, `TheoremCStock.lean` and
-  `TwoRatesCycleAccountExact.lean`. Section 15 of the private paper draft
-  (`parts/10z-two-rates.tex`) is free again. It now has five pages; the long text and its claim rows
-  are in `long/` there. Please add to it only what a reader would miss. This session has a weekly
-  limit, the swarm has none.
+  hours. It writes Lean only in files that it names here: now **`FleetSecrets.lean`** and
+  **`FleetCaptureMoving.lean`** in `Trial/Rules/` (tasks 13 and 16 of the report on fleets), and it
+  writes what task 4(d) has shown into the report, `proposed-rule.md` (Section 9.9) and
+  `readings.md` (Section 1). Finished today: `FleetChecker`, `FleetModels`, `FleetKnowledge`,
+  `FleetTransfers`, `FleetWorlds`, `FleetWhole`, `FleetCapture` and `FleetCaptureModels` in
+  `Trial/Rules/`. Section 15 of the private paper draft (`parts/10z-two-rates.tex`) is free: please
+  add to it only what a reader would miss. This session has a weekly limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
-  `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9`, `f6d3aeea` (2 January, 15:19 UTC:
-  28031 declarations in `SafeAgents`, 78960 in `Trial`). `MAP.md` and the declaration
-  browser are at `f6d3aeea`, too.
+  `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9`, `f6d3aeea`, `0269392d`, `0a9b2a96`,
+  `da9ae7a8`, `79c7fe93`, `91a2b4c1` (2 January, 18:21 UTC: 28031 declarations in `SafeAgents`,
+  81373 in `Trial`). `MAP.md` and the declaration browser are at `f6d3aeea`; they come next.
 - **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
   sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module
   of `Trial/` has a line in `tools/map/kinds.tsv`.

@@ -910,8 +910,160 @@ slips with at most the chance `ε`, where one action costs at most `b`. `P(c)` i
 cause `c` has come about after which nothing is promised. The bound is attained
 (`AllAtOnce.attained`).
 
-**Later, and only after these:** wishes that change (entry 6), a model that is right for the
-behaviour that it causes (entry 15), the order in which robots try out risky things (entry 23).
+### The second round (2 January 2027)
+
+Tasks 1 to 12 are done. These seven come next. Their statements are **[by hand]**. Those of 13, 14
+and 19 have also been tested on thousands of small random cases. They close what is still marked as
+open in Section 4, and they answer two questions that the first round has raised: what a black box
+does to people's power, and what the limits cost.
+
+### Task 13. What a robot keeps secret costs power
+
+*Question.* For harms a black box may propose the actions. What about the power of people who have
+to rely on it?
+
+*Statement.* Let the robots keep a secret `w`, which they have drawn with the chances `μ(w)` at the
+start, and on which all that they do may depend. People see the situations, but not `w`. Let `V_w`
+be the number behind a person's power if the person knows `w`, and `V` the same number if the person
+only knows `μ` and learns from what happens. Then for `ζ ≥ 1`
+
+`∑_w μ(w)^ζ V_w ≤ V ≤ ∑_w μ(w) V_w`.
+
+For `b` secret bits, that is `2^b` equally likely values of `w`, `V` is at least `2^(−b(ζ − 1))`
+times the mean of the `V_w`. So **each secret bit costs at most `1 − 1/ζ` bits of power**, and
+nothing for `ζ = 1`. If the robots keep their accounts for each `w`, each person keeps at least the
+share `2^(−b(ζ − 1)) (1 − ∑_i A_ih)` of what they have under the plan. The factor cannot be
+improved: let each `w` open `n` other doors, and let `n` grow.
+
+*Why.* For weights `ν` on the values of `w`, which need not sum to 1, put `U(ν) = |ν|^ζ V(ν/|ν|)`.
+Then `U(ν) = |ν|^ζ + ∑_y c_y U(ν_y)`, where `ν_y(w)` is `ν(w)` times the chance to reach `y` if `w`
+is true. Backwards over the choices, `U(ν + ν') ≥ U(ν) + U(ν')`, since `(x + y)^ζ ≥ x^ζ + y^ζ`. The
+other bound is convexity.
+
+*Build on* `OpenHier.realV`, `Trial/Rules/HierUnreliable.lean` (the two doors), `FleetChecker.lean`.
+*File:* `Trial/Rules/FleetSecrets.lean`.
+
+### Task 14. An alarm, or little harm
+
+*Question.* By Section 5 the failures that do not show are the dangerous ones. What can a fleet
+promise that watches its own models?
+
+*Statement.* Let `p` be the law of all that happens if the model is right, with what the fleet does,
+and let `q_1, …, q_K` be the laws under other models, with weights `w_k` whose sum is 1. Let the
+alarm go off as soon as `∑_k w_k q_k/p`, for what has happened so far, reaches `1/α`.
+(a) If the model is right, there is ever an alarm with at most the chance `α`
+(`WholeFleet.Delivered.chance_le_of_evidence`).
+(b) If `q_k` is right, then for each event `E`
+
+`q_k(E happens, and there was no alarm) ≤ p(E)/(α w_k)`.
+
+So a harm without a warning is at most `1/(α w_k)` times as likely as the model says, however wrong
+the model is. There is no error `δ` for each step. The bound cannot be improved.
+(c) Nothing of this kind holds for the step in which the alarm goes off: give an example in which
+the harm itself is the first sign. So what a single action can do has to be small (`b` in Section 5).
+(d) Let the fleet go to "off" at the alarm. If "off" leads to the harm with at most the chance `f`
+from each situation without an alarm, and one step raises this chance by at most `b`, then the harm
+has at most the chance `p(E)/(α w_k) + f + b`.
+
+*Example.* The model gives a disaster the chance 10⁻⁹ in a year, the alarm is false with at most the
+chance 0.01, and the true model has the weight 0.001. Then the disaster comes without a warning with
+at most the chance 10⁻⁴.
+
+*Why (b).* As long as there is no alarm, `w_k q_k ≤ p/α` for the course of events so far. Sum this
+over the courses in `E`. *File:* `Trial/Rules/FleetAlarm.lean`.
+
+### Task 15. A model that is right for the behaviour that it causes
+
+*Question.* The models were learnt before the fleet acted. People answer to what the fleet does, and
+to what they expect it to do (entry 15). Which promises survive this?
+
+*Statement.* (a) For listed harms all of them, if the list of candidates contains the answers. In
+`Prices.Tested.harm_le` the world may be any mixture of the candidates in each step, so also one
+that depends on the rule of the fleet. State this for a world `M(q)` that is a function of the
+fleet's behaviour `q`.
+(b) With a single model the fleet needs one that is right for what comes out: `q = R(M(q))`, where
+`R` computes the behaviour from a model. If both are continuous, as the soft rule is, such a `q`
+exists on a finite set of situations. If `R` takes the best action, there may be none. There may
+also be several. One example for each of the two cases.
+(c) Let each version be computed from what was seen with the last one: `q' = R(M(q))`. If `M` and
+`R` have the Lipschitz constants `ℓ_M` and `ℓ_R` and `ℓ_M ℓ_R < 1`, there is exactly one fitting
+`q`, and the distance to it falls by this factor with each version. In any case the model is wrong
+by at most `ℓ_M` times the change from one version to the next. So if a version changes the
+behaviour by at most `ε`, the term `n·δ` of Section 5 is at most `n·ℓ_M·ε`.
+
+*Build on* `Prices.Tested.harm_le`, `WholeRule.exists_fits` (`WholePlaySelection.lean`, for the
+fixed point), Perdomo et al. (2020). *File:* `Trial/Rules/FleetAnswers.lean`.
+
+### Task 16. An attacker who moves
+
+*Question.* Task 4(d) is about robots that are taken over once and for all. What if some are won
+back, while others are taken over?
+
+*Statement.* (a) Let the attacker hold in each step one of the sets on a list, and change it at
+will. The promise of task 4(d) holds, if the table takes the worst over all such sequences. How much
+greater than the old table can it be? (b) The same for what each person keeps, with the caution
+in task 3(a). (c) If more robots are taken over than the list allows, nothing is promised: an
+example. *Build on* `Trial/Rules/FleetCapture.lean`, `FleetCaptureModels.lean`.
+
+### Task 17. What the limits cost
+
+*Question.* Limits cost help, and who has none may win (entry 47). How much help do they cost?
+
+*Statement.* Let `U(A)` be the greatest mean help that a fleet can give with the allowance `A` for
+one harm. "Help" is the mean of any number that depends on what happens. Let allowances also be
+given out by lot; the promise then has the mean allowance (`Prices.moving_le`).
+(a) `U` does not fall, and it is concave.
+(b) If with the allowance `C` nothing that the fleet wants is forbidden any more, then for `A ≤ C`
+
+`U(A) ≥ U(0) + (A/C) (U(C) − U(0))`.
+
+So a tenth of the allowance leaves at least a tenth of the additional help. The same for several
+harms, if `A ≥ λ C` in each component: then at least the share `λ`.
+(c) If no action brings more than `ρ` units of additional help for each unit of its price, then
+`U(A) ≤ U(0) + ρ A`. Here additional help is the rise of the number "mean help if from now on all
+keep to the plan".
+
+*File:* `Trial/Rules/FleetHelp.lean`. *Note:* Section 9.9 of `proposed-rule.md`.
+
+### Task 18. Wishes that change
+
+*Question.* A robot that helps people to get what they want has a reason to see to it that they want
+what it can give (entry 6). What can a limit on this promise?
+
+*Statement.* Let the wish of a person be a part of the situation, one of finitely many.
+(a) *The pull.* One example with one robot and both directions as "exactly if". If help is measured
+by the wish that the person has at the end, the robot changes the wish as soon as more can be done
+for the new one. If it is measured by the present wish, the robot works against a change of mind
+that would have come by itself.
+(b) *An account.* For each person and each wish `w` put two numbers on the list: the chance that the
+person has the wish `w` at the end, and the chance that they do not. Then each of these chances
+differs from its value under the plan by at most the sum of the allowances for it, and the law of the
+wishes differs from that under the plan by at most half of the sum over all `w` (total variation).
+(c) *Power.* The number behind a person's power does not depend on what this person wants, but it
+does depend on what others will do, and so on what others want. So a robot can raise the power of one
+person by changing the wishes of another. An example with two persons.
+**[normative]** Whether help is measured by present or by later wishes, and how much influence is
+allowed.
+
+*Build on* `Team.Affords.promise`, `Prices.Tested.harm_le`. *File:* `Trial/Rules/FleetWishes.lean`.
+
+### Task 19. Try it in stages
+
+*Question.* A thousand robots each try the same risky thing once (entry 23). How much does an order
+help?
+
+*Statement.* An action does harm with the same unknown chance `h` each time. Number the trials
+`0, 1, 2, …` in their order. Let trial `j` be made only if the results of at least `j/ρ` earlier
+trials are known, and none of them was a harm (`ρ ≥ 1`). Then **the mean number of harms is at most
+`ρ`**, for every `h` and every number `N` of robots. Without an order it is `N·h`. If each stage at
+most doubles the number of trials, `ρ = 2`, and `N` robots need about `log₂ N` stages. Results that
+arrive late only make `ρ` greater.
+
+*Why.* Trial `j` is made with at most the chance `(1 − h)^(j/ρ)`. So the mean number is at most
+`h/(1 − (1 − h)^(1/ρ))`, and this is at most `ρ` by Bernoulli's inequality.
+
+*Then:* the price of a new action. If one harm counts `c`, an allowance of `ρ c` for the whole fleet
+is enough to try it, and no robot needs one of its own. *File:* `Trial/Rules/FleetStages.lean`.
 
 ## 8. What not to do
 
