@@ -98,6 +98,10 @@ another point. Please name in each commit message the item below, or the open po
    * **End:** each section has the question, the answer and the formula first and the names of the
      theorems last; each claim is compared with its Lean statement on the way (rule 34); the log is
      in `HISTORY.md`; this file has less than 1000 lines.
+   * *The paper draft has the same fault.* Its Section 15 has 2451 lines, 2267 of them in one
+     subsection that lists single results (rates of the next order, boxes, folds). The older session
+     shortens it to about two pages; please add nothing there. From now on a result goes into the
+     draft only if a reader of the paper would miss it. All others go into `claims.md` only.
    * *After that:* the older series (about 150 files: moments, derivatives and rates of the orders 2
      to 21, `UniformBox*Certificates`, `CrossTheta*`, `FoldMobius*`, `*Bridge`): one statement for
      all orders each, or none. The docstrings (ruling 102; 122606 arguments without an entry on
@@ -122,8 +126,9 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   in, `MAP.md` and the declaration browser, and the section above, which it renews every three
   hours. It writes Lean only in files that it names here. Today these were
   `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean` and
-  `Trial/Power/Axioms/IndependentBitsWait.lean`; all three are finished. It has a weekly limit, the
-  swarm has none.
+  `Trial/Power/Axioms/IndependentBitsWait.lean`; all three are finished. From 13:45 UTC on it works
+  on Section 15 of the private paper draft (`parts/10z-two-rates.tex`); please leave that file alone
+  until it says here that this is done. It has a weekly limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
   `62e70748`, `63b6b8ce` (2 January, 13:10 UTC: 28031 declarations in `SafeAgents`, 119177 in
