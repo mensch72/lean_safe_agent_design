@@ -1214,3 +1214,9 @@ Trial/Mind/InferenceExactDraws	verdicts		exact beliefs at own draws are labelled
 Trial/Power/Axioms/RoughSoftWaitBoundary	verdicts		boundary s=1 scalar contraction criteria and joint bits/horizon unboundedness, without equality-case boundedness
 Trial/Analyst/VersionsWeightSharpness	version		sharpness witnesses for unequal-weight linear, capability and count bounds on a one-move form
 Trial/Aspiration/SetValuedElimination	verdicts		set-valued elimination for rank-local recursions onto a retained subtype, preserving fixed points and agreeing with linear elimination
+Trial/Power/UncertainAggregateRandomEdge	verdicts		aggregate random-wait time rules at edge observations with explicit continuation equation
+Trial/Power/UncertainAggregateRandomCoupled	verdicts		aggregate random-wait time rules under observed coupling, replacing product law by uncorrelated discount and continuation
+Trial/Levels/BracketTreeRoot	verdicts		root tree-view identity and lower bound for guaranteed likelihood, with tree-shaped representative and root gamma bound
+Trial/Levels/FamilyCountAggregation	verdicts		macro-count aggregation over finite joined plays: boundedness iff well posed and nonnegative, value as supremum of finite cuts
+Trial/Power/Axioms/IndependentBitsOneDateGlobalCounterexample	verdicts		global one-date reduction false at theta=2: feasible split plan beats every oneDate plan for the actual infinite loss
+Trial/CIRL/HiddenWorldPath	verdicts		path-law value of the optimal finite-horizon hidden-belief rule and greatest fixed-procedure path-law value
