@@ -2390,6 +2390,7 @@ import Trial.Rules.RoughCapSixFiveCrossReuseM8
 import Trial.Rules.RoughCapSixFiveScalarTightenM1
 import Trial.Rules.RoughCapSixFiveOrderedSlackM10
 import Trial.Rules.RoughCapSixFiveOrderedSlackNextM10
+import Trial.Rules.RoughCapSixFiveOrderedSlackM1Tighten
 import Trial.Rules.RoughCapSixFiveProfileM7
 import Trial.Rules.RoughCapSixFiveProfileM9
 import Trial.Rules.RoughCapSixFiveOrdered
@@ -2420,6 +2421,7 @@ import Trial.Rules.RoughCapSixFourCrossReuseM10
 import Trial.Rules.RoughCapSixFourCrossReuseM11
 import Trial.Rules.RoughCapSixFourCrossReuseM12
 import Trial.Rules.RoughCapSixFourCrossReuseM13
+import Trial.Rules.RoughCapSixFourCrossReuseM14
 import Trial.Rules.RoughCapSixFourTighter
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
