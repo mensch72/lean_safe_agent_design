@@ -110,13 +110,17 @@ def find_modules(library, from_source):
         if p.is_file():
             sources[module_of(p, REPO)] = p
     modules = []
+    stale = 0
     for m in sorted(sources if from_source else built):
         if m not in sources:
-            warnings.append(f"{m}: compiled module without source file; skipped (stale build output)")
+            stale += 1
         elif m not in built:
             warnings.append(f"{m}: not compiled; skipped (run `lake build`)")
         else:
             modules.append(m)
+    if stale:
+        warnings.append(f"{library}: {stale} compiled modules without a source file skipped "
+                        "(stale build output)")
     if not from_source:
         for m in sorted(set(sources) - set(built)):
             warnings.append(f"{m}: source file without compiled module; not in the dump "
