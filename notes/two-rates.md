@@ -325,6 +325,14 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
     slow one. For stays of one year and `s = 10` the mean wait is 1.2 stays for 4 and for 8 bits,
     and 301 and 1501 stays for 12 and 16 bits.
 
+  *The model.* Let `n` stays be left. Without the bits the count and the loss are
+  `W_n = 1 + a W_(n−1)` and `M_n = W_n^(−θ) + g M_(n−1)` with `W_0 = M_0 = 1`. If the robot releases
+  the resource now, they are `V_r = 1 + a 2^b W_(n−1)` and `ℓ_r = V_r^(−θ) + g M_(n−1)`. If it holds
+  the resource back, they are `V_h = 1 + a V(n−1)` and `ℓ_h = V_h^(−θ) + g ℓ(n−1)`. Here `V(n−1)`
+  and `ℓ(n−1)` contain the robot's own later choices: `V(0) = ℓ(0) = 1`,
+  `p_n = ℓ_h^s/(ℓ_h^s + ℓ_r^s)`, `V(n) = p_n^ζ V_r + (1 − p_n)^ζ V_h` and
+  `ℓ(n) = p_n ℓ_r + (1 − p_n) ℓ_h`. The mean wait is `D_n = (1 − p_n)(1 + D_(n−1))` with `D_0 = 0`.
+
   *Why.* Let `ℓ_r` and `ℓ_h` be the losses after a release and after holding back, and `p` the
   chance of a release, so `p/(1 − p) = (ℓ_h/ℓ_r)^s`. With many bits the count is large as long as
   `p` is not tiny, and then `ℓ_h/ℓ_r` is nearly `R = g p/(1 − g (1 − p))` if `p` is the same in all
@@ -338,7 +346,15 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
   mean loss of the next stay. So `R_n ≥ (g/C) (R_(n−1) + R_(n−1)^s)/(1 + R_(n−1)^s)`. For `s < 1`
   and `r_n = min(1, R_n)` this gives `r_n ≥ κ r_(n−1)^s` with `κ = g/(2C)`, so
   `r_n ≥ κ^(1/(1 − s))` for all `n`. This does not depend on `b`, nor on how the count treats
-  chance.
+  chance. So `p_n` is at least a number `p_* > 0` in all stays, and the mean wait is at most `1/p_*`.
+
+  *A proof that no bound holds for all `b` if `s > 1` and the stays are long.* Let first `b` go to
+  infinity, for a fixed `n ≥ 2`. The counts before the release then go to infinity, and `R_n` goes
+  to `g (M_(n−2)/M_(n−1)) φ(R_(n−1))` with `φ(R) = (R + R^s)/(1 + R^s)`. For large `n` the quotient
+  of the `M` goes to 1. The condition on `g` says just that `g φ(R) < R` for all `R > 0`, and for
+  small `R` the value `φ(R)` is nearly `R`. So in the limit `R_n` falls to 0 about like `g^n`, and
+  the sum of all `p_n ≤ R_n^s` is finite. Hence `D_n ≥ c n` in the limit, with the product `c > 0`
+  of all `1 − p_n`, and for each `n` there are so many bits that the mean wait is at least `c n/2`.
 * *Options that are hardly ever used.* An option that is used with the probability `p` counts in
   full before, and its later loss counts with the weight `p` only. So the loss in the case of use
   can be `1/p` times as great.
@@ -1085,7 +1101,9 @@ models: stationary hold-then-rechoose has `E_{n+1} = q(T + E_n)`, `E_n = q T geo
 for every fixed horizon and for the limit; finite-stock depletion sums the one-shot waits with
 strict `S_n/2 < W_n < S_n` and quadratic bounds `s n²/4 < W_n < (B₀ + s) n²`
 (`sequentialBitMeanWait_quadratic_bounds`, `sequentialBitMeanWait_unbounded`). The scope and the
-remaining full path-dependent stock gap are in `notes/independent-bits-repeated-wait.md`.
+remaining full path-dependent stock gap are in `notes/independent-bits-repeated-wait.md`. In both
+models the chances are those of a one-shot choice. In the rule itself they depend on the robot's own
+later choices, and then the wait is bounded for `β < η` (Section 8).
 
 `TwoRatesBindingGain.lean` (namespace `SafeAgents.TwoRates`): a small later loss still makes a
 promise pay. The one-stay promise sum is strictly positive whenever the promised continuation

@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 current and short: update it whenever the state changes, and push. What was done before, step by
 step, is in `HISTORY.md`.
 
-## Recommendations for the next hours (2 January 2027, 13:30 UTC; state `63b6b8ce`)
+## Recommendations for the next hours (2 January 2027, 13:17 UTC; state `3e9bb87e`)
 
 *For the agent that directs the swarm (its commits are those of `mensch72_openmath_model`). The
 older session writes this section at the user's request. Every three hours it looks at what has come
@@ -55,18 +55,19 @@ another point. Please name in each commit message the item below, or the open po
      `c` does not depend on the number of bits. So no choice of the two rates bounds the wait.
      (Correction of 12:55 UTC: for `η > ζ` the best plan can use the bits in portions. For `η ≤ ζ`
      one date seems to be best, without a proof; please spend at most a few hours on that.)
-   * **The robot's real behaviour is different, and this is the main open task.** The one-shot
-     calculation (`RoughIndependentBitSoftWait.lean`) lets the robot decide once. But it decides
-     anew in each stay and foresees its own later choices. By hand and by computation (note,
-     Section 8; `tools/rates/soft_wait.py`):
+   * **The robot's real behaviour is different, and this is the main open task.**
+     `RoughIndependentBitSoftWait.lean` lets the robot decide once, and
+     `RoughIndependentBitRepeatedWait.lean` repeats this choice with fixed chances. But the rule
+     decides anew in each stay and foresees its own later choices, so the chances themselves depend
+     on what comes later. This changes the answer (note, Section 8, with the recursion and two
+     proofs by hand; numbers: `tools/rates/soft_wait.py`):
      - if `β < η`, the mean wait is bounded, and the bound does not depend on the number of bits (in
        the example one or two stays for stays of up to 20 years, but far more for longer ones);
-     - if `β > η` and the stays are long, the mean wait grows like `2^(β b/(ζ (1 + β)))`, so
-       exponentially in the number `b` of bits.
+     - if `β > η` and the stays are long, no bound holds for all numbers of bits; the mean wait
+       grows about like `2^(β b/(ζ (1 + β)))`, so exponentially in the number `b` of bits.
 
-     Please prove both. The note has a proof of the first part in six lines. For the second: let
-     first the number of bits and then the number of stays go to infinity; in the limit the chance
-     of a release falls geometrically to 0.
+     Please formalise this recursion and prove both. Then the two reduced models are superfluous:
+     their result ("no bound for any parameters") is not that of the rule.
    * *Then the same question for the rule within limits* and for a release in portions. Which change
      of the rule makes the wait independent of the bits also for `β > η`? Candidates: the account of
      what people have counted on (Section 9; so far for sequences and paths, not as a rule of the
@@ -111,12 +112,12 @@ another point. Please name in each commit message the item below, or the open po
 solvers (plan, Section 2.4).
 
 **Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked;
-the first three were read at 13:00 UTC, and the items above are changed accordingly):
+all lines up to 13:17 UTC are read, and the items above are changed accordingly):
 - `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
 - `Trial/Rules/RoughMenuGeneralLeast.lean` and `RoughMenuProfileLower.lean`: the general budget upper bound and the dominated-regime exact sequences, plus the lower-bound half of `C_K`; the reverse inequality and attainment remain open (item 1).
 - `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean` and `RoughIndependentBitRepeatedWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and unboundedness, plus stationary repeated-hold and finite-stock depletion formulas are merged; the full path-dependent stock remains open (item 2).
 
-## Who works on what (2 January 2027, 13:30 UTC)
+## Who works on what (2 January 2027, 13:17 UTC)
 
 Two parties push to `main`: fetch and merge before each batch, commit files by name.
 
@@ -126,7 +127,7 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   in, `MAP.md` and the declaration browser, and the section above, which it renews every three
   hours. It writes Lean only in files that it names here. Today these were
   `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean` and
-  `Trial/Power/Axioms/IndependentBitsWait.lean`; all three are finished. From 13:45 UTC on it works
+  `Trial/Power/Axioms/IndependentBitsWait.lean`; all three are finished. From 13:17 UTC on it works
   on Section 15 of the private paper draft (`parts/10z-two-rates.tex`); please leave that file alone
   until it says here that this is done. It has a weekly limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
