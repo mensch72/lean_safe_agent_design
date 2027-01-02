@@ -3,16 +3,16 @@
 Written by `tools/map/map.py` from `tools/map/topics.toml`, the headers of the modules and the compiled files; not to be edited by hand.
 
 * **The library**, `SafeAgents/`, 673 modules: the 58 main theorems and all that they rest on, the core, and the axioms of the EMPO paper. It imports nothing of the trial.
-* **The trial**, `Trial/`, 2366 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
+* **The trial**, `Trial/`, 2406 modules: other versions, links, verdicts, counterexamples, worked examples. Its proofs are checked by Lean like those of the library (one statement, in `Trial/GameTheoryBridge.lean`, is open).
 
 The modules stand under 59 topics. The mark in front of a module:
 
 * **R**, 184 modules: it holds a definition that the statement of a main theorem uses (in brackets how many, 1114 in all). Whoever wants to know what a main theorem says reads these.
 * **P**, 229 modules: no such definition, but the proof of a main theorem uses it.
 * No main theorem needs the others. For those of the trial the mark says of what kind they are:
-  * **version**, 362: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
+  * **version**, 371: another version side by side with others (another list of axioms, another order, rule or domain), with results of its own
   * **link**, 102: compares two metrics, two layers, or a notion of this project with one from the literature
-  * **verdicts**, 208: which axioms a given metric or rule meets, without a characterisation
+  * **verdicts**, 239: which axioms a given metric or rule meets, without a characterisation
   * **needed**, 123: shows that an axiom cannot be left out or that a claim fails, or gives a counterexample
   * **example**, 132: worked numbers, or a test that a definition can be computed
   * **tools**, 197: lemmas and constructions that other files use
@@ -30,7 +30,7 @@ The modules stand under 59 topics. The mark in front of a module:
 | [Axioms on the power of all and on long-term power](#axioms-on-the-power-of-all-and-on-long-term-power) | Which axioms force the aggregate over people with their numbers, and the discounted sum over time? |  | 14 | 27 |
 | [One list of axioms for the whole metric](#one-list-of-axioms-for-the-whole-metric) | Do the axioms leave exactly the metric of the note, with exactly one choice of its six numbers? | 1 | 6 | 8 |
 | [Plays that may never end](#plays-that-may-never-end) | What is the metric where situations can recur? | 1 | 8 | 7 |
-| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 42 |
+| [Models that are uncertain among several](#models-that-are-uncertain-among-several) | What is the metric if it is not known which of several models holds? |  |  | 44 |
 | [What a person can reach while others act, too](#what-a-person-can-reach-while-others-act-too) | Which chance of a goal counts if it also depends on what the other people and the robot do? |  | 3 | 90 |
 | [A model that is only roughly right](#a-model-that-is-only-roughly-right) | How far off are the metric and the robot's behaviour if the chances in the model are not quite right? |  |  | 210 |
 | [Births, deaths, and which human lives which life](#births-deaths-and-which-human-lives-which-life) | Who is counted if people are born or die, and does it matter which human lives which life? |  |  | 82 |
@@ -50,18 +50,18 @@ The modules stand under 59 topics. The mark in front of a module:
 | [Families of rules, from axioms](#families-of-rules-from-axioms) | Which axioms leave a soft rule with penalties for a decline of long-term power or of steerability? | 1 | 17 | 16 |
 | [What long-term power is compared with](#what-long-term-power-is-compared-with) | A decline from which level: the present one, the one at the start, the greatest that some action leaves? |  | 16 | 37 |
 | [Own-reference fixed points and their homotopies](#own-reference-fixed-points-and-their-homotopies) | Where is the robot's own long-term power a fixed point of its choice, and how does that fixed point move with the strength and the parameters? |  |  | 410 |
-| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 96 |
+| [The proposed rule, in rounds](#the-proposed-rule-in-rounds) | Help one principal softly, keep long-term power and steerability, avoid responsibility for certain harms: does exactly one behaviour do so, and what does it guarantee? | 2 | 17 | 99 |
 | [Several harms, several principals, several overseers](#several-harms-several-principals-several-overseers) | What does the rule become with several harms, principals or overseers, and what does each way to combine them allow? |  |  | 95 |
 | [A principal whose wishes are uncertain](#a-principal-whose-wishes-are-uncertain) | The robot has a belief about what its principal wants: which axioms leave the mean over the belief, which a type drawn by the belief, and what do hints and questions do? |  |  | 6 |
 | [Helping well enough: a level that is promised](#helping-well-enough-a-level-that-is-promised) | Which chance of the present goal can the robot promise, how well does the rule keep it, and how is the level handed on after luck? |  |  | 4 |
 | [The rules on hierarchies of models](#the-rules-on-hierarchies-of-models) | The note's rule and the proposed rule on a hierarchy of models: does exactly one policy fit its own consequences, and what does it guarantee? | 4 | 11 | 74 |
-| [Fleets of robots that nobody can look into](#fleets-of-robots-that-nobody-can-look-into) | What can go wrong with a whole fleet of robots that assist within limits, and what can still be promised if the part that proposes actions is a black box? |  |  | 6 |
+| [Fleets of robots that nobody can look into](#fleets-of-robots-that-nobody-can-look-into) | What can go wrong with a whole fleet of robots that assist within limits, and what can still be promised if the part that proposes actions is a black box? |  |  | 18 |
 | [The note's rule and the proposed rule where situations recur](#the-notes-rule-and-the-proposed-rule-where-situations-recur) | Does some behaviour fit its own consequences where a play may never end, and is it the only one? | 1 | 3 | 166 |
-| [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 11 |
+| [Aspirations instead of maximisation](#aspirations-instead-of-maximisation) | Can a robot meet an aspiration, a set of acceptable values, without maximising anything? | 2 | 7 | 13 |
 | [Decision rules, and policy models of AI players](#decision-rules-and-policy-models-of-ai-players) | Which axioms force the power law or the exponential rule, and which policy does the evaluation expect of an AI player? |  | 10 | 30 |
 | **The axioms of the EMPO paper** | | | | |
 | [The objects that the axioms speak of](#the-objects-that-the-axioms-speak-of) | Which data does a metric read, and on which domain? |  | 2 | 7 |
-| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 263 |
+| [What holds, what fails, what repairs it](#what-holds-what-fails-what-repairs-it) | Do the paper's axioms leave its metrics, level by level? | 5 | 264 | 270 |
 | [Moves that take time: the SemiMarkov and the Tick domain](#moves-that-take-time-the-semimarkov-and-the-tick-domain) | The same where moves have durations. | 5 |  | 35 |
 | [Goals as trajectories: which count of possibilities](#goals-as-trajectories-which-count-of-possibilities) | If a goal is a course of events, which weighted count of courses do the axioms leave? | 3 | 12 | 38 |
 | [Renaming, and the order of simultaneous events](#renaming-and-the-order-of-simultaneous-events) | Do the metrics ignore names, and the order in which simultaneous moves are written? |  | 4 | 22 |
@@ -74,19 +74,19 @@ The modules stand under 59 topics. The mark in front of a module:
 | [Our models as trees of the responsibility library](#our-models-as-trees-of-the-responsibility-library) | Do the theorems of the responsibility library hold on our models? | 3 | 11 | 22 |
 | [Moves without probabilities, and groups that act as one](#moves-without-probabilities-and-groups-that-act-as-one) | What is a value if the chances of a move are unknown, and what can a group do that shares its information? |  |  | 8 |
 | **Beliefs and inference** | | | | |
-| [What an AI player remembers and believes](#what-an-ai-player-remembers-and-believes) | When is the memory of an AI player a posterior, and when do two AI players agree? | 1 | 7 | 19 |
+| [What an AI player remembers and believes](#what-an-ai-player-remembers-and-believes) | When is the memory of an AI player a posterior, and when do two AI players agree? | 1 | 7 | 20 |
 | [Models inside models](#models-inside-models) | Does a model code that may contain itself have exactly one value? | 1 | 7 | 3 |
-| [Assistance games](#assistance-games) | Can an assistance game be solved with the belief as the robot's memory? | 2 | 8 | 11 |
-| [Active inference, and how to be satisfied with enough](#active-inference-and-how-to-be-satisfied-with-enough) | How do the forms of the expected free energy compare, and what does a rule guarantee that stops at enough? | 2 | 6 | 20 |
+| [Assistance games](#assistance-games) | Can an assistance game be solved with the belief as the robot's memory? | 2 | 8 | 13 |
+| [Active inference, and how to be satisfied with enough](#active-inference-and-how-to-be-satisfied-with-enough) | How do the forms of the expected free energy compare, and what does a rule guarantee that stops at enough? | 2 | 6 | 22 |
 | **Hierarchies of models** | | | | |
 | [Two-level models and options](#two-level-models-and-options) | When is a coarse model exact for policies over options of the fine one? | 2 | 7 | 13 |
-| [Bounds on coarse models, and updates](#bounds-on-coarse-models-and-updates) | Which bounds does a coarse model give, and what happens to them if a part is refined? | 1 | 4 | 3 |
+| [Bounds on coarse models, and updates](#bounds-on-coarse-models-and-updates) | Which bounds does a coarse model give, and what happens to them if a part is refined? | 1 | 4 | 8 |
 | [Discretised time](#discretised-time) | How far is a model with time steps from one with waits of any law? | 1 | 2 | 6 |
-| [Families of models of partial scope](#families-of-models-of-partial-scope) | What do models that each cover a part of the world say together? |  |  | 21 |
+| [Families of models of partial scope](#families-of-models-of-partial-scope) | What do models that each cover a part of the world say together? |  |  | 22 |
 | [Players that stand for several humans](#players-that-stand-for-several-humans) | What is lost if one player stands for many humans or for a group? |  |  | 20 |
 | **Other layers** | | | | |
 | [Continuous states and times](#continuous-states-and-times) | Do the finite definitions agree with those by measures, and how far is a model that is cut? | 3 | 13 | 13 |
-| [The model in the robot's head against reality](#the-model-in-the-robots-head-against-reality) | How wrong are the values if the robot's model is wrong? | 4 | 7 | 12 |
+| [The model in the robot's head against reality](#the-model-in-the-robots-head-against-reality) | How wrong are the values if the robot's model is wrong? | 4 | 7 | 15 |
 | [Worked examples with exact numbers](#worked-examples-with-exact-numbers) | Do the definitions compute what was worked out by hand? |  | 2 | 9 |
 | **Foundations** | | | | |
 | [The core](#the-core) | What is a model of a world with several players, chance and moves that take time? |  | 7 |  |
@@ -479,6 +479,8 @@ What is the metric if it is not known which of several models holds?
 |---|---|---|
 | version | [`Power/UncertainGoals`](Trial/Power/UncertainGoals.lean) | Power when it is uncertain which of several models holds: the chances of the goals first (power from the chances of the goals, averaged over the models) |
 | version | [`Power/UncertainModels`](Trial/Power/UncertainModels.lean) | Power when it is uncertain which of several models holds: the models or the persons first (power if it is uncertain which model holds: first over the persons or first over the models) |
+| verdicts | [`Power/UncertainAggregateRandomCoupled`](Trial/Power/UncertainAggregateRandomCoupled.lean) | Aggregate time rules for coupled random waits (aggregate random-wait time rules under observed coupling, replacing product law by uncorrelated discount and continuation) |
+| verdicts | [`Power/UncertainAggregateRandomEdge`](Trial/Power/UncertainAggregateRandomEdge.lean) | Edge extensions of the aggregate independent-wait time rules (aggregate random-wait time rules at edge observations with explicit continuation equation) |
 | verdicts | [`Power/UncertainClash`](Trial/Power/UncertainClash.lean) | Uncertain models: which demands go together (which demands go together if it is uncertain which model holds) |
 | verdicts | [`Power/UncertainLearning`](Trial/Power/UncertainLearning.lean) | Uncertain models: what an observation changes, how far the versions are apart, and long-term power (what an observation changes, how far the versions are apart, long-term power on beliefs) |
 | verdicts | [`Power/UncertainLeast`](Trial/Power/UncertainLeast.lean) | How much averaged chances can hide: the least bound (how much averaged chances can hide: the bound is the least one) |
@@ -2069,8 +2071,11 @@ Help one principal softly, keep long-term power and steerability, avoid responsi
 | link | [`Rules/ProposalOneChoice`](Trial/Rules/ProposalOneChoice.lean) | A contribution to harm, given the later choices, is the degree of a single decision (with the library `Responsibility/`, variants 1 to 4) |
 | link | [`Rules/ProposalStrict`](Trial/Rules/ProposalStrict.lean) | Strict causation and the contributions to harm (with variant 0 of the library `Responsibility/`) |
 | link | [`Rules/ProposalTreeWF`](Trial/Rules/ProposalTreeWF.lean) | The tree of a play is well formed (so the theorems of `Responsibility/` on well-formed trees apply; no file uses it) |
+| verdicts | [`Rules/RuleLimitsJoint`](Trial/Rules/RuleLimitsJoint.lean) | The rule within limits with all three soft constraints, existence and uniqueness (rule within limits with power, steerability and responsibility: existence, uniqueness, whole-play certificate, responsibility identity, failures) |
+| verdicts | [`Rules/TeamCoveredWhole`](Trial/Rules/TeamCoveredWhole.lean) | Hard account limits for a whole team play (hard accounts over a whole team play: joint covered behaviour and promises, non-uniqueness counterexample) |
 | verdicts | [`Rules/TeamExcuse`](Trial/Rules/TeamExcuse.lean) | Harm that no single robot can change excuses every robot (harm that no single robot can change excuses every robot, if each contribution is counted by a right forecast of the others) |
 | verdicts | [`Rules/TeamWeak`](Trial/Rules/TeamWeak.lean) | Several robots that choose at the same time: when exactly one behaviour fits (several robots that choose at the same time: a condition under which only one behaviour fits) |
+| verdicts | [`Rules/WholePlaySelection`](Trial/Rules/WholePlaySelection.lean) | Selecting a whole-play behaviour when situations recur (endless-play selection: finite recurrent least-harm existence and uniqueness, mixed-duration example, Garden no-fitting fallback) |
 | needed | [`Rules/ProposalExampleStrict`](Trial/Rules/ProposalExampleStrict.lean) | Tea or salad: a risk is not strict causation (the converse of `Proposal.sum_pos_of_strict` (ProposalStrict) fails) |
 | needed | [`Rules/ProposalExampleTwo`](Trial/Rules/ProposalExampleTwo.lean) | Tea or salad: the proposed formula has two solutions (with the robot's own levels as references the behaviour is not determined) |
 | needed | [`Rules/ProposalHarmLate`](Trial/Rules/ProposalHarmLate.lean) | Contributions to harm, given the robot's later choices: two claims on their sum fail (refutes two claims; both hold for the first reading (`Proposal.harmChance_eq_sum`)) |
@@ -2452,20 +2457,41 @@ What can go wrong with a whole fleet of robots that assist within limits, and wh
 * [`Prices.Tested.harm_le`](Trial/Rules/FleetChecker.lean#L832): The promise for a black box with checkers, for tables that a program has tested.
 * [`Prices.tested_of_promise`](Trial/Rules/FleetChecker.lean#L883): The test asks for no more than this promise needs.
 * [`Fleet.Lawful.harm_le_of_small_slips`](Trial/Rules/FleetChecker.lean#L592): Checkers that may fail, and robots that cannot do much in one turn.
-* [`Team.Covers.harm_le`](Trial/Rules/FleetModels.lean#L641): The promise for a black box with checkers, if several models may be right.
+* [`Team.Covers.harm_le`](Trial/Rules/FleetModels.lean#L642): The promise for a black box with checkers, if several models may be right.
 * [`Told.harm_le_of_signals`](Trial/Rules/FleetKnowledge.lean#L608): The promise of the checkers if the black box gets `b` signals with `N` values each, one after another, also if it can choose its questions.
-* [`Prices.Tested.harm_le_of_views`](Trial/Rules/FleetKnowledge.lean#L1185): The promise for checkers that do not see everything.
-* **Read first**: `FleetChecker`: a small checker between a black box and the robots, a program that tests its prices, and the promise for every black box. `FleetModels`: the same with tables from a hierarchy of models, if several models may be right. `FleetKnowledge`: what a robot can gain from knowing more than its checker, and prices that prevent it. `FleetDomination`: power that other people or the fleet itself could take. `FleetAddUp`: when single limits add up (`Supermodular`/`Submodular` charges). `CrowdOne`: one person's loss paid by a crowd, and per-person accounts. The promises for robots that follow the rule themselves are in the topic before (`HierTeam…`).
+* [`Prices.Tested.harm_le_of_views`](Trial/Rules/FleetKnowledge.lean#L1184): The promise for checkers that do not see everything.
+* [`Prices.Tested.harm_le_moving`](Trial/Rules/FleetTransfers.lean#L683): The promise for tables that a program has tested, if accounts change hands in any way.
+* [`Team.harm_le_of_fewer`](Trial/Rules/FleetTransfers.lean#L979): To rule out models during the play costs nothing.
+* [`Prices.harm_le_in_each`](Trial/Rules/FleetWorlds.lean#L289): If an action has to be paid for in each world.
+* [`Team.harm_le_in_each`](Trial/Rules/FleetWorlds.lean#L367): The promise with an account for each model and each limit.
+* [`WholeFleet.Delivered.harm_le`](Trial/Rules/FleetWhole.lean#L636): One inequality with all terms.
+* [`Prices.TestedAgainst.harm_le`](Trial/Rules/FleetCapture.lean#L337): The promise if robots are taken over.
+* [`Team.CoversAgainst.harm_le`](Trial/Rules/FleetCaptureModels.lean#L476): The promise if robots are taken over.
+* [`Team.worstSeized_first_day`](Trial/Rules/FleetCaptureModels.lean#L677): If all sets are parts of one set, the first day is the worst one.
+* [`Team.worstSeized_le_sum`](Trial/Rules/FleetCaptureModels.lean#L798): Who waits can choose, but this helps only by a factor.
+* **Read first**: `FleetChecker`: a small checker between a black box and the robots, a program that tests its prices, and the promise for every black box. `FleetModels`: the same with tables from a hierarchy of models, if several models may be right. `FleetKnowledge`: what a robot can gain from knowing more than its checker, and prices that prevent it. `FleetTransfers`: accounts that change hands, new robots, lost messages, and new tables during the play. `FleetWorlds`: several possible worlds, and a world that somebody made up. `FleetWhole`: one inequality with a term for each thing that can go wrong. `FleetCapture`, `FleetCaptureModels`: robots that somebody takes over at any moment. `FleetDomination`: power that other people or the fleet itself could take. `FleetAddUp`: when single limits add up (`Supermodular`/`Submodular` charges). `CrowdOne`: one person's loss paid by a crowd, and per-person accounts. The promises for robots that follow the rule themselves are in the topic before (`HierTeam…`).
 * Notes: [`fleet-failure-modes`](notes/fleet-failure-modes.md), [`proposed-rule`](notes/proposed-rule.md).
 
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
+| version | [`Rules/FleetCapture`](Trial/Rules/FleetCapture.lean) | Robots that somebody takes over (somebody takes over robots of a fleet, at any moment: the accounts that do not protect against this, and a table and prices that do; who waits can do more) |
+| version | [`Rules/FleetCaptureModels`](Trial/Rules/FleetCaptureModels.lean) | Robots that somebody takes over, in a hierarchy of models (the same for several robots in a hierarchy of models: the worst that somebody can do who takes over robots, that it can happen, and prices that cover it) |
 | version | [`Rules/FleetChecker`](Trial/Rules/FleetChecker.lean) | A small checker, and as little else to trust as possible (a small program that checks what a black box wants each robot of a fleet to do, a program that tests its prices, and what the two promise for every black box) |
 | version | [`Rules/FleetKnowledge`](Trial/Rules/FleetKnowledge.lean) | What the checker does not know (what a robot can gain from knowing more than its checker: a factor of 2 for each bit, which is attained; with the greatest prices over all that the checker cannot tell apart there is no factor, and no reason to look away) |
 | version | [`Rules/FleetModels`](Trial/Rules/FleetModels.lean) | The small checker for robots with a hierarchy of models, and for several candidate models (the same checker with tables and prices from a hierarchy of models, if it is not known which of several models is right: no error term, as long as the truth is a mixture of the candidates) |
+| version | [`Rules/FleetTransfers`](Trial/Rules/FleetTransfers.lean) | Accounts that change hands, new robots and new models (accounts that change hands (robots are built and replaced, messages get lost), and tables that are replaced during the play: what is left of the promise; to rule out models costs nothing) |
+| version | [`Rules/FleetWhole`](Trial/Rules/FleetWhole.lean) | One inequality with all terms (one inequality for a fleet with checkers in which each thing that can go wrong has its own term: the plan, the allowances, new tables, wrong tables, others, slips, and causes after which nothing is promised) |
+| version | [`Rules/FleetWorlds`](Trial/Rules/FleetWorlds.lean) | Several possible worlds, and a world that somebody made up (several possible worlds, one of which somebody may have made up: what the harm in the real one can be if savings in one world pay for costs in another, if they do not, and if each world is paid for in full) |
+| verdicts | [`Rules/ChoiceSeeksErrors`](Trial/Rules/ChoiceSeeksErrors.lean) | ChoiceSeeksErrors: soft choices look for price errors (soft choices look for price errors: bounded overpayment, finite-play bounds, exact Gaussian identity and Rademacher example) |
 | verdicts | [`Rules/CrowdOne`](Trial/Rules/CrowdOne.lean) | One person and a crowd (one person against a crowd: exact threshold, sharp loss bound, per-person veto and allowance comparison) |
 | verdicts | [`Rules/FleetAddUp`](Trial/Rules/FleetAddUp.lean) | When single limits add up (single limits add up exactly for supermodular final-set charges or submodular present-set charges; arrangement charges always cover) |
 | verdicts | [`Rules/FleetDomination`](Trial/Rules/FleetDomination.lean) | Power that other people, or the fleet itself, could take (power that other people or the fleet itself could take: group charges, worst/expected mixture, capture accounts and takeover examples) |
+| verdicts | [`Rules/FleetMany`](Trial/Rules/FleetMany.lean) | Many people harmed at once (many harmed at once: four-row victim bounds, independent groups with common cause, sharing comparison, Team tail corollary) |
+| verdicts | [`Rules/FleetMissingHarms`](Trial/Rules/FleetMissingHarms.lean) | A listed-harm promise can miss a certain unlisted harm (listed-harm promise can miss a certain unlisted harm: finite WholeFleet.Delivered counterexample with the listed bound attained at zero and unlisted harm probability one) |
+| verdicts | [`Rules/FleetOff`](Trial/Rules/FleetOff.lean) | Switching a fleet off (a fleet switched off at any moment: stop-rule promises vs never-on, shared M x Bool stopping lemma, own-level fixed points, forgetting example) |
+| verdicts | [`Rules/FleetPostHorizon`](Trial/Rules/FleetPostHorizon.lean) | A listed harm that happens only after the model's terminal horizon (finite WholeFleet.Delivered witness for harm occurring only after a one-turn terminal horizon) |
+| verdicts | [`Rules/FleetSharing`](Trial/Rules/FleetSharing.lean) | General reported prices, repeated evidence, and worlds that remain (sharing prices and evidence under liars: kth-price iff, Byzantine tail, weighted-mean evidence bound, product counterexample, remaining-world prices) |
+| verdicts | [`Steer/FleetOversight`](Trial/Steer/FleetOversight.lean) | To see, to reach and to outvote (to see, to reach and to outvote: total variation attainment, k/N eyes, quorum and relay iff thresholds, observed prevention comparison) |
 
 ### The note's rule and the proposed rule where situations recur
 
@@ -2684,6 +2710,8 @@ Can a robot meet an aspiration, a set of acceptable values, without maximising a
 | version | [`Aspiration/VersionsSurePolicy`](Trial/Aspiration/VersionsSurePolicy.lean) | Which aspirations can be met in every single play (which aspirations can be met in every play) |
 | link | [`Aspiration/VersionsSureMean`](Trial/Aspiration/VersionsSureMean.lean) | An aspiration met in the mean, and met in every single play: how the two versions compare (every play against the mean, with an example) |
 | link | [`Mind/SatisficeMacro`](Trial/Mind/SatisficeMacro.lean) | When an aspiration that is feasible in a coarse model is feasible in the fine one (about aspirations (namespace Aspiration), not about active inference) |
+| verdicts | [`Aspiration/SetValuedElimination`](Trial/Aspiration/SetValuedElimination.lean) | Elimination for rank-local set-valued recursions (set-valued elimination for rank-local recursions onto a retained subtype, preserving fixed points and agreeing with linear elimination) |
+| verdicts | [`Mind/SatisficeMacroRelation`](Trial/Mind/SatisficeMacroRelation.lean) | Macro soundness from an explicit micro/macro relation (macro soundness from an explicit one-sided micro/macro refinement relation, with feasibility inclusion and aspiration guarantee) |
 | needed | [`Aspiration/RuleCounter`](Trial/Aspiration/RuleCounter.lean) | The claim that a propagating aspiration rule exists fails: a coin whose toss is hidden (refutes the claim `ExistsPropagatingRule` of RulePropagates; RuleRepair repairs it) |
 | needed | [`Aspiration/SetValuedCounter`](Trial/Aspiration/SetValuedCounter.lean) | The two hypotheses of Lemma 1 of the aspiration paper are needed |
 | tools | [`Aspiration/SetValuedJoint`](Trial/Aspiration/SetValuedJoint.lean) | One state policy for a joint feasible point (second part of the proof in SetValuedLemma1) |
@@ -3067,13 +3095,20 @@ Do the paper's axioms leave its metrics, level by level?
 | verdicts | [`Power/Axioms/Findings`](Trial/Power/Axioms/Findings.lean) | Which axioms the EMPO paper's metrics meet and which they fail, level by level |
 | verdicts | [`Power/Axioms/FirstIPVerdictZSat`](Trial/Power/Axioms/FirstIPVerdictZSat.lean) | Formula (2) for individual power meets the axioms that single it out on general models (so the theorem of FirstIPVerdictZMain is not empty) |
 | verdicts | [`Power/Axioms/FirstLNecPaper`](Trial/Power/Axioms/FirstLNecPaper.lean) | The EMPO paper's metrics meet the axioms that leave the form of long-term power open (so `firstL_forms_not_selected` is not empty) |
+| verdicts | [`Power/Axioms/IndependentBitsOneDate`](Trial/Power/Axioms/IndependentBitsOneDate.lean) | The two-stay step towards one-date release of independent bits (local two-stay endpoint step and finite-prefix concavity for one-date release, with theta=2 counterexample) |
+| verdicts | [`Power/Axioms/IndependentBitsOneDateGlobalCounterexample`](Trial/Power/Axioms/IndependentBitsOneDateGlobalCounterexample.lean) | A global one-date counterexample for independent bits at exponent two (global one-date reduction false at theta=2: feasible split plan beats every oneDate plan for the actual infinite loss) |
+| verdicts | [`Power/Axioms/IndependentBitsOneDateNonlocal`](Trial/Power/Axioms/IndependentBitsOneDateNonlocal.lean) | A nonlocal obstruction for the independent-bits one-date question (nonlocal endpoint obstruction for one-date release at theta=1: exact infinite-loss three-stay split beats both endpoints) |
 | verdicts | [`Power/Axioms/IndependentBitsWait`](Trial/Power/Axioms/IndependentBitsWait.lean) | Independent bits: every least-loss plan holds most of them back (independent bits: every least-loss plan, also one in portions, uses them at most at a constant rate, so no two rates bound the wait) |
 | verdicts | [`Power/Axioms/PaperP`](Trial/Power/Axioms/PaperP.lean) | Which axioms present power of the form −log₂ ∑ f(individual power) meets |
 | verdicts | [`Power/Axioms/PaperT8b`](Trial/Power/Axioms/PaperT8b.lean) | At the end of two games of equal length the EMPO paper's long-term power adds (a corollary of `PaperTLTerminal` in Findings) |
 | verdicts | [`Power/Axioms/RoughIndependentBitRepeatedWait`](Trial/Power/Axioms/RoughIndependentBitRepeatedWait.lean) | Repeated soft choices: an explicit hold-then-choose-again model (repeated soft choices: stationary hold-then-rechoose and finite-stock depletion bounds) |
 | verdicts | [`Power/Axioms/RoughIndependentBitSoftWait`](Trial/Power/Axioms/RoughIndependentBitSoftWait.lean) | Mean waiting under a soft rule for independent bits (mean wait under the one-shot soft rule for independent bits) |
+| verdicts | [`Power/Axioms/RoughSoftWaitBoundary`](Trial/Power/Axioms/RoughSoftWaitBoundary.lean) | The boundary `s = 1` of the repeated soft-rule scalar recurrence (boundary s=1 scalar contraction criteria and joint bits/horizon unboundedness, without equality-case boundedness) |
+| verdicts | [`Power/Axioms/RoughSoftWaitContraction`](Trial/Power/Axioms/RoughSoftWaitContraction.lean) | An explicit uniform contraction witness for the repeated soft rule (the explicit contraction witness from the long-stay inequality, linear wait tails, and the fixed-horizon exponential obstruction) |
+| verdicts | [`Power/Axioms/RoughSoftWaitLimits`](Trial/Power/Axioms/RoughSoftWaitLimits.lean) | Limits and portions for the repeated independent-bit rule (rule limits and portions: log-odds floor sufficient and stationary necessary, four rule variants with zero-credit/loss failure cases) |
 | verdicts | [`Power/Axioms/RoughSoftWaitObstruction`](Trial/Power/Axioms/RoughSoftWaitObstruction.lean) | The long-stay obstruction for the repeated soft rule (the long-stay obstruction: unbounded mean wait over bits and horizons for s > 1 under a uniform contraction witness) |
 | verdicts | [`Power/Axioms/RoughSoftWaitRecurrence`](Trial/Power/Axioms/RoughSoftWaitRecurrence.lean) | The repeated soft rule on independent bits: the exact backward recurrence (the exact backward recurrence of the repeated soft rule and the uniform bound on mean wait for beta < eta) |
+| verdicts | [`Power/Axioms/RoughSoftWaitStationary`](Trial/Power/Axioms/RoughSoftWaitStationary.lean) | Stationary continuation equations for the repeated soft rule (horizon-first stationary continuation equations of the repeated soft rule and two-sided scalar wait-scale bounds, without convergence or limitE identification) |
 | verdicts | [`Power/Axioms/SumForm`](Trial/Power/Axioms/SumForm.lean) | Which axioms individual power of the form log₂ ∑ φ(capability) meets |
 | verdicts | [`Power/Axioms/TheoremCStock`](Trial/Power/Axioms/TheoremCStock.lean) | Theorem C, stated once: how long a stock is held back (the least-loss plan of a stock, stated once: how long nothing is used (in rounds, in continuous time, and the limit between them) and how many bits are held back) |
 | verdicts | [`Power/Axioms/TwoRatesCycleAccountExact`](Trial/Power/Axioms/TwoRatesCycleAccountExact.lean) | Exactly when the accounts on a finite graph are bounded (exactly when the accounts of what people have counted on are bounded on a finite graph: no round at a state reached with credit has a product above one, or the product one and a gain) |
@@ -3734,6 +3769,7 @@ When is the memory of an AI player a posterior, and when do two AI players agree
 | link | [`Mind/VersionsSensorFilter`](Trial/Mind/VersionsSensorFilter.lean) | Errors of the sensor or of the world: the same belief after each record (the same belief after each record, with an example) |
 | link | [`Mind/VersionsSensorSame`](Trial/Mind/VersionsSensorSame.lean) | Errors of the sensor or of the world: the same plays, beliefs and values (the same beliefs and values as with the errors in the world) |
 | verdicts | [`Mind/BeliefRecall`](Trial/Mind/BeliefRecall.lean) | An AI player whose memory is all that it has seen has perfect recall |
+| verdicts | [`Mind/RecallNotEnough`](Trial/Mind/RecallNotEnough.lean) | Perfect recall alone does not make the posterior independent of the own policy (PerfectRecall alone does not make the posterior independent of the own policy: blind one-move route I counterexample with legal lifted policies) |
 | example | [`Mind/HypothesesEx`](Trial/Mind/HypothesesEx.lean) | Hidden hypotheses: exact examples over ℚ (shows that the inequality of HypothesesMean can be strict) |
 | example | [`Mind/ShareEventEx`](Trial/Mind/ShareEventEx.lean) | Sharing between two AI players: one small model, exact over ℚ |
 | example | [`Mind/VersionsAgreeEx`](Trial/Mind/VersionsAgreeEx.lean) | To agree in the long run: two examples (beliefs that merge and never agree; a law that nobody expected) |
@@ -3798,6 +3834,8 @@ Can an assistance game be solved with the belief as the robot's memory?
 | version | [`CIRL/VersionsHesitate`](Trial/CIRL/VersionsHesitate.lean) | How long somebody hesitates tells something, too (waiting in short steps: the time until an act enters the belief) |
 | version | [`CIRL/VersionsTeam`](Trial/CIRL/VersionsTeam.lean) | A best pair of rules, if both read the same reward (principal and robot choose both rules together, with the same reward; example: VersionsTeamEx) |
 | version | [`CIRL/VersionsWishes`](Trial/CIRL/VersionsWishes.lean) | Wishes that change during the play (moves may change what the principal wants; the belief about the present wish, with an example) |
+| verdicts | [`CIRL/HiddenWorldOptimal`](Trial/CIRL/HiddenWorldOptimal.lean) | Optimal finite-horizon rules on hidden-state beliefs (optimal finite-horizon rules on hidden-state beliefs: pure argmax attains greatest sophV among menu-legal belief-based rules) |
+| verdicts | [`CIRL/HiddenWorldPath`](Trial/CIRL/HiddenWorldPath.lean) | Path-law values of optimal hidden-belief rules (path-law value of the optimal finite-horizon hidden-belief rule and greatest fixed-procedure path-law value) |
 | verdicts | [`CIRL/RoughJoinedStrands`](Trial/CIRL/RoughJoinedStrands.lean) | A person's beliefs about a robot that learns the person's wish (a small exact assistance-game model with beliefs about a robot learning a wish, power before and after, and the rule within limits) |
 | example | [`CIRL/VersionsBeliefEx`](Trial/CIRL/VersionsBeliefEx.lean) | Two errors of the plain belief that cancel (two errors that cancel) |
 | example | [`CIRL/VersionsBeliefTwo`](Trial/CIRL/VersionsBeliefTwo.lean) | Two buttons: a small assistance game in which the plain belief errs twice (the model that VersionsBeliefEx uses) |
@@ -3829,6 +3867,7 @@ How do the forms of the expected free energy compare, and what does a rule guara
 | | in the trial, `Trial/` | what it holds |
 |---|---|---|
 | version | [`Mind/InferenceRealHuman`](Trial/Mind/InferenceRealHuman.lean) | Expected free energy of a person with a goal: when it ranks one action before another (with an example of looking against going) |
+| version | [`Mind/InferenceRealHumanModel`](Trial/Mind/InferenceRealHumanModel.lean) | A goal-conditioned expected-free-energy behaviour as a human model (goal-conditioned expected-free-energy behaviour as a HumanModel, with well-formedness, uncorrelatedness and aimed-policy legality) |
 | version | [`Mind/Satisfice`](Trial/Mind/Satisfice.lean) | Active inference that stops at enough: between two attained values each value is attained (main result of three files; applies the guarantee for aspirations in Aspiration/RuleGuarantee) |
 | version | [`Mind/VersionsBeliefError`](Trial/Mind/VersionsBeliefError.lean) | Beliefs that are a little wrong (beliefs that are a little wrong: how far the predicted cost is off) |
 | version | [`Mind/VersionsBeliefErrorLine`](Trial/Mind/VersionsBeliefErrorLine.lean) | No constant times the distance bounds the error of a wrong belief (when a constant times the distance bounds that error, and when not) |
@@ -3840,6 +3879,7 @@ How do the forms of the expected free energy compare, and what does a rule guara
 | link | [`Mind/InferenceRule`](Trial/Mind/InferenceRule.lean) | The value that a decision rule reads is the linear value of its own play (for a rule that reads its values, where InferenceFixed treats a fixed plan) |
 | link | [`Mind/InferenceSelf`](Trial/Mind/InferenceSelf.lean) | A Bayesian player with a model of its own behaviour: recursive and linear value agree (beside InferenceBayes; also: it fails if the self-model excludes the action played) |
 | link | [`Mind/VersionsRiskStates`](Trial/Mind/VersionsRiskStates.lean) | Active inference with preferences about states in the place of perceptions (risk on states against risk on perceptions) |
+| verdicts | [`Mind/InferenceExactDraws`](Trial/Mind/InferenceExactDraws.lean) | Exact beliefs at own draws are conditional laws (exact beliefs at own draws are labelled-fibre posteriors; indexed normalised beliefs are exact, with an unindexed counterexample) |
 | needed | [`Mind/InferenceCounter`](Trial/Mind/InferenceCounter.lean) | A fixed procedure whose sophisticated value is not its linear value (the claims that hold are in InferenceFixed) |
 | example | [`Mind/SatisficeEx`](Trial/Mind/SatisficeEx.lean) | Active inference that stops at enough: a level that only randomised behaviour meets |
 | example | [`Mind/VersionsCostTimeEx`](Trial/Mind/VersionsCostTimeEx.lean) | The two counts can order two policies differently (for VersionsCostTime: the two counts order two policies differently) |
@@ -3909,6 +3949,11 @@ Which bounds does a coarse model give, and what happens to them if a part is ref
 |---|---|---|
 | version | [`Levels/UpdateAccum`](Trial/Levels/UpdateAccum.lean) | Replacing and accumulating the inputs of refined steps (to keep the old bound beside the new one always narrows; to replace it need not (UpdateDrop)) |
 | version | [`Levels/UpdateStep`](Trial/Levels/UpdateStep.lean) | One refinement inside a whole coarse model (one refined step; UpdateAccum treats several) |
+| verdicts | [`Levels/BracketInfo`](Trial/Levels/BracketInfo.lean) | Likelihood optima on information states (likelihood optima on information states: one-sided gamma and mu bounds, agreement under InfoSeparates, and a finite strict-gap example) |
+| verdicts | [`Levels/BracketInfoBeyond`](Trial/Levels/BracketInfoBeyond.lean) | Information policies beyond state separation (information-policy optima beyond separation: attainment iff for gamma and ReadsInfo/AllReadInfo sufficient conditions for gamma and mu caps) |
+| verdicts | [`Levels/BracketInfoGaps`](Trial/Levels/BracketInfoGaps.lean) | Exact information-policy values in the hidden-state example (exact information-policy gamma and mu values in the hidden five-state example: non-separating information gives no universal both-info order) |
+| verdicts | [`Levels/BracketPath`](Trial/Levels/BracketPath.lean) | Fixed-policy bracket values are core linear values (fixed information-policy bracket values are core linear values and terminal path-law probabilities) |
+| verdicts | [`Levels/BracketTreeRoot`](Trial/Levels/BracketTreeRoot.lean) | Root tree-view identities and a guaranteed-likelihood bound (root tree-view identity and lower bound for guaranteed likelihood, with tree-shaped representative and root gamma bound) |
 | needed | [`Levels/UpdateDrop`](Trial/Levels/UpdateDrop.lean) | A replaced input can lower the computed lower bound |
 
 ### Discretised time
@@ -3959,6 +4004,7 @@ What do models that each cover a part of the world say together?
 | link | [`Levels/FamilyCountRead`](Trial/Levels/FamilyCountRead.lean) | What the human knows in the two ways of counting at a hand-over (also refutes a reading of the first way of counting) |
 | link | [`Levels/FamilyCountValue`](Trial/Levels/FamilyCountValue.lean) | The count of trajectory goals as a value of a family |
 | link | [`Levels/FamilyStep`](Trial/Levels/FamilyStep.lean) | How a game form gives a model of a family, and hand-overs at single steps (how a game form gives a model of a family; hand-overs at a step instead of a state) |
+| verdicts | [`Levels/FamilyCountAggregation`](Trial/Levels/FamilyCountAggregation.lean) | Finite-play aggregation for macro counts (macro-count aggregation over finite joined plays: boundedness iff well posed and nonnegative, value as supremum of finite cuts) |
 | needed | [`Levels/FamilyCountLoops`](Trial/Levels/FamilyCountLoops.lean) | A well posed family whose value is no count |
 | example | [`Levels/FamilyCycle`](Trial/Levels/FamilyCycle.lean) | Families of models whose links lead back: examples |
 | example | [`Levels/FamilyExamples`](Trial/Levels/FamilyExamples.lean) | A fine short-term model inside one coarse state |
@@ -4075,6 +4121,9 @@ How wrong are the values if the robot's model is wrong?
 | version | [`Analyst/VersionsErrorGac`](Trial/Analyst/VersionsErrorGac.lean) | How far off a capability is, with a number for each state (the same for capabilities) |
 | version | [`Analyst/VersionsErrorModel`](Trial/Analyst/VersionsErrorModel.lean) | How far off a capability is, with the mean over the plays of the model (the same with the plays of the model) |
 | version | [`Analyst/VersionsLawReading`](Trial/Analyst/VersionsLawReading.lean) | Reality read in a model where each real state stands for a law on model states (a law on model states in the place of one model state) |
+| version | [`Analyst/VersionsWeightError`](Trial/Analyst/VersionsWeightError.lean) | Waiting weights that differ along an interpretation map (P13, first half) (waiting weights that differ along an interpretation map: WeightGapAt and a linear-metric error bound by the mean met sum, with mean move-law identity and nonnegativity) |
+| version | [`Analyst/VersionsWeightGac`](Trial/Analyst/VersionsWeightGac.lean) | Capabilities and power counts when only the waiting weights differ (P13) (capabilities and power counts with unequal waiting weights: mean met-sum and rank-gap error bounds) |
+| version | [`Analyst/VersionsWeightSharpness`](Trial/Analyst/VersionsWeightSharpness.lean) | Sharpness of the unequal-weight error bounds (sharpness witnesses for unequal-weight linear, capability and count bounds on a one-move form) |
 | example | [`Analyst/SeveralEx`](Trial/Analyst/SeveralEx.lean) | Two AI players in one reality, with different models and memories |
 | example | [`Analyst/TwoAI`](Trial/Analyst/TwoAI.lean) | Two embedded AI players with different models and principals (one message changes what one of the two does) |
 | example | [`Analyst/VersionsErrorEx`](Trial/Analyst/VersionsErrorEx.lean) | The bounds with a number for each state: reached, and compared (the bounds reached and compared) |
@@ -4213,10 +4262,11 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 
 ## Same definition, two names
 
-238 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
+245 groups of definitions have the same body, up to the names of variables. Where no reason is given they are to become one definition.
 
 | definition | the same as | why there are two |
 |---|---|---|
+| `AllAtOnce.action` (`Trial/Rules/FleetWhole`) | `MadeUp.prices` (`Trial/Rules/FleetWorlds`) | the same words for different types |
 | `AxiomL4S` (`SafeAgents/Power/Axioms/L`) | `AxiomP5S` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `AxiomL4SC` (`SafeAgents/Power/Axioms/L`) | `AxiomP5SC` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
 | `AxiomL5S` (`SafeAgents/Power/Axioms/L`) | `AxiomP8S` (`SafeAgents/Power/Axioms/P`) | the same words for different types |
@@ -4224,12 +4274,13 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `AxiomM2Weak` (`Trial/Power/CertEquivLimits`) | `WholeLow.AxiomEndsNeverWorse` (`Trial/Power/VersionsWeakMono`) |  |
 | `Births.canon` (`Trial/Power/BirthsMeansForm`) | `Lives.merged` (`Trial/Power/WeightedLives`) | the same words for different types |
 | `Births.copies` (`Trial/Power/BirthsLevelForm`) | `Births.scaled` (`Trial/Power/BirthsMeansScale`), `Pool.scale` (`Trial/AxiomPool/AcrossHumans`) |  |
-| `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`), `CIRL.Talked.always` (`Trial/CIRL/VersionsWishes`), `OpenOthers.Bound.same` (`Trial/Levels/VersionsLeast`), `Mind.CostTime.PutOff.rule` (`Trial/Mind/VersionsCostTimeEx`) | data of examples |
+| `BldgExample.always` (`SafeAgents/Levels/Hierarchy`) | `MisspecExample.aim` (`SafeAgents/Analyst/MisspecEx`), `AdversaryEx.sure` (`Trial/Power/AdversaryPlayers`), `HiddenInfo.pureInfo` (`Trial/Levels/BracketInfo`), `SeveralEx.person` (`Trial/Analyst/SeveralEx`), `CIRL.Talked.always` (`Trial/CIRL/VersionsWishes`), `OpenOthers.Bound.same` (`Trial/Levels/VersionsLeast`), `Mind.CostTime.PutOff.rule` (`Trial/Mind/VersionsCostTimeEx`) | data of examples |
 | `BldgExample.chi` (`SafeAgents/Levels/Hierarchy`) | `RevisionExample.chi` (`SafeAgents/Levels/Revision`) | data of examples |
+| `Boxes.harm` (`Trial/Rules/FleetKnowledge`) | `MadeUp.harm` (`Trial/Rules/FleetWorlds`) | the same words for different types |
 | `CandidatePolicyHomotopy.strengthGraph` (`Trial/Power/OwnReference/CandidatePolicyHomotopy`) | `StockChain.OwnFixedPoint.M4Closure.graphOn` (`Trial/Power/OwnReference/StockOwnCompletedClosure`) | the same words for different types |
+| `ChoiceSeeksErrors.avg` (`Trial/Rules/ChoiceSeeksErrors`) | `FleetOversight.expectation` (`Trial/Steer/FleetOversight`), `Constrained.Rating.meanBy` (`Trial/Rules/AppraisalLaws`), `Ledger.TwoPersonOffers.avg` (`Trial/Rules/LedgerTwoPersonOffers`) |  |
 | `CompactSelection.PicksLeastHarm` (`Trial/Rules/EndlessHarmCompact`) | `LeastValueSelection.PicksLeastFit` (`Trial/Rules/EndlessHarmLeastValue`), `OpenHier.FittingSelection.PicksLeastFitting` (`Trial/Rules/EndlessHarmSelection`), `OpenHier.SelectionSymmetry.PicksLeast` (`Trial/Rules/EndlessHarmSymmetry`), `OpenHier.EndlessHarm.SelectionBoundary.PicksLeastValueAmong` (`Trial/Rules/EndlessHarmBoundary`) | in rounds and on hierarchies |
 | `Constrained.ParGeneralOwnHomotopy.parScale` (`Trial/Power/OwnReference/ParGeneralOwnHomotopy`) | `TwoRates.RoundSoftStrengthHomotopy.roundSoftScalePar` (`Trial/Power/OwnReference/RoundSoftStrengthHomotopy`) |  |
-| `Constrained.Rating.meanBy` (`Trial/Rules/AppraisalLaws`) | `Ledger.TwoPersonOffers.avg` (`Trial/Rules/LedgerTwoPersonOffers`) | the same words for different types |
 | `Constrained.SwitchOwn.stopFixedUnit` (`Trial/Power/OwnReference/SwitchGeneralStop`) | `SwitchOwnTopological.ComparativeStatics.fixedUnit` (`Trial/Power/OwnReference/AggregationComparativeStatics`) |  |
 | `Constrained.discCount` (`Trial/Rules/Promise`) | `TwoRates.geomTail` (`Trial/Power/Axioms/TwoRates`) |  |
 | `Constrained.joint` (`Trial/Rules/TeamRule`) | `Others.apart` (`Trial/AxiomPool/OthersAtOnce`), `OpenHier.WeightedCyclicAdjointDuality.directedCycleProduct` (`Trial/Rules/EndlessWeightedCyclicAdjointDuality`), `Others.DummySides.profileLot` (`Trial/AxiomPool/OthersDummySides`), `Others.Majority.profileLot` (`Trial/AxiomPool/OthersMajority`), `Others.ManyContest.piLot` (`Trial/AxiomPool/OthersManyPlay`), `Others.Parity.profileLot` (`Trial/AxiomPool/OthersParityTables`) | in rounds and on hierarchies |
@@ -4253,8 +4304,11 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `EventGameForm.menuAt` (`SafeAgents/Core/Fin`) | `KernelForm.menuAt` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.pathLawFrom` (`SafeAgents/Core/Fin`) | `KernelForm.pathLawFrom` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
 | `EventGameForm.weight` (`SafeAgents/Core/Fin`) | `KernelForm.weight` (`SafeAgents/Measurable/Form`) | the finite and the measurable layer have a game form each |
+| `Events.BlockCombinatorics.blockParts` (`Trial/Rules/RoughBlockCombinatorics`) | `Events.FleetMany.groupFiber` (`Trial/Rules/FleetMany`) | the same words for different types |
 | `Events.BlockCombinatorics.inducedDraw` (`Trial/Rules/RoughBlockCombinatorics`) | `Events.BlockCorrelation.induced` (`Trial/Rules/RoughBoundedDifferences`), `Events.RandomBlocks.inducedErrors` (`Trial/Rules/RoughRandomBlocks`), `Ledger.ManyPersonComparison.liftState` (`Trial/Rules/LedgerManyPersonComparison`) |  |
 | `FleetDomination.mixedValue` (`Trial/Rules/FleetDomination`) | `OpenHier.SelfReferentialMoveLaws.mixedDiscount` (`Trial/Rules/EndlessSelfReferentialMoveLaws`) | in rounds and on hierarchies |
+| `FleetDominationOneHierarchy.doorState` (`Trial/Rules/FleetDomination`) | `FleetOff.doorState` (`Trial/Rules/FleetOff`) | the same words for different types |
+| `FleetOff.Forgetting.forgottenLevel` (`Trial/Rules/FleetOff`) | `TwoRates.Section9VaryingAccount.geometricIncrement` (`Trial/Power/Axioms/TwoRatesVaryingAccount`) |  |
 | `FunctionalRules.logistic` (`Trial/Power/OwnReference/FunctionalRules`) | `StockChain.OwnFixedPoint.NoDiscount.stockLogistic` (`Trial/Power/OwnReference/StockOwnNoDiscount`) |  |
 | `GoalFree.AxiomsShared` (`SafeAgents/GoalFree/Situations`) | `GoalFree.ProspectShared` (`SafeAgents/GoalFree/Prospects`) | one list for two classes of situations |
 | `GoalFree.chainNext` (`Trial/GoalFree/RevealChain`) | `Steerability.weightOneTwo` (`Trial/Steer/StrategicFleetIndep`) | the same words for different types |
@@ -4272,6 +4326,7 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `Hierarchy.mapDur` (`SafeAgents/Power/RandMetricSure`) | `Hierarchy.relabel` (`Trial/Rules/RoughRelabel`), `Hierarchy.relabelActions` (`Trial/Rules/RoughMatchedMenus`) |  |
 | `Hierarchy.nextData` (`SafeAgents/Power/WholeLowHier`) | `Hierarchy.nextDataTop` (`Trial/Power/WholeMetricTop`) | without and with the value `∞` |
 | `I6aMono.tgs` (`SafeAgents/Power/Axioms/I6aMonoGadget`) | `TickPowMono.tg` (`SafeAgents/Power/Axioms/TickPowMono`) | the same words for different types |
+| `IsLaw` (`SafeAgents/Models/Basics`) | `FleetOversight.IsLaw` (`Trial/Steer/FleetOversight`) | the same words for different types |
 | `KernelForm.OnMenu` (`SafeAgents/Measurable/Form`) | `StatePolicy.OnMenu` (`SafeAgents/Core/Fin`) | the finite and the measurable layer have a game form each |
 | `KindCountObject.pure` (`SafeAgents/Power/CountKind`) | `KindTimeCountObject.pure` (`Trial/Power/VersionsKindTime`) | the same words for different types |
 | `LeastValueSelection.PicksLeastOn` (`Trial/Rules/EndlessHarmLeastValue`) | `SelectionRule.IsHarmLeast` (`Trial/Rules/EndlessHarmChoice`), `OpenHier.FittingSelection.PicksLeastValueOn` (`Trial/Rules/EndlessHarmSelection`) | in rounds and on hierarchies |
@@ -4288,7 +4343,7 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `LevelCEndPow.randSpec` (`SafeAgents/Power/Axioms/LevelCEndPow`) | `selCVRand` (`Trial/Power/LevelCSelection`) | data of examples |
 | `Lives.humans` (`Trial/Power/WeightedLives`) | `RandomCountBridge.pairsLaw` (`Trial/Power/UncertainRandomCountBridge`) | the same words for different types |
 | `Mind.forgetReading` (`Trial/Mind/VersionsSensor`) | `SeveralEx.dropA` (`Trial/Analyst/SeveralEx`) | the same words for different types |
-| `Mind.iidChance` (`SafeAgents/Mind/Code`) | `NoisySensor.act` (`SafeAgents/Analyst/BeliefImage`), `SMGadget.pol` (`SafeAgents/Power/Axioms/SMGadgets`), `SMMulti.pol` (`SafeAgents/Power/Axioms/SMMultiGadget`), `TickGadget.pol` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickMulti.pol` (`SafeAgents/Power/Axioms/P5aExpTickGadget`), `TickWaitGadget.pol` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`), `Mind.Coin.chance` (`SafeAgents/Mind/Belief`) | data of examples |
+| `Mind.iidChance` (`SafeAgents/Mind/Code`) | `NoisySensor.act` (`SafeAgents/Analyst/BeliefImage`), `SMGadget.pol` (`SafeAgents/Power/Axioms/SMGadgets`), `SMMulti.pol` (`SafeAgents/Power/Axioms/SMMultiGadget`), `TickGadget.pol` (`SafeAgents/Power/Axioms/TickFirstGACGadgets`), `TickMulti.pol` (`SafeAgents/Power/Axioms/P5aExpTickGadget`), `TickWaitGadget.pol` (`SafeAgents/Power/Axioms/LevelCVerdictGadget`), `Mind.Coin.chance` (`SafeAgents/Mind/Belief`), `WeightSharpness.policy` (`Trial/Analyst/VersionsWeightSharpness`) | data of examples |
 | `Move.forget` (`SafeAgents/Aspiration/Rule`) | `Move.fst` (`SafeAgents/Models/Domains/RoundCopy`), `Mind.Move.forgetInfo` (`SafeAgents/Mind/Belief`) | the same words for different types |
 | `Museum.at'` (`Trial/Power/RefineTimeExample`) | `Pile.sit` (`Trial/Rules/RoughTables`), `Rough.sit` (`Trial/Rules/RoughGrowsWorld`), `Rough.spot` (`Trial/Rules/RoughTrees`), `RoughMenu.sit` (`Trial/Rules/RoughMenuMismatch`), `OpenHier.BranchingLevelReadingKernel.branchSit` (`Trial/Rules/EndlessBranchingLevelReadingKernel`), `OpenHier.BranchingOptionCoupling.sit` (`Trial/Rules/EndlessBranchingOptionCoupling`), `OpenHier.CyclicLevelReadingKernel.cyclicSit` (`Trial/Rules/EndlessCyclicLevelReadingKernel`), `OpenHier.GeneralChainLevelReadingKernel.sit` (`Trial/Rules/EndlessChainLevelReadingKernelN`), `Rough.MenuLeastPaceM1.spot` (`Trial/Rules/RoughMenuLeastPace`) | in rounds and on hierarchies |
 | `OpenHier.BranchingInfiniteForest.constantDiscounts` (`Trial/Rules/EndlessBranchingInfiniteForest`) | `OpenHier.WeightedDeterministicBridge.constRoomDiscounts` (`Trial/Rules/EndlessWeightedDeterministicBridge`) | in rounds and on hierarchies |
@@ -4355,7 +4410,7 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `Pool.mixLaw` (`Trial/AxiomPool/ChanceLemmas`) | `SharpStability.mix` (`Trial/Rules/RoughSharpJensenMixtureStability`) |  |
 | `Pool.soft` (`Trial/AxiomPool/RoundsBehaviour`) | `Constrained.Course.soft` (`Trial/Rules/PrincipalsPlay`) | the same words for different types |
 | `Pool.sureOf` (`Trial/AxiomPool/OptionsLemmas`) | `VoteManyPlay.payoffK` (`Trial/AxiomPool/OthersManyVotePlay`), `VoteWholePlay.payoff` (`Trial/AxiomPool/OthersVoteWholePlay`), `WideOpen.MoveTopology.pointProb` (`Trial/Power/WideMoveTopology`) |  |
-| `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `Others.ownMix` (`Trial/AxiomPool/OthersValue`), `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) | the same sum for the volumes behind a channel, for a lot of a person, and for a belief |
+| `Pool.through` (`SafeAgents/AxiomPool/Volumes`) | `FleetSharing.weightedMean` (`Trial/Rules/FleetSharing`), `Others.ownMix` (`Trial/AxiomPool/OthersValue`), `Uncertain.seenChance` (`Trial/Power/UncertainLearning`) | the same sum for the volumes behind a channel, for a lot of a person, and for a belief |
 | `PowerPolicy.cap` (`Trial/Examples/PowerPolicy`) | `PowerRound.cap` (`Trial/Examples/PowerRound`) | data of examples |
 | `PowerPolicy.capTab` (`Trial/Examples/PowerPolicy`) | `PowerRound.capTab` (`Trial/Examples/PowerRound`) | data of examples |
 | `Rough.GenericCapTransfer.CapAt` (`Trial/Rules/RoughGenericCapTransfer`) | `Rough.GenericCollapse.ScalarCap` (`Trial/Rules/RoughGenericCollapse`) |  |
@@ -4420,6 +4475,7 @@ Do the rounded numbers and example values marked by hand in the paper agree with
 | `TwoRates.CycleAccount.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccount`) | `TwoRates.CycleAccountBellman.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccountBellman`), `TwoRates.CycleAccountUnbounded.Reachable` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
 | `TwoRates.CycleAccount.playTransfer` (`Trial/Power/Axioms/TwoRatesCycleAccount`) | `TwoRates.CycleAccountUnbounded.transfer` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
 | `TwoRates.CycleAccountBellman.prod` (`Trial/Power/Axioms/TwoRatesCycleAccountBellman`) | `TwoRates.CycleAccountUnbounded.prod` (`Trial/Power/Axioms/TwoRatesCycleAccountUnbounded`) |  |
+| `TwoRates.IndependentBitsOneDate.secondCount` (`Trial/Power/Axioms/IndependentBitsOneDate`) | `TwoRates.RoughSoftWaitStationary.scalarVr` (`Trial/Power/Axioms/RoughSoftWaitStationary`) |  |
 | `TwoRates.RoughSoftWaitObstruction.natParams` (`Trial/Power/Axioms/RoughSoftWaitObstruction`) | `TwoRates.RoughSoftWaitRecurrence.bitParams` (`Trial/Power/Axioms/RoughSoftWaitRecurrence`) | the same words for different types |
 | `TwoRates.accountAlong` (`Trial/Power/Axioms/TwoRatesGeneralAccount`) | `TwoRates.playAccount` (`Trial/Power/Axioms/TwoRatesPlayAccount`) |  |
 | `TwoRates.accountWeight` (`Trial/Power/Axioms/TwoRatesGeneralAccount`) | `TwoRates.Section9VaryingAccount.suffixProd` (`Trial/Power/Axioms/TwoRatesVaryingAccount`), `TwoRates.SectionNineChoice.discProd` (`Trial/Power/Axioms/TwoRatesStoppingChoice`) |  |

@@ -139,9 +139,9 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
   `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9`, `f6d3aeea`, `0269392d`, `0a9b2a96`,
-  `da9ae7a8`, `79c7fe93`, `91a2b4c1`, `6fe4c62d` (2 January, 18:41 UTC: 28031 declarations in
-  `SafeAgents`, 81465 in `Trial`). `MAP.md` and the declaration browser are at `f6d3aeea`; they come
-  next.
+  `da9ae7a8`, `79c7fe93`, `91a2b4c1`, `6fe4c62d`, `f23ae0c3` (2 January, 18:46 UTC: 28031
+  declarations in `SafeAgents`, 81524 in `Trial`). `MAP.md` and the declaration browser are at
+  `f23ae0c3`.
 - **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
   sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module
   of `Trial/` has a line in `tools/map/kinds.tsv`.
