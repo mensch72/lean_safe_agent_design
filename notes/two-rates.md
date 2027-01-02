@@ -1078,6 +1078,15 @@ and `T(b)` (`independentBitSoftMeanWait_strict_bounds`), and is unbounded as `b`
 (`independentBitSoftMeanWait_unbounded`). This is a one-shot calculation on the short-stay objective,
 not a theorem about repeated choices or the full discrete stock metric.
 
+`Trial/Power/Axioms/RoughIndependentBitRepeatedWait.lean` (namespace
+`SafeAgents.TwoRates.RoughIndependentBitRepeatedWait`) adds two explicitly reduced repeated-choice
+models: stationary hold-then-rechoose has `E_{n+1} = q(T + E_n)`, `E_n = q T geomSum q n` and limit
+`qT/(1−q)` (`repeatedHoldMeanWait_eq_geomSum`, `tendsto_repeatedHoldMeanWait`), unbounded in `b`
+for every fixed horizon and for the limit; finite-stock depletion sums the one-shot waits with
+strict `S_n/2 < W_n < S_n` and quadratic bounds `s n²/4 < W_n < (B₀ + s) n²`
+(`sequentialBitMeanWait_quadratic_bounds`, `sequentialBitMeanWait_unbounded`). The scope and the
+remaining full path-dependent stock gap are in `notes/independent-bits-repeated-wait.md`.
+
 `TwoRatesBindingGain.lean` (namespace `SafeAgents.TwoRates`): a small later loss still makes a
 promise pay. The one-stay promise sum is strictly positive whenever the promised continuation
 count is strictly larger, with no ordering of `a` and `g` (`promiseSum_one_pos`); for constant

@@ -460,6 +460,7 @@ Trial/Power/Axioms/PaperP	verdicts
 Trial/Power/Axioms/PaperT8b	verdicts		a corollary of `PaperTLTerminal` in Findings
 Trial/Power/Axioms/Parallel	tools		its two claims hold emptily; the later form is `FirstTheoremIPZFaithful`
 Trial/Power/Axioms/RoughIndependentBitSoftWait	verdicts		mean wait under the one-shot soft rule for independent bits
+Trial/Power/Axioms/RoughIndependentBitRepeatedWait	verdicts		repeated soft choices: stationary hold-then-rechoose and finite-stock depletion bounds
 Trial/Power/Axioms/SumForm	verdicts
 Trial/Power/Bases	needed		the definitions are in `SafeAgents/Power/Axioms/Bases.lean`, the repair in BasesMin.lean
 Trial/Power/BirthsAhead	verdicts		births to come: a metric that ranks groups alike before and after they are born inherits the conflicts of one moment

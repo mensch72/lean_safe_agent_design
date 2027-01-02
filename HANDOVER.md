@@ -110,7 +110,7 @@ solvers (plan, Section 2.4).
 the first three were read at 13:00 UTC, and the items above are changed accordingly):
 - `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
 - `Trial/Rules/RoughMenuGeneralLeast.lean` and `RoughMenuProfileLower.lean`: the general budget upper bound and the dominated-regime exact sequences, plus the lower-bound half of `C_K`; the reverse inequality and attainment remain open (item 1).
-- `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and its unboundedness are merged; repeated choices and the full stock remain open (item 2).
+- `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean` and `RoughIndependentBitRepeatedWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and unboundedness, plus stationary repeated-hold and finite-stock depletion formulas are merged; the full path-dependent stock remains open (item 2).
 
 ## Who works on what (2 January 2027, 13:30 UTC)
 
@@ -2625,6 +2625,11 @@ paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`).
   strictly between `T(b)/2` and `T(b)` and unbounded in `b`
   (`independentBitSoftMeanWait_eq_sigmoid_mul`, `independentBitSoftMeanWait_strict_bounds`,
   `independentBitSoftMeanWait_unbounded`).
+  `RoughIndependentBitRepeatedWait.lean`: stationary hold-then-rechoose recurrence
+  `E_{n+1} = q(T + E_n)` and limit `qT/(1−q)` (`repeatedHoldMeanWait_eq_geomSum`,
+  `tendsto_repeatedHoldMeanWait`), and finite-stock depletion with strict `S_n/2 < W_n < S_n`
+  and quadratic bounds (`sequentialBitMeanWait_quadratic_bounds`, `sequentialBitMeanWait_unbounded`);
+  both reduced models are documented in `notes/independent-bits-repeated-wait.md`.
 `TwoRatesCandFeasibility.lean`: `roundCandV_plan_iff_threshold_le` (the no-ban candidate is
 feasible iff `a + g a^(θ+1) ≤ 1` for `K ≥ 2`), `not_roundCandV_plan_of_strict_ban`,
 `roundCandV_plan_one_of_strict_ban`, boundary and strict-ban examples;

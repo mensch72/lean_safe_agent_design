@@ -546,6 +546,7 @@ import Trial.Power.Axioms.PlanUseHorizonMonotonicity
 import Trial.Power.Axioms.PlanUseStatics
 import Trial.Power.Axioms.PlanValueMonotonicity
 import Trial.Power.Axioms.ReciprocalGeomSum
+import Trial.Power.Axioms.RoughIndependentBitRepeatedWait
 import Trial.Power.Axioms.RoughIndependentBitSoftWait
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
