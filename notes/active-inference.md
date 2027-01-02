@@ -609,3 +609,20 @@ fixed procedure "look, open door 0" from the certain belief at the second decisi
 **Questions.** C38 is cited in the docstring of `classicalEFE`, C39 in that of `riskWith`. The
 question from correction 2, which part of the reading the preference weights read in the
 classical EFE, is registered as C40 (main session, 19 December 2026).
+
+
+## 11. Goal-conditioned EFE behaviour as a human model (2 January 2027)
+
+**Question.** Can the goal-conditioned sophisticated soft rule `efeGoalPolicy` already proved in
+`Trial/Mind/InferenceRealHuman.lean` be used directly by the power metrics as a well-formed record
+of believed players? **Answer.** Yes, for every waiting-law type `D`. `Trial/Mind/InferenceRealHumanModel.lean`
+defines `SafeAgents.Mind.efeHumanModel`: its conditioned profile replaces only the counted player
+`r`'s part of `base` by `efeGoalPolicy` for the current listed goal, the other believed players
+keep `base`, and the modeller's own movers remain open. Under the stated player and `base.IsPolicy`
+hypotheses, `efeHumanModel_wf` proves `HumanModel.WF`, `efeHumanModel_uncorrelated` and
+`efeHumanModel_uncorrelatedAtDraws` prove uncorrelatedness, `efeHumanModel_aimed_eq` identifies the
+aimed policy at `r`'s moves with `efeGoalPolicy`, and `efeHumanModel_aimed_isPolicy` proves
+legality for every listed goal. The profile-lifting facts for arbitrary `D` are
+`InfoPolicy.liftInfo_ofProfile_anyD` and `InfoPolicy.ofProfile_isPolicyOn_anyD`. This closes the
+human-model instantiation part of P07, not `ExactAtDraws`, `MacroSound`, set-valued elimination or
+a `PaperSetting` claim.

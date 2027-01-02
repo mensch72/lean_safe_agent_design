@@ -1201,3 +1201,7 @@ Trial/Analyst/VersionsWeightError	version		waiting weights that differ along an 
 Trial/Power/Axioms/RoughSoftWaitStationary	verdicts		horizon-first stationary continuation equations of the repeated soft rule and two-sided scalar wait-scale bounds, without convergence or limitE identification
 Trial/Levels/BracketInfo	verdicts		likelihood optima on information states: one-sided gamma and mu bounds, agreement under InfoSeparates, and a finite strict-gap example
 Trial/Mind/RecallNotEnough	verdicts		PerfectRecall alone does not make the posterior independent of the own policy: blind one-move route I counterexample with legal lifted policies
+Trial/Levels/BracketInfoGaps	verdicts		exact information-policy gamma and mu values in the hidden five-state example: non-separating information gives no universal both-info order
+Trial/Levels/BracketPath	verdicts		fixed information-policy bracket values are core linear values and terminal path-law probabilities
+Trial/CIRL/HiddenWorldOptimal	verdicts		optimal finite-horizon rules on hidden-state beliefs: pure argmax attains greatest sophV among menu-legal belief-based rules
+Trial/Mind/InferenceRealHumanModel	version		goal-conditioned expected-free-energy behaviour as a HumanModel, with well-formedness, uncorrelatedness and aimed-policy legality
