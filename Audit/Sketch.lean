@@ -2187,6 +2187,7 @@ import Trial.Rules.RoughCapFourFourFiveMarginM1Next
 import Trial.Rules.RoughCapFourFourFiveMarginM7Tighten
 import Trial.Rules.RoughCapFourFourFiveMarginM3Next
 import Trial.Rules.RoughCapFourFourFiveMarginM4Refine
+import Trial.Rules.RoughCapFourFourFiveMarginM5Tighten
 import Trial.Rules.RoughCapFourFourFiveTighterM8
 import Trial.Rules.RoughCapFourFourFiveTighterM9
 import Trial.Rules.RoughCapFourFourOrdered
@@ -2344,6 +2345,7 @@ import Trial.Rules.RoughCapFourTwoActionFiftyTwoM1
 import Trial.Rules.RoughCapFourTwoActionFiftyThreeM7
 import Trial.Rules.RoughCapFourTwoActionFiftyFourM4
 import Trial.Rules.RoughCapFourTwoActionFiftyFiveM7
+import Trial.Rules.RoughCapFourTwoActionFiftySixM3
 import Trial.Rules.RoughCapFourTwoActionFortyTwoM7
 import Trial.Rules.RoughCapFourTwoActionThirtySevenM5
 import Trial.Rules.RoughCapFourTwoActionThirtySixM2
