@@ -16,6 +16,7 @@ import Trial.Analyst.VersionsErrorModel
 import Trial.Analyst.VersionsErrorWay
 import Trial.Analyst.VersionsWeightError
 import Trial.Analyst.VersionsWeightGac
+import Trial.Analyst.VersionsWeightSharpness
 import Trial.Analyst.VersionsLawReading
 import Trial.Analyst.VersionsLawReadingEx
 import Trial.Aspiration.RuleCounter

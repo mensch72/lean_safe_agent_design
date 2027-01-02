@@ -107,7 +107,12 @@ sum of the gaps with the factor killed on hits (`gac_weight_error_le_met`), or t
 errs by at most `ζ` times the plain sum of per-goal mean sums (`capCount_weight_error_le_met_sum`)
 or by `ζ * N * rank x * ε₀` (`capCount_weight_error_le_rank`), with real exponent `ζ ≥ 1` giving
 `N (1 - (1 - rank x * ε₀)^ζ)` (`capCountR_weight_error_le_rank`). The power-sum Lipschitz lemmas
-are `abs_sum_pow_sub_le`, `abs_pow_sub_pow_le_mul` and `pow_sub_pow_le_nat_mul`.
+are `abs_sum_pow_sub_le`, `abs_pow_sub_pow_le_mul` and `pow_sub_pow_le_nat_mul`. Sharpness is
+checked on a deterministic one-move form with reality weight `1-ε` and model weight `1`
+(`Trial/Analyst/VersionsWeightSharpness.lean`): the linear bound, capability met-sum/rank bound,
+exponent-one natural-count met-sum/rank bound and real-exponent `ζ≥1` rank bound are attained at
+`ε`, while at natural exponent two the rank bound is strict for every `0<ε≤1`; see
+`notes/p13-weight-sharpness.md`.
 
 **Scope.** The maps keep the number of moves; a model with coarser steps needs the macro models of
 `notes/two-level-models.md`. Not covered: sharpness of the unequal-weight bounds, and a measurable
