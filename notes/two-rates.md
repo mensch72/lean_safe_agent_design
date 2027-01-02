@@ -346,8 +346,8 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
   `r_n ≥ κ^(1/(1 − s))` for all `n`. This does not depend on `b`, nor on how the count treats
   chance. So `p_n` is at least a number `p_* > 0` in all stays, and the mean wait is at most
   `1/p_*`. **[Lean: `RoughSoftWaitRecurrence.lean`; `meanWait_rate_independentBits_bounded`]**
-  The formal proof uses the same recurrence with the explicit constant `2 + g` in place of `C` and
-  proves the bound for every finite horizon and for the supremum of the finite-horizon waits,
+  The formal proof uses the same recurrence with the constant `2 + g` in place of `C` (both are
+  right) and proves the bound for every finite horizon and for the supremum of the finite-horizon waits,
   without assuming convergence.
 
   *A proof that no bound holds for all `b` if `s > 1` and the stays are long.* Let first `b` go to
@@ -381,9 +381,17 @@ that opens options at `s′` gets the credit `m(s′)` for each of them, and not
 * To first order the robot then does step by step what the least-loss binding plan does. So nothing has to
   be decided at the start. This is the idea of recursive contracts (Marcet and Marimon 2019).
 * On a mere wait the account stays bounded exactly if Axiom A holds.
-* If the account starts as if people had always been able to count on what they have now, there is
-  no ban at the start: the stock is used at the rate of Theorem C from the first moment **[by
-  hand]**.
+* On a finite graph with `u > 0` it stays bounded exactly if each simple cycle that can be reached
+  weighs less in the count than its discount times its probability **[Lean:
+  `TwoRatesCycleAccountExact.lean`, `account_bounded_iff_weight_lt`; for `u ≥ 0` see
+  `account_bounded_iff_cycles`]**.
+* If the account starts as if the plan of Theorem C had always been running, there is no ban at the
+  start: the stock is used at the rate of Theorem C from the first moment **[by hand]**. If it
+  starts with nothing from before (`m = u` in the first state), there is the ban of Theorem C.
+* Unlikely steps do no harm if goals are courses of events and `ζ ≥ 1`: a step by chance then has
+  the factor `e^(−(ζ ω_H − ω_r) D) p^(ζ − 1)`, and Axiom A bounds the account on every play. For
+  `ζ < 1` a step that is unlikely enough has a factor above one **[Lean: `account_le_of_chance`,
+  `exists_one_lt_chanceFactor`]**.
 
 A simpler way is one more limit in the rule within limits, on the loss of the *present* power `P`.
 

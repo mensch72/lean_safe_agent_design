@@ -132,9 +132,10 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   in, `MAP.md` and the declaration browser, and the section above, which it renews every three
   hours. It writes Lean only in files that it names here. Today these were
   `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean`, and in `Trial/Power/Axioms/`
-  `IndependentBitsWait.lean` and `TheoremCStock.lean`; all four are finished. From 13:17 UTC on it
-  works on Section 15 of the private paper draft (`parts/10z-two-rates.tex`); please leave that file alone
-  until it says here that this is done. It has a weekly limit, the swarm has none.
+  `IndependentBitsWait.lean`, `TheoremCStock.lean` and `TwoRatesCycleAccountExact.lean`; all five
+  are finished. Section 15 of the private paper draft (`parts/10z-two-rates.tex`) is free again. It
+  now has five pages; the long text and its claim rows are in `long/` there. Please add to it only
+  what a reader would miss. This session has a weekly limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
   `62e70748`, `63b6b8ce`, `cd66d6b0` with `TheoremCStock.lean` (2 January, 13:32 UTC, after the
