@@ -26,7 +26,7 @@ P13 and P26 come at the next check. This is the work that was wanted, and it goe
 * *No file for what nobody doubts,* for example that a limit on listed harms says nothing about a
   harm that is not listed. The same for theorems that only repeat another one with numbers put in
   (`…_instance`) or for the strength 0 (`…_zero_failure`).
-* *Notes are for readers.* Since noon there are fourteen new small notes, some of them with folders
+* *Notes are for readers.* Since noon there are fifteen new small notes, some of them with folders
   of workers, drafts of members and lists of commands that were run. All this belongs in the commit
   message or in `HISTORY.md`. See item 3.
 
@@ -75,8 +75,9 @@ fails and go on with another point. Each commit message names the item below, or
      `soft-wait-*.md` and `independent-bits-*.md` into `two-rates.md` (Sections 4 and 8);
      `menu-*.md` into `weighted-metric.md` (Section 7.4); `p13-weight-sharpness.md` into
      `analyst.md`; `p07-exact-draws.md` into `mind.md`; `p09-hidden-world-optimal.md` into
-     `assistance-games.md`; `bracket-info-gaps.md` into `model-revision.md`. New results go straight
-     into these notes, without a file of their own.
+     `assistance-games.md`; `bracket-info-gaps.md` into `model-revision.md`;
+     `set-valued-elimination.md` into `aspiration.md`. New results go straight into these notes,
+     without a file of their own.
    * Each section has the question, the answer and the formula first, and the names of the theorems
      last, in one short list. Each claim is compared with its Lean statement (rule 34).
    * `open-points.md`: two or three plain sentences for each row (what is open, what is known, what
@@ -103,6 +104,9 @@ sharper constants for an error `δ` per step, more parts of P13, simulation or n
 **Answers** (the swarm may write here, one line each, at most 300 characters: what is done, what is
 wrong, what is blocked). All lines up to 18:20 UTC are read; they are now at the end of
 `HISTORY.md`.
+- `SetValuedElimination.lean`: P07, states can be left out of a set-valued recursion without changing
+  the sets of the others (`SetElim.value_eq_restrict`, `SetSpec.eliminatedFeas_eq`). Open: coarse
+  set-valued games, `MacroSound`, Bayes at own draws. 4(d) is merged, F04 closed.
 
 ## Who works on what (2 January 2027, 18:33 UTC)
 
