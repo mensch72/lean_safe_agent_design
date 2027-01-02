@@ -1297,11 +1297,13 @@ in mid and half-difference coordinates the value obeys
 bound `G √(n log 2 / 2)` for `G, n > 0` (`value_sqrt_half_strictly_better`,
 `value_lt_exponential_bound`). `Trial/Rules/LedgerTwoPersonSmallHorizons.lean`: the exact two-step
 value is `value G 2 (0, 0) = (4 − 2 √3) G` (`value_two_origin_pos`), about `0.3789 G √2`, so at
-horizon two the least constant is at least `(4 − 2 √3)/√2`. `Trial/Rules/LedgerTwoPersonWalkEight.lean`:
-an eighth-order sum-of-squares minorant for the random walk gives `walk n 0 ≥ (3/5) √n`
-(`walk_three_fifths`), hence every no-lot rule has a play of length `n` with a person lacking at
-least `(3/20) G √n` (`two_person_no_lot_lower_bound_three_twentieths`, improving `1/(4√3)`;
-`sharp_constant_lt_three_twentieths`). `Trial/Rules/LedgerManyPersonValue.lean`: the
+horizon two the least constant is at least `(4 − 2 √3)/√2`.
+`Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula gives
+`√(n/2) ≤ walk n 0` (`walk_sqrt_two`), hence every no-lot rule has a play of length
+`n` with a person lacking at least `(1/(4√2)) G √n`
+(`two_person_no_lot_lower_bound_sqrt_two`, improving `1/(4√3)`;
+`two_person_sqrt_three_constant_lt_sqrt_two`).
+`Trial/Rules/LedgerManyPersonValue.lean`: the
 finite-horizon value for any finite set `P` of persons (`Offer Bool P`, `value`), with upper bound
 `G √(n log |P| / 2)` (`value_sqrt`), lower bound `G √n / (4 √3)` (`lower_bound`) and, for
 `n ≥ log₂ |P|`, `G √(n log₂ |P|) / 10` (`log_lower_bound`, `value_log_two_sided`);
@@ -2856,7 +2858,9 @@ What this means for the other parts of the rule:
   (`Trial/Rules/LedgerTwoPersonValue.lean`: `value_sqrt`), with the explicit lower bounds
   `1/(4√3) G √n` and `1/8 G √n` (`LedgerTwoPersonSynthesis.lean`), while the least constant is
   open. On main the all-horizon upper bound is `(G / 2) √n` (`LedgerTwoPersonHalf`), the
-  all-horizon lower bound `(3/20) G √n` (`LedgerTwoPersonWalkEight`), the exact two-step value is
+  all-horizon lower bound `(1/(4√2)) G √n`
+  (`Trial/Rules/LedgerWalkExact.lean`:
+  `two_person_no_lot_lower_bound_sqrt_two`), the exact two-step value is
   `(4 − 2 √3) G` (`LedgerTwoPersonSmallHorizons`), the horizon-three lower bound is
   `(7/2 − 2√2) G` (`LedgerTwoPersonThreeStep`) and for the literal all-horizons reading including
   `n = 1` the least constant is `1/2` (`LedgerTwoPersonUniformConstant`), so the open least
