@@ -1195,6 +1195,8 @@ relationship between the two gammas narrowly?"
   `826780355828377999999/500000000000000000000`.
   `RoughCapSixFiveOrderedSlackM1Tighten.lean`: six-action exponent-five cap tightened to
   `8267803558283739/5000000000000000`.
+  `RoughCapSixFiveOrderedSlackM1Refine.lean`: six-action exponent-five cap tightened to
+  `41339017791418670321/25000000000000000000`.
   `RoughCapSixFourCap.lean`: six-action exponent-four cap `43/25`, symmetric witness
   `6161023702/3981291587`, strict 5<6 separation.
   `RoughCapSixFourOrdered.lean`: six-action exponent-four cap tightened to `169/100`.
@@ -1287,6 +1289,8 @@ relationship between the two gammas narrowly?"
   unique two-level maximizer on `[1079/1000,∞)` and bracket width `6 * 10⁻¹⁸`.
   `RoughCapThreeThirtySixM10.lean`: three-action exponent-thirty-six cap `1327262124196066364/1000000000000000000`,
   unique two-level maximizer on `[1077/1000,∞)` and bracket width `6 * 10⁻¹⁸`.
+  `RoughCapThreeThirtySevenTightM2.lean`: three-action exponent-thirty-seven cap `13272657376561228634/10000000000000000000`,
+  unique two-level maximizer on `[43/40,∞)` and bracket width `57 * 10⁻¹⁹`.
   `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
   `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.
   `RoughCapFiveFourSymmetricTight.lean`: symmetric five-action exponent-four maximizer and
