@@ -2211,6 +2211,7 @@ import Trial.Rules.RoughCapFourK55TwoMerge
 import Trial.Rules.RoughCapFourK56TwoMerge
 import Trial.Rules.RoughCapFourK56TwoMergeM10
 import Trial.Rules.RoughCapFourK57TwoMerge
+import Trial.Rules.RoughCapFourK58TwoMerge
 import Trial.Rules.RoughCapFourNineTwoMerge
 import Trial.Rules.RoughCapFourNineteenTwoMerge
 import Trial.Rules.RoughCapFourRootUltra
