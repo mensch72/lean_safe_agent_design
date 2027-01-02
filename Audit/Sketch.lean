@@ -1804,6 +1804,8 @@ import Trial.Rules.EndlessWeightedDeterministicBridge
 import Trial.Rules.EndlessWellFoundedRooms
 import Trial.Rules.FinestState
 import Trial.Rules.FleetAddUp
+import Trial.Rules.FleetCapture
+import Trial.Rules.FleetCaptureModels
 import Trial.Rules.FleetChecker
 import Trial.Rules.FleetDomination
 import Trial.Rules.FleetKnowledge

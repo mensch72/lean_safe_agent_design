@@ -874,6 +874,8 @@ Trial/Rules/EndlessRuleOne	version
 Trial/Rules/EndlessRuleSwing	needed		although exactly one policy is consistent in the example
 Trial/Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne cannot be weakened
 Trial/Rules/FinestState	verdicts		only the state of the finest model matters in a proper situation; the soft rule is its own forecast
+Trial/Rules/FleetCapture	version		somebody takes over robots of a fleet, at any moment: the accounts that do not protect against this, and a table and prices that do; who waits can do more
+Trial/Rules/FleetCaptureModels	version		the same for several robots in a hierarchy of models: the worst that somebody can do who takes over robots, that it can happen, and prices that cover it
 Trial/Rules/FleetChecker	version		a small program that checks what a black box wants each robot of a fleet to do, a program that tests its prices, and what the two promise for every black box
 Trial/Rules/FleetKnowledge	version		what a robot can gain from knowing more than its checker: a factor of 2 for each bit, which is attained; with the greatest prices over all that the checker cannot tell apart there is no factor, and no reason to look away
 Trial/Rules/FleetModels	version		the same checker with tables and prices from a hierarchy of models, if it is not known which of several models is right: no error term, as long as the truth is a mixture of the candidates
