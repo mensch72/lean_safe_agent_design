@@ -124,6 +124,7 @@ all lines up to 15:21 UTC are read, and the items above are changed accordingly)
 - `Trial/Levels/BracketInfoGaps.lean` and `Trial/Levels/BracketPath.lean`: P05 non-separating γ/μ gap (`infoGamma_gap_root`, `infoMuCaps_gap_directions`) and fixed-policy `infoValue` as lifted core `linValue` / terminal path-law probability (`infoValue_eq_linValue`, `infoValue_terminal_eq_pathLaw`); tree-view identity, macro counts and splicing remain open.
 - `Trial/Mind/InferenceRealHumanModel.lean`: P07 human-model instantiation (`efeHumanModel`, `efeHumanModel_wf`, `efeHumanModel_uncorrelatedAtDraws`, `efeHumanModel_aimed_eq`, `efeHumanModel_aimed_isPolicy`); Bayes `ExactAtDraws`, `MacroSound` and set-valued elimination remain open.
 - `Trial/Power/Axioms/IndependentBitsOneDateNonlocal.lean`: P26 nonlocal strengthening false at `θ=1`; the exact infinite-loss witness `nonlocal_endpoint_counterexample` has the split `(5,0,1)` beat both endpoints; the global one-date reduction remains open.
+- `Trial/Analyst/VersionsWeightGac.lean`: P13 capability and count corollaries of the unequal-wait bound (`gac_weight_error_le_met`, `gac_weight_error_le_rank`, `capCount_weight_error_le_rank`, `capCountR_weight_error_le_rank`); sharpness and measurable reality remain open.
 
 ## Who works on what (2 January 2027, 15:21 UTC)
 

@@ -99,11 +99,19 @@ model. The sum (`metSum`) charges each state at most once for a move that leaves
 what follows by `w * κ` of that move. A uniform gap is the constant case
 (`weightGap_iff_weightGapAt_const`), a smaller gap implies a larger one (`WeightGapAt.mono`,
 `WeightGap.mono`), the mean move-law identity is `expect_moveLaw_map`, and `metSum_nonneg` gives
-nonnegativity.
+nonnegativity. `Trial/Analyst/VersionsWeightGac.lean` draws the capability and count corollaries:
+under the same commuting map and unit weights at most one, a capability errs by at most the mean met
+sum of the gaps with the factor killed on hits (`gac_weight_error_le_met`), or the plain mean sum
+(`gac_weight_error_le_met_sum`), or `rank x * ε₀` for a uniform gap `ε₀`
+(`gac_weight_error_le_rank`); for a finite list of goals and natural exponent `ζ`, the power count
+errs by at most `ζ` times the plain sum of per-goal mean sums (`capCount_weight_error_le_met_sum`)
+or by `ζ * N * rank x * ε₀` (`capCount_weight_error_le_rank`), with real exponent `ζ ≥ 1` giving
+`N (1 - (1 - rank x * ε₀)^ζ)` (`capCountR_weight_error_le_rank`). The power-sum Lipschitz lemmas
+are `abs_sum_pow_sub_le`, `abs_pow_sub_pow_le_mul` and `pow_sub_pow_le_nat_mul`.
 
 **Scope.** The maps keep the number of moves; a model with coarser steps needs the macro models of
-`notes/two-level-models.md`. Not covered: capability and power-count corollaries of the
-unequal-weight linear bound, its sharpness, and a measurable reality.
+`notes/two-level-models.md`. Not covered: sharpness of the unequal-weight bounds, and a measurable
+reality.
 
 ## 3. Two AI players
 
