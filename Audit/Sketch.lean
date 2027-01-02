@@ -181,6 +181,7 @@ import Trial.AxiomPool.Transfers
 import Trial.AxiomPool.TransfersLives
 import Trial.AxiomPool.TwoWorlds
 import Trial.CIRL.HiddenWorldOptimal
+import Trial.CIRL.HiddenWorldPath
 import Trial.CIRL.RoughJoinedStrands
 import Trial.CIRL.VersionsBelief
 import Trial.CIRL.VersionsBeliefEx
@@ -343,6 +344,7 @@ import Trial.Levels.BracketInfo
 import Trial.Levels.BracketInfoBeyond
 import Trial.Levels.BracketInfoGaps
 import Trial.Levels.BracketPath
+import Trial.Levels.BracketTreeRoot
 import Trial.Levels.DiscreteClocks
 import Trial.Levels.DiscreteClocksEx
 import Trial.Levels.DiscreteCount
@@ -373,6 +375,7 @@ import Trial.Levels.FamilyCompoundCount
 import Trial.Levels.FamilyConsistent
 import Trial.Levels.FamilyContained
 import Trial.Levels.FamilyCount
+import Trial.Levels.FamilyCountAggregation
 import Trial.Levels.FamilyCountBounds
 import Trial.Levels.FamilyCountGoals
 import Trial.Levels.FamilyCountLoops
@@ -536,6 +539,7 @@ import Trial.Power.Axioms.GeneralNoBanBoxTruncation
 import Trial.Power.Axioms.IndependentBitReleaseTime
 import Trial.Power.Axioms.IndependentBitsOneDate
 import Trial.Power.Axioms.IndependentBitsOneDateNonlocal
+import Trial.Power.Axioms.IndependentBitsOneDateGlobalCounterexample
 import Trial.Power.Axioms.IndependentBitsWait
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
@@ -1432,6 +1436,8 @@ import Trial.Power.TrajCountTree
 import Trial.Power.TrajCountTreeModel
 import Trial.Power.UncertainAggregateMeasure
 import Trial.Power.UncertainAggregateRandom
+import Trial.Power.UncertainAggregateRandomEdge
+import Trial.Power.UncertainAggregateRandomCoupled
 import Trial.Power.UncertainAtomicMeasure
 import Trial.Power.UncertainAtomicTimeRule
 import Trial.Power.UncertainClash

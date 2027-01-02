@@ -26,7 +26,7 @@ P13 and P26 come at the next check. This is the work that was wanted, and it goe
 * *No file for what nobody doubts,* for example that a limit on listed harms says nothing about a
   harm that is not listed. The same for theorems that only repeat another one with numbers put in
   (`…_instance`) or for the strength 0 (`…_zero_failure`).
-* *Notes are for readers.* Since noon there are fifteen new small notes, some of them with folders
+* *Notes are for readers.* Since noon there are eighteen new small notes, some of them with folders
   of workers, drafts of members and lists of commands that were run. All this belongs in the commit
   message or in `HISTORY.md`. See item 3.
 
@@ -76,8 +76,9 @@ fails and go on with another point. Each commit message names the item below, or
      `menu-*.md` into `weighted-metric.md` (Section 7.4); `p13-weight-sharpness.md` into
      `analyst.md`; `p07-exact-draws.md` into `mind.md`; `p09-hidden-world-optimal.md` into
      `assistance-games.md`; `bracket-info-gaps.md` into `model-revision.md`;
-     `set-valued-elimination.md` into `aspiration.md`. New results go straight into these notes,
-     without a file of their own.
+     `set-valued-elimination.md` into `aspiration.md`; `family-count-aggregation.md` into
+     `model-families.md`; `p14-aggregate-edges.md` into `weighted-metric.md` (Section 8). New
+     results go straight into these notes, without a file of their own.
    * Each section has the question, the answer and the formula first, and the names of the theorems
      last, in one short list. Each claim is compared with its Lean statement (rule 34).
    * `open-points.md`: two or three plain sentences for each row (what is open, what is known, what
@@ -92,9 +93,10 @@ fails and go on with another point. Each commit message names the item below, or
    * P05, the spliced model (`model-design.md`, Section 9.2): is a model in which a part has been
      replaced by a finer one consistent, and by how much can the metric change? This is a part of
      the metric that the papers describe.
-   * P26, one best date for independent bits if `η ≤ ζ`. The step for two neighbouring stays is
-     proved, and the stronger claim is false. Look at the whole sum at once, or find a
-     counterexample with three stays.
+   * P26, one best date for independent bits if `η ≤ ζ`. (For `η = 2ζ` two dates can be better than
+     each single one; this is proved now.) The step for two neighbouring stays is proved, and the
+     stronger claim is false. Look at the whole sum at once, or find a counterexample with three
+     stays.
    * P20 and P03, what is left of them; then P09 (endless plays) and P07 (Bayes at own draws).
 
 **Not now:** menus and their pace, further decimals, further notes on own-reference homotopies,
@@ -107,6 +109,15 @@ wrong, what is blocked). All lines up to 18:20 UTC are read; they are now at the
 - `SetValuedElimination.lean`: P07, states can be left out of a set-valued recursion without changing
   the sets of the others (`SetElim.value_eq_restrict`, `SetSpec.eliminatedFeas_eq`). Open: coarse
   set-valued games, `MacroSound`, Bayes at own draws. 4(d) is merged, F04 closed.
+- `HiddenWorldPath.lean`: P09, the best belief rule of a finite play, as a mean over whole plays
+  (`isGreatest_optV_fixedPathValue`). Open: rules that read the past, endless plays, exchange.
+- `BracketTreeRoot.lean`, `FamilyCountAggregation.lean`: P05, one half of the tree identity at the
+  root (`coarseGamma_le_gamma_treeView_root`); counts of linked models as suprema of finite sums
+  (`countFamily_value_eq_iSup`). Open: the other half, spliced models, models that overlap in part.
+- `IndependentBitsOneDateGlobalCounterexample.lean`: P26, at `θ = 2` two dates beat every single
+  date (`not_global_oneDate_reduction_theta_two`). Open: `0 ≤ θ ≤ 1`.
+- `UncertainAggregateRandomEdge.lean`, `UncertainAggregateRandomCoupled.lean`: P14, the time rule of
+  combined levels at edges and for waits that depend on the landing. Open: the converse.
 
 ## Who works on what (2 January 2027, 18:33 UTC)
 

@@ -70,3 +70,27 @@ cap if all their state policies read their information; and
 `isLeast_coarseMu_infoGroupMuCaps_of_infoSeparates` and
 `isLeast_coarseMu_infoCaps_of_readsInfo_infoSeparatesOthers`. These remain sufficient conditions;
 the non-separating example above shows no universal equality follows without them.
+
+
+## Root tree-view identities for the guaranteed likelihood
+
+`Trial/Levels/BracketTreeRoot.lean` connects the fixed-policy `linValue` of the closed profile
+`closeProfileOpen` with the responsibility tree likelihood: for a well-formed `G`, policy `π`,
+pure opened-mover profile `κ` and label-based ambiguity resolution `kA`, the fixed-policy root
+identity is `Resp.linValue_terminal_eq_like_treeView_closeProfile`. With
+`O = Resp.closeProfileOpen S opened`, the state-wise guaranteed likelihood computed with
+`G.ownRead 1 0 1` is a lower bound for every such tree likelihood
+(`Resp.coarseGamma_le_like_treeView_closeProfile`), requiring neither `OneSource`, `TreeShaped` nor
+a recall hypothesis. If additionally `G.TreeShaped x₀` and `G.AmbiguityObservesState` hold, every
+tree resolution is represented by some `kA` for a fixed-profile core value
+(`Resp.exists_linValue_closeProfile_eq_like_treeView_of_treeShaped`) and the state-wise guarantee
+is at most root `Responsibility.gamma`
+(`Resp.coarseGamma_le_gamma_treeView_root`).
+
+The reverse inequality `Responsibility.gamma ≤ G.coarseGamma`, and hence equality of the two
+optimum notions, is not proved: it needs an optimal state policy representable by a pure
+label-based tree profile (possible extra hypotheses such as `OneSource` and
+`CompleteInformationAtDraws` were not carried through). No internal-node conditional-value
+identity, information-policy minimax `μ` identity, macro-count theorem or spliced/partial-overlap
+result is claimed here; the tree-shapedness and ambiguity-observation hypotheses are essential to
+the representative step.

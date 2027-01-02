@@ -64,3 +64,23 @@ dynamic-programming theorem.
 `bash scripts/check.sh Trial/CIRL/HiddenWorldOptimal.lean` and
 `lake env lean -DautoImplicit=false Trial/CIRL/HiddenWorldOptimal.lean` exited 0; representative
 axiom reports contained only `propext`, `Classical.choice` and `Quot.sound`.
+
+
+## Path-law value of the optimal belief rule
+
+`Trial/CIRL/HiddenWorldPath.lean` proves that for the own-action Bayes update, a sensor satisfying
+`Mind.SeesOwnPlay`, a well-formed form, a policy at the draws and a point-mass start, the
+finite-horizon `optV` is exactly the expected own-move cost of its induced procedure under the
+library's complete path law on `Mind.withMind`, whenever the horizon is at least the start rank.
+The path integrand is `CIRL.histSum` for `fixedUtilMeaning` (unit discount and continuation, zero
+terminal value, reward `Mind.efeMoveCost G r cost` at `r`'s moves and zero elsewhere). Under
+non-negative draw, action and landing laws, `isGreatest_optV_fixedPathValue` makes this value the
+attained greatest path-law value among all fixed menu-legal belief procedures
+(`fixedValue_eq_pathLaw`, `optProcedure_isPolicy`, `optV_eq_fixedPathValue`, `fixedPathValue_le_optV`).
+The supporting lemmas are `fixedUtilMeaning`, `fixedPathValue`, `fixedValue_eq_utilValue`,
+`maxAction_congr`, `optRule_readsMenu`, `optRule_isPolicy`, `optProcedure`, `optV_eq_fixedValue`,
+`moveLaw_nonNeg_of_laws`, `update_pure_nonNeg` and `ownInput_bayes_nonNeg`.
+
+Arbitrary history-dependent policies, infinite horizons (or horizons below the start rank), update
+rules or sensors other than `ownInput r dec bayes` with `SeesOwnPlay`, and general different-model
+exchange, messages, several principals and changing labels remain outside the theorem.
