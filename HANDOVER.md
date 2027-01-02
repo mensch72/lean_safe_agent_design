@@ -118,6 +118,7 @@ solvers (plan, Section 2.4).
 all lines up to 13:17 UTC are read, and the items above are changed accordingly):
 - `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
 - `Trial/Rules/RoughMenuGeneralLeast.lean`: the general budget upper bound and the dominated-regime exact sequences; the reverse inequality and attainment remain open (item 1). `RoughMenuProfileLower.lean` is deleted, since `RoughFewActions.lean` has both halves.
+- `Trial/Rules/RoughMenuLeastPace.lean`: the open menu question of item 1 is settled for the uniform all-error-sizes pace: a pace `g` works iff `max(1 + 2β) (sharpMenuConstant K (β/η)) ≤ g`, with attainment for level and power (`uniformLevelPace_iff_sharpMenuPace_le`, `sharpMenuPace_evenBoundsAtMost_self`); fixed-`ε₀` pointwise equality is not claimed.
 - Item 1 deletion: 690 `Trial/Rules/RoughCap*` and `LedgerTwoPersonWalk*` files are removed, keeping the six `RoughCapThree` files named in item 1; the names are in `Trial/REGISTER.md`, and `RoughMenuProfileLower.lean` is gone too.
 - Item 1 notes cleanup: the deleted-module log entries are removed from `notes/weighted-metric.md` and `notes/proposed-rule.md`, keeping the questions, formulas, tables and theorem names of Sections 7.4 and 10 (the stale walk claim is replaced by `LedgerWalkExact`).
 - `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean` and `RoughIndependentBitRepeatedWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and unboundedness, plus stationary repeated-hold and finite-stock depletion formulas are merged; the full path-dependent stock remains open (item 2).
@@ -2658,6 +2659,11 @@ paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`).
   learning a wish, power before/after learning, arbitrary-belief range bounds and the rule within
   limits with steerability and responsibility (`estimatedPower_bounds`, `limitedProb_danger_eq`,
   `law_le_law_clean`); documented in `notes/example-mind.md`.
+  `RoughMenuLeastPace.lean`: the least uniform pace over all edge error sizes is exactly
+  `sharpMenuPace m K = max (1 + 2β) (sharpMenuConstant K (β/η))`
+  (`uniformLevelPace_iff_sharpMenuPace_le`, `sharpMenuPace_evenBoundsAtMost_self`), with the
+  zero-duration one-step menu realization (`vl_root`, `l_root`); documented in
+  `notes/menu-least-pace.md`.
 `TwoRatesCandFeasibility.lean`: `roundCandV_plan_iff_threshold_le` (the no-ban candidate is
 feasible iff `a + g a^(θ+1) ≤ 1` for `K ≥ 2`), `not_roundCandV_plan_of_strict_ban`,
 `roundCandV_plan_one_of_strict_ban`, boundary and strict-ban examples;

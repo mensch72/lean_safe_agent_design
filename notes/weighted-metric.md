@@ -2565,9 +2565,14 @@ all `b` and all menus of at most `K` actions is (`sharpMenuConstant_eq`)
 | 100 actions | 1.796 | 2.192 | 2.483 | 2.621 | 2.673 | 2.688 |
 | any number | 2 | 3 | 5 | 9 | 19 | no bound |
 
-**[open]** Whether `max(1 + 2β, C_K(β/η))` is the least factor per move that works for errors of all
-sizes together. For errors of a given size the least bounds should be smaller, since only one shape
-of menu has the factor `C_K`.
+**[closed]** For `K ≥ 2` and `1 ≤ β/η`, `max(1 + 2β, C_K(β/η))` is the least factor per move
+that works for errors of all sizes together (`Trial/Rules/RoughMenuLeastPace.lean`:
+`uniformLevelPace_iff_sharpMenuPace_le`; attainment for both level and power with the same
+exponential in `sharpMenuPace_evenBoundsAtMost_self`, and the opposite-regime form
+`uniformLevelPace_iff_sharpMenuConstant_le_of_gt`). The statement is for a pace that works for all
+edge error sizes `ε₀ ≥ 0` together. For a fixed `ε₀ > 0` the pointwise least bounds are not claimed
+to equal the sharp pace; the note's expectation that they are smaller is consistent with this
+result. Details and scope are in `notes/menu-least-pace.md`.
 
 **New on main (the walk and the general menu bound).** `Trial/Rules/LedgerWalkExact.lean` proves the
 exact mean distance of the fair ledger walk, `walk n 0 = 2 m · C(2m, m)/4^m` with `m = (n + 1)/2`
