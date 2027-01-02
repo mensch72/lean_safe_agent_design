@@ -357,6 +357,10 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
   small `R` the value `φ(R)` is nearly `R`. So in the limit `R_n` falls to 0 about like `g^n`, and
   the sum of all `p_n ≤ R_n^s` is finite. Hence `D_n ≥ c n` in the limit, with the product `c > 0`
   of all `1 − p_n`, and for each `n` there are so many bits that the mean wait is at least `c n/2`.
+  **[Lean: `RoughSoftWaitObstruction.lean`; `exists_meanWait_gt_of_uniform_long`]** Under the
+  uniform contraction witness `0 < ρ < 1` with `g φ_s(X) ≤ ρ X` for every `X > 0`, the file proves
+  the iterated large-bit limit and that the mean wait is unbounded over finite bit counts and finite
+  horizons; the exponential scale and a path-space convergence statement remain open.
 * *Options that are hardly ever used.* An option that is used with the probability `p` counts in
   full before, and its later loss counts with the weight `p` only. So the loss in the case of use
   can be `1/p` times as great.
@@ -1084,8 +1088,15 @@ later choices, and then the wait is bounded for `β < η` (Section 8).
 and proves the `β < η` bound with the explicit constant `2 + g` in place of the displayed `C`:
 `releaseLoss_step_le`, `lossRatio_step_ge`, `meanWait_le_inv_softFixedLower_rpow`,
 `meanWaitSup_le_softHoldBound_div`, and `meanWait_rate_independentBits_bounded`. Full scope and
-formulas are in `notes/soft-wait-recurrence.md`. The `β > η` growth, convergence and path-space
-claims remain open.
+formulas are in `notes/soft-wait-recurrence.md`. The `β > η` exponential scale, convergence and
+path-space claims remain open.
+
+`Trial/Power/Axioms/RoughSoftWaitObstruction.lean` (namespace
+`SafeAgents.TwoRates.RoughSoftWaitObstruction`) proves the long-stay obstruction: under a uniform
+contraction witness `0 < ρ < 1` with `g φ_s(X) ≤ ρ X` for all `X > 0`, the mean wait is unbounded
+over finite bit counts and finite horizons (`exists_meanWait_gt_of_uniform_long`), via the iterated
+large-bit limit (`tendsto_state_E`, `tendsto_limitR_of_uniform_long`). Scope and proof outline are
+in `notes/soft-wait-obstruction.md`.
 
 `TwoRatesBindingGain.lean` (namespace `SafeAgents.TwoRates`): a small later loss still makes a
 promise pay. The one-stay promise sum is strictly positive whenever the promised continuation

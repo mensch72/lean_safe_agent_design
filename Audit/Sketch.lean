@@ -176,6 +176,7 @@ import Trial.AxiomPool.TradesLives
 import Trial.AxiomPool.Transfers
 import Trial.AxiomPool.TransfersLives
 import Trial.AxiomPool.TwoWorlds
+import Trial.CIRL.RoughJoinedStrands
 import Trial.CIRL.VersionsBelief
 import Trial.CIRL.VersionsBeliefEx
 import Trial.CIRL.VersionsBeliefOnly
@@ -548,6 +549,7 @@ import Trial.Power.Axioms.PlanValueMonotonicity
 import Trial.Power.Axioms.ReciprocalGeomSum
 import Trial.Power.Axioms.RoughIndependentBitRepeatedWait
 import Trial.Power.Axioms.RoughIndependentBitSoftWait
+import Trial.Power.Axioms.RoughSoftWaitObstruction
 import Trial.Power.Axioms.RoughSoftWaitRecurrence
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Axioms.StockChainTerminalLoss
