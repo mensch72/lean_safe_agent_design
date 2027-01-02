@@ -877,6 +877,8 @@ Trial/Rules/FleetAddUp	verdicts		single limits add up exactly for supermodular f
 Trial/Rules/CrowdOne	verdicts		one person against a crowd: exact threshold, sharp loss bound, per-person veto and allowance comparison
 Trial/Steer/FleetOversight	verdicts		to see, to reach and to outvote: total variation attainment, k/N eyes, quorum and relay iff thresholds, observed prevention comparison
 Trial/Rules/ChoiceSeeksErrors	verdicts		soft choices look for price errors: bounded overpayment, finite-play bounds, exact Gaussian identity and Rademacher example
+Trial/Rules/FleetOff	verdicts		a fleet switched off at any moment: stop-rule promises vs never-on, shared M x Bool stopping lemma, own-level fixed points, forgetting example
+Trial/Rules/FleetSharing	verdicts		sharing prices and evidence under liars: kth-price iff, Byzantine tail, weighted-mean evidence bound, product counterexample, remaining-world prices
 Trial/Rules/HierAccount	version		the rule that assists within limits with allowances instead of strengths: the promises do not grow with the number of choices
 Trial/Rules/HierAccountDegree	version		a hard limit on a hierarchy: in every single play the degree of responsibility of the robot is at most its allowance
 Trial/Rules/HierAccountNeeded	needed		an example with a vase: no constant strength of a limit gives a promise for any number of choices

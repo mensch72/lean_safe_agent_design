@@ -526,6 +526,11 @@ time, the losses add up. Accounts have to be carried over (`Series`).
 `notes/constrained-rules.md`, Section 5. *Done when* (a) is proved for fleets, with the
 counterexample; (b) for one robot, with the exact condition on the three numbers; and (c) is an
 example with a page.
+**Done, [Lean]:** `Trial/Rules/FleetOff.lean` (namespace `SafeAgents.FleetOff`):
+`PublicStop.promise`, `historyStop_play_le_plan`, `endMem_stop_le`, `keepsAccount_stop`,
+`doors_toss_factor`, `own_stop_explicit_iff`, `report_three_solutions`,
+`report_greatest_rarely_obeys`, `fleetYears_level_rises`, `offYears_level_falls`,
+`yearSeries_fill_carriedAccount`.
 
 ### Task 4. Power that others could take away
 
@@ -632,6 +637,11 @@ the maximal inequality for martingales (Shafer et al. 2011). *Done when* the thr
 their counterexamples are in files. *Known ideas:* Lamport et al. (1982). Vovk and Wang (2021) show
 that, if nothing is known about how such reports hang together, no symmetric way to merge them is
 essentially better than their mean.
+**Done (a),(b), [Lean]:** `Trial/Rules/FleetSharing.lean` (namespace `SafeAgents.FleetSharing`):
+`kthLargest_guarantee_iff`, `no_price_rule_of_card_le_two_liars`,
+`general_byzantine_price_too_low_le`, `false_rejection_le`, `product_counterexample`,
+`false_rejection_count_le`, `harm_le_greatestRemaining`, `harm_le_paidReportPrices`. Part (c) is
+in `FleetWorlds.lean` (older session).
 
 ### Task 7. To see, to reach and to outvote
 
