@@ -2272,6 +2272,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK53TwoMerge.lean` certifies the K=53 envelope `104/(52+X²)-1/(1+X)`, constructs the symmetric 53-entry witness, and packages `MenuMeanBound (Fin 53) 53 2` with a bracket below `10⁻⁵⁰`.
 **New on main (fifty-four-entry exponent-two bracket below `10⁻⁵⁰`).**
 `Trial/Rules/RoughCapFourK54TwoMerge.lean` certifies the K=54 envelope `106/(53+X²)-1/(1+X)`, constructs the symmetric 54-entry witness, and packages `MenuMeanBound (Fin 54) 54 2` with a bracket below `10⁻⁵⁰`.
+**New on main (fifty-five-entry exponent-two bracket below `10⁻⁵⁰`).**
+`Trial/Rules/RoughCapFourK55TwoMerge.lean` certifies the K=55 envelope `108/(54+X²)-1/(1+X)`, constructs the symmetric 55-entry witness, and packages `MenuMeanBound (Fin 55) 55 2` with a bracket below `10⁻⁵⁰`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
