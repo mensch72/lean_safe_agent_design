@@ -2154,6 +2154,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourFourSixFourthRatioRebalanceM7.lean` rebalances the fourth-entry denominator inequality to lower the two-negative cap to `1081813601/5000000000` and the absolute cap to `3581813601/2500000000`, strictly below `716363/500000`, and packages `MenuMeanBound (Fin 4) 4 6 (3581813601/2500000000)`.
 **New on main (four-action exponent-six cap tightened to `35818136009/25000000000`).**
 `Trial/Rules/RoughCapFourFourSixFourthRatioRebalanceM7Tighten.lean` lowers the two-negative scalar cap to `10818136009/50000000000` and the absolute cap to `35818136009/25000000000`, strictly below `3581813601/2500000000` by `1/25000000000`, and packages `MenuMeanBound (Fin 4) 4 6 (35818136009/25000000000)`.
+**New on main (four-action exponent-six cap tightened to `143272544031/100000000000`).**
+`Trial/Rules/RoughCapFourFourSixFourthRatioPrecisionM8.lean` refines the rational rounding to lower the two-negative cap to `43272544031/200000000000` and the absolute cap to `143272544031/100000000000`, strictly below `35818136009/25000000000` by `1/20000000000`, with `MenuMeanBound (Fin 4) 4 6` and bracket packaged.
 **New on main (walk scale refined to `1238967036/1131108215`).**
 `Trial/Rules/LedgerTwoPersonWalkEight1238967036.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `1238967036/1131108215`, proves the walk constant `297082997292268738055484645531663879737252712153309307005552276/473760765495818237113845669028935937883381394142860404686046875` and policy constant `74270749323067184513871161382915969934313178038327326751388069/473760765495818237113845669028935937883381394142860404686046875`, and strictly improves the `1184396087/1081287964` no-lot lower bound.
 **New on main (twenty-four-entry exponent-two bracket below `10⁻³⁴`).**
@@ -2350,6 +2352,8 @@ a width-`10⁻¹⁶` interval, defines the resulting ultra cap and clean decimal
 `Trial/Rules/RoughCapFourK67TwoMergeM1.lean` certifies the K=67 envelope `132/(66+X²)-1/(1+X)`, constructs the symmetric 67-entry witness, and packages `MenuMeanBound (Fin 67) 67 2` with a bracket below `10⁻⁵⁰`.
 **New on main (sixty-eight-entry exponent-two bracket below `10⁻⁵⁰`).**
 `Trial/Rules/RoughCapFourK68TwoMergeM10.lean` certifies the K=68 envelope `134/(67+X²)-1/(1+X)`, constructs the symmetric 68-entry witness, and packages `MenuMeanBound (Fin 68) 68 2` with a bracket below `10⁻⁵⁰`.
+**New on main (sixty-nine-entry exponent-two bracket below `10⁻⁵⁰`).**
+`Trial/Rules/RoughCapFourK69TwoMergeM10.lean` certifies the K=69 envelope `136/(68+X²)-1/(1+X)`, constructs the symmetric 69-entry witness, and packages `MenuMeanBound (Fin 69) 69 2` with a bracket below `10⁻⁵⁰`.
 **New on main (two-action exponent-nineteen unique maximizer and bracket below `10⁻²⁰`).**
 `Trial/Rules/RoughCapFourTwoActionNineteenTight.lean` proves the pairU 18 rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 19` with bracket width below `10⁻²⁰`.
 **New on main (two-action exponent-twenty unique maximizer and bracket below `10⁻²⁰`).**
@@ -2599,6 +2603,8 @@ ladder with the scalar nested fixed point and product fixed point
 `Trial/Rules/RoughCapFourLedgerWalkTwentyThree2327810018847074451314144729353.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `2327810018847074451314144729353/2125161492413774550081016550263` (partial quotient `1`), proves the exact rational `walkConstant` and `policyConstant = walkConstant/4`, and strictly improves the Twenty-Two no-lot lower bound.
 **New on main (walk scale refined to `3772097322505257239605877631638/3443715728741309985306804868515`).**
 `Trial/Rules/RoughCapFourLedgerWalkTwentyFour3772097322505257239605877631638.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `3772097322505257239605877631638/3443715728741309985306804868515` (partial quotient `1`), proves the exact rational `walkConstant` and `policyConstant = walkConstant/4`, and strictly improves the Twenty-Three no-lot lower bound.
+**New on main (walk scale refined to `9872004663857588930525899992629/9012592949896394520694626287293`).**
+`Trial/Rules/RoughCapFourLedgerWalkTwentyFive9872004663857588930525899992629.lean` evaluates the eighth-moment minorant at the next continued-fraction scale `9872004663857588930525899992629/9012592949896394520694626287293` (partial quotient `2`), proves the exact rational `walkConstant` and `policyConstant = walkConstant/4`, and strictly improves the Twenty-Four no-lot lower bound.
 
 **New on main (three-action exponent twenty cap and bracket width `10⁻¹⁵`).**
 `Trial/Rules/RoughCapThreeTwenty.lean` extends the two-level classification to exponent twenty on `[9/8,∞)`, proves `(19/20)^39 ≤ 18/125`, establishes a unique maximizer, and packages `MenuMeanBound (Fin 3) 3 20 (1327107391470230/1000000000000000)`, `sharpMenuConstant_three_twenty_bracket_explicit` of width `10⁻¹⁵`, and `sharpMenuConstant 3 20 < 4/3`.
@@ -2732,6 +2738,8 @@ ladder with the scalar nested fixed point and product fixed point
 `Trial/Rules/RoughCapFourTwoActionFiftyFiveM7.lean` proves the `pairU 54` rational formula, critical polynomial classification, unique maximizer, and packages compact rational endpoints for `sharpMenuConstant 2 55` with width exactly `21 * 10⁻⁸⁰`.
 **New on main (two-action exponent-fifty-six unique maximizer and compact bracket width `22 * 10⁻⁸⁵`).**
 `Trial/Rules/RoughCapFourTwoActionFiftySixM3.lean` proves the `pairU 55` rational formula, critical polynomial classification, unique maximizer, and packages compact endpoints `11996643844519761261697496131309688794252634201842083272734419422508978578792540242075/10^85` and `...097/10^85` for `sharpMenuConstant 2 56` with width exactly `22 * 10⁻⁸⁵`.
+**New on main (two-action exponent-fifty-seven unique maximizer and compact bracket width `22 * 10⁻⁹⁰`).**
+`Trial/Rules/RoughCapFourTwoActionFiftySevenM9.lean` proves the `pairU 56` rational formula, critical polynomial classification, unique maximizer, and packages compact rational endpoints for `sharpMenuConstant 2 57` with width exactly `22 * 10⁻⁹⁰`.
 **New on main (six-action exponent-four cap tightened to `102564063/62500000`).**
 `Trial/Rules/RoughCapSixFourTightenM8.lean` lowers the five-smaller-entry bound to `71724119/1000000000`, giving negative mass `40064063/125000000`, yielding `MenuMeanBound (Fin 6) 6 4 (102564063/62500000)`, `UniversalMenuBound 6 4 (102564063/62500000)`, and `sharpMenuConstant_six_four_lt_164102501_100000000`.
 **New on main (six-action exponent-four cap tightened to `820512503/500000000`).**
