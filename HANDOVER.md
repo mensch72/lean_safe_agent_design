@@ -971,6 +971,8 @@ relationship between the two gammas narrowly?"
   and compact bracket width `3 * 10⁻⁵⁵`.
   `RoughCapFourTwoActionFiftyOneM1.lean`: unique two-action exponent-fifty-one maximizer
   and compact bracket width `2 * 10⁻⁵⁹`.
+  `RoughCapFourTwoActionFiftyTwoM1.lean`: unique two-action exponent-fifty-two maximizer
+  and compact bracket width `3 * 10⁻⁶³`.
   `RoughCapFourElevenTwoMerge.lean`: K=11 exponent-two cap and bracket below `10⁻⁴⁰`.
   `RoughCapFourTwelveTwoMerge.lean`: K=12 exponent-two cap and bracket below `10⁻²⁶`.
   `RoughCapFourThirteenTwoMerge.lean`: K=13 exponent-two cap and bracket below `10⁻³⁰`.
@@ -1070,6 +1072,8 @@ relationship between the two gammas narrowly?"
   `1497576738522380963/1000000000000000000`.
   `RoughCapFiveFourTightenM23M5.lean`: five-action exponent-four cap tightened to
   `37439418463059522411/25000000000000000000`.
+  `RoughCapFiveFourTightenM5Cap.lean`: five-action exponent-four cap tightened to
+  `374394184630595224109/250000000000000000000`.
   `RoughCapFiveFourTightenM9R1.lean`: five-action exponent-four cap tightened to `467992731/312500000`.
   `RoughCapFiveFiveEightFifths.lean`: first five-action exponent-five cap `8/5`, bracket width
   below `3/10`.
