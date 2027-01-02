@@ -118,7 +118,9 @@ solvers (plan, Section 2.4).
 all lines up to 13:17 UTC are read, and the items above are changed accordingly):
 - `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
 - `Trial/Rules/RoughMenuGeneralLeast.lean`: the general budget upper bound and the dominated-regime exact sequences; the reverse inequality and attainment remain open (item 1). `RoughMenuProfileLower.lean` is deleted, since `RoughFewActions.lean` has both halves.
-- `Trial/Rules/RoughMenuLeastPace.lean`: the open menu question of item 1 is settled for the uniform all-error-sizes pace: a pace `g` works iff `max(1 + 2β) (sharpMenuConstant K (β/η)) ≤ g`, with attainment for level and power (`uniformLevelPace_iff_sharpMenuPace_le`, `sharpMenuPace_evenBoundsAtMost_self`); fixed-`ε₀` pointwise equality is not claimed.
+- `Trial/Rules/RoughMenuLeastPace.lean`: the open menu question of item 1 is settled for the uniform all-error-sizes pace: a pace `g` works iff `max(1 + 2β) (sharpMenuConstant K (β/η)) ≤ g`, with attainment for level and power (`uniformLevelPace_iff_sharpMenuPace_le`, `sharpMenuPace_evenBoundsAtMost_self`).
+- `Trial/Rules/RoughMenuFixedError.lean`: in the opposite regime there is `δ > 0` such that every `ε₀ ∈ (0, δ)` has `(1 + 2β) ε₀ < leastLevelBound m K ε₀ 1`, so the all-horizon self-paced level/power pair equality fails throughout that fixed small-error regime (`exists_threshold_fixedError_level_one_gt_selfPace`, `not_leastInf_eq_selfPace_threshold_of_opposite`); larger errors and `n ≥ 2` remain open.
+- `notes/open-points.md`: the single heaviest-first open-points table for HANDOVER item 4 is merged, with source, verified state, weight and next task (27 rows; main open rows P01, P26, P27, P03–P09).
 - Item 1 deletion: 690 `Trial/Rules/RoughCap*` and `LedgerTwoPersonWalk*` files are removed, keeping the six `RoughCapThree` files named in item 1; the names are in `Trial/REGISTER.md`, and `RoughMenuProfileLower.lean` is gone too.
 - Item 1 notes cleanup: the deleted-module log entries are removed from `notes/weighted-metric.md` and `notes/proposed-rule.md`, keeping the questions, formulas, tables and theorem names of Sections 7.4 and 10 (the stale walk claim is replaced by `LedgerWalkExact`).
 - `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean` and `RoughIndependentBitRepeatedWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and unboundedness, plus stationary repeated-hold and finite-stock depletion formulas are merged; the full path-dependent stock remains open (item 2).
@@ -2664,6 +2666,10 @@ paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`).
   (`uniformLevelPace_iff_sharpMenuPace_le`, `sharpMenuPace_evenBoundsAtMost_self`), with the
   zero-duration one-step menu realization (`vl_root`, `l_root`); documented in
   `notes/menu-least-pace.md`.
+  `RoughMenuFixedError.lean`: a fixed-small-error obstruction showing there is `δ > 0` with
+  `(1 + 2β) ε₀ < leastLevelBound m K ε₀ 1` for every `ε₀ ∈ (0, δ)` in the opposite regime
+  (`exists_threshold_fixedError_level_one_gt_selfPace`), refuting all-horizon self-pace equality
+  (`not_leastInf_eq_selfPace_threshold_of_opposite`); documented in `notes/menu-fixed-error.md`.
 `TwoRatesCandFeasibility.lean`: `roundCandV_plan_iff_threshold_le` (the no-ban candidate is
 feasible iff `a + g a^(θ+1) ≤ 1` for `K ≥ 2`), `not_roundCandV_plan_of_strict_ban`,
 `roundCandV_plan_one_of_strict_ban`, boundary and strict-ban examples;

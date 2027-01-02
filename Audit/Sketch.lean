@@ -2079,6 +2079,7 @@ import Trial.Rules.RoughMcDiarmidSharpness
 import Trial.Rules.RoughMenuCoeff
 import Trial.Rules.RoughMenuConditions
 import Trial.Rules.RoughMenuDerivative
+import Trial.Rules.RoughMenuFixedError
 import Trial.Rules.RoughMenuGeneralLeast
 import Trial.Rules.RoughMenuLeastBounds
 import Trial.Rules.RoughMenuLeastPace
