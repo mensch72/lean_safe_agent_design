@@ -953,6 +953,8 @@ relationship between the two gammas narrowly?"
   `RoughCapFourK48TwoMerge.lean`: K=48 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFourK49TwoMerge.lean`: K=49 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFourK50TwoMerge.lean`: K=50 exponent-two cap and bracket below `10⁻⁵⁰`.
+  `RoughCapFourK51TwoMerge.lean`: K=51 exponent-two cap and bracket below `10⁻⁵⁰`.
+  `RoughCapFourK52TwoMerge.lean`: K=52 exponent-two cap and bracket below `10⁻⁵⁰`.
   `RoughCapFiveFourCap.lean`: five-action exponent-four cap `8/5` from a four-ratio power-mean
   scalar certificate; symmetric witness and classification in `RoughCapFiveFourSymmetricMax.lean`.
   `RoughCapFiveFourTighter.lean`: five-action exponent-four cap `77/50` via the improved
@@ -1091,6 +1093,8 @@ relationship between the two gammas narrowly?"
   `RoughCapThreeTwentyOne.lean`: three-action exponent-twenty-one cap `1327128482701167/1000000000000000`,
   unique two-level maximizer and bracket width `10⁻¹⁵`.
   `RoughCapThreeTwentyTwo.lean`: three-action exponent-twenty-two cap `1327146700061821/1000000000000000`,
+  unique two-level maximizer and bracket width `10⁻¹⁵`.
+  `RoughCapThreeTwentyThree.lean`: three-action exponent-twenty-three cap `1327162542907731/1000000000000000`,
   unique two-level maximizer and bracket width `10⁻¹⁵`.
   `RoughCapFiveFourSymmetricMax.lean`: unique symmetric five-action exponent-four maximizer on
   `r ≥ 2`, value and maximizer bracket below `10⁻⁸`, rational milestone `743083/500000`.
