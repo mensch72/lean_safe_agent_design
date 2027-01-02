@@ -876,6 +876,8 @@ Trial/Rules/EndlessRuleThree	needed		the condition `β ≤ η` of EndlessRuleOne
 Trial/Rules/FinestState	verdicts		only the state of the finest model matters in a proper situation; the soft rule is its own forecast
 Trial/Rules/FleetCapture	version		somebody takes over robots of a fleet, at any moment: the accounts that do not protect against this, and a table and prices that do; who waits can do more
 Trial/Rules/FleetCaptureModels	version		the same for several robots in a hierarchy of models: the worst that somebody can do who takes over robots, that it can happen, and prices that cover it
+Trial/Rules/FleetCaptureMoving	version		the same if robots are won back and the attacker moves on to other ones: a table and prices for this, and examples in which no prices help, and in which they do
+Trial/Rules/FleetCaptureMovingModels	version		this table for several robots in a hierarchy of models, and how much greater it is: if the robots act in turns, to hold one at a time is as good as to hold all
 Trial/Rules/FleetSecrets	version		what robots keep secret costs people power: bounds by the chances and by the entropy of the secret, an example that reaches them, and accounts that do not see it
 Trial/Rules/FleetSecretsPaid	version		two ways to pay for secrets: for the lottery that people see, or for the goal that suffers most; then the promise holds in full
 Trial/Rules/FleetChecker	version		a small program that checks what a black box wants each robot of a fleet to do, a program that tests its prices, and what the two promise for every black box
