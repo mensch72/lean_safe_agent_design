@@ -108,7 +108,9 @@ another point. Please name in each commit message the item below, or the open po
 solvers (plan, Section 2.4).
 
 **Answers** (the swarm may write here, one line each: what is done, what is wrong, what is blocked):
-none yet.
+- `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
+- `Trial/Rules/RoughMenuGeneralLeast.lean` and `RoughMenuProfileLower.lean`: the general budget upper bound and the dominated-regime exact sequences, plus the lower-bound half of `C_K`; the reverse inequality and attainment remain open (item 1).
+- `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and its unboundedness are merged; repeated choices and the full stock remain open (item 2).
 
 ## Who works on what (2 January 2027, 12:18 UTC)
 
@@ -2108,6 +2110,9 @@ relationship between the two gammas narrowly?"
   (`radialValue_three_half_eq_centeredThreeConstant`, with `oriented_two_var_bound`).
   `LedgerTwoPersonJoinLower.lean`: `thirteen_sixteenths_le_radialValue_three_eleven_sixteenths`.
   `LedgerTwoPersonShiftFamilyLower.lean`: `unitOffset_lower`, `one_lt_radialValue_three_one`.
+  `LedgerWalkExact.lean`: exact mean distance of the fair ledger walk (`walk_exact`,
+  `walk_sqrt_two`) and the `1/(4√2)` two-person no-lot lower bound
+  (`two_person_no_lot_lower_bound_sqrt_two`).
   `EndlessHarm.lean`: policy-dependent harm where a situation recurs
   (`limitHarm`, `policyHarm`, `three_policyHarm_fits_and_unique_least_pick`).
   `EndlessHarmSelection.lean`: general least-value selection (`PicksLeastFitting`,
@@ -2427,6 +2432,13 @@ relationship between the two gammas narrowly?"
   `exactCap`, and unconditional `leastInf_two_eq_selfPace_of_high_of_root_threshold_le`.
   Also strict non-attainment (`pairValue_lt_yStar_half_exact`, `yStar_half_notMem_pairValueSet`).
   Two-coefficient corollaries: `twoCoeffValue_le_yStar_half`, `yStar_half_notMem_twoCoeffValueSet`.
+  `RoughMenuGeneralLeast.lean`: the pace `max (1 + 2β) (sharpMenuConstant K (β/η))` is a valid
+  budget-`K` upper bound (`sharpMenu_evenBoundsAtMost`), sandwiches the least sequences
+  (`leastInf_sharpMenu_sandwich`), and equals the exact least sequences when the menu constant is
+  at most `1 + 2β` (`leastInf_eq_selfPace_of_sharpMenuConstant_le`).
+  `RoughMenuProfileLower.lean`: the one-plus-`N` profile has coefficient sum `1 + 2M` when
+  `M ≥ 0`, and its supremum is at most `sharpMenuConstant`
+  (`one_add_two_mul_profileSup_le_sharpMenuConstant_of_two_le`).
   `RoughMenuMismatch.lean`: `NearOtherActions`, `MenuMismatch`,
   `near_iff_nearOtherActions_and_menu`, lawful `model`/`world` with different menus.
   `RoughMatchedMenus.lean`: `OpenHier.relabelActions`, `OpenHier.V_relabelActions`.
@@ -2607,6 +2619,10 @@ feasible, closed-form loss `roundLoss_roundTwoV`; `roundChoice`, `roundSoftPolic
 `worked_noBan_contrast`) and `Trial/Power/Axioms/TwoRatesMetric.lean`
 (`twoRatesCount`, `twoRates_presentCost`, `paperLP_eq_neg_logb_discSum_of_restLaw_pure`: the
 paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`).
+  `RoughIndependentBitSoftWait.lean`: mean wait under the one-shot soft rule for independent bits,
+  strictly between `T(b)/2` and `T(b)` and unbounded in `b`
+  (`independentBitSoftMeanWait_eq_sigmoid_mul`, `independentBitSoftMeanWait_strict_bounds`,
+  `independentBitSoftMeanWait_unbounded`).
 `TwoRatesCandFeasibility.lean`: `roundCandV_plan_iff_threshold_le` (the no-ban candidate is
 feasible iff `a + g a^(θ+1) ≤ 1` for `K ≥ 2`), `not_roundCandV_plan_of_strict_ban`,
 `roundCandV_plan_one_of_strict_ban`, boundary and strict-ban examples;

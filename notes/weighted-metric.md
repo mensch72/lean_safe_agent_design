@@ -4092,6 +4092,20 @@ all `b` and all menus of at most `K` actions is (`sharpMenuConstant_eq`)
 sizes together. For errors of a given size the least bounds should be smaller, since only one shape
 of menu has the factor `C_K`.
 
+**New on main (the walk and the general menu bound).** `Trial/Rules/LedgerWalkExact.lean` proves the
+exact mean distance of the fair ledger walk, `walk n 0 = 2 m · C(2m, m)/4^m` with `m = (n + 1)/2`
+(`walk_exact`), the lower bound `√(n/2) ≤ walk n 0` for every `n` (`walk_sqrt_two`), and the
+two-person no-lot bound with factor `1/(4√2)` (`two_person_no_lot_lower_bound_sqrt_two`).
+`Trial/Rules/RoughMenuGeneralLeast.lean` proves that the pace `max(1 + 2β) (sharpMenuConstant K
+(β/η))` gives valid level and power bounds for every `K`-action budget (`sharpMenu_evenBoundsAtMost`),
+sandwiches the exact least sequences between the two-action lower bound and this pace
+(`leastInf_sharpMenu_sandwich`), and identifies the least sequences with the self-paced ones whenever
+`sharpMenuConstant K (β/η) ≤ 1 + 2β` (`leastInf_eq_selfPace_of_sharpMenuConstant_le`); the opposite
+regime is not asserted here. `Trial/Rules/RoughMenuProfileLower.lean` computes the one-versus-many
+profile's coefficient sum as `1 + 2M` when `M ≥ 0` and proves the lower-bound half
+`1 + 2 · profileSup (K − 1) s ≤ sharpMenuConstant K s`
+(`one_add_two_mul_profileSup_le_sharpMenuConstant_of_two_le`).
+
 **New on main (equal-length rough models: boundary factor, action budgets, two-action tilted-mean estimates).**
 `Trial/Rules/RoughEvenBoundary.lean`: on the critical line `β = η (1 + β)` the tilted-mean factor
 equals `1 + 2β` (`tilt_eq_boundary`, `ratio_eq_boundary`), and the two branches of `evenPace` are

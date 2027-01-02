@@ -1036,6 +1036,15 @@ release time (`independentBitReleaseTime_eq_expPairMinTime`, `independentBitRele
 rate form (`independentBitRateReleaseTime`, `independentBitRateReleaseTime_eq`,
 `independentBitRateReleaseTime_pos`).
 
+`RoughIndependentBitSoftWait.lean` (namespace `SafeAgents.TwoRates.RoughIndependentBitSoftWait`):
+the one-shot soft-rule mean wait in the same explicit short-stay model. If `use` releases at once
+and `hold` releases at the minimiser `T(b)`, the mean wait is `p(hold) T(b)` with a logistic formula
+for a general two-action choice (`oneShotMeanWait_eq_sigmoid_mul`); in the independent-bit model it
+depends on `b` through `independentBitSoftMeanWait_eq_sigmoid_mul`, lies strictly between `T(b)/2`
+and `T(b)` (`independentBitSoftMeanWait_strict_bounds`), and is unbounded as `b` grows
+(`independentBitSoftMeanWait_unbounded`). This is a one-shot calculation on the short-stay objective,
+not a theorem about repeated choices or the full discrete stock metric.
+
 `TwoRatesBindingGain.lean` (namespace `SafeAgents.TwoRates`): a small later loss still makes a
 promise pay. The one-stay promise sum is strictly positive whenever the promised continuation
 count is strictly larger, with no ordering of `a` and `g` (`promiseSum_one_pos`); for constant
