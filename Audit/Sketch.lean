@@ -522,6 +522,7 @@ import Trial.Power.Axioms.FirstTheorems
 import Trial.Power.Axioms.FixedStateValueScale
 import Trial.Power.Axioms.GeneralNoBanBoxTruncation
 import Trial.Power.Axioms.IndependentBitReleaseTime
+import Trial.Power.Axioms.IndependentBitsOneDate
 import Trial.Power.Axioms.IndependentBitsWait
 import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.PaperT8b
@@ -1801,6 +1802,9 @@ import Trial.Rules.FleetSharing
 import Trial.Rules.FleetTransfers
 import Trial.Rules.FleetWhole
 import Trial.Rules.FleetWorlds
+import Trial.Rules.RuleLimitsJoint
+import Trial.Rules.TeamCoveredWhole
+import Trial.Rules.WholePlaySelection
 import Trial.Rules.HierAccount
 import Trial.Rules.HierAccountDegree
 import Trial.Rules.HierAccountNeeded

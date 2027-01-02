@@ -532,11 +532,16 @@ example with a page.
   (`exists_two_own_iff_threshold_lt`, `exists_two_own_at_iff`), with explicit three-solution example
   `explicit_three_solutions`.
 - (c) *Levels that drift apart,* with an account that is carried over: `fleetYears_level_rises`,
-  `offYears_level_falls`, `yearSeries_fill_carriedAccount`.
-- *Left:* in (c) a model from which the levels follow; now they are put in by hand. A checked
-  one-year goal model exists as `SafeAgents.FleetOff.DerivedYears.goalHier`, whose level follows
-  from goals and waiting time (`goalHier_L_start_eq`), but the multi-year rising/falling coupling is
-  still to be built.
+  `offYears_level_falls`, `yearSeries_fill_carriedAccount`. The stronger model-based version in
+  `SafeAgents.FleetOff.DerivedYears` derives the levels from yearly goals and waiting times
+  (`goalHier_L_start_eq`), uses effort and forgetting recurrences (`growingGoals_rises`,
+  `forgettingGoals_falls`) to prove strict rise/fall of the actual `fleetGoalYears` and
+  `neverOnGoalYears` Series levels (`fleetGoalYears_level_rises`, `neverOnGoalYears_level_falls`),
+  keeps own charge zero and off-gap charge positive (`fleetGoalLevels_ownCharge_zero`,
+  `fleetGoalLevels_offCharge_pos`), and carries one truncated account through `Series.fill`
+  (`goalYearSeries_fill_carriedGoalAccount`, `initial_le_sum_add_carriedGoalAccount`).
+- *Left:* none for task 3; the yearly hierarchies are separate finite plays linked by the carried
+  account, not one infinite hierarchy.
 
 ### Task 4. Power that others could take away
 

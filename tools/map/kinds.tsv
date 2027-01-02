@@ -466,6 +466,10 @@ Trial/Power/Axioms/RoughSoftWaitRecurrence	verdicts		the exact backward recurren
 Trial/Power/Axioms/RoughSoftWaitObstruction	verdicts		the long-stay obstruction: unbounded mean wait over bits and horizons for s > 1 under a uniform contraction witness
 Trial/Power/Axioms/RoughSoftWaitContraction	verdicts		the explicit contraction witness from the long-stay inequality, linear wait tails, and the fixed-horizon exponential obstruction
 Trial/Power/Axioms/RoughSoftWaitLimits	verdicts		rule limits and portions: log-odds floor sufficient and stationary necessary, four rule variants with zero-credit/loss failure cases
+Trial/Power/Axioms/IndependentBitsOneDate	verdicts		local two-stay endpoint step and finite-prefix concavity for one-date release, with theta=2 counterexample
+Trial/Rules/WholePlaySelection	verdicts		endless-play selection: finite recurrent least-harm existence and uniqueness, mixed-duration example, Garden no-fitting fallback
+Trial/Rules/RuleLimitsJoint	verdicts		rule within limits with power, steerability and responsibility: existence, uniqueness, whole-play certificate, responsibility identity, failures
+Trial/Rules/TeamCoveredWhole	verdicts		hard accounts over a whole team play: joint covered behaviour and promises, non-uniqueness counterexample
 Trial/Rules/FleetMany	verdicts		many harmed at once: four-row victim bounds, independent groups with common cause, sharing comparison, Team tail corollary
 Trial/Power/Axioms/SumForm	verdicts
 Trial/Power/Axioms/TheoremCStock	verdicts		the least-loss plan of a stock, stated once: how long nothing is used (in rounds, in continuous time, and the limit between them) and how many bits are held back

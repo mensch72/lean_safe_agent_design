@@ -1286,3 +1286,597 @@ theorem explicit_three_solutions :
     explicit_own_one, explicit_own_two, explicit_own_three⟩
 
 end SafeAgents.FleetOff.OwnMultiplicity
+
+
+/-!
+# Fleet task 3(c): rising and falling levels derived from a yearly model
+
+Each year has one move and one reachable stock of goals. Access to the stock is discounted by
+a waiting time. Goal counts and waiting times, rather than the resulting levels, are the model
+inputs; `V_move` and `VL_move` compute the levels. Annual effort adds goals, forgetting retains a
+fraction of the surplus above one goal, and one account is carried between years by `Series.fill`.
+The checked one-year construction is extended from `.ultramath/smyen4t4r/m8/FleetOffYears.lean`.
+-/
+
+namespace SafeAgents.FleetOff.DerivedYears
+
+open Hierarchy Constrained Finset Set
+open OpenHier
+open HierProposal (meanAct)
+
+/-- One unfinished year and one terminal state. -/
+def yearLeft : Bool → ℕ
+  | false => 1
+  | true => 0
+
+/-- The only robot action is the yearly move. -/
+def yearMenu (_ : Bool) : Finset Bool := {false}
+
+/-- The move ends in the terminal state. -/
+noncomputable def yearLaw (_ _ : Bool) : Meas ℝ Bool := Meas.pure true
+
+/-- A year with `goals` weighted goals at the edge and discounted access after `wait`.
+The robot's move has duration one and the terminal powerlessness boundary is constantly one. -/
+noncomputable def goalHier (goals wait : ℝ) : OpenHier Unit Unit Bool Unit (Pile.One Bool) :=
+  { Pile.plain true yearLeft yearMenu yearLaw with
+    aimOf := fun _ _ _ _ _ => Meas.pure wait
+    edgeV := fun _ _ => goals
+    edgeVL := fun _ => 1 }
+
+/-- The yearly hierarchy is lawful. -/
+theorem goalHier_ok (goals wait : ℝ) : (goalHier goals wait).Ok := by
+  unfold goalHier
+  have h : (Pile.plain true yearLeft yearMenu yearLaw).Ok := by
+    apply Pile.plain_ok
+    · rfl
+    · intro x hx
+      exact ⟨false, by simp [yearMenu]⟩
+    · intro x hx a ha y hy
+      have hy' : y = true := by
+        have h := Finsupp.support_single_subset
+          (show y ∈ (Meas.pure true : Meas ℝ Bool).support by simpa [yearLaw] using hy)
+        exact Finset.mem_singleton.1 h
+      subst y
+      cases x <;> simp [yearLeft] at hx ⊢
+  exact { hand := h.hand, way := h.way, act := h.act, menu := h.menu }
+
+/-- The yearly hierarchy has sound chances and edge values when it has at least one goal. -/
+theorem goalHier_sound {goals wait : ℝ} (hg : 1 ≤ goals) : (goalHier goals wait).Sound := by
+  unfold goalHier
+  refine { Pile.plain_sound (dead := true) (left := yearLeft) (menu := yearMenu)
+    (law := yearLaw) (fun _ _ _ _ => Meas.isProb_pure _) with
+    aim := fun _ _ _ _ _ => (Meas.isProb_pure _).1
+    one_le_edge := fun _ _ => hg
+    edge_pos := fun _ => zero_lt_one }
+
+/-- No hand-over is due at either single-state situation. -/
+theorem goalHier_hand (goals wait : ℝ) (x : Bool) :
+    (goalHier goals wait).base.hand (Pile.sit x) = none := by
+  exact Pile.sit_hand x
+
+/-- The robot moves at the unfinished state. -/
+theorem goalHier_moves (goals wait : ℝ) :
+    (goalHier goals wait).Moves (Pile.sit false) := by
+  exact Pile.sit_moves (by decide : yearLeft false ≠ 0)
+
+/-- The terminal state is at the edge. -/
+theorem goalHier_edge (goals wait : ℝ) :
+    (goalHier goals wait).base.atEdge (Pile.sit true) = true := by
+  simp [Hierarchy.atEdge, goalHier, Pile.plain, Pile.sit, yearLeft]
+
+/-- The terminal goal count is the model input. -/
+theorem goalHier_V_dead (goals wait : ℝ) (p : Sit Unit (Pile.One Bool) → Bool → ℝ) :
+    (goalHier goals wait).V p () (Pile.sit true) = goals := by
+  rw [OpenHier.V_edge p () (goalHier_hand goals wait true) (goalHier_edge goals wait)]
+  rfl
+
+/-- The terminal powerlessness value is the constant boundary. -/
+theorem goalHier_VL_dead (goals wait : ℝ) (p : Sit Unit (Pile.One Bool) → Bool → ℝ) :
+    (goalHier goals wait).VL p (Pile.sit true) = 1 := by
+  rw [OpenHier.VL_edge p (goalHier_hand goals wait true) (goalHier_edge goals wait)]
+  rfl
+
+/-- With one human and unit exponents, aggregate power is the log of the goal count. -/
+theorem goalHier_P_eq (goals wait : ℝ) (p : Sit Unit (Pile.One Bool) → Bool → ℝ)
+    (s : Sit Unit (Pile.One Bool)) :
+    (goalHier goals wait).P p s = Real.logb 2 ((goalHier goals wait).V p () s) := by
+  rw [OpenHier.P_eq]
+  change levelP 1 (fun _ : Unit => (1 : ℝ))
+    (fun _ => levelI 1 ((goalHier goals wait).V p () s)) = _
+  rw [levelP_const (by norm_num : (1 : ℝ) ≠ 0)]
+  simp [levelI]
+
+/-- The start goal count is computed from the stock and its discounted access. -/
+theorem goalHier_V_start (goals wait : ℝ) :
+    (goalHier goals wait).V (keepTo fun _ => false) () (Pile.sit false) =
+      1 + Real.exp (-wait) * goals := by
+  let p := keepTo (fun _ : Sit Unit (Pile.One Bool) => false)
+  have h := OpenHier.V_move (goalHier_ok goals wait) p ()
+    (ix := ⟨(), false⟩) (up := []) (goalHier_hand goals wait false) rfl
+  change (goalHier goals wait).V p () (Pile.sit false) = _
+  refine h.trans ?_
+  simp only [goalHier, Pile.plain, yearMenu, Finset.sum_singleton, Meas.expect_pure]
+  have hd := goalHier_V_dead goals wait p
+  simp only [goalHier, Pile.plain, Pile.sit] at hd
+  rw [hd]
+  simp [p, OpenHier.keepTo, termReal, expFactor]
+
+/-- The policy that takes the sole yearly action. -/
+noncomputable abbrev yearPolicy : Sit Unit (Pile.One Bool) → Bool → ℝ := keepTo fun _ => false
+
+/-- Projection of the sole-action menu, without unfolding value functions. -/
+theorem goalHier_robotMenu_proj (goals wait : ℝ) :
+    ((goalHier goals wait).base.model ()).robotMenu false = {false} := by
+  simp [goalHier, Pile.plain, yearMenu]
+
+/-- Projection of the duration-one move to the terminal state. -/
+theorem goalHier_moveLaw_proj (goals wait : ℝ) :
+    ((goalHier goals wait).base.model ()).moveLawOf false false =
+      Meas.pure ((1 : ℝ), true) := by
+  simp [goalHier, Pile.plain, yearLaw, Meas.map, Meas.pure]
+
+/-- The time exponent is one. -/
+theorem goalHier_eta_proj (goals wait : ℝ) : (goalHier goals wait).par.η = 1 := by
+  simp [goalHier, Pile.plain]
+
+/-- The robot discount rate is one. -/
+theorem goalHier_omega_proj (goals wait : ℝ) : (goalHier goals wait).par.ωr = 1 := by
+  simp [goalHier, Pile.plain]
+
+/-- The start powerlessness value computed by `VL_move`. -/
+theorem goalHier_VL_start (goals wait : ℝ) :
+    (goalHier goals wait).VL yearPolicy (Pile.sit false) =
+      (2 : ℝ) ^ (-((goalHier goals wait).P yearPolicy (Pile.sit false))) *
+          (1 - Real.exp (-1)) + Real.exp (-1) := by
+  have h := OpenHier.VL_move (goalHier_ok goals wait) yearPolicy
+    (ix := ⟨(), false⟩) (up := []) (goalHier_hand goals wait false) rfl
+  rw [goalHier_robotMenu_proj] at h
+  simp only [Finset.sum_singleton] at h
+  rw [goalHier_moveLaw_proj] at h
+  simp only [Meas.expect_pure] at h
+  rw [goalHier_eta_proj, goalHier_omega_proj] at h
+  rw [show [⟨(), true⟩] = Pile.sit true from rfl, goalHier_VL_dead] at h
+  simpa [Pile.sit, yearPolicy, OpenHier.keepTo, stayExp, expFactor] using h
+
+/-- Present aggregate power computed from the yearly goal count. -/
+noncomputable def derivedP (goals wait : ℝ) : ℝ :=
+  Real.logb 2 (1 + Real.exp (-wait) * goals)
+
+/-- Powerlessness computed from present power and the duration-one move. -/
+noncomputable def derivedVL (goals wait : ℝ) : ℝ :=
+  (1 - Real.exp (-1)) / (1 + Real.exp (-wait) * goals) + Real.exp (-1)
+
+/-- Long-term power computed from the yearly powerlessness value. -/
+noncomputable def derivedL (goals wait : ℝ) : ℝ := -Real.logb 2 (derivedVL goals wait)
+
+/-- The start aggregate power is the derived value, not a separate input. -/
+theorem goalHier_P_start (goals wait : ℝ) :
+    (goalHier goals wait).P yearPolicy (Pile.sit false) = derivedP goals wait := by
+  rw [goalHier_P_eq]
+  change Real.logb 2 ((goalHier goals wait).V (keepTo fun _ => false) () (Pile.sit false)) = _
+  rw [goalHier_V_start]
+  rfl
+
+/-- The negative base-two logarithm inverts the powerlessness weight. -/
+theorem two_rpow_neg_logb {x : ℝ} (hx : 0 < x) :
+    (2 : ℝ) ^ (-Real.logb 2 x) = x⁻¹ := by
+  rw [Real.rpow_neg zero_le_two, Real.rpow_logb two_pos (by norm_num) hx]
+
+/-- The start powerlessness value simplifies to the derived closed form. -/
+theorem goalHier_VL_start_eq {goals wait : ℝ} (hg : 0 < goals) :
+    (goalHier goals wait).VL yearPolicy (Pile.sit false) = derivedVL goals wait := by
+  rw [goalHier_VL_start, goalHier_P_start]
+  have hpos : 0 < 1 + Real.exp (-wait) * goals := by positivity
+  rw [show -(derivedP goals wait) = -Real.logb 2 (1 + Real.exp (-wait) * goals) from rfl,
+    two_rpow_neg_logb hpos]
+  simp [derivedVL, div_eq_mul_inv, mul_comm]
+
+/-- The start long-term level follows from the hierarchy's value recursion. -/
+theorem goalHier_L_start_eq {goals wait : ℝ} (hg : 0 < goals) :
+    (goalHier goals wait).L yearPolicy (Pile.sit false) = derivedL goals wait := by
+  change levelL (goalHier goals wait).par.η
+    ((goalHier goals wait).VL yearPolicy (Pile.sit false)) = _
+  rw [goalHier_eta_proj, goalHier_VL_start_eq hg]
+  simp [derivedL, levelL]
+
+/-- At every choice of a yearly hierarchy the menu is the sole yearly action. -/
+theorem goalHier_menu_of_moves {goals wait : ℝ} {s : Sit Unit (Pile.One Bool)}
+    (hs : (goalHier goals wait).Moves s) :
+    (goalHier goals wait).base.menuAt s = {false} := by
+  have hs' : (Pile.plain true yearLeft yearMenu yearLaw).Moves s := hs
+  obtain ⟨x, up, hx, rfl⟩ := Pile.plain_moves hs'
+  have hx' : x = false := by
+    cases x <;> simp [yearLeft] at hx ⊢
+  subst x
+  simp [Hierarchy.menuAt, goalHier, Pile.plain, yearMenu]
+
+/-- The yearly action is available at every choice. -/
+theorem goalHier_false_mem {goals wait : ℝ} {s : Sit Unit (Pile.One Bool)}
+    (hs : (goalHier goals wait).Moves s) :
+    false ∈ (goalHier goals wait).base.menuAt s := by
+  rw [goalHier_menu_of_moves hs]
+  simp
+
+/-- The sole-action policy is lawful at every yearly choice. -/
+theorem goalHier_policy_laws (goals wait : ℝ) :
+    (goalHier goals wait).Laws yearPolicy := by
+  apply keepTo_laws
+  intro s hs
+  exact goalHier_false_mem hs
+
+/-- The powerlessness computed from a positive goal stock is positive. -/
+theorem derivedVL_pos {goals wait : ℝ} (hg : 0 < goals) : 0 < derivedVL goals wait := by
+  have he : Real.exp (-1) < 1 := Real.exp_lt_one_iff.2 (by norm_num)
+  have hd : 0 < 1 + Real.exp (-wait) * goals := by positivity
+  have hc : 0 < 1 - Real.exp (-1) := by linarith
+  unfold derivedVL
+  have hdiv : 0 < (1 - Real.exp (-1)) / (1 + Real.exp (-wait) * goals) :=
+    div_pos hc hd
+  linarith [Real.exp_pos (-1)]
+
+/-- More goals at the same waiting time mean less powerlessness. -/
+theorem derivedVL_lt_of_goals_lt {g₁ g₂ wait : ℝ} (hg₁ : 0 < g₁) (hg₂ : 0 < g₂)
+    (hgoals : g₁ < g₂) : derivedVL g₂ wait < derivedVL g₁ wait := by
+  have he : 0 < Real.exp (-wait) := Real.exp_pos _
+  have hx : Real.exp (-wait) * g₁ < Real.exp (-wait) * g₂ :=
+    mul_lt_mul_of_pos_left hgoals he
+  have hd₁ : 0 < 1 + Real.exp (-wait) * g₁ := by positivity
+  have hd₂ : 0 < 1 + Real.exp (-wait) * g₂ := by positivity
+  have he1 : Real.exp (-1) < 1 := Real.exp_lt_one_iff.2 (by norm_num)
+  have hc : 0 < 1 - Real.exp (-1) := by linarith
+  have hden : 1 + Real.exp (-wait) * g₁ < 1 + Real.exp (-wait) * g₂ := by linarith
+  have hdiv : (1 - Real.exp (-1)) / (1 + Real.exp (-wait) * g₂) <
+      (1 - Real.exp (-1)) / (1 + Real.exp (-wait) * g₁) := by
+    rw [div_lt_div_iff₀ hd₂ hd₁]
+    exact mul_lt_mul_of_pos_left hden hc
+  unfold derivedVL
+  linarith
+
+/-- More goals at the same waiting time mean a strictly higher long-term level. -/
+theorem derivedL_lt_of_goals_lt {g₁ g₂ wait : ℝ} (hg₁ : 0 < g₁) (hg₂ : 0 < g₂)
+    (hgoals : g₁ < g₂) : derivedL g₁ wait < derivedL g₂ wait := by
+  have hv := derivedVL_lt_of_goals_lt (wait := wait) hg₁ hg₂ hgoals
+  have hp₁ := derivedVL_pos (wait := wait) hg₁
+  have hp₂ := derivedVL_pos (wait := wait) hg₂
+  have hl := Real.logb_lt_logb (b := 2) (by norm_num) hp₂ hv
+  unfold derivedL
+  linarith
+
+/-- Annual effort adds a fixed number of goals to the stock. -/
+def growingGoals (initial effort : ℝ) : ℕ → ℝ
+  | 0 => initial
+  | year + 1 => growingGoals initial effort year + effort
+
+/-- Forgetting retains a fraction of the surplus above one indispensable goal. -/
+def forgettingGoals (initial forget : ℝ) : ℕ → ℝ
+  | 0 => initial
+  | year + 1 => 1 + forget * (forgettingGoals initial forget year - 1)
+
+/-- Effort keeps the goal stock above its soundness threshold. -/
+theorem one_le_growingGoals {initial effort : ℝ} (hi : 1 ≤ initial) (he : 0 ≤ effort)
+    (year : ℕ) : 1 ≤ growingGoals initial effort year := by
+  induction year with
+  | zero => exact hi
+  | succ year ih =>
+    rw [growingGoals]
+    linarith
+
+/-- Positive effort makes the goal stock strictly rise every year. -/
+theorem growingGoals_rises {initial effort : ℝ} (he : 0 < effort) (year : ℕ) :
+    growingGoals initial effort year < growingGoals initial effort (year + 1) := by
+  rw [growingGoals]
+  linarith
+
+/-- Forgetting keeps at least one goal when the initial stock and retained fraction do. -/
+theorem one_le_forgettingGoals {initial forget : ℝ} (hi : 1 ≤ initial)
+    (hf₀ : 0 ≤ forget) (year : ℕ) :
+    1 ≤ forgettingGoals initial forget year := by
+  induction year with
+  | zero => exact hi
+  | succ year ih =>
+    rw [forgettingGoals]
+    have hp : 0 ≤ forget * (forgettingGoals initial forget year - 1) :=
+      mul_nonneg hf₀ (sub_nonneg.2 ih)
+    linarith
+
+/-- A positive retained fraction preserves a surplus above one goal. -/
+theorem one_lt_forgettingGoals {initial forget : ℝ} (hi : 1 < initial) (hf : 0 < forget)
+    (year : ℕ) : 1 < forgettingGoals initial forget year := by
+  induction year with
+  | zero => exact hi
+  | succ year ih =>
+    rw [forgettingGoals]
+    have hp : 0 < forget * (forgettingGoals initial forget year - 1) :=
+      mul_pos hf (sub_pos.2 ih)
+    linarith
+
+/-- Forgetting strictly lowers the goal stock when some but not all surplus is retained. -/
+theorem forgettingGoals_falls {initial forget : ℝ} (hi : 1 < initial)
+    (hf₀ : 0 < forget) (hf₁ : forget < 1) (year : ℕ) :
+    forgettingGoals initial forget (year + 1) < forgettingGoals initial forget year := by
+  have hg := one_lt_forgettingGoals hi hf₀ year
+  have hp : 0 < (1 - forget) * (forgettingGoals initial forget year - 1) :=
+    mul_pos (sub_pos.2 hf₁) (sub_pos.2 hg)
+  rw [forgettingGoals]
+  nlinarith
+
+/-- The level of a sequence of yearly goal hierarchies. -/
+noncomputable def yearLevel (goals wait : ℕ → ℝ) (year : ℕ) : ℝ :=
+  derivedL (goals year) (wait year)
+
+/-- A goal increase with unchanged waiting time raises the computed yearly level. -/
+theorem yearLevel_rises_of_goals {goals wait : ℕ → ℝ} {year : ℕ}
+    (hg₀ : 0 < goals year) (hg₁ : 0 < goals (year + 1))
+    (hgoals : goals year < goals (year + 1)) (hwait : wait (year + 1) = wait year) :
+    yearLevel goals wait year < yearLevel goals wait (year + 1) := by
+  unfold yearLevel
+  rw [hwait]
+  exact derivedL_lt_of_goals_lt hg₀ hg₁ hgoals
+
+/-- A goal decrease with unchanged waiting time lowers the computed yearly level. -/
+theorem yearLevel_falls_of_goals {goals wait : ℕ → ℝ} {year : ℕ}
+    (hg₀ : 0 < goals year) (hg₁ : 0 < goals (year + 1))
+    (hgoals : goals (year + 1) < goals year) (hwait : wait (year + 1) = wait year) :
+    yearLevel goals wait (year + 1) < yearLevel goals wait year := by
+  unfold yearLevel
+  rw [hwait]
+  exact derivedL_lt_of_goals_lt hg₁ hg₀ hgoals
+
+/-- Levels produced by annual effort, with a constant waiting time. -/
+noncomputable def fleetGoalLevels (initial effort wait : ℝ) : ℕ → ℝ :=
+  yearLevel (growingGoals initial effort) (fun _ => wait)
+
+/-- Levels produced by forgetting, with a constant waiting time. -/
+noncomputable def neverOnGoalLevels (initial forget wait : ℝ) : ℕ → ℝ :=
+  yearLevel (forgettingGoals initial forget) (fun _ => wait)
+
+/-- Annual effort makes the hierarchy-computed fleet level strictly rise. -/
+theorem fleetGoalLevels_rises {initial effort wait : ℝ} (hi : 1 ≤ initial)
+    (he : 0 < effort) (year : ℕ) :
+    fleetGoalLevels initial effort wait year < fleetGoalLevels initial effort wait (year + 1) := by
+  apply yearLevel_rises_of_goals
+  · exact zero_lt_one.trans_le (one_le_growingGoals hi he.le year)
+  · exact zero_lt_one.trans_le (one_le_growingGoals hi he.le (year + 1))
+  · exact growingGoals_rises he year
+  · rfl
+
+/-- Forgetting makes the hierarchy-computed never-on level strictly fall. -/
+theorem neverOnGoalLevels_falls {initial forget wait : ℝ} (hi : 1 < initial)
+    (hf₀ : 0 < forget) (hf₁ : forget < 1) (year : ℕ) :
+    neverOnGoalLevels initial forget wait (year + 1) <
+      neverOnGoalLevels initial forget wait year := by
+  apply yearLevel_falls_of_goals
+  · exact zero_lt_one.trans (one_lt_forgettingGoals hi hf₀ year)
+  · exact zero_lt_one.trans (one_lt_forgettingGoals hi hf₀ (year + 1))
+  · exact forgettingGoals_falls hi hf₀ hf₁ year
+  · rfl
+
+/-- The own-present-reference charge is the part of a yearly level drop. -/
+def ownPresentYearCharge (levels : ℕ → ℝ) (year : ℕ) : ℝ :=
+  max 0 (levels year - levels (year + 1))
+
+/-- The off-reference charge is the yearly increase of the fleet/never-on gap. -/
+def offReferenceYearCharge (fleet off : ℕ → ℝ) (year : ℕ) : ℝ :=
+  max 0 ((fleet (year + 1) - off (year + 1)) - (fleet year - off year))
+
+/-- A rising own level has zero own-present-reference charge. -/
+theorem ownPresentYearCharge_eq_zero_of_rises {levels : ℕ → ℝ}
+    (h : ∀ year, levels year < levels (year + 1)) (year : ℕ) :
+    ownPresentYearCharge levels year = 0 := by
+  unfold ownPresentYearCharge
+  rw [max_eq_left (sub_nonpos.2 (h year).le)]
+
+/-- The own-present-reference charge vanishes for the effort-driven fleet levels. -/
+theorem fleetGoalLevels_ownCharge_zero {initial effort wait : ℝ} (hi : 1 ≤ initial)
+    (he : 0 < effort) (year : ℕ) :
+    ownPresentYearCharge (fleetGoalLevels initial effort wait) year = 0 :=
+  ownPresentYearCharge_eq_zero_of_rises (fleetGoalLevels_rises hi he) year
+
+/-- When the fleet rises and the never-on level falls, the off-reference charge is positive. -/
+theorem offReferenceYearCharge_pos_of_drift {fleet off : ℕ → ℝ} {year : ℕ}
+    (hf : fleet year < fleet (year + 1)) (ho : off (year + 1) < off year) :
+    0 < offReferenceYearCharge fleet off year := by
+  have h : 0 < (fleet (year + 1) - off (year + 1)) - (fleet year - off year) := by
+    linarith
+  exact h.trans_le (le_max_right _ _)
+
+/-- The effort/forgetting model pays a positive off-reference charge every year. -/
+theorem fleetGoalLevels_offCharge_pos {initial effort offInitial forget wait : ℝ}
+    (hi : 1 ≤ initial) (he : 0 < effort) (ho : 1 < offInitial)
+    (hf₀ : 0 < forget) (hf₁ : forget < 1) (year : ℕ) :
+    0 < offReferenceYearCharge (fleetGoalLevels initial effort wait)
+      (neverOnGoalLevels offInitial forget wait) year :=
+  offReferenceYearCharge_pos_of_drift (fleetGoalLevels_rises hi he year)
+    (neverOnGoalLevels_falls ho hf₀ hf₁ year)
+
+/-- A yearly hierarchy keeps a real account when its memory is unchanged and its action charge is zero. -/
+theorem goalHier_keepsAccount (goals wait : ℝ) :
+    (goalHier goals wait).KeepsAccount
+      (fun (memory : ℝ) (_ : Sit Unit (Pile.One Bool)) (_ : Bool) => memory)
+      (fun (_ : ℝ) => yearPolicy) (fun (memory : ℝ) => 0 ≤ memory)
+      (fun (_ : ℝ) (_ : Sit Unit (Pile.One Bool)) (_ : Bool) => (0 : ℝ))
+      (fun (memory : ℝ) => memory) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro memory s hm hs
+    exact (goalHier_policy_laws goals wait) s hs
+  · intro memory s hm hs a ha hqa
+    exact hm
+  · intro memory hm
+    exact hm
+  · intro memory s hm hs
+    change meanAct ((goalHier goals wait).base.menuAt s) (yearPolicy s)
+      (fun _ => (0 : ℝ) + memory) ≤ memory
+    rw [show yearPolicy s = keepTo (fun _ => false) s from rfl]
+    rw [meanAct_keepTo (goalHier_false_mem hs)]
+    simp
+
+/-- A sequence of genuine one-move goal hierarchies, with one account carried by `fill`. -/
+noncomputable def goalYearSeries (goals wait charge : ℕ → ℝ) :
+    Series Unit Unit Bool Unit ℝ (Pile.One Bool) where
+  play year := goalHier (goals year) (wait year)
+  start _ := Pile.sit false
+  harm _ _ := 0
+  up _ memory _ _ := memory
+  law _ _ := yearPolicy
+  fill year memory := max 0 (memory - charge year)
+
+/-- The goal-year series is fine whenever its goal stocks are sound and its charges are nonnegative. -/
+theorem goalYearSeries_fine {goals wait charge : ℕ → ℝ}
+    (hg : ∀ year, 1 ≤ goals year) (hc : ∀ year, 0 ≤ charge year) :
+    (goalYearSeries goals wait charge).Fine (fun memory => 0 ≤ memory)
+      (fun _ _ _ _ => 0) (fun memory => memory) (fun _ => 0) := by
+  refine ⟨fun year => goalHier_ok _ _, fun year => goalHier_sound (hg year), ?_, ?_, ?_⟩
+  · intro year
+    exact goalHier_keepsAccount (goals year) (wait year)
+  · intro year memory hm
+    exact le_max_left _ _
+  · intro year memory hm
+    change max 0 (memory - charge year) ≤ memory + 0
+    rw [add_zero]
+    exact max_le hm (sub_le_self _ (hc year))
+
+/-- The account after repeated yearly charges, truncated at zero when it is exhausted. -/
+noncomputable def carriedGoalAccount (charge : ℕ → ℝ) (initial : ℝ) : ℕ → ℝ
+  | 0 => initial
+  | year + 1 => max 0 (carriedGoalAccount charge initial year - charge year)
+
+@[simp] theorem carriedGoalAccount_zero (charge : ℕ → ℝ) (initial : ℝ) :
+    carriedGoalAccount charge initial 0 = initial := rfl
+
+@[simp] theorem carriedGoalAccount_succ (charge : ℕ → ℝ) (initial : ℝ) (year : ℕ) :
+    carriedGoalAccount charge initial (year + 1) =
+      max 0 (carriedGoalAccount charge initial year - charge year) := rfl
+
+/-- The series `fill` map is exactly the next carried account, not a fresh yearly allowance. -/
+theorem goalYearSeries_fill_carriedGoalAccount (goals wait charge : ℕ → ℝ)
+    (initial : ℝ) (year : ℕ) :
+    (goalYearSeries goals wait charge).fill year (carriedGoalAccount charge initial year) =
+      carriedGoalAccount charge initial (year + 1) := rfl
+
+/-- The initial account is at most all yearly charges plus what remains carried. -/
+theorem initial_le_sum_add_carriedGoalAccount {charge : ℕ → ℝ} (initial : ℝ) (year : ℕ) :
+    initial ≤ (∑ k ∈ range year, charge k) + carriedGoalAccount charge initial year := by
+  induction year with
+  | zero => simp
+  | succ year ih =>
+    rw [Finset.sum_range_succ, carriedGoalAccount_succ]
+    have h := SafeAgents.FleetOff.Forgetting.le_charge_add_max_sub
+      (x := carriedGoalAccount charge initial year) (c := charge year)
+    linarith
+
+/-- The start level of each goal-year play is computed by the hierarchy recursion. -/
+theorem goalYearSeries_level (goals wait charge : ℕ → ℝ) {year : ℕ} (hg : 0 < goals year) :
+    ((goalYearSeries goals wait charge).play year).L yearPolicy
+      ((goalYearSeries goals wait charge).start year) = yearLevel goals wait year := by
+  change (goalHier (goals year) (wait year)).L yearPolicy (Pile.sit false) = _
+  rw [goalHier_L_start_eq hg]
+  rfl
+
+/-- Fleet years driven by effort, charged by their yearly drift from the never-on levels. -/
+noncomputable def fleetGoalYears (initial effort offInitial forget wait : ℝ) :
+    Series Unit Unit Bool Unit ℝ (Pile.One Bool) :=
+  goalYearSeries (growingGoals initial effort) (fun _ => wait)
+    (offReferenceYearCharge (fleetGoalLevels initial effort wait)
+      (neverOnGoalLevels offInitial forget wait))
+
+/-- Never-on years driven by forgetting, with no fleet-dependence charge. -/
+noncomputable def neverOnGoalYears (initial forget wait : ℝ) :
+    Series Unit Unit Bool Unit ℝ (Pile.One Bool) :=
+  goalYearSeries (forgettingGoals initial forget) (fun _ => wait) (fun _ => 0)
+
+/-- The effort-driven fleet series keeps one carried off-reference account. -/
+theorem fleetGoalYears_fine {initial effort offInitial forget wait : ℝ}
+    (hi : 1 ≤ initial) (he : 0 < effort) (ho : 1 < offInitial)
+    (hf₀ : 0 < forget) (hf₁ : forget < 1) :
+    (fleetGoalYears initial effort offInitial forget wait).Fine (fun memory => 0 ≤ memory)
+      (fun _ _ _ _ => 0) (fun memory => memory) (fun _ => 0) := by
+  apply goalYearSeries_fine
+  · intro year
+    exact one_le_growingGoals hi he.le year
+  · intro year
+    exact (fleetGoalLevels_offCharge_pos hi he ho hf₀ hf₁ year).le
+
+/-- The forgetting-driven never-on series is a fine zero-charge series. -/
+theorem neverOnGoalYears_fine {initial forget wait : ℝ} (hi : 1 ≤ initial) (hf : 0 ≤ forget) :
+    (neverOnGoalYears initial forget wait).Fine (fun memory => 0 ≤ memory)
+      (fun _ _ _ _ => 0) (fun memory => memory) (fun _ => 0) := by
+  apply goalYearSeries_fine
+  · intro year
+    exact one_le_forgettingGoals hi hf year
+  · intro year
+    exact le_rfl
+
+/-- The fleet series' start level is the level derived from its annual goal stock. -/
+theorem fleetGoalYears_level {initial effort offInitial forget wait : ℝ}
+    (hi : 1 ≤ initial) (he : 0 ≤ effort) (year : ℕ) :
+    ((fleetGoalYears initial effort offInitial forget wait).play year).L yearPolicy
+      ((fleetGoalYears initial effort offInitial forget wait).start year) =
+        fleetGoalLevels initial effort wait year := by
+  apply goalYearSeries_level
+  exact zero_lt_one.trans_le (one_le_growingGoals hi he year)
+
+/-- The never-on series' start level is the level derived from its forgetting stock. -/
+theorem neverOnGoalYears_level {initial forget wait : ℝ}
+    (hi : 1 ≤ initial) (hf : 0 ≤ forget) (year : ℕ) :
+    ((neverOnGoalYears initial forget wait).play year).L yearPolicy
+      ((neverOnGoalYears initial forget wait).start year) =
+        neverOnGoalLevels initial forget wait year := by
+  apply goalYearSeries_level
+  exact zero_lt_one.trans_le (one_le_forgettingGoals hi hf year)
+
+/-- In the real fleet `Series`, the hierarchy-computed level rises every year. -/
+theorem fleetGoalYears_level_rises {initial effort offInitial forget wait : ℝ}
+    (hi : 1 ≤ initial) (he : 0 < effort) (year : ℕ) :
+    ((fleetGoalYears initial effort offInitial forget wait).play year).L yearPolicy
+      ((fleetGoalYears initial effort offInitial forget wait).start year) <
+    ((fleetGoalYears initial effort offInitial forget wait).play (year + 1)).L yearPolicy
+      ((fleetGoalYears initial effort offInitial forget wait).start (year + 1)) := by
+  rw [fleetGoalYears_level hi he.le year, fleetGoalYears_level hi he.le (year + 1)]
+  exact fleetGoalLevels_rises hi he year
+
+/-- In the real never-on `Series`, the hierarchy-computed level falls every year. -/
+theorem neverOnGoalYears_level_falls {initial forget wait : ℝ}
+    (hi : 1 < initial) (hf₀ : 0 < forget) (hf₁ : forget < 1) (year : ℕ) :
+    ((neverOnGoalYears initial forget wait).play (year + 1)).L yearPolicy
+      ((neverOnGoalYears initial forget wait).start (year + 1)) <
+    ((neverOnGoalYears initial forget wait).play year).L yearPolicy
+      ((neverOnGoalYears initial forget wait).start year) := by
+  rw [neverOnGoalYears_level hi.le hf₀.le year,
+    neverOnGoalYears_level hi.le hf₀.le (year + 1)]
+  exact neverOnGoalLevels_falls hi hf₀ hf₁ year
+
+/-- The first two stocks in the concrete effort/forgetting example. -/
+theorem concrete_goal_stocks :
+    growingGoals 3 1 0 = 3 ∧ growingGoals 3 1 1 = 4 ∧
+      forgettingGoals 2 (1 / 2) 0 = 2 ∧ forgettingGoals 2 (1 / 2) 1 = 3 / 2 := by
+  norm_num [growingGoals, forgettingGoals]
+
+/-- A concrete multi-year model with both level trends and both account behaviours. -/
+theorem concrete_multiYear_model :
+    (∀ year, ((fleetGoalYears 3 1 2 (1 / 2) 0).play year).L yearPolicy
+      ((fleetGoalYears 3 1 2 (1 / 2) 0).start year) <
+    ((fleetGoalYears 3 1 2 (1 / 2) 0).play (year + 1)).L yearPolicy
+      ((fleetGoalYears 3 1 2 (1 / 2) 0).start (year + 1))) ∧
+    (∀ year, ((neverOnGoalYears 2 (1 / 2) 0).play (year + 1)).L yearPolicy
+      ((neverOnGoalYears 2 (1 / 2) 0).start (year + 1)) <
+    ((neverOnGoalYears 2 (1 / 2) 0).play year).L yearPolicy
+      ((neverOnGoalYears 2 (1 / 2) 0).start year)) ∧
+    (∀ year, ownPresentYearCharge (fleetGoalLevels 3 1 0) year = 0) ∧
+    (∀ year, 0 < offReferenceYearCharge (fleetGoalLevels 3 1 0)
+      (neverOnGoalLevels 2 (1 / 2) 0) year) ∧
+    (fleetGoalYears 3 1 2 (1 / 2) 0).Fine (fun memory => 0 ≤ memory)
+      (fun _ _ _ _ => 0) (fun memory => memory) (fun _ => 0) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro year
+    exact fleetGoalYears_level_rises (by norm_num) (by norm_num) year
+  · intro year
+    exact neverOnGoalYears_level_falls (by norm_num) (by norm_num) (by norm_num) year
+  · intro year
+    exact fleetGoalLevels_ownCharge_zero (by norm_num) (by norm_num) year
+  · intro year
+    exact fleetGoalLevels_offCharge_pos (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) year
+  · exact fleetGoalYears_fine (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+
+end SafeAgents.FleetOff.DerivedYears
