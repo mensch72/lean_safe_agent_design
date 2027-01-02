@@ -1,19 +1,18 @@
-import Trial.Rules.RoughCapSixFiveTightenM3
+import Trial.Rules.RoughCapSixFiveTightenM22M3
 
 /-!
-# Six-action exponent-five cap tightening M4
+# Six-action exponent-five tightening M4 (swarm m4)
 
-Starting from the completed `SixFiveTightenM3` certificate, the `k = 1`
-ordered scalar profile bound is improved from
-`9072161841274699 / 100000000000000000` to
-`9072161841271 / 100000000000000` (a decrease of `3699 / 10^17`).
-Rational square-plus-linear quotient/remainder certificates certify the new
-boundary and derivative polynomials.  Keeping the audited `k = 2`, `k = 3`
-and `k = 4` bounds, the four-negative aggregate bound becomes
-`1633901779142237 / 5000000000000000` and the rational cap
-`4133901779142237 / 2500000000000000`, strictly below the M3 cap
-`82678035582848439 / 50000000000000000` by
-`3699 / 50000000000000000`.
+Fresh refinement of the committed M22M3 bound.  The four ordered scalar
+bounds are tightened to
+`362886473651 / 4000000000000`,
+`8404602812439 / 100000000000000`,
+`3920734738383 / 50000000000000`, and
+`73598014523689 / 1000000000000000` using exact square-plus-linear
+certificates.  Their sum is `326780355828489 / 1000000000000000`, yielding
+the absolute-coefficient cap `826780355828489 / 500000000000000`, strictly
+below the M22M3 cap `826780355828599 / 500000000000000` by
+`11 / 50000000000000`.
 -/
 
 namespace SafeAgents.Rough.Cap4.SixFiveTightenM4
@@ -25,11 +24,9 @@ open SafeAgents.Rough.FiniteMenuCap
 open SafeAgents.Rough.Cap3.SharpBudget
 open SafeAgents.Rough.Cap3.Bridge
 
-noncomputable def sixFiveTightenM4NegativeSum : ℝ :=
-  1633901779142237 / 5000000000000000
+noncomputable def sixFiveTightenM4NegativeSum : ℝ := 326780355828489 / 1000000000000000
 
-noncomputable def sixFiveTightenM4AbsCap : ℝ :=
-  4133901779142237 / 2500000000000000
+noncomputable def sixFiveTightenM4AbsCap : ℝ := 826780355828489 / 500000000000000
 
 lemma sixFiveTightenM4AbsCap_eq :
     sixFiveTightenM4AbsCap = 1 + 2 * sixFiveTightenM4NegativeSum := by
@@ -39,75 +36,73 @@ variable {A : Type} [DecidableEq A]
 
 set_option maxHeartbeats 20000000 in
 lemma tightenM4_boundary_poly_nonneg_k1 {u : ℝ} (hu : 0 ≤ u) :
-    0 ≤ (9072161841271 / 100000000000000 : ℝ) * u ^ 9 +
-      (-372783514476187 / 100000000000000 : ℝ) * u ^ 5 +
-      (509072161841271 / 100000000000000 : ℝ) * u ^ 4 +
-      (-190927838158729 / 50000000000000 : ℝ) * u +
-      (309072161841271 / 50000000000000 : ℝ) := by
+    0 ≤ (362886473651 / 4000000000000 : ℝ) * u ^ 9 +
+      (-14911340579047 / 4000000000000 : ℝ) * u ^ 5 +
+      (20362886473651 / 4000000000000 : ℝ) * u ^ 4 +
+      (-7637113526349 / 2000000000000 : ℝ) * u +
+      (12362886473651 / 2000000000000 : ℝ) := by
   have hcert :
-      (9072161841271 / 100000000000000 : ℝ) * u ^ 9 +
-      (-372783514476187 / 100000000000000 : ℝ) * u ^ 5 +
-      (509072161841271 / 100000000000000 : ℝ) * u ^ 4 +
-      (-190927838158729 / 50000000000000 : ℝ) * u +
-      (309072161841271 / 50000000000000 : ℝ) =
-        (((5835452116350253008637199854892318253183503390821197836678138015301 / 2819864697908657434758164931872116148997379702026123200000000000000 : ℝ) +
-      (601473399136105517924699538153613737216998227733932324346913 / 538785189920365817303632858335183009032752441600000000000000 : ℝ) * u +
-      (3854299483593698117325537857675473053616336635278259 / 6434029465421178241506487709294808228800000000000000 : ℝ) * u ^ 2 +
-      (98190074577461572067558592513612359604638723 / 307333875810702986551576741633600000000000000 : ℝ) * u ^ 3 +
-      (3437827516938508864249909110451985601 / 1835049709681535128017400000000000000 : ℝ) * u ^ 4 +
-      (142521671363878895948442421173 / 175309405284115600000000000000 : ℝ) * u ^ 5 +
-      (656500740924067279281 / 2093498300000000000000 : ℝ) * u ^ 6 +
-      (9072161841271 / 100000000000000 : ℝ) * u ^ 7) * (u - ((72364311 / 41869966 : ℝ))) ^ 2 +
-      (6447387979431441715056076879020735581324397827762403165984749976600043 / 4943488031720390298014171653691431026894273850633568851176692086419200000000000000 : ℝ) +
-      (655788358854159968915112053178769153325129467828762311666227 / 188908222441657212638354534271804511210513955540678255193297920000000000000 : ℝ) * u) := by
+      (362886473651 / 4000000000000 : ℝ) * u ^ 9 +
+      (-14911340579047 / 4000000000000 : ℝ) * u ^ 5 +
+      (20362886473651 / 4000000000000 : ℝ) * u ^ 4 +
+      (-7637113526349 / 2000000000000 : ℝ) * u +
+      (12362886473651 / 2000000000000 : ℝ) =
+        ((138660059618929335082526843112882041340743939393657821762141053811749 / 67004680928464971269429395798002889315599196012912013717000000000000 : ℝ) +
+          (396020844637479820357505357332080193325726003245630626759819 / 354745806376688395408803410241349163284573925004500000000000 : ℝ) * u +
+          (18001628331766191563758480251885193245792916995304299 / 30050339265389565410630164037198707573172000000000000 : ℝ) * u ^ 2 +
+          (101659661397261601097072960428433873639943513 / 318193645186511048089446242015044000000000000 : ℝ) * u ^ 3 +
+          (197251309922005291782051096540356119 / 105289156370784509940624625000000000 : ℝ) * u ^ 4 +
+          (7250892151148733727505836113 / 8918991607610569000000000000 : ℝ) * u ^ 5 +
+          (29615596586675281039 / 94440413000000000000 : ℝ) * u ^ 6 +
+          (362886473651 / 4000000000000 : ℝ) * u ^ 7) * (u - (163222378 / 94440413 : ℝ)) ^ 2 +
+        ((5507951532502518215421638638897889638363594305518708511720904853207912191 / 1195228373743206054350697691688946147861140059083292398963599097044349946000000000000 : ℝ) + (1356552322817204530395844336903060401740233942661278492258025571 / 506235979185396427417443713080308595372678033114189112647611609680000000000 : ℝ) * u) := by
     ring
   rw [hcert]
   positivity
 
 set_option maxHeartbeats 20000000 in
 lemma tightenM4_deriv_poly_nonneg_k1 {u : ℝ} (hu : 0 ≤ u) :
-    0 ≤ (9072161841271 / 50000000000000 : ℝ) * u ^ 5 +
-      (-372783514476187 / 100000000000000 : ℝ) * u +
-      (509072161841271 / 100000000000000 : ℝ) := by
+    0 ≤ (362886473651 / 2000000000000 : ℝ) * u ^ 5 +
+      (-14911340579047 / 4000000000000 : ℝ) * u +
+      (20362886473651 / 4000000000000 : ℝ) := by
   have hcert :
-      (9072161841271 / 50000000000000 : ℝ) * u ^ 5 +
-      (-372783514476187 / 100000000000000 : ℝ) * u +
-      (509072161841271 / 100000000000000 : ℝ) =
-        (((9072161841271 / 4287500000000 : ℝ) +
-      (27216485523813 / 24500000000000 : ℝ) * u +
-      (9072161841271 / 17500000000000 : ℝ) * u ^ 2 +
-      (9072161841271 / 50000000000000 : ℝ) * u ^ 3) * (u - ((10 / 7 : ℝ))) ^ 2 +
-      (1298246351049441697 / 1680700000000000000 : ℝ) +
-      (12162965869775013 / 240100000000000000 : ℝ) * u) := by
+      (362886473651 / 2000000000000 : ℝ) * u ^ 5 +
+      (-14911340579047 / 4000000000000 : ℝ) * u +
+      (20362886473651 / 4000000000000 : ℝ) =
+        ((362886473651 / 171500000000 : ℝ) +
+          (1088659420953 / 980000000000 : ℝ) * u +
+          (362886473651 / 700000000000 : ℝ) * u ^ 2 +
+          (362886473651 / 2000000000000 : ℝ) * u ^ 3) * (u - (10 / 7 : ℝ)) ^ 2 +
+        ((51929854041852357 / 67228000000000000 : ℝ) + (486518634808153 / 9604000000000000 : ℝ) * u) := by
     ring
   rw [hcert]
   positivity
 
 lemma tightenM4_cleared_poly_nonneg_k1 {u X : ℝ} (hu : 0 ≤ u)
     (hX : u ^ 4 + 1 ≤ X) :
-    0 ≤ (9072161841271 / 100000000000000 : ℝ) * u * X ^ 2 +
-      (((9072161841271 / 100000000000000 : ℝ) - 4) * u + ((9072161841271 / 100000000000000 : ℝ) + 5)) * X +
-      ((9072161841271 / 100000000000000 : ℝ) + 1) := by
+    0 ≤ (362886473651 / 4000000000000 : ℝ) * u * X ^ 2 +
+      (((362886473651 / 4000000000000 : ℝ) - 4) * u + ((362886473651 / 4000000000000 : ℝ) + 5)) * X +
+      ((362886473651 / 4000000000000 : ℝ) + 1) := by
   let v : ℝ := X - (u ^ 4 + 1)
   have hv : 0 ≤ v := by dsimp [v]; linarith
   have hK := tightenM4_boundary_poly_nonneg_k1 hu
   have hD := tightenM4_deriv_poly_nonneg_k1 hu
-  have hprod : 0 ≤ ((9072161841271 / 50000000000000 : ℝ) * u ^ 5 +
-      (-372783514476187 / 100000000000000 : ℝ) * u +
-      (509072161841271 / 100000000000000 : ℝ)) * v := mul_nonneg hD hv
-  have hsq : 0 ≤ (9072161841271 / 100000000000000 : ℝ) * u * v ^ 2 := by positivity
-  have hid : (9072161841271 / 100000000000000 : ℝ) * u * X ^ 2 +
-      (((9072161841271 / 100000000000000 : ℝ) - 4) * u + ((9072161841271 / 100000000000000 : ℝ) + 5)) * X +
-      ((9072161841271 / 100000000000000 : ℝ) + 1) =
-        ((9072161841271 / 100000000000000 : ℝ) * u ^ 9 +
-      (-372783514476187 / 100000000000000 : ℝ) * u ^ 5 +
-      (509072161841271 / 100000000000000 : ℝ) * u ^ 4 +
-      (-190927838158729 / 50000000000000 : ℝ) * u +
-      (309072161841271 / 50000000000000 : ℝ)) +
-        ((9072161841271 / 50000000000000 : ℝ) * u ^ 5 +
-      (-372783514476187 / 100000000000000 : ℝ) * u +
-      (509072161841271 / 100000000000000 : ℝ)) * v +
-        (9072161841271 / 100000000000000 : ℝ) * u * v ^ 2 := by
+  have hprod : 0 ≤ ((362886473651 / 2000000000000 : ℝ) * u ^ 5 +
+      (-14911340579047 / 4000000000000 : ℝ) * u +
+      (20362886473651 / 4000000000000 : ℝ)) * v := mul_nonneg hD hv
+  have hsq : 0 ≤ (362886473651 / 4000000000000 : ℝ) * u * v ^ 2 := by positivity
+  have hid : (362886473651 / 4000000000000 : ℝ) * u * X ^ 2 +
+      (((362886473651 / 4000000000000 : ℝ) - 4) * u + ((362886473651 / 4000000000000 : ℝ) + 5)) * X +
+      ((362886473651 / 4000000000000 : ℝ) + 1) =
+      ((362886473651 / 4000000000000 : ℝ) * u ^ 9 +
+      (-14911340579047 / 4000000000000 : ℝ) * u ^ 5 +
+      (20362886473651 / 4000000000000 : ℝ) * u ^ 4 +
+      (-7637113526349 / 2000000000000 : ℝ) * u +
+      (12362886473651 / 2000000000000 : ℝ)) +
+        ((362886473651 / 2000000000000 : ℝ) * u ^ 5 +
+      (-14911340579047 / 4000000000000 : ℝ) * u +
+      (20362886473651 / 4000000000000 : ℝ)) * v +
+        (362886473651 / 4000000000000 : ℝ) * u * v ^ 2 := by
     dsimp [v]
     ring
   rw [hid]
@@ -115,7 +110,7 @@ lemma tightenM4_cleared_poly_nonneg_k1 {u X : ℝ} (hu : 0 ≤ u)
 
 lemma tightenM4_negative_five_k1_le {u X Y : ℝ} (hu : 0 ≤ u) (hY0 : 0 ≤ Y)
     (hX : u ^ 4 + 1 ≤ X) (hY : Y ≤ u * X) :
-    4 / (1 + X) - 5 / (1 + Y) ≤ (9072161841271 / 100000000000000 : ℝ) := by
+    4 / (1 + X) - 5 / (1 + Y) ≤ ((362886473651 / 4000000000000 : ℝ)) := by
   have hX0 : 0 ≤ X := by nlinarith [pow_nonneg hu 4]
   have huX : 0 ≤ u * X := mul_nonneg hu hX0
   have hdenX : 0 < 1 + X := by linarith
@@ -132,27 +127,333 @@ lemma tightenM4_negative_five_k1_le {u X Y : ℝ} (hu : 0 ≤ u) (hY0 : 0 ≤ Y)
     ring
   rw [hg, div_le_iff₀ (mul_pos hdenX hdenu)]
   have hpoly := tightenM4_cleared_poly_nonneg_k1 hu hX
-  have hdiff : (9072161841271 / 100000000000000 : ℝ) * ((1 + X) * (1 + u * X)) -
+  have hdiff : ((362886473651 / 4000000000000 : ℝ)) * ((1 + X) * (1 + u * X)) -
       ((4 * u - 5) * X - 1) =
-      (9072161841271 / 100000000000000 : ℝ) * u * X ^ 2 +
-        (((9072161841271 / 100000000000000 : ℝ) - 4) * u + ((9072161841271 / 100000000000000 : ℝ) + 5)) * X +
-        ((9072161841271 / 100000000000000 : ℝ) + 1) := by ring
-  have hnonneg : 0 ≤ (9072161841271 / 100000000000000 : ℝ) * ((1 + X) * (1 + u * X)) -
+      (362886473651 / 4000000000000 : ℝ) * u * X ^ 2 +
+        (((362886473651 / 4000000000000 : ℝ) - 4) * u + ((362886473651 / 4000000000000 : ℝ) + 5)) * X +
+        ((362886473651 / 4000000000000 : ℝ) + 1) := by ring
+  have hnonneg : 0 ≤ ((362886473651 / 4000000000000 : ℝ)) * ((1 + X) * (1 + u * X)) -
       ((4 * u - 5) * X - 1) := by rw [hdiff]; exact hpoly
   linarith
 
+set_option maxHeartbeats 20000000 in
+lemma tightenM4_boundary_poly_nonneg_k2 {u : ℝ} (hu : 0 ≤ u) :
+    0 ≤ (8404602812439 / 100000000000000 : ℝ) * u ^ 9 +
+      (-71595397187561 / 20000000000000 : ℝ) * u ^ 5 +
+      (508404602812439 / 100000000000000 : ℝ) * u ^ 4 +
+      (-374786191562683 / 50000000000000 : ℝ) * u +
+      (1125213808437317 / 100000000000000 : ℝ) := by
+  have hcert :
+      (8404602812439 / 100000000000000 : ℝ) * u ^ 9 +
+      (-71595397187561 / 20000000000000 : ℝ) * u ^ 5 +
+      (508404602812439 / 100000000000000 : ℝ) * u ^ 4 +
+      (-374786191562683 / 50000000000000 : ℝ) * u +
+      (1125213808437317 / 100000000000000 : ℝ) =
+        ((199389365255491538809280755211034531474503809056377192008287230239357 / 54175535026768041487379283879785158516049515303461948724000000000000 : ℝ) +
+          (226297395051120237010855755865143864876897000676172799000487 / 128721729175760516123258410611556592227090478315000000000000 : ℝ) * u +
+          (38704319424293956205484624093502060717768948283112503 / 47956400637992071065296561147755233114020000000000000 : ℝ) * u ^ 2 +
+          (111067553211540157807114904858300886381557999 / 319045972945718762707638516213610000000000000 : ℝ) * u ^ 3 +
+          (19072672506286467073726521500224612401 / 10612799490652334547565525000000000000 : ℝ) * u ^ 4 +
+          (435412962288616223901299742837 / 564841546759548100000000000000 : ℝ) * u ^ 5 +
+          (1104456579412593621441 / 3757797050000000000000 : ℝ) * u ^ 6 +
+          (8404602812439 / 100000000000000 : ℝ) * u ^ 7) * (u - (131410919 / 75155941 : ℝ)) ^ 2 +
+        ((2134990288315711385248710778164920786925837911016084014887067235672171853 / 1912537062565358539574285577968177258394494974726395945256395867475726525000000000000 : ℝ) + (16308448872876026730856931679885145730527204199614356492452767671 / 25447583213220077166943935649321152913174155782659895712787308025000000000000 : ℝ) * u) := by
+    ring
+  rw [hcert]
+  positivity
+
+set_option maxHeartbeats 20000000 in
+lemma tightenM4_deriv_poly_nonneg_k2 {u : ℝ} (hu : 0 ≤ u) :
+    0 ≤ (8404602812439 / 50000000000000 : ℝ) * u ^ 5 +
+      (-71595397187561 / 20000000000000 : ℝ) * u +
+      (508404602812439 / 100000000000000 : ℝ) := by
+  have hcert :
+      (8404602812439 / 50000000000000 : ℝ) * u ^ 5 +
+      (-71595397187561 / 20000000000000 : ℝ) * u +
+      (508404602812439 / 100000000000000 : ℝ) =
+        ((6126955450268031 / 3051757812500000 : ℝ) +
+          (2042318483422677 / 1953125000000000 : ℝ) * u +
+          (75641425311951 / 156250000000000 : ℝ) * u ^ 2 +
+          (8404602812439 / 50000000000000 : ℝ) * u ^ 3) * (u - (36 / 25 : ℝ)) ^ 2 +
+        ((899335156403972103263 / 976562500000000000000 : ℝ) + (266058688444071223 / 7812500000000000000 : ℝ) * u) := by
+    ring
+  rw [hcert]
+  positivity
+
+lemma tightenM4_cleared_poly_nonneg_k2 {u X : ℝ} (hu : 0 ≤ u)
+    (hX : u ^ 4 + 2 ≤ X) :
+    0 ≤ (8404602812439 / 100000000000000 : ℝ) * u * X ^ 2 +
+      (((8404602812439 / 100000000000000 : ℝ) - 4) * u + ((8404602812439 / 100000000000000 : ℝ) + 5)) * X +
+      ((8404602812439 / 100000000000000 : ℝ) + 1) := by
+  let v : ℝ := X - (u ^ 4 + 2)
+  have hv : 0 ≤ v := by dsimp [v]; linarith
+  have hK := tightenM4_boundary_poly_nonneg_k2 hu
+  have hD := tightenM4_deriv_poly_nonneg_k2 hu
+  have hprod : 0 ≤ ((8404602812439 / 50000000000000 : ℝ) * u ^ 5 +
+      (-71595397187561 / 20000000000000 : ℝ) * u +
+      (508404602812439 / 100000000000000 : ℝ)) * v := mul_nonneg hD hv
+  have hsq : 0 ≤ (8404602812439 / 100000000000000 : ℝ) * u * v ^ 2 := by positivity
+  have hid : (8404602812439 / 100000000000000 : ℝ) * u * X ^ 2 +
+      (((8404602812439 / 100000000000000 : ℝ) - 4) * u + ((8404602812439 / 100000000000000 : ℝ) + 5)) * X +
+      ((8404602812439 / 100000000000000 : ℝ) + 1) =
+      ((8404602812439 / 100000000000000 : ℝ) * u ^ 9 +
+      (-71595397187561 / 20000000000000 : ℝ) * u ^ 5 +
+      (508404602812439 / 100000000000000 : ℝ) * u ^ 4 +
+      (-374786191562683 / 50000000000000 : ℝ) * u +
+      (1125213808437317 / 100000000000000 : ℝ)) +
+        ((8404602812439 / 50000000000000 : ℝ) * u ^ 5 +
+      (-71595397187561 / 20000000000000 : ℝ) * u +
+      (508404602812439 / 100000000000000 : ℝ)) * v +
+        (8404602812439 / 100000000000000 : ℝ) * u * v ^ 2 := by
+    dsimp [v]
+    ring
+  rw [hid]
+  linarith
+
+lemma tightenM4_negative_five_k2_le {u X Y : ℝ} (hu : 0 ≤ u) (hY0 : 0 ≤ Y)
+    (hX : u ^ 4 + 2 ≤ X) (hY : Y ≤ u * X) :
+    4 / (1 + X) - 5 / (1 + Y) ≤ ((8404602812439 / 100000000000000 : ℝ)) := by
+  have hX0 : 0 ≤ X := by nlinarith [pow_nonneg hu 4]
+  have huX : 0 ≤ u * X := mul_nonneg hu hX0
+  have hdenX : 0 < 1 + X := by linarith
+  have hdenY : 0 < 1 + Y := by linarith
+  have hdenu : 0 < 1 + u * X := by linarith
+  have hcompare : 5 / (1 + u * X) ≤ 5 / (1 + Y) :=
+    div_le_div_of_nonneg_left (by norm_num) hdenY (by linarith)
+  have hle : 4 / (1 + X) - 5 / (1 + Y) ≤
+      4 / (1 + X) - 5 / (1 + u * X) := by linarith
+  refine hle.trans ?_
+  have hg : 4 / (1 + X) - 5 / (1 + u * X) =
+      ((4 * u - 5) * X - 1) / ((1 + X) * (1 + u * X)) := by
+    field_simp [hdenX.ne', hdenu.ne']
+    ring
+  rw [hg, div_le_iff₀ (mul_pos hdenX hdenu)]
+  have hpoly := tightenM4_cleared_poly_nonneg_k2 hu hX
+  have hdiff : ((8404602812439 / 100000000000000 : ℝ)) * ((1 + X) * (1 + u * X)) -
+      ((4 * u - 5) * X - 1) =
+      (8404602812439 / 100000000000000 : ℝ) * u * X ^ 2 +
+        (((8404602812439 / 100000000000000 : ℝ) - 4) * u + ((8404602812439 / 100000000000000 : ℝ) + 5)) * X +
+        ((8404602812439 / 100000000000000 : ℝ) + 1) := by ring
+  have hnonneg : 0 ≤ ((8404602812439 / 100000000000000 : ℝ)) * ((1 + X) * (1 + u * X)) -
+      ((4 * u - 5) * X - 1) := by rw [hdiff]; exact hpoly
+  linarith
+
+set_option maxHeartbeats 20000000 in
+lemma tightenM4_boundary_poly_nonneg_k3 {u : ℝ} (hu : 0 ≤ u) :
+    0 ≤ (3920734738383 / 50000000000000 : ℝ) * u ^ 9 +
+      (-172554856831319 / 50000000000000 : ℝ) * u ^ 5 +
+      (253920734738383 / 50000000000000 : ℝ) * u ^ 4 +
+      (-138237795784851 / 12500000000000 : ℝ) * u +
+      (203920734738383 / 12500000000000 : ℝ) := by
+  have hcert :
+      (3920734738383 / 50000000000000 : ℝ) * u ^ 9 +
+      (-172554856831319 / 50000000000000 : ℝ) * u ^ 5 +
+      (253920734738383 / 50000000000000 : ℝ) * u ^ 4 +
+      (-138237795784851 / 12500000000000 : ℝ) * u +
+      (203920734738383 / 12500000000000 : ℝ) =
+        ((1151030496331061438557572764142207894878539494408505670611991169 / 220592497878077961866959234152143818099674246496850000000000000 : ℝ) +
+          (5863391633316313193908046723895959774751619002199045911 / 2479471981273144953748398254420953555748645000000000000 : ℝ) * u +
+          (2803283554913588270900623318332650009420129606899 / 2786940337978524247833336785252949650000000000000 : ℝ) * u ^ 2 +
+          (29866099801754410966992765691779856051069 / 78313412150998354338749676012500000000000 : ℝ) * u ^ 3 +
+          (15263178544340159047680625857711441 / 8802471210676339372212500000000000 : ℝ) * u ^ 4 +
+          (2910764466612447782144829741 / 3957610697150450000000000000 : ℝ) * u ^ 5 +
+          (61677482005181026449 / 222418825000000000000 : ℝ) * u ^ 6 +
+          (3920734738383 / 50000000000000 : ℝ) * u ^ 7) * (u - (15731103 / 8896753 : ℝ)) ^ 2 +
+        ((24941083994563299529587002023581407380766738156610155008689850687 / 3492076917253677139961571141225344467087532190337777308759604330000000000000 : ℝ) + (503227525109306521413696791652026070155361722952199405959 / 98127848363714187073687758366039398505486557577179486402500000000000 : ℝ) * u) := by
+    ring
+  rw [hcert]
+  positivity
+
+set_option maxHeartbeats 20000000 in
+lemma tightenM4_deriv_poly_nonneg_k3 {u : ℝ} (hu : 0 ≤ u) :
+    0 ≤ (3920734738383 / 25000000000000 : ℝ) * u ^ 5 +
+      (-172554856831319 / 50000000000000 : ℝ) * u +
+      (253920734738383 / 50000000000000 : ℝ) := by
+  have hcert :
+      (3920734738383 / 25000000000000 : ℝ) * u ^ 5 +
+      (-172554856831319 / 50000000000000 : ℝ) * u +
+      (253920734738383 / 50000000000000 : ℝ) =
+        ((105859837936341 / 50000000000000 : ℝ) +
+          (105859837936341 / 100000000000000 : ℝ) * u +
+          (11762204215149 / 25000000000000 : ℝ) * u ^ 2 +
+          (3920734738383 / 25000000000000 : ℝ) * u ^ 3) * (u - (3 / 2 : ℝ)) ^ 2 +
+        ((62944397526463 / 200000000000000 : ℝ) + (207458714394563 / 400000000000000 : ℝ) * u) := by
+    ring
+  rw [hcert]
+  positivity
+
+lemma tightenM4_cleared_poly_nonneg_k3 {u X : ℝ} (hu : 0 ≤ u)
+    (hX : u ^ 4 + 3 ≤ X) :
+    0 ≤ (3920734738383 / 50000000000000 : ℝ) * u * X ^ 2 +
+      (((3920734738383 / 50000000000000 : ℝ) - 4) * u + ((3920734738383 / 50000000000000 : ℝ) + 5)) * X +
+      ((3920734738383 / 50000000000000 : ℝ) + 1) := by
+  let v : ℝ := X - (u ^ 4 + 3)
+  have hv : 0 ≤ v := by dsimp [v]; linarith
+  have hK := tightenM4_boundary_poly_nonneg_k3 hu
+  have hD := tightenM4_deriv_poly_nonneg_k3 hu
+  have hprod : 0 ≤ ((3920734738383 / 25000000000000 : ℝ) * u ^ 5 +
+      (-172554856831319 / 50000000000000 : ℝ) * u +
+      (253920734738383 / 50000000000000 : ℝ)) * v := mul_nonneg hD hv
+  have hsq : 0 ≤ (3920734738383 / 50000000000000 : ℝ) * u * v ^ 2 := by positivity
+  have hid : (3920734738383 / 50000000000000 : ℝ) * u * X ^ 2 +
+      (((3920734738383 / 50000000000000 : ℝ) - 4) * u + ((3920734738383 / 50000000000000 : ℝ) + 5)) * X +
+      ((3920734738383 / 50000000000000 : ℝ) + 1) =
+      ((3920734738383 / 50000000000000 : ℝ) * u ^ 9 +
+      (-172554856831319 / 50000000000000 : ℝ) * u ^ 5 +
+      (253920734738383 / 50000000000000 : ℝ) * u ^ 4 +
+      (-138237795784851 / 12500000000000 : ℝ) * u +
+      (203920734738383 / 12500000000000 : ℝ)) +
+        ((3920734738383 / 25000000000000 : ℝ) * u ^ 5 +
+      (-172554856831319 / 50000000000000 : ℝ) * u +
+      (253920734738383 / 50000000000000 : ℝ)) * v +
+        (3920734738383 / 50000000000000 : ℝ) * u * v ^ 2 := by
+    dsimp [v]
+    ring
+  rw [hid]
+  linarith
+
+lemma tightenM4_negative_five_k3_le {u X Y : ℝ} (hu : 0 ≤ u) (hY0 : 0 ≤ Y)
+    (hX : u ^ 4 + 3 ≤ X) (hY : Y ≤ u * X) :
+    4 / (1 + X) - 5 / (1 + Y) ≤ ((3920734738383 / 50000000000000 : ℝ)) := by
+  have hX0 : 0 ≤ X := by nlinarith [pow_nonneg hu 4]
+  have huX : 0 ≤ u * X := mul_nonneg hu hX0
+  have hdenX : 0 < 1 + X := by linarith
+  have hdenY : 0 < 1 + Y := by linarith
+  have hdenu : 0 < 1 + u * X := by linarith
+  have hcompare : 5 / (1 + u * X) ≤ 5 / (1 + Y) :=
+    div_le_div_of_nonneg_left (by norm_num) hdenY (by linarith)
+  have hle : 4 / (1 + X) - 5 / (1 + Y) ≤
+      4 / (1 + X) - 5 / (1 + u * X) := by linarith
+  refine hle.trans ?_
+  have hg : 4 / (1 + X) - 5 / (1 + u * X) =
+      ((4 * u - 5) * X - 1) / ((1 + X) * (1 + u * X)) := by
+    field_simp [hdenX.ne', hdenu.ne']
+    ring
+  rw [hg, div_le_iff₀ (mul_pos hdenX hdenu)]
+  have hpoly := tightenM4_cleared_poly_nonneg_k3 hu hX
+  have hdiff : ((3920734738383 / 50000000000000 : ℝ)) * ((1 + X) * (1 + u * X)) -
+      ((4 * u - 5) * X - 1) =
+      (3920734738383 / 50000000000000 : ℝ) * u * X ^ 2 +
+        (((3920734738383 / 50000000000000 : ℝ) - 4) * u + ((3920734738383 / 50000000000000 : ℝ) + 5)) * X +
+        ((3920734738383 / 50000000000000 : ℝ) + 1) := by ring
+  have hnonneg : 0 ≤ ((3920734738383 / 50000000000000 : ℝ)) * ((1 + X) * (1 + u * X)) -
+      ((4 * u - 5) * X - 1) := by rw [hdiff]; exact hpoly
+  linarith
+
+set_option maxHeartbeats 20000000 in
+lemma tightenM4_boundary_poly_nonneg_k4 {u : ℝ} (hu : 0 ≤ u) :
+    0 ≤ (73598014523689 / 1000000000000000 : ℝ) * u ^ 9 +
+      (-3337617869286799 / 1000000000000000 : ℝ) * u ^ 5 +
+      (5073598014523689 / 1000000000000000 : ℝ) * u ^ 4 +
+      (-726401985476311 / 50000000000000 : ℝ) * u +
+      (4273598014523689 / 200000000000000 : ℝ) := by
+  have hcert :
+      (73598014523689 / 1000000000000000 : ℝ) * u ^ 9 +
+      (-3337617869286799 / 1000000000000000 : ℝ) * u ^ 5 +
+      (5073598014523689 / 1000000000000000 : ℝ) * u ^ 4 +
+      (-726401985476311 / 50000000000000 : ℝ) * u +
+      (4273598014523689 / 200000000000000 : ℝ) =
+        ((19392999597001022696045065049046126088172812785224412270980275563307 / 2898579279068896169502836987299896139944181254703460250000000000000 : ℝ) +
+          (9714803289255289648484219420166090150467139056281084022303 / 3305870935573245094281974603252387274155121257812500000000 : ℝ) * u +
+          (9833204245537909041755386019336161857160325026207 / 8236548901064357026296394537610636587200000000000 : ℝ) * u ^ 2 +
+          (234441480280284827616033688276045781487731201 / 563634077247728904922964550081000000000000000 : ℝ) * u ^ 3 +
+          (1080139493157908047471284717021495613 / 642832689699781553342531250000000000 : ℝ) * u ^ 4 +
+          (44117266569353334096216428881 / 62562972567186750000000000000 : ℝ) * u ^ 5 +
+          (1801927641642895122997 / 6849980250000000000000 : ℝ) * u ^ 6 +
+          (73598014523689 / 1000000000000000 : ℝ) * u ^ 7) * (u - (48966746 / 27399921 : ℝ)) ^ 2 +
+        ((18356097564769702839103770744898775999663455194343633436813343903256397 / 8704499324169758305725287463589007251807452496964294361121959981681000000000000000 : ℝ) + (10182627700761834171015398018742696119198792861705572724015617 / 8824538139858300955731149191988350838075056754283965475182250000000000000 : ℝ) * u) := by
+    ring
+  rw [hcert]
+  positivity
+
+set_option maxHeartbeats 20000000 in
+lemma tightenM4_deriv_poly_nonneg_k4 {u : ℝ} (hu : 0 ≤ u) :
+    0 ≤ (73598014523689 / 500000000000000 : ℝ) * u ^ 5 +
+      (-3337617869286799 / 1000000000000000 : ℝ) * u +
+      (5073598014523689 / 1000000000000000 : ℝ) := by
+  have hcert :
+      (73598014523689 / 500000000000000 : ℝ) * u ^ 5 +
+      (-3337617869286799 / 1000000000000000 : ℝ) * u +
+      (5073598014523689 / 1000000000000000 : ℝ) =
+        ((1987146392139603 / 1000000000000000 : ℝ) +
+          (1987146392139603 / 2000000000000000 : ℝ) * u +
+          (220794043571067 / 500000000000000 : ℝ) * u ^ 2 +
+          (73598014523689 / 500000000000000 : ℝ) * u ^ 3) * (u - (3 / 2 : ℝ)) ^ 2 +
+        ((2410074528838329 / 4000000000000000 : ℝ) + (3106252927799653 / 8000000000000000 : ℝ) * u) := by
+    ring
+  rw [hcert]
+  positivity
+
+lemma tightenM4_cleared_poly_nonneg_k4 {u X : ℝ} (hu : 0 ≤ u)
+    (hX : u ^ 4 + 4 ≤ X) :
+    0 ≤ (73598014523689 / 1000000000000000 : ℝ) * u * X ^ 2 +
+      (((73598014523689 / 1000000000000000 : ℝ) - 4) * u + ((73598014523689 / 1000000000000000 : ℝ) + 5)) * X +
+      ((73598014523689 / 1000000000000000 : ℝ) + 1) := by
+  let v : ℝ := X - (u ^ 4 + 4)
+  have hv : 0 ≤ v := by dsimp [v]; linarith
+  have hK := tightenM4_boundary_poly_nonneg_k4 hu
+  have hD := tightenM4_deriv_poly_nonneg_k4 hu
+  have hprod : 0 ≤ ((73598014523689 / 500000000000000 : ℝ) * u ^ 5 +
+      (-3337617869286799 / 1000000000000000 : ℝ) * u +
+      (5073598014523689 / 1000000000000000 : ℝ)) * v := mul_nonneg hD hv
+  have hsq : 0 ≤ (73598014523689 / 1000000000000000 : ℝ) * u * v ^ 2 := by positivity
+  have hid : (73598014523689 / 1000000000000000 : ℝ) * u * X ^ 2 +
+      (((73598014523689 / 1000000000000000 : ℝ) - 4) * u + ((73598014523689 / 1000000000000000 : ℝ) + 5)) * X +
+      ((73598014523689 / 1000000000000000 : ℝ) + 1) =
+      ((73598014523689 / 1000000000000000 : ℝ) * u ^ 9 +
+      (-3337617869286799 / 1000000000000000 : ℝ) * u ^ 5 +
+      (5073598014523689 / 1000000000000000 : ℝ) * u ^ 4 +
+      (-726401985476311 / 50000000000000 : ℝ) * u +
+      (4273598014523689 / 200000000000000 : ℝ)) +
+        ((73598014523689 / 500000000000000 : ℝ) * u ^ 5 +
+      (-3337617869286799 / 1000000000000000 : ℝ) * u +
+      (5073598014523689 / 1000000000000000 : ℝ)) * v +
+        (73598014523689 / 1000000000000000 : ℝ) * u * v ^ 2 := by
+    dsimp [v]
+    ring
+  rw [hid]
+  linarith
+
+lemma tightenM4_negative_five_k4_le {u X Y : ℝ} (hu : 0 ≤ u) (hY0 : 0 ≤ Y)
+    (hX : u ^ 4 + 4 ≤ X) (hY : Y ≤ u * X) :
+    4 / (1 + X) - 5 / (1 + Y) ≤ ((73598014523689 / 1000000000000000 : ℝ)) := by
+  have hX0 : 0 ≤ X := by nlinarith [pow_nonneg hu 4]
+  have huX : 0 ≤ u * X := mul_nonneg hu hX0
+  have hdenX : 0 < 1 + X := by linarith
+  have hdenY : 0 < 1 + Y := by linarith
+  have hdenu : 0 < 1 + u * X := by linarith
+  have hcompare : 5 / (1 + u * X) ≤ 5 / (1 + Y) :=
+    div_le_div_of_nonneg_left (by norm_num) hdenY (by linarith)
+  have hle : 4 / (1 + X) - 5 / (1 + Y) ≤
+      4 / (1 + X) - 5 / (1 + u * X) := by linarith
+  refine hle.trans ?_
+  have hg : 4 / (1 + X) - 5 / (1 + u * X) =
+      ((4 * u - 5) * X - 1) / ((1 + X) * (1 + u * X)) := by
+    field_simp [hdenX.ne', hdenu.ne']
+    ring
+  rw [hg, div_le_iff₀ (mul_pos hdenX hdenu)]
+  have hpoly := tightenM4_cleared_poly_nonneg_k4 hu hX
+  have hdiff : ((73598014523689 / 1000000000000000 : ℝ)) * ((1 + X) * (1 + u * X)) -
+      ((4 * u - 5) * X - 1) =
+      (73598014523689 / 1000000000000000 : ℝ) * u * X ^ 2 +
+        (((73598014523689 / 1000000000000000 : ℝ) - 4) * u + ((73598014523689 / 1000000000000000 : ℝ) + 5)) * X +
+        ((73598014523689 / 1000000000000000 : ℝ) + 1) := by ring
+  have hnonneg : 0 ≤ ((73598014523689 / 1000000000000000 : ℝ)) * ((1 + X) * (1 + u * X)) -
+      ((4 * u - 5) * X - 1) := by rw [hdiff]; exact hpoly
+  linarith
+
+set_option maxHeartbeats 4000000 in
 lemma sum_neg_menuCoeff_five_le_tightenM4_of_four_neg_two_pos
     {t : Finset A} (ht : t.Nonempty) (hcard : t.card ≤ 6) {q : A → ℝ}
     (hq : ∀ a ∈ t, 0 < q a) {f : A → ℝ}
     (hf : ∀ a ∈ t, f a = menuCoeff t 5 q a)
     (hn4 : (t.filter fun a => f a < 0).card = 4)
     (hp2 : (t.filter fun a => ¬ f a < 0).card = 2) :
-    (∑ x ∈ (t.filter fun a => f a < 0), -f x) ≤
-      1633901779142237 / 5000000000000000 := by
+    (∑ x ∈ (t.filter fun a => f a < 0), -f x) ≤ 326780355828489 / 1000000000000000 := by
   classical
   let n : Finset A := t.filter fun a => f a < 0
   let p : Finset A := t.filter fun a => ¬ f a < 0
-  change (∑ x ∈ n, -f x) ≤ 1633901779142237 / 5000000000000000
+  change (∑ x ∈ n, -f x) ≤ 326780355828489 / 1000000000000000
   have hn4' : n.card = 4 := hn4
   have hp2' : p.card = 2 := hp2
   have hcards : n.card + p.card = t.card := by
@@ -227,7 +528,7 @@ lemma sum_neg_menuCoeff_five_le_tightenM4_of_four_neg_two_pos
       ht hq ha3t (r := t.erase a3) (k := 4) (C := 73598014523689 / 1000000000000000)
       (by intro d hd; exact hd) (by rw [ha3card]) hsmall3 ?_
     intro u X Y hu hY0 hX hY
-    exact SafeAgents.Rough.Cap4.SixFiveTightenM11.tightenM11_negative_five_k4_le
+    exact tightenM4_negative_five_k4_le
       hu hY0 (by simpa using hX) hY
   -- Bound for a2 (four smaller entries).
   have hr2 : ((t.erase a3).erase a2) ⊆ t.erase a2 := by
@@ -256,13 +557,13 @@ lemma sum_neg_menuCoeff_five_le_tightenM4_of_four_neg_two_pos
         intro hfd
         exact hdn (Finset.mem_filter.2 ⟨hdt, hfd⟩)⟩
       exact hqle_of_pos ha2n hdp
-  have hbound2 : -f a2 ≤ 78414694767659 / 1000000000000000 := by
+  have hbound2 : -f a2 ≤ 3920734738383 / 50000000000000 := by
     rw [hf a2 ha2t]
     refine SafeAgents.Rough.Cap4.FiveFiveRefined.M1.neg_menuCoeff_five_le_of_smaller_card
       ht hq ha2t (r := (t.erase a3).erase a2) (k := 3)
-      (C := 78414694767659 / 1000000000000000) hr2 (by rw [hr2card]) hr2q ?_
+      (C := 3920734738383 / 50000000000000) hr2 (by rw [hr2card]) hr2q ?_
     intro u X Y hu hY0 hX hY
-    exact SafeAgents.Rough.Cap4.SixFiveProfileM9.profileM9_negative_five_k3_le
+    exact tightenM4_negative_five_k3_le
       hu hY0 (by simpa using hX) hY
   -- Bound for a1 (three smaller entries).
   have hr1 : (((t.erase a3).erase a2).erase a1) ⊆ t.erase a1 := by
@@ -301,13 +602,13 @@ lemma sum_neg_menuCoeff_five_le_tightenM4_of_four_neg_two_pos
         intro hfd
         exact hdn (Finset.mem_filter.2 ⟨hdt, hfd⟩)⟩
       exact hqle_of_pos ha1n hdp
-  have hbound1 : -f a1 ≤ 420230140621947 / 5000000000000000 := by
+  have hbound1 : -f a1 ≤ 8404602812439 / 100000000000000 := by
     rw [hf a1 ha1t]
     refine SafeAgents.Rough.Cap4.FiveFiveRefined.M1.neg_menuCoeff_five_le_of_smaller_card
       ht hq ha1t (r := ((t.erase a3).erase a2).erase a1) (k := 2)
-      (C := 420230140621947 / 5000000000000000) hr1 (by rw [hr1card]) hr1q ?_
+      (C := 8404602812439 / 100000000000000) hr1 (by rw [hr1card]) hr1q ?_
     intro u X Y hu hY0 hX hY
-    exact SafeAgents.Rough.Cap4.SixFiveTightenM3.tightenM3_negative_five_k2_le
+    exact tightenM4_negative_five_k2_le
       hu hY0 (by simpa using hX) hY
   -- Bound for a0 (two smaller entries: the two nonnegative entries).
   have hr0 : p ⊆ t.erase a0 := by
@@ -318,10 +619,10 @@ lemma sum_neg_menuCoeff_five_le_tightenM4_of_four_neg_two_pos
     intro hda
     exact hd'.2 (hda ▸ ha0'.2)
   have hr0q : ∀ d ∈ p, q d ≤ q a0 := fun d hd => hqle_of_pos ha0n hd
-  have hbound0 : -f a0 ≤ 9072161841271 / 100000000000000 := by
+  have hbound0 : -f a0 ≤ 362886473651 / 4000000000000 := by
     rw [hf a0 ha0t]
     refine SafeAgents.Rough.Cap4.FiveFiveRefined.M1.neg_menuCoeff_five_le_of_smaller_card
-      ht hq ha0t (r := p) (k := 1) (C := 9072161841271 / 100000000000000)
+      ht hq ha0t (r := p) (k := 1) (C := 362886473651 / 4000000000000)
       hr0 (by rw [hp2']) hr0q ?_
     intro u X Y hu hY0 hX hY
     exact tightenM4_negative_five_k1_le
@@ -343,11 +644,12 @@ lemma sum_neg_menuCoeff_five_le_tightenM4_of_four_neg_two_pos
     rw [hsplit3, hsplit2, hsplit1, hsplit0]
     ring
   rw [htotal]
-  have hconst : (9072161841271 / 100000000000000 : ℝ) + 420230140621947 / 5000000000000000 +
-      78414694767659 / 1000000000000000 + 73598014523689 / 1000000000000000 =
-      1633901779142237 / 5000000000000000 := by
+  have hconst : (362886473651 / 4000000000000 : ℝ) + 8404602812439 / 100000000000000 +
+      3920734738383 / 50000000000000 + 73598014523689 / 1000000000000000 = 326780355828489 / 1000000000000000 := by
     norm_num
   linarith [hbound0, hbound1, hbound2, hbound3]
+
+
 
 lemma sum_abs_menuCoeff_five_le_tightenM4 {t : Finset A} (ht : t.Nonempty)
     (hcard : t.card ≤ 6) {q : A → ℝ} (hq : ∀ a ∈ t, 0 < q a) :
@@ -498,21 +800,26 @@ lemma sum_abs_menuCoeff_five_le_tightenM4 {t : Finset A} (ht : t.Nonempty)
             have hneg_sum := sum_neg_menuCoeff_five_le_tightenM4_of_four_neg_two_pos
               ht hcard hq hf (by simpa [n] using hn4) (by simpa [p] using hp2eq)
             rw [habs]
-            have hcap : 1 + 2 * (1633901779142237 / 5000000000000000 : ℝ) =
-                sixFiveTightenM4AbsCap := by
+            have hcap : 1 + 2 * (326780355828489 / 1000000000000000 : ℝ) = sixFiveTightenM4AbsCap := by
               norm_num [sixFiveTightenM4AbsCap]
             linarith
 
+
+
+
+
+
+
 /-- The canonical finite six-action menu bound with the tightened cap. -/
 lemma menuMeanBound_fin_six_five_tightenM4 :
-    MenuMeanBound (Fin 6) 6 5 (4133901779142237 / 2500000000000000 : ℝ) := by
+    MenuMeanBound (Fin 6) 6 5 (826780355828489 / 500000000000000 : ℝ) := by
   apply menuMeanBound_of_coeffBound
   intro t ht hcard q hq
   exact sum_abs_menuCoeff_five_le_tightenM4 ht hcard hq
 
 /-- The tightened cap uniformly over all action types. -/
 lemma universalMenuBound_six_five_tightenM4 :
-    UniversalMenuBound 6 5 (4133901779142237 / 2500000000000000 : ℝ) := by
+    UniversalMenuBound 6 5 (826780355828489 / 500000000000000 : ℝ) := by
   classical
   intro Ar
   apply menuMeanBound_of_coeffBound
@@ -520,41 +827,66 @@ lemma universalMenuBound_six_five_tightenM4 :
   exact sum_abs_menuCoeff_five_le_tightenM4 ht hcard hq
 
 lemma sharpMenuConstant_six_five_le_tightenM4 :
-    sharpMenuConstant 6 5 ≤ (4133901779142237 / 2500000000000000 : ℝ) :=
+    sharpMenuConstant 6 5 ≤ (826780355828489 / 500000000000000 : ℝ) :=
   sharpMenuConstant_le_of_bound (by norm_num) universalMenuBound_six_five_tightenM4
 
+lemma sixFiveTightenM4AbsCap_lt_tightenM6 :
+    (826780355828489 / 500000000000000 : ℝ) <
+      826780355854399 / 500000000000000 := by
+  norm_num
+
+lemma sixFiveTightenM4_gap_tightenM6 :
+    (826780355854399 / 500000000000000 : ℝ) -
+        826780355828489 / 500000000000000 =
+      2591 / 50000000000000 := by
+  norm_num
+
+lemma sixFiveTightenM4AbsCap_lt_M20M9 :
+    (826780355828489 / 500000000000000 : ℝ) <
+      826780355884399 / 500000000000000 := by
+  norm_num
+
+lemma sharpMenuConstant_six_five_lt_tightenM6_cap :
+    sharpMenuConstant 6 5 < (826780355854399 / 500000000000000 : ℝ) :=
+  sharpMenuConstant_six_five_le_tightenM4.trans_lt (by norm_num)
+
+lemma sharpMenuConstant_six_five_lt_M20M9_cap :
+    sharpMenuConstant 6 5 < (826780355884399 / 500000000000000 : ℝ) :=
+  sharpMenuConstant_six_five_le_tightenM4.trans_lt (by norm_num)
+
+/-- Exact rational bracket using the audited symmetric six-action witness. -/
 theorem sharpMenuConstant_six_five_bracket_tightenM4 :
     SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue ≤ sharpMenuConstant 6 5 ∧
-      sharpMenuConstant 6 5 ≤ (4133901779142237 / 2500000000000000 : ℝ) :=
+      sharpMenuConstant 6 5 ≤ (826780355828489 / 500000000000000 : ℝ) :=
   ⟨SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue_le_sharpMenuConstant (by norm_num),
     sharpMenuConstant_six_five_le_tightenM4⟩
 
 lemma sharpMenuConstant_six_five_bracket_tightenM4_width :
-    0 < (4133901779142237 / 2500000000000000 : ℝ) -
+    0 < (826780355828489 / 500000000000000 : ℝ) -
         SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue ∧
-      (4133901779142237 / 2500000000000000 : ℝ) -
+      (826780355828489 / 500000000000000 : ℝ) -
         SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue < 1 / 8 := by
   constructor <;> norm_num [SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue]
 
-lemma sixFiveTightenM4AbsCap_lt_tightenM3 :
-    (4133901779142237 / 2500000000000000 : ℝ) <
-      82678035582848439 / 50000000000000000 := by
+lemma sharpMenuConstant_six_five_bracket_tightenM4_width_eq :
+    (826780355828489 / 500000000000000 : ℝ) -
+        SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue =
+      38908336478735953 / 388500000000000000 := by
+  norm_num [SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue]
+
+lemma sixFiveTightenM4AbsCap_lt_M22M3 :
+    (826780355828489 / 500000000000000 : ℝ) <
+      826780355828599 / 500000000000000 := by
   norm_num
 
-lemma sixFiveTightenM4_gap_tightenM3 :
-    (82678035582848439 / 50000000000000000 : ℝ) -
-        4133901779142237 / 2500000000000000 =
-      3699 / 50000000000000000 := by
+lemma sixFiveTightenM4_gap_M22M3 :
+    (826780355828599 / 500000000000000 : ℝ) -
+        826780355828489 / 500000000000000 =
+      11 / 50000000000000 := by
   norm_num
 
-theorem sharpMenuConstant_six_five_lt_tightenM3_cap :
-    sharpMenuConstant 6 5 < (82678035582848439 / 50000000000000000 : ℝ) :=
+lemma sharpMenuConstant_six_five_lt_M22M3_cap :
+    sharpMenuConstant 6 5 < (826780355828599 / 500000000000000 : ℝ) :=
   sharpMenuConstant_six_five_le_tightenM4.trans_lt (by norm_num)
-
-theorem sharpMenuConstant_six_five_bracket_tightenM4_again :
-    SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue ≤ sharpMenuConstant 6 5 ∧
-      sharpMenuConstant 6 5 ≤ (4133901779142237 / 2500000000000000 : ℝ) :=
-  ⟨SafeAgents.Rough.Cap4.SixFiveFirstM8.sixFiveWitnessValue_le_sharpMenuConstant (by norm_num),
-    sharpMenuConstant_six_five_le_tightenM4⟩
 
 end SafeAgents.Rough.Cap4.SixFiveTightenM4
