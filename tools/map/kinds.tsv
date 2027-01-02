@@ -154,6 +154,7 @@ Trial/AxiomPool/TradesLives	verdicts
 Trial/AxiomPool/Transfers	verdicts
 Trial/AxiomPool/TransfersLives	verdicts
 Trial/AxiomPool/TwoWorlds	tools		the counterexamples of Trades and KeepOpen
+Trial/CIRL/RoughJoinedStrands	verdicts		a small exact assistance-game model with beliefs about a robot learning a wish, power before and after, and the rule within limits
 Trial/CIRL/VersionsBelief	version		one discount and one factor for all labels
 Trial/CIRL/VersionsBeliefEx	example		two errors that cancel
 Trial/CIRL/VersionsBeliefOnly	version		the converse
@@ -462,6 +463,7 @@ Trial/Power/Axioms/Parallel	tools		its two claims hold emptily; the later form i
 Trial/Power/Axioms/RoughIndependentBitSoftWait	verdicts		mean wait under the one-shot soft rule for independent bits
 Trial/Power/Axioms/RoughIndependentBitRepeatedWait	verdicts		repeated soft choices: stationary hold-then-rechoose and finite-stock depletion bounds
 Trial/Power/Axioms/RoughSoftWaitRecurrence	verdicts		the exact backward recurrence of the repeated soft rule and the uniform bound on mean wait for beta < eta
+Trial/Power/Axioms/RoughSoftWaitObstruction	verdicts		the long-stay obstruction: unbounded mean wait over bits and horizons for s > 1 under a uniform contraction witness
 Trial/Power/Axioms/SumForm	verdicts
 Trial/Power/Axioms/TheoremCStock	verdicts		the least-loss plan of a stock, stated once: how long nothing is used (in rounds, in continuous time, and the limit between them) and how many bits are held back
 Trial/Power/Axioms/TwoRatesCycleAccountExact	verdicts		exactly when the accounts of what people have counted on are bounded on a finite graph: no round at a state reached with credit has a product above one, or the product one and a gain

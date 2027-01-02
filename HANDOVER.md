@@ -119,8 +119,11 @@ all lines up to 13:17 UTC are read, and the items above are changed accordingly)
 - `Trial/Rules/LedgerWalkExact.lean`: the exact fair-walk formula, the `√(n/2)` lower bound and the `1/(4√2)` two-person bound are merged (item 1).
 - `Trial/Rules/RoughMenuGeneralLeast.lean`: the general budget upper bound and the dominated-regime exact sequences; the reverse inequality and attainment remain open (item 1). `RoughMenuProfileLower.lean` is deleted, since `RoughFewActions.lean` has both halves.
 - Item 1 deletion: 690 `Trial/Rules/RoughCap*` and `LedgerTwoPersonWalk*` files are removed, keeping the six `RoughCapThree` files named in item 1; the names are in `Trial/REGISTER.md`, and `RoughMenuProfileLower.lean` is gone too.
+- Item 1 notes cleanup: the deleted-module log entries are removed from `notes/weighted-metric.md` and `notes/proposed-rule.md`, keeping the questions, formulas, tables and theorem names of Sections 7.4 and 10 (the stale walk claim is replaced by `LedgerWalkExact`).
 - `Trial/Power/Axioms/RoughIndependentBitSoftWait.lean` and `RoughIndependentBitRepeatedWait.lean`: the exact one-shot soft-rule mean wait, its strict bounds and unboundedness, plus stationary repeated-hold and finite-stock depletion formulas are merged; the full path-dependent stock remains open (item 2).
 - `Trial/Power/Axioms/RoughSoftWaitRecurrence.lean`: the exact backward recurrence of the repeated soft rule and the uniform bound on mean wait for `β < η` are merged; `β > η`, convergence/path-space, rule-within-limits and portions remain open (item 2).
+- `Trial/Power/Axioms/RoughSoftWaitObstruction.lean`: the long-stay obstruction (`exists_meanWait_gt_of_uniform_long`), unbounded mean wait over finite bits and horizons under the uniform contraction witness, is merged; the exponential scale and path-space convergence remain open (item 2).
+- `Trial/CIRL/RoughJoinedStrands.lean`: the small exact assistance-game model with beliefs about a robot learning a wish, the person's power before/after with right and wrong beliefs, the arbitrary-belief range theorem and the rule within limits with steerability and responsibility are merged, with `notes/example-mind.md` (item 3).
 
 ## Who works on what (2 January 2027, 13:17 UTC)
 
@@ -2648,6 +2651,13 @@ paper's `paperLP` on a pure trajectory is `roundL` for `ξ = 1/ζ`, `ρ = 1`).
   `R' ≥ (g/(2+g))(R+R^s)/(1+R^s)`, and the uniform `β < η` bound `meanWait_n ≤ 1/L^s`
   (`meanWait_independentBits_bounded`, `meanWait_rate_independentBits_bounded`); also documented in
   `notes/soft-wait-recurrence.md`.
+  `RoughSoftWaitObstruction.lean`: the long-stay obstruction `exists_meanWait_gt_of_uniform_long`,
+  with the iterated large-bit limit `tendsto_state_E` and geometric decay
+  `tendsto_limitR_of_uniform_long`; documented in `notes/soft-wait-obstruction.md`.
+  `Trial/CIRL/RoughJoinedStrands.lean`: the assistance-game model with beliefs about a robot
+  learning a wish, power before/after learning, arbitrary-belief range bounds and the rule within
+  limits with steerability and responsibility (`estimatedPower_bounds`, `limitedProb_danger_eq`,
+  `law_le_law_clean`); documented in `notes/example-mind.md`.
 `TwoRatesCandFeasibility.lean`: `roundCandV_plan_iff_threshold_le` (the no-ban candidate is
 feasible iff `a + g a^(θ+1) ≤ 1` for `K ≥ 2`), `not_roundCandV_plan_of_strict_ban`,
 `roundCandV_plan_one_of_strict_ban`, boundary and strict-ban examples;
