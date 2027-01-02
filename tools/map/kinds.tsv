@@ -1220,3 +1220,5 @@ Trial/Levels/BracketTreeRoot	verdicts		root tree-view identity and lower bound f
 Trial/Levels/FamilyCountAggregation	verdicts		macro-count aggregation over finite joined plays: boundedness iff well posed and nonnegative, value as supremum of finite cuts
 Trial/Power/Axioms/IndependentBitsOneDateGlobalCounterexample	verdicts		global one-date reduction false at theta=2: feasible split plan beats every oneDate plan for the actual infinite loss
 Trial/CIRL/HiddenWorldPath	verdicts		path-law value of the optimal finite-horizon hidden-belief rule and greatest fixed-procedure path-law value
+Trial/Mind/SatisficeMacroRelation	verdicts		macro soundness from an explicit one-sided micro/macro refinement relation, with feasibility inclusion and aspiration guarantee
+Trial/Rules/FleetPostHorizon	verdicts		finite WholeFleet.Delivered witness for harm occurring only after a one-turn terminal horizon

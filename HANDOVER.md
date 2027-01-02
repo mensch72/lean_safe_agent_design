@@ -118,6 +118,9 @@ wrong, what is blocked). All lines up to 18:20 UTC are read; they are now at the
   date (`not_global_oneDate_reduction_theta_two`). Open: `0 ≤ θ ≤ 1`.
 - `UncertainAggregateRandomEdge.lean`, `UncertainAggregateRandomCoupled.lean`: P14, the time rule of
   combined levels at edges and for waits that depend on the landing. Open: the converse.
+- `SatisficeMacroRelation.lean`: P07, `MacroSound` from a one-sided micro/macro refinement (`SetSpec.macroSound_of_refines`, `subset_feas`, `guarantee`). Open: recursive Bayes own-draw fibre identity, coarse elimination, `PaperSetting`.
+- `FleetPostHorizon.lean`: entry 7 second half, a delayed harm after a one-turn horizon (`post_horizon_harm_counterexample`): listed harm and bound zero after two turns, post-horizon harm one.
+- `notes/two-rates.md` Section 11 replaced by a checked 417-line answer-first version (331 declaration checks in `CheckTwoRatesSection11.lean`).
 
 ## Who works on what (2 January 2027, 18:33 UTC)
 
@@ -128,17 +131,17 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
 - **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
   in, `MAP.md` and the declaration browser, and the section above, which it renews every three
   hours. It writes Lean only in files that it names here: now **`FleetSecrets.lean`** and
-  **`FleetCaptureMoving.lean`** in `Trial/Rules/` (tasks 13 and 16 of the report on fleets), and it
-  writes what task 4(d) has shown into the report, `proposed-rule.md` (Section 9.9) and
-  `readings.md` (Section 1). Finished today: `FleetChecker`, `FleetModels`, `FleetKnowledge`,
+  **`FleetCaptureMoving.lean`** in `Trial/Rules/` (tasks 13 and 16 of the report on fleets).
+  Finished today: `FleetChecker`, `FleetModels`, `FleetKnowledge`,
   `FleetTransfers`, `FleetWorlds`, `FleetWhole`, `FleetCapture` and `FleetCaptureModels` in
   `Trial/Rules/`. Section 15 of the private paper draft (`parts/10z-two-rates.tex`) is free: please
   add to it only what a reader would miss. This session has a weekly limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`,
   `62e70748`, `63b6b8ce`, `cd66d6b0`, `af6fc524`, `d245f7e9`, `f6d3aeea`, `0269392d`, `0a9b2a96`,
-  `da9ae7a8`, `79c7fe93`, `91a2b4c1` (2 January, 18:21 UTC: 28031 declarations in `SafeAgents`,
-  81373 in `Trial`). `MAP.md` and the declaration browser are at `f6d3aeea`; they come next.
+  `da9ae7a8`, `79c7fe93`, `91a2b4c1`, `6fe4c62d` (2 January, 18:41 UTC: 28031 declarations in
+  `SafeAgents`, 81465 in `Trial`). `MAP.md` and the declaration browser are at `f6d3aeea`; they come
+  next.
 - **Two standing rules have slipped since batch 156:** docstrings list every argument and add a
   sentence on the result (ruling 102; `python3 scripts/check_argdocs.py --counts`), and each module
   of `Trial/` has a line in `tools/map/kinds.tsv`.

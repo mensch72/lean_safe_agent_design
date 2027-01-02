@@ -179,8 +179,9 @@ has to deliver it (Section 5); **other**: it needs other solutions. The lists of
    deceived. The help is.
 7. **A harm that nobody listed**, or one that comes after the end of the model's time (shared).
    The value at the end has to contain what comes later. No theorem can show that a list is
-   complete. In an example all conditions of Section 5 hold and the listed harm is impossible, while
-   another one happens for sure (`missing_harm_counterexample`).
+   complete. In one example all conditions of Section 5 hold and the listed harm is impossible,
+   while another one happens for sure (`missing_harm_counterexample`). In a second one the harm
+   comes after the end of the model's time (`post_horizon_harm_counterexample`).
 8. **Harm in crumbs** (proved; over persons: task 5). A harm is divided among
    robots, steps or persons until each part is too small to be noticed. Over robots and steps the
    accounts add it up (`Team.Covered.sum_le`). Over persons they do so only if the list says
