@@ -2650,6 +2650,32 @@ allowances, plus `n·(2·∑_i δ_i + δ')`, where `δ'` is the error of the mod
 made (`Team.Affords.harm_world`). With a table of its own for each robot there is no such bound
 (`Pile.own_tables_fail`, Section 9.8).
 
+**If nobody can look into the robots** (`Trial/Rules/FleetChecker.lean`, `FleetModels.lean`;
+2 January 2027; `notes/fleet-failure-modes.md`, task 1). A robot may have been trained, and then
+nobody knows what it is after. So let a black box propose the actions of all robots. It may remember
+anything, draw common lots and aim at the harm. Between it and each robot stands a small program,
+the *checker* (`Prices.check`). It knows a price of each action for each limit, and what is left in
+the accounts of its robot. If the robot can pay for the proposed action, the checker lets it pass
+and subtracts the prices. Otherwise the robot does its part of the plan, which is free.
+
+* *The promise* (`Prices.Tested.harm_le`). After any number of turns each harm is at most as likely
+  as its table says at the start, plus the sum of the allowances. Three things are needed. The table
+  is at least as high as the harm. An allowed joint action raises its mean by at most the sum of the
+  prices, for each law on a list of candidates. And what really follows has a mixture of the
+  candidates as its law, for each past and given all that the black box knows. The first two can be
+  tested by a program (`Prices.Tested`), and nothing weaker than this test will do
+  (`Prices.tested_of_promise`).
+* *On a hierarchy of models* (`Team.Covers.harm_le`). Several models may be right. The table is the
+  chance of the harm under the plan if in each step the worst of them holds
+  (`OpenHier.worstPlanned`), and a price is at least the share (`Team.share`) of the robot for this
+  table. So there is no error term that grows with the number of steps. In its place the table and
+  the prices are higher, the more the candidates differ.
+* *Checkers that fail* with at most the chance `ε` in each turn add `ε` for each robot and each
+  turn (`Fleet.Lawful.harm_le_of_slips`), and only `ε·B` if a wrong action can raise the table by
+  at most `B` (`Fleet.Lawful.harm_le_of_small_slips`).
+* *Not for power.* A checker of actions promises nothing about the power of persons, for the reason
+  above (`Doors.actions_are_free`, `Doors.power_is_gone`). For that it has to draw the lots itself.
+
 *What this does not give.* The promise is as good as the plan: where the plan does harm, the robot
 may do as much. Except for the complete rule, what speaks for another action than the one of the
 plan has to be bounded, by `U`. And several robots need a common plan. Their models may differ, but

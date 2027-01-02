@@ -29,6 +29,7 @@ condition is false, or the limits do not measure what matters.
 
 1. The part of a robot that proposes actions follows other aims, or knows more than the part that
    checks them. Each bit that it knows and the checker does not can double the harm (tasks 1, 2).
+   Task 1 is done: other aims alone do no harm beyond the allowances.
 2. People come to depend on the fleet. Then the limit on power itself speaks against a stop order
    (task 3).
 3. The fleet gives a small group the means to rule over everybody else, or it gathers such means
@@ -78,6 +79,7 @@ All **[Lean]**. `A_ij` is the allowance of robot `i` in the account `j`.
 | *Beside robots without limits* that can make a number worse by at most σ per choice: σ for each choice to come. | `Team.beside` |
 | *Rough models* with errors `δ_i` and a common table with the error `δ'` add `n (2 ∑_i δ_i + δ')` in `n` steps. With a table of its own for each robot there is no such bound. | `Team.Affords.harm_world`; `Pile.own_tables_fail` |
 | *Any table will do* that passes a local check in each situation. It need not come from the robot's model. | `OpenHier.KeepsAccount.endMem_le` |
+| *A black box may propose the actions,* with any memory, aims and common lots, if a small program checks each of them against the accounts. The world may be any mixture of several candidate models. There is no error term. | `Prices.Tested.harm_le`, `Team.Covers.harm_le` |
 | *Day after day* one allowance is enough, if the accounts are carried over. With constant strengths of the limits no promise lasts. | `Series.Fine.happens_le`; `Vase.no_promise` |
 | *People can rely on it.* A robot that tosses a coin between two equally good doors has to pay for the toss. Otherwise nearly all power could go. | `Doors.toss_costs`; `Doors.power_is_gone` |
 
@@ -163,7 +165,9 @@ opens new ways to fail.
 21. **Words change their meaning** (task 2 in part; shared). "Harm" on the level of one robot is not
     the same set of situations as on the level of another.
 22. **The checker knows less than the robot** (task 2). What the robots tell each other does not
-    reach the part that checks them. Then harm hides in the averages of the checker.
+    reach the part that checks them. Then harm hides in the averages of the checker. In the theorem
+    of task 1 this is the only thing that is asked about the part that proposes: the candidates have
+    to contain the law of what follows *given all that it knows*.
 23. **Everybody tries it once** (proved; task 6 in part). A thousand robots each try the same risky
     thing because nobody passes on the result. Each trial is paid for, but one would have been
     enough.
@@ -188,9 +192,10 @@ opens new ways to fail.
     penalties grow. For one such act in a hundred years they have to exceed the gain by 40. Constant
     strengths do not keep a promise for ever, accounts do.
 31. **Robots without limits beside them** (proved, `Team.beside`; shared).
-32. **Robots conspire** (task 1). The theorems ask nothing about why a robot chooses what it
-    chooses. But they assume that the robots draw their lots separately, and that none of them knows
-    more than the model says.
+32. **Robots conspire** (proved for listed harms, `Prices.Tested.harm_le`; task 2 for what they
+    know). The theorems ask nothing about why a robot chooses what it chooses. For harms they may
+    also draw their lots together. What they all know must not be more than the model says. For the
+    power of persons separate lots are still assumed, and there the lots themselves have a price.
 
 ### 4.5 The fleet cannot be steered
 
@@ -224,7 +229,8 @@ opens new ways to fail.
 
 ### 4.7 What is built is not what the theorems describe
 
-43. **The robot has learnt other aims** (other; task 1 makes it matter less).
+43. **The robot has learnt other aims** (proved for listed harms: with checkers it then does at most
+    what its accounts pay for, `Team.Covers.harm_le`; other for the rest).
 44. **It computes only roughly** (shared).
 45. **Somebody attacks it**: its accounts, its tables, its orders (other). Tasks 6 and 7 say how
     many forged ones can be borne, and task 4(d) bounds the damage that captured robots can do.
@@ -245,7 +251,7 @@ in this year beyond that of the plan. Then the theorems say:
 
 | condition | what has to be delivered | how good | by whom or what | does a failure show? |
 |---|---|---|---|---|
-| C5 | robots that follow the rule | a slip with at most the chance 10⁻¹² per choice | a small checker with a proof (task 1); hardware; training and interpretability for the rest | not in tests: 95 % confidence takes 3·10¹² trials without a slip |
+| C5 | robots that follow the rule | a slip with at most the chance 10⁻¹² per choice, or, if a single action can raise the chance of the disaster by at most `B`, with at most the chance `10⁻¹²/B` | a small checker with a proof (task 1, done); hardware; robots that each reach little; training and interpretability for the rest | not in tests: 95 % confidence takes 3·10¹² trials without a slip. With `B = 10⁻⁶` it takes 3·10⁶, which can be done |
 | C3, C4, C7 | models, tables, sensors | with errors δ: below 5·10⁻¹³ per step and robot. Nobody has such a model. With candidates: in each step the world has to be one of the models on a list, and then there is no error term | validation with data that the fleet has not made itself; several teams; margins; "stop if all candidates fail" | partly |
 | C2 | the list of harms, and the same meaning for all robots | no number | public debate, audits, reports of incidents | **no** |
 | C6 | every robot, copy and helper has an account | the part of the allowances that is outside the register | law; identities for robots; markets for agents with audits (Tomašev et al. 2025) | partly |
@@ -256,10 +262,11 @@ in this year beyond that of the plan. Then the theorems say:
 | — | others who have no limits | at most σ per choice | law, treaties, liability | yes |
 | C10 | persons, weights, allowances, overseers | **[normative]** | legitimate politics | — |
 
-*How the numbers come about.* A slip: `0.001/(10⁴·10⁵)`. The error δ: the term in Section 3 is
-`n·2·∑_i δ_i`, that is `10⁵·2·10⁴·δ`. The trials: who has seen no slip in `m` trials can say with
-95 % confidence only that the chance is below `3/m` (Hanley and Lippman-Hand 1983). Kalra and
-Paddock (2016) draw the same conclusion for cars that drive themselves.
+*How the numbers come about.* A slip: `0.001/(10⁴·10⁵)`; with a small reach the theorem is
+`Fleet.Lawful.harm_le_of_small_slips`. The error δ: the term in Section 3 is `n·2·∑_i δ_i`, that is
+`10⁵·2·10⁴·δ`. The trials: who has seen no slip in `m` trials can say with 95 % confidence only
+that the chance is below `3/m` (Hanley and Lippman-Hand 1983). Kalra and Paddock (2016) draw the
+same conclusion for cars that drive themselves.
 
 The failures that do not show are the dangerous ones: a harm that is missing on the list, and a
 common cause. For them there is no alarm in the data.
@@ -269,7 +276,9 @@ common cause. For them there is no alarm in the data.
 1. **For a large fleet precision cannot carry safety, structure can.** An error term that grows with
    robots times steps asks for models that nobody has. What helps is a checker that is small enough
    to be proved right, prices that hold for every candidate model, robots that each reach few
-   people, and groups of robots that do not share their errors.
+   people, and groups of robots that do not share their errors. A small reach of each single action
+   also makes the checker testable: then a slip costs little, and it may be as frequent as tests can
+   exclude (Section 5, first row).
 2. **"Off" is a special plan.** Each robot knows its part without an agreement. The limits measured
    from it cannot be excused by what the robots do themselves, a stop order costs nothing, and
    nobody gets stuck. Its price: such a limit never asks a robot to save anybody **[normative]**. If
@@ -320,6 +329,22 @@ draw the lot itself, since there the lottery is what costs (`Doors.toss_costs`).
 *Done when* theorem and program are in one file, an example runs, and a page lists what is still to
 be trusted: the tables, the sight, the plan, the checker. *Known ideas:* Sha (2001), Prajna et al.
 (2007), Žikelić et al. (2023), Greenblatt et al. (2024).
+
+**Done, [Lean]:** `Trial/Rules/FleetChecker.lean` and `Trial/Rules/FleetModels.lean`.
+
+- *The programs.* `Prices.check` is the checker. `Prices.Tested` is a test of prices and tables
+  against a list of candidate laws, which a computer can carry out.
+- *The promise* for every black box: `Prices.Tested.harm_le`; for tables with real numbers
+  `Prices.guard_le`. Nothing weaker than the test will do (`Prices.tested_of_promise`), and the
+  bound is attained (`Crew.attained`).
+- *With the models of this project:* `Team.Covers.harm_le`. The table is the chance of the harm
+  under the plan if in each step the worst candidate holds. It does not exaggerate
+  (`Team.planned_attained`), and rational prices for it exist (`Team.exists_covers`).
+- *Checkers that fail* with at most the chance `ε`: `Fleet.Lawful.harm_le_of_slips`. If a wrong
+  action can raise the table by at most `B`, a slip costs only `ε·B`
+  (`Fleet.Lawful.harm_le_of_small_slips`).
+- *What is still to be trusted* stands at the head of the first file: the candidates, the sight, the
+  list of harms and the plan, that nothing goes past the checkers, and that all robots have one.
 
 ### Task 2. What the checker does not know
 
