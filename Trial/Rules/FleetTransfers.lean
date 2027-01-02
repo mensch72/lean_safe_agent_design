@@ -268,11 +268,24 @@ end Fleet
 
 The result is a type with three kinds of steps. -/
 inductive Books.Step (Rb J : Type) where
-  /-- robot `i` sends the part `x` of its accounts to robot `k` -/
+  /-- Robot `i` sends the part `x` of its accounts to robot `k`.
+
+  * `i`, `k`: the robots
+  * `x`: the part for each limit
+
+  The result is a step. -/
   | send (i k : Rb) (x : J → ℚ)
-  /-- the message with the number `n` arrives -/
+  /-- A message arrives.
+
+  * `n`: its number
+
+  The result is a step. -/
   | arrive (n : ℕ)
-  /-- the message with the number `n` gets lost -/
+  /-- A message gets lost.
+
+  * `n`: its number
+
+  The result is a step. -/
   | lose (n : ℕ)
 
 /-- **Books with messages that are on their way.**
@@ -753,9 +766,8 @@ built are right.
 * `A`: the allowance of each robot
 * `g`, `s`: the number of the robot in charge, and the situation
 * `y`: what the robots do, with the number of the robot in charge after that
-* `i`: a robot that has been built
 
-The result is a statement with three parts. -/
+The result is a statement with three parts for each robot `i` that has been built. -/
 theorem right (A : ℚ) (g : ℕ) (s : Bool) : ∀ y ∈ ((fleet A).acts g s).support, ∀ i ≤ g,
       (prices A).Right s i ((fleet A).acc g i) ((fleet A).acc y.1 i) (y.2 i) := by
   intro y hy i hi

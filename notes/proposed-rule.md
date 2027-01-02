@@ -2719,6 +2719,33 @@ not taken over. So the fleet does not become more dangerous with time.
 `Wait.harm_sure` (`FleetCapture.lean`); `Team.CoversAgainst.harm_le`, `Team.seized_attained`,
 `Team.worstSeized_first_day`, `Team.worstSeized_le_sum` (`FleetCaptureModels.lean`).
 
+**What robots keep secret (task 13 of the same report).** *Question.* What a robot does may depend
+on something that people do not know, for example on what its principal wants. Do the accounts for
+the power of people see what this costs them?
+
+*Answer.* No. By plan a robot always opens the same one of `k` doors, with equally much behind each.
+Now it opens the one that its principal wants. For each single wish a neighbour has exactly what the
+plan gives them, so nothing is paid. But the neighbour does not know the wish and can count on each
+door only with the chance `1/k`. This costs up to `(1 − 1/ζ) log₂ k` bits. In general a secret costs
+each person at most `(1 − 1/ζ) H` bits more than the accounts allow, with the entropy `H` of what
+the person does not know. This bound is reached, up to any small number, for every `ζ > 1` and all
+chances of the secret.
+
+*Two other ways to pay*, with which the promise holds in full:
+
+* *For the lottery that people see:* the mean of the robot's lotteries over all values of the
+  secret, each as likely as the person holds it after what has happened. Somebody has to compute
+  these beliefs.
+* *For the waypoint that suffers most:* the greatest share that the lottery takes from the chance of
+  any single one. Then a person loses at most `log₂(1/(1 − A_h))` bits, whatever the secret is and
+  whatever they believe, also if each robot has an account and a secret of its own. But who blocks a
+  single way completely pays the whole account.
+
+*Theorems:* `OpenHier.bits_secretV_ge`, `SecretDoors.accounts_do_not_see_it`,
+`SecretDoors.entropy_is_needed`, `Team.Affords.secret_bits_ge` (`Trial/Rules/FleetSecrets.lean`);
+`OpenHier.KeepsSeen.person_ge`, `OpenHier.KeepsLot.secret_ge`, `Team.Affords.secret_chances`
+(`FleetSecretsPaid.lean`).
+
 **Births and deaths** (`Trial/Rules/HierOwed.lean`, `HierBirthsReal.lean`; batch 143). The account
 of a person is silent before the birth: nothing can be taken from somebody who has no waypoint yet
 (`OpenHier.personLoss_unborn`). From the birth on the promise holds as for everybody else, also if

@@ -1826,6 +1826,8 @@ import Trial.Rules.FleetMissingHarms
 import Trial.Rules.FleetModels
 import Trial.Rules.FleetOff
 import Trial.Rules.FleetPostHorizon
+import Trial.Rules.FleetSecrets
+import Trial.Rules.FleetSecretsPaid
 import Trial.Rules.FleetSharing
 import Trial.Rules.FleetTransfers
 import Trial.Rules.FleetWhole

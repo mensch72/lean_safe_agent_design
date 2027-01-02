@@ -62,8 +62,11 @@ orders cannot be forged, and who sets the allowances and oversees the overseers.
 how good each of these has to be (Section 5).
 
 **What to do.** Twelve tasks with exact statements (Section 7) are done. A second round of seven
-tasks follows there. Among them: what a robot keeps secret costs people power; an alarm that turns
-any error of a model into either a warning or little harm; what the limits cost.
+tasks follows there, and three of them are done. What robots keep secret costs people power, and the
+accounts do not notice it, unless each robot pays for the goal that suffers most (task 13). Models
+that are right for the behaviour they cause (task 15), and what the limits cost in help (task 17).
+Open are an alarm that turns any error of a model into either a warning or little harm (task 14), an
+attacker who moves (task 16), wishes that change (task 18) and trials in stages (task 19).
 
 ## 2. The conditions of the theorems
 
@@ -127,6 +130,7 @@ stand with the tasks in Section 7.
 | *Power that a group could take.* Let each robot pay its greatest charge over all that the group may do, on a finite list. Then, whatever the group does, each person keeps the share `1 − ∑_i A_ih` of what they would have under the plan with the same conduct of the group. | `person_ge_all_conduct`; with a share for the worst case: `mixedValue_ge` |
 | *Robots that somebody takes over,* at any moment and by what has happened so far. With the usual accounts the harm can then be sure, though nobody has paid anything. Let each robot also pay for what it adds to a second number: the chance of the harm if somebody takes over robots in the worst way, now or later, while all others keep to the plan. Then the harm is at most as likely as this number says on the first day, plus the allowances of the robots that were not taken over. | `Trap.cheap_harm`; `Prices.TestedAgainst.harm_le`, `Team.CoversAgainst.harm_le` |
 | *Who waits can do more.* If it is not known beforehand which robots will be taken over, this number can be greater than what any of the possible sets can do from the first day on, but at most as many times as there are largest sets. | `Wait.harm_sure`; `Team.worstSeized_le_sum`, `Team.worstSeized_first_day` |
+| *Secrets.* All that the robots do may depend on something that people do not know. This costs a person at most `(1 − 1/ζ) H` bits of power more than the accounts allow, with the entropy `H` of what they do not know, and the accounts do not notice it. The loss does not arise if the robots pay for the lottery that people see, or for the goal that suffers most. | `bits_secretV_ge`, `SecretDoors.accounts_do_not_see_it`; `KeepsSeen.person_ge`, `Team.Affords.secret_chances` |
 
 ### 3.5 Steering
 
@@ -253,11 +257,12 @@ opens new ways to fail.
 23. **Everybody tries it once** (proved; trials in stages: task 19). A thousand robots each try the
     same risky thing because nobody passes on the result. Each trial is paid for, but one would have
     been enough.
-24. **Talk that nobody can follow, and knowledge about people** (other; tasks 4 and 13 in part).
-    Whoever knows what I want can block me. If what a group could do with such knowledge is on the
-    list of its conducts, entry 2 covers it. What a robot keeps secret also makes people less sure
-    of what they can reach, and that costs them power (task 13). Nothing is proved about messages
-    that overseers cannot read.
+24. **Talk that nobody can follow, and knowledge about people** (in part proved, tasks 4 and 13;
+    else other). Whoever knows what I want can block me. If what a group could do with such
+    knowledge is on the list of its conducts, entry 2 covers it. What robots keep secret also makes
+    people less sure of what they can reach. Each secret bit costs them at most `1 − 1/ζ` bits of
+    power, but the accounts do not notice it, unless each robot pays for the goal that suffers most
+    (task 13). Nothing is proved about messages that overseers cannot read.
 
 ### 4.4 Many robots act at once
 
@@ -924,6 +929,40 @@ other bound is convexity.
 
 *Build on* `OpenHier.realV`, `Trial/Rules/HierUnreliable.lean` (the two doors), `FleetChecker.lean`.
 *File:* `Trial/Rules/FleetSecrets.lean`.
+
+**Done, [Lean]:** `Trial/Rules/FleetSecrets.lean`, `FleetSecretsPaid.lean`. The two bounds hold as
+stated (`OpenHier.secretV_ge`, `OpenHier.secretV_le`). Three more things came out.
+
+*What counts is how uncertain people are, not how many values the secret can have.* Let `P_w` be a
+person's power if they know `w`. Without knowing it their power is at least the mean of the `P_w`
+minus `(1 − 1/ζ) H(μ)`, where `H` is the entropy (`OpenHier.bits_secretV_ge`). For every `μ` and
+every `ζ > 1` there is an example that comes as near to this bound as one likes
+(`SecretDoors.entropy_is_needed`). So privacy has a price that others pay: each bit that a robot
+keeps to itself about its principal costs each neighbour up to `1 − 1/ζ` bits.
+
+*The accounts do not notice it.* By plan a robot always opens the same one of four doors, with
+equally much behind each. Now it opens the one that its principal wants. For each single wish a
+neighbour has exactly what the plan gives them, so the robot pays nothing. But the neighbour does
+not know the wish, can count on each door only with the chance 1/4, and loses up to 1 bit for
+`ζ = 2` (`SecretDoors.accounts_do_not_see_it`). For a fleet that keeps its accounts for each `w`, up
+to `(1 − 1/ζ) H(μ)` bits come on top of what the accounts allow, for each person and for the power
+of all (`Team.Affords.secret_bits_ge`, `Team.Affords.secretP_ge`).
+
+*Two ways to close the gap.* (a) The robot pays for the lottery that people see: the mean of its
+lotteries over all `w`, each as likely as people hold it at this moment. Then the promise holds in
+full (`OpenHier.KeepsSeen.person_ge`). But somebody has to follow what people believe. (b) The robot
+pays the greatest share that it takes from the chance of any single waypoint. Then a person loses at
+most `log₂(1/(1 − A))` bits, whatever the robots keep secret and whatever the person believes about
+it (`OpenHier.KeepsLot.secret_ge`). This also works if each robot has an account and a secret of its
+own (`Team.Affords.secret_chances`, `Team.Affords.secretP_chances`). It is strict: who blocks a
+single way completely pays the whole account.
+
+*To tell people something about `w`* at the start never lowers the mean of `V`
+(`OpenHier.secretV_told`).
+
+*Not covered:* people who would choose other means if they knew more (then a secret bit can cost a
+whole bit, but not more **[by hand]**); long-term power; way (a) with a separate account for each
+robot.
 
 ### Task 14. An alarm, or little harm
 
