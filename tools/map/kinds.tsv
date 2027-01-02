@@ -1200,3 +1200,4 @@ Trial/Rules/FleetMissingHarms	verdicts		listed-harm promise can miss a certain u
 Trial/Analyst/VersionsWeightError	version		waiting weights that differ along an interpretation map: WeightGapAt and a linear-metric error bound by the mean met sum, with mean move-law identity and nonnegativity
 Trial/Power/Axioms/RoughSoftWaitStationary	verdicts		horizon-first stationary continuation equations of the repeated soft rule and two-sided scalar wait-scale bounds, without convergence or limitE identification
 Trial/Levels/BracketInfo	verdicts		likelihood optima on information states: one-sided gamma and mu bounds, agreement under InfoSeparates, and a finite strict-gap example
+Trial/Mind/RecallNotEnough	verdicts		PerfectRecall alone does not make the posterior independent of the own policy: blind one-move route I counterexample with legal lifted policies

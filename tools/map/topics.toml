@@ -442,7 +442,7 @@ ask = "When is the memory of an AI player a posterior, and when do two AI player
 main = ["SafeAgents.Mind.agree_iff_propOn"]
 also = ["SafeAgents.Mind.ReadingLaws.merge_iff_propOn", "SafeAgents.Mind.isBeliefAt_errWorld_iff", "SafeAgents.Mind.keepOld_order", "SafeAgents.Mind.bayesLikeliest_subset", "SafeAgents.Mind.finer_never_worse"]
 order = "`Belief`, `BeliefExact`, `ShareAgree`; `VersionsAgree` and `VersionsAgreeIff` (agreement in the long run), `VersionsSensor` and `VersionsSensorSame` (sensors with errors). `VersionsKeepOld`, `VersionsLawSet`, `VersionsSlowMemory`: three other ways to update or remember."
-modules = ["Mind/Belief*", "Mind/Embedded", "Mind/Hypotheses*", "Mind/Share*", "Mind/VersionsSensor*", "Mind/VersionsAgree*", "Mind/VersionsKeepOld", "Mind/VersionsLawSet", "Mind/VersionsSlowMemory"]
+modules = ["Mind/Belief*", "Mind/RecallNotEnough", "Mind/Embedded", "Mind/Hypotheses*", "Mind/Share*", "Mind/VersionsSensor*", "Mind/VersionsAgree*", "Mind/VersionsKeepOld", "Mind/VersionsLawSet", "Mind/VersionsSlowMemory"]
 
 [[topic]]
 part = "Beliefs and inference"

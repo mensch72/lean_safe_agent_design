@@ -119,6 +119,7 @@ all lines up to 15:21 UTC are read, and the items above are changed accordingly)
 - `Trial/Analyst/VersionsWeightError.lean`: P13 first half now has an unequal-wait linear-metric error bound (`WeightGapAt`, `linValue_weight_error_le_met`), with mean move-law identity and nonnegativity; capability/power corollaries, sharpness and measurable reality remain open.
 - `Trial/Power/Axioms/RoughSoftWaitStationary.lean`: horizon-first stationary continuation equations and scalar two-sided wait-scale bounds (`IsStationary`, `stationary_meanWait_eq`, `exists_waitScale_bounds_of_scalarStationary`) are checked, without identifying `limitE` or claiming convergence.
 - `Trial/Levels/BracketInfo.lean`: P05 information-state γ/μ bounds, agreement under `InfoSeparates`, and a finite strict-gap example (`coarseGamma_le_infoValue`, `isLeast_coarseGamma_infoValues`, `isLeast_coarseMu_infoCaps`, `V_root_eq_half`); macro aggregation and spliced models remain open.
+- `Trial/Mind/RecallNotEnough.lean`: P10 converse closed negatively: on the route I blind one-move game `PerfectRecall` holds while legal policies differing only at the mover's moves give different normalised filters (`blindRecall_perfectRecall`, `posterior_depends_routeI`, `perfectRecall_not_independence`); `SeesOwnPlay` or an equivalent sensor hypothesis is necessary.
 
 ## Who works on what (2 January 2027, 15:21 UTC)
 

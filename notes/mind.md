@@ -310,9 +310,13 @@ The filter of Section 2.2 takes a state policy of the whole form, the AI player'
   non-zero mass at o shares. This bears on the hypothetical policies of decision 13.
 - Without `SeesOwnPlay` the conclusion fails: `Forgetful`.
 - On route I, with the view as the memory shown to r, `SeesOwnPlay` gives the core's
-  `PerfectRecall z₀ r` (`perfectRecall_of_recordsView`). The converse direction, the same
-  independence at r's decision points from the core's `PerfectRecall` alone, with the label as
-  what is conditioned on, is the classical statement; it is not in the trial (task 5.2).
+  `PerfectRecall z₀ r` (`perfectRecall_of_recordsView`). The converse fails: on the blind
+  one-move game of `Forgetful`, the route I form with the view as memory still has the core's
+  `PerfectRecall` from the empty-memory start (`blindRecall_perfectRecall`), the lifted policies
+  `polEven` and `polLeft` are legal, differ only at the mover's moves and both give the blind
+  reading mass one, but their normalised filters differ (`posterior_depends_routeI`,
+  `perfectRecall_not_independence`, `Trial/Mind/RecallNotEnough.lean`). Thus a sensor hypothesis
+  such as `SeesOwnPlay`, or an equivalent one, is necessary.
 
 ### 2.7 Hypotheses ϑ, and the example for L14
 
@@ -694,6 +698,7 @@ row the form is well formed and the policy is a policy at every draw.
 | `fwd_factor` | `BeliefFactor.lean` | the sensor shows r its own play (`SeesOwnPlay`); the memory is written from the readings (`MemoryOf`); r's policy reads the memory and r's information only; the start belief lies within one memory |
 | `posterior_update` | `BeliefFactor.lean` | those of `fwd_factor` for two policies that differ at r's moves only and both give the readings a mass that is not 0 |
 | `perfectRecall_of_recordsView` | `BeliefRecall.lean` | the memory is the view, shown to r, and `SeesOwnPlay` |
+| `perfectRecall_not_independence` | `RecallNotEnough.lean` | blind one-move game on route I: `PerfectRecall` and legal own-policy alternatives hold, but the normalised posterior depends on the mover's policy |
 
 `Filter.history_exact` is the case of `Filter.exact` in which the memory is the list of readings.
 In both the behaviour reads the world state, not the memory. If r's rule reads its belief, the
@@ -702,8 +707,10 @@ an input (`ownInput_bayes_isBeliefAt`, `InferenceBayes.lean`), or if r's self-mo
 every action that the rule plays (`bayes_isBeliefAt_of_self`, `InferenceSelf.lean`).
 The Markov property of the state with the memory (task 5.1) is `pathLawHist_withMind` and
 `pathLawHist_eq_of_memAfter_eq` (`BeliefMarkov.lean`), for any semiring of weights and without the
-rank law. Not in the trial: that the belief at r's decision points does not depend on r's own
-policy under the core's `PerfectRecall` alone (Section 2.6, last point).
+rank law. The converse of the recall implication is false: on the blind one-move game of
+`Forgetful`, the route I form has the core's `PerfectRecall` from the empty-memory start while
+the normalised filter still depends on the mover's own policy (`perfectRecall_not_independence`,
+`Trial/Mind/RecallNotEnough.lean`; Section 2.6, last point).
 
 ### Updating rules (ruling 54; it supersedes Section 7.2 for M1 and M2)
 

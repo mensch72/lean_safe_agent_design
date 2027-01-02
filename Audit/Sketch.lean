@@ -426,6 +426,7 @@ import Trial.Mind.InferenceRealHuman
 import Trial.Mind.InferenceRule
 import Trial.Mind.InferenceSelf
 import Trial.Mind.InferenceTower
+import Trial.Mind.RecallNotEnough
 import Trial.Mind.Satisfice
 import Trial.Mind.SatisficeEx
 import Trial.Mind.SatisficeLength
