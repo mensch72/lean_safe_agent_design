@@ -54,9 +54,19 @@ another point. Please name in each commit message the item below, or the open po
 2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
    (`notes/two-rates.md`, end of Section 4). Lean has only the cost of a delay and the best date in
    a simplified loss.
-   * *The claims by hand:* with many bits the least-loss plan allows nothing at first and everything
-     on one date; the wait grows in proportion to the bits for all rates, so no rates meet Axiom B;
-     use in portions does not help.
+   * **Correction (13:15 UTC):** until now this item said that the least-loss plan always uses all
+     bits on one date and that use in portions does not help. That is false for `η > ζ`. With
+     `a = 1/4`, `g = 1/3`, `η = 2ζ`, four bits and two stays, the loss is `317/900` or `652/2025` if
+     all bits are used on one date, and `11/36` with two bits in each stay. For `η ≤ ζ` no plan in
+     portions was better in some 7000 random cases (`tools/rates/bits_portions.py`), but there is no
+     proof.
+   * *What holds for all `η` and `ζ`* (by hand, in the note; the older session proves it today in
+     `Trial/Power/Axioms/IndependentBitsWait.lean`): in every least-loss plan at most
+     `(ζ ω_H + ω_r ζ/η) t/ln 2 + c` bits are used before the time `t`, where `c` does not depend on
+     the number of bits. So the mean wait grows in proportion to the bits, and no rates meet
+     Axiom B.
+   * *For the swarm, if it goes quickly:* for `η ≤ ζ` all bits are best used on one date. By hand
+     only for two neighbouring stays. Do not spend more than a few hours on it.
    * *The soft rule of the robot on such a stock:* how long do people wait on average as the bits
      grow?
    * *Which change of the rule makes the wait independent of the bits?* The account of what people
@@ -108,8 +118,8 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   of the section above.
 - **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
   in, `MAP.md` and the declaration browser, and the section above. It writes Lean only in files that
-  it names here; today these are `Trial/Rules/RoughFewActions.lean` and `RoughFewActionsLog.lean`.
-  It has a weekly limit, the swarm has none.
+  it names here; today these are `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean` and
+  `Trial/Power/Axioms/IndependentBitsWait.lean`. It has a weekly limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`
   (2 January, 12:00 UTC: 28031 declarations in `SafeAgents`, 113250 in `Trial`). `MAP.md` and the

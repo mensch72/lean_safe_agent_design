@@ -162,15 +162,35 @@ differently **[by hand; numbers: `tools/rates/bits.py`]**:
   For `ζ = 2` and `ω_H` = 1 % a year, 1000 bits in 100 years count as 997 bits today.
   [Lean, the factor: `delay_cost_bits` in `TwoRates.lean`: `e^(−ζ ω_H d) · 2^b = 1` iff
   `b = ζ ω_H d / ln 2`.]
-* *The wait grows in proportion to the number of bits, for all rates.* If people use what they may
-  use, the least-loss plan allows nothing at first and then everything on one date, after the time
+* *The wait grows in proportion to the number of bits, for all rates.* Suppose people use what they
+  may use, and everything becomes free on one date. Then the best date is after the time
   `(θ b ln 2 + ln(1 + ω_r/(η ω_H))) / (ω_r + η ω_H)`. For `η = ζ = 2` and two rates of 1 % a year
-  these are 245, 2324 and 23118 years for 10, 100 and 1000 bits. So no rates meet Axiom B. Use in
-  portions does not help here: a part that is used earlier raises the power at no moment and lowers
-  it from then on until the last date.
-* *Levelling off.* If the bits level off with the amount that is used at a time, the use at the end
-  is spread out, after a ban that still grows with the total. If they level off in all, at `b̄`
-  bits, the wait is the one for `b̄` bits.
+  these are 245, 2324 and 23118 years for 10, 100 and 1000 bits. So no rates meet Axiom B.
+* *Use in portions* **[corrected on 2 January 2027; numbers: `tools/rates/bits_portions.py`]**. An
+  earlier version said that portions never help. That is wrong: a part that is used earlier lowers
+  the power from then on until the last date, but it raises the power before.
+  * For `η ≤ ζ` one date seems to be best **[computed]**: no plan in portions was better in some
+    7000 random cases. **[by hand]** The bits of two neighbouring stays are best used in one of the
+    two, whatever happens in the other stays. (Let `x` be the factor of the first of them, `c` the
+    product of both factors, and `V` the count after both. In the variable `u = x/(x + a c V)` every
+    term of the loss is concave.)
+  * For `η > ζ` portions can be better. With `a = 1/4`, `g = 1/3`, `η = 2ζ`, four bits and two
+    stays, the loss is `317/900` or `652/2025` if all bits are used in the first or in the second
+    stay, and `11/36` with two bits in each. With many bits the best plan uses them about evenly
+    until about the same last date. For `a = 0.8`, `g = 0.9`, `η = 2ζ` and 32 bits half of them are
+    used by stay 49, and the best single date is stay 79.
+  * *For all `η` and `ζ` the bits are used at most at a constant rate* **[by hand]**. In every plan
+    that is not worse than the best single date, at most `(ζ ω_H + ω_r ζ/η) t/ln 2 + c` bits are
+    used before the time `t`, where `c` does not depend on the number of bits. So even with use in
+    portions the mean wait grows in proportion to the number of bits, and no rates meet Axiom B.
+    *Why.* Let `Λ` be minus the logarithm of the loss. Each term of the loss is at most the loss,
+    so `ln V_t ≥ (Λ − ω_r d t)/θ` at each stay `t`. Since `2^(b_t) = (V_t − 1)/(a V_(t+1))`, the bits
+    used from stay `t` on are, times `ln 2`, at least `ln V_t + ζ ω_H d (T − t)` minus a constant,
+    where `T = Λ/(ω_r d)`. And `Λ` is at least `b ln 2` divided by `1/θ + ζ ω_H/ω_r`, minus a
+    constant, since the best single date has a loss that small.
+* *Levelling off* (numbers only for `η = ζ`). If the bits level off with the amount that is used at
+  a time, the use at the end is spread out, after a ban that still grows with the total. If they
+  level off in all, at `b̄` bits, the wait is the one for `b̄` bits.
 * *Growth.* If the resource grows at the rate `r_x`, waiting raises even the power now as soon as
   the resource has more than `ζ ω_H/(r_x ln 2)` bits (1.4 bits if both rates are 2 % a year), until
   the bits level off.
