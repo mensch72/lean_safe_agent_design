@@ -1208,3 +1208,4 @@ Trial/Mind/InferenceRealHumanModel	version		goal-conditioned expected-free-energ
 Trial/Power/Axioms/IndependentBitsOneDateNonlocal	verdicts		nonlocal endpoint obstruction for one-date release at theta=1: exact infinite-loss three-stay split beats both endpoints
 Trial/Analyst/VersionsWeightGac	version		capabilities and power counts with unequal waiting weights: mean met-sum and rank-gap error bounds
 Trial/Levels/BracketInfoBeyond	verdicts		information-policy optima beyond separation: attainment iff for gamma and ReadsInfo/AllReadInfo sufficient conditions for gamma and mu caps
+Trial/Mind/InferenceExactDraws	verdicts		exact beliefs at own draws are labelled-fibre posteriors; indexed normalised beliefs are exact, with an unindexed counterexample

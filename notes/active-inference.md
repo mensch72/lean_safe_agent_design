@@ -626,3 +626,8 @@ legality for every listed goal. The profile-lifting facts for arbitrary `D` are
 `InfoPolicy.liftInfo_ofProfile_anyD` and `InfoPolicy.ofProfile_isPolicyOn_anyD`. This closes the
 human-model instantiation part of P07, not `ExactAtDraws`, `MacroSound`, set-valued elimination or
 a `PaperSetting` claim.
+
+
+## 11b. Exact beliefs at own draws (2 January 2027)
+
+**Question.** What does `Mind.ExactAtDraws` mean in terms of conditional laws, and when does one belief function work at every own draw? **Answer.** `Trial/Mind/InferenceExactDraws.lean` proves `exactAtDraws_iff_drawPosterior`: exactness at own draws is equivalent to every belief `bel l e` being a posterior of the pre-event-state image of the labelled fibre of the own-draw law (`DrawPosterior`), with no positivity, probability or well-formedness hypothesis and no special zero-mass case. Normalising those fibres gives exact beliefs when the label records the draw index (`LabelsDrawIndex`, `indexedDrawBelief`, `exactAtDraws_indexedDrawBelief`), and `ownDrawLaw_isSubProb` discharges the nonnegativity hypothesis in well-formed models (`exactAtDraws_indexedDrawBelief_of_wf`). The index condition is necessary for one unindexed belief function: `SafeAgents.Mind.UnindexedCounter.no_exactBelief` gives a two-draw example with a constant label for which no belief function is exact at both draws. This does not identify the recursive `bayes` or `ownInput … bayes` memory with these fibres; `MacroSound` and set-valued elimination remain open.

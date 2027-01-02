@@ -425,6 +425,7 @@ import Trial.Mind.HypothesesMean
 import Trial.Mind.HypothesesReal
 import Trial.Mind.InferenceBayes
 import Trial.Mind.InferenceCounter
+import Trial.Mind.InferenceExactDraws
 import Trial.Mind.InferenceFixed
 import Trial.Mind.InferenceFuel
 import Trial.Mind.InferenceRealHuman
