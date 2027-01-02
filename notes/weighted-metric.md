@@ -2587,6 +2587,8 @@ ladder with the scalar nested fixed point and product fixed point
 `Trial/Rules/RoughCapSixFiveCrossProfileM8.lean` lowers the ordered `k = 2` scalar bound to `420230140621947/5000000000000000`, giving four-negative aggregate bound `816950889571211/2500000000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (2066950889571211/1250000000000000)`, `UniversalMenuBound 6 5 (2066950889571211/1250000000000000)`, and a bracket against the existing witness of width below `1/8`.
 **New on main (six-action exponent-five cap tightened to `82678035582848439/50000000000000000`).**
 `Trial/Rules/RoughCapSixFiveTightenM3.lean` lowers the ordered `k = 1` scalar bound to `9072161841274699/100000000000000000` and gives four-negative aggregate `32678035582848439/100000000000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (82678035582848439/50000000000000000)`, `UniversalMenuBound 6 5 (82678035582848439/50000000000000000)`, strictly below CrossProfileM8 by `1/50000000000000000`.
+**New on main (six-action exponent-five cap tightened to `4133901779142237/2500000000000000`).**
+`Trial/Rules/RoughCapSixFiveTightenM4.lean` lowers the ordered `k = 1` scalar bound to `9072161841271/100000000000000`, giving four-negative aggregate `1633901779142237/5000000000000000`, yielding `MenuMeanBound (Fin 6) 6 5 (4133901779142237/2500000000000000)`, `UniversalMenuBound 6 5 (4133901779142237/2500000000000000)`, strictly below TightenM3 by `3699/50000000000000000`.
 
 **New on main (two-action exponent-thirty-two unique maximizer and bracket below `10⁻³²`).**
 `Trial/Rules/RoughCapFourTwoActionThirtyTwoTight.lean` proves the `pairU 31` rational formula, critical polynomial classification, unique maximizer, and packages rational witness and cap fractions for `sharpMenuConstant 2 32` with bracket width below `10⁻³²` (`pairThirtyTwo_bracket_width_certificate_1e32`).
@@ -2658,6 +2660,8 @@ ladder with the scalar nested fixed point and product fixed point
 `Trial/Rules/RoughCapFiveFiveScalarDualRefineM7.lean` sharpens the second ordered negative bound to `164152398681/1953125000000` and gives ordered sum `253182341305339/1000000000000000`, yielding `MenuMeanBound (Fin 5) 5 5 (753182341305339/500000000000000)`, `UniversalMenuBound 5 5 (753182341305339/500000000000000)`, strict improvement by `1/5000000000000`, and a bracket against the existing witness of width below `1/5`.
 **New on main (five-action exponent-five cap tightened to `753182341305089/500000000000000`).**
 `Trial/Rules/RoughCapFiveFiveScalarDualTightenM2.lean` lowers the three ordered negative scalar bounds to `90721618412814/1000000000000000`, `84046028124582/1000000000000000`, and `78414694767693/1000000000000000`, giving sum `253182341305089/1000000000000000`, yielding `MenuMeanBound (Fin 5) 5 5 (753182341305089/500000000000000)`, `UniversalMenuBound 5 5 (753182341305089/500000000000000)`, and strict improvement by `1/2000000000000`.
+**New on main (five-action exponent-five cap tightened to `753182341304889/500000000000000`).**
+`Trial/Rules/RoughCapFiveFiveScalarDualTightenM2Next.lean` lowers the three ordered negative scalar bounds to `90721618412754/1000000000000000`, `84046028124482/1000000000000000`, and `78414694767653/1000000000000000`, giving sum `253182341304889/1000000000000000`, yielding `MenuMeanBound (Fin 5) 5 5 (753182341304889/500000000000000)`, `UniversalMenuBound 5 5 (753182341304889/500000000000000)`, and strict improvement by `1/2500000000000`.
 
 ### 7.2 When it is uncertain which of several models holds
 
