@@ -338,6 +338,7 @@ import Trial.Groups.GroupInfoEx
 import Trial.Groups.Pooling
 import Trial.Groups.PoolingEx
 import Trial.Levels.BracketInfo
+import Trial.Levels.BracketInfoBeyond
 import Trial.Levels.BracketInfoGaps
 import Trial.Levels.BracketPath
 import Trial.Levels.DiscreteClocks

@@ -49,3 +49,24 @@ tree node, nor a macro-count aggregation theorem. The next concrete proofs are t
 internal-node responsibility-tree identities with their `NoAbsentMindedness`, `Marks` and
 `HistRes` hypotheses, macro-count aggregation and spliced-model consistency; the partial-overlap
 design remains open, and `InfoSeparates` remains only a sufficient condition for equality.
+
+## Beyond separation: the condition that enters the proof
+
+`Trial/Levels/BracketInfoBeyond.lean` replaces `InfoSeparates` by the condition actually used:
+a state policy that attains the state-wise optimum reads the group's joint information
+(`ReadsInfo`). For the guaranteed likelihood, `isLeast_coarseGamma_infoValues_iff` says that the
+state-wise value is the least information-policy value exactly if some legal information policy
+attains it; `isLeast_coarseGamma_infoValues_of_readsInfo` and
+`isLeast_coarseGamma_infoValues_of_optimal_readsInfo` give the sufficient condition. The predicate
+`AllReadInfo` says every state policy reads a group's information; `InfoSeparates.allReadInfo`
+shows separation implies it, and groups without events satisfy it without separation.
+
+For the minimax cap, `isLeast_coarseMu_infoGroupMuCaps_of_readsInfo` says hiding the minimising
+group does not raise the cap if an optimal minimising state policy reads its information;
+`isLeast_coarseMu_infoOthersMuCaps_of_allReadInfo` says hiding the maximisers does not lower the
+cap if all their state policies read their information; and
+`isLeast_coarseMu_infoCaps_of_readsInfo_allReadInfo` combines them. The separation corollaries are
+`isLeast_coarseMu_infoOthersMuCaps_of_infoSeparates`,
+`isLeast_coarseMu_infoGroupMuCaps_of_infoSeparates` and
+`isLeast_coarseMu_infoCaps_of_readsInfo_infoSeparatesOthers`. These remain sufficient conditions;
+the non-separating example above shows no universal equality follows without them.
