@@ -17,7 +17,7 @@ moved. Since then nearly all work went into four chains that enclose a few numbe
 tightly (menus of K = 42 … 93 actions; two and three actions at exponents up to 82 and 55; "cap
 tightenings"; the "walk scale"). Together they serve one small open point
 (`notes/weighted-metric.md`, Section 7.4) and a side remark (`notes/proposed-rule.md`, Section 10).
-Two short theorems end all four (item 1).
+Two short theorems end all four (item 1); the first one is proved.
 
 **How to choose a task.** Start one only if all three answers are yes:
 
@@ -32,20 +32,24 @@ another point. Please name in each commit message the item below, or the open po
 **What to do, in this order** (side by side, if there are enough workers):
 
 1. **End the chains.**
-   * *The constant of the menus* has a closed form. For `K ≥ 2` actions, `N = K − 1` and every real
-     `s > 1`, `sharpMenuConstant K s` is `1 + 2 M`, where `M` is the maximum over `0 < t < 1` of
-     `(s−1) N t^(s−1)/(1 + N t^(s−1)) − s N t^s/(1 + N t^s)`. It is attained by one action with
-     `q = 1` and `N` equal ones with `q = 1/t`. The older session proves this today
-     (`Trial/Rules/RoughFewActions.lean`), so please stop these chains now.
-   * *For the swarm:* the least bounds for a robot with at most `K` actions that follow from it, as
-     `RoughExactCap.lean` has them for two. First check: is the least factor the greater one of
-     `1 + 2β` and this constant at `s = β/η`?
+   * *The constant of the menus is known* (**done** by the older session:
+     `Trial/Rules/RoughFewActions.lean`, `RoughFewActionsLog.lean`). For `K ≥ 2` actions,
+     `N = K − 1` and every real `s > 1`, `sharpMenuConstant K s` is `1 + 2 M`, where `M` is the
+     maximum over `0 < t < 1` of `(s−1) N t^(s−1)/(1 + N t^(s−1)) − s N t^s/(1 + N t^s)`. It is less
+     than `6/5 + ln(N)/2` for every `s`, so the errors of a robot with few actions grow by a bounded
+     factor per move, whatever `η` is (`evenBoundsAtMost_log`; table in `notes/weighted-metric.md`,
+     Section 7.4). Please stop these chains now: every further bound is an inequality in one
+     variable (`menuMeanBound_iff`).
+   * *For the swarm:* is the greater one of `1 + 2β` and this constant at `s = β/η` the least factor
+     per move that works for errors of all sizes together? `RoughExactCap.lean` has two actions.
    * *The walk:* with `m = ⌈n/2⌉` the mean distance after `n` fair steps is exactly
      `2m · C(2m, m)/4^m`. This is at least `√(n/2)` for every `n ≥ 1` (induction on `m`), and it
      gives `G √n/(4√2)` for two persons, more than the whole chain.
    * *Then delete* the files that these theorems make superfluous, as in batch 74 (names in
      `Trial/REGISTER.md`; git keeps them). `RoughCap*` and `LedgerTwoPersonWalk*` are 696 files with
-     328 537 of the 1 131 890 lines of `Trial/`.
+     328 537 of the 1 131 890 lines of `Trial/`. The new theorems rest on six of them only:
+     `RoughCapThree` with the endings `Bridge`, `ExponentBounds`, `ExponentLimit`, `SharpBudget`,
+     `Symmetry` and `Variational`.
    * **End:** one paragraph in each of the two notes, and a smaller trial.
 2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
    (`notes/two-rates.md`, end of Section 4). Lean has only the cost of a delay and the best date in
@@ -104,8 +108,8 @@ Two parties push to `main`: fetch and merge before each batch, commit files by n
   of the section above.
 - **The older session** (`session_01AJ71…`): independent runs of `scripts/gate.sh` on what has come
   in, `MAP.md` and the declaration browser, and the section above. It writes Lean only in files that
-  it names here; today that is `Trial/Rules/RoughFewActions.lean`. It has a weekly limit, the swarm
-  has none.
+  it names here; today these are `Trial/Rules/RoughFewActions.lean` and `RoughFewActionsLog.lean`.
+  It has a weekly limit, the swarm has none.
 - **Independent gate runs since 1 January**, all GATE-OK with the standard axioms only: `77de55c9`,
   `f5fe90fd`, `6fee07e6`, `ab4328a6`, `a3d01f4b`, `5a3150b9`, `d46e7362`, `0437df55`, `6f992d7a`
   (2 January, 12:00 UTC: 28031 declarations in `SafeAgents`, 113250 in `Trial`). `MAP.md` and the
@@ -4176,6 +4180,14 @@ lake build              # the main library
 Lake also fetches GameTheory (`elazarg/GameTheory`, pinned at the tag `v4.36.0`) and its dependency
 on first use; the default build compiles nothing of GameTheory. `lake build Trial` compiles the 23
 modules of it that the trial bridge imports (about 30 s).
+
+If the disk fills up: Lake leaves a file `*.setup.json` of about 6 MB for each module in
+`.lake/build/ir/`, 23 GB in all with 3900 modules. It writes the file right before it compiles the
+module, and nothing reads it afterwards. So when no build runs, these files can go:
+
+```bash
+find .lake/build/ir -name '*.setup.json' -delete
+```
 
 The scripts with which batches are assembled, checked and merged are in the private folder
 `drafts/merge-tools/`. Its `README.md` says how to set them up (folder `/home/user/bin`, gate

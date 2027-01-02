@@ -2726,6 +2726,7 @@ import Trial.Rules.RoughExactSupremum
 import Trial.Rules.RoughExpInterval
 import Trial.Rules.RoughExplicitMenuGrowth
 import Trial.Rules.RoughExponentialLib
+import Trial.Rules.RoughFewActions
 import Trial.Rules.RoughFiniteBudgetHorizon
 import Trial.Rules.RoughFiniteMenu
 import Trial.Rules.RoughFiniteMenuCap

@@ -4059,8 +4059,38 @@ long-term level higher by about `x` bits, and `K` is about `2^((β − η/2) x)`
 surely turns away, but the mean comes almost only from help. Let the levels be wrong by `a` bits
 after turning away and by `−a` bits after help. Then `L` before the move is wrong by
 `(β/η) a + (β/η − 1) a`, and the chance of help by `−2βa` bits. The factor holds in the limit of
-large `K`; how fast errors can grow for such `β` and `η` if the robot has only a few actions is
-open.
+large `K`.
+
+*If the robot has at most `K` actions* (2 January 2027; `Trial/Rules/RoughFewActions.lean`,
+`RoughFewActionsLog.lean`). Let `K ≥ 2` and `a = ln (K − 1)`. Then the errors grow with each move by
+at most the factor `max(1 + 2β, 6/5 + a/2)`, **whatever `η` is** (`evenBoundsAtMost_log`). So the
+factor `2β/η − 1`, which has no bound for small `η`, needs very many actions.
+
+The reason is the exact factor for the mean. Let `s = β/η > 1` and `N = K − 1`. If each `q_a` is
+wrong by at most `b` bits, the mean is wrong by at most `C b` bits, and the least `C` that works for
+all `b` and all menus of at most `K` actions is (`sharpMenuConstant_eq`)
+
+    C_K(s) = 1 + 2 · max over 0 < t < 1 of (s−1) N t^(s−1)/(1 + N t^(s−1)) − s N t^s/(1 + N t^s).
+
+* The worst menu is the one of the example above: one action with `q = 1`, and `N` equal ones with
+  `q = 1/t`.
+* `C_K(s) < 6/5 + a/2` for every `s` (`sharpMenuConstant_le_log`), and
+  `C_K(s) ≥ s a/(2 (s − 1) + a)` (`le_sharpMenuConstant_log`), so the logarithm is needed. For a
+  fixed `s` and many actions `C_K(s)` tends to `2 s − 1` (`tendsto_sharpMenuConstant`).
+* A given factor `c` works if and only if `1 + 2 (…) ≤ c` for all `t` between 0 and 1
+  (`menuMeanBound_iff`). So each numerical bound is an inequality in one variable.
+
+| `C_K(s)` **[computed]** | `s = 1.5` | `s = 2` | `s = 3` | `s = 5` | `s = 10` | large `s` |
+|---|---|---|---|---|---|---|
+| 2 actions | 1.155 | 1.180 | 1.193 | 1.198 | 1.199 | 1.200 |
+| 3 actions | 1.244 | 1.290 | 1.314 | 1.323 | 1.326 | 1.327 |
+| 10 actions | 1.486 | 1.623 | 1.702 | 1.734 | 1.746 | 1.749 |
+| 100 actions | 1.796 | 2.192 | 2.483 | 2.621 | 2.673 | 2.688 |
+| any number | 2 | 3 | 5 | 9 | 19 | no bound |
+
+**[open]** Whether `max(1 + 2β, C_K(β/η))` is the least factor per move that works for errors of all
+sizes together. For errors of a given size the least bounds should be smaller, since only one shape
+of menu has the factor `C_K`.
 
 **New on main (equal-length rough models: boundary factor, action budgets, two-action tilted-mean estimates).**
 `Trial/Rules/RoughEvenBoundary.lean`: on the critical line `β = η (1 + β)` the tilted-mean factor
@@ -5301,7 +5331,8 @@ evaluation-independent weights but not `CutOwn` (`sameOrder_but_not_cutOwn_nowDi
   finite memoryless determinacy for every two-state arena with arbitrary transitions and rewards
   (`OthersTwoStateDeterminacy`, `OthersBlockSaddle`, `OthersTwoStateExamples`).
 * A model that is only roughly right (Section 7.4): for moves of equal length and `β > η (1 + β)`,
-  the least bounds if the robot has only a few actions; a model in which the robot has other actions
+  the least bounds over several moves if the robot has only a few actions (for the mean of one move
+  the least factor is known, `RoughFewActions.lean`); a model in which the robot has other actions
   than in the world; the least bounds for missing waypoints and misplaced chance if the robot
   follows the soft rule: on main refined transfer recurrences strictly improve `ruleBound` at one
   move for `β > 0` (`RoughTightRecurrence`), a one-sided recurrence covers zero direct `VL` error
