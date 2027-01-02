@@ -2085,6 +2085,7 @@ import Trial.Rules.RoughCapFiveFiveScalarDualTightenM2
 import Trial.Rules.RoughCapFiveFiveScalarDualTightenM2Next
 import Trial.Rules.RoughCapFiveFiveVariationalM8
 import Trial.Rules.RoughCapFiveFiveDualPotentialM8
+import Trial.Rules.RoughCapFiveFiveDualPotentialM8RefineM2
 import Trial.Rules.RoughCapFiveFiveScalarDualM2Tighten
 import Trial.Rules.RoughCapFiveFiveScalarNextM6
 import Trial.Rules.RoughCapFiveFiveScalarSwarmM9
@@ -2179,6 +2180,7 @@ import Trial.Rules.RoughCapFourFourFiveScalarDualM9
 import Trial.Rules.RoughCapFourFourFiveMarginM8
 import Trial.Rules.RoughCapFourFourFiveMarginM1Next
 import Trial.Rules.RoughCapFourFourFiveMarginM7Tighten
+import Trial.Rules.RoughCapFourFourFiveMarginM3Next
 import Trial.Rules.RoughCapFourFourFiveTighterM8
 import Trial.Rules.RoughCapFourFourFiveTighterM9
 import Trial.Rules.RoughCapFourFourOrdered
@@ -2258,6 +2260,7 @@ import Trial.Rules.RoughCapFourK62TwoMergeM1
 import Trial.Rules.RoughCapFourK63TwoMergeM9
 import Trial.Rules.RoughCapFourK64TwoMergeM9
 import Trial.Rules.RoughCapFourK65TwoMergeM3
+import Trial.Rules.RoughCapFourK66TwoMergeM1
 import Trial.Rules.RoughCapFourNineTwoMerge
 import Trial.Rules.RoughCapFourNineteenTwoMerge
 import Trial.Rules.RoughCapFourRootUltra
@@ -2330,6 +2333,7 @@ import Trial.Rules.RoughCapFourTwoActionFiftyM4
 import Trial.Rules.RoughCapFourTwoActionFiftyOneM1
 import Trial.Rules.RoughCapFourTwoActionFiftyTwoM1
 import Trial.Rules.RoughCapFourTwoActionFiftyThreeM7
+import Trial.Rules.RoughCapFourTwoActionFiftyFourM4
 import Trial.Rules.RoughCapFourTwoActionFortyTwoM7
 import Trial.Rules.RoughCapFourTwoActionThirtySevenM5
 import Trial.Rules.RoughCapFourTwoActionThirtySixM2
@@ -2411,6 +2415,7 @@ import Trial.Rules.RoughCapSixFourPolyCertificateM7
 import Trial.Rules.RoughCapSixFourCrossReuseM10
 import Trial.Rules.RoughCapSixFourCrossReuseM11
 import Trial.Rules.RoughCapSixFourCrossReuseM12
+import Trial.Rules.RoughCapSixFourCrossReuseM13
 import Trial.Rules.RoughCapSixFourTighter
 import Trial.Rules.RoughCapThreeBelow12901
 import Trial.Rules.RoughCapThreeBelow258007
