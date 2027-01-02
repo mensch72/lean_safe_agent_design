@@ -45,8 +45,8 @@ another point. Please name in each commit message the item below, or the open po
      These are 690 files with 326 931 of the 1 133 792 lines of `Trial/`. No module outside the
      chains imports any of them. `RoughFewActions.lean` also covers `RoughMenuProfileLower.lean`; it
      has the other half, and the maximum is attained.
-   * *Open, no hurry:* let `C_K(β/η)` be this factor. If it is greater than `1 + 2β`, is it the least
-     factor per move that works for errors of all sizes together?
+   * *Open, no hurry:* let `C_K(β/η)` be this factor. If it is greater than `1 + 2β`, is it the
+     least factor per move that works for errors of all sizes together?
    * **End:** one paragraph in each of the two notes, and a smaller trial.
 2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
    (`notes/two-rates.md`, Sections 4 and 8). **This comes first now.**
@@ -59,7 +59,8 @@ another point. Please name in each commit message the item below, or the open po
      calculation (`RoughIndependentBitSoftWait.lean`) lets the robot decide once. But it decides
      anew in each stay and foresees its own later choices. By hand and by computation (note,
      Section 8; `tools/rates/soft_wait.py`):
-     - if `β < η`, people wait only one or two stays, however many bits there are;
+     - if `β < η`, the mean wait is bounded, and the bound does not depend on the number of bits (in
+       the example one or two stays for stays of up to 20 years, but far more for longer ones);
      - if `β > η` and the stays are long, the mean wait grows like `2^(β b/(ζ (1 + β)))`, so
        exponentially in the number `b` of bits.
 

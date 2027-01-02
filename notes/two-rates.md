@@ -315,7 +315,8 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
   own later choices. Then the wait has little to do with the best date of Section 4. Let `s = β/η`.
   * **If `β < η`, the mean wait is bounded, and the bound does not depend on `b`.** For two rates of
     1 % a year, `ζ = η = 2` and stays of 20 years it is 1.2 stays for `s = 0.5` and 1.5 stays for
-    `s = 0.9`, for any number of bits.
+    `s = 0.9`, for any number of bits. But a bounded wait can still be long: for `s = 0.9` it is 4.9
+    stays if a stay takes 60 years, and 1961 stays if it takes 120 years.
   * **If `β > η` and the stays are long, it grows exponentially with the bits**, about like
     `2^(β b/(ζ (1 + β)))` stays. "Long" means `g^s (s − 1)^(s − 1)/s^s < 1 − g`, for large `s` about
     `s ω_r d > 0.28`. For stays of 20 years and `s = 3` it is 1.6, 6.5, 32 and 118 stays for 4, 8,
