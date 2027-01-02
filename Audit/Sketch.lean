@@ -2091,6 +2091,7 @@ import Trial.Rules.RoughCapFiveFiveDualPotentialM8
 import Trial.Rules.RoughCapFiveFiveDualPotentialM8RefineM2
 import Trial.Rules.RoughCapFiveFiveDualPotentialM8RefineM3
 import Trial.Rules.RoughCapFiveFiveDualPotentialM8RefineM5
+import Trial.Rules.RoughCapFiveFiveDualPotentialTightenM6
 import Trial.Rules.RoughCapFiveFiveScalarDualM2Tighten
 import Trial.Rules.RoughCapFiveFiveScalarNextM6
 import Trial.Rules.RoughCapFiveFiveScalarSwarmM9
@@ -2127,6 +2128,7 @@ import Trial.Rules.RoughCapFiveFourTightenM5Cap
 import Trial.Rules.RoughCapFiveFourTightenM5Precision30
 import Trial.Rules.RoughCapFiveFourTightenM9Precision31
 import Trial.Rules.RoughCapFiveFourTightenM9Precision32
+import Trial.Rules.RoughCapFiveFourTightenM9Precision33
 import Trial.Rules.RoughCapFiveFourTightenM4
 import Trial.Rules.RoughCapFiveFourTightenM9R1
 import Trial.Rules.RoughCapFiveFourTighter
@@ -2189,6 +2191,7 @@ import Trial.Rules.RoughCapFourFourFiveMarginM7Tighten
 import Trial.Rules.RoughCapFourFourFiveMarginM3Next
 import Trial.Rules.RoughCapFourFourFiveMarginM4Refine
 import Trial.Rules.RoughCapFourFourFiveMarginM5Tighten
+import Trial.Rules.RoughCapFourFourFiveMarginM5Further
 import Trial.Rules.RoughCapFourFourFiveTighterM8
 import Trial.Rules.RoughCapFourFourFiveTighterM9
 import Trial.Rules.RoughCapFourFourOrdered
@@ -2527,6 +2530,7 @@ import Trial.Rules.RoughCapThreeThirtyFourM9
 import Trial.Rules.RoughCapThreeThirtyFiveM10
 import Trial.Rules.RoughCapThreeThirtySixM10
 import Trial.Rules.RoughCapThreeThirtySevenTightM2
+import Trial.Rules.RoughCapThreeThirtyEightTightM4
 import Trial.Rules.RoughCapThreeTwoLevelBest
 import Trial.Rules.RoughCapThreeTwoLevelClass
 import Trial.Rules.RoughCapThreeTwoLevelDerivatives
