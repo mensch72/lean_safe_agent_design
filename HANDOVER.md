@@ -32,22 +32,21 @@ another point. Please name in each commit message the item below, or the open po
 
 **What to do, in this order** (side by side, if there are enough workers):
 
-1. **End the chains of constants: only the deletion is left.**
-   * *Done.* The menus: for at most `K` actions the exact factor is `1 + 2 M`, where `M` is the
-     maximum of one expression in one variable (`RoughFewActions.lean`). It is less than
-     `6/5 + ln(K − 1)/2` whatever `η` is (`RoughFewActionsLog.lean`), and every further bound is an
-     inequality in one variable (`menuMeanBound_iff`). The walk: `LedgerWalkExact.lean`, by the
-     swarm. With the swarm's `RoughMenuGeneralLeast.lean` the least bounds are `(1 + 2β)^n ε₀` for
-     all `η < β` as soon as `6/5 + ln(K − 1)/2 ≤ 1 + 2β` (`leastInf_eq_selfPace_of_log_le`).
-   * **Now delete** what these theorems cover, as in batch 74 (names in `Trial/REGISTER.md`; git
-     keeps them): all files `RoughCap*` and `LedgerTwoPersonWalk*` except `RoughCapThree` with the
-     endings `Bridge`, `ExponentBounds`, `ExponentLimit`, `SharpBudget`, `Symmetry`, `Variational`.
-     These are 690 files with 326 931 of the 1 133 792 lines of `Trial/`. No module outside the
-     chains imports any of them. `RoughFewActions.lean` also covers `RoughMenuProfileLower.lean`; it
-     has the other half, and the maximum is attained.
+1. **End the chains of constants: done**, apart from one paragraph in each of the two notes.
+   * The menus: for at most `K` actions the exact factor is `1 + 2 M`, where `M` is the maximum of
+     one expression in one variable (`RoughFewActions.lean`). It is less than `6/5 + ln(K − 1)/2`
+     whatever `η` is (`RoughFewActionsLog.lean`), and every further bound is an inequality in one
+     variable (`menuMeanBound_iff`). The walk: `LedgerWalkExact.lean`, by the swarm. With the
+     swarm's `RoughMenuGeneralLeast.lean` the least bounds are `(1 + 2β)^n ε₀` for all `η < β` as
+     soon as `6/5 + ln(K − 1)/2 ≤ 1 + 2β` (`leastInf_eq_selfPace_of_log_le`).
+   * The swarm has deleted the 690 files that these theorems cover (`0db660d9`; 326 931 lines; git
+     keeps them). `RoughMenuProfileLower.lean` can go too: `RoughFewActions.lean` has both halves,
+     and the maximum is attained.
+   * *Left:* `notes/weighted-metric.md` still names 429 deleted files and `notes/proposed-rule.md`
+     one. Keep the question, the formula, the table and the theorem names above (Sections 7.4 and
+     10), and take out the rest.
    * *Open, no hurry:* let `C_K(β/η)` be this factor. If it is greater than `1 + 2β`, is it the
      least factor per move that works for errors of all sizes together?
-   * **End:** one paragraph in each of the two notes, and a smaller trial.
 2. **Hoarding when a resource opens independent bits**, the user's own question of 30 December
    (`notes/two-rates.md`, Sections 4 and 8). **This comes first now.**
    * *Plans: done* (`IndependentBitsWait.lean`, the older session). In every least-loss plan, also

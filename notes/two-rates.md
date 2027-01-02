@@ -346,7 +346,8 @@ horizon `1/ω_r` costs less than `1/ζ` bits.
   mean loss of the next stay. So `R_n ≥ (g/C) (R_(n−1) + R_(n−1)^s)/(1 + R_(n−1)^s)`. For `s < 1`
   and `r_n = min(1, R_n)` this gives `r_n ≥ κ r_(n−1)^s` with `κ = g/(2C)`, so
   `r_n ≥ κ^(1/(1 − s))` for all `n`. This does not depend on `b`, nor on how the count treats
-  chance. So `p_n` is at least a number `p_* > 0` in all stays, and the mean wait is at most `1/p_*`.
+  chance. So `p_n` is at least a number `p_* > 0` in all stays, and the mean wait is at most
+  `1/p_*`.
 
   *A proof that no bound holds for all `b` if `s > 1` and the stays are long.* Let first `b` go to
   infinity, for a fixed `n ≥ 2`. The counts before the release then go to infinity, and `R_n` goes
