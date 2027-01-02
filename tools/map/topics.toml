@@ -317,7 +317,7 @@ ask = "Can a robot meet an aspiration, a set of acceptable values, without maxim
 main = ["SafeAgents.Aspiration.guarantee", "SafeAgents.Aspiration.exists_rule_of_sourceDetermined"]
 also = ["SafeAgents.Aspiration.mem_sure_iff_exists_policy"]
 order = "`Rule`, `RuleGuarantee`; `SetValued` for several goals at once."
-modules = ["Aspiration/*", "Mind/SatisficeMacro"]
+modules = ["Aspiration/*", "Mind/SatisficeMacro*"]
 
 [[topic]]
 part = "Rules of the robot"

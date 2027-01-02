@@ -172,13 +172,20 @@ has to deliver it (Section 5); **other**: it needs other solutions. The lists of
    The help is.
 7. **A harm that nobody listed**, or one that comes after the end of the model's time (shared).
    The value at the end has to contain what comes later. No theorem can show that a list is
-   complete. **Checked for the first half** (`missing_harm_counterexample`): there is a finite
-   one-robot fleet satisfying every `WholeFleet.Delivered` hypothesis, with empty accounts, zero
-   prices, zero model error, zero checker slips and no causes, whose checker admits the proposed
-   action; in one turn the listed harm has probability `0` and its complete bound is attained at
-   `0 = 0`, while an unlisted harm has probability `1` and `unlisted_harmNext_eq_one_iff` locates
-   it exactly at `a = true`. The example isolates an incomplete list, not hidden information or a
-   wrong model; a separate witness for harm after the model's terminal horizon is still open.
+   complete. **Checked for both halves.** For the list, `missing_harm_counterexample` gives a
+   finite one-robot fleet satisfying every `WholeFleet.Delivered` hypothesis, with empty accounts,
+   zero prices, zero model error, zero checker slips and no causes, whose checker admits the
+   proposed action; the listed harm has probability `0` and attains its complete bound, while an
+   unlisted harm in the same situation has probability `1` (`unlisted_harmNext_eq_one_iff`). For
+   the end of the model's time, `FleetPostHorizon.post_horizon_harm_counterexample` gives a finite
+   one-robot `WholeFleet.Delivered` fleet with a situation flag that marks a one-turn terminal
+   horizon and a delayed harm in the background memory: after one turn the horizon is reached and
+   the delayed harm is `0`; after two turns the counted listed harm and its complete bound are
+   both `0`, while the harm that occurs after the horizon has expectation `1`
+   (`two_turns_count_bound_attained`, `two_turns_postHorizonHarm_eq_one`). Thus condition C2 must
+   put what comes later into the end value; the listed inequality cannot do this when `count` reads
+   only the situation. This witness models an end-of-horizon omission, not hidden information or a
+   wrong transition law.
 8. **Harm in crumbs** (proved over robots and steps; task 5 over persons). A harm is divided among
    robots, steps or persons until each part is too small to be noticed. Over robots and steps the
    accounts add it up (`Team.Covered.sum_le`). Over persons they do so only if the list says

@@ -134,6 +134,9 @@ all lines up to 15:21 UTC are read, and the items above are changed accordingly)
 - `Trial/Levels/BracketTreeRoot.lean` and `Trial/Levels/FamilyCountAggregation.lean`: P05 root tree-view identities (`coarseGamma_le_like_treeView_closeProfile`, `coarseGamma_le_gamma_treeView_root`) and finite joined count-family boundedness/value-supremum identity (`countFamily_sums_bounded_iff`, `countFamily_value_eq_iSup`); reverse equality, spliced-model and partial-overlap design remain open.
 - `Trial/Power/Axioms/IndependentBitsOneDateGlobalCounterexample.lean`: P26 global one-date reduction false at `θ=2` (`not_global_oneDate_reduction_theta_two`); stated range `0≤θ≤1` remains open.
 - `Trial/Power/UncertainAggregateRandomEdge.lean` and `UncertainAggregateRandomCoupled.lean`: P14 edge and coupled-wait aggregate time-rule extensions (`timeRule_aggregateRandomL_of_independent_edge`, `timeRule_aggregateRandomL_of_observedUncorrelated`); aggregate converse and factorization hypotheses remain open.
+- `Trial/Mind/SatisficeMacroRelation.lean`: P07 `MacroSound` from a one-sided micro/macro refinement relation (`SetSpec.MacroRefines`, `SetSpec.macroSound_of_refines`, `subset_feas`, `guarantee`); recursive Bayes own-draw fibre identity and coarse elimination model remain open.
+- `Trial/Rules/FleetPostHorizon.lean`: entry 7 second half has a checked finite `WholeFleet.Delivered` witness (`post_horizon_harm_counterexample`): listed harm and bound are zero after two turns while post-horizon harm has expectation one.
+- `notes/two-rates.md` Section 11 replaced by the checked 417-line answer-first version (331 declaration checks in `CheckTwoRatesSection11.lean`).
 
 ## Who works on what (2 January 2027, 15:21 UTC)
 

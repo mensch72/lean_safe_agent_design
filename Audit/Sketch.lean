@@ -443,6 +443,7 @@ import Trial.Mind.Satisfice
 import Trial.Mind.SatisficeEx
 import Trial.Mind.SatisficeLength
 import Trial.Mind.SatisficeMacro
+import Trial.Mind.SatisficeMacroRelation
 import Trial.Mind.ShareEvent
 import Trial.Mind.ShareEventEx
 import Trial.Mind.VersionsAgree
@@ -1822,6 +1823,7 @@ import Trial.Rules.FleetMany
 import Trial.Rules.FleetMissingHarms
 import Trial.Rules.FleetModels
 import Trial.Rules.FleetOff
+import Trial.Rules.FleetPostHorizon
 import Trial.Rules.FleetSharing
 import Trial.Rules.FleetTransfers
 import Trial.Rules.FleetWhole
